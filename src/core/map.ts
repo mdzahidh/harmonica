@@ -14,15 +14,19 @@ export interface MapModel {
   name: string; rows: [number, number]; window: [number, number];
   triangles: MapTriangle[]; notes: MapNote[];
   tritone: { chord: string; chain: Pt[]; ends: [string, string]; row: Row };
+  /** the rows within the scope (the key's vii° included) */
   neighbourhood: Row[];
+  /** the key's triangles (order 0, not vii°), for the bold outline */
+  keyPlaces: [TriKind, number, number][];
 }
 
 const id = (p: Pt) => p[0] + ',' + p[1];
 
 /** scope: highest order shown (0 = key only … 3 = everything) */
 export function buildMap(r0: number, k0: '' | 'm', scope = 3): MapModel {
+  // the window always spans the whole neighbourhood; the scope only decides which triangles are painted
   const all = neighbourhood(r0, k0), rows = all.filter(r => r.order <= scope);
-  const tris = rows.filter(r => r.place[0] !== 'dim');
+  const tris = all.filter(r => r.place[0] !== 'dim');
   const homePts = new Set(chord(r0, k0).map(id));
   const allp = tris.flatMap(r => tri(r.place[0] as TriKind, r.place[1], r.place[2]));
   const b0 = Math.min(...allp.map(p => p[1])), b1 = Math.max(...allp.map(p => p[1]));
@@ -38,7 +42,7 @@ export function buildMap(r0: number, k0: '' | 'm', scope = 3): MapModel {
     const q = tri(k, a, b);
     if (!q.every(p => has.has(id(p)))) return;
     const r = byId.get(`${fret(q[0])}|${k === 'up' ? '' : 'm'}`);
-    if (r) shown.push({ chord: r.chord, names: names(q[0]).map(n => n + r.kind), numeral: r.key, order: r.order,
+    if (r && r.order <= scope) shown.push({ chord: r.chord, names: names(q[0]).map(n => n + r.kind), numeral: r.key, order: r.order,
       place: [k, a, b], home: r.home, star: r.home && q.every(p => homePts.has(id(p))), faded: !T.has([k, a, b].join(',')),
       label: r.home ? 'home' : `${r.vl} | ${r.td12.toFixed(1)}`, row: r });
   });
@@ -54,5 +58,6 @@ export function buildMap(r0: number, k0: '' | 'm', scope = 3): MapModel {
   });
   return { name: name(r0, k0), rows: [b0, b1], window: [X0, X1], triangles: shown, notes,
     tritone: { chord: `${v7.chord} (${v7.key})`, chain, ends: [spell(va, vb), spell(va + 2, vb - 2)], row: v7 },
-    neighbourhood: rows };
+    neighbourhood: rows,
+    keyPlaces: all.filter(r => r.order === 0 && r.place[0] !== 'dim').map(r => r.place as [TriKind, number, number]) };
 }
