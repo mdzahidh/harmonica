@@ -1,13 +1,13 @@
 // Harmonica: the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
-import { NAMES, degreeOf, fret, mod, name, names, type Pt, type Row } from '../core/cd';
+import { NAMES, degreeOf, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
-import { MAJOR_FILL, MINOR_FILL, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
+import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
@@ -16,6 +16,7 @@ import type { Quality } from './transitions';
 import { renderBlues } from './bluesPanel';
 import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
+import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S } from './svg';
 import './style.css';
 
@@ -24,7 +25,7 @@ type Home = [number, '' | 'm'];
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false, circle: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9 };
 try {
@@ -33,6 +34,7 @@ try {
   if (s.mode === 'blues') settings.mode = 'blues';
   settings.penta = !!s.penta; settings.major = !!s.major;
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
+  settings.circle = !!s.circle;
   if (typeof s.basicsOpen === 'boolean') settings.basicsOpen = s.basicsOpen;   // folded by default; the user's last choice wins
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
@@ -131,16 +133,44 @@ function draw() {
   if (isBlues) { drawBlues(); sideChrome(); return; }
   renderKeyBasics(side, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' });
   sideChrome();
-  const m = model = homeMap(home[0], home[1], 1);   // a minor home is drawn on its relative major's map; one row more below
-  svg.setAttribute('aria-label', `Neighborhood map of ${m.name}`);
-  handle = renderMap(svg, m, enc(), settings.layers, t => select(t), p => selectNote(p));
+  const m = drawKeyMap();
+  svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${m.name}`);
   const box = handle.box;
   // keep the selection across a redraw (a layer toggled): the same place on the new map
   selected = selected && m.triangles.find(t => t.place.join() === selected!.place.join()) || null;
   showSelection();
   fitOnce(box);
   showLegend(m.tritone.ends);
+  if (settings.circle && !ringMode) handle.circle(3, false);    // redrawn while still folding: the plain circle
 }
+// ---------------------------------------------------------------- the circle of fifths
+// The flat map, or the three rings: the same model and renderer on another geometry (src/view/rings.ts), so a
+// chord, a note, a badge, a move from the panel all work there as on the map. Getting there: the flat map folds
+// its top three rows into the circle of fifths (mapView's circle()), then the rings grow out of it, redrawn live.
+let ringMode = settings.circle, ringGrow = 1, ringGeo: RingGeo | null = null, growRaf = 0;
+const smooth = (t: number) => t * t * (3 - 2 * t);
+/** the Key view's map (a minor home is drawn on its relative major's map; one row more below), flat or on the rings */
+function drawKeyMap() {
+  const flat = homeMap(home[0], home[1], 1);
+  ringGeo = ringMode ? ringGeometry(mapBox(flat), tonicK(flat), smooth(ringGrow)) : null;
+  model = ringGeo ? ringModel(flat, home[0], home[1], ringGeo) : flat;
+  handle = renderMap(svg, model, enc(), settings.layers, t => select(t), p => selectNote(p), ringGeo ?? undefined);
+  return model;
+}
+function growTo(to: number, done: () => void) {
+  cancelAnimationFrame(growRaf);
+  const t0 = performance.now(), g0 = ringGrow;
+  const step = (now: number) => {
+    const dt = (now - t0) / 1000;
+    ringGrow = to > g0 ? Math.min(to, g0 + dt) : Math.max(to, g0 - dt * 1.5);
+    drawKeyMap();
+    if (ringGrow !== to) growRaf = requestAnimationFrame(step); else done();
+  };
+  growRaf = requestAnimationFrame(step);
+}
+/** the same place on the map: on the rings, a place and its copy twelve fifths along are one */
+const wrapped = (w: MapTriangle['place']) => tri(...w).map(p => (ringGeo ? ringGeo.wrap(p) : p).join()).sort().join('|');
+const samePlace = (u: MapTriangle['place'], v: MapTriangle['place']) => u[0] === v[0] && wrapped(u) === wrapped(v);
 /** fit the view when the map itself changes (a new home, or the other view) */
 function fitOnce(box: [number, number, number, number]) {
   const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
@@ -250,7 +280,7 @@ function selectNote(p: Pt | null) { selNote = p; selected = null; showSelection(
 function follow(mv: Move) {
   const want = mv.target.place.join(), [, ta, tb] = mv.target.place;
   const same = model.triangles.filter(t => t.row.root === pcOf(mv.target.names[0]) && t.row.kind === mv.target.kind);
-  select(model.triangles.find(t => t.place.join() === want)
+  select(model.triangles.find(t => samePlace(t.place, mv.target.place))
     ?? same.sort((u, w) => Math.hypot(u.place[1] - ta, u.place[2] - tb) - Math.hypot(w.place[1] - ta, w.place[2] - tb))[0] ?? null);
 }
 /** the drawn copy of a chord nearest a lattice place (a chord can appear more than once), unfaded first */
@@ -364,9 +394,23 @@ toggles.forEach(([k, label]) => {
   b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; changed(); });
   layerBar.append(H('span', { class: 'tg' }, b, info(k)));
 });
+// the circle of fifths: the map's top three rows morph into it (and back), then the rings grow out of it
+const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
+circleBtn.addEventListener('click', () => {
+  settings.circle = !settings.circle; save(); syncLayers(); select(null);
+  cancelAnimationFrame(growRaf);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringGrow = 1; draw(); return; }
+  if (settings.circle) {
+    if (ringMode) growTo(1, draw);                     // turned back while the rings were folding away
+    else { pz.fit(handle.box); handle.circle(3, true, () => { ringMode = true; ringGrow = 0; growTo(1, draw); }); }
+  } else if (ringMode) growTo(0, () => { ringMode = false; drawKeyMap(); handle.circle(3, false); handle.circle(0, true, draw); });
+  else handle.circle(0, true, draw);
+});
+layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
 layerBar.append(H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg));
 function syncLayers() {
-  layerBar.querySelectorAll<HTMLButtonElement>('.toggle').forEach(b => b.setAttribute('aria-pressed', String(settings.layers[b.dataset.l as keyof Omit<Layers, 'color'>])));
+  layerBar.querySelectorAll<HTMLButtonElement>('.toggle[data-l]').forEach(b => b.setAttribute('aria-pressed', String(settings.layers[b.dataset.l as keyof Omit<Layers, 'color'>])));
+  circleBtn.setAttribute('aria-pressed', String(settings.circle));
   colorSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === settings.layers.color)));
 }
 function changed() { save(); syncLayers(); draw(); }
@@ -398,6 +442,7 @@ function showLegend(ends: [string, string]) {
     ...EDGES.map(e => item(edgeSwatch(e), e[5])),
     item(H('b', { class: 'eg faded' }, 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
   ];
+  if (L.scale) items.push(item(swatch(S('line', { x1: 3, y1: 8, x2: 25, y2: 8, stroke: SCALE_INK, 'stroke-width': 3, 'stroke-linecap': 'round' })), 'the scale boundary: the key’s chords'));
   if (L.scale) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));

@@ -68,6 +68,17 @@ export const INFO: Record<string, Entry> = {
       return tt + `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${NAMES[(r + 7) % 12]} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
     },
   },
+  circle: {
+    title: 'Circle of 5ths',
+    lead: 'The map folded into the circle of fifths: the top three rows become one line, the line closes into a circle, and the rows above and below grow out of it as two more rings, with the chords between them.',
+    musician: 'Each step clockwise on the middle ring is a fifth up (C → G → D …), one more sharp in the key signature. A key’s seven notes are seven neighbors on it, and its two ends (F and B in C) sit straight across from each other: the key’s tritone. Outside the circle are the major thirds, so the triangles there are the chords the map shows above its fifths row: a key’s six chords sit together at the top (outlined, with numerals), majors leaning on the fifths ring, minors between two thirds. Inside are the minor thirds and the parallel minor’s chords (in C: Cm, Fm, A♭, E♭ …). Crossing the fifths ring flips a chord between major and minor (G ↔ Gm). The key’s diminished chord (vii°, B D F) is the straight red fence on the right.',
+    math: 'A note at lattice point (a, b) = 3ᵃ·5ᵇ is a + 4b steps along the line of fifths: a major third up is four fifths up, less octaves, in 12-TET (81/64 vs 5/4, the syntonic comma 81/80, 22¢). So the rows line up and notes a comma apart land on one spot. Twelve fifths come back to the start less the Pythagorean comma (3¹²/2¹⁹, 23.5¢): that closes the line into a circle, and A♯ meets B♭. For the three rings, rows +1, 0 and −1 each wrap once, a point on spoke a + b/2 (where it sits across the flat map), radii R_out = 1.6 R and R_in from 1/R_out + 1/R_in = 2·cos 15° / R, which makes every ↘↘ chain (a diminished triad, its ends a tritone) a straight line, as on the map.',
+    fact: c => {
+      const [r, k] = c.home, tonic = k ? NAMES[(r + 3) % 12] : NAMES[r];
+      const arc = [spellUp(tonic, 3, 5), tonic, spellUp(tonic, 4, 7), spellUp(tonic, 1, 2), spellUp(tonic, 5, 9), spellUp(tonic, 2, 4), spellUp(tonic, 6, 11)];
+      return `${c.keyName} is the arc ${arc.join(' ')}: a fifth below the tonic to five above. One step clockwise, ${spellUp(tonic, 4, 7)} major, keeps six of them and sharpens ${arc[0]}.`;
+    },
+  },
   color: {
     title: 'Color code',
     lead: 'Paints each chord by its quality, or by its distance from home.',

@@ -1,9 +1,10 @@
 // Draws the neighborhood map (SPEC §6) from the core's MapModel. Same layers, sizes and inks as
 // neighbourMap() in reference/book_widgets.js. A click on a chord is reported; select() then draws the
 // chord's outline and the P/R/L badge on each edge; a move picked in the panel is drawn over it.
-import { fret, tri, xy, type Pt, type TriKind } from '../core/cd';
+import { fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapTriangle } from '../core/map';
+import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S } from './svg';
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
@@ -16,14 +17,15 @@ export interface Layers {
 export const BARE_FILL = '#f1f3f6';
 /** major / minor: a light red ▲, a light blue ▼ */
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';
+/** the scale boundary's ink: its own color, apart from a selected chord's outline (near-black) and a move (blue) */
+export const SCALE_INK = '#0f766e';
 /** the distance line under a chord or note name: "VL | TD", one of them, or nothing */
 export const distText = (vl: number, td: number, L: Layers) =>
   [L.vl ? String(vl) : '', L.td ? td.toFixed(1) : ''].filter(Boolean).join(' | ');
 
 const FS = 0.2, NR = 0.4;                       // font size and note radius, lattice units
-const P = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
-const pts = (q: Pt[]) => q.map(p => P(p).join(',')).join(' ');
-const id = (p: Pt) => p[0] + ',' + p[1];
+const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
+const idf = (p: Pt) => p[0] + ',' + p[1];
 let patSeq = 0;
 
 function patternDefs(svg: SVGSVGElement, unit: number) {
@@ -74,11 +76,20 @@ export interface MapHandle {
   /** a chord built from the selected note (or holding it), drawn on the map: its tones as lattice steps from its root */
   chord(c: { name: string; root: number; shape: Pt[] } | null): void;
   blues(b: BluesOverlay | null): void;
+  /** the flat map folding into the circle of fifths: 0 the map … 1 the top three rows in one line of fifths …
+   *  2 bent into a circle … 3 the plain circle; done() when it gets there */
+  circle(to: number, animate: boolean, done?: () => void): void;
 }
 
 export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Layers, onPick: (t: MapTriangle) => void,
-  onPickNote?: (p: Pt) => void): MapHandle {
+  onPickNote?: (p: Pt) => void, geo?: RingGeo): MapHandle {
   svg.replaceChildren();
+  // the geometry: the flat lattice, or the three rings (src/view/rings.ts), where a point's id is its copy in the
+  // drawn window (twelve fifths along is the same place), and notes and names scale with the room they have
+  const P = geo ? geo.P : Pflat, id = geo ? (p: Pt) => idf(geo.wrap(p)) : idf;
+  const pts = (q: Pt[]) => q.map(p => P(p).join(',')).join(' ');
+  const nr = (p: Pt) => NR * (geo ? geo.noteScale(geo.wrap(p)) : 1);
+  svg.classList.toggle('circling', !!geo && geo.grow < 1);
   const pat = patternDefs(svg, 0.17);
   const root = S('g'), layer = (cls: string) => { const g = S('g', { class: cls }); root.append(g); return g; };
   const gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
@@ -105,7 +116,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   // 1. triangles: fill, dots, star, name, VL | TD, then the fade overlay for copies outside the tile
   for (const t of m.triangles) {
-    const r = t.row, q = tri(...t.place), c = q.map(P);
+    const r = t.row, q = tri(...t.place), c = q.map(P), ts = geo ? geo.triScale(q) : 1;
     const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3;
     const g = S('g', { class: 'tri' });
     g.addEventListener('click', () => onPick(t));
@@ -114,14 +125,14 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     g.append(S('polygon', { points: pts(q), fill, class: 'fill' }));
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle' };
-    if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1, 'font-size': FS * 1.4, 'text-anchor': 'middle', fill: '#d69e2e' }, '★'));
+    if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: '#d69e2e' }, '★'));
     const cn = t.names.join(' / ');
     const txt = cn + (t.numeral ? ` (${t.numeral})` : '');
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
-    const fsName = Math.min(cn.includes('/') ? FS * 0.85 : FS, 1.0 / (0.62 * [...txt].length));
-    const dist = t.home ? 'home' : distText(r.vl, r.td12, L), dy = (L.vl || L.td) ? 0 : FS * 0.35;
+    const fsName = Math.min(cn.includes('/') ? FS * 0.85 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
+    const dist = t.home ? 'home' : distText(r.vl, r.td12, L), dy = ((L.vl || L.td) ? 0 : FS * 0.35) * ts;
     g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab }, txt));
-    if (L.vl || L.td) g.append(S('text', { x: cx, y: cy + FS * 0.95, 'font-size': FS * 0.68, 'font-weight': 500, ...lab }, dist));
+    if (L.vl || L.td) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
     if (t.faded) g.append(S('polygon', { points: pts(q), fill: '#fff', 'fill-opacity': 0.8, 'pointer-events': 'none' }));   // repeats, there for continuity: well back
     if (L.scale && !inKey.has(t.place.join())) {        // outside the scale boundary: one shade further back
       const o = S('polygon', { points: pts(q), fill: '#fff', 'fill-opacity': 0.6, 'pointer-events': 'none' });
@@ -152,7 +163,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   //    The boundary keeps the edge code: its minor thirds are bold dots.
   const cnt = new Map<string, Pt[][]>(), bold = (e: Pt[]) => {
     const [[x1, y1], [x2, y2]] = e.map(P), dot = Math.abs(e[1][0] - e[0][0]) === 1 && e[1][1] - e[0][1] === -(e[1][0] - e[0][0]);
-    gKey.append(S('line', { x1, y1, x2, y2, stroke: '#000', 'stroke-width': FS * 0.34, 'stroke-linecap': 'round',
+    gKey.append(S('line', { x1, y1, x2, y2, stroke: SCALE_INK, 'stroke-width': FS * 0.34, 'stroke-linecap': 'round',
       'stroke-dasharray': dot ? `0 ${FS * 0.8}` : 'none' }));
   };
   for (const pl of m.keyPlaces) {
@@ -170,12 +181,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   if (L.scale) {
   gTt.append(S('polyline', { points: cp.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.32,
     'stroke-width': FS * 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  const lx = cp[2][0] + 0.48, ly = cp[2][1] + 0.5;
+  const [lx, ly] = geo ? [cp[0][0] + 0.55, cp[0][1] - 0.35] : [cp[2][0] + 0.48, cp[2][1] + 0.5];   // rings: by the outer end
   ([[m.tritone.chord, 0, FS, 700, '#111827'], [`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, 1, FS * 0.72, 700, '#c53030'],
     [distText(v7.vl, v7.td12, L), 2, FS * 0.68, 500, '#111827']] as const).forEach(([txt, i, f, w, col]) =>
     txt && gTt.append(S('text', { x: lx, y: ly + FS * (i * 0.95 - 0.2), 'font-size': f, 'font-weight': w, fill: col }, txt)));
   }
 
+  const noteEls: { g: SVGElement; a: number; b: number; used: boolean }[] = [];
   // 5. notes: white circle (or colored), name (degree) per name, VL | TD from the home root
   for (const n of m.notes) {
     const [x, y] = P([n.a, n.b]), on = n.used, g = S('g', { 'pointer-events': 'none', 'data-n': id([n.a, n.b]) });
@@ -204,13 +216,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
-    gNotes.append(g);
+    if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
+    gNotes.append(g); noteEls.push({ g, a: n.a, b: n.b, used: n.used });
   }
 
   // bounds, as in the reference's viewBox
-  const xs = m.notes.map(n => P([n.a, n.b])[0]), ys = m.notes.map(n => P([n.a, n.b])[1]);
-  const minx = Math.min(...xs) - 0.5, miny = Math.min(...ys) - 0.5;
-  const box: [number, number, number, number] = [minx, miny, Math.max(...xs) + 1.9 - minx, Math.max(...ys) + 0.95 - miny];
+  const box = geo ? geo.box : mapBox(m);
 
   // ---- the selected chord
   const defs = svg.querySelector('defs')!;
@@ -222,7 +233,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     litSel = p ? [id(p)] : []; relight();
     if (!p) return;
     const [x, y] = P(p);
-    gSel.append(S('circle', { cx: x, cy: y, r: NR * 1.12, fill: 'none', stroke: '#111827', 'stroke-width': FS * 0.3 }));
+    gSel.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: '#111827', 'stroke-width': FS * 0.3 }));
   }
   function select(sel: Selection | null) {
     gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
@@ -282,7 +293,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
     // each voice: from its note in one chord to its note in the other, labeled in frets; held notes ringed
     const [src, dst] = t.dir === 'in' ? [other, here] : [here, other];
-    const ring = (p: Pt) => { const [x, y] = P(p); gMove.append(S('circle', { cx: x, cy: y, r: NR * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.12 })); };
+    const ring = (p: Pt) => { const [x, y] = P(p); gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.12 })); };
     for (const pc of t.held) for (const p of new Set([at(src, pc), at(dst, pc)])) if (p) ring(p);
     for (const mv of t.moves) {
       const a = at(src, mv.from), b = at(dst, mv.to);
@@ -292,7 +303,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const bend = Math.min(0.22 * Ln, FS * 2.2), nx = uy, ny = -ux;                    // to the left of the direction of travel
       const cx = (x1 + x2) / 2 + nx * bend, cy = (y1 + y2) / 2 + ny * bend;
       const trim = (x: number, y: number, r: number) => { const l = Math.hypot(cx - x, cy - y); return [x + (cx - x) / l * r, y + (cy - y) / l * r]; };
-      const [sx, sy] = trim(x1, y1, NR * 1.2), [ex, ey] = trim(x2, y2, NR * 1.3);
+      const [sx, sy] = trim(x1, y1, nr(a) * 1.2), [ex, ey] = trim(x2, y2, nr(b) * 1.3);
       ring(a);
       gMove.append(S('path', { d: `M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}`, fill: 'none', stroke: MV, 'stroke-width': FS * 0.16, 'stroke-linecap': 'round', 'marker-end': 'url(#arr-mv)' }));
       // the label a third of the way along, nearer the source: the middle often falls on a badge or a chord's name
@@ -334,7 +345,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const [[x1, y1], [x2, y2]] = [P(q[0]), P(p)];
       gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: MV, 'stroke-width': FS * 0.1, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
     }
-    for (const p of q.filter(on)) { const [x, y] = P(p); gMove.append(S('circle', { cx: x, cy: y, r: NR * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.12 })); }
+    for (const p of q.filter(on)) { const [x, y] = P(p); gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.12 })); }
     // its name: inside its first triangle, under the map's own chord name; a chord with no triangle (sus,
     // diminished) at its middle, moved below any note circle it would sit on
     const mean = (ps: Pt[]) => ps.map(P).reduce(([x, y], [u, v]) => [x + u / ps.length, y + v / ps.length], [0, 0]);
@@ -404,5 +415,81 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
         S('text', { x: bx, y: by + NR * 0.15, 'font-size': NR * 0.46, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, n.label));
     }
   }
-  return { box, select, transition, selectNote, chord, blues };
+
+  // ---- the circle of fifths. A note's place on the line of fifths is k = a + 4b: a step right is a fifth,
+  // a step up a major third, which is four fifths in 12-TET. So the top three rows slide into one line
+  // (notes a syntonic comma apart, 81/80, land on one spot: E = 5/4 above C meets E = 81/64 four fifths on),
+  // the line bends into a circle with the tonic held at 12 o'clock, and its two ends meet at the bottom (the
+  // Pythagorean comma: twelve fifths, A♯ against B♭). Then the clean circle fades in, and the rows above and below
+  // grow out of it as two more rings, with the chords between them. Progress runs 0 … 4.
+  const gCircle = layer('circle');
+  gCircle.setAttribute('pointer-events', 'none');
+  const [, , bw] = box, tk = tonicK(m), ringG = ringGeometry(box, tk, 0), { ccx, R } = ringG, top = ringG.ccy - R;
+  const b1 = Math.max(...m.notes.map(n => n.b));
+  const moving = noteEls.filter(e => e.b >= b1 - 2), rest = noteEls.filter(e => e.b < b1 - 2);
+  const offs = moving.map(e => e.a + 4 * e.b - tk), lo = Math.min(...offs), hi = Math.max(...offs);
+  const sl = Math.min((bw - 1.2) / (hi - lo), 1.1), sc = 2 * Math.PI * R / 12, mid = (lo + hi) / 2;
+  const faders = [gTris, gEdges, gKey, gTt, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues];
+  const NC = NR * 0.95;                                     // a note's radius on the circle of fifths
+  const homeN = m.notes.find(n => n.root);
+  if (!geo) gCircle.append(plainCircle(ringG, homeN ? homeN.a + 4 * homeN.b : tk));
+  gCircle.style.opacity = '0'; gCircle.style.display = 'none';
+  let prog = 0, raf = 0;
+  const ease = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const base = new Map<SVGElement, string>(), keep = new Set<number>();
+  function place(p: number) {
+    const u = ease(p), v = ease(p - 1), w = ease(p - 2);
+    svg.classList.toggle('circling', p > 0);
+    if (p > 0 && !base.size) {
+      for (const e of noteEls) base.set(e.g, e.g.style.opacity);
+      // copies of one note that meet on the line: the brightest stays (one the key uses, not dimmed by the boundary), the rest fade as they merge
+      keep.clear();
+      const best = new Map<number, number>();
+      const rank = (e: typeof moving[number]) => +(base.get(e.g) || 1) + (e.used ? 1 : 0);
+      moving.forEach((e, i) => { const j = best.get(offs[i]); if (j === undefined || rank(e) > rank(moving[j])) best.set(offs[i], i); });
+      best.forEach(i => keep.add(i));
+    }
+    for (const g of faders) g.style.opacity = p > 0 ? String(1 - u) : '';
+    for (const e of rest) e.g.style.opacity = p > 0 ? String((+(base.get(e.g) || 1)) * (1 - u)) : base.get(e.g) ?? '';
+    moving.forEach((e, i) => {
+      if (p <= 0) { e.g.removeAttribute('transform'); e.g.style.opacity = base.get(e.g) ?? ''; return; }
+      const [x0, y0] = P([e.a, e.b]), off = offs[i];
+      // the line: centered on the box, the tonic's place where the circle's top will be
+      const lx = ccx + (off - mid) * sl, ly = top;
+      let x = x0 + (lx - x0) * u, y = y0 + (ly - y0) * u;
+      if (v > 0) {
+        // the bend: the line wraps onto a circle of radius R / v through the top point, tangent there; the
+        // spacing grows from the line's to the circle's, and the line's center slides to the tonic
+        const s = sl + (sc - sl) * v, d = (off - mid * (1 - v)) * s, rho = R / v, phi = d / rho;
+        x = ccx + rho * Math.sin(phi); y = top + rho * (1 - Math.cos(phi));
+      }
+      const k = 1 + (NC / NR - 1) * v;
+      e.g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x0} ${-y0})`);
+      e.g.style.opacity = String((+(base.get(e.g) || 1)) * (1 - w) * (keep.has(i) ? 1 : 1 - u));
+    });
+    gCircle.style.display = w > 0 ? '' : 'none'; gCircle.style.opacity = String(w);
+    if (p <= 0) base.clear();
+  }
+  function circle(to: number, animate: boolean, done?: () => void) {
+    cancelAnimationFrame(raf);
+    if (!animate) { prog = to; place(prog); done?.(); return; }
+    const t0 = performance.now(), p0 = prog;
+    const step = (now: number) => {
+      const dt = (now - t0) / 1000;
+      prog = to > p0 ? Math.min(to, p0 + dt) : Math.max(to, p0 - dt * 1.5);   // back faster than forth
+      place(prog);
+      if (prog !== to) raf = requestAnimationFrame(step); else done?.();
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  // the rings, still growing out of the circle of fifths: the plain circle over them, fading as they come
+  if (geo && geo.grow < 1) {
+    root.style.opacity = String(geo.grow);
+    const pc = plainCircle(geo, homeN ? homeN.a + 4 * homeN.b : geo.tk);
+    pc.style.opacity = String(1 - geo.grow);
+    svg.append(pc);
+  }
+
+  return { box, select, transition, selectNote, chord, blues, circle };
 }

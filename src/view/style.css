@@ -386,3 +386,6 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
   .side-open { flex-direction: row; justify-content: center; padding: 10px; }
   .side-open .vlabel { writing-mode: horizontal-tb; }
 }
+
+/* the circle of fifths: a view to look at, not to pick from */
+.map.circling .tri, .map.circling .note circle, .map.circling .badge { pointer-events: none; cursor: default; }
