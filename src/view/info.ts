@@ -219,6 +219,50 @@ export const INFO: Record<string, Entry> = {
     math: 'The lattice is 3ᵃ·5ᵇ; the 7th harmonic needs a third axis, a factor of 7. Above A:\n• 7/4 = 968.8¢, the 7th harmonic\n• 1000¢, the fret (12-TET)\n• 16/9 = 996.1¢, two 4ths up (the G on the key’s row)\n• 9/5 = 1017.6¢, a major 3rd and two minor 3rds up: where the dotted line lands\nEvery grid G is sharp of 7/4, by 27¢ or more. The book’s Chapter 11 lists this among what the grid cannot show.',
     fact: () => 'Bend the 6th (F♯ over A7) up about two thirds of a fret, 69¢, and the beating against the chord stops: that is the Blues Bend, landing on the true 7/4.',
   },
+  keyFundamentals: {
+    title: 'A key’s three fundamentals',
+    lead: 'The major scale grows from three low notes, a 3rd harmonic apart.',
+    musician: 'In C major the three chords that carry most songs, F, C and G (IV, I, V), have roots that are a chain of 3rd harmonics: C is F’s 3rd harmonic (×3, an octave and a fifth up) and G is C’s. So IV is home’s parent and V its child, one step each way along the map’s row of fifths. The blues is built on the same three roots.',
+    math: 'Harmonic 3 is the frequency ×3; folded into one octave it is the perfect fifth 3/2 (702¢). On the map each step → is ×3/2. F, C and G sit at 2/3, 1 and 3/2 of the tonic.',
+    fact: c => {
+      const t = NAMES[c.home[1] ? (c.home[0] + 3) % 12 : c.home[0]];
+      return `In ${t} major: ${spellUp(t, 3, 5)} → ${t} → ${spellUp(t, 4, 7)}. Two of the three are the IV and V of every 12-bar blues in ${t}.`;
+    },
+  },
+  keyTriads: {
+    title: 'Three major chords from three harmonic series',
+    lead: 'Harmonics 4, 5 and 6 of a low note are a major triad.',
+    musician: 'Pluck a low C and the string also sounds C, G, C, E, G… (harmonics 2 to 6). Harmonics 4, 5 and 6 are C E G, the C major chord, which is why a major chord sounds like one rich note. Do it for F, C and G and you have IV, I and V, and between them all seven notes of the scale.',
+    math: 'Harmonic 5, folded into the octave, is the major 3rd 5/4 (386¢), 14¢ under 12-TET’s 400¢; harmonic 3 is the 5th 3/2 (702¢), 2¢ over 700¢. On the map ↗ is ×5/4, so each triad is a ▲: root, the 3rd up-right, the 5th to the right.',
+    fact: c => {
+      const t = NAMES[c.home[1] ? (c.home[0] + 3) % 12 : c.home[0]];
+      return `${spellUp(t, 3, 5)} ${spellUp(t, 5, 9)} ${t}, ${t} ${spellUp(t, 2, 4)} ${spellUp(t, 4, 7)} and ${spellUp(t, 4, 7)} ${spellUp(t, 6, 11)} ${spellUp(t, 1, 2)}: every note of ${t} major, each once (only ${t} and ${spellUp(t, 4, 7)} twice).`;
+    },
+  },
+  keyScale: {
+    title: 'The seven notes in just intonation',
+    lead: 'The scale those chords make, and how far each note is from its fret.',
+    musician: 'Put the seven notes in order and you have the major scale, with its pattern of whole and half steps: W W H W W W H. Tuned by the harmonics, the whole steps come in two sizes and the 3rds, 6ths and 7th sit a little under the frets (by 12 to 16 cents), which is what singers and string players drift toward in a held major chord.',
+    math: 'Ratios to the tonic: 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2. Steps: 9/8 (204¢), 10/9 (182¢), 16/15 (112¢), 9/8, 10/9, 9/8, 16/15. Their product is 2, the octave. 12-TET replaces both whole tones by 200¢ and the half step by 100¢.',
+    fact: () => 'The two whole-tone sizes differ by the syntonic comma, 81/80 (22¢): the reason no fixed tuning gets every chord of a key pure.',
+  },
+  keyChords: {
+    title: 'The chords between',
+    lead: 'The key’s minor chords, the comma in ii, and the tritone.',
+    musician: 'Between the three major chords sit two minor ones that share their edges (vi and iii in a major key). The third minor chord, ii, needs its root a little lower than V’s 5th: the map draws that note twice. And B–D–F (in C) is vii°, whose ends are the scale’s tritone, the restless pair inside V7.',
+    math: 'ii = 10/9 : 4/3 : 5/3 (D F A as 10 : 12 : 15), while V’s D is 9/8; 9/8 ÷ 10/9 = 81/80. With D at 9/8, D–F would be the Pythagorean minor 3rd 32/27 (294¢), not 6/5 (316¢).',
+    fact: c => {
+      const t = NAMES[c.home[1] ? (c.home[0] + 3) % 12 : c.home[0]];
+      return `In ${t} major, ii is ${spellUp(t, 1, 2)}m: on the map its ${spellUp(t, 1, 2)} is up and to the left of ${spellUp(t, 3, 5)}, not the ${spellUp(t, 1, 2)} to the right of ${spellUp(t, 4, 7)}.`;
+    },
+  },
+  keyRelative: {
+    title: 'The relative minor',
+    lead: 'The same seven notes, home on vi.',
+    musician: 'Move home from the major tonic down to its 6th and the same notes make a natural minor key: A minor from C major’s notes. The map is the same; only the star moves. Its 7th is a whole step below home, so minor keys usually raise it (G♯ in A minor) to borrow a real V and V7.',
+    math: 'Natural minor: 1, 9/8, 6/5, 4/3, 3/2, 8/5, 9/5 from its tonic. The relative minor’s tonic is the major’s 5/3; its i, iv, v are the major key’s vi, ii, iii.',
+    fact: c => c.home[1] ? `${c.keyName} uses the notes of ${NAMES[(c.home[0] + 3) % 12]} major.` : `${c.keyName}’s relative minor is ${spellUp(NAMES[c.home[0]], 5, 9)} minor.`,
+  },
   fundamentals: {
     title: 'The three fundamentals',
     lead: 'Each blues chord is one low note’s harmonic series, brought out.',
