@@ -11,6 +11,7 @@ import { MAJOR_FILL, MINOR_FILL, renderMap, type Layers, type MapHandle, type Tr
 import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
+import { renderKeyBasics } from './keyBasics';
 import type { Quality } from './transitions';
 import { renderBlues } from './bluesPanel';
 import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
@@ -23,7 +24,7 @@ type Home = [number, '' | 'm'];
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9 };
 try {
@@ -32,6 +33,7 @@ try {
   if (s.mode === 'blues') settings.mode = 'blues';
   settings.penta = !!s.penta; settings.major = !!s.major;
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
+  if (typeof s.basicsOpen === 'boolean') settings.basicsOpen = s.basicsOpen;   // folded by default; the user's last choice wins
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
   delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
@@ -58,7 +60,8 @@ const rootBtns = H('div', { class: 'roots', role: 'group', 'aria-label': 'Home r
 const keyGrid = H('div', { class: 'keygrid', role: 'group', 'aria-label': 'Home key' });
 const layerBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Layers' });
 const bluesBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Blues' });
-const modeSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'View' });
+const modeSeg = H('div', { class: 'tabs', role: 'tablist', 'aria-label': 'View' });
+const subtitle = H('span', { class: 'tagline' });
 const svg = S('svg', { class: 'map', role: 'img' });
 const lineSlot = H('div', { class: 'line-slot' });
 const zoomBar = H('div', { class: 'zoom' },
@@ -69,14 +72,35 @@ const legend = H('div', { class: 'legend' });
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 /** the left panel: what holds for the whole view (the blues' ideas), while the right one follows the selection */
 const side = H('aside', { class: 'panel side' });
+// the basics panel folds to a strip at the map's left edge: a chevron and its name, written down the strip
+const chevron = (dir: 'left' | 'right') => {
+  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  s.append(S('path', { d: dir === 'left' ? 'M10 3 L5 8 L10 13' : 'M6 3 L11 8 L6 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return s;
+};
+function sideChrome() {
+  const title = side.querySelector('.phead h2')?.textContent ?? 'Basics';
+  const set = (open: boolean) => { settings.basicsOpen = open; save(); draw(); };
+  side.classList.toggle('collapsed', !settings.basicsOpen);
+  side.parentElement!.classList.toggle('side-collapsed', !settings.basicsOpen);
+  if (settings.basicsOpen) {
+    const b = H('button', { type: 'button', class: 'side-fold', 'aria-label': `Collapse ${title}`, title: 'Collapse' }, chevron('left'));
+    b.addEventListener('click', () => set(false));
+    side.querySelector('.phead')?.append(b);
+  } else {
+    const b = H('button', { type: 'button', class: 'side-open', 'aria-label': `Open ${title}`, title: `Open ${title}` }, chevron('right'), H('span', { class: 'vlabel' }, title));
+    b.addEventListener('click', () => set(true));
+    side.replaceChildren(b);
+  }
+}
 const homePick = H('span', { class: 'k' }, 'Home');
 const stage = H('div', { class: 'stage' }, side,
   H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, zoomBar, lineSlot), legend),
   panel);
 
 app.append(
-  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), H('span', {}, 'the key’s neighborhood'))),
-  H('div', { class: 'pick' }, homePick, rootBtns, keyGrid, H('span', { class: 'mode' }, H('span', { class: 'k' }, 'View'), modeSeg)),
+  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, subtitle)),
+  H('div', { class: 'pick' }, homePick, rootBtns, keyGrid),
   stage,
   howTo());
 
@@ -102,9 +126,11 @@ zoomBar.addEventListener('click', e => { const z = (e.target as HTMLElement).dat
 function draw() {
   const isBlues = settings.mode === 'blues';
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
-  side.hidden = !isBlues; side.parentElement!.classList.toggle('three', isBlues);
+  side.hidden = false; side.parentElement!.classList.add('three');   // both views have a basics panel on the left
   requestAnimationFrame(fitPanels);
-  if (isBlues) { drawBlues(); return; }
+  if (isBlues) { drawBlues(); sideChrome(); return; }
+  renderKeyBasics(side, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' });
+  sideChrome();
   const m = model = homeMap(home[0], home[1], 1);   // a minor home is drawn on its relative major's map; one row more below
   svg.setAttribute('aria-label', `Neighborhood map of ${m.name}`);
   handle = renderMap(svg, m, enc(), settings.layers, t => select(t), p => selectNote(p));
@@ -290,7 +316,7 @@ setInfoContext(() => {
 
 // ---------------------------------------------------------------- the view switch
 ([['key', 'Key'], ['blues', 'Blues']] as const).forEach(([v, l]) => {
-  const btn = H('button', { type: 'button', 'data-m': v }, l);
+  const btn = H('button', { type: 'button', role: 'tab', 'data-m': v }, l);
   btn.addEventListener('click', () => {
     settings.mode = v; selected = null; bluesChord = bluesBarIdx = null; save(); syncMode();
     // the blues opens in its own key: A, or the last one picked in this view
@@ -298,7 +324,10 @@ setInfoContext(() => {
   });
   modeSeg.append(btn);
 });
-const syncMode = () => modeSeg.querySelectorAll<HTMLButtonElement>('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.m === settings.mode)));
+const syncMode = () => {
+  modeSeg.querySelectorAll<HTMLButtonElement>('button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.m === settings.mode)));
+  subtitle.textContent = settings.mode === 'blues' ? 'the blues on the map' : 'the key’s neighborhood';
+};
 
 // ---------------------------------------------------------------- the picker
 NAMES.forEach((n, r) => {

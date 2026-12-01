@@ -45,7 +45,7 @@ export function renderPanel(box: HTMLElement, t: Triad | null, row: Row | null, 
   // every move a row shows has the selected chord at its other end
   const ev: PanelEvents = { ...events, preview: p => events.preview(p && t ? { ...p, here: { name: triadName(t), root: t.names[0], quality: t.kind } } : null) };
   if (!t) {
-    box.append(H('p', { class: 'hint' }, 'Click a chord on the map to see how it moves.'));
+    box.append(H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
     return;
   }
   const x = H('button', { type: 'button', class: 'pclose', 'aria-label': 'Close' }, closeIcon());
