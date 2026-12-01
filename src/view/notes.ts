@@ -1,0 +1,152 @@
+// A note on its own: the chords built on it (any key), and what it is in the home key (its degree, its role
+// in Zahid's notes, the key's chords that hold it, the key's own chords on it, what it means when it is off
+// the scale). Pure: no DOM. Chord spellings and the lattice shapes follow the map: the 5-limit lattice,
+// (a, b) = 3ᵃ·5ᵇ, fifths → and major thirds ↗.
+import majorJson from '../../reference/key-story/data/major.json';
+import minorJson from '../../reference/key-story/data/minor.json';
+import { mod, type Pt } from '../core/cd';
+import { pcOf, pretty, spellUp } from './theory';
+import { degreeIn, inKey, numeralOf, type Key, type Quality } from './transitions';
+
+// ---------------------------------------------------------------- chords on a root, common to advanced
+// Each tone: [its name in the formula, letter steps and half steps above the root, its lattice step]. The
+// lattice steps are the just ratios the map uses: 3 = 5/4 (0, 1), ♭3 = 6/5 (1, −1), 5 = 3/2 (1, 0),
+// ♭7 = 9/5 (2, −1), 7 = 15/8 (1, 1), 2 / 9 = 9/8 (2, 0), 4 = 4/3 (−1, 0), 6 / 13 = 5/3 (−1, 1),
+// ♭5 = 36/25 (2, −2), 𝄫7 = 216/125 (3, −3) (minor 3rds stacked), ♯5 = 25/16 (0, 2), ♭9 = 16/15 (−1, −1).
+type Tone = [string, number, number, Pt];
+const T: Record<string, Tone> = {
+  '1': ['1', 0, 0, [0, 0]], '3': ['3', 2, 4, [0, 1]], '♭3': ['♭3', 2, 3, [1, -1]], '5': ['5', 4, 7, [1, 0]],
+  '♭5': ['♭5', 4, 6, [2, -2]], '♯5': ['♯5', 4, 8, [0, 2]], '♭7': ['♭7', 6, 10, [2, -1]], '7': ['7', 6, 11, [1, 1]],
+  '𝄫7': ['𝄫7', 6, 9, [3, -3]], '4': ['4', 3, 5, [-1, 0]], '2': ['2', 1, 2, [2, 0]], '6': ['6', 5, 9, [-1, 1]],
+  '9': ['9', 1, 2, [2, 0]], '♭9': ['♭9', 1, 1, [-1, -1]], '13': ['13', 5, 9, [-1, 1]],
+};
+export interface ChordType { sym: string; name: string; group: string; tones: Tone[]; use: string }
+const ct = (sym: string, name: string, group: string, f: string, use: string): ChordType =>
+  ({ sym, name, group, tones: f.split(' ').map(k => T[k]), use });
+export const CHORD_TYPES: ChordType[] = [
+  ct('', 'major', 'Triads', '1 3 5', 'Bright and stable: home in a major key, and the I, IV and V of every song.'),
+  ct('m', 'minor', 'Triads', '1 ♭3 5', 'The darker twin: home in a minor key, and ii, iii, vi in a major one.'),
+  ct('7', 'dominant 7th', 'Sevenths', '1 3 5 ♭7', 'Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.'),
+  ct('maj7', 'major 7th', 'Sevenths', '1 3 5 7', 'Soft and open: I and IV in jazz, ballads and bossa nova.'),
+  ct('m7', 'minor 7th', 'Sevenths', '1 ♭3 5 ♭7', 'Mellow: ii in ii–V–I, and the funk and soul vamp.'),
+  ct('sus4', 'suspended 4th', 'Sus, 6 and add9', '1 4 5', 'No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).'),
+  ct('sus2', 'suspended 2nd', 'Sus, 6 and add9', '1 2 5', 'No 3rd, open and airy: rock and pop guitar.'),
+  ct('6', 'major 6th', 'Sus, 6 and add9', '1 3 5 6', 'A sweet tonic: swing endings and old pop.'),
+  ct('m6', 'minor 6th', 'Sus, 6 and add9', '1 ♭3 5 6', 'Minor with the Dorian 6: the jazz minor tonic, film noir.'),
+  ct('add9', 'added 9th', 'Sus, 6 and add9', '1 3 5 9', 'Major with a 9 and no 7th: shimmering pop and worship guitar.'),
+  ct('°', 'diminished', 'Diminished and augmented', '1 ♭3 ♭5', 'Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.'),
+  ct('ø7', 'half-diminished 7th (m7♭5)', 'Diminished and augmented', '1 ♭3 ♭5 ♭7', 'ii of a minor key: the minor ii–V–i starts here.'),
+  ct('°7', 'diminished 7th', 'Diminished and augmented', '1 ♭3 ♭5 𝄫7', 'Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.'),
+  ct('+', 'augmented', 'Diminished and augmented', '1 3 ♯5', 'Two major 3rds: the ♯5 pushes up, a step toward the next chord.'),
+  ct('9', 'dominant 9th', 'Extended', '1 3 5 ♭7 9', 'A dominant 7th with a 9 on top: funk, soul, blues.'),
+  ct('maj9', 'major 9th', 'Extended', '1 3 5 7 9', 'Lush: a jazz and neo-soul tonic.'),
+  ct('m9', 'minor 9th', 'Extended', '1 ♭3 5 ♭7 9', 'Smooth: jazz and R&B minor.'),
+  ct('7♭9', 'dominant 7th ♭9', 'Extended', '1 3 5 ♭7 ♭9', 'The tense dominant of minor keys: its top four notes are a diminished 7th.'),
+  ct('13', 'dominant 13th', 'Extended', '1 3 5 ♭7 9 13', 'The big band and jazz dominant (the 11 left out).'),
+];
+/** a chord type on a root: its name, notes (spelled from the root) and the formula */
+export function chordOn(root: string, c: ChordType) {
+  return { name: root + c.sym, notes: c.tones.map(([, s, f]) => pretty(spellUp(root, s, f))), formula: c.tones.map(t => t[0]), shape: c.tones.map(t => t[3]) };
+}
+
+// ---------------------------------------------------------------- the note in the key
+interface MajorNote { deg: string; pc: number; ratio: [number, number]; family: string; role: string; pedigree: string; fifthsFromTonic: number }
+interface MinorNote { deg: string; pc: number; ratio: [number, number]; caste: string; owner: string; pedigree: string }
+const MAJ = (majorJson as unknown as { notes: MajorNote[] }).notes, MIN = (minorJson as unknown as { notes: MinorNote[] }).notes;
+// The notes' lines are written for C major and A minor and name notes ("asserts F as its own root"). Until
+// they are restated by degree (ERRATA R5), each note name is replaced by its degree in that key (F → 4),
+// which holds in every key. A capital A starting a sentence in the minor lines is an article, not a note.
+const NOTE_NAME = /(^|[\s(·—→,;])([A-G][♯♭]?)(?=$|[\s)·—→,:;'’])/g;
+const byDegree = (s: string | undefined, kind: '' | 'm') => s?.replace(NOTE_NAME, (all, pre: string, nm: string, at: number) =>
+  kind === 'm' && nm === 'A' && at === 0 && /^A [a-z]/.test(s) ? all : pre + degreeIn({ tonic: kind ? 'A' : 'C', kind }, nm));
+const cents = ([n, d]: [number, number]) => Math.round(1200 * Math.log2(n / d));
+
+/** what a note off the scale usually means, by half steps above the tonic: standard teaching */
+const OFF: Record<'' | 'm', Record<number, string>> = {
+  '': {
+    1: '♭2 (or ♯1): the Neapolitan’s root and the Phrygian color; as ♯1 it leads up to 2, the 3rd of V7/ii.',
+    3: '♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, iv, ♭III).',
+    6: '♯4 (or ♭5): the Lydian 4th, and the leading tone of V, the 3rd of V7/V; as ♭5, the blues’ passing note.',
+    8: '♭6 (or ♯5): borrowed from the parallel minor (iv, ♭VI); as ♯5 it leads up to 6, the 3rd of V7/vi.',
+    10: '♭7: the Mixolydian 7th and the blues’ ♭7; the root of the backdoor ♭VII, and the 7th of I7 (V7/IV).',
+  },
+  m: {
+    1: '♭2: the Neapolitan’s root (♭II) and the Phrygian color.',
+    4: 'The major 3rd: the Picardy third, and the parallel major’s 3rd.',
+    6: '♭5 (or ♯4): the blue note; as ♯4 it leads up to 5, the 3rd of V7/V.',
+    9: 'The raised 6th of melodic minor and Dorian: it makes iv major (IV).',
+    11: 'The raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home.',
+  },
+};
+/** a minor key's notes: the data names each note's caste (rest, homeward, away); its lines name notes,
+ *  so these say the same by degree: standard teaching */
+const MINOR_ROLE: Record<number, string> = {
+  0: 'home, in i and iv',
+  2: 'a step above home: falls to 1 or rises to ♭3',
+  3: 'the note that makes the key minor, a minor 3rd above home',
+  5: 'the root of iv: leans down to ♭3',
+  7: 'the 5th, in i and v (and V)',
+  8: 'the minor key’s sigh: leans down to 5 (in iv and VI)',
+  10: 'a whole step below home, so it does not call you home (the missing doorbell)',
+};
+/** the key's chords, most common first, as [half steps of the root above the tonic, quality] */
+const COMMON: Record<'' | 'm', [number, Quality][]> = {
+  '': [[0, ''], [5, ''], [7, ''], [7, '7'], [9, 'm'], [2, 'm'], [4, 'm'], [11, '°']],
+  m: [[0, 'm'], [5, 'm'], [7, ''], [7, '7'], [8, ''], [3, ''], [10, ''], [7, 'm'], [2, '°']],
+};
+const ROLE = ['root', '3rd', '5th', '7th'];
+const SHAPE7: Record<string, [number, number][]> = {
+  '': [[2, 4], [4, 7]], m: [[2, 3], [4, 7]], '7': [[2, 4], [4, 7], [6, 10]], '°': [[2, 3], [4, 6]],
+};
+const notesOf = (root: string, q: string) => [root, ...SHAPE7[q].map(([s, f]) => spellUp(root, s, f))];
+
+export interface NoteInKey {
+  degree: string; onScale: boolean; off?: string;
+  role?: string; family?: string; ratio?: [number, number]; cents?: number; pedigree?: string;
+  /** the key's chords that hold the note, most common first, and its part in each */
+  inChords: { chord: string; numeral: string; root: string; quality: Quality; part: string }[];
+  /** the key's own chords on the note (on the scale only): triad and 7th */
+  onIt: { chord: string; numeral: string; root: string; quality: Quality | 'maj7' | 'm7' | 'ø7' }[];
+  facts: string[];
+}
+export function noteInKey(key: Key, note: string): NoteInKey {
+  const s = mod(pcOf(note) - pcOf(key.tonic), 12), degree = degreeIn(key, note);
+  const onScale = inKey(key, [note], true);
+  const out: NoteInKey = { degree, onScale, inChords: [], onIt: [], facts: [] };
+  if (!onScale) out.off = OFF[key.kind][s];
+  // the notes' data, by half steps above the tonic (written for C major and A minor)
+  if (key.kind === '') {
+    const d = MAJ.find(n => n.pc === s);
+    if (d) Object.assign(out, { role: byDegree(d.role, ''), family: d.family, ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, '') });
+  } else {
+    const d = MIN.find(n => mod(n.pc - 9, 12) === s);
+    if (d) Object.assign(out, { role: `${d.caste}: ${MINOR_ROLE[s]}`, ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, 'm') });
+  }
+  // the key's chords that hold it
+  for (const [h, q] of COMMON[key.kind]) {
+    const root = spellUp(key.tonic, [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6][h], h);
+    const ns = notesOf(root, q), i = ns.findIndex(n => pcOf(n) === pcOf(note));
+    if (i >= 0) out.inChords.push({ chord: root + q, numeral: numeralOf(key, root, q), root, quality: q, part: ROLE[i] });
+  }
+  // the key's own chords on it: stack the scale's 3rds (natural minor; V and V7 on 5 in minor too)
+  if (onScale) {
+    const scale = key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11], d = scale.indexOf(s);
+    const up = (k: number) => mod(scale[(d + k) % 7] - s, 12), [t3, t5, t7] = [up(2), up(4), up(6)];
+    const q: Quality = t3 === 4 ? '' : t5 === 6 ? '°' : 'm';
+    const q7 = q === '' ? (t7 === 11 ? 'maj7' : '7') : q === 'm' ? 'm7' : 'ø7';
+    const tri = numeralOf(key, note, q);
+    out.onIt.push({ chord: note + q, numeral: tri, root: note, quality: q },
+      { chord: note + q7, numeral: tri.replace(/°$/, 'ø') + (q7 === 'maj7' ? 'maj7' : '7'), root: note, quality: q7 });
+    if (key.kind === 'm' && s === 7) out.onIt.push({ chord: note + '7', numeral: 'V7', root: note, quality: '7' });
+  }
+  // facts
+  const name = pretty(note);
+  if (s === 0) out.facts.push(`Home: every chord of the key is heard against ${name}.`);
+  const tt = key.kind ? [2, 8] : [11, 5];
+  if (tt.includes(s)) out.facts.push(`One end of the scale’s tritone (${key.kind ? '2–♭6' : '7–4'}): the restless interval that pulls V7 home.`);
+  if (!key.kind && s === 11) out.facts.push(`The leading tone: a half step below home, it rises to it.`);
+  if (key.kind && s === 10) out.facts.push(`Natural minor’s ♭7 is a whole step below home, so it does not pull there; raised a half step it becomes the leading tone.`);
+  if (out.pedigree && out.pedigree !== 'the root') out.facts.push(`Its family tree: ${out.pedigree}.`);
+  if (out.ratio) out.facts.push(`In just intonation it sits ${out.ratio[0]}/${out.ratio[1]} above the tonic, ${out.cents}¢ (12-TET: ${s * 100}¢).`);
+  return out;
+}

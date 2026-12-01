@@ -15,7 +15,7 @@ IDs are stable: errata E1, E2, …; requests R1, R2, …. New errata continue fr
 |---|---|---|---|---|
 | 1 | E1–E15 | 2026-11-30 | 2026-11-30, all fixed (check.mjs 132 → 160) | 2026-11-30: every fix checked in the diff; 160/160 on our core; workarounds for E1–E4 removed |
 | 2 | E16–E18, R1–R2 | 2026-11-30 | 2026-11-30, all fixed or done (check.mjs 160 → 657); new data/transitions.json (104 moves); review: ♯vii for the L of V in minor, iii → IV added, two terms renamed | 2026-11-30: every line checked by hand; 657/657 on our core; the app now takes every move's line, the roles and Newton's ranks from the data; tests check the app's moves and the notes' match both ways |
-| 3 | R3–R4 | 2026-11-30 | | |
+| 3 | R3–R5 | 2026-11-30 | | |
 
 ---
 
@@ -229,3 +229,8 @@ The ranking as the app shows it now (P = parallel, R = relative, L = leading-ton
 - What is asked: the app now ranks the plain dominant triad into the tonic, second after V7: G → C in C major, E → Am in A minor (and into the tonic in the other mode: E → A in A minor, G → Cm in C major). Zahid pointed out it was missing; it is the everyday cadence of folk and pop. Please (1) confirm or change its rank, and (2) write a line for each, in the notes' voice, e.g. how it differs from V7 (the leading tone still rises, but there is no tritone).
 - Format: `transitions.json`, `kind: "in"`, `from: "V"`, `to: "I"` (major) and `to: "i"` (minor); `rank` only if you change the order.
 - What the app does meanwhile: shows both moves with the term "Authentic cadence (V, no 7th)" and its own explanation, no quoted line (`src/view/transitions.ts`, the ':I', 'm:i' and other-mode tonic rules). The sync test lists these two as pending.
+
+### R5 · The notes' lines for each scale note, by degree  (status: open)
+- What is asked: the key view now has a panel for a clicked note. It quotes `major.json` `notes[].role` and `notes[].pedigree`, and `minor.json` `notes[].pedigree`, but these name notes of C major and A minor ("asserts F as its own root", "A's 3rd harmonic"), so they hold only in those keys. Please (1) restate `role` and `pedigree` by degree and role (as R1 did for the chords), and (2) give the minor notes a `role` line like the major ones (today only `caste`).
+- Format: new fields `roleByDegree` and `pedigreeByDegree` on each note in both files (keep the originals); `roleByDegree` for minor notes too.
+- What the app does meanwhile: replaces each note name with its degree in C major or A minor (F → 4, so "asserts 4 as its own root") (`src/view/notes.ts`, `byDegree`), and writes its own minor-key role lines by degree (`MINOR_ROLE`).
