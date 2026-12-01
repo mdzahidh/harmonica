@@ -1,0 +1,256 @@
+// Music theory for the chord panel: spelling by letter and interval, the three one-step moves
+// (neo-Riemannian P, R, L) as reflections on the lattice, the dominant seventh that resolves to a
+// chord and its tritone substitute, the keys that contain a triad, and a chord's function in a key.
+// Pure: no DOM. Spellings follow standard practice: an interval is a letter step plus a size in frets.
+import { NAMES, fret, mod, spell, tri, type Pt, type TriKind } from '../core/cd';
+
+const LETTERS = 'CDEFGAB', LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
+const ACC: Record<number, string> = { [-2]: '𝄫', [-1]: '♭', 0: '', 1: '♯', 2: '𝄪' };
+
+export const pcOf = (n: string) => {
+  const acc = [...n.slice(1)].reduce((s, c) => s + (c === '♯' ? 1 : c === '♭' ? -1 : c === '𝄪' ? 2 : c === '𝄫' ? -2 : 0), 0);
+  return mod(LETTER_PC[LETTERS.indexOf(n[0])] + acc, 12);
+};
+/** the note `steps` letters and `semis` frets above n, spelled by letter (C + (4, 7) = G, C + (1, 1) = D♭) */
+export function spellUp(n: string, steps: number, semis: number) {
+  const li = mod(LETTERS.indexOf(n[0]) + steps, 7), acc = mod(pcOf(n) + semis - LETTER_PC[li] + 6, 12) - 6;
+  return LETTERS[li] + (ACC[acc] ?? (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)));
+}
+/** core spellings use repeated ♯/♭; show doubles with their proper signs */
+export const pretty = (n: string) => n.replace('♯♯', '𝄪').replace('♭♭', '𝄫');
+
+// ---------------------------------------------------------------- a triangle and its parts
+export interface Triad { kind: '' | 'm'; place: [TriKind, number, number]; root: Pt; third: Pt; fifth: Pt; names: [string, string, string] }
+export function triadAt(k: TriKind, a: number, b: number): Triad {
+  // tri() lists root, 3rd, 5th in that order: up (a,b) (a,b+1) (a+1,b) · dn (a,b+1) (a+1,b) (a+1,b+1)
+  const [root, third, fifth] = tri(k, a, b);
+  const nm = [root, third, fifth].map(x => pretty(spell(...x))) as [string, string, string];
+  return { kind: k === 'up' ? '' : 'm', place: [k, a, b], root, third, fifth, names: nm };
+}
+export const triadName = (t: Triad) => t.names[0] + t.kind;
+export const qualityName = (t: Triad) => `${t.names[0]} ${t.kind ? 'minor' : 'major'}`;
+
+// ---------------------------------------------------------------- P, R, L
+export type MoveKey = 'P' | 'R' | 'L';
+export interface Move {
+  key: MoveKey; name: string;
+  edge: [Pt, Pt]; keeps: [string, string];
+  from: string; to: string; frets: number;      // the one voice that moves, signed frets
+  target: Triad;
+}
+const MOVE_NAME: Record<MoveKey, [string, string]> = {          // [from a major chord, from a minor chord]
+  P: ['Parallel minor', 'Parallel major'],
+  R: ['Relative minor', 'Relative major'],
+  L: ['Leading-tone exchange', 'Leading-tone exchange'],
+};
+/** reflect the triangle across one edge: the new note is e1 + e2 − (the note left behind) */
+export function moves(t: Triad): Move[] {
+  // P keeps the perfect fifth. R keeps the major third shared by a chord and its relative (C–E in C
+  // and Am); L keeps the minor third shared across the leading-tone exchange (E–G in C and Em).
+  // In a major triad the major third is root–3rd; in a minor triad it is ♭3rd–5th, so R and L swap edges.
+  const [maj3, min3]: [Pt, Pt][] = t.kind ? [[t.third, t.fifth], [t.root, t.third]] : [[t.root, t.third], [t.third, t.fifth]];
+  const other = (e: [Pt, Pt]) => [t.root, t.third, t.fifth].find(p => p !== e[0] && p !== e[1])!;
+  const spec: [MoveKey, Pt, Pt, Pt][] = [
+    ['P', t.root, t.fifth, t.third],
+    ['R', ...maj3, other(maj3)],
+    ['L', ...min3, other(min3)],
+  ];
+  return spec.map(([key, e1, e2, v]) => {
+    const w: Pt = [e1[0] + e2[0] - v[0], e1[1] + e2[1] - v[1]];
+    const pts = [e1, e2, w], a = Math.min(...pts.map(p => p[0])), b = Math.min(...pts.map(p => p[1]));
+    const target = triadAt(t.kind ? 'up' : 'dn', a, b);
+    return { key, name: MOVE_NAME[key][t.kind ? 1 : 0], edge: [e1, e2], keeps: [pretty(spell(...e1)), pretty(spell(...e2))],
+      from: pretty(spell(...v)), to: pretty(spell(...w)), frets: mod(fret(w) - fret(v) + 6, 12) - 6, target };
+  });
+}
+export const stepWords = (f: number) =>
+  `${f > 0 ? 'up' : 'down'} a ${['', 'half step', 'whole step', 'minor 3rd', 'major 3rd'][Math.abs(f)] ?? `${Math.abs(f)} frets`}`;
+
+/** chord symbols around a cycle of moves, e.g. P,L from C: C Cm A♭ A♭m E Em */
+export function cycle(root: number, kind: '' | 'm', seq: MoveKey[]) {
+  const step = (r: number, k: '' | 'm', m: MoveKey): [number, '' | 'm'] =>
+    m === 'P' ? [r, k ? '' : 'm'] : m === 'R' ? (k ? [mod(r + 3, 12), ''] : [mod(r + 9, 12), 'm']) : (k ? [mod(r + 8, 12), ''] : [mod(r + 4, 12), 'm']);
+  const out: string[] = [];
+  let r = root, k = kind;
+  for (let i = 0; i < 12; i++) {
+    out.push(NAMES[r] + k);
+    [r, k] = step(r, k, seq[i % seq.length]);
+    if (r === root && k === kind) break;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- what resolves to it
+export interface Dominant {
+  v7: string; notes: string[]; tritone: [string, string];
+  resolves: [string, string, number][];          // the tritone: [from, to, signed frets]
+  voices: { role: string; from: string; to: string; frets: number; job: string }[];   // all four, as in the book's table
+  sub: string; subNotes: string[];
+}
+/** V7 of a triad (root R): R+P5 with its M3 (the leading tone) and m7 (4̂); the tritone 7̂–4̂ resolves by step */
+export function dominantOf(t: Triad): Dominant {
+  const R = t.names[0], V = spellUp(R, 4, 7), lt = spellUp(R, 6, 11), four = spellUp(R, 3, 5);
+  const sub = spellUp(R, 1, 1), two = spellUp(R, 1, 2), third = t.names[1], minor = !!t.kind;
+  return {
+    v7: V + '7', notes: [V, lt, two, four], tritone: [lt, four],
+    resolves: [[lt, R, 1], [four, third, minor ? -2 : -1]],
+    voices: [
+      { role: 'root', from: V, to: V, frets: 0, job: 'held: it is the target’s 5th' },
+      { role: '3rd', from: lt, to: R, frets: 1, job: 'leading tone, onto the root' },
+      { role: '5th', from: two, to: third, frets: minor ? 1 : 2, job: 'onto the 3rd, from below' },
+      { role: '7th', from: four, to: third, frets: minor ? -2 : -1, job: 'onto the 3rd, from above' },
+    ],
+    sub: sub + '7', subNotes: [sub, four, spellUp(R, 5, 8), spellUp(R, 0, 11)],
+  };
+}
+
+// ---------------------------------------------------------------- keys that contain it
+const MAJOR_KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'F', 'B♭', 'E♭', 'A♭', 'D♭', 'G♭', 'C♭'];
+const MINOR_KEYS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯', 'D', 'G', 'C', 'F', 'B♭', 'E♭', 'A♭'];
+/** a key as written on sheet music: a theoretical key (G♯ major) becomes its enharmonic twin (A♭ major) */
+const practical = (n: string, list: string[]) => list.includes(n) ? n
+  : list.filter(k => pcOf(k) === pcOf(n)).sort((x, y) => x.length - y.length)[0];
+/** the major and natural-minor keys whose chords include this triad, with its numeral in each */
+export function keysOf(t: Triad) {
+  const R = t.names[0];
+  const maj: [number, number, string][] = t.kind ? [[6, 10, 'ii'], [5, 8, 'iii'], [2, 3, 'vi']] : [[0, 0, 'I'], [4, 7, 'IV'], [3, 5, 'V']];
+  const min: [number, number, string][] = t.kind ? [[0, 0, 'i'], [4, 7, 'iv'], [3, 5, 'v']] : [[5, 9, 'III'], [2, 4, 'VI'], [1, 2, 'VII']];
+  const fmt = (list: string[], rows: [number, number, string][]) => rows.map(([s, f, rn]) => ({ key: practical(spellUp(R, s, f), list), numeral: rn }));
+  return { major: fmt(MAJOR_KEYS, maj), minor: fmt(MINOR_KEYS, min) };
+}
+
+// ---------------------------------------------------------------- function in the home key
+const FUNCTION: Record<string, string> = {
+  I: 'tonic', vi: 'tonic', iii: 'tonic', IV: 'subdominant', ii: 'subdominant', V: 'dominant', 'vii°': 'dominant',
+  i: 'tonic', III: 'tonic', iv: 'subdominant', VI: 'subdominant', 'ii°': 'subdominant', v: 'dominant', VII: 'subtonic',
+};
+export const functionOf = (numeral: string) => FUNCTION[numeral] ?? '';
+
+// ---------------------------------------------------------------- the blues (the book's Chapter 10)
+// Three fundamentals, I IV V, one step each way along the fifths row. Each chord is harmonics 4–7 of
+// its root (a dominant 7th). The lead is one fixed scale; over each chord a note either fits (it is a
+// low harmonic of that root: 1, 3, 5, 7 or 9) or rubs (X). Fit is judged in 12-TET pitch classes.
+export type BluesDegree = '1' | '2' | '♭3' | '3' | '4' | '♭5' | '5' | '6' | '♭7';
+const DEG: Record<BluesDegree, [number, number]> = {        // [letter steps, frets] above the root
+  '1': [0, 0], '2': [1, 2], '♭3': [2, 3], '3': [2, 4], '4': [3, 5], '♭5': [4, 6], '5': [4, 7], '6': [5, 9], '♭7': [6, 10],
+};
+export const BLUES_SCALE: BluesDegree[] = ['1', '♭3', '4', '♭5', '5', '♭7'];
+export const COMPOSITE_EXTRA: BluesDegree[] = ['2', '3', '6'];      // the major pentatonic's own notes
+/** harmonic number of a pitch class `frets` above a fundamental: 1 3 5 7 9, else null (X) */
+const HARMONIC: Record<number, number> = { 0: 1, 7: 3, 4: 5, 10: 7, 2: 9 };
+export const harmonicOf = (frets: number) => HARMONIC[mod(frets, 12)] ?? null;
+
+export interface BluesChord { numeral: 'I7' | 'IV7' | 'V7'; root: string; name: string; tones: string[]; step: number }
+export interface BluesNote { degree: BluesDegree; name: string; pc: number }
+export interface Bend { from: BluesNote; to: string; toPc: number; frets: number; harmonic: number; star: boolean }
+
+export function blues(root: string) {
+  const chords: BluesChord[] = ([['I7', 0, 0, 0], ['IV7', 3, 5, -1], ['V7', 4, 7, 1]] as const).map(([numeral, s, f, step]) => {
+    const r = spellUp(root, s, f);
+    return { numeral, root: r, name: r + '7', tones: [r, spellUp(r, 2, 4), spellUp(r, 4, 7), spellUp(r, 6, 10)], step };
+  });
+  const note = (d: BluesDegree): BluesNote => { const [s, f] = DEG[d]; const n = spellUp(root, s, f); return { degree: d, name: n, pc: pcOf(n) }; };
+  return { chords, note, form: [0, 0, 0, 0, 1, 1, 0, 0, 2, 1, 0, 2].map(i => chords[i]) };
+}
+/** fit of a lead note over a chord: its harmonic number in the chord root's series, or null (X) */
+export const fitOver = (n: BluesNote, c: BluesChord) => harmonicOf(n.pc - pcOf(c.root));
+/** the book's rule: a bend starts on a note that fits badly (X) and glides up a half or whole step to
+ *  one that fits; plus ♭7 → 1 over I7, the strongest arrival. The ♭5 is a passing note, not bent here. */
+/** each harmonic spelled from the chord root: 1 = root, 3 = 5th, 5 = 3rd, 7 = ♭7th, 9 = 9th */
+const H_SPELL: Record<number, [number, number]> = { 1: [0, 0], 3: [4, 7], 5: [2, 4], 7: [6, 10], 9: [1, 2] };
+export function bendsOver(c: BluesChord, notes: BluesNote[]): Bend[] {
+  const out: Bend[] = [];
+  for (const n of notes) {
+    if (n.degree === '♭5') continue;
+    const h = fitOver(n, c);
+    for (const up of [1, 2]) {
+      const hp = harmonicOf(n.pc + up - pcOf(c.root));
+      if (hp === null) continue;
+      if (h === null || (c.numeral === 'I7' && n.degree === '♭7' && hp === 1))
+        out.push({ from: n, to: spellUp(c.root, ...H_SPELL[hp]), toPc: mod(n.pc + up, 12), frets: up, harmonic: hp,
+          star: (c.numeral === 'I7' && ['♭3', '4', '♭7'].includes(n.degree)) || (c.numeral === 'V7' && n.degree === '♭7') });
+      break;
+    }
+  }
+  return out;
+}
+
+/** intervals from a root against its major scale, the guitarist's numbers, one per fret: 1 ♭2 2 ♭3 … 7 */
+export const INTERVALS = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7'] as const;
+const STEPS = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+export type Interval = typeof INTERVALS[number];
+/** the note k frets above a root, spelled as that interval (♭3 above A is C, 3 is C♯) */
+export const intervalNote = (root: string, k: number) => spellUp(root, STEPS[mod(k, 12)], mod(k, 12));
+const fretOf = (i: Interval) => INTERVALS.indexOf(i);
+
+/** a move players use over one chord, ranked by how common or important it is. Full bends and slides
+ *  aim at the fret (the band's chord is on the frets, and nobody bends to fix 14¢); only the blue third
+ *  and the low 7/4 stop between frets. Ranking: the book's Chapter 10 "In practice" and the consensus
+ *  of blues guitar lessons (see the conversation's sources); there is no corpus count behind it. */
+export interface PracticeMove {
+  rank: number;
+  kind: 'bend' | 'curl' | 'slide' | 'hold';
+  from: string; to: string; fromI: Interval; toI: Interval; fromPc: number;
+  /** frets from start to target: negative for a slide down */
+  frets: number;
+  /** notes passed on the way (a chromatic slide) */
+  via: { name: string; i: Interval }[];
+  /** the target's harmonic number over the chord, or null when it rubs */
+  harmonic: number | null;
+  stop: { cents: number; label: string } | null;
+  /** the start is outside the blues scale (borrowed or chromatic) */
+  outside: boolean;
+  /** the same move counted from the chord's root (over IV7 and V7, where it differs from the key's count) */
+  chordI: { from: Interval; to: Interval; via: Interval[] } | null;
+  reason: Reason;
+  why: string;
+}
+/** the one main reason a move exists: one of the three blue areas between the frets, or the plain
+ *  pull of a note that rubs onto a chord tone (resolve), or the reverse (tension) */
+export const REASONS = ['blue 3rd', 'blue 5th', '7th harmonic', 'resolve', 'tension'] as const;
+export type Reason = typeof REASONS[number];
+type Spec = [kind: PracticeMove['kind'], from: Interval, to: Interval, reason: Reason, why: string, opt?: { stop?: 'blue3' | 'low7'; via?: Interval[]; down?: boolean }];
+// {c} = the chord's name
+const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
+  I7: [
+    ['curl', '♭3', '3', 'blue 3rd', 'Curl a quarter tone and hold, or bend, slide or hammer all the way into {c}’s 3rd. The most recommended blues move: the 3rd is what makes the I a dominant 7th', { stop: 'blue3' }],
+    ['bend', '4', '5', 'resolve', 'From a note that rubs onto {c}’s 5th, gliding across the blue 5th; played everywhere'],
+    ['bend', '♭7', '1', 'resolve', 'Lands on the root, the strongest arrival'],
+    ['slide', '4', '5', 'blue 5th', 'The blues scale’s signature chromatic run, stepping on the ♭5; also played back down', { via: ['♭5'] }],
+    ['slide', '♭7', '1', 'resolve', 'A position shift: slide up the string into the next box and land on the root'],
+    ['bend', '6', '♭7', '7th harmonic', 'Borrowed from the major pentatonic, B.B. King style; usually to about the fret, a little short for the true 7/4', { stop: 'low7' }],
+    ['bend', '2', '3', 'blue 3rd', 'B.B. King’s box: a whole-step bend from the 9th to {c}’s 3rd, crossing the blue 3rd; the 2 is borrowed from the major pentatonic'],
+    ['bend', '♭3', '4', 'tension', 'An overbend (Albert King) onto a note that rubs, released back down; wider overbends too'],
+  ],
+  IV7: [
+    ['bend', '♭7', '1', 'resolve', 'Lands on {c}’s 5th, so it still resolves'],
+    ['hold', '♭3', '♭3', '7th harmonic', '{c}’s own ♭7: 31¢ sharp of its 7th harmonic at the fret, close enough, and what the band plays. Land on it and leave it; don’t carry over the curl from the I'],
+    ['bend', '4', '5', 'resolve', 'Lands on {c}’s 9th: fine, but softer'],
+    ['slide', '♭6', '6', 'blue 3rd', '{c}’s own blue-third move, slid all the way: it says the chord changed. The start is in neither of the key’s pentatonics: a grace note, slid off at once, not held'],
+    ['bend', '2', '♭3', '7th harmonic', 'The Blues Bend moved to the IV: {c}’s 6th up toward its 7th harmonic, usually to about the fret', { stop: 'low7' }],
+  ],
+  V7: [
+    ['bend', '♭7', '7', 'blue 3rd', 'Lands on {c}’s 3rd: the ♭3 curl of the I, moved to the V'],
+    ['bend', '4', '5', 'resolve', 'Lands on {c}’s root'],
+    ['bend', '♭3', '4', 'resolve', 'Lands on {c}’s ♭7'],
+    ['slide', '♭6', '5', 'resolve', 'Slide into {c}’s root from a half step above (or below, ♭5 → 5): the turnaround cliché of bar 12', { down: true }],
+    ['bend', '♭7', '1', 'tension', 'Lands on a note that rubs over {c}, mostly in turnarounds'],
+  ],
+};
+const BLUES_SET = new Set<string>(['1', '♭3', '4', '♭5', '5', '♭7']);
+
+export function practiceMoves(root: string, c: BluesChord): PracticeMove[] {
+  const r = pcOf(root), d = mod(pcOf(c.root) - r, 12);
+  return PRACTICE[c.numeral].map(([kind, fi, ti, reason, why, opt = {}], k) => {
+    const f = fretOf(fi), t = fretOf(ti), fromPc = mod(r + f, 12);
+    const frets = opt.down ? -mod(f - t, 12) : mod(t - f, 12);
+    const h = harmonicOf(r + t - pcOf(c.root));
+    const low7 = mod(mod(pcOf(c.root) - fromPc, 12) * 100 + mod(1200 * Math.log2(7), 1200), 1200);
+    return { rank: k + 1, kind, from: intervalNote(root, f), to: intervalNote(root, t), fromI: fi, toI: ti, fromPc, frets,
+      via: (opt.via ?? []).map(i => ({ name: intervalNote(root, fretOf(i)), i })), harmonic: h,
+      stop: opt.stop === 'blue3' ? { cents: 50, label: 'blue 3rd' } : opt.stop === 'low7' ? { cents: low7, label: '7/4' } : null,
+      outside: !BLUES_SET.has(fi),
+      chordI: c.numeral === 'I7' ? null : { from: INTERVALS[mod(f - d, 12)], to: INTERVALS[mod(t - d, 12)], via: (opt.via ?? []).map(i => INTERVALS[mod(fretOf(i) - d, 12)]) },
+      reason, why: why.replace(/\{c\}/g, c.name) };
+  });
+}

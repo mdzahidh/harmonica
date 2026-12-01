@@ -9,10 +9,12 @@
     "preview": "vite preview",
     "test": "vitest run",
     "export-golden": "tsx scripts/export-golden.ts",
-    "check": "npm run export-golden && node tests/check.mjs out"
+    "check": "npm run export-golden && node tests/check.mjs out",
+    "check:story": "esbuild src/core/physics.ts --format=esm --outfile=out/physics.mjs --log-level=warning && node reference/key-story/check.mjs out/physics.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",

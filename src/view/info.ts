@@ -1,0 +1,298 @@
+// ⓘ explanations. Each term leads with the intuition, then what it means to a musician, then the
+// mathematics (collapsed), then a fact drawn from what is on screen: the home key or the chord selected.
+import { NAMES, type Row } from '../core/cd';
+import { blues, cycle, dominantOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
+import { H, S } from './svg';
+
+export interface InfoContext {
+  home: [number, '' | 'm'];
+  homeName: string;          // "C" or "Am"
+  keyName: string;           // "C major"
+  rows: Row[];               // the home's whole neighborhood (all 24 triads and the key's diminished chord)
+  sel: Triad | null;         // the chord selected on the map
+  selRow: Row | null;
+}
+interface Entry { title: string; lead: string; musician: string; math: string; fact(c: InfoContext): string }
+
+const triads = (c: InfoContext) => c.rows.filter(r => r.kind !== '°' && !r.home);
+const list = (xs: string[]) => xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+
+export const INFO: Record<string, Entry> = {
+  vl: {
+    title: 'Voice-leading distance (VL)',
+    lead: 'How far your fingers move.',
+    musician: 'Between two notes: the number of frets between them, the short way round. C → B is 1 fret, not 11, and an octave counts as nothing.\nBetween two chords: send each note of the first chord to a note of the second and add up the frets, choosing the pairing that makes the total smallest. A held note costs 0. A total of 0–2 is smooth: one finger slides a fret or two and the rest stay put. A large VL means the whole hand jumps.',
+    math: 'Notes. Number the notes in frets above C, 0–11. Then d(x, y) = min(|x − y| mod 12, 12 − |x − y| mod 12), from 0 (the same note) to 6 (a tritone).\n'
+      + '• C → B: min(11, 1) = 1\n'
+      + '• C → G: min(7, 5) = 5 (down a 4th is shorter than up a 5th)\n'
+      + 'Chords. VL(X, Y) = the smallest Σᵢ d(xᵢ, yσ(i)) over the 3! = 6 ways σ to pair the notes.\n'
+      + '• C → G = {0, 4, 7} → {7, 11, 2}: C → B 1, E → D 2, G held 0, so VL = 3.',
+    fact: c => {
+      const ts = triads(c), smooth = ts.filter(r => r.vl <= 2).sort((a, b) => a.vl - b.vl);
+      const outside = smooth.filter(r => r.order > 0), far = ts.filter(r => r.order === 0).sort((a, b) => b.vl - a.vl)[0];
+      return `From ${c.homeName}, ${smooth.length} chords are within 2 frets: ${list(smooth.map(r => r.chord))}.`
+        + (outside.length && far ? ` Some are outside the key (${list(outside.slice(0, 3).map(r => r.chord))}), while ${far.chord} (${far.key}), inside it, is ${far.vl} frets away. Close for the hand is not the same as close in the key.` : '');
+    },
+  },
+  td: {
+    title: 'Tonal distance (TD)',
+    lead: 'How far the harmony travels, by ear.',
+    musician: 'Between two notes: how simply they are related. Notes that sit low in one harmonic series sound close: C and G (a 5th), C and E (a major 3rd). A half step or a tritone is far, even though it is a short reach on the neck.\nBetween two chords: pair the voices as for VL and price each moving note by its tonal distance instead of its frets. A low TD sounds like a gentle shift; a high TD sounds like stepping into another world.',
+    math: 'Notes. Write the interval as a ratio p/q in lowest terms. Remove every factor of 2 from p and from q (octaves are free); the larger odd number left is the odd limit, and t = log₂ of it. It counts how many octaves you climb one shared harmonic series before both notes appear.\n'
+      + '• perfect 5th 3/2: odd parts 3 and 1 → log₂3 = 1.58\n'
+      + '• major 3rd 5/4: 5 and 1 → log₂5 = 2.32\n'
+      + '• minor 3rd 6/5: 3 and 5 → the larger is 5 → 2.32\n'
+      + '• half step 16/15: 1 and 15 → log₂15 = 3.91\n'
+      + 'Chords. Each triad is a rigid triangle on the lattice. TD(X, Y) = the smallest Σᵢ t(xᵢ, yσ(i)) over the pairings σ (and over the copies of Y that differ by a comma, so the notes spell themselves).\n'
+      + '• C → G: every voice moves up a 5th, 3 × 1.58 = 4.75.\n'
+      + 'On the guitar (12-TET) each move is priced at the expected t of the ratios its fret step could stand for (σ = 15¢). That is why G♯ and A♭, one fret, cost the same.',
+    fact: c => {
+      const ts = triads(c), near = [...ts].sort((a, b) => a.td12 - b.td12)[0];
+      const twist = ts.filter(r => r.vl <= 2).sort((a, b) => b.td12 - a.td12)[0];
+      return `The chord nearest ${c.homeName} by ear is ${near.chord}${near.key ? ` (${near.key})` : ''}, TD ${near.td12.toFixed(2)}.`
+        + (twist ? ` ${c.homeName} → ${twist.chord} moves only ${twist.vl} fret${twist.vl === 1 ? '' : 's'}, yet its TD is ${twist.td12.toFixed(2)}: easy for the hand, far for the ear.` : '');
+    },
+  },
+  scale: {
+    title: 'Scale boundary',
+    lead: 'The chords of the key, all in one place.',
+    musician: 'Inside the outline are the key’s six major and minor chords: I ii iii IV V vi in a major key (C Dm Em F G Am in C), i III iv v VI VII in a natural minor key. Most songs in a key stay in here. A chord outside the outline is a borrowed or outside chord, and you hear it as color.',
+    math: 'The seven notes of a diatonic scale are one strip of the lattice: four notes on the line of fifths (F C G D in C) and three a major third above (A E B). Every major key has the same shape, slid along the line of fifths. The outline continues along the minor thirds B–D–F to the scale’s tritone.',
+    fact: c => {
+      const [r, k] = c.home, tonic = k ? NAMES[(r + 3) % 12] : NAMES[r];
+      const up = spellUp(tonic, 4, 7), sharp = spellUp(tonic, 3, 6);
+      return `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${NAMES[(r + 7) % 12]} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
+    },
+  },
+  tritone: {
+    title: 'The scale’s tritone',
+    lead: 'The one restless interval in the scale.',
+    musician: 'Every major scale holds exactly one tritone (B–F in C): two notes six frets apart. It wants to resolve, the lower note up a half step and the upper note down a half step (B → C, F → E). That pull is what makes V7 lead home.',
+    math: 'The tritone is half an octave: 600¢ in 12-TET, the only interval that is its own inversion (B up to F and F up to B are both six frets). On the lattice it is drawn as two minor thirds, B–D–F, which together with D make the diminished triad vii°.',
+    fact: c => {
+      const [r, k] = c.home, tonic = k ? NAMES[(r + 3) % 12] : NAMES[r];
+      const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7);
+      if (!k) return `In ${c.keyName} the tritone is ${lt}–${four}. Put ${v} under it and you get ${v}7, the dominant seventh: that tritone is the engine of ${v}7 → ${tonic}.`;
+      const h = NAMES[r], hv = spellUp(h, 4, 7), hlt = spellUp(h, 6, 11), hf = spellUp(h, 3, 5);
+      return `${c.keyName} (natural minor) has the same tritone as its relative major, ${lt}–${four}, in ii°. To get a real pull home, minor keys usually raise the 7th: ${hv}7 → ${c.homeName}, whose tritone ${hlt}–${hf} resolves to ${h} and ${spellUp(h, 2, 3)}.`;
+    },
+  },
+  color: {
+    title: 'Color code',
+    lead: 'Paints each chord by its distance from home.',
+    musician: 'Dark blue is close to home and bright yellow is far. Color by tonal distance to see what is close to the ear, or by voice-leading distance to see what is close under the fingers. The dots then show the other distance, so both are always visible.',
+    math: 'Parula color map. By tonal distance: TD₁₂ on [0, 12], with bands at 5.5 and 7.5 (near, far, remote); dots show VL in frets, none while smooth (≤ 2). By voice-leading distance: VL on [0, 6]; dots show the TD band.',
+    fact: c => {
+      const ts = triads(c), near = ts.filter(r => r.td12 < 5.5), out = near.filter(r => r.order > 0);
+      return `${near.length} of the 23 other triads are near ${c.homeName} (TD < 5.5)${out.length ? `, and ${out.length} of those are outside the key: ${list(out.map(r => r.chord))}. These are the easiest outside chords to borrow.` : '.'}`;
+    },
+  },
+  moves: {
+    title: 'One-step moves: P, R and L',
+    lead: 'Flip the triangle over one of its edges: two notes stay, one moves.',
+    musician: 'These are the smoothest changes between major and minor chords: two fingers stay and one moves a fret or two. P (parallel) keeps the root and swaps major and minor: C ↔ Cm. R (relative) goes to the relative minor or major: C ↔ Am. L (leading-tone exchange) moves the root of a major chord down a half step: C ↔ Em.',
+    math: 'These are the neo-Riemannian transformations (after Hugo Riemann; developed by Richard Cohn). Each reflects the triangle across one edge, so each is its own inverse. P keeps the perfect fifth; R keeps the major third the two chords share (C–E in C and Am); L keeps the minor third they share (E–G in C and Em).',
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Alternate L and R from C and you walk the line of fifths: C, Em, G, Bm, D… Alternate P and L and after six chords you are home again: C, Cm, A♭, A♭m, E, Em (the hexatonic cycle, a favorite of film composers).';
+      const hex = cycle(pcOf(t.names[0]), t.kind, ['P', 'L']);
+      return `Alternate P and L from ${triadName(t)} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This hexatonic cycle is a favorite of film composers.`;
+    },
+  },
+  v7: {
+    title: 'Dominant seventh (V7)',
+    lead: 'The chord that pulls hardest toward this one.',
+    musician: 'G7 → C is the strongest move in tonal music (V7 → I). G7’s tritone B–F squeezes inward: B rises a half step to C and F falls a half step to E. Play G7, then C, and listen for those two notes.',
+    math: 'V7 is the major triad a perfect fifth above the target, plus a minor seventh. Its 3rd is the leading tone (7̂) and its 7th is 4̂; together they make a tritone that resolves by step, to 1̂ and 3̂. Into a minor chord, 4̂ falls a whole step to ♭3̂.',
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Any major or minor chord can be approached from its own V7.';
+      const d = dominantOf(t), rn = c.selRow?.key;
+      return rn && rn !== 'I' && rn !== 'i'
+        ? `${triadName(t)} is ${rn} in ${c.keyName}, so ${d.v7} → ${triadName(t)} borrows a dominant from outside the key. Musicians call ${d.v7} a secondary dominant, written V7/${rn}.`
+        : `${d.v7} → ${triadName(t)} works from anywhere: whatever came before, ${d.v7} announces that ${triadName(t)} is coming.`;
+    },
+  },
+  sub: {
+    title: 'Tritone substitution',
+    lead: 'A different chord with the same tritone.',
+    musician: 'D♭7 holds F and C♭, which is the same pair of frets as G7’s tritone (B–F). So it resolves to C just as well, and the bass slides down a half step, D♭ → C. A staple of jazz.',
+    math: 'The substitute’s root is a tritone away from V’s root (G ↔ D♭). Two dominant sevenths a tritone apart share their tritone, because the tritone splits the octave exactly in half; the two notes simply swap roles (3rd ↔ 7th).',
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'ii–V–I in C is Dm7 → G7 → C. With the substitute it becomes Dm7 → D♭7 → C, and the bass walks down D, D♭, C.';
+      const d = dominantOf(t), two = spellUp(t.names[0], 1, 2);
+      return `ii–V–I into ${triadName(t)}: ${two}${t.kind ? 'ø7' : 'm7'} → ${d.v7} → ${triadName(t)}. With the substitute: ${two}${t.kind ? 'ø7' : 'm7'} → ${d.sub} → ${triadName(t)}, and the bass walks down by half steps, ${two}, ${d.subNotes[0]}, ${t.names[0]}.`;
+    },
+  },
+  keys: {
+    title: 'Keys that contain this chord',
+    lead: 'Where else this chord lives.',
+    musician: 'A major chord belongs to three major keys, as I, IV and V; a minor chord as ii, iii and vi. A chord that two keys share is a door between them: play it in one key and continue in the other. This is a pivot-chord modulation.',
+    math: 'On the lattice a key is a strip of six triangles. Slide the strip one step left or right along the line of fifths and it still covers the chord, so each triangle lies in three major-key strips. The natural minor keys are the same strips with a different home (the relative minor).',
+    fact: c => {
+      const t = c.sel;
+      if (!t) return '';
+      const k = keysOf(t).major;
+      return `${triadName(t)} links ${k[0].key} major and ${k[1].key} major. They differ by one note, so moving through ${triadName(t)} from one to the other sounds smooth rather than sudden.`;
+    },
+  },
+  function: {
+    title: 'Function in the key',
+    lead: 'The chord’s job: home, away, or pulling back home.',
+    musician: 'Tonic chords (I, vi, iii) feel at rest. Subdominant chords (IV, ii) move away. Dominant chords (V, vii°) build tension that wants to resolve home. Countless progressions run tonic → subdominant → dominant → tonic, such as C → F → G → C or C → Dm → G → C.',
+    math: 'This is Hugo Riemann’s theory of tonal functions. On the Tonnetz each function is a cluster of neighboring triangles: in C, tonic C–Am–Em, subdominant F–Dm, dominant G with B° below it. Chords that share an edge can stand in for each other.',
+    fact: c => {
+      const ts = c.rows.filter(r => r.order === 0 && r.kind !== '°');
+      return `In ${c.keyName}: ${ts.map(r => `${r.chord} (${r.key})`).join(', ')}.`;
+    },
+  },
+  bluesScale: {
+    title: 'The blues scale',
+    lead: 'Three low notes and their 7th harmonics: the lead never has to change scale.',
+    musician: 'A blues in A rests on three bass notes, A, D and E (I, IV, V). The lead plays A C D E G, the minor pentatonic, over all three chords, and adds E♭, the ♭5, as a passing note: A C D E♭ E G, numbered 1 ♭3 4 ♭5 5 ♭7. The chords change under it; the scale does not.',
+    math: 'Each chord is harmonics 4 : 5 : 6 : 7 of its root, a dominant 7th: A C♯ E G, D F♯ A C, E G♯ B D. The pentatonic is exactly the three fundamentals plus their 7th harmonics:\n• A (I) → its 7th harmonic G\n• D (IV) → C\n• E (V) → D, already a fundamental\nA, D, E with G, C, D gives A C D E G: nothing missing, nothing extra. The numbers count letters from the root on A major, so C is ♭3 (a minor 3rd above A), not "3".',
+    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in ${c.homeName.replace('m', '')} blues the ♭3 and ♭7 are the 7th harmonics of the IV and the I.`,
+  },
+  twelveBar: {
+    title: 'The 12-bar blues',
+    lead: 'Twelve bars, three chords, one loop.',
+    musician: 'Four bars of I, two of IV, two of I, then V, IV, I, and a last V that turns the loop around. In A: A7 A7 A7 A7 | D7 D7 A7 A7 | E7 D7 A7 E7. Click a bar to see how the lead notes change meaning under it.',
+    math: 'I, IV and V are one step each way along the fifths row of the map, D ← A → E: the strongest link there is, since E is A’s harmonic 3 and A is D’s. The same three roots build a major key (F, C, G for C major).',
+    fact: () => 'On a guitar in A or E, all three roots are open bass strings, one reason the blues so often sits in those keys.',
+  },
+  fit: {
+    title: 'Fit: which lead notes belong to the chord',
+    lead: 'A note fits when it is one of the chord root’s own harmonics.',
+    musician: 'The melody stays put while the bass moves, so each chord change re-scores every lead note. A green badge shows the note’s harmonic number in the current root’s series (1, 3, 5, 7, 9); an orange X means it rubs. Count the fits: 3 of 5 on I, 4 of 5 on IV (the smoothest), 2 of 5 on V (the most tense), then back. That count is the 12-bar’s tension and release.',
+    math: 'A note at ratio p/q above the fundamental is in its harmonic series when q is a power of 2. Over D: A = 3/2, E = 9/8, C = 7/4, D = 1/1, so four fit; G = 4/3 does not. Here fit is judged by the fret (12-TET pitch class): the fret nearest a harmonic counts as that harmonic.',
+    fact: () => 'Take C in a blues in A: over A7 it grinds against the chord’s C♯ (the "♯9" sound), over D7 it is a chord tone, over E7 it pulls. Same note, three meanings.',
+  },
+  bends: {
+    title: 'Bends, curls and slides',
+    lead: 'A slow resolution: glide from a note that rubs onto a chord tone.',
+    musician: 'A bend pushes the string sideways to raise the pitch; it can only go up. Nearly every blues bend starts on a note that fits the chord badly and glides onto one that fits. The staples over the I chord are 4 → 5 (D up to E), ♭7 → 1 (G up to A) and the ♭3 curl (C toward C♯). A full bend aims at the fret above: the band’s chord is on the frets too, so that is the pitch it is sounding. A curl stops between frets on purpose.',
+    math: 'Only two stops between frets matter in practice:\n• the blue third, a quarter tone above the ♭3, between minor and major\n• the low 7/4, 31¢ under the ♭7 fret: reached from the 6th, a little short of a half step (the Blues Bend). Players mostly bend to about the fret; voices, slide and harmonica hit 7/4 more often\nThe other harmonics sit close to their frets (the 3rd 14¢ under, the 5th 2¢ over), too close for anyone to bend for.\nThe list is ranked by how common or important each move is over the chord, from the book’s Chapter 10 and the consensus of blues guitar lessons; nobody has counted. Each move is named by its notes in this key and by its intervals from the blues’ root, the same in every key; over the IV and V also from the chord’s root, where a move often makes more sense (F → F♯ is ♭6 → 6 in A but ♭3 → 3 of D7, the IV’s own blue third). A slide runs along the string through each fret; a bend arcs. Blue start: a blues-scale note; hollow: from outside it. Green target: it fits the chord; orange: it rubs.',
+    fact: () => 'The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the minor and the major pentatonic.',
+  },
+  blue3: {
+    title: 'The blue third',
+    lead: 'Not one note: the pitch area between the minor and the major 3rd.',
+    musician: 'The lead leans on the minor pentatonic, which has the ♭3, but the I chord has the major 3rd. Fretted, the ♭3 grinds a half step under the chord’s 3rd; bent all the way it fits but loses the bluesy color. So players curl the ♭3 up about a quarter tone and hold it in between, or slide and hammer from one to the other. Singers and harmonica players hover in the same area. That in-between, both minor and major at once, is the sound.',
+    math: 'Above the root, the area runs from about 267¢ to 386¢ (the book’s Chapter 10):\n• 7/6 = 267¢, the ♭3 as the IV’s 7th harmonic: low, and left alone over the IV\n• 300¢, the ♭3 fret\n• 6/5 = 316¢, the grid’s minor 3rd\n• ≈ 350¢, the held quarter-tone curl, near the "neutral third" 11/9 (347¢)\n• 400¢, the 3rd fret; 5/4 = 386¢, the I chord’s 3rd (harmonic 5)\nThe 350¢ mark is the usual target, not a measured standard: recorded players and singers spread over the whole area.',
+    fact: c => {
+      const b = blues(c.homeName.replace('m', ''));
+      return `In ${c.homeName.replace('m', '')} it lives between ${b.note('♭3').name} and ${b.note('3').name}: curl ${b.note('♭3').name} over ${b.chords[0].name}, and leave it alone over ${b.chords[1].name}, where ${b.note('♭3').name} is the chord’s own ♭7.`;
+    },
+  },
+  harmonic7: {
+    title: 'What the map cannot show here',
+    lead: 'The 7th harmonic is off this grid.',
+    musician: 'The ♭7 the ear wants over A7 is A’s 7th harmonic: a G about a third of a fret below the G fret. No fret holds it; singers, slide players and short bends reach it by ear. The map can only draw a G built from 3s and 5s: the dotted line out of each chord is a stand-in.',
+    math: 'The lattice is 3ᵃ·5ᵇ; the 7th harmonic needs a third axis, a factor of 7. Above A:\n• 7/4 = 968.8¢, the 7th harmonic\n• 1000¢, the fret (12-TET)\n• 16/9 = 996.1¢, two 4ths up (the G on the key’s row)\n• 9/5 = 1017.6¢, a major 3rd and two minor 3rds up: where the dotted line lands\nEvery grid G is sharp of 7/4, by 27¢ or more. The book’s Chapter 11 lists this among what the grid cannot show.',
+    fact: () => 'Bend the 6th (F♯ over A7) up about two thirds of a fret, 69¢, and the beating against the chord stops: that is the Blues Bend, landing on the true 7/4.',
+  },
+  fundamentals: {
+    title: 'The three fundamentals',
+    lead: 'Each blues chord is one low note’s harmonic series, brought out.',
+    musician: 'A blues in A moves between three bass notes, D, A and E, a chain of 3rd harmonics: A is D’s 3rd harmonic (×3, an octave and a fifth up) and E is A’s. So the IV is the home note’s parent and the V its child. Pluck a low A and the string sounds every multiple of its frequency at once; harmonics 4, 5, 6 and 7 are A C♯ E G, which is A7. So each chord is heard as one rich tone with a clear root, and A7 can be home even with a tritone (C♯–G) in it: as a sound, nothing in it needs to move.',
+    math: 'Harmonics 4 : 5 : 6 : 7 of a root at 110 Hz are 440, 550, 660, 770 Hz. Against the frets:\n• 5/4 = 386.3¢, 13.7¢ below the major 3rd fret\n• 3/2 = 702.0¢, 2.0¢ above the 5th fret\n• 7/4 = 968.8¢, 31.2¢ below the ♭7 fret\nOn the map the triad (4 : 5 : 6) is a ▲; the 7th has no lattice point, so the ♭7 is drawn at its 5-limit stand-in, the dotted minor 3rd out of the 5th.',
+    fact: c => {
+      const r = c.homeName.replace('m', ''), [I, IV, V] = blues(r).chords;
+      return ['A', 'E'].includes(r) ? `In ${r} all three roots, ${IV.root} ${I.root} ${V.root}, are open bass strings on a guitar: one reason the blues so often sits in A and E.`
+        : `In ${r} the three roots are ${IV.root} ← ${I.root} → ${V.root}. In A or E all three would be open bass strings, one reason the blues so often sits there.`;
+    },
+  },
+  majorPentatonic: {
+    title: 'The major pentatonic',
+    lead: 'The other five-note scale: the chord’s 3rd and 6th, no ♭7.',
+    musician: 'A B C♯ E F♯ in A. It has the 3rd of A7 that the minor pentatonic lacks, and sounds sweet rather than blue: country, gospel, the Allman Brothers. Blues players borrow it over the I chord, mostly one note at a time: the 3 (C♯), the 6 (F♯) and the 2 (B), often through a bend or a slide from a minor-pentatonic note. Over the IV its C♯ clashes with the chord’s C, so they switch back to the minor. The same shape played three frets lower is the F♯ minor pentatonic.',
+    math: 'By fifths: A E B F♯ C♯, a chain of four 5ths from the root up. On the map it is the 5ths of the three chords (A E B) and the 3rds of the IV and I (F♯ C♯). Against the minor pentatonic (C G D A E by fifths) it shares only A and E; together they make eight notes, and with the ♭5 the 9-note composite blues scale.',
+    fact: () => 'Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.',
+  },
+  pentatonic: {
+    title: 'The minor pentatonic',
+    lead: 'The three fundamentals plus their 7th harmonics: five notes, one chain of fifths.',
+    musician: 'Blues lead in A uses A C D E G, the minor pentatonic, and keeps it when the chord changes. Those five notes are exactly the three bass notes (A, D, E) and their 7th harmonics (G, C, D). That is why one scale works over all three chords: it is built from them.',
+    math: 'Order the notes by fifths: C G D A E, a chain of four 5ths, the middle of the key’s seven (F C G D A E B) without the tritone F–B. On the map the chain breaks into two runs a comma apart: the fundamentals D–A–E, and the ♭7 stand-ins C–G–D that the dotted lines land on.',
+    fact: c => {
+      const r = c.homeName.replace('m', '');
+      return `Drop the ${r} minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.`;
+    },
+  },
+};
+
+// ---------------------------------------------------------------- the ⓘ button and its popup
+let ctx: () => InfoContext;
+export const setInfoContext = (f: () => InfoContext) => { ctx = f; };
+
+const pop = H('div', { class: 'info-pop', role: 'dialog', hidden: '' });
+document.body.append(pop);
+let anchor: HTMLElement | null = null;
+const close = () => { pop.hidden = true; anchor?.setAttribute('aria-expanded', 'false'); anchor = null; };
+export const infoOpen = () => !pop.hidden;
+export const closeInfo = close;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { e.stopImmediatePropagation(); close(); } }, true);
+document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target as Node) && e.target !== anchor && !anchor?.contains(e.target as Node)) close(); });
+window.addEventListener('resize', close);
+
+function icon() {
+  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  s.append(S('circle', { cx: 8, cy: 8, r: 6.6, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5 }),
+    S('circle', { cx: 8, cy: 4.9, r: 1.05, fill: 'currentColor' }),
+    S('path', { d: 'M8 7.2v4.6', stroke: 'currentColor', 'stroke-width': 1.7, 'stroke-linecap': 'round' }));
+  return s;
+}
+function closeIcon() {
+  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  return s;
+}
+
+/** an ⓘ button for a term: the help cursor on hover, the full explanation on click */
+export function info(key: keyof typeof INFO) {
+  const e = INFO[key];
+  const b = H('button', { type: 'button', class: 'info', 'aria-label': `About: ${e.title}`, 'aria-expanded': 'false', title: e.lead });
+  b.append(icon());
+  b.addEventListener('click', ev => {
+    ev.stopPropagation(); ev.preventDefault();
+    if (anchor === b) { close(); return; }
+    show(key, b);
+  });
+  return b;
+}
+
+/** text with line breaks: "Notes." / "Between two chords:" lead-ins in bold, "• " lines as a list */
+function prose(text: string) {
+  const out: Node[] = [];
+  let ul: HTMLUListElement | null = null;
+  for (const line of text.split('\n')) {
+    if (line.startsWith('• ')) { if (!ul) out.push(ul = H('ul', {})); ul.append(H('li', {}, line.slice(2))); continue; }
+    ul = null;
+    const m = line.match(/^(Notes\.|Chords\.|Between two (?:notes|chords):)\s*(.*)$/);
+    out.push(m ? H('p', {}, H('b', {}, m[1]), ' ', m[2]) : H('p', {}, line));
+  }
+  return out;
+}
+
+function show(key: string, b: HTMLElement) {
+  const e = INFO[key], c = ctx(), fact = e.fact(c);
+  const x = H('button', { type: 'button', class: 'info-close', 'aria-label': 'Close' });
+  x.append(closeIcon());
+  x.addEventListener('click', close);
+  pop.replaceChildren(
+    H('div', { class: 'info-head' }, H('h3', {}, e.title), x),
+    H('p', { class: 'info-lead' }, e.lead),
+    ...prose(e.musician),
+    H('details', { class: 'info-math' }, H('summary', {}, 'The math'), ...prose(e.math)),
+    ...(fact ? [H('div', { class: 'info-fact' }, H('b', {}, 'Did you know? '), fact)] : []));
+  pop.hidden = false;
+  anchor?.setAttribute('aria-expanded', 'false');
+  anchor = b; b.setAttribute('aria-expanded', 'true');
+  // below the icon, kept inside the window
+  const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = r.left + r.width / 2 - w / 2 + scrollX, top = r.bottom + 8 + scrollY;
+  left = Math.max(scrollX + 8, Math.min(left, scrollX + innerWidth - w - 8));
+  if (r.bottom + 8 + h > innerHeight && r.top - 8 - h > 0) top = r.top - 8 - h + scrollY;
+  pop.style.left = `${left}px`; pop.style.top = `${top}px`;
+}

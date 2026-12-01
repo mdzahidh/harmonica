@@ -1,0 +1,76 @@
+{
+  "note": "Colours taken from the two reference SVGs. Each role has a box fill, a stroke and a text colour.",
+  "background": "#1c1f26",
+  "text": "#e8e6e1",
+  "muted": "#9aa0aa",
+  "roles": {
+    "home": {
+      "fill": "#3d3424",
+      "stroke": "#d9a441",
+      "text": "#eec574",
+      "used_for": "tonic family / minor home (i)"
+    },
+    "engine": {
+      "fill": "#27313f",
+      "stroke": "#5b8dd9",
+      "text": "#8fb4e8",
+      "used_for": "dominant family / V, V7"
+    },
+    "away": {
+      "fill": "#2a3f3a",
+      "stroke": "#4fa08b",
+      "text": "#7fc7ad",
+      "used_for": "subdominant family / IV, iv"
+    },
+    "parent": {
+      "fill": "#332a3f",
+      "stroke": "#9b7fc7",
+      "text": "#bda6e0",
+      "used_for": "hidden parent (♭VI), the rootless-Fmaj7 bracket"
+    },
+    "sibling": {
+      "fill": "#2f3a2a",
+      "stroke": "#7fa04f",
+      "text": "#a8c77f",
+      "used_for": "bright sibling (III)"
+    },
+    "neutral": {
+      "fill": "#262b33",
+      "stroke": "#6d7480",
+      "text": "#c8ccd2",
+      "used_for": "dynasty nodes that are not chord roots"
+    }
+  },
+  "arrows": {
+    "normal": {
+      "color": "#9aa0aa"
+    },
+    "strongest": {
+      "color": "#d9a441",
+      "meaning": "the leading-tone resolution 7→1 (major diagram only)"
+    },
+    "parent": {
+      "color": "#9b7fc7",
+      "meaning": "minor: i → ♭VI (the parent revealed)"
+    },
+    "engine": {
+      "color": "#5b8dd9",
+      "meaning": "minor: V7 → i"
+    },
+    "sibling": {
+      "color": "#7fa04f",
+      "meaning": "minor: i → III (brightening)"
+    }
+  },
+  "familyToRole": {
+    "tonic": "home",
+    "dominant": "engine",
+    "subdominant": "away",
+    "rest": "home",
+    "homeward": "engine",
+    "away": "away",
+    "parent": "parent",
+    "sibling": "sibling"
+  },
+  "scope": "This palette is the Key Story view's only. The Tonnetz view keeps its own locked colour code (Parula, colour = tonal distance)."
+}
