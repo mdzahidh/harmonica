@@ -1,0 +1,362 @@
+{
+  "id": "minor",
+  "title": "A Minor — the home that leans",
+  "subtitle": "why minor sounds unresolved, and where its exits go",
+  "tonic": "A",
+  "tonicPc": 9,
+  "source": "diagrams/a-minor-worlds.svg + harmony-physics-s3-s4.md §4",
+  "notes": [
+    {
+      "deg": "1",
+      "name": "A",
+      "pc": 9,
+      "ratio": [
+        1,
+        1
+      ],
+      "caste": "rest",
+      "owner": "A",
+      "pedigree": "home; also F's 5th harmonic (major 3rd above F)"
+    },
+    {
+      "deg": "2",
+      "name": "B",
+      "pc": 11,
+      "ratio": [
+        9,
+        8
+      ],
+      "caste": "homeward",
+      "owner": "A",
+      "pedigree": "A's own: harmonic 9 = two fifths, A→E→B (grandchild via E)"
+    },
+    {
+      "deg": "b3",
+      "name": "C",
+      "pc": 0,
+      "ratio": [
+        6,
+        5
+      ],
+      "caste": "away",
+      "owner": "F",
+      "pedigree": "F's 3rd harmonic; the note that defines minor belongs to F"
+    },
+    {
+      "deg": "4",
+      "name": "D",
+      "pc": 2,
+      "ratio": [
+        4,
+        3
+      ],
+      "caste": "away",
+      "owner": "D",
+      "pedigree": "D's own: A is D's 3rd harmonic; D claims rootship"
+    },
+    {
+      "deg": "5",
+      "name": "E",
+      "pc": 4,
+      "ratio": [
+        3,
+        2
+      ],
+      "caste": "rest",
+      "owner": "A",
+      "pedigree": "A's 3rd harmonic; F's faint 15th"
+    },
+    {
+      "deg": "b6",
+      "name": "F",
+      "pc": 5,
+      "ratio": [
+        8,
+        5
+      ],
+      "caste": "away",
+      "owner": "F",
+      "pedigree": "F itself, octave-shifted: the ancestor that contains you"
+    },
+    {
+      "deg": "b7",
+      "name": "G",
+      "pc": 7,
+      "ratio": [
+        9,
+        5
+      ],
+      "caste": "away",
+      "owner": "F",
+      "pedigree": "F's 9th; a whole tone below A, so it leans away and does not call you home (the missing doorbell)"
+    }
+  ],
+  "harmonicMinor": {
+    "replaces": "G",
+    "note": {
+      "deg": "7",
+      "name": "G♯",
+      "pc": 8,
+      "ratio": [
+        15,
+        8
+      ],
+      "caste": "homeward",
+      "owner": "E",
+      "pedigree": "E's 5th harmonic: the leading tone borrowed back, a semitone below A"
+    },
+    "cost": "the augmented-2nd gap F → G♯"
+  },
+  "rootlessFmaj7": {
+    "fmaj7": [
+      "F",
+      "A",
+      "C",
+      "E"
+    ],
+    "am": [
+      "A",
+      "C",
+      "E"
+    ],
+    "absent": "F",
+    "ratios": [
+      10,
+      12,
+      15
+    ],
+    "virtualRoot": {
+      "name": "F",
+      "hzForA440": 44,
+      "note": "F1 = 44 Hz = A440 / 10: 3 octaves plus a major third below A4. Not one of the notes played."
+    },
+    "noteRoles": {
+      "F": "absent (the hunted root)",
+      "A": "F's 5th harmonic",
+      "C": "F's 3rd harmonic",
+      "E": "A's 3rd · F's faint 15th"
+    },
+    "caption": "major's 4:5:6 points at its own root; minor points three octaves and a third down (A ÷ 10) at a note it never plays",
+    "bracketLabel": "F maj7 — F · A · C · E",
+    "removedLabel": "A minor — root removed"
+  },
+  "worlds": [
+    {
+      "id": "iv",
+      "name": "D minor",
+      "notes": [
+        "D",
+        "F",
+        "A"
+      ],
+      "color": "away",
+      "label": "D minor — away world (iv)",
+      "caption": "departure, deeper shade"
+    },
+    {
+      "id": "i",
+      "name": "A minor",
+      "notes": [
+        "A",
+        "C",
+        "E"
+      ],
+      "color": "home",
+      "label": "A minor — home (i)",
+      "caption": "= rootless Fmaj7 · never fully rests"
+    },
+    {
+      "id": "V7",
+      "name": "E7",
+      "notes": [
+        "E",
+        "G♯",
+        "B",
+        "D"
+      ],
+      "color": "engine",
+      "label": "E7 — the engine (V7)",
+      "caption": "G♯ borrowed — minor owns no leading tone",
+      "harmonics": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "jiNote": "Harmonics 4:5:6:7 on E means D = 7/4 above E (= 21/8 from A): 31 cents flat of the tempered 7th above E, 29 cents flat of tempered D (the 2-cent gap is the just E, 3/2). The scale's D (4/3 from A) is 16/9 above E: 27 cents higher (64/63). For just playback of E7 use the harmonic 7th; the scale D is for the iv chord and melody. Tuned this way the tritone G♯–D is 7:5 (582.5 cents): E's 5th and 7th harmonics."
+    },
+    {
+      "id": "bVI",
+      "name": "F major",
+      "notes": [
+        "F",
+        "A",
+        "C"
+      ],
+      "color": "parent",
+      "label": "F major — hidden parent (♭VI)",
+      "caption": "the virtual root, made audible"
+    },
+    {
+      "id": "III",
+      "name": "C major",
+      "notes": [
+        "C",
+        "E",
+        "G"
+      ],
+      "color": "sibling",
+      "label": "C major — bright sibling (III)",
+      "caption": "same seven notes, re-rooted"
+    },
+    {
+      "id": "bVII",
+      "name": "G major",
+      "notes": [
+        "G",
+        "B",
+        "D"
+      ],
+      "color": "away",
+      "label": "G major — passing step (♭VII)",
+      "caption": "the ♭7 step down: leans away from home, walks down to ♭VI",
+      "extension": true,
+      "extensionNote": "Not in the reference SVG. Added so the Andalusian descent can be played.",
+      "jiNote": "Built from the scale ratios (G 9/5, B 9/8, D 4/3 from A), G–B–D is not a pure 4:5:6: its fifth G–D is 40/27, a syntonic comma (21.5 cents) narrow. For just playback, tune D as 27/20 from A for this chord."
+    }
+  ],
+  "exits": [
+    {
+      "from": "iv",
+      "to": "i",
+      "label": "iv → i",
+      "caption": "soft, plagal",
+      "arrow": "normal",
+      "inDiagram": true
+    },
+    {
+      "from": "V7",
+      "to": "i",
+      "label": "V7 → i",
+      "caption": "G♯→A · D→C",
+      "voiceLeading": [
+        [
+          "G♯",
+          "A"
+        ],
+        [
+          "D",
+          "C"
+        ]
+      ],
+      "strength": "strongest",
+      "arrow": "engine",
+      "inDiagram": true
+    },
+    {
+      "from": "i",
+      "to": "bVI",
+      "label": "E → F",
+      "caption": "the parent revealed",
+      "voiceLeading": [
+        [
+          "E",
+          "F"
+        ]
+      ],
+      "held": [
+        "A",
+        "C"
+      ],
+      "arrow": "parent",
+      "inDiagram": true
+    },
+    {
+      "from": "i",
+      "to": "III",
+      "label": "C · E held, A → G",
+      "caption": "brightening",
+      "voiceLeading": [
+        [
+          "A",
+          "G"
+        ]
+      ],
+      "held": [
+        "C",
+        "E"
+      ],
+      "arrow": "sibling",
+      "inDiagram": true
+    },
+    {
+      "from": "bVI",
+      "to": "V7",
+      "label": "♭VI → V",
+      "caption": "the Andalusian drop: the parent hands you straight back to the engine",
+      "inDiagram": false,
+      "extension": true,
+      "source": "footnote line in the diagram (\"F → E7 (♭VI → V) is the Andalusian drop\"); drawn as text, not as an arrow",
+      "arrow": "engine"
+    }
+  ],
+  "powerlessV": {
+    "id": "v",
+    "name": "E minor",
+    "notes": [
+      "E",
+      "G",
+      "B"
+    ],
+    "caption": "Natural minor's own v has no G♯ and cannot pull home — harmonic minor exists to borrow it back"
+  },
+  "progressions": [
+    {
+      "id": "andalusian",
+      "chords": [
+        "i",
+        "bVII",
+        "bVI",
+        "V7"
+      ],
+      "story": "Am · G · F · E: walking down through F's household to the engine, which hands you home"
+    },
+    {
+      "id": "minor-cadence",
+      "chords": [
+        "i",
+        "iv",
+        "V7",
+        "i"
+      ],
+      "story": "departure, deeper shade → the imported engine → home that never fully rests"
+    },
+    {
+      "id": "revelation",
+      "chords": [
+        "i",
+        "bVI"
+      ],
+      "story": "Am → F releases the ache (E rises to F); Am → Fmaj7 reveals the root but keeps E (bittersweet)"
+    }
+  ],
+  "narrative": [
+    "Major begins at rest and departs. Minor begins already leaning — the story starts in motion.",
+    "Am → F releases the ache (E rises to F) · Am → Fmaj7 reveals the root but keeps it (E stays) — the bittersweet one",
+    "F → E7 (♭VI → V) is the Andalusian drop: the parent hands you straight back to the engine",
+    "Natural minor's own v (E–G–B) has no G♯ and cannot pull home — harmonic minor exists to borrow it back",
+    "You are home, but the only rest you own is your fifth; the note that colours you belongs to your father; your seventh does not call you back; and two ancestors pull from opposite sides."
+  ],
+  "arrowNote": "In the minor diagram each exit arrow takes the colour of the world it leads to or comes from (blue V7→i, violet i→♭VI, green i→III), except iv → i, drawn grey as the soft, plagal exit. No gold arrow is used.",
+  "framings": "Two true descriptions of the minor triad 10:12:15. Harmonic Grid book (ch. 3): A and C are two parents sharing one child, E (E = A×3/2 = C×5/4). Harmony notes §4: A and C are both children of the absent F (F's 5th and 3rd harmonics), so the triad points at F. Same lattice, read one step further down. Do not merge or 'fix' either.",
+  "sections": [
+    {
+      "title": "1 · A minor is a rootless Fmaj7",
+      "subtitle": "the same four notes, minus the one the ear is listening for"
+    },
+    {
+      "title": "2 · The worlds of A minor, and their exits",
+      "subtitle": "home is unstable, so minor has more doors than major — each opens a different feeling"
+    }
+  ]
+}

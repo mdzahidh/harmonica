@@ -1,0 +1,241 @@
+// The blues panel (the book's Chapter 10), first layer: the three fundamentals and their dominant 7ths,
+// and the minor pentatonic as those fundamentals plus their 7th harmonics. Home is the blues' minor key,
+// whose map is its relative major's.
+import { info } from './info';
+import { INTERVALS, blues, fitOver, intervalNote, pcOf, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
+import { H, S } from './svg';
+import { fret, xy } from '../core/cd';
+
+export interface BluesState { root: string; relMajor: string; chord: number | null; bar: number | null; lead: boolean }
+export interface BluesEvents { bar(i: number): void }
+
+const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
+  H('section', { class: 'psec' }, H('h3', {}, title, info(key)), ...body);
+/** harmonics 4–7 against the nearest fret, in cents: 0, −13.7, +2.0, −31.2 */
+const CENTS = [4, 5, 6, 7].map(h => { const c = 1200 * Math.log2(h / 4) % 1200; return c - Math.round(c / 100) * 100; });
+const cents = (c: number) => Math.abs(c) < 0.05 ? '0¢' : `${c > 0 ? '+' : '−'}${Math.abs(c).toFixed(0)}¢`;
+
+export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState, ev: BluesEvents) {
+  const b = blues(st.root), [I, IV, V] = b.chords;
+  box.replaceChildren(
+    H('div', { class: 'phead' }, H('h2', {}, `Blues in ${st.root}`, H('span', { class: 'sub' }, b.chords.map(x => x.name).join(' · ')))),
+    H('p', { class: 'pkey' }, `Home is ${st.root} minor: the notes and chords of ${st.relMajor} major, so it is the same map with the star on ${st.root}.`));
+
+  // with the lead layer on, its section leads: it is what the map is showing
+  if (st.lead) box.append(leadSection(st.root, b.chords[st.chord ?? 0], b));
+
+  // the left panel: the ideas that hold for every chord
+  side.replaceChildren(H('div', { class: 'phead' }, H('h2', {}, 'Blues basics')), betweenFrets(st.root, I));
+  // the three fundamentals, a 3rd harmonic apart; their 7th chords; the pentatonic as their roots and ♭7s
+  const order = [IV, I, V];
+  const node = (c: BluesChord, role: string) => H('div', { class: 'fn' }, H('b', {}, c.root), H('small', {}, c.numeral.replace('7', '')), H('span', {}, role));
+  const arrow = () => H('div', { class: 'farrow' }, H('small', {}, '×3'), arrowSvg());
+  side.append(sec('Three fundamentals', 'fundamentals',
+    H('p', {}, 'The blues is built on three notes, each the 3rd harmonic of the one before (×3: an octave and a fifth up):'),
+    H('div', { class: 'fund' }, node(IV, `the parent: ${I.root} is its 3rd harmonic`), arrow(), node(I, 'home'), arrow(), node(V, `${I.root}’s 3rd harmonic`))));
+
+  side.append(sec('Their 7th chords', 'harmonic7',
+    H('p', {}, 'Each fundamental with its harmonics 5, 3 and 7: a dominant 7th.'),
+    miniMap(st.root, st.chord === null ? null : b.chords[st.chord]),
+    H('table', { class: 'harm' },
+      H('thead', {}, H('tr', {}, H('th', {}, ''), ...['1', '3 (h5)', '5 (h3)', '♭7 (h7)'].map(h => H('th', {}, h)))),
+      H('tbody', {},
+        ...order.map(c => H('tr', { class: st.chord !== null && b.chords[st.chord] === c ? 'cur' : '' },
+          H('td', {}, H('b', {}, c.name), ' ', H('small', {}, c.numeral)), ...c.tones.map((t, i) => H('td', { class: i === 3 ? 'h7' : '' }, t)))),
+        H('tr', { class: 'cents' }, H('td', {}, 'vs the fret'), ...CENTS.map((c, i) => H('td', { class: i === 3 ? 'h7' : '' }, cents(c)))))),
+    H('p', { class: 'psub' }, 'The dotted line is the map’s minor 3rd, as everywhere: it reaches the grid’s ♭7, 9/5. The true ♭7, the 7th harmonic 7/4, has no grid point and sits 31¢ under the fret, the widest gap of any chord tone ', info('harmonic7'))));
+
+  const pent = ['1', '♭3', '4', '5', '♭7'] as const;
+  side.append(sec(`The ${st.root} minor pentatonic`, 'pentatonic',
+    miniMap(st.root, st.chord === null ? null : b.chords[st.chord], 'minor'),
+    H('p', {}, H('b', {}, pent.map(d => b.note(d).name).join(' ')), ` (ringed blue): the three roots and their three ♭7s. It holds the 5ths of ${I.name} and ${IV.name}, which are roots too.`),
+    H('p', { class: 'psub' }, `It has none of the 3rds, ${order.map(c => c.tones[1]).join(' ')}, nor ${V.name}’s 5th, ${V.tones[2]}. The missing 3rds are why the blues bends.`)));
+
+  // the major pentatonic: the 3rds the minor lacks (two of them), none of its ♭7s; borrowed over the I
+  const n = (k: number) => intervalNote(st.root, k), maj = [0, 2, 4, 7, 9].map(n);
+  side.append(sec(`The ${st.root} major pentatonic`, 'majorPentatonic',
+    miniMap(st.root, st.chord === null ? null : b.chords[st.chord], 'major'),
+    H('p', {}, H('b', {}, maj.join(' ')), ` (ringed pink): the 3rds of ${I.name} and ${IV.name} and every chord’s 5th, but none of the ♭7s.`),
+    H('p', {}, `Borrowed mostly over ${I.name}, most played first:`),
+    H('ol', { class: 'borrows' },
+      H('li', {}, H('b', {}, `3 (${n(4)})`), ` ${I.name}’s own 3rd, reached by the ♭3 → 3 hammer-on, slide or curl, or played outright (Chuck Berry’s double stops).`),
+      H('li', {}, H('b', {}, `6 (${n(9)})`), ' the sweet note, and the 6 → ♭7 bend toward the 7th harmonic (B.B. King).'),
+      H('li', {}, H('b', {}, `2 (${n(2)})`), ` the 9th; B.B. King’s box bends it a whole step to the 3 (${n(2)} → ${n(4)}).`)),
+    H('p', { class: 'psub' }, `Over ${IV.name} its ${n(4)} clashes, a half step over the chord’s ♭7, so players switch back to the minor; its ${n(9)} is ${IV.name}’s 3rd.`)));
+
+  // the 12-bar form: click a bar to pick out its chord
+  const grid = H('div', { class: 'bars' }, ...b.form.map((x, i) => {
+    const cur = st.bar === i, same = st.chord !== null && b.chords.indexOf(x) === st.chord;
+    const btn = H('button', { type: 'button', class: `bar${cur ? ' cur' : same ? ' same' : ''}`, 'aria-pressed': String(cur) },
+      H('b', {}, x.name), H('small', {}, x.numeral));
+    btn.addEventListener('click', () => ev.bar(i));
+    return btn;
+  }));
+  box.append(sec('The 12-bar form', 'twelveBar', grid));
+}
+
+const FIT = '#15803d', BEND = '#b45309', PENT = '#2563eb', MAJ = '#db2777';
+
+const arrowSvg = () => {
+  const s = S('svg', { viewBox: '0 0 28 12', width: 28, height: 12, 'aria-hidden': 'true' });
+  s.append(S('path', { d: 'M1 6 H22 M17 1.5 L23 6 L17 10.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return s;
+};
+
+/** a small piece of the map: the three dominant 7ths as on the big map (▲ triad, dotted minor 3rd out
+ *  to the ♭7), in the locked geometry; with `ring`, that pentatonic's notes get the map's ring (blue minor, pink major) */
+function miniMap(root: string, cur: BluesChord | null, ring: 'minor' | 'major' | null = null) {
+  const P = (a: number, b: number): [number, number] => { const [x, y] = xy([a, b]); return [x, -y]; };
+  const pts: [number, number][] = [];
+  for (const r of [-1, 0, 1]) pts.push([r, 0], [r + 1, 0], [r, 1], [r + 2, -1]);
+  const xs = pts.map(p => P(...p)), k = 44, R = 12, pad = R + 6;
+  const x0 = Math.min(...xs.map(p => p[0])), y0 = Math.min(...xs.map(p => p[1]));
+  const W = (Math.max(...xs.map(p => p[0])) - x0) * k + 2 * pad, Hh = (Math.max(...xs.map(p => p[1])) - y0) * k + 2 * pad;
+  const at = (a: number, b: number) => { const [x, y] = P(a, b); return [(x - x0) * k + pad, (y - y0) * k + pad]; };
+  const s = S('svg', { class: 'mini', viewBox: `0 0 ${W.toFixed(1)} ${Hh.toFixed(1)}`, role: 'img', 'aria-label': 'The three dominant 7ths on the map' });
+  const chords = [[-1, 'IV7'], [0, 'I7'], [1, 'V7']] as const;
+  for (const [r, num] of chords) {
+    const tri = [at(r, 0), at(r + 1, 0), at(r, 1)], on = cur?.numeral === num;
+    s.append(S('polygon', { points: tri.map(p => p.join()).join(' '), fill: on ? '#fde9c8' : '#fdf3e1', stroke: '#1f2937', 'stroke-width': on ? 2.6 : 1.6, 'stroke-linejoin': 'round' }));
+    const [f, g] = [at(r + 1, 0), at(r + 2, -1)];
+    s.append(S('line', { x1: f[0], y1: f[1], x2: g[0], y2: g[1], stroke: '#1f2937', 'stroke-width': 2.4, 'stroke-dasharray': '0 6', 'stroke-linecap': 'round' }));
+    const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3 + 4;
+    s.append(S('text', { x: cx, y: cy, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: '#111827' }, num));
+  }
+  const seen = new Set<string>(), SET = new Set(ring === 'major' ? [0, 2, 4, 7, 9] : [0, 3, 5, 7, 10]);
+  for (const [a, b] of pts) {
+    if (seen.has(`${a},${b}`)) continue; seen.add(`${a},${b}`);
+    const [x, y] = at(a, b), f = fret([a, b]);
+    if (ring && SET.has(f)) s.append(S('circle', { cx: x, cy: y, r: R + 3.5, fill: 'none', stroke: ring === 'major' ? MAJ : PENT, 'stroke-width': 2.2 }));
+    s.append(S('circle', { cx: x, cy: y, r: R, fill: '#fff', stroke: '#4a5568', 'stroke-width': 1.4 }),
+      S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: '#111827' }, intervalNote(root, f)));
+  }
+  return s;
+}
+
+/** a move's main reason, as a small outlined pill: the blue areas in the bend color, resolve green, tension red */
+const tag = (r: Reason) => H('span', { class: `rtag ${r === 'resolve' ? 'res' : r === 'tension' ? 'ten' : 'area'}` }, r);
+
+/** the opening idea, for any chord: the blues scale is on the frets, but the notes the blues is after lie
+ *  between them; every bend, curl and slide exists to reach one of them, or to land on a chord tone */
+function betweenFrets(root: string, I: BluesChord) {
+  const W = 290, Y = 40, x = (c: number) => 14 + c * 0.218;
+  const s = S('svg', { class: 'between', viewBox: `0 0 ${W} 100`, width: W, height: 100, role: 'img', 'aria-label': 'The frets against the blue areas' });
+  // the blue 3rd from the ♭3 fret up to 5/4, where a curl goes; faint below the fret down to 7/6 (267¢),
+  // the book's lower edge, reached by voices and the harmonica rather than the guitar
+  const AREAS: [number, number, string][] = [[300, 1200 * Math.log2(5 / 4), 'blue 3rd'], [1200 * Math.log2(11 / 8), 600, 'blue 5th'], [1200 * Math.log2(7 / 4), 1000, '7/4']];
+  s.append(S('rect', { x: x(1200 * Math.log2(7 / 6)), y: Y - 13, width: x(300) - x(1200 * Math.log2(7 / 6)), height: 26, fill: BEND, 'fill-opacity': 0.07 }));
+  for (const [lo, hi, l] of AREAS) s.append(
+    S('rect', { x: x(lo), y: Y - 13, width: x(hi) - x(lo), height: 26, fill: BEND, 'fill-opacity': 0.22 }),
+    S('text', { x: (x(lo) + x(hi)) / 2, y: Y - 18, 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle', fill: BEND }, l));
+  s.append(S('line', { x1: x(0) - 6, y1: Y, x2: x(1200) + 6, y2: Y, stroke: '#a0aec0', 'stroke-width': 1.2 }));
+  const scale = new Set([0, 3, 5, 6, 7, 10, 12]);
+  for (let k = 0; k <= 12; k++) {
+    const on = scale.has(k);
+    s.append(S('line', { x1: x(k * 100), y1: Y - 5, x2: x(k * 100), y2: Y + 5, stroke: '#4a5568', 'stroke-width': 1.2 }),
+      S('text', { x: x(k * 100), y: Y + 18, 'font-size': 10.5, 'text-anchor': 'middle', fill: on || k === 4 ? '#111827' : '#718096', 'font-weight': on || k === 4 ? 700 : 400 }, INTERVALS[k % 12]),
+      S('text', { x: x(k * 100), y: Y + 31, 'font-size': 9.5, 'text-anchor': 'middle', fill: '#718096' }, intervalNote(root, k)));
+    if (on) s.append(S('circle', { cx: x(k * 100), cy: Y, r: 4, fill: PENT }));
+  }
+  // the I chord's 3rd, missing from the scale; the 7th harmonic, under the ♭7 fret
+  s.append(S('rect', { x: x(400) - 4, y: Y - 4, width: 8, height: 8, transform: `rotate(45 ${x(400)} ${Y})`, fill: FIT }),
+    S('circle', { cx: x(AREAS[2][0]), cy: Y, r: 3.6, fill: '#fff', stroke: BEND, 'stroke-width': 1.6 }));
+  const key = (mark: Node, label: string, at: number) => {
+    const g = S('g', { transform: `translate(${at},${Y + 50})` });
+    g.append(mark, S('text', { x: 8, y: 3.5, 'font-size': 10.5, fill: '#4a5568' }, label));
+    return g;
+  };
+  s.append(key(S('circle', { r: 4, fill: PENT }), 'blues scale', 10),
+    key(S('rect', { x: -4, y: -4, width: 8, height: 8, transform: 'rotate(45)', fill: FIT }), `${I.name}’s 3rd`, 92),
+    key(S('rect', { x: -5, y: -6, width: 10, height: 12, rx: 2, fill: BEND, 'fill-opacity': 0.22 }), 'between frets', 170));
+  const li = (r: Reason, ...body: (Node | string)[]) => H('li', {}, tag(r), ' ', ...body);
+  return H('section', { class: 'psec between' },
+    H('h3', {}, 'The blues lives between the frets'),
+    s,
+    H('ul', { class: 'reasons' },
+      li('blue 3rd', 'The scale has the ♭3, the chord the 3: curl, bend or slide ♭3 → 3, or hover between ', info('blue3')),
+      li('blue 5th', 'Passed, not held: slide 4 → ♭5 → 5'),
+      li('7th harmonic', '31¢ under the ♭7 fret: play the ♭7 (close, and the band plays it) or bend up from the 6 ', info('harmonic7')),
+      li('resolve', 'A note that rubs glides onto a chord tone: 4 → 5, ♭7 → 1'),
+      li('tension', 'The reverse: bend onto a note that rubs, then let go')));
+}
+
+/** the lead over one chord: which pentatonic notes fit, then each bend on its own short pitch ruler */
+function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>) {
+  const penta = (['1', '♭3', '4', '5', '♭7'] as const).map(b.note);
+  const fits = penta.filter(n => fitOver(n, c) !== null).length;
+  const chips = H('p', { class: 'chips' }, ...penta.map(n => {
+    const h = fitOver(n, c);
+    return H('span', { class: `chip ${h ? 'fit' : 'rub'}` }, H('b', {}, n.name), H('i', {}, h ? String(h) : 'X'));
+  }));
+  const mv = practiceMoves(root, c);
+  return H('section', { class: 'psec' },
+    H('h3', {}, `The lead over ${c.name}`, info('fit')),
+    H('p', {}, H('b', {}, `${fits} of 5`), ` pentatonic notes are harmonics of ${c.root} (the number); the rest rub (X).`),
+    chips,
+    H('h3', { class: 'sub3' }, 'Bends and slides, most played first', info('bends')),
+    commonNote(c, b),
+    H('ol', { class: 'moves-r' }, ...mv.map(m => H('li', { class: m.kind },
+      moveLine(m, root, c), H('small', {}, m.why + '.'), ...(m.kind === 'hold' ? [] : [ruler(m, root)])))));
+}
+
+/** what every move is about: the pentatonic lacks each chord's 3rd (its 5th harmonic), and the space
+ *  between ♭3 and 3 is the blue third; then the five kinds of move, as the same tags the list uses */
+function commonNote(c: BluesChord, b: ReturnType<typeof blues>) {
+  const pair = (x: BluesChord) => `${intervalNote(x.root, 3)} → ${intervalNote(x.root, 4)}`;
+  const KINDS: [PracticeMove['kind'], string][] = [
+    ['bend', 'push the string up, to the next fret or two'], ['curl', 'a small bend that stops between frets'],
+    ['slide', 'run along the string through the frets'], ['hold', 'land on it, don’t move it']];
+  return H('div', { class: 'common' },
+    H('p', {}, 'Each chord has its own blue 3rd: ',
+      ...b.chords.flatMap((x, i) => [i ? ', ' : '', H(x === c ? 'b' : 'span', {}, `${pair(x)} over ${x.name}`)]), '.'),
+    H('dl', { class: 'kinds' }, ...KINDS.flatMap(([k, d]) => [H('dt', {}, H('span', { class: `kind ${k}` }, k)), H('dd', {}, d)])));
+}
+
+/** "1  curl  C → C♯  ♭3 → 3": the notes in this key, and the intervals that hold in any key; over IV7
+ *  and V7 the intervals again from the chord's root, where the move often makes more sense */
+function moveLine(m: PracticeMove, root: string, c: BluesChord) {
+  const seq = (a: string, via: string[], b: string) => m.kind === 'hold' ? a : [a, ...via, b].join(' → ');
+  const notes = seq(m.from, m.via.map(v => v.name), m.to);
+  const ints = seq(m.fromI, m.via.map(v => v.i), m.toI);
+  return H('div', { class: 'mline' }, H('span', { class: 'rank' }, String(m.rank)), H('span', { class: `kind ${m.kind}` }, m.kind),
+    H('b', {}, notes), tag(m.reason),
+    ...(m.stop?.label === '7/4' ? [info('harmonic7')] : []),
+    H('span', { class: 'ints' }, ...(m.chordI ? [`${ints} in ${root}`, H('span', { class: 'sep' }, '·'),
+      H('span', { class: 'chord' }, `${seq(m.chordI.from, m.chordI.via, m.chordI.to)} of ${c.name}`)] : [ints])));
+}
+
+/** a short pitch ruler, one tick per fret: a bend arcs up to the target fret, a slide runs along the
+ *  string through each fret; a between-fret stop (the blue third, the low 7/4) is a hollow ring */
+function ruler(m: PracticeMove, root: string) {
+  const end = m.frets * 100, lo = Math.min(0, end), hi = Math.max(lo + 200, 0, end);
+  const W = 270, Y = 30, x = (c: number) => 16 + (c - lo) * 0.9;
+  const s = S('svg', { class: 'ruler', viewBox: `0 0 ${W} 50`, width: W, height: 50, role: 'img', 'aria-label': `${m.kind} ${m.from} to ${m.to}` });
+  s.append(S('line', { x1: x(lo - 12), y1: Y, x2: x(hi + 12), y2: Y, stroke: '#a0aec0', 'stroke-width': 1.2 }));
+  for (let c = lo; c <= hi; c += 100) {
+    const k = c / 100, tgt = k === m.frets, st = k === 0;
+    s.append(S('line', { x1: x(c), y1: Y - 5, x2: x(c), y2: Y + 5, stroke: '#4a5568', 'stroke-width': 1.4 }),
+      S('text', { x: x(c), y: Y + 17, 'font-size': 11, 'text-anchor': 'middle', fill: '#4a5568', 'font-weight': tgt || st ? 700 : 400 },
+        intervalNote(root, m.fromPc - pcOf(root) + k)));
+  }
+  const x0 = x(0), x1 = x(end), dir = Math.sign(end), h = 7, w = 4;
+  if (m.kind === 'slide') {
+    // along the string: a straight run just above the line, a dot on each fret passed
+    const yy = Y - 9, bx = x1 - dir * (h + 4), ex = x1 - dir * 4;
+    s.append(S('line', { x1: x0, y1: yy, x2: bx, y2: yy, stroke: BEND, 'stroke-width': 2, 'stroke-linecap': 'round' }),
+      S('polygon', { points: `${ex},${yy} ${bx},${yy - w} ${bx},${yy + w}`, fill: BEND }));
+    for (let k = 1; k < Math.abs(m.frets); k++) s.append(S('circle', { cx: x(k * 100 * dir), cy: yy, r: 2.6, fill: BEND }));
+  } else {
+    // a bend: an arc up to the fret, the arrowhead along the curve's end tangent
+    const cx = (x0 + x1) / 2, cy = 2, tx = x1 - cx, ty = Y - cy, L = Math.hypot(tx, ty), ux = tx / L, uy = ty / L;
+    const bx = x1 - ux * (h + 5), by = Y - 2 - uy * (h + 5), ex = x1 - ux * 5, ey = Y - 2 - uy * 5;
+    s.append(S('path', { d: `M${x0},${Y - 4} Q${cx},${cy} ${bx},${by}`, fill: 'none', stroke: BEND, 'stroke-width': 2, 'stroke-linecap': 'round' }),
+      S('polygon', { points: `${ex},${ey} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`, fill: BEND }));
+  }
+  if (m.stop) s.append(S('circle', { cx: x(m.stop.cents), cy: Y, r: 4, fill: '#fff', stroke: BEND, 'stroke-width': 1.6 }),
+    S('text', { x: x(m.stop.cents), y: Y + 17, 'font-size': 10, 'font-weight': 600, 'text-anchor': 'middle', fill: BEND }, m.stop.label));
+  // the start (blue: in the blues scale; hollow: outside it) and the target fret (green: fits the chord; orange: rubs)
+  s.append(S('circle', { cx: x0, cy: Y, r: 4.5, fill: m.outside ? '#fff' : PENT, stroke: PENT, 'stroke-width': 1.6 }),
+    S('rect', { x: x1 - 4, y: Y - 4, width: 8, height: 8, transform: `rotate(45 ${x1} ${Y})`, fill: m.harmonic === null ? '#c2410c' : FIT }));
+  return s;
+}

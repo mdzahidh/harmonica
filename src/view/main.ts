@@ -1,299 +1,350 @@
-// Harmonica: the key's neighbourhood map, for guitarists. The map, the numbers and the colour code are
-// the book's (src/core, locked); everything here is the interactive shell around them.
-import { NAMES, chord, fret, mod, name, spell, type Kind, type Row } from '../core/cd';
-import { DEFAULT_ENCODING, ORDER, cmapAt, colourOf, inkOf, levelText, levelsShown, type Encoding } from '../core/colour';
-import { buildMap, type MapNote, type MapTriangle } from '../core/map';
-import { PALETTE, type CmapKey } from '../core/palette';
-import { playMidi, playVoicing, rootVoicing, voiceLead, type Voicing } from './audio';
-import { fretboard, type Mark } from './fretboard';
-import { renderMap, type MapHandle } from './mapView';
+// Harmonica: the key's neighborhood map. The map, the numbers and the color code are the book's
+// (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
+// book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
+import { NAMES, fret, mod, name, type Pt, type Row } from '../core/cd';
+import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
+import { type MapModel, type MapTriangle } from '../core/map';
+import { homeMap, mapRoot } from './homeMap';
+import { PALETTE } from '../core/palette';
+import { info, infoOpen, setInfoContext } from './info';
+import { renderMap, type Layers, type MapHandle } from './mapView';
+import { renderPanel } from './panel';
+import { renderBlues } from './bluesPanel';
+import { INTERVALS, blues, dominantOf, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
+import { renderStory } from './keyStory';
 import { H, S } from './svg';
 import './style.css';
 
 type Home = [number, '' | 'm'];
-interface Step { from: Home; to: Home; vl: number; td: number; label: string }
 
-// ---------------------------------------------------------------- state (settings remembered per browser)
-const STORE = 'harmonica-settings-v1';
-interface Settings { enc: Encoding; scope: number; sound: boolean }
-const settings: Settings = { enc: { ...DEFAULT_ENCODING }, scope: 3, sound: true };
-try { const s = JSON.parse(localStorage.getItem(STORE) || '{}'); Object.assign(settings.enc, s.enc || {}); if (s.scope != null) settings.scope = s.scope; if (s.sound != null) settings.sound = s.sound; } catch { /* no storage */ }
-if (!(settings.enc.cmap in PALETTE.cmaps)) settings.enc.cmap = DEFAULT_ENCODING.cmap;
+// ---------------------------------------------------------------- state (remembered per browser)
+const STORE = 'harmonica-settings-v2';
+const BARE: Layers = { scale: false, tritone: false, vl: false, td: false, color: 'off' };
+const settings = { layers: { ...BARE }, mode: 'key' as 'key' | 'blues' | 'story', penta: false, major: false, lead: false,
+  /** the blues' key, A unless changed: the most played blues key on guitar */
+  bluesRoot: 9 };
+try {
+  const s = JSON.parse(localStorage.getItem(STORE) || '{}');
+  Object.assign(settings.layers, s.layers || {});
+  if (s.mode === 'blues' || s.mode === 'story') settings.mode = s.mode;
+  settings.penta = !!s.penta; settings.major = !!s.major;
+  if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
+  if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
+  delete (settings.layers as Partial<Record<string, unknown>>).colour;
+} catch { /* no storage */ }
+{ // a link can open a view: ?view=key|blues|story
+  const v = new URLSearchParams(location.search).get('view');
+  if (v === 'key' || v === 'blues' || v === 'story') settings.mode = v;
+}
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch { /* no storage */ } };
+/** the book's color code (Parula, TD on [0, 12] or VL), keyed by the color layer */
+const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: settings.layers.color === 'vl' ? 'vl' : 'td' });
 
 const parseHash = (): Home | null => { const m = location.hash.match(/^#(\d{1,2})(m?)$/); return m && +m[1] < 12 ? [+m[1], m[2] as '' | 'm'] : null; };
 let home: Home = parseHash() ?? [0, ''];
-let trail: Step[] = [];
-let voicing: Voicing = rootVoicing(...home);
-let preview: Row | null = null;          // what the inspector shows (hovered or tapped chord)
-let noteSel: MapNote | null = null;
+let model: MapModel, handle: MapHandle;
+let selected: MapTriangle | null = null;          // the chord clicked on the map
+let bluesChord: number | null = null, bluesBarIdx: number | null = null;   // the blues view: I7 / IV7 / V7 picked out, and the bar clicked
 
 // ---------------------------------------------------------------- layout
 const app = document.getElementById('app')!;
 const rootBtns = H('div', { class: 'roots', role: 'group', 'aria-label': 'Home root' });
-const kindBtns = H('div', { class: 'seg', role: 'group', 'aria-label': 'Major or minor' });
-const scopeSel = H('select', { 'aria-label': 'Show' });
-[['0', 'The key only'], ['1', '+ 1st order (shares an edge)'], ['2', '+ 2nd order (shares a note)'], ['3', '+ 3rd order (everything)']]
-  .forEach(([v, l]) => scopeSel.append(H('option', { value: v }, l)));
-const settingsBtn = H('button', { class: 'btn ghost', type: 'button', 'aria-expanded': 'false' }, 'Display');
-const soundBtn = H('button', { class: 'btn ghost', type: 'button' });
-const settingsPanel = H('div', { class: 'panel settings', hidden: '' });
+/** the Key view's picker: each major key above its relative minor, one column per map, in fifths from C */
+const keyGrid = H('div', { class: 'keygrid', role: 'group', 'aria-label': 'Home key' });
+const layerBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Layers' });
+const bluesBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Blues' });
+const modeSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'View' });
 const svg = S('svg', { class: 'map', role: 'img' });
 const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: 'Zoom in' }, '+'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0', title: 'Fit' }, '⤢'));
 const legend = H('div', { class: 'legend' });
-const inspector = H('section', { class: 'inspector', 'aria-live': 'polite' });
-const trailBox = H('section', { class: 'trail' });
+const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
+/** the left panel: what holds for the whole view (the blues' ideas), while the right one follows the selection */
+const side = H('aside', { class: 'panel side' });
+/** the Key Story view: the two diagrams from the harmony notes, in place of the map */
+const story = H('section', { class: 'story', hidden: '' });
+const homePick = H('span', { class: 'k' }, 'Home');
+const stage = H('div', { class: 'stage' }, side,
+  H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, zoomBar), legend),
+  panel);
 
 app.append(
-  H('header', {},
-    H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), H('span', {}, 'the key’s neighbourhood, for guitar')),
-    H('div', { class: 'tools' }, soundBtn, settingsBtn)),
-  settingsPanel,
-  H('div', { class: 'pick' }, H('span', { class: 'k' }, 'Home'), rootBtns, kindBtns, H('label', { class: 'scope' }, H('span', { class: 'k' }, 'Show'), scopeSel)),
-  H('div', { class: 'stage' },
-    H('div', { class: 'mapwrap' }, svg, zoomBar),
-    H('aside', {}, inspector, trailBox)),
-  legend,
+  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), H('span', {}, 'the key’s neighborhood'))),
+  H('div', { class: 'pick' }, homePick, rootBtns, keyGrid, H('span', { class: 'mode' }, H('span', { class: 'k' }, 'View'), modeSeg)),
+  stage, story,
   howTo());
 
 // ---------------------------------------------------------------- the map
 const pz = panZoom(svg);
-let handle: MapHandle;
 let lastHome = '';
 zoomBar.addEventListener('click', e => { const z = (e.target as HTMLElement).dataset.z; if (z) pz.zoom(+z); });
 
 function draw() {
-  const m = buildMap(home[0], home[1], settings.scope);
-  svg.setAttribute('aria-label', `Neighbourhood map of ${m.name}`);
-  handle = renderMap(svg, m, home, settings.enc, {
-    hover: t => { if (t) { noteSel = null; preview = t.row; } else preview = null; handle.highlight(preview); inspect(); },
-    pick: onPick,
-    note: onNote,
-  });
-  const key = home.join('|');
+  const isStory = settings.mode === 'story';
+  stage.hidden = homePick.hidden = isStory; story.hidden = !isStory;
+  (app.querySelector('.howto') as HTMLElement | null)?.toggleAttribute('hidden', isStory);
+  if (isStory) { rootBtns.hidden = keyGrid.hidden = true; renderStory(story); return; }
+  const isBlues = settings.mode === 'blues';
+  layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
+  side.hidden = !isBlues; side.parentElement!.classList.toggle('three', isBlues);
+  if (isBlues) { drawBlues(); return; }
+  const m = model = homeMap(home[0], home[1]);   // a minor home is drawn on its relative major's map
+  svg.setAttribute('aria-label', `Neighborhood map of ${m.name}`);
+  handle = renderMap(svg, m, enc(), settings.layers, t => select(t));
+  const box = handle.box;
+  // keep the selection across a redraw (a layer toggled): the same place on the new map
+  selected = selected && m.triangles.find(t => t.place.join() === selected!.place.join()) || null;
+  showSelection();
+  fitOnce(box);
+  showLegend(m.tritone.ends);
+}
+/** fit the view when the map itself changes (a new home, or the other view) */
+function fitOnce(box: [number, number, number, number]) {
+  const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
   if (key !== lastHome) {
-    pz.fit(handle.box); lastHome = key;
+    pz.fit(box); lastHome = key;
     // on a phone the whole map is too small to read: start on the key, pinch or drag for the rest
     const w = svg.clientWidth;
     if (w && w < 640) pz.zoom(Math.min(2.4, 640 / w * 1.1));
   }
-  handle.highlight(preview);
 }
 
-// a click moves home there (as in the book); on touch the first tap previews, the second moves
-function onPick(t: MapTriangle, pointer: string) {
-  if (pointer !== 'mouse' && preview !== t.row) {
-    preview = t.row; noteSel = null; handle.highlight(preview); inspect();
-    if (settings.sound) playMidi([voicing.bass, ...voiceLead(voicing, home, [t.row.root, t.row.kind] as [number, Kind]).voices.map(v => v.midi)]);
-    return;
+// ---------------------------------------------------------------- the blues view
+// Home is the blues' minor key, drawn on its relative major's map (A minor: C major's). On it: the three
+// fundamentals' dominant 7ths, and as a layer the minor pentatonic, the fundamentals plus their 7th harmonics.
+const bluesRoot = () => NAMES[home[0]];
+function drawBlues() {
+  // the notes are named as intervals from the blues' root against its major scale (1 ♭3 4 5 ♭7, 3, 6…),
+  // the guitarist's system, as in the panel: unlike the key's degrees (3̂), it needs only the root
+  const base = homeMap(home[0], 'm');
+  // one name per note, spelled from the root as the panel spells it, with its interval number (1 ♭3 4 5 ♭7 …)
+  const m = model = { ...base, notes: base.notes.map(n => {
+    const k = mod(fret([n.a, n.b]) - home[0], 12);
+    return { ...n, names: [`${intervalNote(NAMES[home[0]], k)} (${INTERVALS[k]})`] };
+  }) };
+  svg.setAttribute('aria-label', `Blues in ${bluesRoot()} on the map`);
+  const b = blues(bluesRoot()), n = m.notes.find(x => x.root)!, R: Pt = [n.a, n.b];
+  const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
+  handle = renderMap(svg, m, enc(), BARE, t => {                 // click one of the three chords to pick it out
+    const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.place.join() === ['up', ...at(x.step)].join());
+    bluesChord = i >= 0 && i !== bluesChord ? i : null; bluesBarIdx = null; draw();
+  });
+  const roots = [-1, 0, 1].map(at);                              // IV ← I → V along the fifths
+  // the lead's notes on the map: the fundamentals (D A E) and the ♭7s they reach (C G D), as in the pentatonic layer
+  const cur = b.chords[bluesChord ?? 0], deg = [['4', '1', '5'], ['♭3', '♭7', '4']] as const;
+  const lead = settings.lead ? [roots, roots.map(sev)].flatMap((run, k) => run.map((pt, i) => {
+    const h = fitOver(b.note(deg[k][i]), cur);
+    return { pt, label: h ? String(h) : 'X', fit: h !== null };
+  })) : null;
+  handle.blues({
+    chords: b.chords.map((x, i) => ({ root: at(x.step), name: x.name, numeral: x.numeral, current: i === (settings.lead ? bluesChord ?? 0 : bluesChord) })),
+    pentatonic: settings.penta ? [roots, roots.map(sev)] : null,
+    major: settings.major ? [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]] : null,   // A E B; F♯ C♯
+    lead,
+  });
+  renderBlues(panel, side, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: settings.lead }, {
+    bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
+  });
+  syncBluesBar();
+  fitOnce(handle.box);
+  showBluesLegend();
+}
+const pentaBtn = H('button', { type: 'button', class: 'toggle' }, H('i', { 'aria-hidden': 'true' }), 'Minor pentatonic');
+pentaBtn.addEventListener('click', () => { settings.penta = !settings.penta; save(); draw(); });
+const majorBtn = H('button', { type: 'button', class: 'toggle' }, H('i', { 'aria-hidden': 'true' }), 'Major pentatonic');
+majorBtn.addEventListener('click', () => { settings.major = !settings.major; save(); draw(); });
+const leadBtn = H('button', { type: 'button', class: 'toggle' }, H('i', { 'aria-hidden': 'true' }), 'Lead over the chord');
+leadBtn.addEventListener('click', () => { settings.lead = !settings.lead; save(); draw(); });
+const chordSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Chord under the lead' });
+bluesBar.append(H('span', { class: 'tg' }, pentaBtn, info('pentatonic')), H('span', { class: 'tg' }, leadBtn, info('fit')), chordSeg, H('span', { class: 'tg' }, majorBtn, info('majorPentatonic')));
+function syncBluesBar() {
+  pentaBtn.setAttribute('aria-pressed', String(settings.penta));
+  majorBtn.setAttribute('aria-pressed', String(settings.major));
+  leadBtn.setAttribute('aria-pressed', String(settings.lead));
+  chordSeg.hidden = !settings.lead;
+  chordSeg.replaceChildren(...blues(bluesRoot()).chords.map((x, i) => {
+    const btn = H('button', { type: 'button', 'aria-pressed': String(i === (bluesChord ?? 0)) }, H('b', {}, x.name), ` ${x.numeral}`);
+    btn.addEventListener('click', () => { bluesChord = i; bluesBarIdx = null; draw(); });
+    return btn;
+  }));
+}
+function showBluesLegend() {
+  const r = bluesRoot(), b = blues(r), items: Node[] = [
+    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: '#d69e2e' }, '★')), `home: ${r} minor, the blues’ root`),
+    item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: '#fdf3e1', stroke: '#111827', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
+      S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: '#111827', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-dasharray': '0 4.5' })),
+      'a dominant 7th: its major triad, and the dotted minor 3rd out to the ♭7'),
+  ];
+  if (settings.penta) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#2563eb', 'stroke-opacity': 0.22, 'stroke-width': 9, 'stroke-linecap': 'round' }),
+    S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 })),
+    `the ${r} minor pentatonic: the fundamentals ${[1, 0, 2].map(i => b.chords[i].root).join(' ')} and their ♭7s ${[1, 0, 2].map(i => b.chords[i].tones[3]).join(' ')}`));
+  if (settings.lead) {
+    const badge = (col: string, t: string) => swatch(S('circle', { cx: 14, cy: 8, r: 7, fill: col }),
+      S('text', { x: 14, y: 11.5, 'font-size': 10, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, t));
+    items.push(item(badge('#15803d', '3'), `fits ${b.chords[bluesChord ?? 0].name}: the note’s harmonic number`), item(badge('#c2410c', 'X'), 'rubs: a note to bend from'));
   }
-  moveTo(t.row);
+  if (settings.major) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#db2777', 'stroke-opacity': 0.2, 'stroke-width': 9, 'stroke-linecap': 'round' }),
+    S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 })),
+    `the ${r} major pentatonic: ${(['1', '2', '3', '5', '6'] as const).map(d => intervalNote(r, INTERVALS.indexOf(d))).join(' ')}, borrowed over ${b.chords[0].name}`));
+  items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
+  legend.replaceChildren(H('div', { class: 'keys' }, ...items));
 }
 
-function moveTo(r: Row) {
-  const to: Home = [r.root, r.kind as '' | 'm'];
-  const label = r.chord + (r.alt ? ' / ' + r.alt : '');
-  trail.push({ from: home, to, vl: r.vl, td: r.td12, label });
-  voicing = voiceLead(voicing, home, to);
-  if (settings.sound) playVoicing(voicing);
-  setHome(to, false);
-}
-
-function onNote(n: MapNote) {
-  noteSel = n; preview = null; handle.highlight(null); inspect();
-  if (settings.sound) { const pc = fret([n.a, n.b]); playMidi([48 + pc + (pc < 4 ? 12 : 0)], 0, 0, 0.4); }
-}
-
-function setHome(h: Home, resetTrail: boolean) {
-  home = h; preview = null; noteSel = null;
-  if (resetTrail) { trail = []; voicing = rootVoicing(...h); }
+function setHome(h: Home) {
+  if (mapRoot(...h) !== mapRoot(...home)) selected = null;   // to the relative key the map, and the selection, stay
+  home = h;
+  if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
   history.replaceState(null, '', `#${h[0]}${h[1]}`);
-  syncPicker(); draw(); inspect(); showTrail(); showLegend();
+  syncPicker(); draw();
 }
+
+// ---------------------------------------------------------------- the selected chord
+const keyName = () => `${NAMES[home[0]]} ${home[1] ? 'minor' : 'major'}`;
+const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
+function select(t: MapTriangle | null) { selected = t; showSelection(); }
+/** P, R or L: the reflected triangle if it is drawn, else the nearest drawn copy of that chord */
+function follow(mv: Move) {
+  const want = mv.target.place.join(), [, ta, tb] = mv.target.place;
+  const same = model.triangles.filter(t => t.row.root === pcOf(mv.target.names[0]) && t.row.kind === mv.target.kind);
+  select(model.triangles.find(t => t.place.join() === want)
+    ?? same.sort((u, w) => Math.hypot(u.place[1] - ta, u.place[2] - tb) - Math.hypot(w.place[1] - ta, w.place[2] - tb))[0] ?? null);
+}
+function showSelection() {
+  const t = selected, tr = t ? triadOf(t) : null;
+  renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName() }, { go: follow, close: () => select(null) });
+  if (!t || !tr) { handle.select(null); return; }
+  const d = dominantOf(tr);
+  handle.select({
+    place: t.place,
+    edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, go: () => follow(m) })),
+    tritone: [{ from: pcOf(d.tritone[0]), to: tr.root }, { from: pcOf(d.tritone[1]), to: tr.third }],
+  });
+}
+// a click on the map's background (not on a chord or a badge) clears the selection
+svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .badge')) select(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && selected) select(null); });
+setInfoContext(() => {
+  const rows: Row[] = homeMap(home[0], home[1]).neighbourhood;
+  return { home, homeName: name(...home), keyName: keyName(), rows, sel: selected ? triadOf(selected) : null, selRow: selected?.row ?? null };
+});
+
+// ---------------------------------------------------------------- the view switch
+([['key', 'Key'], ['blues', 'Blues'], ['story', 'Key Story']] as const).forEach(([v, l]) => {
+  const btn = H('button', { type: 'button', 'data-m': v }, l);
+  btn.addEventListener('click', () => {
+    settings.mode = v; selected = null; bluesChord = bluesBarIdx = null; save(); syncMode();
+    // the blues opens in its own key: A, or the last one picked in this view
+    if (v === 'blues') setHome([settings.bluesRoot, 'm']); else draw();
+  });
+  modeSeg.append(btn);
+});
+const syncMode = () => modeSeg.querySelectorAll<HTMLButtonElement>('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.m === settings.mode)));
 
 // ---------------------------------------------------------------- the picker
 NAMES.forEach((n, r) => {
   const b = H('button', { type: 'button', class: 'root', 'data-r': r }, n);
-  b.addEventListener('click', () => { setHome([r, home[1]], true); if (settings.sound) playVoicing(voicing); });
+  b.addEventListener('click', () => setHome([r, settings.mode === 'blues' ? 'm' : home[1]]));
   rootBtns.append(b);
 });
-(['', 'm'] as const).forEach(k => {
-  const b = H('button', { type: 'button', 'data-k': k }, k ? 'minor' : 'major');
-  b.addEventListener('click', () => { setHome([home[0], k], true); if (settings.sound) playVoicing(voicing); });
-  kindBtns.append(b);
-});
+for (let i = 0; i < 12; i++) {
+  const r = mod(7 * i, 12), m = mod(r + 9, 12);
+  const key = (root: number, k: '' | 'm') => {
+    const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, NAMES[root] + k);
+    b.addEventListener('click', () => setHome([root, k]));
+    return b;
+  };
+  keyGrid.append(H('div', { class: 'pair', 'data-map': r }, key(r, ''), key(m, 'm')));
+}
 function syncPicker() {
   rootBtns.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === home[0])));
-  kindBtns.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === home[1])));
-  scopeSel.value = String(settings.scope);
-}
-scopeSel.addEventListener('change', () => { settings.scope = +scopeSel.value; save(); draw(); });
-
-// ---------------------------------------------------------------- the inspector
-const fmtSigned = (from: string, to: string, cost: number) => {
-  const d = mod(NAMES.indexOf(to) - NAMES.indexOf(from), 12);
-  return cost ? `${cost} fret${cost > 1 ? 's' : ''} ${d <= 6 ? 'up' : 'down'}` : 'held';
-};
-const pcsOf = (h: [number, Kind]) => chord(...h).map(fret);
-/** the chord's notes as the grid spells them (E♭m = E♭ G♭ B♭), keyed by pitch class */
-const spelled = (h: [number, Kind]) => new Map(chord(...h).map(p => [fret(p), spell(...p)]));
-const fbMarks = (h: [number, Kind], to: [number, Kind] | null): Mark[] => {
-  const a = spelled(h), b = to ? spelled(to) : new Map<number, string>();
-  return [...[...a].filter(([pc]) => !b.has(pc)).map(([pc, label]) => ({ pc, label, role: 'from' as const })),
-    ...[...b].map(([pc, label]) => ({ pc, label, role: a.has(pc) ? 'held' as const : 'to' as const }))];
-};
-
-function inspect() {
-  inspector.replaceChildren();
-  const hn = name(...home), keyName = `${NAMES[home[0]]} ${home[1] ? 'minor' : 'major'}`;
-  if (noteSel) {
-    const n = noteSel, pc = fret([n.a, n.b]);
-    inspector.append(
-      H('h2', {}, n.names.join(' = ')),
-      H('p', { class: 'sub' }, `in ${keyName}: ${n.vl} fret${n.vl === 1 ? '' : 's'} from the home root, tonal distance ${n.td12.toFixed(2)}`),
-      fretboard([{ pc, role: 'to', label: n.names[0].split(' ')[0] }, ...fbMarks(home, null).filter(x => x.pc !== pc)], '#d69e2e'),
-      H('p', { class: 'hint' }, `● every ${n.names[0].split(' ')[0]} on the neck · ○ the home chord ${hn}`));
-    return;
-  }
-  if (!preview) {
-    const keyRow = buildKeyLine();
-    inspector.append(
-      H('h2', {}, `Home: ${hn}`, H('span', { class: 'chip' }, keyName)),
-      H('p', { class: 'sub' }, `Notes ${[...spelled(home).values()].join(' · ')}. The key’s chords: ${keyRow}.`),
-      fretboard(fbMarks(home, null), '#fff'),
-      H('p', { class: 'hint' }, matchMedia('(hover: hover)').matches
-        ? 'Hover a chord to see the move from here; click it to go there and hear it. Click a note to hear it and find it on the neck.'
-        : 'Tap a chord to see and hear the move; tap it again to go there. Tap a note to find it on the neck.'),
-      playBtn(`Hear ${hn}`, () => playVoicing(voicing)));
-    return;
-  }
-  const r = preview, to: [number, Kind] = [r.root, r.kind];
-  const fill = colourOf(r.vl, r.td12, settings.enc), ink = inkOf(fill).startsWith('rgba(255') ? '#fff' : '#111827';
-  const from = new Set(pcsOf(home)), toPcs = pcsOf(to), marks = fbMarks(home, to);
-  const tdMoves = r.tdMoves.map(m => `${m.from} → ${m.to} (ratio limit ${m.limit}, ${m.cost.toFixed(2)} pure)`);
-  inspector.append(
-    H('h2', {}, `${hn} → ${r.chord}${r.alt ? ' / ' + r.alt : ''}`, r.key ? H('span', { class: 'chip' }, r.key) : '',
-      H('span', { class: 'chip soft' }, ORDER[r.order])),
-    H('div', { class: 'nums' },
-      H('div', {}, H('b', {}, String(r.vl)), H('span', {}, 'VL · frets the fingers move')),
-      H('div', {}, H('b', {}, r.td12.toFixed(2)), H('span', {}, `TD · how far the harmony moves (pure ${r.td.toFixed(2)})`))),
-    H('ul', { class: 'moves' }, ...(r.vlMoves.length ? r.vlMoves.map(m => H('li', {}, `${m.from} → ${m.to}`, H('span', {}, fmtSigned(m.from, m.to, m.cost))))
-      : [H('li', {}, 'no note moves')]),
-      ...[...from].filter(p => toPcs.includes(p)).map(p => H('li', { class: 'held' }, spelled(home).get(p)!, H('span', {}, 'held')))),
-    fretboard(marks, fill, ink),
-    H('p', { class: 'hint' }, `○ ${hn} · ● ${r.chord} · ◉ held. ${r.group[0].toUpperCase() + r.group.slice(1)}.`),
-    H('details', {}, H('summary', {}, 'Why this tonal distance?'),
-      H('p', {}, `Each moving voice is priced by its interval’s odd limit on the lattice: ${tdMoves.join('; ') || 'nothing moves'}. `
-        + `The map shows the 12-TET price of each fret step (etdFret), ${r.td12.toFixed(2)} in total. The arrows on the map trace these moves.`)),
-    H('div', { class: 'row' },
-      playBtn('Hear the move', () => { playVoicing(voicing); playVoicing(voiceLead(voicing, home, to), 0.9); }),
-      goBtn(r)));
-}
-function goBtn(r: Row) {
-  const b = H('button', { class: 'btn primary', type: 'button' }, `Go to ${r.chord}`);
-  b.addEventListener('click', () => moveTo(r));
-  return b;
+  keyGrid.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.r! === home[0] && b.dataset.k === home[1])));
+  keyGrid.querySelectorAll<HTMLElement>('.pair').forEach(p => p.classList.toggle('on', +p.dataset.map! === mapRoot(...home)));
 }
 
-function buildKeyLine() {
-  return buildMap(home[0], home[1], 0).neighbourhood.filter(r => r.order === 0)
-    .sort((a, b) => numOrder(a.key) - numOrder(b.key)).map(r => `${r.chord} (${r.key})`).join(', ');
+// ---------------------------------------------------------------- the layers
+const toggles: [keyof Omit<Layers, 'color'>, string][] = [
+  ['scale', 'Scale boundary'], ['tritone', 'Scale’s tritone'], ['vl', 'Voice-leading distance'], ['td', 'Tonal distance']];
+const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
+([['off', 'none'], ['td', 'tonal'], ['vl', 'voice-leading']] as const).forEach(([v, l]) => {
+  const b = H('button', { type: 'button', 'data-c': v }, l);
+  b.addEventListener('click', () => { settings.layers.color = v; changed(); });
+  colorSeg.append(b);
+});
+toggles.forEach(([k, label]) => {
+  const b = H('button', { type: 'button', class: 'toggle', 'data-l': k }, H('i', { 'aria-hidden': 'true' }), label);
+  b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; changed(); });
+  layerBar.append(H('span', { class: 'tg' }, b, info(k === 'scale' ? 'scale' : k === 'tritone' ? 'tritone' : k)));
+});
+layerBar.append(H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg));
+function syncLayers() {
+  layerBar.querySelectorAll<HTMLButtonElement>('.toggle').forEach(b => b.setAttribute('aria-pressed', String(settings.layers[b.dataset.l as keyof Omit<Layers, 'color'>])));
+  colorSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === settings.layers.color)));
 }
-const numOrder = (rn: string) => ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii'].indexOf(rn.toLowerCase().replace('°', ''));
+function changed() { save(); syncLayers(); draw(); }
 
-function playBtn(label: string, f: () => void) {
-  const b = H('button', { class: 'btn play', type: 'button' }, '▶ ' + label);
-  b.addEventListener('click', f);
-  return b;
+// ---------------------------------------------------------------- the legend: only what is drawn
+const swatch = (...kids: SVGElement[]) => { const s = S('svg', { class: 'sw', viewBox: '0 0 28 16', 'aria-hidden': 'true' }); s.append(...kids); return s; };
+const item = (sw: Node | null, ...text: (Node | string)[]) => H('span', { class: 'item' }, ...(sw ? [sw] : []), H('span', {}, ...text));
+
+// the three edge directions as drawn: → solid, ↗ solid at the lattice's 70°, ↘ dotted. Along the arrow
+// each goes up (×3/2, ×5/4, ×6/5 after an octave); right to left gives the inversion (P4, m6, M6).
+const EDGES: [number, number, number, number, boolean, string][] = [
+  [2, 8, 26, 8, false, 'perfect 5th'],
+  [10.5, 15, 17.5, 1, false, 'major 3rd'],
+  [10.5, 1, 17.5, 15, true, 'minor 3rd'],
+];
+/** an edge swatch with its arrowhead: the arrow points to the note the interval above */
+function edgeSwatch([x1, y1, x2, y2, dot]: typeof EDGES[number]) {
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = 5.5, w = 3.2;
+  const bx = x2 - ux * h, by = y2 - uy * h;               // the arrowhead's base, on the line
+  return swatch(
+    S('line', { x1, y1, x2: bx, y2: by, stroke: '#2d3748', 'stroke-width': dot ? 2.4 : 1.4, 'stroke-linecap': 'round', 'stroke-dasharray': dot ? '0 4.5' : 'none' }),
+    S('polygon', { points: `${x2},${y2} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`, fill: '#2d3748' }));
 }
 
-// ---------------------------------------------------------------- the progression trail
-function showTrail() {
-  trailBox.replaceChildren(H('h3', {}, 'Your progression'));
-  if (!trail.length) { trailBox.append(H('p', { class: 'hint' }, 'Move around the map to build a progression. Each step shows VL | TD.')); return; }
-  const tv = trail.reduce((s, x) => s + x.vl, 0), tt = trail.reduce((s, x) => s + x.td, 0);
-  const line = H('ol', { class: 'chips' }, H('li', {}, name(...trail[0].from)));
-  trail.forEach(s => line.append(H('li', {}, s.label, H('small', {}, `${s.vl} | ${s.td.toFixed(1)}`))));
-  const back = H('button', { class: 'btn ghost', type: 'button' }, '↶ Back');
-  back.addEventListener('click', () => { const s = trail.pop()!; replayVoicing(); setHome(s.from, false); });
-  const clear = H('button', { class: 'btn ghost', type: 'button' }, 'Clear');
-  clear.addEventListener('click', () => { trail = []; voicing = rootVoicing(...home); showTrail(); });
-  trailBox.append(line, H('p', { class: 'sub' }, `${trail.length} move${trail.length > 1 ? 's' : ''} · total VL ${tv}, TD ${tt.toFixed(1)}`),
-    H('div', { class: 'row' }, playBtn('Play it', playTrail), back, clear));
-}
-function replayVoicing() {          // the voicing after the remaining steps
-  voicing = rootVoicing(...(trail[0]?.from ?? home));
-  trail.forEach(s => { voicing = voiceLead(voicing, s.from, s.to); });
-}
-function playTrail() {
-  let v = rootVoicing(...trail[0].from), t = 0;
-  playVoicing(v, t);
-  for (const s of trail) { v = voiceLead(v, s.from, s.to); t += 0.9; playVoicing(v, t); }
+function showLegend(ends: [string, string]) {
+  const L = settings.layers;
+  const items: Node[] = [
+    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: '#d69e2e' }, '★')), 'home chord and root'),
+    ...EDGES.map(e => item(edgeSwatch(e), e[5])),
+    item(H('b', { class: 'eg faded' }, 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
+  ];
+  if (L.tritone) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
+    S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
+    `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));
+  legend.replaceChildren(H('div', { class: 'keys' }, ...items));
+  if (L.color !== 'off') legend.append(colorKey());
 }
 
-// ---------------------------------------------------------------- legend and settings
-function showLegend() {
-  const enc = settings.enc, q = enc.colour_by, [lo, hi] = PALETTE.range[q];
-  const grad = Array.from({ length: 21 }, (_, i) => cmapAt(i / 20, enc)).join(', ');
+function colorKey() {
+  const e = enc(), q = e.colour_by, [lo, hi] = PALETTE.range[q];
+  const grad = Array.from({ length: 21 }, (_, i) => cmapAt(i / 20, e)).join(', ');
   const bar = H('div', { class: 'bar', style: `background:linear-gradient(90deg, ${grad})` });
   if (q === 'td') ([[0, 5.5, 'near'], [5.5, 7.5, 'far'], [7.5, hi, 'remote']] as const).forEach(([a, b, s]) =>
     bar.append(H('span', { style: `left:${(a - lo) / (hi - lo) * 100}%;width:${(b - a) / (hi - lo) * 100}%` }, s)));
   const ticks = H('div', { class: 'ticks' });
   for (let x = Math.ceil(lo); x <= hi; x += q === 'td' ? 2 : 1) ticks.append(H('span', { style: `left:${(x - lo) / (hi - lo) * 100}%` }, x === hi ? `${x}+` : String(x)));
-  const sw = (lv: number) => H('i', { style: lv ? `background:radial-gradient(rgba(0,0,0,.55) 1.1px, transparent 1.5px) 0 0 / ${10 / Math.sqrt(lv)}px ${10 / Math.sqrt(lv)}px, #c9ced6` : 'background:#c9ced6' });
-  const lvls = levelsShown(enc);
-  legend.replaceChildren(
-    H('div', { class: 'cb' }, H('div', { class: 'k' }, q === 'td' ? 'Colour = TD, how far the harmony moves' : 'Colour = VL, how far the fingers move (frets)'), bar, ticks),
-    H('div', { class: 'pats' }, H('div', { class: 'k' }, q === 'td' ? 'Dots = VL in frets (none while smooth, ≤ 2)' : 'Dots = TD band'),
-      H('div', {}, ...levelText(enc).map((s, i) => H('span', { class: 'sw' }, sw(lvls[i]), s)))),
-    H('div', { class: 'keys' },
-      H('span', {}, H('b', { style: 'color:#d69e2e' }, '★'), ' home chord and root'),
-      H('span', {}, H('i', { class: 'outline' }), ` the key (${home[1] ? 'natural minor' : 'major'})`),
-      H('span', {}, H('i', { class: 'tt' }), ' the key’s tritone'),
-      H('span', {}, H('i', { class: 'fade' }), ' faded: a repeat of a chord shown elsewhere'),
-      H('span', {}, '— 5th or major 3rd · ⋯ minor 3rd'),
-      H('span', {}, 'chord: name (numeral), VL | TD · note: name (degree), VL | TD from the root')));
+  const dot = (lv: number) => H('i', { style: lv ? `background:radial-gradient(rgba(0,0,0,.55) 1.1px, transparent 1.5px) 0 0 / ${10 / Math.sqrt(lv)}px ${10 / Math.sqrt(lv)}px, #c9ced6` : 'background:#c9ced6' });
+  const lvls = levelsShown(e);
+  return H('div', { class: 'ckey' },
+    H('div', { class: 'cb' }, H('div', { class: 'k' }, q === 'td' ? 'Color = tonal distance (TD)' : 'Color = voice-leading distance (VL, frets)'), bar, ticks),
+    H('div', { class: 'pats' }, H('div', { class: 'k' }, q === 'td' ? 'Dots = voice-leading distance in frets (none while smooth, ≤ 2)' : 'Dots = tonal distance band'),
+      H('div', {}, ...levelText(e).map((s, i) => H('span', { class: 'dot' }, dot(lvls[i]), s)))));
 }
-
-function buildSettings() {
-  const enc = settings.enc;
-  const mk = <K extends keyof Encoding>(key: K, opts: [string, string][]) => {
-    const s = H('select', {});
-    opts.forEach(([v, l]) => s.append(H('option', { value: v }, l)));
-    s.value = String(enc[key]);
-    s.addEventListener('change', () => { (enc as unknown as Record<string, unknown>)[key] = s.value === 'true' ? true : s.value === 'false' ? false : s.value; save(); draw(); inspect(); showLegend(); });
-    return s;
-  };
-  const reset = H('button', { class: 'btn ghost', type: 'button' }, 'Reset');
-  reset.addEventListener('click', () => { settings.enc = { ...DEFAULT_ENCODING }; save(); buildSettings(); draw(); inspect(); showLegend(); });
-  settingsPanel.replaceChildren(
-    H('label', {}, 'Colour shows ', mk('colour_by', [['td', 'TD: how far the harmony moves'], ['vl', 'VL: how far the fingers move']])),
-    H('label', {}, 'Colour map ', mk('cmap', Object.entries(PALETTE.cmaps).map(([k, v]) => [k as CmapKey, v.label]))),
-    H('label', {}, 'Direction ', mk('reverse', [['false', 'near = first colour'], ['true', 'reversed']])),
-    H('label', {}, 'Colour the notes ', mk('note_colour', [['false', 'off'], ['true', 'on']])),
-    reset);
-}
-settingsBtn.addEventListener('click', () => {
-  const open = settingsPanel.hidden; settingsPanel.hidden = !open; settingsBtn.setAttribute('aria-expanded', String(open));
-});
-const syncSound = () => { soundBtn.textContent = settings.sound ? '🔊 Sound on' : '🔇 Sound off'; };
-soundBtn.addEventListener('click', () => { settings.sound = !settings.sound; save(); syncSound(); });
 
 function howTo() {
   return H('details', { class: 'howto' }, H('summary', {}, 'How to read the map'),
     H('div', {},
-      H('p', {}, H('b', {}, 'The grid. '), 'One step right is a perfect fifth (C → G, 7 frets). One step up the slant is a major third (C → E, 4 frets). The dotted slant down is a minor third (C → E♭, 3 frets). Every edge is drawn at its true tonal distance, so close on the page means close to the ear.'),
-      H('p', {}, H('b', {}, 'Triangles are chords. '), '▲ is a major triad, ▼ a minor triad. Two triangles that share an edge share two notes: these are the smoothest changes on the guitar.'),
-      H('p', {}, H('b', {}, 'The key. '), 'The six triangles inside the bold outline are the key’s chords (I ii iii IV V vi). The red band is its diminished chord, built on the tritone.'),
-      H('p', {}, H('b', {}, 'Two distances. '), 'VL counts the frets your fingers move when each note goes to its nearest note in the next chord. TD measures how far the harmony travels on the grid. A move can be easy for the hand but far for the ear (C → A♭: VL 2, TD 4.7 on the guitar) or the reverse.'),
-      H('p', {}, H('b', {}, 'Try this. '), 'From C, walk C → Am → F → G → C and watch the total. Then try C → E → A → D → G → C, a chain of secondary dominants. Then the “3rd order” chords, F♯ and E♭m, which share no note with the key.')));
+      H('p', {}, H('b', {}, 'The grid. '), 'Read left to right, every edge goes up. One step right is a perfect fifth, 3:2 (C → G). One step up the slant is a major third, 5:4 (C → E). The dotted slant down is a minor third, 6:5 (C → E♭). Read right to left, each gives its inversion: a perfect fourth, a minor sixth, a major sixth. Every edge is drawn at its true tonal distance, so close on the page means close to the ear.'),
+      H('p', {}, H('b', {}, 'Triangles are chords. '), '▲ is a major triad, ▼ a minor triad. Two triangles that share an edge share two notes: these are the smoothest changes.'),
+      H('p', {}, H('b', {}, 'The key. '), 'Show the scale boundary: the six triangles inside it are the key’s chords (I ii iii IV V vi). Show the tritone to see its diminished chord, the red band.'),
+      H('p', {}, H('b', {}, 'Two distances. '), 'The voice-leading distance (VL) counts the frets your fingers move when each note goes to its nearest note in the next chord. The tonal distance (TD) measures how far the harmony travels on the grid. A move can be easy for the hand but far for the ear (C → A♭: VL 2, TD 4.7) or the reverse.')));
 }
 
 // ---------------------------------------------------------------- go
-window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h[0] !== home[0] || h[1] !== home[1])) setHome(h, true); });
+window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h[0] !== home[0] || h[1] !== home[1])) setHome(h); });
 window.addEventListener('resize', () => draw());
-buildSettings(); syncSound(); setHome(home, true);
+syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);

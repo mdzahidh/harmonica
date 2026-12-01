@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1160" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9aa0aa"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9a441"/></marker>
+<marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b7fc7"/></marker>
+</defs>
+<rect width="960" height="1160" rx="18" fill="#1c1f26"/>
+
+<text x="480" y="52" text-anchor="middle" font-size="27" font-weight="600" fill="#e8e6e1">A Minor — the home that leans</text>
+<text x="480" y="80" text-anchor="middle" font-size="15" fill="#9aa0aa">why minor sounds unresolved, and where its exits go</text>
+
+<text x="60" y="142" font-size="18" font-weight="600" fill="#e8e6e1">1 · A minor is a rootless Fmaj7</text>
+<text x="60" y="164" font-size="13" fill="#9aa0aa">the same four notes, minus the one the ear is listening for</text>
+
+<path d="M 150 206 H 716" stroke="#9b7fc7" stroke-width="1.4" fill="none"/>
+<path d="M 150 206 V 218 M 716 206 V 218" stroke="#9b7fc7" stroke-width="1.4"/>
+<text x="433" y="197" text-anchor="middle" font-size="13.5" fill="#bda6e0">F maj7 — F · A · C · E</text>
+
+<circle cx="180" cy="268" r="34" fill="none" stroke="#9b7fc7" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="180" y="277" text-anchor="middle" font-size="22" fill="#bda6e0">F</text>
+<circle cx="360" cy="268" r="34" fill="#3d3424" stroke="#d9a441" stroke-width="2.6"/>
+<text x="360" y="277" text-anchor="middle" font-size="22" font-weight="700" fill="#eec574">A</text>
+<circle cx="530" cy="268" r="34" fill="#3d3424" stroke="#d9a441" stroke-width="2.6"/>
+<text x="530" y="277" text-anchor="middle" font-size="22" font-weight="700" fill="#eec574">C</text>
+<circle cx="682" cy="268" r="34" fill="#3d3424" stroke="#d9a441" stroke-width="2.6"/>
+<text x="682" y="277" text-anchor="middle" font-size="22" font-weight="700" fill="#eec574">E</text>
+
+<path d="M 326 322 H 716" stroke="#d9a441" stroke-width="1.4" fill="none"/>
+<path d="M 326 322 V 310 M 716 322 V 310" stroke="#d9a441" stroke-width="1.4"/>
+<text x="521" y="342" text-anchor="middle" font-size="13.5" fill="#eec574">A minor — root removed</text>
+
+<text x="180" y="378" text-anchor="middle" font-size="11.5" fill="#9aa0aa">absent (the hunted root)</text>
+<text x="360" y="378" text-anchor="middle" font-size="11.5" fill="#9aa0aa">F's 5th harmonic</text>
+<text x="530" y="378" text-anchor="middle" font-size="11.5" fill="#9aa0aa">F's 3rd harmonic</text>
+<text x="682" y="378" text-anchor="middle" font-size="11.5" fill="#9aa0aa">A's 3rd · F's faint 15th</text>
+
+<text x="480" y="416" text-anchor="middle" font-size="13.5" fill="#e8e6e1">stack ratio <tspan font-weight="600">10 : 12 : 15</tspan> → common fundamental = A ÷ 10 = 44 Hz = <tspan fill="#bda6e0" font-weight="600">F1</tspan></text>
+<text x="480" y="438" text-anchor="middle" font-size="12.5" fill="#9aa0aa">major's 4:5:6 points at its own root; minor points three octaves and a third down (A ÷ 10) at a note it never plays</text>
+
+<text x="60" y="500" font-size="18" font-weight="600" fill="#e8e6e1">2 · The worlds of A minor, and their exits</text>
+<text x="60" y="522" font-size="13" fill="#9aa0aa">home is unstable, so minor has more doors than major — each opens a different feeling</text>
+
+<g fill="none">
+<path d="M 263 690 H 355" stroke="#9aa0aa" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M 697 690 H 605" stroke="#5b8dd9" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M 420 744 C 380 800, 330 830, 296 872" stroke="#9b7fc7" stroke-width="2.2" marker-end="url(#av)"/>
+<path d="M 548 744 C 588 800, 622 830, 652 872" stroke="#7fa04f" stroke-width="2" marker-end="url(#a)"/>
+</g>
+
+<text x="309" y="672" text-anchor="middle" font-size="12.5" fill="#9aa0aa">iv → i</text>
+<text x="309" y="720" text-anchor="middle" font-size="11.5" fill="#9aa0aa">soft, plagal</text>
+<text x="651" y="672" text-anchor="middle" font-size="12.5" fill="#8fb4e8">V7 → i</text>
+<text x="651" y="720" text-anchor="middle" font-size="11.5" fill="#8fb4e8">G♯→A · D→C</text>
+<text x="268" y="802" text-anchor="end" font-size="12.5" fill="#bda6e0">E → F</text>
+<text x="268" y="822" text-anchor="end" font-size="11.5" fill="#9aa0aa">the parent revealed</text>
+<text x="700" y="802" font-size="12.5" fill="#a8c77f">C · E held, A → G</text>
+<text x="700" y="822" font-size="11.5" fill="#9aa0aa">brightening</text>
+
+<rect x="25" y="640" width="230" height="100" rx="14" fill="#2a3f3a" stroke="#4fa08b" stroke-width="1.8"/>
+<text x="140" y="672" text-anchor="middle" font-size="13" font-weight="600" fill="#7fc7ad">D minor — away world (iv)</text>
+<text x="140" y="702" text-anchor="middle" font-size="17" fill="#7fc7ad">D · F · A</text>
+<text x="140" y="724" text-anchor="middle" font-size="11" fill="#6faa96">departure, deeper shade</text>
+
+<rect x="365" y="640" width="230" height="100" rx="14" fill="#3d3424" stroke="#d9a441" stroke-width="2.6"/>
+<text x="480" y="672" text-anchor="middle" font-size="13" font-weight="600" fill="#eec574">A minor — home (i)</text>
+<text x="480" y="702" text-anchor="middle" font-size="17" font-weight="600" fill="#eec574">A · C · E</text>
+<text x="480" y="724" text-anchor="middle" font-size="11" fill="#c4a15e">= rootless Fmaj7 · never fully rests</text>
+
+<rect x="705" y="640" width="230" height="100" rx="14" fill="#27313f" stroke="#5b8dd9" stroke-width="1.8"/>
+<text x="820" y="672" text-anchor="middle" font-size="13" font-weight="600" fill="#8fb4e8">E7 — the engine (V7)</text>
+<text x="820" y="702" text-anchor="middle" font-size="17" fill="#8fb4e8">E · G♯ · B · D</text>
+<text x="820" y="724" text-anchor="middle" font-size="11" fill="#7d9fce">G♯ borrowed — minor owns no leading tone</text>
+
+<rect x="165" y="872" width="230" height="100" rx="14" fill="#332a3f" stroke="#9b7fc7" stroke-width="2"/>
+<text x="280" y="904" text-anchor="middle" font-size="13" font-weight="600" fill="#bda6e0">F major — hidden parent (♭VI)</text>
+<text x="280" y="934" text-anchor="middle" font-size="17" fill="#bda6e0">F · A · C</text>
+<text x="280" y="956" text-anchor="middle" font-size="11" fill="#8f7bad">the virtual root, made audible</text>
+
+<rect x="565" y="872" width="230" height="100" rx="14" fill="#2f3a2a" stroke="#7fa04f" stroke-width="1.8"/>
+<text x="680" y="904" text-anchor="middle" font-size="13" font-weight="600" fill="#a8c77f">C major — bright sibling (III)</text>
+<text x="680" y="934" text-anchor="middle" font-size="17" fill="#a8c77f">C · E · G</text>
+<text x="680" y="956" text-anchor="middle" font-size="11" fill="#88a366">same seven notes, re-rooted</text>
+
+<rect x="60" y="1012" width="840" height="2" fill="#33383f"/>
+<text x="480" y="1052" text-anchor="middle" font-size="14.5" font-weight="600" fill="#e8e6e1">Major begins at rest and departs. Minor begins already leaning — the story starts in motion.</text>
+<text x="480" y="1080" text-anchor="middle" font-size="12.5" fill="#9aa0aa">Am → F releases the ache (E rises to F) · Am → Fmaj7 reveals the root but keeps it (E stays) — the bittersweet one</text>
+<text x="480" y="1104" text-anchor="middle" font-size="12.5" fill="#9aa0aa">F → E7 (♭VI → V) is the Andalusian drop: the parent hands you straight back to the engine</text>
+<text x="480" y="1128" text-anchor="middle" font-size="12" fill="#6d7480">Natural minor's own v (E–G–B) has no G♯ and cannot pull home — harmonic minor exists to borrow it back</text>
+</svg>
