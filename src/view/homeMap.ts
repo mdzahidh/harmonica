@@ -14,8 +14,10 @@ const key = (r: Row) => `${r.root}|${r.kind}`;
 /** the relative major's root: the one map a key and its relative minor share */
 export const mapRoot = (r: number, k: '' | 'm') => k === '' ? r : mod(r + 3, 12);
 
-export function homeMap(r0: number, k0: '' | 'm'): MapModel {
-  const M = buildMap(mapRoot(r0, k0), '');
+/** below: rows of notes under the neighbourhood. The Key view adds one: it repeats the pitches three rows
+ *  up, shifted along the fifths, so the map shows how its top continues (three major 3rds make an octave) */
+export function homeMap(r0: number, k0: '' | 'm', below = 0): MapModel {
+  const M = buildMap(mapRoot(r0, k0), '', 3, below);
   if (k0 === '') return M;
   const m = buildMap(r0, 'm');
   const own = new Map(M.neighbourhood.map(r => [key(r), r]));

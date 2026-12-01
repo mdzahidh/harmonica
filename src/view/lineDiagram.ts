@@ -1,0 +1,82 @@
+// A move between two chords as a line diagram: two pitch lines on one scale of half steps, the moving
+// chord above and the chord it lands on below, an arrow from each voice to its new note, labeled in frets
+// as in the panel. The scale is to scale, so a +1 is visibly half a −2. Shown on the map, next to the move
+// it draws there, when a row in the panel is picked.
+import { mod } from '../core/cd';
+import { H, S } from './svg';
+import { pcOf } from './theory';
+import type { Quality, VoiceMove } from './transitions';
+
+export interface LineMove {
+  src: { name: string; root: string; quality: Quality };
+  dst: { name: string; root: string };
+  held: string[]; moves: VoiceMove[];
+}
+
+const U = 24, PADL = 64, PADR = 18, TT = ['#c53030', '#7c3aed'];
+
+export function lineDiagram(m: LineMove) {
+  // the target chord in close position from its root (0 … 11 half steps); each source voice sits where its
+  // move starts, the target note minus the move (a held note on the target note itself)
+  const at = (n: string) => mod(pcOf(n) - pcOf(m.dst.root), 12);
+  const voices = [...m.held.map(n => ({ from: n, to: n, a: at(n), b: at(n), frets: 0 })),
+    ...m.moves.map(v => ({ from: v.from, to: v.to, a: at(v.to) - v.frets, b: at(v.to), frets: v.frets }))];
+  const xs = voices.flatMap(v => [v.a, v.b]), lo = Math.min(...xs) - 1, hi = Math.max(...xs) + 1;
+  // every tritone in the moving chord (a dominant 7th has one, its 3rd and 7th; a diminished 7th two), each
+  // bracketed over the top line in its own color, its two notes in that color: these are what pull
+  const tts: [typeof voices[number], typeof voices[number]][] = [];
+  voices.forEach((u, i) => voices.slice(i + 1).forEach(w => { if (mod(pcOf(u.from) - pcOf(w.from), 12) === 6) tts.push(u.a < w.a ? [u, w] : [w, u]); }));
+  const Y1 = 40 + 16 * tts.length, Y2 = Y1 + 62, H_ = Y2 + 32;
+  const ttOf = (v: typeof voices[number]) => tts.findIndex(p => p.includes(v));
+  const x = (st: number) => PADL + (st - lo) * U, W = x(hi) + PADR;
+  const svg = S('svg', { class: 'line-diagram', width: W, height: H_, viewBox: `0 0 ${W} ${H_}`, role: 'img',
+    'aria-label': `${m.src.name} to ${m.dst.name}: ` + voices.map(v => v.frets ? `${v.from} to ${v.to}, ${v.frets > 0 ? 'up' : 'down'} ${Math.abs(v.frets)}` : `${v.from} held`).join('; ') });
+  const el = (n: keyof SVGElementTagNameMap, a: Record<string, string | number>, text?: string) => { const e = S(n, a); if (text) e.textContent = text; svg.append(e); return e; };
+
+  // the two pitch lines, a tick on every half step, the chords' names at the left
+  for (const [y, name, cls] of [[Y1, m.src.name, 'src'], [Y2, m.dst.name, 'dst']] as [number, string, string][]) {
+    el('line', { x1: x(lo), y1: y, x2: x(hi), y2: y, class: 'ax' });
+    for (let st = lo; st <= hi; st++) el('line', { x1: x(st), y1: y - 3, x2: x(st), y2: y + 3, class: 'ax' });
+    el('text', { x: 8, y: y + 5, class: `cn ${cls}` }, name);
+  }
+  tts.forEach(([u, w], i) => {
+    const y = Y1 - 26 - 16 * i, c = TT[i % 2];
+    el('path', { d: `M${x(u.a)} ${y + 5} V${y} H${x(w.a)} V${y + 5}`, class: 'ttb', style: `stroke:${c}` });
+    // one tritone: its label over the middle; two interlock (one's middle is the other's end), so each is
+    // labeled just left of its bracket
+    if (tts.length === 1) el('text', { x: (x(u.a) + x(w.a)) / 2, y: y - 3, class: 'ttl', style: `fill:${c}` }, 'tritone');
+    else el('text', { x: x(u.a) - 5, y: y + 4, class: 'ttl', 'text-anchor': 'end', style: `fill:${c}; text-anchor:end` }, `tritone ${u.from}–${w.from}`);
+  });
+  // each voice: a held note as a dashed line straight down; a moving one as an arrow, its frets beside it
+  for (const v of voices) {
+    const x1 = x(v.a), x2 = x(v.b), ti = ttOf(v), red = ti >= 0;
+    if (v.frets === 0) el('line', { x1, y1: Y1 + 7, x2, y2: Y2 - 7, class: 'held' });
+    else {
+      const dx = x2 - x1, dy = Y2 - 8 - (Y1 + 7), l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, h = 7;
+      const ex = x2, ey = Y2 - 8;
+      el('line', { x1, y1: Y1 + 7, x2: ex, y2: ey, class: 'mv' });
+      el('path', { d: `M${ex - h * ux - h * 0.55 * uy} ${ey - h * uy + h * 0.55 * ux} L${ex} ${ey} L${ex - h * ux + h * 0.55 * uy} ${ey - h * uy - h * 0.55 * ux}`, class: 'mv' });
+      // the label a third of the way down, on the arrow's outer side: arrows that meet on one note keep theirs apart
+      const k = 0.36, lx = x1 + dx * k, ly = Y1 + 7 + dy * k;
+      el('text', { x: lx + (dx > 0 ? -7 : 7), y: ly + 4, class: 'fr', 'text-anchor': dx > 0 ? 'end' : 'start' },
+        `${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)}`);
+    }
+    el('circle', { cx: x1, cy: Y1, r: 6, class: 'n src', ...(red ? { style: `fill:${TT[ti % 2]}` } : {}) });
+    el('text', { x: x1, y: Y1 - 12, class: 'nm', ...(red ? { style: `fill:${TT[ti % 2]}` } : {}) }, v.from);
+  }
+  for (const b of new Set(voices.map(v => v.b))) {
+    el('circle', { cx: x(b), cy: Y2, r: 6, class: 'n dst' });
+    el('text', { x: x(b), y: Y2 + 22, class: 'nm' }, voices.find(v => v.b === b)!.to);
+  }
+  return svg;
+}
+
+/** the card on the map that holds the diagram: a title, the diagram, a close button */
+export function lineCard(m: LineMove, close: () => void) {
+  const x = H('button', { type: 'button', class: 'lc-close', 'aria-label': 'Close' });
+  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  x.append(s);
+  x.addEventListener('click', close);
+  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head' }, H('b', {}, `${m.src.name} → ${m.dst.name}`), x), lineDiagram(m));
+}

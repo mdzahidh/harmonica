@@ -180,7 +180,10 @@
       ],
       "ghostNote": {
         "C": "1 (lives here)"
-      }
+      },
+      "inDiagram": true,
+      "role": "away world",
+      "labelByDegree": "AWAY-WORLD · IV"
     },
     {
       "id": "I",
@@ -197,7 +200,10 @@
       ],
       "family": "tonic",
       "label": "HOME · I (C major)",
-      "caption": "rest — phrases can end here"
+      "caption": "rest — phrases can end here",
+      "inDiagram": true,
+      "role": "home",
+      "labelByDegree": "HOME · I"
     },
     {
       "id": "V",
@@ -220,7 +226,10 @@
       ],
       "ghostNote": {
         "G": "3/2 (shared)"
-      }
+      },
+      "inDiagram": true,
+      "role": "return engine",
+      "labelByDegree": "RETURN ENGINE · V"
     }
   ],
   "pulls": [
@@ -232,7 +241,8 @@
       "strength": "strongest",
       "label": "B → C : 7→1 · semitone · strongest pull",
       "arrow": "strongest",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "7→1 · semitone · strongest pull"
     },
     {
       "from": "D",
@@ -242,7 +252,8 @@
       "strength": "normal",
       "label": "D → C : 2→1",
       "arrow": "normal",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "2→1"
     },
     {
       "from": "D",
@@ -254,7 +265,8 @@
       "arrow": "normal",
       "inDiagram": false,
       "extension": true,
-      "source": "harmony-physics §3.6 resolution table (2→1 or 3); not drawn in the diagram"
+      "source": "harmony-physics §3.6 resolution table (2→1 or 3); not drawn in the diagram",
+      "labelByDegree": "2→3"
     },
     {
       "from": "F",
@@ -264,7 +276,8 @@
       "strength": "normal",
       "label": "F → E : 4→3",
       "arrow": "normal",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "4→3"
     },
     {
       "from": "A",
@@ -274,7 +287,8 @@
       "strength": "normal",
       "label": "A → G : 6→5",
       "arrow": "normal",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "6→5"
     }
   ],
   "progressions": [
@@ -351,5 +365,6 @@
       "title": "2 · The Gravity Map",
       "subtitle": "three interlocking triads = the whole scale · ghost notes show dual citizenship"
     }
-  ]
+  ],
+  "roleNote": "`role` is the one name for a chord's job in both keys; `label` keeps the diagram's wording."
 }

@@ -1,10 +1,13 @@
-// Zoom and pan by rewriting the SVG viewBox: wheel / pinch to zoom about the pointer, drag to pan.
+// Zoom and pan by rewriting the SVG viewBox: ⌘ + scroll (Ctrl + scroll off the Mac) or a pinch zooms about
+// the pointer, drag pans. A plain scroll is left to the page, with a brief hint naming the zoom gesture.
 // A drag longer than a few pixels swallows the click that follows, so panning never moves home.
 export interface PanZoom { fit(box: [number, number, number, number]): void; zoom(f: number): void }
 
 export function panZoom(svg: SVGSVGElement): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1];
-  const set = () => svg.setAttribute('viewBox', vb.join(' '));
+  // --upx: map units per screen pixel, so CSS can draw lines a fixed number of screen pixels wide
+  const scale = () => svg.style.setProperty('--upx', String(toUser(0, 0)[2]));
+  const set = () => { svg.setAttribute('viewBox', vb.join(' ')); scale(); };
   const toUser = (cx: number, cy: number) => {
     const r = svg.getBoundingClientRect(), s = Math.max(vb[2] / r.width, vb[3] / r.height);   // meet
     const ox = (r.width * s - vb[2]) / 2, oy = (r.height * s - vb[3]) / 2;
@@ -17,7 +20,26 @@ export function panZoom(svg: SVGSVGElement): PanZoom {
     vb = [ux - (ux - vb[0]) * k, uy - (uy - vb[1]) * k, vb[2] * k, vb[3] * k];
     set();
   };
-  svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY); }, { passive: false });
+  new ResizeObserver(scale).observe(svg);                    // the same view in a wider or narrower box
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const hint = document.createElement('div');
+  hint.className = 'zoomhint'; hint.setAttribute('aria-hidden', 'true');
+  hint.textContent = `${mac ? '⌘' : 'Ctrl'} + scroll to zoom`;
+  svg.parentElement?.append(hint);
+  let hintTimer = 0;
+  svg.addEventListener('wheel', e => {
+    // a trackpad pinch arrives as a wheel event with ctrlKey set, on every platform
+    if (!(mac ? e.metaKey || e.ctrlKey : e.ctrlKey)) {
+      hint.classList.add('on'); clearTimeout(hintTimer);
+      hintTimer = window.setTimeout(() => hint.classList.remove('on'), 1200);
+      return;                                                  // the page scrolls
+    }
+    e.preventDefault();
+    hint.classList.remove('on');
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);   // lines and pages to pixels
+    // a pinch sends small steps; a mouse wheel ~100 px a notch
+    zoomAt(Math.exp(-dy * (e.ctrlKey && Math.abs(dy) < 50 ? 0.01 : 0.0015)), e.clientX, e.clientY);
+  }, { passive: false });
 
   const ptrs = new Map<number, [number, number]>();
   let moved = 0, pinch0 = 0;

@@ -22,14 +22,16 @@ export interface MapModel {
 
 const id = (p: Pt) => p[0] + ',' + p[1];
 
-/** scope: highest order shown (0 = key only … 3 = everything) */
-export function buildMap(r0: number, k0: '' | 'm', scope = 3): MapModel {
+/** scope: highest order shown (0 = key only … 3 = everything). below: extra rows of notes under the
+ *  neighbourhood (default none, as in the reference), to show how the lattice continues: three major 3rds
+ *  make an octave, so a row repeats the pitches of the row three above it, shifted along the fifths */
+export function buildMap(r0: number, k0: '' | 'm', scope = 3, below = 0): MapModel {
   // the window always spans the whole neighbourhood; the scope only decides which triangles are painted
   const all = neighbourhood(r0, k0), rows = all.filter(r => r.order <= scope);
   const tris = all.filter(r => r.place[0] !== 'dim');
   const homePts = new Set(chord(r0, k0).map(id));
   const allp = tris.flatMap(r => tri(r.place[0] as TriKind, r.place[1], r.place[2]));
-  const b0 = Math.min(...allp.map(p => p[1])), b1 = Math.max(...allp.map(p => p[1]));
+  const b0 = Math.min(...allp.map(p => p[1])) - below, b1 = Math.max(...allp.map(p => p[1]));
   const X0 = Math.min(...allp.map(p => xy(p)[0])) - 0.2, X1 = Math.max(...allp.map(p => xy(p)[0])) + 0.2;
   const pts: Pt[] = [], has = new Set<string>();
   for (let b = b0; b <= b1; b++) for (let a = -30; a <= 30; a++) {

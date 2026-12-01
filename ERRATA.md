@@ -2,17 +2,20 @@
 
 Things in `reference/` that look wrong, inconsistent or unclear. One entry per issue; Zahid takes this file to Newton, who corrects the vault and sends a new `reference/`. Nothing under `reference/` is edited.
 
-Two sections:
+Three sections:
 - **A. Core theory**: claims about ratios, physics or music theory in the notes, the data or the SPEC. These need fixing in the vault **before** the steps that build on them. Each has an urgency and the step it blocks.
-- **B. Visualization**: how the reference SVGs draw things, or data that exists only to draw them. The theory is fine; the app has a workaround for each.
+- **B. Visualization**: how the reference SVGs draw things, wording, or data that exists only to draw them. The theory is fine; the app has a workaround for each.
+- **C. Requests**: new material the app needs from the notes. Not errors.
 
-IDs are stable; new entries continue from E16.
+IDs are stable: errata E1, E2, …; requests R1, R2, …. New errata continue from E19, requests from R3.
 
 ## Rounds
 
 | Round | Entries | Sent | Resolved by Newton | Verified and swapped in |
 |---|---|---|---|---|
 | 1 | E1–E15 | 2026-11-30 | 2026-11-30, all fixed (check.mjs 132 → 160) | 2026-11-30: every fix checked in the diff; 160/160 on our core; workarounds for E1–E4 removed |
+| 2 | E16–E18, R1–R2 | 2026-11-30 | 2026-11-30, all fixed or done (check.mjs 160 → 657); new data/transitions.json (104 moves); review: ♯vii for the L of V in minor, iii → IV added, two terms renamed | 2026-11-30: every line checked by hand; 657/657 on our core; the app now takes every move's line, the roles and Newton's ranks from the data; tests check the app's moves and the notes' match both ways |
+| 3 | R3–R4 | 2026-11-30 | | |
 
 ---
 
@@ -127,3 +130,102 @@ IDs are stable; new entries continue from E16.
 - Why it looks wrong: the checker is `reference/key-story/check.mjs`; `tests/check.mjs` here is the Tonnetz golden check.
 - Suggested fix: "(reference/key-story/check.mjs)".
 - What you did meanwhile: nothing needed; `npm run check:story` runs the right one.
+
+### E16 · Minor-key numerals mix two conventions, and differ from the book's  (status: fixed, verified 2026-11-30 · visible in the app now)
+- File and place: data/minor.json · world ids `bVI`, `bVII`, labels "(♭VI)", "(♭VII)", `worlds[bVII].caption` ("walks down to ♭VI"), exit `label` "♭VI → V", narrative[2] "(♭VI → V)"; SPEC §2; harmony-physics §4 ("A minor with bVI"). Against: `III` (world id and label "(III)") in the same file.
+- What it says: ♭VI and ♭VII, but III.
+- Why it looks wrong: two conventions in one file. Read against the parallel major (pop and jazz usage) the chords are ♭III, ♭VI, ♭VII; read against natural minor (classical usage, and the Harmonic Grid book, whose labels are locked in this app) they are III, VI, VII. The notes use ♭ for two of them and not for the third. The app's key view now shows the book's VI and VII next to a quoted line from the notes that says "walks down to ♭VI".
+- Suggested fix: use the book's convention throughout the notes (III, VI, VII; ids `VI`, `VII`), or, if the notes keep the pop convention, write ♭III as well and say so once in the SPEC. The first keeps one convention across the whole app.
+- What you did meanwhile: the app shows the book's numerals and quotes the line as it is.
+
+### E17 · The same role has two names: "AWAY-WORLD" / "away world", "RETURN ENGINE" / "the engine"  (status: fixed, verified 2026-11-30 · low)
+- File and place: data/major.json · `chords[].label` ("AWAY-WORLD · IV (F major)", "HOME · I (C major)", "RETURN ENGINE · V (G major)"); data/minor.json · `worlds[].label` ("D minor — away world (iv)", "E7 — the engine (V7)").
+- What it says: hyphenated capitals in major; spaced lower case, with "the", in minor.
+- Why it looks wrong: the app now shows a chord's role in the panel for whichever key is chosen, so the two spellings appear side by side ("away-world" in C major, "away world" in A minor; "return engine" vs "the engine").
+- Suggested fix: one name per role in both files, e.g. a `role` field: "away world", "home", "return engine", "hidden parent", "bright sibling", "passing step".
+- What you did meanwhile: the app derives the role from the labels (lower-cased) and shows them as they are.
+
+### E18 · A check.mjs comment claims a check that is not made  (status: fixed, verified 2026-11-30 · housekeeping)
+- File and place: reference/key-story/check.mjs · §11 comment ("every extension is flagged").
+- What it says: §11 checks that every extension is flagged.
+- Why it looks wrong: §11 tests the arrow keys and "E rises to F"; nothing tests the `extension` / `inDiagram` flags.
+- Suggested fix: add the check (every pull, exit and world has `inDiagram: true` or `extension: true`, not both) or drop the words.
+- What you did meanwhile: nothing needed.
+
+---
+
+## C. Requests: new material for the key view
+
+The key view now explains a selected chord in the chosen key: its three one-step moves out (P, R, L) and the moves into it, ranked. Standard terms come first; a line from the notes is quoted under a move where one exists and holds in every key. The ranking is the app's own (standard common-practice, pop and jazz teaching), shown below for C major and A minor; every other key is the same by transposition.
+
+### R1 · Restate the lines that name notes, by degree  (status: done, verified 2026-11-30)
+- What is asked: key-free versions (degrees or roles, no note names) of the lines the app cannot quote in other keys: minor.json `exits[V7→i].caption` ("G♯→A · D→C"), `worlds[i].caption` ("= rootless Fmaj7 · never fully rests"), `worlds[V7].caption` ("G♯ borrowed — minor owns no leading tone"), `powerlessV.caption` and `narrative[3]` ("(E–G–B)", "G♯"), `progressions[andalusian].story` ("Am · G · F · E"), `progressions[revelation].story` ("Am → F …"); major.json chord `label`s ("(F major)" etc.).
+- Why: the app shows the key you pick (any of 24). A line that names notes is only true in C major or A minor, so the app leaves it out. Example: "the raised 7th rises to 1 and the 4th falls to ♭3" instead of "G♯→A · D→C".
+- Format: add the key-free text beside the original, e.g. `captionByDegree`, and keep the note-named one for the diagrams.
+
+### R2 · Review the ranking, and write a line for each move  (status: done, verified 2026-11-30)
+- What is asked:
+  1. Check the ranking below against how the moves are taught and used. Reorder, add or remove moves where you disagree, with the reason.
+  2. For each move in the table (out and in), one short line in the notes' voice, like "the parent revealed" or "the engine resolves: 7→1 and 2→1". No note names; degrees and roles are fine. Leave a move without a line if there is nothing true and useful to say.
+- Format: a new file `reference/key-story/data/transitions.json`:
+  ```json
+  { "moves": [ { "key": "major" | "minor", "from": "V7", "to": "I", "kind": "in" | "out", "line": "…", "rank": 1 } ] }
+  ```
+  Numerals as in the table (the book's convention: III, VI, VII in minor; V7/x for secondary dominants, subV7/x for tritone substitutes). `rank` only where you change the order. Add checks to check.mjs that every `from`/`to` is a valid numeral and no `line` names a note.
+- What the app does meanwhile: uses the ranking below with standard terms, and quotes only the key-free lines it already has.
+- Resolution: done. The ranking below is as sent; Newton's changes (♯vii, iii → IV, the terms "Blues turnaround (V–IV–I)" and "Subtonic cadence") are now in the app.
+
+The ranking as the app shows it now (P = parallel, R = relative, L = leading-tone exchange):
+
+#### C major
+
+| Chord | Moves out (P · R · L) | Moves into it, ranked | Line from the notes now |
+|---|---|---|---|
+| C (I) | P I→i · R I→vi · L I→iii | 1. G7 (V7) Authentic cadence<br>2. F (IV) Plagal cadence<br>3. B° (vii°) Leading-tone chord<br>4. Fm (iv) Minor plagal cadence<br>5. B♭ (♭VII) Backdoor cadence<br>6. D♭7 (♭II7) Tritone substitute | V7→I: “the engine resolves: 7→1 and 2→1”<br>IV→I: “the plagal cadence: the parent hands you home” |
+| Dm (ii) | P ii→II · R ii→IV · L ii→♭VII | 1. Am (vi) Descending fifth<br>2. C (I) Step up from home<br>3. F (IV) Within the predominant<br>4. A7 (V7/ii) Secondary dominant<br>5. E♭7 (subV7/ii) Tritone substitute | — |
+| Em (iii) | P iii→III · R iii→V · L iii→I | 1. C (I) Tonic substitute<br>2. Am (vi) Pachelbel step<br>3. B7 (V7/iii) Secondary dominant<br>4. F7 (subV7/iii) Tritone substitute | — |
+| F (IV) | P IV→iv · R IV→ii · L IV→vi | 1. C (I) Departure<br>2. C7 (V7/IV) Secondary dominant<br>3. Am (vi) Relative step<br>4. G (V) Retrogression<br>5. G♭7 (subV7/IV) Tritone substitute | — |
+| G (V) | P V→v · R V→iii · L V→vii | 1. Dm (ii) Predominant to dominant<br>2. F (IV) Predominant to dominant<br>3. C (I) Half-cadence motion<br>4. D7 (V7/V) Secondary dominant<br>5. A♭7 (subV7/V) Tritone substitute | — |
+| Am (vi) | P vi→VI · R vi→I · L vi→IV | 1. G7 (V7) Deceptive cadence<br>2. C (I) Relative minor<br>3. Em (iii) Descending fifth<br>4. E7 (V7/vi) Secondary dominant<br>5. B♭7 (subV7/vi) Tritone substitute | — |
+
+#### A minor
+
+| Chord | Moves out (P · R · L) | Moves into it, ranked | Line from the notes now |
+|---|---|---|---|
+| Am (i) | P i→I · R i→III · L i→VI | 1. E7 (V7) Authentic cadence<br>2. Dm (iv) Plagal cadence<br>3. G (VII) Aeolian cadence<br>4. G♯°7 (vii°7) Leading-tone seventh<br>5. B♭7 (♭II7) Tritone substitute<br>6. Em (v) Natural-minor v | i→III: “brightening”<br>i→VI: “the parent revealed”<br>iv→i: “soft, plagal” |
+| C (III) | P III→iii · R III→i · L III→v | 1. G (VII) Descending fifth<br>2. Am (i) Relative major<br>3. F (VI) Plagal motion<br>4. D♭7 (subV7/III) Tritone substitute | i→III: “brightening” |
+| Dm (iv) | P iv→IV · R iv→VI · L iv→♭II | 1. Am (i) Departure<br>2. A7 (V7/iv) Secondary dominant<br>3. F (VI) Relative step<br>4. E♭7 (subV7/iv) Tritone substitute | — |
+| Em (v) | P v→V · R v→VII · L v→III | 1. Dm (iv) Step up<br>2. Am (i) Departure<br>3. B7 (V7/v) Secondary dominant<br>4. F7 (subV7/v) Tritone substitute | — |
+| E (V) | P V→v · R V→♯iii · L V→vii | 1. Dm (iv) Predominant to dominant<br>2. F (VI) Andalusian close<br>3. B° (ii°) Predominant to dominant<br>4. Am (i) Half-cadence motion<br>5. B7 (V7/V) Secondary dominant<br>6. F7 (subV7/V) Tritone substitute | VI→V: “the Andalusian drop: the parent hands you straight back to the engine” |
+| F (VI) | P VI→vi · R VI→iv · L VI→i | 1. Am (i) Leading-tone exchange<br>2. E7 (V7) Deceptive cadence<br>3. G (VII) Andalusian step<br>4. C (III) Descending fifth<br>5. G♭7 (subV7/VI) Tritone substitute | i→VI: “the parent revealed” |
+| G (VII) | P VII→vii · R VII→v · L VII→ii | 1. Am (i) Andalusian descent<br>2. F (VI) Aeolian rise<br>3. Dm (iv) Descending fifth<br>4. D7 (V7/VII) Secondary dominant<br>5. A♭7 (subV7/VII) Tritone substitute | i→VII: “the ♭7 step down: leans away from home, walks down to ♭VI” |
+
+### R3 · A line for the way back from each chord outside the key  (status: open)
+- What is asked: `transitions.json` has a line for each P/R/L move *out of* the key's own chords. The key view now shows each transition as a pair, both directions, so the way back from a chord outside the key (VI → vi, ♭VII → ii, …) has no line. Write one per move below, in the notes' voice: degrees and roles, no note names. Zahid asks for a musician's sense of each direction (e.g. "brightens", "darkens", "back inside the key"), short. Write a line only where there is something to say beyond the voice move: the app now shows a transition in the key only when a line gives it a meaning there, and hides lines like "two notes stay, 3 rises to 4".
+- Format: add them to `reference/key-story/data/transitions.json` as `kind: "out"` moves with `op` (same shape as now). Keep the checks that every numeral is valid and no line names a note.
+- What the app does meanwhile: writes the line itself from the voice move, degrees against the tonic's major scale as the notes do (`src/view/transitions.ts`, `lineFor`). Each will be replaced by Newton's line when it arrives:
+
+| Key | Op | Move | The app's interim line |
+|---|---|---|---|
+| major | P | i → I | i brightens to I: ♭3 rises to 3, back inside the key |
+| major | P | II → ii | II darkens to ii: ♯4 falls to 4, back inside the key |
+| major | L | ♭VII → ii | two notes stay, ♭7 falls to 6, back inside the key |
+| major | P | III → iii | III darkens to iii: ♯5 falls to 5, back inside the key |
+| major | P | iv → IV | iv brightens to IV: ♭6 rises to 6, back inside the key |
+| major | P | v → V | v brightens to V: ♭7 rises to 7, back inside the key |
+| major | L | vii → V | two notes stay, ♯4 rises to 5, back inside the key |
+| major | P | VI → vi | VI darkens to vi: ♯1 falls to 1, back inside the key |
+| minor | P | I → i | I darkens to i: 3 falls to ♭3, back inside the key |
+| minor | P | iii → III | iii brightens to III: ♭5 rises to 5, back inside the key |
+| minor | P | IV → iv | IV darkens to iv: 6 falls to ♭6, back inside the key |
+| minor | L | ♭II → iv | two notes stay, ♭2 falls to 1, back inside the key |
+| minor | R | ♯iii → V | two notes stay, 3 falls to 2, back inside the key |
+| minor | L | ♯vii → V | two notes stay, ♯4 rises to 5, back inside the key |
+| minor | P | vi → VI | vi brightens to VI: ♭1 rises to 1, back inside the key |
+| minor | P | vii → VII | vii brightens to VII: ♭2 rises to 2, back inside the key |
+| minor | L | ii → VII | two notes stay, 6 rises to ♭7, back inside the key |
+
+### R4 · V → I and V → i: the dominant triad without its 7th  (status: open)
+- What is asked: the app now ranks the plain dominant triad into the tonic, second after V7: G → C in C major, E → Am in A minor (and into the tonic in the other mode: E → A in A minor, G → Cm in C major). Zahid pointed out it was missing; it is the everyday cadence of folk and pop. Please (1) confirm or change its rank, and (2) write a line for each, in the notes' voice, e.g. how it differs from V7 (the leading tone still rises, but there is no tritone).
+- Format: `transitions.json`, `kind: "in"`, `from: "V"`, `to: "I"` (major) and `to: "i"` (minor); `rank` only if you change the order.
+- What the app does meanwhile: shows both moves with the term "Authentic cadence (V, no 7th)" and its own explanation, no quoted line (`src/view/transitions.ts`, the ':I', 'm:i' and other-mode tonic rules). The sync test lists these two as pending.

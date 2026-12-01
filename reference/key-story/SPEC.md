@@ -17,23 +17,26 @@ Every scale note is a just ratio p/q built only from the primes 2, 3, 5. **Denom
 |---|---|
 | `data/major.json` | C major: notes (ratio, family, overtone or undertone, home chords, place in the dynasty, pedigree, role), the three triads, pulls, progressions, narrative lines |
 | `data/minor.json` | A minor from A's own chair: notes (ratio, caste, owner), harmonic-minor G♯, the rootless-Fmaj7 anatomy (10:12:15, virtual root 44 Hz), worlds, exits with voice leading, the powerless v, progressions, narrative lines |
+| `data/transitions.json` | The key view's moves (P, R, L out of each chord; ranked moves in), one key-free line each, plus Newton's term and numeral changes to the app's ranking |
 | `data/theme.json` | The colour code from the SVGs: home = gold, engine = blue, away = teal, hidden parent = violet, bright sibling = green; gold arrow = strongest (semitone) resolution |
 | `physics.mjs` | The maths: cents, 2·3·5 factoring, the denominator rule, Tonnetz coordinates, virtual root, and the sensory-dissonance curve (Plomp–Levelt, Sethares 1993 parameters) |
 
+**Numerals:** minor-key numerals follow the Harmonic Grid book, relative to natural minor: III, VI, VII (no flats). **Roles:** every chord has one `role` name (home, away world, return engine, hidden parent, bright sibling, passing step); `label` keeps the diagram wording. **Key-free text:** fields ending in `ByDegree` restate note-named lines in degrees and roles, for the other 22 keys; `check.mjs` verifies they name no note.
+
 The data is written in C and A. **Transposition is by pitch class only**: every ratio is relative to the tonic, so another key is the same data with `pc + k`. Spell notes with sharps or flats by key signature (F major has B♭, not A♯).
 
-`node reference/key-story/check.mjs` checks 160 facts: ratios, the denominator rule, the three-triad union, the dynasty, pulls, the virtual root, the chord stacks (4:5:6, 10:12:15), the comma between the two views, and the landscape minima in four registers. With an argument it checks the app's own core module: `node reference/key-story/check.mjs src/core/physics.mjs` (or a compiled `.mjs`).
+`node reference/key-story/check.mjs` checks 657 facts: ratios, the denominator rule, the three-triad union, the dynasty, pulls, the virtual root, the chord stacks (4:5:6, 10:12:15), the comma between the two views, the landscape minima in four registers, the diagram/extension flags, the numerals and role names, and that every key-free line names no note. With an argument it checks the app's own core module: `node reference/key-story/check.mjs src/core/physics.mjs` (or a compiled `.mjs`).
 
 ### Diagram items and extensions
 
-Every pull, exit and world carries `inDiagram` or `extension`. Items with `extension: true` are not drawn in the reference SVGs: the 2→3 pull (from the notes' resolution table), the ♭VI → V7 exit (a footnote line in the minor diagram) and the ♭VII world (needed to play the Andalusian descent). Step 1 draws only the diagram items; extensions appear from Step 2 on. Arrow colours follow each item's `arrow` field (`data/theme.json`): in the major diagram only 7→1 is gold; in the minor diagram each exit takes its world's colour, except iv → i, drawn grey as the soft, plagal exit. Every `arrow` value is a key of `theme.arrows`.
+Every pull, exit and world carries `inDiagram` or `extension`. Items with `extension: true` are not drawn in the reference SVGs: the 2→3 pull (from the notes' resolution table), the VI → V7 exit (a footnote line in the minor diagram) and the VII world (needed to play the Andalusian descent). Step 1 draws only the diagram items; extensions appear from Step 2 on. Arrow colours follow each item's `arrow` field (`data/theme.json`): in the major diagram only 7→1 is gold; in the minor diagram each exit takes its world's colour, except iv → i, drawn grey as the soft, plagal exit. Every `arrow` value is a key of `theme.arrows`.
 
 ### Just intonation: where one note has two tunings
 
 The data is in just ratios, and three places need care in the audio and in Step 6:
 1. **Major ↔ relative minor moves D by a comma.** Re-rooted on A, the minor view keeps C, E, F, G, A and B at the same just pitch, but its D (4/3 from A) is 10/9 from C, while the major view's D is 9/8. The gap is 81/80, 21.5 cents. This is physics, not a data error (the book says the same in ch. 3: D minor needs D as A's parent, 10/9). Show it when switching views.
 2. **E7's 7th.** E7 as harmonics 4:5:6:7 needs D = 7/4 above E, 31 cents below 12-TET. The scale's D is 16/9 above E, 27 cents higher. Play E7 with the harmonic 7th (`jiNote` in the data).
-3. **♭VII (G–B–D) is not a pure triad** from the scale ratios: its fifth is a comma narrow. Retune D to 27/20 from A for that chord (`jiNote`).
+3. **VII (G–B–D) is not a pure triad** from the scale ratios: its fifth is a comma narrow. Retune D to 27/20 from A for that chord (`jiNote`).
 
 ### Two framings of the minor triad
 
@@ -70,7 +73,7 @@ Tap a chord: highlight its members, show the ratio stack (4:5:6 or 10:12:15) and
 - a **tuning switch, just ↔ 12-TET**, so the syntonic comma (Pythagorean E 81/64 against 5/4) and the flat 7th harmonic of E7 (−31 cents) can be heard;
 - an **"add the virtual root" button** for A minor: ring A–C–E, then drop in F1 (§4 experiment).
 
-**Step 4: progressions as stories.** Play I–IV–V–I, IV–I, V–I, i–iv–V7–i, i–♭VII–♭VI–V7 (Andalusian) and i–♭VI:
+**Step 4: progressions as stories.** Play I–IV–V–I, IV–I, V–I, i–iv–V7–i, i–VII–VI–V7 (Andalusian) and i–VI:
 - animate each voice-leading move (the gold arrow for semitone resolutions);
 - show the story line from the data;
 - let the user build a path by tapping chords; show which pulls each step resolves or creates.

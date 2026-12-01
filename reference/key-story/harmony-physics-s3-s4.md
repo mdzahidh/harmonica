@@ -1,4 +1,4 @@
-> Copied from the vault's `music/notes/harmony-physics.md`, sections 3 to 4 only (re-copied 2026-11-30 after errata round 1: E9, E10, E11, E12, E14). References to §1, §2 and §2.7 point to sections not copied: §1 is the harmonic series table, §2.7 the tritone. Read-only.
+> Copied from the vault's `music/notes/harmony-physics.md`, sections 3 to 4 only (re-copied 2026-11-30 after errata round 2). References to §1, §2 and §2.7 point to sections not copied: §1 is the harmonic series table, §2.7 the tritone. Read-only.
 
 ## 3 · The major scale, note by note (Zahid's core question)
 
@@ -97,7 +97,7 @@ Natural minor (A minor = C major's notes, from A): ratios from A: 1, 9/8, 6/5, 4
 
 ### A minor from A's own chair — the denominator rule applied to minor (2026-08-23)
 
-Everything above views Am from C major's world (relative minor, rootless Fmaj7, ♭VI/III). Zahid asked for the *inside* view. Ratios of A natural minor to A, factored:
+Everything above views Am from C major's world (relative minor, rootless Fmaj7, VI/III). Zahid asked for the *inside* view. Ratios of A natural minor to A, factored:
 
 | Degree | Note | Ratio | Denominator | Family |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ Harmonic pedigree of Am's notes (correcting a common mix-up):
 - **E = A's 3rd harmonic** (strong), and only F's 15th (faint)
 So two of three notes belong strongly to F, the third anchors to A: the chord is a genuine tug-of-war between two parents. Neatest statement: **A minor = Fmaj7 (F–A–C–E) with the root removed** — you're playing a rootless Fmaj7 and the ear hunts for the missing F.
 
-Consequence: **Am → F sounds like a resolution** because the missing fundamental arrives in the bass; A and C are held, and E rises a semitone to F (strongest voice-leading step). Caveat: that's a *revelation*, not a cadence — looping Am–F leaves the tonal center genuinely ambiguous (A minor with bVI, or F with iii), decided by bass/duration/repetition. Natural minor's textbook resolution is E7→Am, which must borrow G♯ from harmonic minor because natural minor owns no leading tone.
+Consequence: **Am → F sounds like a resolution** because the missing fundamental arrives in the bass; A and C are held, and E rises a semitone to F (strongest voice-leading step). Caveat: that's a *revelation*, not a cadence — looping Am–F leaves the tonal center genuinely ambiguous (A minor with VI, or F with iii), decided by bass/duration/repetition. Natural minor's textbook resolution is E7→Am, which must borrow G♯ from harmonic minor because natural minor owns no leading tone.
 
 Experiment: ring A–C–E, then add a low F underneath (click into place = virtual fundamental arriving); repeat with a low A instead (re-roots, darker). Same three notes, two parents.
 

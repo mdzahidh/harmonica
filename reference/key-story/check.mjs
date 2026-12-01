@@ -84,9 +84,9 @@ for (const c of major.chords) t(stack(major.notes, c.notes) === "4:5:6", `major 
 const ws = Object.fromEntries(minor.worlds.map((w) => [w.id, w]));
 t(stack(minor.notes, ws.i.notes) === "10:12:15", "minor i = 10:12:15");
 t(stack(minor.notes, ws.iv.notes) === "10:12:15", "minor iv = 10:12:15");
-t(stack(minor.notes, ws.bVI.notes) === "4:5:6", "minor bVI = 4:5:6");
+t(stack(minor.notes, ws.VI.notes) === "4:5:6", "minor VI = 4:5:6");
 t(stack(minor.notes, ws.III.notes) === "4:5:6", "minor III = 4:5:6");
-t(stack(minor.notes, ws.bVII.notes) !== "4:5:6", "minor bVII from scale ratios is NOT pure (comma-narrow fifth, see jiNote)");
+t(stack(minor.notes, ws.VII.notes) !== "4:5:6", "minor VII from scale ratios is NOT pure (comma-narrow fifth, see jiNote)");
 const withGs = [...minor.notes, minor.harmonicMinor.note];
 t(stack(withGs, ["E", "G♯", "B"]) === "4:5:6", "E major (with G♯) = 4:5:6");
 t(stack(withGs, ws.V7.notes) !== "4:5:6:7", "E7 from scale ratios is NOT 4:5:6:7 (scale D is 16/9 above E, see jiNote)");
@@ -110,7 +110,7 @@ for (let i = 0; i + 1 < d.length; i++) {
   t(r.join("/") === (d[i] === "D" ? "40/27" : "3/2"), `dynasty link ${d[i]}→${d[i + 1]} = ${r.join("/")}`);
 }
 
-// 11. Every arrow names a theme key; every extension is flagged; E rises to F (errata E1, E6, E9).
+// 11. Every arrow names a theme key; E rises to F (errata E1, E6, E9).
 const theme = JSON.parse(readFileSync(join(root, "data/theme.json")));
 for (const x of [...major.pulls, ...minor.exits]) t(x.arrow in theme.arrows, `arrow "${x.arrow}" is a theme key`);
 const allText = JSON.stringify([major, minor]);
@@ -120,6 +120,32 @@ t(((byName.F.pc - byName.E.pc + 12) % 12) === 1, "E → F is a rising semitone")
 // 12. E7 tuned 4:5:6:7: the tritone G♯–D is 7:5 (582.5c); 21/8 from A is 29.2c flat of tempered D (errata E12, E13).
 t(near(P.cents(7 / 5), 582.51, 0.01), "tritone 7:5 = 582.5c");
 t(near(P.cents(21 / 16) - 500, -29.22, 0.01), "harmonic-7th D from A: -29.2c vs tempered D");
+
+// 13. Every pull, exit and world is either a diagram item or an extension, never both (errata E18).
+for (const x of [...major.pulls, ...minor.exits, ...minor.worlds])
+  t((x.inDiagram === true) !== (x.extension === true), `${x.label ?? x.id}: exactly one of inDiagram / extension`);
+
+// 14. Minor numerals follow the book (III, VI, VII, no flats); every chord has one role name (errata E16, E17).
+for (const w of minor.worlds) t(!/[♭b]/.test(w.id) && !/♭(III|VI|VII)\b/.test(w.label), `minor world ${w.id}: book numerals`);
+for (const c of [...major.chords, ...minor.worlds]) t(typeof c.role === "string" && c.role.length > 0, `${c.id} has a role`);
+
+// 15. Key-free text names no notes: every *ByDegree field and every transition line (R1, R2).
+const NOTE = /(?<![\w♭♯])[A-G][♯♭#b]?(?:maj|min|m|dim|aug|sus|°)?\d*(?![A-Za-z])/;
+const byDeg = [];
+(function walk(o) { if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) {
+  if (/ByDegree$/.test(k)) byDeg.push(...(typeof v === "string" ? [v] : Object.entries(v).flat()));
+  else walk(v); } })([major, minor]);
+for (const s of byDeg) t(!NOTE.test(s), `key-free text names no note: "${s}"`);
+const tr = JSON.parse(readFileSync(join(root, "data/transitions.json")));
+const NUM = /^(sub)?(V7\/)?(♭|♯)?(I|II|III|IV|V|VI|VII|i|ii|iii|iv|v|vi|vii)(°7|°|7)?$/;
+const numeral = (s) => { const m = s.match(/^(subV7|V7)\/(.+)$/); return m ? NUM.test(m[2]) && !/^(sub|V7\/)/.test(m[2]) : NUM.test(s); };
+for (const x of tr.moves) {
+  t(x.key === "major" || x.key === "minor", `move key ${x.key}`);
+  t(numeral(x.from) && numeral(x.to), `valid numerals ${x.from} → ${x.to}`);
+  t(x.kind === "in" || x.kind === "out", `move kind ${x.kind}`);
+  t(!NOTE.test(x.line), `line names no note: "${x.line}"`);
+}
+t(!tr.moves.some((x) => x.key === "minor" && x.kind === "out" && x.from === "V" && x.to === "vii"), "minor: L of V is ♯vii, not vii");
 
 console.log(`${ok}/${ok + bad} checks pass`);
 process.exit(bad ? 1 : 0);

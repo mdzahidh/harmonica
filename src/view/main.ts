@@ -7,12 +7,13 @@ import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
-import { renderMap, type Layers, type MapHandle } from './mapView';
-import { renderPanel } from './panel';
+import { MAJOR_FILL, MINOR_FILL, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
+import { renderPanel, type Preview } from './panel';
+import { lineCard } from './lineDiagram';
+import type { Quality } from './transitions';
 import { renderBlues } from './bluesPanel';
-import { INTERVALS, blues, dominantOf, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
+import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
-import { renderStory } from './keyStory';
 import { H, S } from './svg';
 import './style.css';
 
@@ -20,22 +21,23 @@ type Home = [number, '' | 'm'];
 
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
-const BARE: Layers = { scale: false, tritone: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE }, mode: 'key' as 'key' | 'blues' | 'story', penta: false, major: false, lead: false,
+const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9 };
 try {
   const s = JSON.parse(localStorage.getItem(STORE) || '{}');
   Object.assign(settings.layers, s.layers || {});
-  if (s.mode === 'blues' || s.mode === 'story') settings.mode = s.mode;
+  if (s.mode === 'blues') settings.mode = 'blues';
   settings.penta = !!s.penta; settings.major = !!s.major;
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
-  delete (settings.layers as Partial<Record<string, unknown>>).colour;
+  if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
+  delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
 } catch { /* no storage */ }
-{ // a link can open a view: ?view=key|blues|story
+{ // a link can open a view: ?view=key|blues
   const v = new URLSearchParams(location.search).get('view');
-  if (v === 'key' || v === 'blues' || v === 'story') settings.mode = v;
+  if (v === 'key' || v === 'blues') settings.mode = v;
 }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch { /* no storage */ } };
 /** the book's color code (Parula, TD on [0, 12] or VL), keyed by the color layer */
@@ -56,6 +58,7 @@ const layerBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Layer
 const bluesBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Blues' });
 const modeSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'View' });
 const svg = S('svg', { class: 'map', role: 'img' });
+const lineSlot = H('div', { class: 'line-slot' });
 const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: 'Zoom in' }, '+'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
@@ -64,18 +67,30 @@ const legend = H('div', { class: 'legend' });
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 /** the left panel: what holds for the whole view (the blues' ideas), while the right one follows the selection */
 const side = H('aside', { class: 'panel side' });
-/** the Key Story view: the two diagrams from the harmony notes, in place of the map */
-const story = H('section', { class: 'story', hidden: '' });
 const homePick = H('span', { class: 'k' }, 'Home');
 const stage = H('div', { class: 'stage' }, side,
-  H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, zoomBar), legend),
+  H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, zoomBar, lineSlot), legend),
   panel);
 
 app.append(
   H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), H('span', {}, 'the key’s neighborhood'))),
   H('div', { class: 'pick' }, homePick, rootBtns, keyGrid, H('span', { class: 'mode' }, H('span', { class: 'k' }, 'View'), modeSeg)),
-  stage, story,
+  stage,
   howTo());
+
+// side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
+// top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
+const wide = matchMedia('(min-width: 1101px)');
+function fitPanels() {
+  for (const p of [panel, side]) {
+    if (!wide.matches || p.hidden) { p.style.maxHeight = ''; continue; }
+    p.style.maxHeight = `${Math.round(innerHeight - Math.max(12, p.getBoundingClientRect().top) - 12)}px`;
+  }
+}
+addEventListener('scroll', fitPanels, { passive: true });
+addEventListener('resize', fitPanels);
+wide.addEventListener('change', fitPanels);
+requestAnimationFrame(fitPanels);
 
 // ---------------------------------------------------------------- the map
 const pz = panZoom(svg);
@@ -83,15 +98,12 @@ let lastHome = '';
 zoomBar.addEventListener('click', e => { const z = (e.target as HTMLElement).dataset.z; if (z) pz.zoom(+z); });
 
 function draw() {
-  const isStory = settings.mode === 'story';
-  stage.hidden = homePick.hidden = isStory; story.hidden = !isStory;
-  (app.querySelector('.howto') as HTMLElement | null)?.toggleAttribute('hidden', isStory);
-  if (isStory) { rootBtns.hidden = keyGrid.hidden = true; renderStory(story); return; }
   const isBlues = settings.mode === 'blues';
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   side.hidden = !isBlues; side.parentElement!.classList.toggle('three', isBlues);
+  requestAnimationFrame(fitPanels);
   if (isBlues) { drawBlues(); return; }
-  const m = model = homeMap(home[0], home[1]);   // a minor home is drawn on its relative major's map
+  const m = model = homeMap(home[0], home[1], 1);   // a minor home is drawn on its relative major's map; one row more below
   svg.setAttribute('aria-label', `Neighborhood map of ${m.name}`);
   handle = renderMap(svg, m, enc(), settings.layers, t => select(t));
   const box = handle.box;
@@ -212,15 +224,50 @@ function follow(mv: Move) {
   select(model.triangles.find(t => t.place.join() === want)
     ?? same.sort((u, w) => Math.hypot(u.place[1] - ta, u.place[2] - tb) - Math.hypot(w.place[1] - ta, w.place[2] - tb))[0] ?? null);
 }
+/** the drawn copy of a chord nearest a lattice place (a chord can appear more than once), unfaded first */
+function nearest(name: string, kind: '' | 'm', a: number, b: number) {
+  const same = model.triangles.filter(t => t.row.root === pcOf(name) && t.row.kind === kind && !t.faded);
+  const all = same.length ? same : model.triangles.filter(t => t.row.root === pcOf(name) && t.row.kind === kind);
+  return all.sort((u, w) => Math.hypot(u.place[1] - a, u.place[2] - b) - Math.hypot(w.place[1] - a, w.place[2] - b))[0] ?? null;
+}
+/** a chord named in the panel (a move into the selection): select its nearest copy */
+function goChord(name: string, kind: '' | 'm') {
+  const [, a, b] = selected?.place ?? ['up', 0, 0];
+  select(nearest(name, kind, a, b));
+}
+/** a move from the panel, for the map: the other chord's shape on the lattice, and its voices as pitch classes */
+const SHAPE: Record<Quality, Pt[]> = {
+  '': [[0, 0], [0, 1], [1, 0]], m: [[0, 0], [1, -1], [1, 0]], '7': [[0, 0], [0, 1], [1, 0], [2, -1]],
+  '°': [[0, 0], [1, -1], [2, -2]], '°7': [[0, 0], [1, -1], [2, -2], [3, -3]],
+};
+const transitionView = (p: Preview): TransitionView => ({
+  name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], dir: p.dir, held: p.held.map(pcOf),
+  moves: p.moves.map(v => ({ from: pcOf(v.from), to: pcOf(v.to), frets: v.frets })),
+});
+let shownFor = '';
+/** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
+function showMove(p: Preview | null) {
+  handle.transition(p && transitionView(p));
+  if (!p || !p.here) { lineSlot.replaceChildren(); return; }
+  const other = { name: p.name, root: p.root, quality: p.quality };
+  const [src, dst] = p.dir === 'in' ? [other, p.here] : [p.here, other];
+  lineSlot.replaceChildren(lineCard({ src, dst, held: p.held, moves: p.moves }, () => {
+    panel.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    showMove(null);
+  }));
+}
 function showSelection() {
+  lineSlot.replaceChildren();
   const t = selected, tr = t ? triadOf(t) : null;
-  renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName() }, { go: follow, close: () => select(null) });
+  // a new chord or key starts at the top of the panel; a redraw of the same one keeps its scroll
+  const now = `${home.join()}|${tr ? tr.names.join() + tr.kind : ''}`;
+  if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
+  renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName(), key: { tonic: NAMES[home[0]], kind: home[1] } },
+    { preview: showMove, close: () => select(null) });
   if (!t || !tr) { handle.select(null); return; }
-  const d = dominantOf(tr);
   handle.select({
     place: t.place,
     edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, go: () => follow(m) })),
-    tritone: [{ from: pcOf(d.tritone[0]), to: tr.root }, { from: pcOf(d.tritone[1]), to: tr.third }],
   });
 }
 // a click on the map's background (not on a chord or a badge) clears the selection
@@ -232,7 +279,7 @@ setInfoContext(() => {
 });
 
 // ---------------------------------------------------------------- the view switch
-([['key', 'Key'], ['blues', 'Blues'], ['story', 'Key Story']] as const).forEach(([v, l]) => {
+([['key', 'Key'], ['blues', 'Blues']] as const).forEach(([v, l]) => {
   const btn = H('button', { type: 'button', 'data-m': v }, l);
   btn.addEventListener('click', () => {
     settings.mode = v; selected = null; bluesChord = bluesBarIdx = null; save(); syncMode();
@@ -266,9 +313,9 @@ function syncPicker() {
 
 // ---------------------------------------------------------------- the layers
 const toggles: [keyof Omit<Layers, 'color'>, string][] = [
-  ['scale', 'Scale boundary'], ['tritone', 'Scale’s tritone'], ['vl', 'Voice-leading distance'], ['td', 'Tonal distance']];
+  ['scale', 'Scale boundary'], ['vl', 'Voice-leading distance'], ['td', 'Tonal distance']];
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
-([['off', 'none'], ['td', 'tonal'], ['vl', 'voice-leading']] as const).forEach(([v, l]) => {
+([['mm', 'major/minor'], ['td', 'tonal'], ['vl', 'voice-leading']] as const).forEach(([v, l]) => {
   const b = H('button', { type: 'button', 'data-c': v }, l);
   b.addEventListener('click', () => { settings.layers.color = v; changed(); });
   colorSeg.append(b);
@@ -276,7 +323,7 @@ const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color co
 toggles.forEach(([k, label]) => {
   const b = H('button', { type: 'button', class: 'toggle', 'data-l': k }, H('i', { 'aria-hidden': 'true' }), label);
   b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; changed(); });
-  layerBar.append(H('span', { class: 'tg' }, b, info(k === 'scale' ? 'scale' : k === 'tritone' ? 'tritone' : k)));
+  layerBar.append(H('span', { class: 'tg' }, b, info(k)));
 });
 layerBar.append(H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg));
 function syncLayers() {
@@ -312,11 +359,14 @@ function showLegend(ends: [string, string]) {
     ...EDGES.map(e => item(edgeSwatch(e), e[5])),
     item(H('b', { class: 'eg faded' }, 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
   ];
-  if (L.tritone) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
+  if (L.scale) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));
+  if (L.color === 'mm') items.push(
+    item(swatch(S('polygon', { points: '6,14 14,2 22,14', fill: MAJOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'major'),
+    item(swatch(S('polygon', { points: '6,2 22,2 14,14', fill: MINOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'minor'));
   legend.replaceChildren(H('div', { class: 'keys' }, ...items));
-  if (L.color !== 'off') legend.append(colorKey());
+  if (L.color === 'td' || L.color === 'vl') legend.append(colorKey());
 }
 
 function colorKey() {
@@ -348,3 +398,7 @@ function howTo() {
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h[0] !== home[0] || h[1] !== home[1])) setHome(h); });
 window.addEventListener('resize', () => draw());
 syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);
+{ // a link can open a chord: ?chord=Am selects it on the map (Key view)
+  const c = new URLSearchParams(location.search).get('chord')?.match(/^([A-G][♯♭#b]?)(m?)$/);
+  if (c && settings.mode === 'key') goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');
+}

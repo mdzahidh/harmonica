@@ -26,7 +26,7 @@
       "fill": "#332a3f",
       "stroke": "#9b7fc7",
       "text": "#bda6e0",
-      "used_for": "hidden parent (♭VI), the rootless-Fmaj7 bracket"
+      "used_for": "hidden parent (VI), the rootless-Fmaj7 bracket"
     },
     "sibling": {
       "fill": "#2f3a2a",
@@ -51,7 +51,7 @@
     },
     "parent": {
       "color": "#9b7fc7",
-      "meaning": "minor: i → ♭VI (the parent revealed)"
+      "meaning": "minor: i → VI (the parent revealed)"
     },
     "engine": {
       "color": "#5b8dd9",

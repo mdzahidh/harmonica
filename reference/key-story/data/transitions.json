@@ -1,0 +1,806 @@
+{
+  "note": "Lines for the key view's moves, in the notes' voice, key-free (degrees and roles only). Numerals follow the book: III, VI, VII in minor; V7/x secondary dominant; subV7/x tritone substitute. `rank` appears only where Newton changed the app's order (C major moves into IV). `op` names the P/R/L operation for moves out. `added: true` marks a move Newton added.",
+  "termChanges": [
+    {
+      "key": "major",
+      "from": "V",
+      "to": "IV",
+      "was": "Retrogression",
+      "now": "Blues turnaround (V–IV–I)",
+      "why": "'Retrogression' is classical jargon for a backward step; in blues and rock V–IV is a standard move"
+    },
+    {
+      "key": "minor",
+      "from": "VII",
+      "to": "i",
+      "was": "Aeolian cadence",
+      "now": "Subtonic cadence",
+      "why": "'Aeolian cadence' usually names the whole VI–VII–i; VII→i alone is the subtonic cadence"
+    }
+  ],
+  "numeralFixes": [
+    {
+      "key": "minor",
+      "move": "V L-move",
+      "was": "vii",
+      "now": "♯vii",
+      "why": "the L of V is the minor chord on the raised 7th; 'vii' is already used for the P of VII (the minor chord on ♭7)"
+    }
+  ],
+  "moves": [
+    {
+      "key": "major",
+      "from": "I",
+      "to": "i",
+      "kind": "out",
+      "line": "same root, the 3 drops a semitone: home turns dark without moving",
+      "op": "P"
+    },
+    {
+      "key": "major",
+      "from": "I",
+      "to": "vi",
+      "kind": "out",
+      "line": "two notes stay, 5 rises to 6: home's furniture, the shadow tonic's house",
+      "op": "R"
+    },
+    {
+      "key": "major",
+      "from": "I",
+      "to": "iii",
+      "kind": "out",
+      "line": "two notes stay, 1 falls to 7: home tilts toward the engine",
+      "op": "L"
+    },
+    {
+      "key": "major",
+      "from": "ii",
+      "to": "II",
+      "kind": "out",
+      "line": "ii turns major: its 3rd rises to ♯4 and points at V",
+      "op": "P"
+    },
+    {
+      "key": "major",
+      "from": "ii",
+      "to": "IV",
+      "kind": "out",
+      "line": "two notes stay, 2 falls to 1: the predominant widens",
+      "op": "R"
+    },
+    {
+      "key": "major",
+      "from": "ii",
+      "to": "♭VII",
+      "kind": "out",
+      "line": "two notes stay, 6 rises to ♭7: a step outside the key, on the flat side",
+      "op": "L"
+    },
+    {
+      "key": "major",
+      "from": "iii",
+      "to": "III",
+      "kind": "out",
+      "line": "iii turns major: its 3rd, ♯5, leads up to 6",
+      "op": "P"
+    },
+    {
+      "key": "major",
+      "from": "iii",
+      "to": "V",
+      "kind": "out",
+      "line": "two notes stay, 3 falls to 2: the tonic shade becomes the engine",
+      "op": "R"
+    },
+    {
+      "key": "major",
+      "from": "iii",
+      "to": "I",
+      "kind": "out",
+      "line": "two notes stay, 7 rises to 1: back home",
+      "op": "L"
+    },
+    {
+      "key": "major",
+      "from": "IV",
+      "to": "iv",
+      "kind": "out",
+      "line": "the parent turns dark: 6 falls to ♭6",
+      "op": "P"
+    },
+    {
+      "key": "major",
+      "from": "IV",
+      "to": "ii",
+      "kind": "out",
+      "line": "two notes stay, 1 rises to 2",
+      "op": "R"
+    },
+    {
+      "key": "major",
+      "from": "IV",
+      "to": "vi",
+      "kind": "out",
+      "line": "two notes stay, 4 falls to 3: the parent's house becomes the shadow tonic's",
+      "op": "L"
+    },
+    {
+      "key": "major",
+      "from": "V",
+      "to": "v",
+      "kind": "out",
+      "line": "the engine loses its leading tone: 7 falls to ♭7",
+      "op": "P"
+    },
+    {
+      "key": "major",
+      "from": "V",
+      "to": "iii",
+      "kind": "out",
+      "line": "two notes stay, 2 rises to 3",
+      "op": "R"
+    },
+    {
+      "key": "major",
+      "from": "V",
+      "to": "vii",
+      "kind": "out",
+      "line": "two notes stay, 5 falls to ♯4: a step outside the key, on the sharp side (vii here is minor, not the diatonic vii°)",
+      "op": "L"
+    },
+    {
+      "key": "major",
+      "from": "vi",
+      "to": "VI",
+      "kind": "out",
+      "line": "vi turns major: its 3rd, ♯1, leads up to 2",
+      "op": "P"
+    },
+    {
+      "key": "major",
+      "from": "vi",
+      "to": "I",
+      "kind": "out",
+      "line": "two notes stay, 6 falls to 5: back home",
+      "op": "R"
+    },
+    {
+      "key": "major",
+      "from": "vi",
+      "to": "IV",
+      "kind": "out",
+      "line": "two notes stay, 3 rises to 4",
+      "op": "L"
+    },
+    {
+      "key": "major",
+      "from": "V7",
+      "to": "I",
+      "kind": "in",
+      "line": "the engine resolves: 7→1 and 2→1, and the tritone closes, 4→3"
+    },
+    {
+      "key": "major",
+      "from": "IV",
+      "to": "I",
+      "kind": "in",
+      "line": "the plagal cadence: the parent hands you home"
+    },
+    {
+      "key": "major",
+      "from": "vii°",
+      "to": "I",
+      "kind": "in",
+      "line": "the engine without its root: 7→1 and 4→3 still pull"
+    },
+    {
+      "key": "major",
+      "from": "iv",
+      "to": "I",
+      "kind": "in",
+      "line": "the parent turns dark on the way home: ♭6 falls to 5"
+    },
+    {
+      "key": "major",
+      "from": "♭VII",
+      "to": "I",
+      "kind": "in",
+      "line": "the backdoor: ♭7 climbs a whole step to 1, and 4 falls to 3"
+    },
+    {
+      "key": "major",
+      "from": "♭II7",
+      "to": "I",
+      "kind": "in",
+      "line": "the engine's tritone on another root: ♭2 slides down to 1"
+    },
+    {
+      "key": "major",
+      "from": "vi",
+      "to": "ii",
+      "kind": "in",
+      "line": "down a fifth: one link along the chain toward the engine"
+    },
+    {
+      "key": "major",
+      "from": "I",
+      "to": "ii",
+      "kind": "in",
+      "line": "home steps up a tone: the walk toward the engine begins"
+    },
+    {
+      "key": "major",
+      "from": "IV",
+      "to": "ii",
+      "kind": "in",
+      "line": "inside the predominant: 1 rises to 2, the parent's colour deepens"
+    },
+    {
+      "key": "major",
+      "from": "V7/ii",
+      "to": "ii",
+      "kind": "in",
+      "line": "a borrowed engine aimed at 2: its ♯1 leads up to 2"
+    },
+    {
+      "key": "major",
+      "from": "subV7/ii",
+      "to": "ii",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to 2"
+    },
+    {
+      "key": "major",
+      "from": "I",
+      "to": "iii",
+      "kind": "in",
+      "line": "two notes stay, 1 falls to 7: home in a dimmer light"
+    },
+    {
+      "key": "major",
+      "from": "vi",
+      "to": "iii",
+      "kind": "in",
+      "line": "Pachelbel's step: down a fourth"
+    },
+    {
+      "key": "major",
+      "from": "V7/iii",
+      "to": "iii",
+      "kind": "in",
+      "line": "a borrowed engine aimed at 3: its ♯2 leads up to 3"
+    },
+    {
+      "key": "major",
+      "from": "subV7/iii",
+      "to": "iii",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to 3"
+    },
+    {
+      "key": "major",
+      "from": "I",
+      "to": "IV",
+      "kind": "in",
+      "line": "departure: home leaves for the parent's house",
+      "rank": 1
+    },
+    {
+      "key": "major",
+      "from": "V7/IV",
+      "to": "IV",
+      "kind": "in",
+      "line": "home becomes an engine: its ♭7 falls to 6",
+      "rank": 2
+    },
+    {
+      "key": "major",
+      "from": "vi",
+      "to": "IV",
+      "kind": "in",
+      "line": "two notes stay, 3 rises to 4",
+      "rank": 3
+    },
+    {
+      "key": "major",
+      "from": "V",
+      "to": "IV",
+      "kind": "in",
+      "line": "the blues turnaround's backward step: the engine eases down to the parent",
+      "rank": 4
+    },
+    {
+      "key": "major",
+      "from": "iii",
+      "to": "IV",
+      "kind": "in",
+      "line": "Pachelbel's climb: 3 rises a semitone to 4",
+      "rank": 5,
+      "added": true
+    },
+    {
+      "key": "major",
+      "from": "subV7/IV",
+      "to": "IV",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to 4",
+      "rank": 6
+    },
+    {
+      "key": "major",
+      "from": "ii",
+      "to": "V",
+      "kind": "in",
+      "line": "the strongest approach: down a fifth, 2 stays as the engine's 5th"
+    },
+    {
+      "key": "major",
+      "from": "IV",
+      "to": "V",
+      "kind": "in",
+      "line": "the parent hands over to the engine: every voice moves by step"
+    },
+    {
+      "key": "major",
+      "from": "I",
+      "to": "V",
+      "kind": "in",
+      "line": "home sets out for the engine: 5 stays, the other two step down"
+    },
+    {
+      "key": "major",
+      "from": "V7/V",
+      "to": "V",
+      "kind": "in",
+      "line": "a borrowed engine aimed at 5: its ♯4 leads up to 5"
+    },
+    {
+      "key": "major",
+      "from": "subV7/V",
+      "to": "V",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to 5"
+    },
+    {
+      "key": "major",
+      "from": "V7",
+      "to": "vi",
+      "kind": "in",
+      "line": "the deceptive cadence: 7 still rises to 1, but 5 rises to 6: home's furniture, different house"
+    },
+    {
+      "key": "major",
+      "from": "I",
+      "to": "vi",
+      "kind": "in",
+      "line": "two notes stay, 5 rises to 6: the same furniture, re-rooted"
+    },
+    {
+      "key": "major",
+      "from": "iii",
+      "to": "vi",
+      "kind": "in",
+      "line": "down a fifth: one link along the chain"
+    },
+    {
+      "key": "major",
+      "from": "V7/vi",
+      "to": "vi",
+      "kind": "in",
+      "line": "a borrowed engine aimed at 6: its ♯5 leads up to 6"
+    },
+    {
+      "key": "major",
+      "from": "subV7/vi",
+      "to": "vi",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to 6"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "I",
+      "kind": "out",
+      "line": "the ♭3 rises a semitone: the same root, suddenly bright (the Picardy third)",
+      "op": "P"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "III",
+      "kind": "out",
+      "line": "brightening: ♭3 and 5 stay, 1 falls to ♭7",
+      "op": "R"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "VI",
+      "kind": "out",
+      "line": "the parent revealed: 5 rises to ♭6",
+      "op": "L"
+    },
+    {
+      "key": "minor",
+      "from": "III",
+      "to": "iii",
+      "kind": "out",
+      "line": "the sibling darkens: its 3rd falls a semitone",
+      "op": "P"
+    },
+    {
+      "key": "minor",
+      "from": "III",
+      "to": "i",
+      "kind": "out",
+      "line": "two notes stay, ♭7 rises to 1: back home",
+      "op": "R"
+    },
+    {
+      "key": "minor",
+      "from": "III",
+      "to": "v",
+      "kind": "out",
+      "line": "two notes stay, ♭3 falls to 2",
+      "op": "L"
+    },
+    {
+      "key": "minor",
+      "from": "iv",
+      "to": "IV",
+      "kind": "out",
+      "line": "the away world brightens: ♭6 rises to 6, the Dorian colour",
+      "op": "P"
+    },
+    {
+      "key": "minor",
+      "from": "iv",
+      "to": "VI",
+      "kind": "out",
+      "line": "two notes stay, 4 falls to ♭3",
+      "op": "R"
+    },
+    {
+      "key": "minor",
+      "from": "iv",
+      "to": "♭II",
+      "kind": "out",
+      "line": "two notes stay, 1 rises to ♭2: the Neapolitan",
+      "op": "L"
+    },
+    {
+      "key": "minor",
+      "from": "v",
+      "to": "V",
+      "kind": "out",
+      "line": "the leading tone arrives: ♭7 rises to 7, and v becomes the engine",
+      "op": "P"
+    },
+    {
+      "key": "minor",
+      "from": "v",
+      "to": "VII",
+      "kind": "out",
+      "line": "two notes stay, 5 falls to 4",
+      "op": "R"
+    },
+    {
+      "key": "minor",
+      "from": "v",
+      "to": "III",
+      "kind": "out",
+      "line": "two notes stay, 2 rises to ♭3",
+      "op": "L"
+    },
+    {
+      "key": "minor",
+      "from": "V",
+      "to": "v",
+      "kind": "out",
+      "line": "the engine loses its leading tone: 7 falls to ♭7",
+      "op": "P"
+    },
+    {
+      "key": "minor",
+      "from": "V",
+      "to": "♯iii",
+      "kind": "out",
+      "line": "two notes stay, 2 rises to the major 3: a step toward the parallel major",
+      "op": "R"
+    },
+    {
+      "key": "minor",
+      "from": "V",
+      "to": "♯vii",
+      "kind": "out",
+      "line": "two notes stay, 5 falls to ♯4: far onto the sharp side",
+      "op": "L"
+    },
+    {
+      "key": "minor",
+      "from": "VI",
+      "to": "vi",
+      "kind": "out",
+      "line": "the parent darkens: home's own note falls a semitone",
+      "op": "P"
+    },
+    {
+      "key": "minor",
+      "from": "VI",
+      "to": "iv",
+      "kind": "out",
+      "line": "two notes stay, ♭3 rises to 4",
+      "op": "R"
+    },
+    {
+      "key": "minor",
+      "from": "VI",
+      "to": "i",
+      "kind": "out",
+      "line": "two notes stay, ♭6 falls to 5: home again, the parent dissolved",
+      "op": "L"
+    },
+    {
+      "key": "minor",
+      "from": "VII",
+      "to": "vii",
+      "kind": "out",
+      "line": "the passing step darkens: 2 falls to ♭2",
+      "op": "P"
+    },
+    {
+      "key": "minor",
+      "from": "VII",
+      "to": "v",
+      "kind": "out",
+      "line": "two notes stay, 4 rises to 5",
+      "op": "R"
+    },
+    {
+      "key": "minor",
+      "from": "VII",
+      "to": "ii",
+      "kind": "out",
+      "line": "two notes stay, ♭7 falls to 6, the Dorian 6th (ii here is minor, not the diatonic ii°)",
+      "op": "L"
+    },
+    {
+      "key": "minor",
+      "from": "V7",
+      "to": "i",
+      "kind": "in",
+      "line": "the imported engine resolves: the raised 7 rises to 1, 4 falls to ♭3"
+    },
+    {
+      "key": "minor",
+      "from": "iv",
+      "to": "i",
+      "kind": "in",
+      "line": "soft, plagal: ♭6 falls to 5"
+    },
+    {
+      "key": "minor",
+      "from": "VII",
+      "to": "i",
+      "kind": "in",
+      "line": "the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone"
+    },
+    {
+      "key": "minor",
+      "from": "vii°7",
+      "to": "i",
+      "kind": "in",
+      "line": "the engine without its root: the raised 7 rises to 1, ♭6 falls to 5"
+    },
+    {
+      "key": "minor",
+      "from": "♭II7",
+      "to": "i",
+      "kind": "in",
+      "line": "the tritone substitute: ♭2 slides down to 1"
+    },
+    {
+      "key": "minor",
+      "from": "v",
+      "to": "i",
+      "kind": "in",
+      "line": "natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling"
+    },
+    {
+      "key": "minor",
+      "from": "VII",
+      "to": "III",
+      "kind": "in",
+      "line": "down a fifth: the sibling's own engine"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "III",
+      "kind": "in",
+      "line": "brightening: same seven notes, re-rooted"
+    },
+    {
+      "key": "minor",
+      "from": "VI",
+      "to": "III",
+      "kind": "in",
+      "line": "plagal motion into the sibling: the parent's house is its IV"
+    },
+    {
+      "key": "minor",
+      "from": "subV7/III",
+      "to": "III",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to the sibling's root"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "iv",
+      "kind": "in",
+      "line": "departure, deeper shade"
+    },
+    {
+      "key": "minor",
+      "from": "V7/iv",
+      "to": "iv",
+      "kind": "in",
+      "line": "home becomes an engine: its ♭3 rises to 3 and leads up to 4"
+    },
+    {
+      "key": "minor",
+      "from": "VI",
+      "to": "iv",
+      "kind": "in",
+      "line": "two notes stay, ♭3 rises to 4"
+    },
+    {
+      "key": "minor",
+      "from": "subV7/iv",
+      "to": "iv",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to 4"
+    },
+    {
+      "key": "minor",
+      "from": "iv",
+      "to": "v",
+      "kind": "in",
+      "line": "a whole step up between minor chords: motion without a pull"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "v",
+      "kind": "in",
+      "line": "home moves to its dull fifth: no leading tone, no pull"
+    },
+    {
+      "key": "minor",
+      "from": "V7/v",
+      "to": "v",
+      "kind": "in",
+      "line": "a borrowed engine aimed at 5: its ♯4 leads up to 5"
+    },
+    {
+      "key": "minor",
+      "from": "subV7/v",
+      "to": "v",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to 5"
+    },
+    {
+      "key": "minor",
+      "from": "iv",
+      "to": "V",
+      "kind": "in",
+      "line": "the predominant hands over: the minor half cadence"
+    },
+    {
+      "key": "minor",
+      "from": "VI",
+      "to": "V",
+      "kind": "in",
+      "line": "the Andalusian drop: the parent hands you straight back to the engine"
+    },
+    {
+      "key": "minor",
+      "from": "ii°",
+      "to": "V",
+      "kind": "in",
+      "line": "the diminished predominant hands over: ♭6 falls to 5"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "V",
+      "kind": "in",
+      "line": "home sets out for the engine: 1 falls to the raised 7"
+    },
+    {
+      "key": "minor",
+      "from": "V7/V",
+      "to": "V",
+      "kind": "in",
+      "line": "a borrowed engine aimed at 5: its ♯4 leads up to 5"
+    },
+    {
+      "key": "minor",
+      "from": "subV7/V",
+      "to": "V",
+      "kind": "in",
+      "line": "the tritone substitute: ♭6 slides down to 5"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "VI",
+      "kind": "in",
+      "line": "the parent revealed: 5 rises to ♭6"
+    },
+    {
+      "key": "minor",
+      "from": "V7",
+      "to": "VI",
+      "kind": "in",
+      "line": "the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6"
+    },
+    {
+      "key": "minor",
+      "from": "VII",
+      "to": "VI",
+      "kind": "in",
+      "line": "the Andalusian step: down a whole tone"
+    },
+    {
+      "key": "minor",
+      "from": "III",
+      "to": "VI",
+      "kind": "in",
+      "line": "down a fifth: the sibling hands over to the parent"
+    },
+    {
+      "key": "minor",
+      "from": "subV7/VI",
+      "to": "VI",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to the parent's root"
+    },
+    {
+      "key": "minor",
+      "from": "i",
+      "to": "VII",
+      "kind": "in",
+      "line": "the Andalusian descent begins: home steps down a tone"
+    },
+    {
+      "key": "minor",
+      "from": "VI",
+      "to": "VII",
+      "kind": "in",
+      "line": "the Aeolian rise: up a whole tone, on toward home"
+    },
+    {
+      "key": "minor",
+      "from": "iv",
+      "to": "VII",
+      "kind": "in",
+      "line": "down a fifth: one link along the chain"
+    },
+    {
+      "key": "minor",
+      "from": "V7/VII",
+      "to": "VII",
+      "kind": "in",
+      "line": "a borrowed engine aimed at ♭7: its leading tone rises a semitone"
+    },
+    {
+      "key": "minor",
+      "from": "subV7/VII",
+      "to": "VII",
+      "kind": "in",
+      "line": "the tritone substitute: its root slides down a semitone to ♭7"
+    }
+  ]
+}

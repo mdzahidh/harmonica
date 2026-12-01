@@ -28,7 +28,7 @@ Newton (Zahid's Music agent, in a sandbox) owns the vault and produces `referenc
 3. Read the full diff of `key-story/` and check each entry's fix against the erratum (and grep for the old wording). Rerun the theory audit on the new text and numbers.
 4. Run `node SHARED/reference/key-story/check.mjs` (reference physics) and, after `npm run check:story`'s compile, on `out/physics.mjs` (our core). Both must pass with the count Newton reported.
 5. If all holds: `rsync -a --exclude .DS_Store SHARED/reference/ reference/`, then remove the workarounds the fixes made obsolete, use any new data fields, update tests, and run `npx tsc --noEmit`, `npx vitest run`, `npm run check:story` and `npm run check` (Tonnetz golden: must still agree 100 %). Screenshot the affected views.
-6. In `ERRATA.md` mark each verified entry `fixed, verified <date>`; reopen as a new entry (next ID) any fix that does not hold, or anything new found, and send it as the next round.
+6. Requests (section C): load any new data (e.g. `data/transitions.json` into `src/view/transitions.ts`) and mark them `done, verified <date>`. In `ERRATA.md` mark each verified entry `fixed, verified <date>`; reopen as a new entry (next ID) any fix that does not hold, or anything new found, and send it as the next round.
 7. Report to Zahid: per entry fixed/declined/deferred/reopened, check counts, what changed in the app, and whether a new round is waiting for Newton.
 
 ## reference/ in the app
@@ -42,7 +42,7 @@ Newton (Zahid's Music agent, in a sandbox) owns the vault and produces `referenc
 ## Structure
 
 - `src/core/`: pure TypeScript, no DOM. A port of `CD` from `reference/book_widgets.js`.
-- Key Story view (rules: `reference/key-story/RULES.md`, spec: `reference/key-story/SPEC.md`): `src/core/physics.ts` (port of `physics.mjs`; `npm run check:story` must pass 100 % (160/160 as of round 1) after every change to it), `src/core/keyStory.ts` (data → diagram items), `src/view/keyStory.ts` (draws; imports `reference/key-story/data/*.json` at build time). It keeps its own colour code (`theme.json`) and shares the lattice and note spelling (`spell`, `POS`) with the Tonnetz view.
+- Key Story material (rules: `reference/key-story/RULES.md`; its SPEC describes a separate tool, which Zahid replaced on 2026-11-30 by transitions in the Key view): `src/core/physics.ts` (port of `physics.mjs`; `npm run check:story` must pass 100 % after every change to it), `src/core/keyStory.ts` (data shapes, spelling), `src/view/transitions.ts` (moves out of and into a chord, named and ranked in the home key; quotes the notes' key-free lines, bundled at build time). Its colour code (`theme.json`) is not used in the Key view.
 - `src/view/`: SVG rendering and UI. It reads only what the core returns.
 - `scripts/export-golden.ts`: writes `out/pairs.json`, `out/neighbourhoods.json` and `out/maps.json` in the golden shapes (see `tools/make_golden.mjs`).
 
