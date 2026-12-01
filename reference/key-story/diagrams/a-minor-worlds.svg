@@ -72,7 +72,7 @@
 <text x="820" y="724" text-anchor="middle" font-size="11" fill="#7d9fce">G♯ borrowed — minor owns no leading tone</text>
 
 <rect x="165" y="872" width="230" height="100" rx="14" fill="#332a3f" stroke="#9b7fc7" stroke-width="2"/>
-<text x="280" y="904" text-anchor="middle" font-size="13" font-weight="600" fill="#bda6e0">F major — hidden parent (♭VI)</text>
+<text x="280" y="904" text-anchor="middle" font-size="13" font-weight="600" fill="#bda6e0">F major — hidden parent (VI)</text>
 <text x="280" y="934" text-anchor="middle" font-size="17" fill="#bda6e0">F · A · C</text>
 <text x="280" y="956" text-anchor="middle" font-size="11" fill="#8f7bad">the virtual root, made audible</text>
 
@@ -84,6 +84,6 @@
 <rect x="60" y="1012" width="840" height="2" fill="#33383f"/>
 <text x="480" y="1052" text-anchor="middle" font-size="14.5" font-weight="600" fill="#e8e6e1">Major begins at rest and departs. Minor begins already leaning — the story starts in motion.</text>
 <text x="480" y="1080" text-anchor="middle" font-size="12.5" fill="#9aa0aa">Am → F releases the ache (E rises to F) · Am → Fmaj7 reveals the root but keeps it (E stays) — the bittersweet one</text>
-<text x="480" y="1104" text-anchor="middle" font-size="12.5" fill="#9aa0aa">F → E7 (♭VI → V) is the Andalusian drop: the parent hands you straight back to the engine</text>
+<text x="480" y="1104" text-anchor="middle" font-size="12.5" fill="#9aa0aa">F → E7 (VI → V) is the Andalusian drop: the parent hands you straight back to the engine</text>
 <text x="480" y="1128" text-anchor="middle" font-size="12" fill="#6d7480">Natural minor's own v (E–G–B) has no G♯ and cannot pull home — harmonic minor exists to borrow it back</text>
 </svg>

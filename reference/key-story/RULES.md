@@ -8,7 +8,7 @@ An interactive tool built from two diagrams in Zahid's harmony notes: "The Major
 - **Maths:** port `physics.mjs` into the project's core as pure TypeScript with no DOM. `node reference/key-story/check.mjs <compiled core .mjs>` must pass 100 % after every change to the core.
 - **Colour code:** `data/theme.json`. Home = gold, engine = blue, away = teal, hidden parent = violet, bright sibling = green; a gold arrow marks the leading-tone resolution 7→1. Use it everywhere in this view. It does not replace the Tonnetz view's locked colour code (Parula, colour = tonal distance); the two views keep their own.
 - **Landscape defaults:** 6 harmonic partials, rolloff 0.88, Sethares' constants (see `physics.mjs`).
-- **Just intonation:** follow SPEC § "Just intonation: where one note has two tunings" (the D comma between views, E7's harmonic 7th, ♭VII).
+- **Just intonation:** follow SPEC § "Just intonation: where one note has two tunings" (the D comma between views, E7's harmonic 7th, VII).
 
 ## Free to change
 

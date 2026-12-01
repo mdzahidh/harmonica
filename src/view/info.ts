@@ -3,6 +3,7 @@
 import { NAMES, type Row } from '../core/cd';
 import { blues, cycle, dominantOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
 import { H, S } from './svg';
+import { interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
 
 export interface InfoContext {
   home: [number, '' | 'm'];
@@ -55,32 +56,22 @@ export const INFO: Record<string, Entry> = {
   },
   scale: {
     title: 'Scale boundary',
-    lead: 'The chords of the key, all in one place.',
-    musician: 'Inside the outline are the key’s six major and minor chords: I ii iii IV V vi in a major key (C Dm Em F G Am in C), i III iv v VI VII in a natural minor key. Most songs in a key stay in here. A chord outside the outline is a borrowed or outside chord, and you hear it as color.',
-    math: 'The seven notes of a diatonic scale are one strip of the lattice: four notes on the line of fifths (F C G D in C) and three a major third above (A E B). Every major key has the same shape, slid along the line of fifths. The outline continues along the minor thirds B–D–F to the scale’s tritone.',
+    lead: 'The chords of the key, all in one place, and its one tritone.',
+    musician: 'Inside the outline are the key’s six major and minor chords: I ii iii IV V vi in a major key (C Dm Em F G Am in C), i III iv v VI VII in a natural minor key. Most songs in a key stay in here. A chord outside the outline is a borrowed or outside chord, and you hear it as color: with the boundary on, those step back a shade, and come forward again while you look at one (select it, or pick a move that uses it). The red band is the scale’s one tritone (B–F in C), two notes six frets apart that want to resolve, the lower up a half step and the upper down (B → C, F → E): the pull that makes V7 lead home.',
+    math: 'The seven notes of a diatonic scale are one strip of the lattice: four notes on the line of fifths (F C G D in C) and three a major third above (A E B). Every major key has the same shape, slid along the line of fifths. The outline continues along the minor thirds B–D–F, which with D make the diminished triad vii°: the scale’s tritone, half an octave (600¢ in 12-TET), the only interval that is its own inversion.',
     fact: c => {
       const [r, k] = c.home, tonic = k ? NAMES[(r + 3) % 12] : NAMES[r];
       const up = spellUp(tonic, 4, 7), sharp = spellUp(tonic, 3, 6);
-      return `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${NAMES[(r + 7) % 12]} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
-    },
-  },
-  tritone: {
-    title: 'The scale’s tritone',
-    lead: 'The one restless interval in the scale.',
-    musician: 'Every major scale holds exactly one tritone (B–F in C): two notes six frets apart. It wants to resolve, the lower note up a half step and the upper note down a half step (B → C, F → E). That pull is what makes V7 lead home.',
-    math: 'The tritone is half an octave: 600¢ in 12-TET, the only interval that is its own inversion (B up to F and F up to B are both six frets). On the lattice it is drawn as two minor thirds, B–D–F, which together with D make the diminished triad vii°.',
-    fact: c => {
-      const [r, k] = c.home, tonic = k ? NAMES[(r + 3) % 12] : NAMES[r];
-      const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7);
-      if (!k) return `In ${c.keyName} the tritone is ${lt}–${four}. Put ${v} under it and you get ${v}7, the dominant seventh: that tritone is the engine of ${v}7 → ${tonic}.`;
-      const h = NAMES[r], hv = spellUp(h, 4, 7), hlt = spellUp(h, 6, 11), hf = spellUp(h, 3, 5);
-      return `${c.keyName} (natural minor) has the same tritone as its relative major, ${lt}–${four}, in ii°. To get a real pull home, minor keys usually raise the 7th: ${hv}7 → ${c.homeName}, whose tritone ${hlt}–${hf} resolves to ${h} and ${spellUp(h, 2, 3)}.`;
+      const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7), h = NAMES[r];
+      const tt = !k ? `The tritone here is ${lt}–${four}; put ${v} under it and you get ${v}7, the engine of ${v}7 → ${tonic}. `
+        : `${c.keyName} (natural minor) has its relative major’s tritone, ${lt}–${four}, in ii°; for a real pull home, minor keys raise the 7th: ${spellUp(h, 4, 7)}7 → ${c.homeName}. `;
+      return tt + `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${NAMES[(r + 7) % 12]} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
     },
   },
   color: {
     title: 'Color code',
-    lead: 'Paints each chord by its distance from home.',
-    musician: 'Dark blue is close to home and bright yellow is far. Color by tonal distance to see what is close to the ear, or by voice-leading distance to see what is close under the fingers. The dots then show the other distance, so both are always visible.',
+    lead: 'Paints each chord by its quality, or by its distance from home.',
+    musician: 'Major/minor tells the two triangles apart: major chords (▲) light red, minor chords (▼) light blue. Tonal and voice-leading paint by distance: dark blue is close to home and bright yellow is far. Color by tonal distance to see what is close to the ear, or by voice-leading distance to see what is close under the fingers. The dots then show the other distance, so both are always visible.',
     math: 'Parula color map. By tonal distance: TD₁₂ on [0, 12], with bands at 5.5 and 7.5 (near, far, remote); dots show VL in frets, none while smooth (≤ 2). By voice-leading distance: VL on [0, 6]; dots show the TD band.',
     fact: c => {
       const ts = triads(c), near = ts.filter(r => r.td12 < 5.5), out = near.filter(r => r.order > 0);
@@ -111,6 +102,42 @@ export const INFO: Record<string, Entry> = {
       return rn && rn !== 'I' && rn !== 'i'
         ? `${triadName(t)} is ${rn} in ${c.keyName}, so ${d.v7} → ${triadName(t)} borrows a dominant from outside the key. Musicians call ${d.v7} a secondary dominant, written V7/${rn}.`
         : `${d.v7} → ${triadName(t)} works from anywhere: whatever came before, ${d.v7} announces that ${triadName(t)} is coming.`;
+    },
+  },
+  toAny: {
+    title: 'Pull to this chord, in any key',
+    lead: 'What leads here by the chord’s own nature, whatever the key.',
+    musician: 'Every major or minor chord has its own dominant 7th, a fifth above, whose leading tone rises into the root: D7 → G in any key. The tritone substitute (A♭7 → G) holds the same tritone and slides into it from a half step above. The three one-step moves need no second list: P, R and L each work both ways, so the chords one flip away (Gm, Em, Bm for G) move back with the same single voice.',
+    math: 'P, R and L are reflections of the triangle across one edge, so each is its own inverse: if P takes G to Gm, P takes Gm back to G. The dominant 7th and its substitute share their tritone because the tritone splits the octave in half; the two notes swap roles (3rd ↔ 7th).',
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Click a chord to see the moves that lead to it in any key.';
+      const any = movesToAnyKey(t);
+      return `${any[0].chord} and ${any[1].chord} lead to ${triadName(t)} in every key, and ${any.slice(2).map(a => a.chord).join(', ')} lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.`;
+    },
+  },
+  readings: {
+    title: 'Interesting interpretations of transitions',
+    lead: 'The P, R and L moves that mean something more in this key.',
+    musician: 'Under Any key, each move is just a voice moving: two notes stay, one steps. In a key some of them take on a meaning: R from vi to I goes back home, P from i to I is the Picardy third, L from IV to vi turns the subdominant into the shadow tonic. Only those are listed here, each direction where it has something to say; the others read as under Any key.',
+    math: 'Degrees count from the tonic against its major scale (♭3, ♯4, ♭7), as in the harmony notes. The lines are the notes’ own (reference/key-story, bundled at build time); where the notes cover only one direction, the app words the way back from the voice move.',
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Click a chord to see which of its moves the key gives a meaning to.';
+      const key = { tonic: NAMES[c.home[0]], kind: c.home[1] }, os = movesOut(key, t), n = os.filter(o => interpretation(o)).length;
+      return `${n} of ${triadName(t)}’s three moves ${n === 1 ? 'reads' : 'read'} differently in ${c.keyName}.`;
+    },
+  },
+  into: {
+    title: 'Moves that pull toward this chord, in this key',
+    lead: 'The chords that lead here, strongest or most common first.',
+    musician: 'What leads into a chord depends on its job in the key. Home is reached by cadences: V7 → I (authentic), IV → I (plagal), and their relatives. Other chords are reached by the usual flow of harmony, from home to the predominant chords (IV, ii) to the dominant (V) and back, and by their own dominant 7th (a secondary dominant), which makes them sound like home for a moment. So the same G is approached differently in G major (as home), in C major (as V) and in A minor (as VII).',
+    math: 'The order follows common-practice and pop teaching: root motion down a fifth and the leading tone’s half step are the strongest pulls, then steps, then moves that keep two notes. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.',
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Click a chord to see what leads into it in this key.';
+      const key = { tonic: NAMES[c.home[0]], kind: c.home[1] }, ins = movesIn(key, t);
+      return ins.length ? `In ${c.keyName}, the first move that pulls toward ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term.toLowerCase()}.` : '';
     },
   },
   sub: {

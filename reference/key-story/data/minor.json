@@ -138,7 +138,14 @@
     },
     "caption": "major's 4:5:6 points at its own root; minor points three octaves and a third down (A ÷ 10) at a note it never plays",
     "bracketLabel": "F maj7 — F · A · C · E",
-    "removedLabel": "A minor — root removed"
+    "removedLabel": "A minor — root removed",
+    "noteRolesByDegree": {
+      "VI root": "absent (the hunted root)",
+      "1": "VI's 5th harmonic",
+      "♭3": "VI's 3rd harmonic",
+      "5": "1's 3rd · VI's faint 15th"
+    },
+    "captionByDegree": "major's 4:5:6 points at its own root; minor points three octaves and a third down (1 ÷ 10) at a note it never plays: the root of VI"
   },
   "worlds": [
     {
@@ -151,7 +158,10 @@
       ],
       "color": "away",
       "label": "D minor — away world (iv)",
-      "caption": "departure, deeper shade"
+      "caption": "departure, deeper shade",
+      "inDiagram": true,
+      "role": "away world",
+      "labelByDegree": "away world (iv)"
     },
     {
       "id": "i",
@@ -163,7 +173,11 @@
       ],
       "color": "home",
       "label": "A minor — home (i)",
-      "caption": "= rootless Fmaj7 · never fully rests"
+      "caption": "= rootless Fmaj7 · never fully rests",
+      "inDiagram": true,
+      "role": "home",
+      "labelByDegree": "home (i)",
+      "captionByDegree": "= a rootless VImaj7 · never fully rests"
     },
     {
       "id": "V7",
@@ -183,10 +197,14 @@
         6,
         7
       ],
-      "jiNote": "Harmonics 4:5:6:7 on E means D = 7/4 above E (= 21/8 from A): 31 cents flat of the tempered 7th above E, 29 cents flat of tempered D (the 2-cent gap is the just E, 3/2). The scale's D (4/3 from A) is 16/9 above E: 27 cents higher (64/63). For just playback of E7 use the harmonic 7th; the scale D is for the iv chord and melody. Tuned this way the tritone G♯–D is 7:5 (582.5 cents): E's 5th and 7th harmonics."
+      "jiNote": "Harmonics 4:5:6:7 on E means D = 7/4 above E (= 21/8 from A): 31 cents flat of the tempered 7th above E, 29 cents flat of tempered D (the 2-cent gap is the just E, 3/2). The scale's D (4/3 from A) is 16/9 above E: 27 cents higher (64/63). For just playback of E7 use the harmonic 7th; the scale D is for the iv chord and melody. Tuned this way the tritone G♯–D is 7:5 (582.5 cents): E's 5th and 7th harmonics.",
+      "inDiagram": true,
+      "role": "return engine",
+      "labelByDegree": "the engine (V7)",
+      "captionByDegree": "the raised 7th borrowed — minor owns no leading tone"
     },
     {
-      "id": "bVI",
+      "id": "VI",
       "name": "F major",
       "notes": [
         "F",
@@ -194,8 +212,11 @@
         "C"
       ],
       "color": "parent",
-      "label": "F major — hidden parent (♭VI)",
-      "caption": "the virtual root, made audible"
+      "label": "F major — hidden parent (VI)",
+      "caption": "the virtual root, made audible",
+      "inDiagram": true,
+      "role": "hidden parent",
+      "labelByDegree": "hidden parent (VI)"
     },
     {
       "id": "III",
@@ -207,10 +228,13 @@
       ],
       "color": "sibling",
       "label": "C major — bright sibling (III)",
-      "caption": "same seven notes, re-rooted"
+      "caption": "same seven notes, re-rooted",
+      "inDiagram": true,
+      "role": "bright sibling",
+      "labelByDegree": "bright sibling (III)"
     },
     {
-      "id": "bVII",
+      "id": "VII",
       "name": "G major",
       "notes": [
         "G",
@@ -218,11 +242,13 @@
         "D"
       ],
       "color": "away",
-      "label": "G major — passing step (♭VII)",
-      "caption": "the ♭7 step down: leans away from home, walks down to ♭VI",
+      "label": "G major — passing step (VII)",
+      "caption": "the 7 step down: leans away from home, walks down to VI",
       "extension": true,
       "extensionNote": "Not in the reference SVG. Added so the Andalusian descent can be played.",
-      "jiNote": "Built from the scale ratios (G 9/5, B 9/8, D 4/3 from A), G–B–D is not a pure 4:5:6: its fifth G–D is 40/27, a syntonic comma (21.5 cents) narrow. For just playback, tune D as 27/20 from A for this chord."
+      "jiNote": "Built from the scale ratios (G 9/5, B 9/8, D 4/3 from A), G–B–D is not a pure 4:5:6: its fifth G–D is 40/27, a syntonic comma (21.5 cents) narrow. For just playback, tune D as 27/20 from A for this chord.",
+      "role": "passing step",
+      "labelByDegree": "passing step (VII)"
     }
   ],
   "exits": [
@@ -232,7 +258,9 @@
       "label": "iv → i",
       "caption": "soft, plagal",
       "arrow": "normal",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "iv → i",
+      "captionByDegree": "soft, plagal"
     },
     {
       "from": "V7",
@@ -251,11 +279,13 @@
       ],
       "strength": "strongest",
       "arrow": "engine",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "V7 → i",
+      "captionByDegree": "raised 7 rises to 1 · 4 falls to ♭3"
     },
     {
       "from": "i",
-      "to": "bVI",
+      "to": "VI",
       "label": "E → F",
       "caption": "the parent revealed",
       "voiceLeading": [
@@ -269,7 +299,9 @@
         "C"
       ],
       "arrow": "parent",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "5 → ♭6",
+      "captionByDegree": "the parent revealed"
     },
     {
       "from": "i",
@@ -287,17 +319,21 @@
         "E"
       ],
       "arrow": "sibling",
-      "inDiagram": true
+      "inDiagram": true,
+      "labelByDegree": "♭3 · 5 held, 1 → ♭7",
+      "captionByDegree": "brightening"
     },
     {
-      "from": "bVI",
+      "from": "VI",
       "to": "V7",
-      "label": "♭VI → V",
+      "label": "VI → V",
       "caption": "the Andalusian drop: the parent hands you straight back to the engine",
       "inDiagram": false,
       "extension": true,
-      "source": "footnote line in the diagram (\"F → E7 (♭VI → V) is the Andalusian drop\"); drawn as text, not as an arrow",
-      "arrow": "engine"
+      "source": "footnote line in the diagram (\"F → E7 (VI → V) is the Andalusian drop\"); drawn as text, not as an arrow",
+      "arrow": "engine",
+      "labelByDegree": "VI → V",
+      "captionByDegree": "the Andalusian drop: the parent hands you straight back to the engine"
     }
   ],
   "powerlessV": {
@@ -308,18 +344,20 @@
       "G",
       "B"
     ],
-    "caption": "Natural minor's own v has no G♯ and cannot pull home — harmonic minor exists to borrow it back"
+    "caption": "Natural minor's own v has no G♯ and cannot pull home — harmonic minor exists to borrow it back",
+    "captionByDegree": "Natural minor's own v has no raised 7th and cannot pull home — harmonic minor exists to borrow it back"
   },
   "progressions": [
     {
       "id": "andalusian",
       "chords": [
         "i",
-        "bVII",
-        "bVI",
+        "VII",
+        "VI",
         "V7"
       ],
-      "story": "Am · G · F · E: walking down through F's household to the engine, which hands you home"
+      "story": "Am · G · F · E: walking down step by step to the engine, which hands you home",
+      "storyByDegree": "i · VII · VI · V7: walking down step by step to the engine, which hands you home"
     },
     {
       "id": "minor-cadence",
@@ -329,25 +367,27 @@
         "V7",
         "i"
       ],
-      "story": "departure, deeper shade → the imported engine → home that never fully rests"
+      "story": "departure, deeper shade → the imported engine → home that never fully rests",
+      "storyByDegree": "departure, deeper shade → the imported engine → home that never fully rests"
     },
     {
       "id": "revelation",
       "chords": [
         "i",
-        "bVI"
+        "VI"
       ],
-      "story": "Am → F releases the ache (E rises to F); Am → Fmaj7 reveals the root but keeps E (bittersweet)"
+      "story": "Am → F releases the ache (E rises to F); Am → Fmaj7 reveals the root but keeps E (bittersweet)",
+      "storyByDegree": "i → VI releases the ache (5 rises to ♭6); i → VImaj7 reveals the root but keeps 5 (bittersweet)"
     }
   ],
   "narrative": [
     "Major begins at rest and departs. Minor begins already leaning — the story starts in motion.",
     "Am → F releases the ache (E rises to F) · Am → Fmaj7 reveals the root but keeps it (E stays) — the bittersweet one",
-    "F → E7 (♭VI → V) is the Andalusian drop: the parent hands you straight back to the engine",
+    "F → E7 (VI → V) is the Andalusian drop: the parent hands you straight back to the engine",
     "Natural minor's own v (E–G–B) has no G♯ and cannot pull home — harmonic minor exists to borrow it back",
     "You are home, but the only rest you own is your fifth; the note that colours you belongs to your father; your seventh does not call you back; and two ancestors pull from opposite sides."
   ],
-  "arrowNote": "In the minor diagram each exit arrow takes the colour of the world it leads to or comes from (blue V7→i, violet i→♭VI, green i→III), except iv → i, drawn grey as the soft, plagal exit. No gold arrow is used.",
+  "arrowNote": "In the minor diagram each exit arrow takes the colour of the world it leads to or comes from (blue V7→i, violet i→VI, green i→III), except iv → i, drawn grey as the soft, plagal exit. No gold arrow is used.",
   "framings": "Two true descriptions of the minor triad 10:12:15. Harmonic Grid book (ch. 3): A and C are two parents sharing one child, E (E = A×3/2 = C×5/4). Harmony notes §4: A and C are both children of the absent F (F's 5th and 3rd harmonics), so the triad points at F. Same lattice, read one step further down. Do not merge or 'fix' either.",
   "sections": [
     {
@@ -358,5 +398,15 @@
       "title": "2 · The worlds of A minor, and their exits",
       "subtitle": "home is unstable, so minor has more doors than major — each opens a different feeling"
     }
-  ]
+  ],
+  "numeralConvention": "Minor-key numerals follow the Harmonic Grid book: relative to natural minor, so the major chords are III, VI and VII (no flats).",
+  "roleNote": "`role` is the one name for a chord's job in both keys; `label` keeps the diagram's wording.",
+  "narrativeByDegree": [
+    "Major begins at rest and departs. Minor begins already leaning — the story starts in motion.",
+    "i → VI releases the ache (5 rises to ♭6) · i → VImaj7 reveals the root but keeps it (5 stays) — the bittersweet one",
+    "VI → V7 is the Andalusian drop: the parent hands you straight back to the engine",
+    "Natural minor's own v has no raised 7th and cannot pull home — harmonic minor exists to borrow it back",
+    "You are home, but the only rest you own is your fifth; the note that colours you belongs to your father; your seventh does not call you back; and two ancestors pull from opposite sides."
+  ],
+  "byDegreeNote": "Fields ending in ByDegree are key-free versions (degrees and roles, no note names) for any of the 24 keys; the plain fields keep the diagrams' note-named wording."
 }
