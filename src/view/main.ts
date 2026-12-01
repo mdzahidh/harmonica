@@ -1,7 +1,7 @@
 // Harmonica: the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
-import { NAMES, fret, mod, name, type Pt, type Row } from '../core/cd';
+import { NAMES, degreeOf, fret, mod, name, names, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
@@ -10,6 +10,7 @@ import { info, infoOpen, setInfoContext } from './info';
 import { MAJOR_FILL, MINOR_FILL, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
+import { renderNotePanel } from './notePanel';
 import type { Quality } from './transitions';
 import { renderBlues } from './bluesPanel';
 import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
@@ -45,8 +46,9 @@ const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: settings.layers.c
 
 const parseHash = (): Home | null => { const m = location.hash.match(/^#(\d{1,2})(m?)$/); return m && +m[1] < 12 ? [+m[1], m[2] as '' | 'm'] : null; };
 let home: Home = parseHash() ?? [0, ''];
-let model: MapModel, handle: MapHandle;
+let model!: MapModel, handle: MapHandle;   // set by draw(), which runs before any use
 let selected: MapTriangle | null = null;          // the chord clicked on the map
+let selNote: Pt | null = null;                    // or the note clicked on it
 let bluesChord: number | null = null, bluesBarIdx: number | null = null;   // the blues view: I7 / IV7 / V7 picked out, and the bar clicked
 
 // ---------------------------------------------------------------- layout
@@ -105,7 +107,7 @@ function draw() {
   if (isBlues) { drawBlues(); return; }
   const m = model = homeMap(home[0], home[1], 1);   // a minor home is drawn on its relative major's map; one row more below
   svg.setAttribute('aria-label', `Neighborhood map of ${m.name}`);
-  handle = renderMap(svg, m, enc(), settings.layers, t => select(t));
+  handle = renderMap(svg, m, enc(), settings.layers, t => select(t), p => selectNote(p));
   const box = handle.box;
   // keep the selection across a redraw (a layer toggled): the same place on the new map
   selected = selected && m.triangles.find(t => t.place.join() === selected!.place.join()) || null;
@@ -206,7 +208,7 @@ function showBluesLegend() {
 }
 
 function setHome(h: Home) {
-  if (mapRoot(...h) !== mapRoot(...home)) selected = null;   // to the relative key the map, and the selection, stay
+  if (mapRoot(...h) !== mapRoot(...home)) { selected = null; selNote = null; }   // to the relative key the map, and the selection, stay
   home = h;
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
   history.replaceState(null, '', `#${h[0]}${h[1]}`);
@@ -216,7 +218,8 @@ function setHome(h: Home) {
 // ---------------------------------------------------------------- the selected chord
 const keyName = () => `${NAMES[home[0]]} ${home[1] ? 'minor' : 'major'}`;
 const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
-function select(t: MapTriangle | null) { selected = t; showSelection(); }
+function select(t: MapTriangle | null) { selected = t; selNote = null; showSelection(); }
+function selectNote(p: Pt | null) { selNote = p; selected = null; showSelection(); }
 /** P, R or L: the reflected triangle if it is drawn, else the nearest drawn copy of that chord */
 function follow(mv: Move) {
   const want = mv.target.place.join(), [, ta, tb] = mv.target.place;
@@ -259,9 +262,16 @@ function showMove(p: Preview | null) {
 function showSelection() {
   lineSlot.replaceChildren();
   const t = selected, tr = t ? triadOf(t) : null;
-  // a new chord or key starts at the top of the panel; a redraw of the same one keeps its scroll
-  const now = `${home.join()}|${tr ? tr.names.join() + tr.kind : ''}`;
+  // a new chord, note or key starts at the top of the panel; a redraw of the same one keeps its scroll
+  const now = `${home.join()}|${tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : ''}`;
   if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
+  if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
+    const [nm, alt] = names(selNote);
+    renderNotePanel(panel, nm, alt, degreeOf(nm, fret(selNote), home[0], home[1]), { tonic: NAMES[home[0]], kind: home[1] }, keyName(),
+      { chord: c => handle.chord(c), close: () => selectNote(null) });
+    handle.selectNote(selNote);
+    return;
+  }
   renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName(), key: { tonic: NAMES[home[0]], kind: home[1] } },
     { preview: showMove, close: () => select(null) });
   if (!t || !tr) { handle.select(null); return; }
@@ -271,8 +281,8 @@ function showSelection() {
   });
 }
 // a click on the map's background (not on a chord or a badge) clears the selection
-svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .badge')) select(null); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && selected) select(null); });
+svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .badge, .note')) select(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && (selected || selNote)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1]).neighbourhood;
   return { home, homeName: name(...home), keyName: keyName(), rows, sel: selected ? triadOf(selected) : null, selRow: selected?.row ?? null };
@@ -401,4 +411,13 @@ syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? 
 { // a link can open a chord: ?chord=Am selects it on the map (Key view)
   const c = new URLSearchParams(location.search).get('chord')?.match(/^([A-G][♯♭#b]?)(m?)$/);
   if (c && settings.mode === 'key') goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');
+  // ?note=C selects the drawn copy of that note nearest the home chord (Key view)
+  const nq = new URLSearchParams(location.search).get('note')?.match(/^([A-G][♯♭#b]?)$/);
+  const mm = settings.mode === 'key' ? model : undefined;   // drawn by setHome above
+  if (nq && mm) {
+    const pc = pcOf(nq[1].replace('#', '♯').replace(/(?<=.)b$/, '♭')), star = mm.triangles.find(t => t.star)?.place;
+    const [, a0, b0] = star ?? ['up', 0, 0];
+    const best = mm.notes.filter(n => fret([n.a, n.b]) === pc).sort((u, w) => Math.hypot(u.a - a0, u.b - b0) - Math.hypot(w.a - a0, w.b - b0))[0];
+    if (best) selectNote([best.a, best.b]);
+  }
 }

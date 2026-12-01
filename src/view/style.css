@@ -345,3 +345,18 @@ svg.line-diagram { display: block; overflow: visible; }
 .line-diagram .fr { font-size: 12px; font-weight: 700; fill: #1d4ed8; }
 .line-diagram .ttb { fill: none; stroke-width: 1.4; }
 .line-diagram .ttl { font-size: 11px; font-weight: 600; text-anchor: middle; }
+/* a clicked note: the circle takes the click */
+svg.map g.note { cursor: pointer; }
+svg.map g.note:hover circle:first-of-type { filter: brightness(0.96); }
+/* the note panel: chords on the note, each with its lattice shape */
+.crow { align-items: flex-start; }
+.cglyph { flex: none; margin-top: 2px; }
+.cglyph .gtri { fill: #1d4ed8; fill-opacity: 0.12; }
+.cglyph .ged { stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
+.cglyph .gm3 { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 4; }
+.cglyph .gfar { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 3 2; }
+.cglyph .gdot { fill: #fff; stroke: var(--ink); stroke-width: 1.4; }
+.cglyph .groot { fill: var(--ink); }
+.crow .formula { color: var(--accent); font-weight: 600; white-space: pre; }
+ol.into.plain .irow::before { content: none; }   /* a list, not a ranking */
+ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
