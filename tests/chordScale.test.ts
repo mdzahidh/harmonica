@@ -1,0 +1,180 @@
+// A chord in a key: its chord scale, avoid notes and triads over the root (src/view/chordScale.ts), and its
+// guitar voicings (src/view/voicings.ts).
+import { describe, expect, it } from 'vitest';
+import { mod } from '../src/core/cd';
+import { chordScale, triadsOver } from '../src/view/chordScale';
+import { readChord, type TypedChord } from '../src/view/chordText';
+import { pcOf } from '../src/view/theory';
+import type { Key } from '../src/view/transitions';
+import { boxes, boxVoicings, closeTriads, fretString, inBox, triadOver, handMove, homePosition, spread, TUNING, voicings } from '../src/view/voicings';
+
+const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(r.error); return r.chord; };
+const K = (tonic: string, kind: '' | 'm' = ''): Key => ({ tonic, kind });
+const scaleOf = (c: string, k: Key) => chordScale(read(c), k);
+const avoids = (c: string, k: Key) => scaleOf(c, k).notes.filter(n => n.avoid).map(n => n.label);
+const over = (c: string, k: Key) => Object.fromEntries(triadsOver(read(c), scaleOf(c, k)).map(t => [t.name, t]));
+
+describe('the chord scale', () => {
+  it('is the key’s scale from the chord’s root, named by its mode', () => {
+    expect(scaleOf('Dm7', K('C')).name).toBe('D Dorian');
+    expect(scaleOf('Dm7', K('F')).name).toBe('D Aeolian (natural minor)');
+    expect(scaleOf('Dm7', K('B♭')).name).toBe('D Phrygian');
+    expect(scaleOf('G7', K('C')).name).toBe('G Mixolydian');
+    expect(scaleOf('Bm7b5', K('C')).name).toBe('B Locrian');
+  });
+  it('takes in the notes of a chord from outside the key', () => {
+    const e7 = scaleOf('E7', K('A', 'm'));
+    expect([e7.name, e7.how]).toEqual(['E Phrygian dominant', 'the A minor scale with the chord’s G♯']);
+    expect(scaleOf('A7', K('C')).name).toBe('A Mixolydian ♭13');     // V7/ii: 9 and ♭13 from the key
+    expect(scaleOf('C7', K('C')).name).toBe('C Mixolydian');         // V7/IV
+  });
+});
+
+describe('avoid notes: a half step above a chord tone', () => {
+  it('the 11 over a major 3rd', () => {
+    expect(avoids('Cmaj7', K('C'))).toEqual(['11']);
+    expect(avoids('C', K('C'))).toEqual(['11']);
+  });
+  it('on a dominant 7th only the 11: its ♭9 and ♭13 are tensions', () => {
+    expect(avoids('G7', K('C'))).toEqual(['11']);
+    expect(avoids('E7', K('A', 'm'))).toEqual(['11']);
+  });
+  it('the ♭9 and ♭13 of a Phrygian minor 7th; the ♭9 of a half-diminished', () => {
+    expect(avoids('Em7', K('C'))).toEqual(['♭9', '♭13']);
+    expect(avoids('Dm7', K('B♭'))).toEqual(['♭9', '♭13']);
+    expect(avoids('Bm7b5', K('C'))).toEqual(['♭9']);
+  });
+  it('none over Dorian; the 3rd a sus chord replaces', () => {
+    expect(avoids('Dm7', K('C'))).toEqual([]);
+    expect(avoids('Csus4', K('C'))).toEqual(['3']);
+  });
+  it('says which chord tone it sits on', () => {
+    expect(scaleOf('Cmaj7', K('C')).notes.find(n => n.avoid)!.avoid).toBe('a half step above the 3');
+    expect(scaleOf('Em7', K('C')).notes.find(n => n.avoid)!.avoid).toBe('a half step above the root');
+  });
+});
+
+describe('triads over the root', () => {
+  it('are stacked in thirds from the root and name what they make', () => {
+    expect(triadsOver(read('Dm7'), scaleOf('Dm7', K('C'))).map(t => t.name)).toEqual(['Dm', 'F', 'Am', 'C', 'Em', 'G', 'B°']);
+    expect(over('Dm7', K('C')).Am.result).toBe('Dm9');
+    expect(over('C', K('C')).Em.result).toBe('Cmaj7');
+    expect(over('C', K('C')).Am.result).toBe('C6');
+  });
+  it('change with the key: the same chord, one note apart', () => {
+    expect(over('E7', K('A')).Bm.result).toBe('E9');
+    expect(over('E7', K('A', 'm'))['B°'].result).toBe('E7♭9');
+    expect(over('Dm7', K('B♭'))['A°'].avoid).toEqual({ label: '♭9', why: 'a half step above the root' });
+  });
+  it('the chord’s own triads add nothing', () => {
+    const t = over('Dm7', K('C'));
+    expect([t.Dm.inside, t.F.inside, t.Am.inside]).toEqual([true, true, false]);
+  });
+});
+
+describe('guitar voicings', () => {
+  const pcs = (s: string) => { const c = read(s); return { pcs: [...new Set(c.notes.map(pcOf))], bass: pcOf(c.bass ?? c.root) }; };
+  const shapes = (s: string, optional: number[] = []) => { const { pcs: p, bass } = pcs(s); return voicings(p, bass, optional).map(fretString); };
+  it('finds the open and barre shapes guitarists use', () => {
+    expect(shapes('C')).toEqual(expect.arrayContaining(['x32010', 'x35553', '8-10-10-9-8-8']));
+    expect(shapes('E')).toContain('022100');
+    expect(shapes('Am')).toContain('x02210');
+    expect(shapes('G7')).toContain('320001');
+    expect(shapes('F')).toContain('133211');
+  });
+  it('plays every chord tone, the bass lowest, with at most four fingers', () => {
+    for (const s of ['C', 'Dm7', 'G7', 'Cmaj7', 'F#m7b5', 'Bb', 'C/E', 'E7#9']) {
+      const { pcs: p, bass } = pcs(s);
+      for (const v of voicings(p, bass)) {
+        const got = new Set(v.midi.map(m => mod(m, 12)));
+        expect(p.every(x => got.has(x))).toBe(true);
+        expect(mod(v.midi[0], 12)).toBe(bass);
+        expect(v.fingers).toBeLessThanOrEqual(4);
+        expect(v.midi.every((m, i) => TUNING.includes(m - (v.frets.filter(f => f !== null)[i] as number)))).toBe(true);
+      }
+    }
+  });
+  it('spreads its picks along the neck', () => {
+    const ps = spread(voicings(pcs('C').pcs, 0)).map(v => v.pos).sort((a, b) => a - b);
+    expect(ps.every((p, i) => !i || p - ps[i - 1] >= 2)).toBe(true);
+  });
+  it('the home position: open for C, G, E and A; the first fret for F and B♭', () => {
+    const tonic = (s: string) => pcs(s).pcs;
+    expect(['C', 'G', 'E', 'A', 'D'].map(s => homePosition(tonic(s)))).toEqual([0, 0, 0, 0, 0]);
+    expect(['F', 'Bb'].map(s => homePosition(tonic(s)))).toEqual([1, 1]);
+  });
+  it('the triads on the neck: every inversion on every string set, in close position', () => {
+    const am = closeTriads([9, 0, 4]), on = (set: number) => am.filter(t => t.set === set).map(t => t.frets.join('-'));
+    expect(on(3)).toEqual(['2-1-0', '5-5-5', '9-10-8', '14-13-12']);       // G B E: A C E, C E A, E A C, A C E
+    expect(on(0)).toEqual(['5-3-2', '8-7-7', '12-12-10']);                    // E A D: A C E, C E A, E A C
+    for (let s = 0; s < 4; s++) expect(new Set(am.filter(t => t.set === s).map(t => t.inv)).size).toBe(3);
+  });
+  it('the key’s five boxes (CAGED), up the neck', () => {
+    const at = (t: number, m = false) => boxes(t, m).map(b => `${b.shape} ${b.lo}-${b.hi}`);
+    expect(at(0)).toEqual(['C 0-3', 'A 2-6', 'G 4-8', 'E 7-10', 'D 9-13']);           // the A box: the stretch to F
+    expect(at(7)).toEqual(['G 0-4', 'E 2-5', 'D 4-8', 'C 7-10', 'A 9-13']);           // the G box at the nut: frets 0–4
+    expect(at(4)).toEqual(['E 0-4', 'D 1-5', 'C 4-7', 'A 6-10', 'G 8-12']);           // E major's open position: E F♯ G♯ on the low E
+    expect(at(9, true)).toEqual(['A 0-3', 'G 2-6', 'E 4-8', 'D 7-10', 'C 9-13']);   // A minor: C major's boxes, named by Am's shapes
+  });
+  it('the shapes in a box: the ones guitarists play there', () => {
+    const inC = (s: string) => { const { pcs: p, bass } = pcs(s); return boxes(0, false).map(b => boxVoicings(p, bass, [], b).map(fretString)); };
+    const c = inC('C'), g = inC('G');
+    expect([c[0], c[1], c[3]].map(x => x[0])).toEqual(['x32010', 'x35553', '8-10-10-9-8-8']);
+    expect([g[0], g[1], g[3]].map(x => x[0])).toEqual(['320003', '355433', 'x-10-9-7-8-7']);
+  });
+  it('the hand’s move: nothing to the same shape, one half step for a leading-tone change', () => {
+    const v = (s: string, f: string) => voicings(pcs(s).pcs, pcs(s).bass).find(x => fretString(x) === f)!;
+    expect(handMove(v('C', 'x32010'), v('C', 'x32010'))).toBe(0);
+    expect(handMove(v('C', 'x32010'), v('Am', 'x02210'))).toBeGreaterThan(0);
+  });
+
+  it('every diagram the window draws is playable', () => {
+    // one note per string; the played strings adjacent (muted only outside the block, or between the bass and an
+    // upper triad); the fretted notes within four frets; at most four fingers; the lowest note the bass; every
+    // required chord tone present; inside the box it was drawn for
+    const chords = ['C', 'Cm', 'C7', 'Cmaj7', 'Cm7', 'Cm7b5', 'Cdim7', 'C6', 'Csus4', 'Caug', 'C9', 'C/E', 'C7#9'];
+    const roots = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    let n = 0;
+    for (const k of roots) for (const minor of [false, true]) for (const b of boxes(pcOf(k), minor)) for (const q of chords) for (const rt of ['C', 'E', 'G', 'A', 'Bb']) {
+      const c = read(q.replace(/^C/, rt).replace('/E', '/' + (read(rt).notes[1]))), { pcs: p, bass } = pcs(c.name);
+      for (const v of boxVoicings(p, bass, [], b)) {
+        n++;
+        const idx = v.frets.flatMap((f, s) => (f === null ? [] : [s]));
+        const fretted = v.frets.filter((f): f is number => f !== null && f > 0);
+        expect(idx[idx.length - 1] - idx[0] + 1).toBe(idx.length);                 // adjacent strings
+        expect(inBox(v.frets, b)).toBe(true);
+        expect(fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0).toBeLessThanOrEqual(3);
+        expect(v.fingers).toBeLessThanOrEqual(4);
+        expect(mod(v.midi[0], 12)).toBe(bass);
+        expect(p.every(x => v.midi.some(m => mod(m, 12) === x))).toBe(true);
+      }
+    }
+    expect(n).toBeGreaterThan(1000);
+    for (let r = 0; r < 12; r++) for (const home of [0, 3, 5, 7, 10]) {
+      const v = triadOver(r, [mod(r + 4, 12), mod(r + 7, 12), mod(r + 11, 12)], home);   // the iii triad over the root: maj7
+      if (!v) continue;
+      const fretted = v.frets.filter((f): f is number => f !== null && f > 0);
+      expect(v.frets.filter(f => f !== null)).toHaveLength(4);
+      expect(fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0).toBeLessThanOrEqual(3);
+      expect(mod(v.midi[0], 12)).toBe(r);
+    }
+    for (let r = 0; r < 12; r++) for (const t of closeTriads([r, mod(r + 3, 12), mod(r + 7, 12)]))
+      expect(Math.max(...t.frets) - Math.min(...t.frets)).toBeLessThanOrEqual(3);
+  });
+
+  it('every box holds an unbroken run of the scale, in every key', () => {
+    // ascending through a box string by string, no scale note is skipped: each box is a playable scale position
+    const MAJ = [0, 2, 4, 5, 7, 9, 11];
+    for (let t = 0; t < 12; t++) for (const minor of [false, true]) {
+      const major = minor ? (t + 3) % 12 : t, scale = MAJ.map(f => (major + f) % 12);
+      for (const b of boxes(t, minor)) {
+        const ms = [...new Set(TUNING.flatMap(o => Array.from({ length: b.hi - b.lo + 1 }, (_, i) => o + b.lo + i).filter(m => scale.includes(mod(m, 12)))))].sort((x, y) => x - y);
+        for (let i = 1; i < ms.length; i++) {
+          const between = Array.from({ length: ms[i] - ms[i - 1] - 1 }, (_, k) => ms[i - 1] + k + 1).filter(m => scale.includes(mod(m, 12)));
+          expect(between, `${t}${minor ? 'm' : ''} ${b.shape} ${b.lo}-${b.hi}: a gap at MIDI ${ms[i - 1]}`).toEqual([]);
+        }
+        expect(ms[ms.length - 1] - ms[0]).toBeGreaterThanOrEqual(24);   // two octaves at least
+      }
+    }
+  });
+});

@@ -1,0 +1,83 @@
+// A chord typed as plain text (src/view/chordText.ts).
+import { describe, expect, it } from 'vitest';
+import { fret } from '../src/core/cd';
+import { CHORD_TYPES, chordOn } from '../src/view/notes';
+import { readChord, type TypedChord } from '../src/view/chordText';
+import { pcOf } from '../src/view/theory';
+
+const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
+const bad = (s: string) => { const r = readChord(s); return r.ok ? '' : r.error; };
+
+describe('chord symbols', () => {
+  it('reads every chord type of the panel as the panel builds it', () => {
+    for (const c of CHORD_TYPES) for (const root of ['C', 'F#', 'Bb']) {
+      const x = read(root + c.sym), y = chordOn(root.replace('#', '♯').replace('b', '♭'), c);
+      expect([x.name, x.notes, x.formula, x.shape]).toEqual([y.name, y.notes, y.formula, y.shape]);
+      expect(x.type).toBe(c);
+    }
+  });
+  it('reads the usual spellings of each quality', () => {
+    const notes = (s: string) => read(s).notes.join(' ');
+    for (const s of ['Cm', 'Cmin', 'C-']) expect(notes(s)).toBe('C E♭ G');
+    for (const s of ['Cmaj7', 'CM7', 'CΔ7', 'CΔ', 'Cma7']) expect(notes(s)).toBe('C E G B');
+    for (const s of ['Cm7b5', 'Cø', 'Cø7', 'Cm7♭5', 'Cmin7(b5)']) expect(notes(s)).toBe('C E♭ G♭ B♭');
+    for (const s of ['Cdim7', 'C°7', 'Co7']) expect(notes(s)).toBe('C E♭ G♭ B𝄫');
+    for (const s of ['Caug', 'C+']) expect(notes(s)).toBe('C E G♯');
+    for (const s of ['CmM7', 'Cm(maj7)', 'Cmmaj7']) expect(notes(s)).toBe('C E♭ G B');
+    expect(notes('CM')).toBe('C E G');
+    expect(notes('C5')).toBe('C G');
+    expect(notes('Csus')).toBe('C F G');
+    expect(notes('C7sus4')).toBe('C F G B♭');
+    expect(notes('C6/9')).toBe('C E G A D');
+    expect(notes('Cm11')).toBe('C E♭ G B♭ D F');
+    expect(notes('Cm13')).toBe('C E♭ G B♭ D F A');
+    expect(notes('C+7')).toBe('C E G♯ B♭');
+  });
+  it('reads alterations, additions and omissions', () => {
+    expect(read('C7b9').formula).toEqual(['1', '3', '5', '♭7', '♭9']);
+    expect(read('C7#9').notes).toEqual(['C', 'E', 'G', 'B♭', 'D♯']);
+    expect(read('C9#11').formula).toEqual(['1', '3', '5', '♭7', '9', '♯11']);
+    expect(read('C13b9').formula).toEqual(['1', '3', '5', '♭7', '♭9', '13']);
+    expect(read('C7(b9, #11)').formula).toEqual(['1', '3', '5', '♭7', '♭9', '♯11']);
+    expect(read('C7b5').notes).toEqual(['C', 'E', 'G♭', 'B♭']);
+    expect(read('Cadd9').notes).toEqual(['C', 'E', 'G', 'D']);
+    expect(read('C7no5').notes).toEqual(['C', 'E', 'B♭']);
+    expect(read('C7b9').name).toBe('C7♭9');
+  });
+  it('reads a bass note: an inversion keeps the shape, another note is added', () => {
+    const ce = read('C/E');
+    expect([ce.name, ce.bass, ce.notes]).toEqual(['C/E', 'E', ['C', 'E', 'G']]);
+    const am = read('Am/G');
+    expect([am.notes, am.formula]).toEqual([['A', 'C', 'E', 'G'], ['1', '♭3', '5', '♭7']]);
+  });
+  it('places each tone on the lattice at its pitch class', () => {
+    for (const s of ['C13#11', 'F#m7b5', 'Bbdim7', 'E7#9', 'Abm11', 'D7b13', 'G/C#']) {
+      const x = read(s);
+      x.shape.forEach((p, i) => expect(fret(p)).toBe(((pcOf(x.notes[i].replace('𝄫', '♭♭').replace('𝄪', '♯♯')) - pcOf(x.root)) % 12 + 12) % 12));
+    }
+  });
+  it('explains what it cannot read', () => {
+    expect(bad('H7')).toMatch(/root/);
+    expect(bad('C7q')).toMatch(/“q” after “C7”/);
+    expect(bad('C/')).toMatch(/bass/);
+    expect(bad('Cm5')).toMatch(/power chord/);
+    expect(bad('')).toBe('');
+  });
+});
+
+describe('notes listed from the bottom', () => {
+  it('names the chord they spell, in any inversion', () => {
+    expect(read('C E G Bb').name).toBe('C7');
+    expect(read('e, g, c').name).toBe('C/E');
+    expect(read('A C E G').name).toBe('Am7');
+    expect(read('C E G A').name).toBe('C6');
+  });
+  it('keeps the spelling typed, so G♯ and A♭ are different places', () => {
+    expect(read('C E G#').shape[2]).toEqual([0, 2]);     // 25/16
+    expect(read('C E Ab').shape[2]).toEqual([0, -1]);    // 8/5
+  });
+  it('takes the first as the root when they spell no named chord', () => {
+    const x = read('C Db E');
+    expect([x.name, x.formula]).toEqual(['C D♭ E', ['1', '♭2', '3']]);
+  });
+});

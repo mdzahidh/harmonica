@@ -1,0 +1,98 @@
+// The neck as a strip, high E on top as in tab, nut to fret 15, with the key's five boxes (CAGED): each box's
+// name over its own frets, the picked one shaded. Shared by the chord panel (a chord's shape in the box) and the
+// Key basics (the scale in the box). One box is picked for the key at a time, everywhere: picking it in either
+// place moves both.
+import { mod } from '../core/cd';
+import { S } from './svg';
+import { TUNING, type Box } from './voicings';
+
+export const STRING_NAMES = ['E', 'A', 'D', 'G', 'B', 'E'];
+
+// ---------------------------------------------------------------- the box picked, shared
+const load = () => { try { return Number(localStorage.getItem('harmonica-box')) || 0; } catch { return 0; } };
+let picked = Math.max(0, Math.min(4, load()));     // by its place up the neck, 0 nearest the nut
+const listeners: (() => void)[] = [];
+export const boxIndex = () => picked;
+export function pickBox(i: number) {
+  picked = i;
+  try { localStorage.setItem('harmonica-box', String(i)); } catch { /* no storage */ }
+  for (const f of listeners) f();
+}
+/** call f whenever the box changes (the views that show it redraw) */
+export const onBox = (f: () => void) => { listeners.push(f); };
+
+// ---------------------------------------------------------------- numbering
+/** the shapes numbered from the E shape (its root on the 6th string), on in CAGED order: E 1, D 2, C 3, A 4, G 5.
+ *  A minor key numbers its minor chord's shapes the same way, which gives the pentatonic box numbers (Am's E
+ *  shape, frets 5–8, is box 1) */
+export const shapeNo = (shape: string) => 'EDCAG'.indexOf(shape) + 1;
+
+// ---------------------------------------------------------------- the strip
+/** a fret's width: wide in the dock under the map, narrow in the side panel */
+export const X0 = 40, FW = 40, FW_NARROW = 20, N = 15;
+/** a box's frets as x coordinates: from the fret wire below it (or left of the nut) to its top fret */
+export const bandX = (b: Box, fw = FW) => [b.lo === 0 ? X0 - 20 : X0 + (b.lo - 1) * fw, X0 + b.hi * fw];
+/** a box's frets as a shaded band */
+export function band(b: Box, y1: number, y2: number, fw = FW) {
+  const [x1, x2] = bandX(b, fw);
+  return S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, rx: 6, class: 'fd-box' });
+}
+/** the centre of fret f (the nut's left for an open string) */
+export const fx = (f: number, fw = FW) => (f === 0 ? X0 - 10 : X0 + (f - 0.5) * fw);
+
+export interface Frame { svg: SVGSVGElement; x: (f: number) => number; y: (s: number) => number; inBox: (s: number, f: number) => boolean }
+
+/** the bare strip with the key's boxes, the picked one (`bx`) shaded; the caller adds its dots. A click on a box's
+ *  name, or on the neck near a box, picks it */
+export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, aria: string, fw = FW): Frame {
+  const FW = fw, x = (f: number) => fx(f, fw), narrow = fw < FW_NARROW + 1;
+  const Y0 = 50, SP = 15, W = X0 + FW * N + 6, Ht = Y0 + 5 * SP + 24;
+  const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
+  const y = (s: number) => Y0 + (5 - s) * SP;
+  svg.append(band(bx, y(5) - 9, y(0) + 9, fw));
+  for (let s = 0; s < 6; s++) svg.append(
+    S('text', { x: 2, y: y(s) + 4, class: 'fd-pos' }, STRING_NAMES[s]),
+    S('line', { x1: X0, y1: y(s), x2: X0 + FW * N, y2: y(s), class: 'fd-str' }));
+  svg.append(S('line', { x1: X0, y1: y(5) - 2, x2: X0, y2: y(0) + 2, class: 'fd-nut' }));
+  for (let f = 1; f <= N; f++) svg.append(S('line', { x1: X0 + f * FW, y1: y(5), x2: X0 + f * FW, y2: y(0), class: 'fd-fret' }));
+  for (const f of [3, 5, 7, 9, 12, 15]) svg.append(S('text', { x: x(f), y: Ht - 4, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`));
+  svg.addEventListener('click', e => {
+    const r = svg.getBoundingClientRect(), at = ((e.clientX - r.left) * (W / r.width) - X0) / FW + 0.5;
+    let best = 0;
+    all.forEach((b, i) => { if (Math.abs((b.lo + b.hi) / 2 - at) < Math.abs((all[best].lo + all[best].hi) / 2 - at)) best = i; });
+    pickBox(best);
+  });
+  // each box's name over the middle of its box, in two lines, "A (4)" over "shape" (never a bare letter, which
+  // would read as a note or a chord), narrow enough to sit over its own frets; where boxes overlap so much that
+  // two names would touch (E major's E and D boxes, a fret apart), they part just enough
+  const PILL = narrow ? 36 : 48, GAP = 3, TOP = 4, PH = 31;
+  const mid = all.map(b => { const [x1, x2] = bandX(b, fw); return (x1 + x2) / 2; }), cxs = [...mid];
+  const D = PILL + GAP, lo = PILL / 2 + 2, hi = W - 2 - PILL / 2;
+  for (let it = 0; it < 60; it++) {          // touching neighbours part evenly, each pair a half each way
+    for (let j = 1; j < cxs.length; j++) {
+      const over = cxs[j - 1] + D - cxs[j];
+      if (over > 0) { cxs[j - 1] -= over / 2; cxs[j] += over / 2; }
+    }
+    for (let j = 0; j < cxs.length; j++) cxs[j] = Math.min(hi, Math.max(lo, cxs[j]));
+  }
+  for (const [i, b] of all.entries()) {
+    const cx = cxs[i], top = TOP, on = b === bx;
+    const g = S('g', { class: 'boxlab' + (on ? ' on' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(on),
+      'aria-label': `The ${b.shape} shape (${shapeNo(b.shape)}), frets ${b.lo} to ${b.hi}` });
+    g.append(S('title', {}, `The ${b.shape} shape of ${keyName}, frets ${b.lo}–${b.hi}: shape ${shapeNo(b.shape)}, numbered from the E shape (root on the 6th string)`
+      + (minor ? `; the same as minor pentatonic box ${shapeNo(b.shape)}` : '') + '. Click to pick it'),
+      S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
+    const t = S('text', { x: cx, y: top + 13, 'text-anchor': 'middle' });
+    t.append(S('tspan', { class: 'l' }, b.shape), S('tspan', { class: 'n', dx: 2 }, `(${shapeNo(b.shape)})`));
+    g.append(t, S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, 'shape'));
+    const go = (e: Event) => { e.stopPropagation(); pickBox(i); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } });
+    svg.append(g);
+  }
+  const inBox = (_s: number, f: number) => (f === 0 ? bx.lo === 0 : f >= bx.lo && f <= bx.hi);
+  return { svg, x, y, inBox };
+}
+
+/** the pitch class at string s, fret f */
+export const pcAt = (s: number, f: number) => mod(TUNING[s] + f, 12);

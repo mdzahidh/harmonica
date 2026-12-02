@@ -318,7 +318,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   function chord(c: { name: string; root: number; shape: Pt[] } | null) {
     if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); return; }
     transition(null);
-    const anchor = selPoint ?? (selPlace ? tri(...selPlace)[0] : null);
+    // anchored on the selection; a chord typed in, with nothing selected, on the tonic
+    const tonic = m.notes.find(n => n.root), anchor = selPoint ?? (selPlace ? tri(...selPlace)[0] : tonic ? [tonic.a, tonic.b] as Pt : null);
     if (!anchor) return;
     const [ax, ay] = P(anchor);
     const cands = m.notes.filter(n => fret([n.a, n.b]) === c.root).map(n => c.shape.map(([da, db]) => [n.a + da, n.b + db] as Pt));

@@ -24,7 +24,7 @@ const typeOf = (sym: string) => CHORD_TYPES.find(c => c.sym === sym)!;
 
 /** a chord's shape on the lattice, small: its tones at their true places (the map's geometry), the
  *  intervals between neighbors drawn as on the map, the root filled */
-function glyph(shape: Pt[]) {
+export function glyph(shape: Pt[]) {
   const ps = shape.map(p => xy(p)).map(([x, y]) => [x, -y] as Pt);
   const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0 || 1, h = Math.max(...ys) - y0 || 1;
