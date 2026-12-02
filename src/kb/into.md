@@ -1,0 +1,11 @@
+---
+title: Moves that pull toward this chord, in this key
+summary: The chords that lead here, strongest or most common first.
+group: Moving between chords
+---
+
+What leads into a chord depends on its job in the key. Home is reached by cadences: V7 → I (authentic), IV → I (plagal), and their relatives. Other chords are reached by the usual flow of harmony, from home to the predominant chords (IV, ii) to the dominant (V) and back, and by their own dominant 7th (a secondary dominant), which makes them sound like home for a moment. So the same G is approached differently in G major (as home), in C major (as V) and in A minor (as VII).
+
+## The math
+
+The order follows common-practice and pop teaching: root motion down a fifth and the leading tone’s half step are the strongest pulls, then steps, then moves that keep two notes. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.

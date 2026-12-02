@@ -44,12 +44,14 @@ export interface Frame { svg: SVGSVGElement; x: (f: number) => number; y: (s: nu
 
 /** the bare strip with the key's boxes, the picked one (`bx`) shaded; the caller adds its dots. A click on a box's
  *  name, or on the neck near a box, picks it */
-export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, aria: string, fw = FW): Frame {
-  const FW = fw, x = (f: number) => fx(f, fw), narrow = fw < FW_NARROW + 1;
-  const Y0 = 50, SP = 15, W = X0 + FW * N + 6, Ht = Y0 + 5 * SP + 24;
+export interface FrameOpts { sp?: number; shade?: boolean; onPick?: (i: number) => void }
+export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, aria: string, fw = FW, o: FrameOpts = {}): Frame {
+  const FW = fw, x = (f: number) => fx(f, fw), narrow = fw < FW_NARROW + 1, shade = o.shade ?? true;
+  const pick = (i: number) => { o.onPick?.(i); pickBox(i); };
+  const Y0 = 50, SP = o.sp ?? 15, W = X0 + FW * N + 6, Ht = Y0 + 5 * SP + 24;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
-  svg.append(band(bx, y(5) - 9, y(0) + 9, fw));
+  if (shade) svg.append(band(bx, y(5) - 9, y(0) + 9, fw));
   for (let s = 0; s < 6; s++) svg.append(
     S('text', { x: 2, y: y(s) + 4, class: 'fd-pos' }, STRING_NAMES[s]),
     S('line', { x1: X0, y1: y(s), x2: X0 + FW * N, y2: y(s), class: 'fd-str' }));
@@ -60,7 +62,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     const r = svg.getBoundingClientRect(), at = ((e.clientX - r.left) * (W / r.width) - X0) / FW + 0.5;
     let best = 0;
     all.forEach((b, i) => { if (Math.abs((b.lo + b.hi) / 2 - at) < Math.abs((all[best].lo + all[best].hi) / 2 - at)) best = i; });
-    pickBox(best);
+    pick(best);
   });
   // each box's name over the middle of its box, in two lines, "A (4)" over "shape" (never a bare letter, which
   // would read as a note or a chord), narrow enough to sit over its own frets; where boxes overlap so much that
@@ -76,7 +78,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     for (let j = 0; j < cxs.length; j++) cxs[j] = Math.min(hi, Math.max(lo, cxs[j]));
   }
   for (const [i, b] of all.entries()) {
-    const cx = cxs[i], top = TOP, on = b === bx;
+    const cx = cxs[i], top = TOP, on = shade && b === bx;
     const g = S('g', { class: 'boxlab' + (on ? ' on' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(on),
       'aria-label': `The ${b.shape} shape (${shapeNo(b.shape)}), frets ${b.lo} to ${b.hi}` });
     g.append(S('title', {}, `The ${b.shape} shape of ${keyName}, frets ${b.lo}–${b.hi}: shape ${shapeNo(b.shape)}, numbered from the E shape (root on the 6th string)`
@@ -85,7 +87,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     const t = S('text', { x: cx, y: top + 13, 'text-anchor': 'middle' });
     t.append(S('tspan', { class: 'l' }, b.shape), S('tspan', { class: 'n', dx: 2 }, `(${shapeNo(b.shape)})`));
     g.append(t, S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, 'shape'));
-    const go = (e: Event) => { e.stopPropagation(); pickBox(i); };
+    const go = (e: Event) => { e.stopPropagation(); pick(i); };
     g.addEventListener('click', go);
     g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } });
     svg.append(g);

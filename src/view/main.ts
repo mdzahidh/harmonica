@@ -7,15 +7,16 @@ import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
+import { bookIcon, open as openKB } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { onBox } from './neck';
-import { chordInBox, renderChordCard, renderTypedPanel } from './chordShapes';
+import { renderTypedPanel, type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
-import { renderKeyBasics, renderScale, showOnNeck } from './keyBasics';
-import { FW } from './neck';
+import { renderKeyBasics } from './keyBasics';
+import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues } from './bluesPanel';
 import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
@@ -29,7 +30,7 @@ type Home = [number, '' | 'm'];
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false, dockOpen: true, chordOpen: true, circle: false,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false, dockOpen: true, circle: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9 };
 try {
@@ -41,7 +42,6 @@ try {
   settings.circle = !!s.circle;
   if (typeof s.basicsOpen === 'boolean') settings.basicsOpen = s.basicsOpen;   // folded by default; the user's last choice wins
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
-  if (typeof s.chordOpen === 'boolean') settings.chordOpen = s.chordOpen;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
   delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
@@ -74,8 +74,6 @@ const modeSeg = H('div', { class: 'tabs', role: 'tablist', 'aria-label': 'View' 
 const subtitle = H('span', { class: 'tagline' });
 const svg = S('svg', { class: 'map', role: 'img' });
 const lineSlot = H('div', { class: 'line-slot' });
-/** the chord panel: the chord on display in the key's boxes, its triads; under the right panel */
-const cardBox = H('section', { class: 'chord-card' });
 const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: 'Zoom in' }, '+'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
@@ -92,7 +90,7 @@ const chevron = (dir: 'left' | 'right') => {
 };
 // the left column: the basics, folding by a rail down its whole right edge (so it folds at any scroll position) to
 // a strip with its name
-type Fold = 'basicsOpen' | 'dockOpen' | 'chordOpen';
+type Fold = 'basicsOpen' | 'dockOpen';
 const toggle = (k: Fold) => { settings[k] = !settings[k]; save(); draw(); };
 const basicsRail = H('button', { type: 'button', class: 'rail' });
 basicsRail.addEventListener('click', () => toggle('basicsOpen'));
@@ -140,26 +138,25 @@ const dockBar = foldBar('dockOpen', 'dock-bar');
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
 const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockBar.el, dockBody);
 
-// the chord's shapes in the key's boxes: the right column's lower part, under the panel; each scrolls by itself
-const chordBar = foldBar('chordOpen', 'chord-bar');
-const chordBody = H('div', { class: 'chord-body' }, cardBox);
-const chordPane = H('section', { class: 'chord-pane', 'aria-label': 'Triads' }, chordBar.el, chordBody);
-const rightCol = H('div', { class: 'rightcol' }, panel, chordPane);
+const rightCol = H('div', { class: 'rightcol' }, panel);
 
 function dockChrome() {
   const blues = settings.mode === 'blues';
-  dock.hidden = blues; chordPane.hidden = blues;
+  dock.hidden = blues;
   dock.classList.toggle('folded', !settings.dockOpen); dockBody.hidden = !settings.dockOpen;
   dockBar.set(`On the neck · ${keyName()}`, settings.dockOpen);
-  chordPane.classList.toggle('folded', !settings.chordOpen); chordBody.hidden = !settings.chordOpen;
-  chordBar.set(cardChord ? `Triads · ${cardChord.name}` : 'Triads', settings.chordOpen);
 }
-// the neck under the map: the key's scale in the picked box, or the chord on display in it
-const drawScale = () => {
-  const c = cardChord, key = { tonic: NAMES[home[0]], kind: home[1] };
-  renderScale(scaleBox, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' },
-    c ? { name: c.name, draw: redraw => chordInBox(c, key, keyName(), FW, redraw) } : null);
-};
+// the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
+const drawScale = () => renderDock(scaleBox, {
+  T: NAMES[mapRoot(...home)], home: { name: NAMES[home[0]], minor: home[1] === 'm' }, key: { tonic: NAMES[home[0]], kind: home[1] },
+  keyName: keyName(), chord: cardChord,
+  ev: { chord: (sh: Shape | null) => {   // an upper triad, picked in the Advanced pane: the one chord on the map; off, the selection's own
+    panel.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    lineSlot.replaceChildren();
+    handle.chord(sh ?? (typed ? typedShape(typed) : null));
+    syncShowing();
+  } },
+});
 const drawBasics = () => renderKeyBasics(side, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' });
 // the key's box, picked under the map or in the chord shapes: both redraw
 onBox(() => { if (settings.mode !== 'key') return; showCard(cardChord); });
@@ -169,7 +166,7 @@ const stage = H('div', { class: 'stage three' }, leftCol,
   rightCol, dock);
 
 app.append(
-  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, subtitle)),
+  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, subtitle), kbButton()),
   H('div', { class: 'pick' }, homePick, rootBtns, keyGrid),
   stage,
   howTo());
@@ -456,8 +453,8 @@ function showSelection() {
 }
 
 // ---------------------------------------------------------------- one chord on display
-// One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in a panel (a row there, or a
-// triad in the chord window). The chord window follows it, and whatever put it there is outlined in the map's
+// One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in a panel (a row there, or an
+// upper triad in the neck's Advanced pane). The neck under the map follows it, and whatever put it there is outlined in the map's
 // chord color: the Chord box, the panel's head, or the row.
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
@@ -468,21 +465,13 @@ function showCard(c: TypedChord | string | null) {
   const chord = typeof c === 'string' ? readName(c) : c;
   if (chord && chord.name !== cardChord?.name) showOnNeck('chord');     // a new chord: the neck shows it
   cardChord = chord;
-  renderChordCard(cardBox, chord, { tonic: NAMES[home[0]], kind: home[1] }, keyName(), {
-    chord: s => {   // a triad over the root, picked in the window: the one chord on the map; off, the selection's own
-      panel.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      lineSlot.replaceChildren();
-      handle.chord(s ?? (typed ? typedShape(typed) : null));
-      syncShowing();
-    },
-  });
   syncShowing();
   if (settings.mode === 'key') drawScale();
   dockChrome();
 }
 function syncShowing() {
   document.querySelectorAll('.showing').forEach(e => e.classList.remove('showing'));
-  const row = cardBox.querySelector('.trow[aria-pressed="true"]') ?? panel.querySelector('.move[aria-pressed="true"], .irow[aria-pressed="true"]');
+  const row = scaleBox.querySelector('.trow[aria-pressed="true"]') ?? panel.querySelector('.move[aria-pressed="true"], .irow[aria-pressed="true"]');
   (row ?? (typed ? chordBoxEl : selected ? panel.querySelector('.phead') : null))?.classList.add('showing');
 }
 // a click on the map's background (not on a chord or a badge) clears the selection
@@ -634,6 +623,13 @@ function colorKey() {
       H('div', {}, ...levelText(e).map((s, i) => H('span', { class: 'dot' }, dot(lvls[i]), s)))));
 }
 
+/** the knowledge base: every term and idea in full, a drawer over the app */
+function kbButton() {
+  const b = H('button', { type: 'button', class: 'kb-open', title: 'Every term and idea in full (opens over the app)' }, bookIcon(18), 'Knowledge base');
+  b.addEventListener('click', () => openKB());
+  return b;
+}
+
 function howTo() {
   return H('details', { class: 'howto' }, H('summary', {}, 'How to read the map'),
     H('div', {},
@@ -647,6 +643,10 @@ function howTo() {
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h[0] !== home[0] || h[1] !== home[1])) setHome(h); });
 window.addEventListener('resize', () => draw());
 syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);
+{ // ?kb=modes opens the knowledge base at that article
+  const k = new URLSearchParams(location.search).get('kb');
+  if (k) openKB(k);
+}
 { // a link can open a chord: ?chord=Am selects it on the map (Key view)
   const c = new URLSearchParams(location.search).get('chord')?.match(/^([A-G][♯♭#b]?)(m?)$/);
   if (c && settings.mode === 'key') goChord(c[1].replace('#', '♯').replace(/(?<=.)b$/, '♭'), c[2] as '' | 'm');

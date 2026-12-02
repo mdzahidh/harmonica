@@ -1,0 +1,21 @@
+// The knowledge base's articles: src/kb/<id>.md, bundled at build time (no DOM here; the drawer is kb.ts)
+export interface Article { id: string; title: string; summary: string; group: string; see: string[]; body: string }
+
+const FILES = import.meta.glob('../kb/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+/** the groups, in the order the index lists them */
+export const GROUPS = ['The map', 'Moving between chords', 'How a key is built', 'Scales and modes', 'On the guitar', 'Chord names', 'The blues'];
+
+/** a Markdown file with a front matter of `key: value` lines between `---` */
+export function parseArticle(id: string, text: string): Article {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const meta: Record<string, string> = {};
+  for (const line of (m ? m[1] : '').split('\n')) { const i = line.indexOf(':'); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
+  return { id, title: meta.title ?? id, summary: meta.summary ?? '', group: meta.group ?? 'Other',
+    see: meta.see ? meta.see.split(',').map(s => s.trim()).filter(Boolean) : [], body: (m ? m[2] : text).trim() };
+}
+export const ARTICLES = new Map(Object.entries(FILES).map(([path, text]) => {
+  const id = path.replace(/^.*\/|\.md$/g, '');
+  return [id, parseArticle(id, text)] as const;
+}));
+export const article = (id: string) => ARTICLES.get(id);
+

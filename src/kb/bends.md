@@ -1,0 +1,18 @@
+---
+title: Bends, curls and slides
+summary: A slow resolution: glide from a note that rubs onto a chord tone.
+group: The blues
+---
+
+A bend pushes the string sideways to raise the pitch; it can only go up. Nearly every blues bend starts on a note that fits the chord badly and glides onto one that fits. The staples over the I chord are 4 → 5 (D up to E), ♭7 → 1 (G up to A) and the ♭3 curl (C toward C♯). A full bend aims at the fret above: the band’s chord is on the frets too, so that is the pitch it is sounding. A curl stops between frets on purpose.
+
+## The math
+
+Only two stops between frets matter in practice:
+
+- the blue third, a quarter tone above the ♭3, between minor and major
+- the low 7/4, 31¢ under the ♭7 fret: reached from the 6th, a little short of a half step (the Blues Bend). Players mostly bend to about the fret; voices, slide and harmonica hit 7/4 more often
+
+The other harmonics sit close to their frets (the 3rd 14¢ under, the 5th 2¢ over), too close for anyone to bend for.
+
+The list is ranked by how common or important each move is over the chord, from the book’s Chapter 10 and the consensus of blues guitar lessons; nobody has counted. Each move is named by its notes in this key and by its intervals from the blues’ root, the same in every key; over the IV and V also from the chord’s root, where a move often makes more sense (F → F♯ is ♭6 → 6 in A but ♭3 → 3 of D7, the IV’s own blue third). A slide runs along the string through each fret; a bend arcs. Blue start: a blues-scale note; hollow: from outside it. Green target: it fits the chord; orange: it rubs.
