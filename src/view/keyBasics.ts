@@ -183,7 +183,14 @@ let modeFor = '', modePick = 0;
 
 /** the dock's Scale tab: the scale's seven notes from home (note, degree, interval) and the modes, beside the neck:
  *  the notes in the picked box named, the rest dimmed; home (the mode's root, by default the key's tonic) in red */
-export function renderScale(el: HTMLElement, T: string, home: { name: string; minor: boolean }) {
+/** what the neck shows: the scale, or the chord on display (its shape in the box over the key's notes) */
+export type NeckView = 'scale' | 'chord';
+let neckView: NeckView = 'scale';
+export const showOnNeck = (v: NeckView) => { neckView = v; };
+/** a chord on display, for the neck: its name, and its view in the picked box */
+export interface NeckChord { name: string; draw(redraw: () => void): Node[] }
+
+export function renderScale(el: HTMLElement, T: string, home: { name: string; minor: boolean }, chord: NeckChord | null = null) {
   const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T
   const keyId = `${T}|${home.minor}`;
   if (modeFor !== keyId) { modeFor = keyId; modePick = home.minor ? 5 : 0; }
@@ -206,7 +213,7 @@ export function renderScale(el: HTMLElement, T: string, home: { name: string; mi
     const m = MODES[i][0];
     const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(i === modePick),
       title: `${names[i]} ${m}: ${MODES[i][1]}` }, H('b', {}, names[i]), ` ${m}`);
-    b.addEventListener('click', () => { modePick = i; renderScale(el, T, home); });
+    b.addEventListener('click', () => { modePick = i; neckView = 'scale'; renderScale(el, T, home, chord); });
     return b;
   };
   const chips = H('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' }, ...MODE_GROUPS.map(([g, is]) =>
@@ -226,6 +233,17 @@ export function renderScale(el: HTMLElement, T: string, home: { name: string; mi
       H('tr', {}, H('th', {}, 'Degree'), ...rows.map(r => H('td', {}, r.deg))),
       H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...rows.map(r => H('td', { title: `${r.long} (${r.formula}: ${r.formula === r.deg ? `as in the major scale on ${rootName}` : `the major scale’s ${r.deg}${r.formula[0] === '♭' ? ' lowered' : ' raised'} a half step`}), ${r.semis} half step${r.semis === 1 ? '' : 's'} above ${rootName}` },
         r.short, H('small', {}, `(${r.formula})`))))));
+  // the neck: the scale, or (a chord on display) the chord in the same box, switched by a pair of buttons
+  const redraw = () => renderScale(el, T, home, chord);
+  const view = chord ? neckView : 'scale';
+  const pick = H('div', { class: 'seg small', role: 'group', 'aria-label': 'Show on the neck' }, ...(chord ? ([['scale', `${rootName} ${MODES[modePick][0]}`], ['chord', chord.name]] as const).map(([v, l]) => {
+    const b = H('button', { type: 'button', 'aria-pressed': String(view === v) }, l);
+    b.addEventListener('click', () => { neckView = v; redraw(); });
+    return b;
+  }) : []));
+  const neckSide: Node[] = [H('div', { class: 'ds-head' }, ...(chord ? [pick] : []),
+    H('p', { class: 'psub' }, view === 'chord' ? `${chord!.name} in the box picked, over the key’s notes there.` : 'Pick a box: its notes are named, the rest dimmed; home is red.')),
+    ...(view === 'chord' ? chord!.draw(redraw) : [svg])];
   const isKey = modePick === (home.minor ? 5 : 0);
   el.replaceChildren(H('div', { class: 'dock-scale' },
     H('div', { class: 'ds-text' },
@@ -233,7 +251,5 @@ export function renderScale(el: HTMLElement, T: string, home: { name: string; mi
       table,
       H('p', { class: 'psub' }, 'The modes: the same seven notes with home on another one. Pick one to move home:'),
       chips),
-    H('div', { class: 'ds-neck' },
-      H('p', { class: 'psub' }, 'Pick one of the key’s five box shapes: its notes are named, the rest dimmed; home is red.'),
-      svg)));
+    H('div', { class: 'ds-neck' }, ...neckSide)));
 }
