@@ -1,0 +1,189 @@
+// A chord typed as plain text: a lead-sheet symbol (Cmaj7, F#m7b5, G7/B, C7(b9,#11)) or its notes from the
+// bottom (C E G Bb). Pure: no DOM. Each tone is placed on the lattice by its interval from the root as
+// spelled (letter steps and frets), which picks one just ratio 3ᵃ·5ᵇ: the same ratios the note panel's
+// chords use, so a typed C7 and the panel's C7 have the same shape.
+import { mod, type Pt } from '../core/cd';
+import { CHORD_TYPES, type ChordType } from './notes';
+import { pcOf, pretty, spellUp } from './theory';
+
+/** an interval by [letter steps, frets] → its lattice step (a, b) = 3ᵃ·5ᵇ */
+const LATTICE: Record<string, Pt> = {
+  '0,0': [0, 0],                                    // 1
+  '1,1': [-1, -1], '1,2': [2, 0], '1,3': [1, 2],    // m2 16/15 · M2 9/8 · A2 (♯9) 75/64
+  '2,3': [1, -1], '2,4': [0, 1],                    // m3 6/5 · M3 5/4
+  '3,5': [-1, 0], '3,6': [2, 1],                    // P4 4/3 · A4 (♯11) 45/32
+  '4,6': [2, -2], '4,7': [1, 0], '4,8': [0, 2],     // d5 36/25 (two minor 3rds) · P5 3/2 · A5 25/16
+  '5,8': [0, -1], '5,9': [-1, 1],                   // m6 (♭13) 8/5 · M6 5/3
+  '6,9': [3, -3], '6,10': [2, -1], '6,11': [1, 1],  // d7 216/125 (three minor 3rds) · m7 9/5 · M7 15/8
+};
+/** the same intervals named as scale degrees above the root */
+const DEGREE: Record<string, string> = {
+  '0,0': '1', '1,1': '♭2', '1,2': '2', '1,3': '♯2', '2,3': '♭3', '2,4': '3', '3,5': '4', '3,6': '♯4',
+  '4,6': '♭5', '4,7': '5', '4,8': '♯5', '5,8': '♭6', '5,9': '6', '6,9': '𝄫7', '6,10': '♭7', '6,11': '7',
+};
+/** an interval's lattice step: the table's, or else the simplest 3ᵃ·5ᵇ with that spelling */
+export function latticeOf(steps: number, frets: number): Pt {
+  const k = `${mod(steps, 7)},${mod(frets, 12)}`;
+  if (LATTICE[k]) return LATTICE[k];
+  for (let r = 1; r < 12; r++) for (let a = -r; a <= r; a++) for (const b of [r - Math.abs(a), Math.abs(a) - r])
+    if (mod(4 * a + 2 * b, 7) === mod(steps, 7) && mod(7 * a + 4 * b, 12) === mod(frets, 12)) return [a, b];
+  return [0, 0];
+}
+
+const LETTERS = 'CDEFGAB';
+const ACC: Record<string, string> = { '': '', '#': '♯', '♯': '♯', b: '♭', '♭': '♭', '##': '♯♯', '𝄪': '♯♯', bb: '♭♭', '𝄫': '♭♭' };
+const NOTE = /^([A-Ga-g])(𝄪|𝄫|##|bb|#|b|♯|♭)?/;
+/** a note at the start of s, as [its name (C, B♭, F♯♯), the characters read] */
+function readNote(s: string): [string, number] | null {
+  const m = s.match(NOTE);
+  return m ? [m[1].toUpperCase() + ACC[m[2] ?? ''], m[0].length] : null;
+}
+const isNote = (s: string) => { const r = readNote(s); return !!r && r[1] === s.length; };
+/** the interval from a root up to a note, as [letter steps, frets] */
+const interval = (root: string, n: string): [number, number] =>
+  [mod(LETTERS.indexOf(n[0]) - LETTERS.indexOf(root[0]), 7), mod(pcOf(n) - pcOf(root), 12)];
+
+// the degrees a symbol can name: [letter steps, frets] above the root
+const DEG: Record<string, [number, number]> = {
+  '1': [0, 0], '2': [1, 2], b3: [2, 3], '3': [2, 4], '4': [3, 5], b5: [4, 6], '5': [4, 7], '#5': [4, 8],
+  '6': [5, 9], bb7: [6, 9], b7: [6, 10], '7': [6, 11],
+  b9: [1, 1], '9': [1, 2], '#9': [1, 3], '11': [3, 5], '#11': [3, 6], b13: [5, 8], '13': [5, 9],
+};
+const ORDER = ['1', '2', 'b3', '3', '4', 'b5', '5', '#5', '6', 'bb7', 'b7', '7', 'b9', '9', '#9', '11', '#11', 'b13', '13'];
+const label = (d: string) => d === 'bb7' ? '𝄫7' : d.replace('b', '♭').replace('#', '♯');
+
+export interface TypedChord {
+  name: string;          // as typed, with ♯ and ♭: "F♯m7♭5", "Am7/G"
+  root: string;          // "F♯"
+  notes: string[];       // spelled from the root, the root first (an added bass note last)
+  formula: string[];     // "1 ♭3 ♭5 ♭7"
+  shape: Pt[];           // each tone's lattice step from the root, the root first
+  bass?: string;         // the note after a slash, or the lowest note listed
+  type?: ChordType;      // the panel's chord type with the same tones, if any
+}
+export type ReadResult = { ok: true; chord: TypedChord } | { ok: false; error: string };
+
+const fail = (error: string): ReadResult => ({ ok: false, error });
+/** the chord type whose tones above `root` are exactly these frets */
+export const typeOf = (frets: number[]) => {
+  const key = (xs: number[]) => [...new Set(xs.map(x => mod(x, 12)))].sort((a, b) => a - b).join();
+  return CHORD_TYPES.find(c => key(c.tones.map(t => t[2])) === key(frets));
+};
+function build(name: string, root: string, tones: [string, number, number][], bass?: string): TypedChord {
+  return {
+    name, root, bass,
+    notes: tones.map(([, s, f]) => pretty(spellUp(root, s, f))),
+    formula: tones.map(t => t[0]),
+    shape: tones.map(([, s, f]) => latticeOf(s, f)),
+    type: typeOf(tones.map(t => t[2])),
+  };
+}
+
+/** read a typed chord: a symbol, or two or more notes separated by spaces or commas */
+export function readChord(text: string): ReadResult {
+  const t = text.trim();
+  if (!t) return fail('');
+  const toks = t.split(/[\s,]+/).filter(Boolean);
+  if (toks.length > 1 && toks.every(isNote)) return fromNotes(toks.map(x => readNote(x)![0]));
+  return fromSymbol(toks.join(''));
+}
+
+/** notes from the bottom: a chord they spell in any inversion is named (E G C is C/E); otherwise the first is the root */
+function fromNotes(ns: string[]): ReadResult {
+  const seen = new Set<number>(), uniq = ns.filter(n => !seen.has(pcOf(n)) && seen.add(pcOf(n)));
+  if (uniq.length < 2) return fail('Two different notes at least.');
+  for (const root of uniq) {
+    const type = typeOf(uniq.map(n => pcOf(n) - pcOf(root)));
+    if (!type) continue;
+    // its tones in the type's order and labels, each spelled as typed
+    const tones = type.tones.map(([lab, s, f]) => {
+      const n = uniq.find(x => mod(pcOf(x) - pcOf(root), 12) === f)!;
+      const [s2, f2] = interval(root, n);
+      return [s2 === s ? lab : DEGREE[`${s2},${f2}`] ?? lab, s2, f2] as [string, number, number];
+    });
+    const low = uniq[0] === root ? undefined : uniq[0];
+    return { ok: true, chord: build(pretty(root) + type.sym + (low ? '/' + pretty(low) : ''), root, tones, low) };
+  }
+  const root = uniq[0];
+  const tones = uniq.map(n => { const [s, f] = interval(root, n); return [DEGREE[`${s},${f}`] ?? '?', s, f] as [string, number, number]; });
+  return { ok: true, chord: build(uniq.map(pretty).join(' '), root, tones) };
+}
+
+function fromSymbol(s: string): ReadResult {
+  const r = readNote(s);
+  if (!r) return fail(`A chord starts with its root, a letter A–G (or list its notes: C E G).`);
+  const root = r[0];
+  let q = s.slice(r[1]).replace(/6\/9/g, '69');
+  // a bass note after the last slash
+  let bass: string | undefined;
+  const sl = q.lastIndexOf('/');
+  if (sl >= 0) {
+    const b = q.slice(sl + 1);
+    if (!isNote(b)) return fail(`After “/” comes the bass note, a letter A–G${b ? `, not “${b}”` : ''}.`);
+    bass = readNote(b)![0]; q = q.slice(0, sl);
+  }
+  const typed = q.replace(/69/g, '6/9');
+  q = q.replace(/[(),]/g, '').replace(/♭/g, 'b').replace(/♯/g, '#');
+  const norm = q;
+  const eat = (re: RegExp) => { const m = q.match(re); if (m) q = q.slice(m[0].length); return m; };
+
+  let third: string | null = '3', fifth: string | null = '5', sev: string | null = null, plain = true, maj = false, dim = false;
+  const ext = new Set<string>();
+  // the quality
+  if (eat(/^(ø|hdim)/)) { third = 'b3'; fifth = 'b5'; sev = 'b7'; eat(/^7/); plain = false; }
+  else if (eat(/^(dim|°|o)/)) { third = 'b3'; fifth = 'b5'; dim = true; plain = false; }
+  else if (eat(/^(aug|\+)/)) { fifth = '#5'; plain = false; }
+  else if (eat(/^(min|mi|m(?!a)|-)/)) { third = 'b3'; plain = false; }
+  const mj = eat(/^(maj|Maj|MAJ|ma|MA|M|Δ|△)/);
+  if (mj) maj = true;
+  // the 6th, 7th or extension: 9, 11 and 13 bring the 7th and the extensions below them (13 leaves out the
+  // 11 unless the chord is minor, as in common practice)
+  const number = (n: string) => {
+    if (n === '5') { if (!plain || maj) return false; third = null; return true; }
+    if (n === '6') { ext.add('6'); return true; }
+    if (n === '69') { ext.add('6'); ext.add('9'); return true; }
+    sev = dim ? 'bb7' : maj ? '7' : 'b7';
+    if (+n >= 9) ext.add('9');
+    if (n === '11' || n === '13' && third === 'b3') ext.add('11');
+    if (n === '13') ext.add('13');
+    return true;
+  };
+  const num = eat(/^(13|11|9|7|69|6|5)/);
+  if (num && !number(num[0])) return fail(`“5” alone is a power chord (C5): root and 5th.`);
+  if (mj && !num) { if (/^[Δ△]$/.test(mj[0])) sev = '7'; }   // CΔ is Cmaj7; CM and Cmaj are the major triad
+  // then suspensions, additions, alterations and omissions, in any order
+  let m: RegExpMatchArray | null;
+  while (q) {
+    if ((m = eat(/^sus(2|4)?/))) { third = m[1] === '2' ? '2' : '4'; continue; }
+    if ((m = eat(/^add(b|#)?(2|4|6|9|11|13)/))) { ext.add((m[1] ?? '') + m[2]); continue; }
+    if ((m = eat(/^(b|#|\+|-)(5|9|11|13)/))) {
+      const lab = (m[1] === '+' ? '#' : m[1] === '-' ? 'b' : m[1]) + m[2];
+      if (m[2] === '5') fifth = lab; else { ext.delete(m[2]); ext.add(lab); }
+      continue;
+    }
+    if ((m = eat(/^(no|omit)(3|5)/))) { if (m[2] === '3') third = null; else fifth = null; continue; }
+    if (!sev && (m = eat(/^(13|11|9|7)/))) { number(m[0]); continue; }
+    const at = norm.length - q.length;
+    return fail(`Can’t read “${q}”${at > 0 ? ` after “${pretty(root)}${norm.slice(0, at)}”` : ''}.`);
+  }
+  const degs = ['1', third, fifth, sev, ...ext].filter((d): d is string => !!d && !!DEG[d]);
+  degs.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  const tones = [...new Set(degs)].map(d => [label(d), ...DEG[d]] as [string, number, number]);
+  // a bass note that is not a chord tone is added to the chord
+  if (bass && !tones.some(t => mod(t[2], 12) === mod(pcOf(bass!) - pcOf(root), 12))) {
+    const [bs, bf] = interval(root, bass);
+    tones.push([DEGREE[`${bs},${bf}`] ?? '?', bs, bf]);
+  }
+  const shown = (pretty(root) + typed.replace(/b(?=\d)/g, '♭').replace(/#/g, '♯')) + (bass ? '/' + pretty(bass) : '');
+  return { ok: true, chord: build(shown, root, tones, bass) };
+}
+
+/** the notation, short: for the input's tooltip */
+export const NOTATION_TIP = [
+  'Type a chord symbol or its notes:',
+  'C  Cm  C7  Cmaj7  Cm7  C6  C6/9  C9  C13',
+  'Cdim  Cdim7  Cm7b5  Caug  Csus4  Csus2  C5',
+  'C7b9  C7#11  Cadd9  C7(b9,#11)  C/E  Am7/G',
+  'C E G Bb: notes from the bottom',
+  '# is sharp, b is flat (F#m, Bb7).',
+].join('\n');

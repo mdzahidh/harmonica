@@ -267,6 +267,14 @@ export const INFO: Record<string, Entry> = {
       return `In ${t} major, ii is ${spellUp(t, 1, 2)}m: on the map its ${spellUp(t, 1, 2)} is up and to the left of ${spellUp(t, 3, 5)}, not the ${spellUp(t, 1, 2)} to the right of ${spellUp(t, 4, 7)}.`;
     },
   },
+  keyNeck: {
+    title: 'The scale on the neck',
+    lead: 'The key’s seven notes on a guitar neck, one box at a time, and the modes: the same notes with another home.',
+    musician: 'The table gives the seven notes from home. Degree: each note’s place in the scale, counting from home as 1. Interval: its distance above home, named the classical way (R the root; P perfect, M major, m minor, A augmented, d diminished: M3 is a major 3rd, 4 half steps), and under it, in brackets, the guitarist’s formula, against the major scale on home: M3 (3) is the major scale’s own 3rd, m3 (♭3) that 3rd lowered a half step, A4 (♯4) its 4th raised. ♭ goes with m on the 2nd, 3rd, 6th and 7th, but with d on the 5th (d5 is ♭5). It follows the mode picked.\nThe neck strip is a guitar in standard tuning, high E on top as in tab, from the nut to fret 15. The key’s notes repeat every 12 frets; to learn them, guitarists take them a box at a time: five overlapping places where the scale lies under the hand, each named by the open-chord shape the tonic chord takes there and numbered from the E shape (its root on the 6th string): E shape (1), D shape (2), C shape (3), A shape (4), G shape (5). A minor key numbers its own minor shapes the same way, so its numbers are the minor pentatonic box numbers. The box picked here is the one picked in Chord shapes.\n'
+      + 'Home is the red note. The modes keep the seven notes and move home: on the 1st degree the major scale (Ionian), on the 2nd Dorian, 3rd Phrygian, 4th Lydian, 5th Mixolydian, 6th Aeolian (the natural minor, the relative minor below), 7th Locrian. Each is named by its degrees against the major scale on its own root: Dorian is 1 2 ♭3 4 5 6 ♭7, a minor scale with a major 6th. Over a chord, the mode on its root is its chord scale: Dm7 in C is D Dorian.',
+    math: 'A mode is a rotation of the scale’s steps. The major scale’s steps are W W H W W W H (W a whole step, H a half step); Dorian starts on the second: W H W W W H W. Rotating moves the two half steps, and where they fall against home decides the mode’s colour: the 3rd above home major or minor, the 6th and 7th raised or lowered. On the lattice the notes stay put and only the star moves.',
+    fact: () => '',
+  },
   keyRelative: {
     title: 'The relative minor',
     lead: 'The same seven notes, home on vi.',
@@ -291,6 +299,48 @@ export const INFO: Record<string, Entry> = {
     musician: 'A B C♯ E F♯ in A. It has the 3rd of A7 that the minor pentatonic lacks, and sounds sweet rather than blue: country, gospel, the Allman Brothers. Blues players borrow it over the I chord, mostly one note at a time: the 3 (C♯), the 6 (F♯) and the 2 (B), often through a bend or a slide from a minor-pentatonic note. Over the IV its C♯ clashes with the chord’s C, so they switch back to the minor. The same shape played three frets lower is the F♯ minor pentatonic.',
     math: 'By fifths: A E B F♯ C♯, a chain of four 5ths from the root up. On the map it is the 5ths of the three chords (A E B) and the 3rds of the IV and I (F♯ C♯). Against the minor pentatonic (C G D A E by fifths) it shares only A and E; together they make eight notes, and with the ♭5 the 9-note composite blues scale.',
     fact: () => 'Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.',
+  },
+  chordText: {
+    title: 'Writing a chord',
+    lead: 'Type a chord symbol, or its notes: the map draws it, and the chord window shows its shapes and triads in the key.',
+    musician: 'The root first: a letter A–G, then # for sharp or b for flat (F#, Bb; ## and bb for doubles). Then the chord, as on a lead sheet:\n'
+      + '• C major · Cm (Cmin, C-) minor · C5 power chord (root and 5th)\n'
+      + '• C7 · Cmaj7 (CM7, CΔ) · Cm7 · CmM7 (Cm(maj7)) · C6 · Cm6 · C6/9\n'
+      + '• Cdim (C°, Co) · Cdim7 (C°7) · Cm7b5 (Cø) · Caug (C+) · C+7\n'
+      + '• Csus4 (Csus) · Csus2 · C7sus4\n'
+      + '• C9 · Cmaj9 · Cm9 · C11 · C13: the 7th and the lower extensions come with them (C13 leaves out the 11, Cm13 keeps it)\n'
+      + '• After it, in any order: b5 #5 b9 #9 #11 b13 to alter, add9 add11 add13 to add, no3 no5 to leave out. Brackets and commas are optional: C7(b9, #11) is C7b9#11.\n'
+      + '• A bass note after a slash: C/E, Am7/G. One that is not in the chord is added to it.\n'
+      + 'Or list the notes from the bottom, separated by spaces or commas: C E G Bb. If they spell a chord in any inversion it is named (E G C is C/E); otherwise the first note is the root.',
+    math: 'Each tone is placed by its interval from the root as spelled: its letter steps and frets pick one just ratio 3ᵃ·5ᵇ, the lattice step (a, b).\n'
+      + '• m2 (♭9) 16/15 (−1, −1) · M2 (9) 9/8 (2, 0) · A2 (♯9) 75/64 (1, 2)\n'
+      + '• m3 6/5 (1, −1) · M3 5/4 (0, 1) · P4 (11) 4/3 (−1, 0) · A4 (♯11) 45/32 (2, 1)\n'
+      + '• d5 36/25 (2, −2), two minor 3rds · P5 3/2 (1, 0) · A5 25/16 (0, 2)\n'
+      + '• m6 (♭13) 8/5 (0, −1) · M6 (13) 5/3 (−1, 1)\n'
+      + '• d7 216/125 (3, −3), three minor 3rds · m7 9/5 (2, −1) · M7 15/8 (1, 1)\n'
+      + 'So the spelling matters: over C, G♯ (the ♯5, 25/16) and A♭ (the ♭13, 8/5) are the same fret but different places on the map, a diesis (128/125, 41¢) apart.',
+    fact: () => '',
+  },
+  chordScale: {
+    title: 'A chord in the key',
+    lead: 'The key decides which notes sound good over a chord: its chord scale.',
+    musician: 'Its scale: the chord’s own notes, and on every other letter the key’s note. Dm7 in C is D Dorian (C major from D); in B♭ it is D Phrygian. A chord from outside the key brings its own notes in: in A minor, E7’s G♯ makes E Phrygian dominant, and in C, A7’s C♯ makes A Mixolydian ♭13.\n'
+      + 'Avoid notes: a scale note a half step above a chord tone. Held over the chord it makes a minor 9th, the harshest common interval, and it pulls the chord toward another one: F over Cmaj7 sounds like Csus4 waiting to resolve. On a dominant 7th, the ♭9 and ♭13 are standard tensions (the chord is tense already), so only its 11 is avoided. In a sus chord, the 3rd it replaces is avoided. Avoid notes are fine as passing notes in a melody; the rule is for notes held or voiced in the chord.\n'
+      + 'Triads on the neck: the chord’s triad in close position (its three notes within an octave) on each set of three adjacent strings, in root position and both inversions, up to the 15th fret. A 7th chord holds two triads (Am7: Am and C); pick either.\n'
+      + 'Upper triads over the root (Advanced): the key’s triads stacked in thirds from the root, on 1, 3, 5, 7, 9, 11 and 13, played over the root in the bass. Each adds the tensions shown (Am over D gives Dm9 in C): a way to voice tensions, or to reharmonize. One with an avoid note is marked.\n'
+      + 'Boxes: the five places on the neck where the key’s scale lies under the hand, each named by the open-chord shape its tonic chord takes there and numbered from the E shape, the one with its root on the 6th string, on in CAGED order: E shape (1), D shape (2), C shape (3), A shape (4), G shape (5), the numbering most guitar methods use. A shape is always written with the word (“the E shape”), never as a bare letter, so it is not read as the note E or the E chord. The numbers are the same in every key; the key decides where each box sits (in C: the C shape at frets 0–3, A shape 2–6, G shape 4–8, E shape 7–10, D shape 9–13). Each holds an unbroken run of the scale from string to string; the A shape needs a one-fret stretch for it, and a box that would start behind the nut is the open position, frets 0–4. A minor key names and numbers the boxes by its minor chord’s shapes, so the numbers are the minor pentatonic box numbers: in A minor, box 1 is the Em shape (its E shape) at frets 4–8. Each name sits above its own frets. Pick a box and the neck shows the chord as you play it there: its fullest shape in the box (G in C’s A shape is the barre at fret 3, 355433), muted strings marked x, the key’s other notes in the box as small rings. Click a box’s name, or the neck, to pick that box.\n'
+      + 'Simple shows the box and the triads on the neck, those outside the box faded. Advanced adds the scale, the box’s other shapes to switch to with how far the hand moves from the last chord, and the upper triads over the root, avoid notes marked.',
+    math: 'Why a half step above, not below: voiced over the chord the note sits above it, so a half step above a chord tone is 16/15 an octave up, a minor 9th (32/15, 1312¢); on the lattice 16/15 is (−1, −1), a fifth down and a major third down. A half step below is a major 7th (15/8), which ears accept: it is the 7th of Cmaj7.\n'
+      + 'The hand’s move between two shapes, in half steps: each note to the nearest note of the other shape, both ways, halved. Unlike the map’s VL, which counts pitch classes, it hears the octave: the notes are where the fingers are.',
+    fact: () => '',
+  },
+  avoidNote: {
+    title: 'Avoid note',
+    lead: 'Avoid playing it at the same time as the chord.',
+    musician: 'A scale note a half step above a chord tone. Held over the chord it rubs against that tone (a minor 9th) and cancels what the chord is: C over G (G B D) sits on B, the 3rd, and turns G into Gsus4. In a melody it is fine as a passing note; the rule is for notes held or voiced with the chord.\n'
+      + 'Played instead of the chord tone, it is not a clash but a different chord. C/G is the C chord (C E G) over a G bass: B is gone, so nothing rubs. It sounds beautiful, and it is a classic: the cadential six-four, C/G → G → C, where C falls to B and E to D over the held G. The suspension (Gsus4 → G) works the same way: the avoid note replaces the chord tone, then resolves into it.',
+    math: 'Above, not below: voiced over the chord the note sits above the tone, so a half step above is 16/15 an octave up, a minor 9th (32/15, 1312¢); on the lattice 16/15 is (−1, −1). A half step below is a major 7th (15/8), which ears accept: the 7th of Cmaj7.',
+    fact: () => '',
   },
   pentatonic: {
     title: 'The minor pentatonic',

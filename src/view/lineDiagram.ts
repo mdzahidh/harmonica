@@ -71,12 +71,15 @@ export function lineDiagram(m: LineMove) {
   return svg;
 }
 
-/** the card on the map that holds the diagram: a title, the diagram, a close button */
+/** the card on the map that holds the diagram: a grip to drag it by, a title, the diagram, a close button */
 export function lineCard(m: LineMove, close: () => void) {
   const x = H('button', { type: 'button', class: 'lc-close', 'aria-label': 'Close' });
   const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
   s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
   x.append(s);
   x.addEventListener('click', close);
-  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head' }, H('b', {}, `${m.src.name} → ${m.dst.name}`), x), lineDiagram(m));
+  // a grip: the head drags the card around the map
+  const g = S('svg', { viewBox: '0 0 10 16', width: 10, height: 16, class: 'lc-grip', 'aria-hidden': 'true' });
+  for (const cx of [2.5, 7.5]) for (const cy of [3, 8, 13]) g.append(S('circle', { cx, cy, r: 1.5, fill: 'currentColor' }));
+  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, `${m.src.name} → ${m.dst.name}`), x), lineDiagram(m));
 }

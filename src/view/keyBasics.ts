@@ -1,4 +1,5 @@
-// The Key view's left panel: how a major scale is built, in steps, as the Blues basics builds the blues.
+// The Key view's left panel: how a major scale is built, in steps, as the Blues basics builds the blues (and, in
+// the dock under the map, the scale on the neck with its modes: renderScale).
 // Three fundamentals a 3rd harmonic apart (IV ×3 → I ×3 → V); each with its 3rd and 5th harmonics, a major
 // triad (4 : 5 : 6); the seven notes those make, in just intonation against the frets; the minor chords
 // that fill in between, the comma that ii needs, the tritone. A minor home is the same seven notes with the
@@ -6,7 +7,10 @@
 import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
 import { H, S } from './svg';
-import { spellUp } from './theory';
+import { mod } from '../core/cd';
+import { boxIndex, neckFrame, pcAt } from './neck';
+import { pcOf, pretty, spellUp } from './theory';
+import { boxes } from './voicings';
 
 const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
   H('section', { class: 'psec' }, H('h3', {}, title, info(key)), ...body);
@@ -146,6 +150,8 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
     H('p', {}, `ii, ${Dlow}m, needs its ${Dlow} a major 3rd under ${nm([-1, 1])}: 10/9, a comma (81/80, 22¢) under ${G}’s 5th, 9/8. The map draws ${Dlow} twice, one for V and one for ii; on a fretboard they are the same fret.`),
     H('p', { class: 'psub' }, `${nm([1, 1])}–${nm([2, 0])}–${F}, two minor 3rds (the bold dotted line), is vii°, ${nm([1, 1])}°: its ends ${nm([1, 1])}–${F} are the scale’s one tritone, the pull inside V7 (the red band on the map, with Scale boundary on). Reached by minor 3rds, its ${F} sits a comma above IV’s (27/20 against 4/3), so the map draws ${F} twice too.`)));
 
+  // (the scale on the neck, in the key's boxes, and its modes: the dock under the map, renderScale)
+
   // 5. a minor home: the same notes, home on vi
   const A = nm([-1, 1]);
   side.append(sec(`5 · ${home.minor ? `Home on ${A}` : `The relative minor, ${A}m`}`, 'keyRelative',
@@ -154,3 +160,80 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
 }
 /** a note's place in the scale from the tonic, for sorting */
 const order = (T: string, n: string) => ('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(T[0]) + 7) % 7;
+
+// ---------------------------------------------------------------- 5. the scale on the neck, and its modes
+const MAJ = [0, 2, 4, 5, 7, 9, 11];
+// the seven modes: the major scale's notes with home on each of its degrees in turn (the standard names, and what
+// sets each apart, against the major or natural minor scale on the same root)
+const MODES: [string, string][] = [
+  ['Ionian', 'the major scale'], ['Dorian', 'minor with a major 6th'], ['Phrygian', 'minor with a ♭2'],
+  ['Lydian', 'major with a ♯4'], ['Mixolydian', 'major with a ♭7'], ['Aeolian', 'the natural minor scale'],
+  ['Locrian', 'diminished: ♭2 and ♭5'],
+];
+/** the interval above home of the note k letters up, `acc` half steps off the major scale's: short (M3) and long */
+function interval(k: number, acc: number, semis: number) {
+  const perfect = k === 0 || k === 3 || k === 4, ORD = ['unison', '2nd', '3rd', '4th', '5th', '6th', '7th'];
+  const q = perfect ? (acc === 0 ? 'P' : acc > 0 ? 'A' : 'd') : (acc === 0 ? 'M' : acc === -1 ? 'm' : acc > 0 ? 'A' : 'd');
+  const long = { P: 'perfect', M: 'major', m: 'minor', A: 'augmented', d: 'diminished' }[q];
+  return k === 0 ? { short: 'R', long: 'the root (home)', semis } : { short: q + (k + 1), long: `${long} ${ORD[k]}`, semis };
+}
+/** the modes by the triad on their home (the 1, 3 and 5 of each), brightest first: indices into MODES */
+const MODE_GROUPS: [string, number[]][] = [['Major', [3, 0, 4]], ['Minor', [1, 5, 2]], ['Diminished', [6]]];
+let modeFor = '', modePick = 0;
+
+/** the dock's Scale tab: the scale's seven notes from home (note, degree, interval) and the modes, beside the neck:
+ *  the notes in the picked box named, the rest dimmed; home (the mode's root, by default the key's tonic) in red */
+export function renderScale(el: HTMLElement, T: string, home: { name: string; minor: boolean }) {
+  const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T
+  const keyId = `${T}|${home.minor}`;
+  if (modeFor !== keyId) { modeFor = keyId; modePick = home.minor ? 5 : 0; }
+  const rootName = names[modePick], rootPc = pcOf(rootName), pcs = names.map(pcOf);
+  const all = boxes(pcOf(home.name), home.minor), bx = all[boxIndex()];
+  const keyName = `${home.name} ${home.minor ? 'minor' : 'major'}`;
+  const { svg, x, y, inBox } = neckFrame(bx, all, keyName, home.minor, `The ${T} major scale on the neck, the ${bx.shape} box picked, ${rootName} ${MODES[modePick][0]} as home`);
+  for (let st = 0; st < 6; st++) for (let f = 0; f <= 15; f++) {
+    const pc = pcAt(st, f), k = pcs.indexOf(pc);
+    if (k < 0) continue;
+    const inside = inBox(st, f), root = pc === rootPc;
+    const cls = (root ? ' home' : '') + (inside ? '' : ' dim');
+    svg.append(S('circle', { cx: x(f), cy: y(st), r: inside ? 7.2 : 5.2, class: 'sc-dot' + cls }));
+    if (inside) svg.append(S('text', { x: x(f), y: y(st) + 3.3, class: 'sc-lab' + cls, 'text-anchor': 'middle' }, names[k]));
+  }
+  // the modes: each degree as home
+  // grouped by the chord on home (its triad: major, minor or diminished), brightest first in each group: each
+  // mode differs from the next by one lowered note (Lydian ♯4 → Ionian → Mixolydian ♭7; Dorian → Aeolian ♭6 → Phrygian ♭2)
+  const chip = (i: number) => {
+    const m = MODES[i][0];
+    const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(i === modePick),
+      title: `${names[i]} ${m}: ${MODES[i][1]}` }, H('b', {}, names[i]), ` ${m}`);
+    b.addEventListener('click', () => { modePick = i; renderScale(el, T, home); });
+    return b;
+  };
+  const chips = H('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' }, ...MODE_GROUPS.map(([g, is]) =>
+    H('div', { class: 'mode-group', role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'mg-label' }, g), H('div', { class: 'mg-chips' }, ...is.map(chip)))));
+  // the picked mode's degrees against the major scale on its root
+  // the seven notes from home: name, degree (against the major scale on home), interval above home
+  const rows = MAJ.map((_, k) => {
+    const f = mod(MAJ[(modePick + k) % 7] - MAJ[modePick], 12), acc = f - MAJ[k];
+    // the formula: the degree with ♭ or ♯ against the major scale on home (♭3; a plain 3 where they agree), shown
+    // under each interval, so both names musicians use are there for every note
+    const formula = (acc ? (acc < 0 ? '♭' : '♯') : '') + (k + 1);
+    return { name: names[(modePick + k) % 7], deg: String(k + 1), formula, ...interval(k, acc, f) };
+  });
+  const table = H('table', { class: 'smap', 'aria-label': `The notes of ${rootName} ${MODES[modePick][0]} from home` },
+    H('tbody', {},
+      H('tr', {}, H('th', {}, 'Note'), ...rows.map((r, k) => H('td', { class: k ? '' : 'home' }, r.name))),
+      H('tr', {}, H('th', {}, 'Degree'), ...rows.map(r => H('td', {}, r.deg))),
+      H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...rows.map(r => H('td', { title: `${r.long} (${r.formula}: ${r.formula === r.deg ? `as in the major scale on ${rootName}` : `the major scale’s ${r.deg}${r.formula[0] === '♭' ? ' lowered' : ' raised'} a half step`}), ${r.semis} half step${r.semis === 1 ? '' : 's'} above ${rootName}` },
+        r.short, H('small', {}, `(${r.formula})`))))));
+  const isKey = modePick === (home.minor ? 5 : 0);
+  el.replaceChildren(H('div', { class: 'dock-scale' },
+    H('div', { class: 'ds-text' },
+      H('p', { class: 'ds-title' }, H('b', {}, `${rootName} ${MODES[modePick][0]}`), `: ${MODES[modePick][1]}`, isKey ? ` (the key’s own, ${keyName})` : '', info('keyNeck')),
+      table,
+      H('p', { class: 'psub' }, 'The modes: the same seven notes with home on another one. Pick one to move home:'),
+      chips),
+    H('div', { class: 'ds-neck' },
+      H('p', { class: 'psub' }, 'Pick one of the key’s five box shapes: its notes are named, the rest dimmed; home is red.'),
+      svg)));
+}
