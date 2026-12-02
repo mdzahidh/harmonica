@@ -1,0 +1,24 @@
+---
+title: The five boxes (CAGED)
+summary: Five overlapping places on the neck where the key's scale lies under the hand, numbered from the E shape.
+group: On the guitar
+see: keyNeck, voicings
+---
+
+The key's notes repeat every 12 frets. Guitarists learn them a box at a time: five overlapping places where the scale lies under the hand. Each is named after the open-chord shape that the key's tonic chord takes there: C, A, G, E or D (CAGED).
+
+**Numbering:** from the E shape, the one with its root on the 6th string, in CAGED order:
+
+- E shape (1)
+- D shape (2)
+- C shape (3)
+- A shape (4)
+- G shape (5)
+
+Most guitar methods use this numbering. The numbers are the same in every key; the key decides where each box sits. In C major: the C shape at frets 0–3, A shape 2–6, G shape 4–8, E shape 7–10, D shape 9–13.
+
+**Minor keys** name and number the boxes by their minor chord's shapes, which makes the numbers equal the minor pentatonic box numbers. In A minor, box 1 is the Am E shape at frets 5–8.
+
+**Written with the word:** a shape is always "the E shape", never a bare E, so it is not read as the note E or the E chord.
+
+**Details:** each box holds an unbroken run of the scale from the low string to the high one. The A shape needs a one-fret stretch for that. A box that would start behind the nut becomes the open position, frets 0–4.

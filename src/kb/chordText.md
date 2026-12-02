@@ -1,0 +1,29 @@
+---
+title: Writing a chord
+summary: Type a chord symbol, or its notes: the map draws it, and the neck under the map shows its shapes and triads in the key.
+group: Chord names
+---
+
+The root first: a letter A–G, then # for sharp or b for flat (F#, Bb; ## and bb for doubles). Then the chord, as on a lead sheet:
+
+- C major · Cm (Cmin, C-) minor · C5 power chord (root and 5th)
+- C7 · Cmaj7 (CM7, CΔ) · Cm7 · CmM7 (Cm(maj7)) · C6 · Cm6 · C6/9
+- Cdim (C°, Co) · Cdim7 (C°7) · Cm7b5 (Cø) · Caug (C+) · C+7
+- Csus4 (Csus) · Csus2 · C7sus4
+- C9 · Cmaj9 · Cm9 · C11 · C13: the 7th and the lower extensions come with them (C13 leaves out the 11, Cm13 keeps it)
+- After it, in any order: b5 #5 b9 #9 #11 b13 to alter, add9 add11 add13 to add, no3 no5 to leave out. Brackets and commas are optional: C7(b9, #11) is C7b9#11.
+- A bass note after a slash: C/E, Am7/G. One that is not in the chord is added to it.
+
+Or list the notes from the bottom, separated by spaces or commas: C E G Bb. If they spell a chord in any inversion it is named (E G C is C/E); otherwise the first note is the root.
+
+## The math
+
+Each tone is placed by its interval from the root as spelled: its letter steps and frets pick one just ratio 3ᵃ·5ᵇ, the lattice step (a, b).
+
+- m2 (♭9) 16/15 (−1, −1) · M2 (9) 9/8 (2, 0) · A2 (♯9) 75/64 (1, 2)
+- m3 6/5 (1, −1) · M3 5/4 (0, 1) · P4 (11) 4/3 (−1, 0) · A4 (♯11) 45/32 (2, 1)
+- d5 36/25 (2, −2), two minor 3rds · P5 3/2 (1, 0) · A5 25/16 (0, 2)
+- m6 (♭13) 8/5 (0, −1) · M6 (13) 5/3 (−1, 1)
+- d7 216/125 (3, −3), three minor 3rds · m7 9/5 (2, −1) · M7 15/8 (1, 1)
+
+So the spelling matters: over C, G♯ (the ♯5, 25/16) and A♭ (the ♭13, 8/5) are the same fret but different places on the map, a diesis (128/125, 41¢) apart.

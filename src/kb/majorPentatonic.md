@@ -1,0 +1,11 @@
+---
+title: The major pentatonic
+summary: The other five-note scale: the chord’s 3rd and 6th, no ♭7.
+group: The blues
+---
+
+A B C♯ E F♯ in A. It has the 3rd of A7 that the minor pentatonic lacks, and sounds sweet rather than blue: country, gospel, the Allman Brothers. Blues players borrow it over the I chord, mostly one note at a time: the 3 (C♯), the 6 (F♯) and the 2 (B), often through a bend or a slide from a minor-pentatonic note. Over the IV its C♯ clashes with the chord’s C, so they switch back to the minor. The same shape played three frets lower is the F♯ minor pentatonic.
+
+## The math
+
+By fifths: A E B F♯ C♯, a chain of four 5ths from the root up. On the map it is the 5ths of the three chords (A E B) and the 3rds of the IV and I (F♯ C♯). Against the minor pentatonic (C G D A E by fifths) it shares only A and E; together they make eight notes, and with the ♭5 the 9-note composite blues scale.

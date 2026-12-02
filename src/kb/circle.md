@@ -1,0 +1,11 @@
+---
+title: Circle of 5ths
+summary: The map folded into the circle of fifths: the top three rows become one line, the line closes into a circle, and the rows above and below grow out of it as two more rings, with the chords between them.
+group: The map
+---
+
+Each step clockwise on the middle ring is a fifth up (C → G → D …), one more sharp in the key signature. A key’s seven notes are seven neighbors on it, and its two ends (F and B in C) sit straight across from each other: the key’s tritone. Outside the circle are the major thirds, so the triangles there are the chords the map shows above its fifths row: a key’s six chords sit together at the top (outlined, with numerals), majors leaning on the fifths ring, minors between two thirds. Inside are the minor thirds and the parallel minor’s chords (in C: Cm, Fm, A♭, E♭ …). Crossing the fifths ring flips a chord between major and minor (G ↔ Gm). The key’s diminished chord (vii°, B D F) is the straight red fence on the right.
+
+## The math
+
+A note at lattice point (a, b) = 3ᵃ·5ᵇ is a + 4b steps along the line of fifths: a major third up is four fifths up, less octaves, in 12-TET (81/64 vs 5/4, the syntonic comma 81/80, 22¢). So the rows line up and notes a comma apart land on one spot. Twelve fifths come back to the start less the Pythagorean comma (3¹²/2¹⁹, 23.5¢): that closes the line into a circle, and A♯ meets B♭. For the three rings, rows +1, 0 and −1 each wrap once, a point on spoke a + b/2 (where it sits across the flat map), radii R_out = 1.6 R and R_in from 1/R_out + 1/R_in = 2·cos 15° / R, which makes every ↘↘ chain (a diminished triad, its ends a tritone) a straight line, as on the map.

@@ -1,0 +1,11 @@
+---
+title: Color code
+summary: Paints each chord by its quality, or by its distance from home.
+group: The map
+---
+
+Major/minor tells the two triangles apart: major chords (▲) light red, minor chords (▼) light blue. Tonal and voice-leading paint by distance: dark blue is close to home and bright yellow is far. Color by tonal distance to see what is close to the ear, or by voice-leading distance to see what is close under the fingers. The dots then show the other distance, so both are always visible.
+
+## The math
+
+Parula color map. By tonal distance: TD₁₂ on [0, 12], with bands at 5.5 and 7.5 (near, far, remote); dots show VL in frets, none while smooth (≤ 2). By voice-leading distance: VL on [0, 6]; dots show the TD band.

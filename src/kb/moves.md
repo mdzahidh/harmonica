@@ -1,0 +1,11 @@
+---
+title: One-step moves: P, R and L
+summary: Flip the triangle over one of its edges: two notes stay, one moves.
+group: Moving between chords
+---
+
+These are the smoothest changes between major and minor chords: two fingers stay and one moves a fret or two. P (parallel) keeps the root and swaps major and minor: C ↔ Cm. R (relative) goes to the relative minor or major: C ↔ Am. L (leading-tone exchange) moves the root of a major chord down a half step: C ↔ Em.
+
+## The math
+
+These are the neo-Riemannian transformations (after Hugo Riemann; developed by Richard Cohn). Each reflects the triangle across one edge, so each is its own inverse. P keeps the perfect fifth; R keeps the major third the two chords share (C–E in C and Am); L keeps the minor third they share (E–G in C and Em).
