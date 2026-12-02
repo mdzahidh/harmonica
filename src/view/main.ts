@@ -12,9 +12,10 @@ import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { onBox } from './neck';
-import { renderChordCard, renderTypedPanel } from './chordShapes';
+import { chordInBox, renderChordCard, renderTypedPanel } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
-import { renderKeyBasics, renderScale } from './keyBasics';
+import { renderKeyBasics, renderScale, showOnNeck } from './keyBasics';
+import { FW } from './neck';
 import type { Quality } from './transitions';
 import { renderBlues } from './bluesPanel';
 import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
@@ -137,26 +138,31 @@ function foldBar(k: Fold, cls: string) {
 }
 const dockBar = foldBar('dockOpen', 'dock-bar');
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
-const dock = H('section', { class: 'dock', 'aria-label': 'The scale on the neck' }, dockBar.el, dockBody);
+const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockBar.el, dockBody);
 
 // the chord's shapes in the key's boxes: the right column's lower part, under the panel; each scrolls by itself
 const chordBar = foldBar('chordOpen', 'chord-bar');
 const chordBody = H('div', { class: 'chord-body' }, cardBox);
-const chordPane = H('section', { class: 'chord-pane', 'aria-label': 'Chord shapes' }, chordBar.el, chordBody);
+const chordPane = H('section', { class: 'chord-pane', 'aria-label': 'Triads' }, chordBar.el, chordBody);
 const rightCol = H('div', { class: 'rightcol' }, panel, chordPane);
 
 function dockChrome() {
   const blues = settings.mode === 'blues';
   dock.hidden = blues; chordPane.hidden = blues;
   dock.classList.toggle('folded', !settings.dockOpen); dockBody.hidden = !settings.dockOpen;
-  dockBar.set('The scale on the neck', settings.dockOpen);
+  dockBar.set(`On the neck · ${keyName()}`, settings.dockOpen);
   chordPane.classList.toggle('folded', !settings.chordOpen); chordBody.hidden = !settings.chordOpen;
-  chordBar.set(cardChord ? `Chord shapes · ${cardChord.name}` : 'Chord shapes', settings.chordOpen);
+  chordBar.set(cardChord ? `Triads · ${cardChord.name}` : 'Triads', settings.chordOpen);
 }
-const drawScale = () => renderScale(scaleBox, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' });
+// the neck under the map: the key's scale in the picked box, or the chord on display in it
+const drawScale = () => {
+  const c = cardChord, key = { tonic: NAMES[home[0]], kind: home[1] };
+  renderScale(scaleBox, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' },
+    c ? { name: c.name, draw: redraw => chordInBox(c, key, keyName(), FW, redraw) } : null);
+};
 const drawBasics = () => renderKeyBasics(side, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' });
 // the key's box, picked under the map or in the chord shapes: both redraw
-onBox(() => { if (settings.mode !== 'key') return; drawScale(); showCard(cardChord); });
+onBox(() => { if (settings.mode !== 'key') return; showCard(cardChord); });
 const homePick = H('span', { class: 'k' }, 'Home');
 const stage = H('div', { class: 'stage three' }, leftCol,
   H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, zoomBar, lineSlot), legend),
@@ -459,7 +465,9 @@ const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord 
 const baseChord = (): TypedChord | string | null => typed ?? (selected ? triadOf(selected).names[0] + triadOf(selected).kind : null);
 let cardChord: TypedChord | null = null;
 function showCard(c: TypedChord | string | null) {
-  const chord = cardChord = typeof c === 'string' ? readName(c) : c;
+  const chord = typeof c === 'string' ? readName(c) : c;
+  if (chord && chord.name !== cardChord?.name) showOnNeck('chord');     // a new chord: the neck shows it
+  cardChord = chord;
   renderChordCard(cardBox, chord, { tonic: NAMES[home[0]], kind: home[1] }, keyName(), {
     chord: s => {   // a triad over the root, picked in the window: the one chord on the map; off, the selection's own
       panel.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -469,6 +477,7 @@ function showCard(c: TypedChord | string | null) {
     },
   });
   syncShowing();
+  if (settings.mode === 'key') drawScale();
   dockChrome();
 }
 function syncShowing() {

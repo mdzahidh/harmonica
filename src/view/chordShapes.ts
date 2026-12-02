@@ -1,9 +1,8 @@
-// The chord panel (the dock's Chord shapes tab, under the map): it follows whatever chord is shown (picked on the
-// map, typed in the toolbar, a chord row in the note panel, a move in the chord panel). It is built around the
-// key's five boxes (CAGED): pick one and the neck shows the chord as played there (its fullest shape in the box),
-// and the triads on the neck outside it fade. Advanced adds the chord scale in the key (avoid notes marked), the
-// box's other shapes with how far the hand moves from the last chord, and the key's triads over the root. The theory is in chordScale.ts and voicings.ts; this file
-// only draws.
+// The chord's triads (under the right panel): it follows whatever chord is shown (picked on the map, typed in the
+// toolbar, a chord row in the note panel, a move in the panel). The chord's triads in close position on each
+// string set, those outside the key's picked box faded. Advanced adds the chord scale in the key (avoid notes
+// marked) and the key's triads over the root. The chord in the picked box itself is drawn on the neck under the
+// map (chordInBox), beside the scale. The theory is in chordScale.ts and voicings.ts; this file only draws.
 // Also the panel for a chord typed in the toolbar.
 import { mod, type Pt } from '../core/cd';
 import { chordScale, triadsOver, type OverTriad } from './chordScale';
@@ -124,35 +123,9 @@ export function renderChordCard(box: HTMLElement, c: TypedChord | null, key: Key
       ...(avoids.length ? [H('p', { class: 'avoid-note' }, warnIcon(), H('span', {}, avoids.map(n => `${n.label} (${pretty(n.name)}) is an avoid note: ${n.avoid}`).join('; ') + '.'), info('avoidNote'))] : [])));
   }
 
-  // ---- the key's five boxes, and the chord played in the one picked: its fullest shape there, drawn on the neck
-  // (advanced: the box's other shapes to switch to, and how far the hand moves from the last chord)
   const nameOf = (midi: number) => c.notes.find(n => pcOf(n) === mod(midi, 12)) ?? '';
   const labelOf = (midi: number) => { const n = nameOf(midi); return c.formula[c.notes.indexOf(n)] ?? ''; };
-  const p = parts(c), bxs = boxes(pcOf(key.tonic), !!key.kind), bx = bxs[boxIndex()];
-  // fullest first (most strings), then the fewest fingers
-  const inside = boxVoicings(p.pcs, p.bass, p.optional, bx).sort((x, y) => y.midi.length - x.midi.length || x.fingers - y.fingers);
-  const sel = `${c.name}|${bx.lo}`;
-  if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; }
-  const onNeck = inside[Math.min(shapePick, inside.length - 1)] ?? null;
-  const prevVs = adv && previous ? boxVoicings(previous.pcs, previous.bass, [], bx) : [];
-  const moves = (v: Voicing) => (prevVs.length ? Math.min(...prevVs.map(u => handMove(u, v))) : null);
-  const kind = (v: Voicing) => v.barre !== null ? `barre at fret ${v.barre}` : v.frets.some(f => f === 0) ? 'open' : `fret ${v.pos}`;
-  const caption = onNeck
-    ? H('p', { class: 'cc-shape' }, H('b', {}, c.name), ' ', H('span', { class: 'fs' }, fretString(onNeck)), ` · ${kind(onNeck)}`,
-      ...(moves(onNeck) !== null ? [H('span', { class: 'mv' }, ` · moves ${fmt(moves(onNeck)!)} from ${previous!.name}`)] : []))
-    : H('p', { class: 'cc-note' }, `No ${c.name} shape with ${pretty(c.bass ?? c.root)} in the bass fits this box; try the next one.`);
-  const others = adv && inside.length > 1 ? [H('div', { class: 'alts', role: 'group', 'aria-label': 'Other shapes in this box' },
-    H('span', { class: 'cc-note' }, 'Also here:'), ...inside.map((v, i) => {
-      const d = moves(v);
-      const btn = H('button', { type: 'button', class: 'alt fs', 'aria-pressed': String(v === onNeck),
-        title: `${fretString(v)}: the bass on the ${STRING_ORD[v.frets.findIndex(x => x !== null)]} string` + (d !== null ? `; the hand moves ${fmt(d)} half steps from ${previous!.name}` : '') }, fretString(v));
-      btn.addEventListener('click', () => { shapePick = i; redraw(); });
-      return btn;
-    }))] : [];
-  body.append(H('section', { class: 'cc-sec' },
-    H('h4', {}, `Boxes of ${keyName}`),
-    boxNeck(bx, bxs, keyName, !!key.kind, sc.notes.map(n => pcOf(n.name)), onNeck, labelOf, r),
-    caption, ...others));
+  const p = parts(c), bx = boxes(pcOf(key.tonic), !!key.kind)[boxIndex()];
 
   // ---- the chord's triads on the neck: each in close position on every string set, all inversions
   const over = triadsOver(c, sc);
@@ -201,6 +174,38 @@ export function renderChordCard(box: HTMLElement, c: TypedChord | null, key: Key
 }
 
 let neckFor = '', neckPick = 0, shapeFor = '', shapePick = 0;
+
+/** the chord in the key's picked box, for the neck under the map: its fullest shape there (one note per string),
+ *  with the key's other notes in the box as small rings; under it the shape's frets and the box's other shapes
+ *  (Advanced: how far the hand moves from the last chord) */
+export function chordInBox(c: TypedChord, key: Key, keyName: string, fw: number, redraw: () => void): Node[] {
+  const adv = mode === 'advanced', r = pcOf(c.root);
+  const nameOf = (midi: number) => c.notes.find(n => pcOf(n) === mod(midi, 12)) ?? '';
+  const labelOf = (midi: number) => { const n = nameOf(midi); return c.formula[c.notes.indexOf(n)] ?? ''; };
+  const p = parts(c), bxs = boxes(pcOf(key.tonic), !!key.kind), bx = bxs[boxIndex()];
+  // fullest first (most strings), then the fewest fingers
+  const inside = boxVoicings(p.pcs, p.bass, p.optional, bx).sort((x, y) => y.midi.length - x.midi.length || x.fingers - y.fingers);
+  const sel = `${c.name}|${bx.lo}`;
+  if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; }
+  const onNeck = inside[Math.min(shapePick, inside.length - 1)] ?? null;
+  const prevVs = adv && previous && previous.name !== c.name ? boxVoicings(previous.pcs, previous.bass, [], bx) : [];
+  const moves = (v: Voicing) => (prevVs.length ? Math.min(...prevVs.map(u => handMove(u, v))) : null);
+  const kind = (v: Voicing) => v.barre !== null ? `barre at fret ${v.barre}` : v.frets.some(f => f === 0) ? 'open' : `fret ${v.pos}`;
+  const caption = onNeck
+    ? H('p', { class: 'cc-shape' }, H('b', {}, c.name), ' ', H('span', { class: 'fs' }, fretString(onNeck)), ` · ${kind(onNeck)}`,
+      ...(moves(onNeck) !== null ? [H('span', { class: 'mv' }, ` · moves ${fmt(moves(onNeck)!)} from ${previous!.name}`)] : []))
+    : H('p', { class: 'cc-note' }, `No ${c.name} shape with ${pretty(c.bass ?? c.root)} in the bass fits this box; try the next one.`);
+  const others = inside.length > 1 ? [H('div', { class: 'alts', role: 'group', 'aria-label': 'Other shapes in this box' },
+    H('span', { class: 'cc-note' }, 'Also here:'), ...inside.map((v, i) => {
+      const d = moves(v);
+      const btn = H('button', { type: 'button', class: 'alt fs', 'aria-pressed': String(v === onNeck),
+        title: `${fretString(v)}: the bass on the ${STRING_ORD[v.frets.findIndex(x => x !== null)]} string` + (d !== null ? `; the hand moves ${fmt(d)} half steps from ${previous!.name}` : '') }, fretString(v));
+      btn.addEventListener('click', () => { shapePick = i; redraw(); });
+      return btn;
+    }))] : [];
+  const scalePcs = chordScale(c, key).notes.map(n => pcOf(n.name));
+  return [boxNeck(bx, bxs, keyName, !!key.kind, scalePcs, onNeck, labelOf, r, fw), caption, ...others];
+}
 const fmt = (d: number) => (d % 1 ? d.toFixed(1) : String(d));
 const ORD = ['root position', '1st inversion', '2nd inversion'];
 
@@ -249,8 +254,8 @@ export function renderTypedPanel(box: HTMLElement, c: TypedChord, ev: { close():
 const STRING_ORD = ['low E', 'A', 'D', 'G', 'B', 'high E'];
 /** the chord in the picked box on the neck strip: one shape (one note per string, muted strings x, open ones as
  *  rings at the nut, a barre as a bar), and the key's other notes in the box as small rings */
-function boxNeck(bx: Box, all: Box[], keyName: string, minor: boolean, scalePcs: number[], v: Voicing | null, labelOf: (midi: number) => string, rootPc: number) {
-  const { svg, x, y } = neckFrame(bx, all, keyName, minor, `The ${bx.shape} box, frets ${bx.lo}–${bx.hi}` + (v ? `, with ${fretString(v)}` : ''), FW);
+function boxNeck(bx: Box, all: Box[], keyName: string, minor: boolean, scalePcs: number[], v: Voicing | null, labelOf: (midi: number) => string, rootPc: number, fw: number) {
+  const { svg, x, y } = neckFrame(bx, all, keyName, minor, `The ${bx.shape} box, frets ${bx.lo}–${bx.hi}` + (v ? `, with ${fretString(v)}` : ''), fw);
   for (let s = 0; s < 6; s++) for (let f = bx.lo; f <= bx.hi; f++) {
     if (v && v.frets[s] === f) continue;
     if (v && v.barre === f && s >= v.frets.findIndex(q => q === v.barre)) continue;      // under the barre

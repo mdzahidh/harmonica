@@ -598,3 +598,6 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
   .stage.three > .dock { order: 1; }
   .stage.three > .rightcol { order: 2; }
 }
+.ds-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.ds-head .seg { display: inline-flex; }
+.ds-head .psub { margin: 0; }
