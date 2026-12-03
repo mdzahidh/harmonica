@@ -2,6 +2,7 @@
 // and the minor pentatonic as those fundamentals plus their 7th harmonics. Home is the blues' minor key,
 // whose map is its relative major's.
 import { info } from './info';
+import { term } from './kb';
 import { INTERVALS, blues, fitOver, intervalNote, pcOf, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
 import { H, S } from './svg';
 import { fret, xy } from '../core/cd';
@@ -19,7 +20,7 @@ export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState,
   const b = blues(st.root), [I, IV, V] = b.chords;
   box.replaceChildren(
     H('div', { class: 'phead' }, H('h2', {}, `Blues in ${st.root}`, H('span', { class: 'sub' }, b.chords.map(x => x.name).join(' · ')))),
-    H('p', { class: 'pkey' }, `Home is ${st.root} minor: the notes and chords of ${st.relMajor} major, so it is the same map with the star on ${st.root}.`));
+    H('p', { class: 'pkey ex' }, `Home is ${st.root} minor: the notes and chords of ${st.relMajor} major, so it is the same map with the star on ${st.root}.`));
 
   // with the lead layer on, its section leads: it is what the map is showing
   if (st.lead) box.append(leadSection(st.root, b.chords[st.chord ?? 0], b));
@@ -31,11 +32,11 @@ export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState,
   const node = (c: BluesChord, role: string) => H('div', { class: 'fn' }, H('b', {}, c.root), H('small', {}, c.numeral.replace('7', '')), H('span', {}, role));
   const arrow = () => H('div', { class: 'farrow' }, H('small', {}, '×3'), arrowSvg());
   side.append(sec('Three fundamentals', 'fundamentals',
-    H('p', {}, 'The blues is built on three notes, each the 3rd harmonic of the one before (×3: an octave and a fifth up):'),
+    H('p', { class: 'ex' }, 'The blues is built on three notes, each the ', term('harmonics', '3rd harmonic'), ' of the one before (×3: an octave and a fifth up):'),
     H('div', { class: 'fund' }, node(IV, `the parent: ${I.root} is its 3rd harmonic`), arrow(), node(I, 'home'), arrow(), node(V, `${I.root}’s 3rd harmonic`))));
 
   side.append(sec('Their 7th chords', 'harmonic7',
-    H('p', {}, 'Each fundamental with its harmonics 5, 3 and 7: a dominant 7th.'),
+    H('p', { class: 'ex' }, 'Each fundamental with its harmonics 5, 3 and 7: a dominant 7th.'),
     miniMap(st.root, st.chord === null ? null : b.chords[st.chord]),
     H('table', { class: 'harm' },
       H('thead', {}, H('tr', {}, H('th', {}, ''), ...['1', '3 (h5)', '5 (h3)', '♭7 (h7)'].map(h => H('th', {}, h)))),
@@ -43,13 +44,13 @@ export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState,
         ...order.map(c => H('tr', { class: st.chord !== null && b.chords[st.chord] === c ? 'cur' : '' },
           H('td', {}, H('b', {}, c.name), ' ', H('small', {}, c.numeral)), ...c.tones.map((t, i) => H('td', { class: i === 3 ? 'h7' : '' }, t)))),
         H('tr', { class: 'cents' }, H('td', {}, 'vs the fret'), ...CENTS.map((c, i) => H('td', { class: i === 3 ? 'h7' : '' }, cents(c)))))),
-    H('p', { class: 'psub' }, 'The dotted line is the map’s minor 3rd, as everywhere: it reaches the grid’s ♭7, 9/5. The true ♭7, the 7th harmonic 7/4, has no grid point and sits 31¢ under the fret, the widest gap of any chord tone ', info('harmonic7'))));
+    H('p', { class: 'psub ex' }, 'The dotted line is the map’s minor 3rd, as everywhere: it reaches the grid’s ♭7, 9/5. The true ♭7, the 7th harmonic 7/4, has no grid point and sits 31¢ under the fret, the widest gap of any chord tone ', info('harmonic7'))));
 
   const pent = ['1', '♭3', '4', '5', '♭7'] as const;
   side.append(sec(`The ${st.root} minor pentatonic`, 'pentatonic',
     miniMap(st.root, st.chord === null ? null : b.chords[st.chord], 'minor'),
     H('p', {}, H('b', {}, pent.map(d => b.note(d).name).join(' ')), ` (ringed blue): the three roots and their three ♭7s. It holds the 5ths of ${I.name} and ${IV.name}, which are roots too.`),
-    H('p', { class: 'psub' }, `It has none of the 3rds, ${order.map(c => c.tones[1]).join(' ')}, nor ${V.name}’s 5th, ${V.tones[2]}. The missing 3rds are why the blues bends.`)));
+    H('p', { class: 'psub ex' }, `It has none of the 3rds, ${order.map(c => c.tones[1]).join(' ')}, nor ${V.name}’s 5th, ${V.tones[2]}. The missing 3rds are why the blues bends.`)));
 
   // the major pentatonic: the 3rds the minor lacks (two of them), none of its ♭7s; borrowed over the I
   const n = (k: number) => intervalNote(st.root, k), maj = [0, 2, 4, 7, 9].map(n);
@@ -61,7 +62,7 @@ export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState,
       H('li', {}, H('b', {}, `3 (${n(4)})`), ` ${I.name}’s own 3rd, reached by the ♭3 → 3 hammer-on, slide or curl, or played outright (Chuck Berry’s double stops).`),
       H('li', {}, H('b', {}, `6 (${n(9)})`), ' the sweet note, and the 6 → ♭7 bend toward the 7th harmonic (B.B. King).'),
       H('li', {}, H('b', {}, `2 (${n(2)})`), ` the 9th; B.B. King’s box bends it a whole step to the 3 (${n(2)} → ${n(4)}).`)),
-    H('p', { class: 'psub' }, `Over ${IV.name} its ${n(4)} clashes, a half step over the chord’s ♭7, so players switch back to the minor; its ${n(9)} is ${IV.name}’s 3rd.`)));
+    H('p', { class: 'psub ex' }, `Over ${IV.name} its ${n(4)} clashes, a half step over the chord’s ♭7, so players switch back to the minor; its ${n(9)} is ${IV.name}’s 3rd.`)));
 
   // the 12-bar form: click a bar to pick out its chord
   const grid = H('div', { class: 'bars' }, ...b.form.map((x, i) => {

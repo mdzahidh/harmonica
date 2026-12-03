@@ -3,7 +3,7 @@ export interface Article { id: string; title: string; summary: string; group: st
 
 const FILES = import.meta.glob('../kb/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 /** the groups, in the order the index lists them */
-export const GROUPS = ['The map', 'Moving between chords', 'How a key is built', 'Scales and modes', 'On the guitar', 'Chord names', 'The blues'];
+export const GROUPS = ['The map', 'Moving between chords', 'How a key is built', 'Scales and modes', 'On the guitar', 'Chord names', 'The blues', 'Terms'];
 
 /** a Markdown file with a front matter of `key: value` lines between `---` */
 export function parseArticle(id: string, text: string): Article {

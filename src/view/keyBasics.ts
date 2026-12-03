@@ -6,6 +6,7 @@
 // star on vi. Drawn in the map's locked geometry, (a, b) = 3ᵃ·5ᵇ, spelled from the home's relative major.
 import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
+import { term } from './kb';
 import { H, S } from './svg';
 import { spellUp } from './theory';
 
@@ -103,14 +104,14 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   const nm = (p: Pt) => spellUp(T, ...STEP[fret(p)]);
   const [F, C, G] = [[-1, 0], [0, 0], [1, 0]].map(p => nm(p as Pt));
   side.replaceChildren(H('div', { class: 'phead' }, H('h2', {}, 'Key basics')),
-    H('p', { class: 'pkey' }, home.minor ? `${home.name} minor uses the notes of ${T} major; the steps below build those, then move home to ${home.name}.`
+    H('p', { class: 'pkey ex' }, home.minor ? `${home.name} minor uses the notes of ${T} major; the steps below build those, then move home to ${home.name}.`
       : `How the ${T} major scale grows out of three notes, in steps.`));
 
   // 1. three fundamentals, each the 3rd harmonic of the one before
   const node = (n: string, num: string, role: string) => H('div', { class: 'fn' }, H('b', {}, n), H('small', {}, num), H('span', {}, role));
   const arrow = () => H('div', { class: 'farrow' }, H('small', {}, '×3'), arrowSvg());
   side.append(sec('1 · Three fundamentals', 'keyFundamentals',
-    H('p', {}, 'A major key rests on three notes, a stack of 5ths: each the 3rd harmonic of the one before (×3: an octave and a fifth up):'),
+    H('p', { class: 'ex' }, 'A major key rests on three notes, a stack of 5ths: each the ', term('harmonics', '3rd harmonic'), ' of the one before (×3: an octave and a fifth up):'),
     H('div', { class: 'fund' }, node(F, 'IV', `the parent: ${C} is its 3rd harmonic`), arrow(), node(C, 'I', 'home'), arrow(), node(G, 'V', `${C}’s 3rd harmonic`)),
     miniLattice(T, { notes: [[-1, 0], [0, 0], [1, 0]], fresh: [[-1, 0], [0, 0], [1, 0]], home: home.minor ? undefined : [0, 0] })));
 
@@ -119,8 +120,8 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   const rows: [string, string, Pt][] = [['IV', F, [-1, 0]], ['I', C, [0, 0]], ['V', G, [1, 0]]];
   const c5 = cents(5, 4) - 400, c3 = cents(3, 2) - 700;
   side.append(sec('2 · The scale', 'keyTriads',
-    H('p', {}, 'On each fundamental, a stack of 3rds: its 5th harmonic (the major 3rd, ×5) and its 3rd harmonic (the 5th). Harmonics 4 : 5 : 6, which is effectively harmonics 1, 5, 3 (4 is 1 two octaves up, 6 is 3 an octave up): a major triad.'),
-    H('p', { class: 'twist' }, H('b', {}, 'Brain twister: the numbers swap. '),
+    H('p', { class: 'ex' }, 'On each fundamental, a stack of 3rds: its ', term('harmonics', '5th harmonic'), ' (the major 3rd, ×5) and its 3rd harmonic (the 5th). Harmonics 4 : 5 : 6, which is effectively harmonics 1, 5, 3 (4 is 1 two octaves up, 6 is 3 an octave up): a major triad.'),
+    H('p', { class: 'twist ex' }, H('b', {}, 'Brain twister: the numbers swap. '),
       'Harmonic 3 (×3) is the scale’s 5th, and harmonic 5 (×5) is its major 3rd. A harmonic counts multiples of the frequency; a degree counts steps up the scale.'),
     miniLattice(T, { notes: [...NOTES.map(n => n.at)], fresh: [[2, 0], [-1, 1], [0, 1], [1, 1]], up: [[-1, 0], [0, 0], [1, 0]], home: home.minor ? undefined : [0, 0] }),
     H('table', { class: 'harm' },
@@ -128,32 +129,32 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
       H('tbody', {},
         ...rows.map(([num, root, r]) => H('tr', {}, H('td', {}, H('b', {}, root), ' ', H('small', {}, num)), ...tri(r).map(t => H('td', {}, t)))),
         H('tr', { class: 'cents' }, H('td', {}, 'vs the fret'), ...[0, c5, c3].map(c => H('td', {}, signed(c)))))),
-    H('p', { class: 'psub' }, `The new notes: ${nm([2, 0])}, ${G}’s 5th, and the three major 3rds ${[[-1, 1], [0, 1], [1, 1]].map(p => nm(p as Pt)).join(' ')}, a row above. Every major 3rd sits 14¢ under its fret.`),
+    H('p', { class: 'psub ex' }, `The new notes: ${nm([2, 0])}, ${G}’s 5th, and the three major 3rds ${[[-1, 1], [0, 1], [1, 1]].map(p => nm(p as Pt)).join(' ')}, a row above. Every major 3rd sits 14¢ under its fret.`),
     H('p', {}, H('b', {}, 'These 7 notes form the scale.'))));
 
   // 3. the seven notes, in just intonation, against the frets
   side.append(sec('3 · The seven notes', 'keyScale',
     H('p', {}, H('b', {}, NOTES.map(n => nm(n.at)).sort((a, b) => order(T, a) - order(T, b)).join(' ')),
-      ': three fundamentals, their 5ths and their 3rds, put in order. Above the line, the step to the next note; below, each note against its fret.'),
+      H('span', { class: 'ex' }, ': three fundamentals, their 5ths and their 3rds, put in order. Above the line, the step to the next note; below, each note against its fret.')),
     scaleLine(T),
-    H('p', { class: 'psub' }, 'Three sizes of step: the major whole tone 9/8 (204¢), the minor whole tone 10/9 (182¢), and the half step 16/15 (112¢, amber), twice. 12-TET makes every whole tone 200¢ and every half step 100¢.')));
+    H('p', { class: 'psub ex' }, 'Three sizes of step: the major whole tone 9/8 (204¢), the minor whole tone 10/9 (182¢), and the half step 16/15 (112¢, amber), twice. ', term('tuning', '12-TET'), ' makes every whole tone 200¢ and every half step 100¢.')));
 
   // 4. the minor chords between, the comma, the tritone
   const Dlow = nm(D_LOW);
   side.append(sec('4 · The chords between', 'keyChords',
-    H('p', {}, `Between the three major triads, two minor ones (▼) share their edges: ${nm([-1, 1])}m (vi) and ${nm([0, 1])}m (iii).`),
+    H('p', { class: 'ex' }, `Between the three major triads, two minor ones (▼) share their edges: ${nm([-1, 1])}m (vi) and ${nm([0, 1])}m (iii).`),
     miniLattice(T, { notes: [...NOTES.map(n => n.at), D_LOW, F_HIGH], up: [[-1, 0], [0, 0], [1, 0]], dn: [[-1, 0], [0, 0], [-2, 0]], fresh: [D_LOW, F_HIGH],
       home: home.minor ? [-1, 1] : [0, 0], dim: { at: [[1, 1], [2, 0], F_HIGH], label: `${nm([1, 1])}° (vii°)` } }),
-    H('p', {}, `ii, ${Dlow}m, needs its ${Dlow} a major 3rd under ${nm([-1, 1])}: 10/9, a comma (81/80, 22¢) under ${G}’s 5th, 9/8. The map draws ${Dlow} twice, one for V and one for ii; on a fretboard they are the same fret.`),
-    H('p', { class: 'psub' }, `${nm([1, 1])}–${nm([2, 0])}–${F}, two minor 3rds (the bold dotted line), is vii°, ${nm([1, 1])}°: its ends ${nm([1, 1])}–${F} are the scale’s one tritone, the pull inside V7 (the red band on the map, with Scale boundary on). Reached by minor 3rds, its ${F} sits a comma above IV’s (27/20 against 4/3), so the map draws ${F} twice too.`)));
+    H('p', { class: 'ex' }, `ii, ${Dlow}m, needs its ${Dlow} a major 3rd under ${nm([-1, 1])}: 10/9, a `, term('comma', 'comma'), ` (81/80, 22¢) under ${G}’s 5th, 9/8. The map draws ${Dlow} twice, one for V and one for ii; on a fretboard they are the same fret.`),
+    H('p', { class: 'psub ex' }, `${nm([1, 1])}–${nm([2, 0])}–${F}, two minor 3rds (the bold dotted line), is vii°, ${nm([1, 1])}°: its ends ${nm([1, 1])}–${F} are the scale’s one `, term('tritone', 'tritone'), `, the pull inside V7 (the red band on the map, with Scale boundary on). Reached by minor 3rds, its ${F} sits a comma above IV’s (27/20 against 4/3), so the map draws ${F} twice too.`)));
 
   // (the scale on the neck, in the key's boxes, and its modes: the dock under the map, renderScale)
 
   // 5. a minor home: the same notes, home on vi
   const A = nm([-1, 1]);
   side.append(sec(`5 · ${home.minor ? `Home on ${A}` : `The relative minor, ${A}m`}`, 'keyRelative',
-    H('p', {}, `The same seven notes with home on ${A}, the root of vi, make ${A} minor (natural minor): ${[A, ...['7', '1', '2', '3', '4', '5'].map(d => nm(NOTES.find(n => n.deg === d)!.at))].join(' ')}. Its i, iv and v are the three minor triads ${A}m, ${Dlow}m and ${nm([0, 1])}m; its III, VI and VII the three major ones.`),
-    H('p', { class: 'psub' }, `Its 7th, ${G}, is a whole step under home and does not pull there; raised to ${spellUp(A, 6, 11)} it becomes a leading tone, which is why minor keys borrow V (${nm([0, 1])}) and V7.`)));
+    H('p', { class: 'ex' }, `The same seven notes with home on ${A}, the root of vi, make ${A} minor (natural minor): ${[A, ...['7', '1', '2', '3', '4', '5'].map(d => nm(NOTES.find(n => n.deg === d)!.at))].join(' ')}. Its i, iv and v are the three minor triads ${A}m, ${Dlow}m and ${nm([0, 1])}m; its III, VI and VII the three major ones.`),
+    H('p', { class: 'psub ex' }, `Its 7th, ${G}, is a whole step under home and does not pull there; raised to ${spellUp(A, 6, 11)} it becomes a leading tone, which is why minor keys borrow V (${nm([0, 1])}) and V7.`)));
 }
 /** a note's place in the scale from the tonic, for sorting */
 const order = (T: string, n: string) => ('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(T[0]) + 7) % 7;
