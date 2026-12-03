@@ -7,7 +7,7 @@ import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
-import { bookIcon, open as openKB } from './kb';
+import { bookIcon, open as openKB, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
@@ -30,7 +30,7 @@ type Home = [number, '' | 'm'];
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false, dockOpen: true, circle: false,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false, dockOpen: true, explain: true, circle: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9 };
 try {
@@ -40,6 +40,7 @@ try {
   settings.penta = !!s.penta; settings.major = !!s.major;
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
   settings.circle = !!s.circle;
+  if (typeof s.explain === 'boolean') settings.explain = s.explain;
   if (typeof s.basicsOpen === 'boolean') settings.basicsOpen = s.basicsOpen;   // folded by default; the user's last choice wins
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
@@ -166,7 +167,7 @@ const stage = H('div', { class: 'stage three' }, leftCol,
   rightCol, dock);
 
 app.append(
-  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, subtitle), kbButton()),
+  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, subtitle), H('div', { class: 'hd-tools' }, explainButton(), kbButton())),
   H('div', { class: 'pick' }, homePick, rootBtns, keyGrid),
   stage,
   howTo());
@@ -630,13 +631,20 @@ function kbButton() {
   return b;
 }
 
+/** Explanations: on, the panels explain themselves in sentences; off, they keep their names, numbers and
+ *  diagrams (for daily look-up), and the sentences are a click away in ⓘ and the knowledge base */
+function explainButton() {
+  const b = H('button', { type: 'button', class: 'explain', 'aria-pressed': String(settings.explain),
+    title: 'Show the panels’ explanations (off: names, numbers and diagrams only; ⓘ and the knowledge base still explain)' },
+    H('span', { class: 'sw', 'aria-hidden': 'true' }), 'Explanations');
+  const sync = () => { b.setAttribute('aria-pressed', String(settings.explain)); document.documentElement.classList.toggle('terse', !settings.explain); requestAnimationFrame(fitPanels); };
+  b.addEventListener('click', () => { settings.explain = !settings.explain; save(); sync(); });
+  sync();
+  return b;
+}
+/** under the map: how to read it, an article in the knowledge base */
 function howTo() {
-  return H('details', { class: 'howto' }, H('summary', {}, 'How to read the map'),
-    H('div', {},
-      H('p', {}, H('b', {}, 'The grid. '), 'Read left to right, every edge goes up. One step right is a perfect fifth, 3:2 (C → G). One step up the slant is a major third, 5:4 (C → E). The dotted slant down is a minor third, 6:5 (C → E♭). Read right to left, each gives its inversion: a perfect fourth, a minor sixth, a major sixth. Every edge is drawn at its true tonal distance, so close on the page means close to the ear.'),
-      H('p', {}, H('b', {}, 'Triangles are chords. '), '▲ is a major triad, ▼ a minor triad. Two triangles that share an edge share two notes: these are the smoothest changes.'),
-      H('p', {}, H('b', {}, 'The key. '), 'Show the scale boundary: the six triangles inside it are the key’s chords (I ii iii IV V vi). Show the tritone to see its diminished chord, the red band.'),
-      H('p', {}, H('b', {}, 'Two distances. '), 'The voice-leading distance (VL) counts the frets your fingers move when each note goes to its nearest note in the next chord. The tonal distance (TD) measures how far the harmony travels on the grid. A move can be easy for the hand but far for the ear (C → A♭: VL 2, TD 4.7) or the reverse.')));
+  return H('p', { class: 'howto ex' }, term('readingMap', 'How to read the map'));
 }
 
 // ---------------------------------------------------------------- go

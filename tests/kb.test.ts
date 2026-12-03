@@ -18,9 +18,9 @@ describe('the knowledge base', () => {
       for (const s of a.see) expect(ids, `${a.id} see ${s}`).toContain(s);
     }
   });
-  it('every ⓘ in the app has its article', () => {
-    const src = ['info', 'panel', 'keyBasics', 'bluesPanel', 'chordShapes', 'main'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
-    const keys = new Set([...src.matchAll(/info\('(\w+)'\)/g), ...src.matchAll(/sec\(\s*(?:'[^']*'|`[^`]*`)\s*,\s*'(\w+)'/g)].map(m => m[1]));
+  it('every ⓘ and linked term in the app has its article', () => {
+    const src = ['info', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const keys = new Set([...src.matchAll(/(?:info|term)\('(\w+)'/g), ...src.matchAll(/sec\(\s*(?:'[^']*'|`[^`]*`)\s*,\s*'(\w+)'/g)].map(m => m[1]));
     const entries = [...readFileSync('src/view/info.ts', 'utf8').matchAll(/^ {2}(\w+): [{n]/gm)].map(m => m[1]);
     for (const k of [...keys, ...entries]) expect(ids, k).toContain(k);
   });

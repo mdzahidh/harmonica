@@ -63,6 +63,14 @@ const svgIcon = (d: string, size = 18) => {
 /** an open book, in the text color */
 export const bookIcon = (size = 18) => svgIcon('M8 4.2C6.6 3 4.4 2.6 1.8 2.8v9.6c2.6-.2 4.8.2 6.2 1.4 1.4-1.2 3.6-1.6 6.2-1.4V2.8C11.6 2.6 9.4 3 8 4.2zM8 4.2v9.6', size);
 
+/** a term in the app's text, linked to its article: a click opens the knowledge base there */
+export function term(id: string, text?: string) {
+  const a = ARTICLES.get(id);
+  const b = H('button', { type: 'button', class: 'kb-term', title: a ? `${a.title}: ${a.summary}` : '' }, text ?? a?.title ?? id);
+  b.addEventListener('click', e => { e.stopPropagation(); open(id); });
+  return b;
+}
+
 /** live context for an article: a sentence about what is on screen (the home key, the chord selected) */
 let factFor: (id: string) => string = () => '';
 export const setFacts = (f: (id: string) => string) => { factFor = f; };

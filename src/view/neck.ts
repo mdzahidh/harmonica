@@ -29,22 +29,26 @@ export const shapeNo = (shape: string) => 'EDCAG'.indexOf(shape) + 1;
 
 // ---------------------------------------------------------------- the strip
 /** a fret's width: wide in the dock under the map, narrow in the side panel */
-export const X0 = 40, FW = 40, FW_NARROW = 20, N = 15;
+export const X0 = 58, FW = 40, FW_NARROW = 20, N = 15;
 /** a box's frets as x coordinates: from the fret wire below it (or left of the nut) to its top fret */
-export const bandX = (b: Box, fw = FW) => [b.lo === 0 ? X0 - 20 : X0 + (b.lo - 1) * fw, X0 + b.hi * fw];
+export const bandX = (b: Box, fw = FW) => [b.lo === 0 ? X0 - 28 : X0 + (b.lo - 1) * fw, X0 + b.hi * fw];
 /** a box's frets as a shaded band */
 export function band(b: Box, y1: number, y2: number, fw = FW) {
   const [x1, x2] = bandX(b, fw);
   return S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, rx: 6, class: 'fd-box' });
 }
-/** the centre of fret f (the nut's left for an open string) */
-export const fx = (f: number, fw = FW) => (f === 0 ? X0 - 10 : X0 + (f - 0.5) * fw);
+/** the centre of fret f (for an open string, clear of the nut on its left, with room for a label on its own left) */
+export const fx = (f: number, fw = FW) => (f === 0 ? X0 - 14 : X0 + (f - 0.5) * fw);
 
 export interface Frame { svg: SVGSVGElement; x: (f: number) => number; y: (s: number) => number; inBox: (s: number, f: number) => boolean }
 
 /** the bare strip with the key's boxes, the picked one (`bx`) shaded; the caller adds its dots. A click on a box's
  *  name, or on the neck near a box, picks it */
-export interface FrameOpts { sp?: number; shade?: boolean; onPick?: (i: number) => void }
+export interface FrameOpts {
+  sp?: number; shade?: boolean; onPick?: (i: number) => void;
+  /** an "All boxes" pill at the row's right end, after the boxes' names: on when the whole neck is shown */
+  all?: { on: boolean; pick: () => void };
+}
 export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, aria: string, fw = FW, o: FrameOpts = {}): Frame {
   const FW = fw, x = (f: number) => fx(f, fw), narrow = fw < FW_NARROW + 1, shade = o.shade ?? true;
   const pick = (i: number) => { o.onPick?.(i); pickBox(i); };
@@ -69,7 +73,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   // two names would touch (E major's E and D boxes, a fret apart), they part just enough
   const PILL = narrow ? 36 : 48, GAP = 3, TOP = 4, PH = 31;
   const mid = all.map(b => { const [x1, x2] = bandX(b, fw); return (x1 + x2) / 2; }), cxs = [...mid];
-  const D = PILL + GAP, lo = PILL / 2 + 2, hi = W - 2 - PILL / 2;
+  const D = PILL + GAP, lo = PILL / 2 + 2, end = W - 2 - PILL / 2, hi = o.all ? end - D : end;
   for (let it = 0; it < 60; it++) {          // touching neighbours part evenly, each pair a half each way
     for (let j = 1; j < cxs.length; j++) {
       const over = cxs[j - 1] + D - cxs[j];
@@ -91,6 +95,20 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     g.addEventListener('click', go);
     g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } });
     svg.append(g);
+  }
+  const pill = (g: SVGElement, cx: number, top: number, l: string, w: string, go: (e: Event) => void) => {
+    g.append(S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }),
+      S('text', { x: cx, y: top + 13, 'text-anchor': 'middle', class: 'l' }, l),
+      S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, w));
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } });
+    svg.append(g);
+  };
+  if (o.all) {
+    const a = o.all;
+    const g = S('g', { class: 'boxlab all' + (a.on ? ' on' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(a.on), 'aria-label': 'All boxes: the whole neck' });
+    g.append(S('title', {}, 'All five boxes: the whole neck. Click a box’s name to see one box again'));
+    pill(g, end, TOP, 'All', 'boxes', e => { e.stopPropagation(); a.pick(); });
   }
   const inBox = (_s: number, f: number) => (f === 0 ? bx.lo === 0 : f >= bx.lo && f <= bx.hi);
   return { svg, x, y, inBox };
