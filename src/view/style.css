@@ -147,11 +147,7 @@ button.info:hover, button.info[aria-expanded="true"] { background: var(--soft); 
 .info-math[open] summary::before { transform: rotate(45deg); }
 .info-math p { color: var(--mute); }
 
-.stage.three { grid-template-columns: clamp(380px, 26vw, 470px) minmax(0, 1fr) clamp(360px, 26vw, 480px); }
-.panel.side[hidden] { display: none; }
-@media (max-width: 1350px) {
-  .stage.three { grid-template-columns: minmax(0, 1fr) clamp(360px, 26vw, 480px); }
-}
+.stage.three { grid-template-columns: minmax(0, 1fr) clamp(360px, 26vw, 480px); }
 @media (max-width: 1100px) {
   .stage, .stage.three { grid-template-columns: 1fr; }
   .panel { position: static; }
@@ -367,37 +363,6 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .twist { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--accent); border-radius: 4px; background: #eef3fa; }
 .twist b { color: var(--accent); }
 
-/* the left column: the basics over the chord panel, scrolling together. Each panel has a rail down its whole right
-   edge that folds it (at any scroll position) to a bar with its name; both folded, the column is a strip */
-.leftcol { display: flex; flex-direction: column; min-width: 0; }
-.lc-scroll { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.lpanel { display: flex; gap: 4px; align-items: stretch; min-width: 0; }
-.lpanel[hidden] { display: none; }
-.lpanel > .panel { flex: 1; min-width: 0; position: static; max-height: none; overflow: visible; }
-.rail { flex: none; width: 18px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); cursor: pointer; }
-.rail[hidden] { display: none; }
-.rail svg { position: sticky; top: 45%; display: block; margin: 0 auto; }
-.rail:hover { background: #e3e8ef; border-color: #c4ccd8; }
-.rail:focus-visible, .pbar:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
-.pbar { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; }
-.pbar:hover { background: #e3e8ef; }
-.pbar.v { flex: none; flex-direction: column; padding: 14px 0; width: 44px; }
-.pbar.v .vlabel { writing-mode: vertical-rl; letter-spacing: 0.02em; }
-.lc-strip { display: none; flex-direction: column; gap: 8px; }
-.leftcol.collapsed .lc-scroll { display: none; }
-.leftcol.collapsed .lc-strip { display: flex; }
-.stage.three.side-collapsed { grid-template-columns: 44px minmax(0, 1fr) clamp(360px, 26vw, 480px); }
-@media (min-width: 1351px) {
-  .leftcol { position: sticky; top: 12px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
-  .lc-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
-}
-@media (max-width: 1350px) {
-  .stage.three .leftcol { grid-column: 1 / -1; order: 3; }
-  .stage.three.side-collapsed { grid-template-columns: minmax(0, 1fr) clamp(360px, 26vw, 480px); }
-  .lc-strip { flex-direction: row; }
-  .pbar.v { flex: 1; flex-direction: row; width: auto; padding: 10px 12px; }
-  .pbar.v .vlabel { writing-mode: horizontal-tb; }
-}
 
 /* the circle of fifths: a view to look at, not to pick from */
 .map.circling .tri, .map.circling .note circle, .map.circling .badge { pointer-events: none; cursor: default; }
@@ -531,7 +496,6 @@ button.alt[aria-pressed="true"] { border-color: #1d4ed8; color: #1d4ed8; }
 .mode-chip[aria-pressed="true"] b { color: #c53030; }
 .mode-line { margin: 4px 0 0; }
 .mode-line .fs { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.lpanel > .panel.side { padding: 14px; }
 /* the scale's notes from home: name, degree, interval */
 table.smap { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 13px; text-align: center; }
 table.smap th { text-align: left; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); padding: 3px 6px 3px 0; white-space: nowrap; }
@@ -609,11 +573,8 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
   .rightcol { position: sticky; top: 12px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
   .rightcol > .panel { position: static; max-height: none; flex: 1 1 auto; min-height: 0; }
 }
-@media (min-width: 1351px) { .stage.three > .leftcol { grid-row: 1; } }
-@media (min-width: 1101px) and (max-width: 1350px) { .stage.three > .leftcol { grid-row: 3; } }
-/* stacked (narrow): the map, the scale under it, the chord panel with its shapes, then the basics */
+/* stacked (narrow): the map, the neck under it, then the chord panel */
 @media (max-width: 1100px) {
-  .stage.three.side-collapsed { grid-template-columns: 1fr; }
   .stage.three > .dock { order: 1; }
   .stage.three > .rightcol { order: 2; }
 }
@@ -687,3 +648,14 @@ html.kb-on { overflow: hidden; }
   .kb-page { padding: 14px 16px 40px; }
 }
 .ds-text .smap { max-width: 460px; }
+
+/* a live piece of the app inside an article (the Key and Blues basics): its own title is the article's */
+.kb-widget { margin: 10px 0; }
+.kb-widget .phead { display: none; }
+.terse .kb-widget .ex { display: revert !important; }   /* an article explains, whatever the switch */
+.kb-widget svg.between { max-width: 380px; height: auto; }
+/* under the neck: what it shows, a Chord or a Scale, its name in bold */
+.ds-what { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 0; font-size: 14px; }
+.ds-kind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }   /* a label, not a button: no frame */
+.ds-what > b { font-size: 16px; font-weight: 800; }
+.ds-how { color: var(--mute); }

@@ -16,8 +16,8 @@ const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
 const CENTS = [4, 5, 6, 7].map(h => { const c = 1200 * Math.log2(h / 4) % 1200; return c - Math.round(c / 100) * 100; });
 const cents = (c: number) => Math.abs(c) < 0.05 ? '0¢' : `${c > 0 ? '+' : '−'}${Math.abs(c).toFixed(0)}¢`;
 
-export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState, ev: BluesEvents) {
-  const b = blues(st.root), [I, IV, V] = b.chords;
+export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
+  const b = blues(st.root);
   box.replaceChildren(
     H('div', { class: 'phead' }, H('h2', {}, `Blues in ${st.root}`, H('span', { class: 'sub' }, b.chords.map(x => x.name).join(' · ')))),
     H('p', { class: 'pkey ex' }, `Home is ${st.root} minor: the notes and chords of ${st.relMajor} major, so it is the same map with the star on ${st.root}.`));
@@ -25,8 +25,27 @@ export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState,
   // with the lead layer on, its section leads: it is what the map is showing
   if (st.lead) box.append(leadSection(st.root, b.chords[st.chord ?? 0], b));
 
-  // the left panel: the ideas that hold for every chord
-  side.replaceChildren(H('div', { class: 'phead' }, H('h2', {}, 'Blues basics')), betweenFrets(st.root, I));
+  // the 12-bar form: click a bar to pick out its chord
+  const grid = H('div', { class: 'bars' }, ...b.form.map((x, i) => {
+    const cur = st.bar === i, same = st.chord !== null && b.chords.indexOf(x) === st.chord;
+    const btn = H('button', { type: 'button', class: `bar${cur ? ' cur' : same ? ' same' : ''}`, 'aria-pressed': String(cur) },
+      H('b', {}, x.name), H('small', {}, x.numeral));
+    btn.addEventListener('click', () => ev.bar(i));
+    return btn;
+  }));
+  box.append(sec('The 12-bar form', 'twelveBar', grid));
+}
+
+/** the dock's Advanced pane in the blues: the lead over the chord picked (I7 when none is) */
+export function renderLead(pane: HTMLElement, root: string, chord: number | null) {
+  const b = blues(root);
+  pane.replaceChildren(leadSection(root, b.chords[chord ?? 0], b));
+}
+
+/** the Blues basics, the ideas that hold for every chord (an article in the knowledge base, drawn live) */
+export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root' | 'chord'>) {
+  const b = blues(st.root), [I, IV, V] = b.chords;
+  side.replaceChildren(betweenFrets(st.root, I));
   // the three fundamentals, a 3rd harmonic apart; their 7th chords; the pentatonic as their roots and ♭7s
   const order = [IV, I, V];
   const node = (c: BluesChord, role: string) => H('div', { class: 'fn' }, H('b', {}, c.root), H('small', {}, c.numeral.replace('7', '')), H('span', {}, role));
@@ -63,16 +82,6 @@ export function renderBlues(box: HTMLElement, side: HTMLElement, st: BluesState,
       H('li', {}, H('b', {}, `6 (${n(9)})`), ' the sweet note, and the 6 → ♭7 bend toward the 7th harmonic (B.B. King).'),
       H('li', {}, H('b', {}, `2 (${n(2)})`), ` the 9th; B.B. King’s box bends it a whole step to the 3 (${n(2)} → ${n(4)}).`)),
     H('p', { class: 'psub ex' }, `Over ${IV.name} its ${n(4)} clashes, a half step over the chord’s ♭7, so players switch back to the minor; its ${n(9)} is ${IV.name}’s 3rd.`)));
-
-  // the 12-bar form: click a bar to pick out its chord
-  const grid = H('div', { class: 'bars' }, ...b.form.map((x, i) => {
-    const cur = st.bar === i, same = st.chord !== null && b.chords.indexOf(x) === st.chord;
-    const btn = H('button', { type: 'button', class: `bar${cur ? ' cur' : same ? ' same' : ''}`, 'aria-pressed': String(cur) },
-      H('b', {}, x.name), H('small', {}, x.numeral));
-    btn.addEventListener('click', () => ev.bar(i));
-    return btn;
-  }));
-  box.append(sec('The 12-bar form', 'twelveBar', grid));
 }
 
 const FIT = '#15803d', BEND = '#b45309', PENT = '#2563eb', MAJ = '#db2777';

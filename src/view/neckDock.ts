@@ -12,7 +12,7 @@ import type { TypedChord } from './chordText';
 import { info } from './info';
 import { boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S } from './svg';
-import { pcOf, pretty, spellUp } from './theory';
+import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
 import { boxes, boxVoicings, closeTriads, fretString, handMove, inBox, TUNING, type Voicing } from './voicings';
 
@@ -89,7 +89,18 @@ export interface DockInput {
   keyName: string;
   chord: TypedChord | null;                   // the chord on display, if any
   ev: ShapeEvents;                            // an upper triad picked: shown on the map
+  /** the Blues view: the same neck, with the blues' scales beside it and its own Advanced pane */
+  blues?: { advanced(pane: HTMLElement, chord: TypedChord | null): void };
 }
+
+// the Blues view's scales, as frets above its root: what the text beside the neck offers in place of the modes
+const BLUES_SCALES: [string, number[], string, Parameters<typeof info>[0]][] = [
+  ['minor pentatonic', [0, 3, 5, 7, 10], 'the three roots and their ♭7s', 'pentatonic'],
+  ['blues scale', [0, 3, 5, 6, 7, 10], 'the minor pentatonic and the ♭5', 'bluesScale'],
+  ['major pentatonic', [0, 2, 4, 7, 9], 'the 3rds the minor lacks, no ♭7s', 'majorPentatonic'],
+];
+const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both pentatonics and the ♭5
+let bluesPick = 0;
 let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 type Played = { name: string; pcs: number[]; bass: number };
 let current = '', previous: Played | null = null, currentParts: Played | null = null;
@@ -102,7 +113,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const keyId = `${T}|${home.minor}`;
   if (modeFor !== keyId) { modeFor = keyId; modePick = home.minor ? 5 : 0; }
   const sc = c ? chordScale(c, key) : null;
-  const chordMode = () => { const m = MAJ.findIndex((_, i) => sc!.name === `${names[i]} ${MODES[i][0]}`); if (m >= 0) modePick = m; };
+  const chordMode = () => { const m = MAJ.findIndex((_, i) => sc!.name === `${names[i]} ${MODES[i][0]}`); if (m >= 0 && !o.blues) modePick = m; };
   if (c && `${c.name}|${keyId}` !== current) {     // the last chord, for how far the hand moves (Advanced)
     current = `${c.name}|${keyId}`; previous = currentParts;
     const p = parts(c); currentParts = { name: c.name, pcs: p.pcs, bass: p.bass };
@@ -110,38 +121,61 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     chordMode();
   }
   const v: View = c ? view : 'scale';
-  const modeRoot = names[modePick];
+  const bl = o.blues;
+  const modeRoot = bl ? home.name : names[modePick];
+  const spell = (pc: number) => intervalNote(home.name, pc - pcOf(home.name));
+  let scaleName: string, showPcs: number[], backPcs: number[], text: HTMLElement;
+  if (bl) {
+    // ---- the text, in the blues: the scale picked, from the blues' root, and the three scales
+    const [nm, frets, what, id] = BLUES_SCALES[bluesPick];
+    scaleName = `${modeRoot} ${nm}`; showPcs = frets.map(f => mod(pcOf(modeRoot) + f, 12)); backPcs = BLUES_BACK.map(f => mod(pcOf(modeRoot) + f, 12));
+    const table = H('table', { class: 'smap', 'aria-label': `The notes of the ${scaleName}` },
+      H('tbody', {},
+        H('tr', {}, H('th', {}, 'Note'), ...frets.map((f, k) => H('td', { class: k ? '' : 'home' }, spell(pcOf(modeRoot) + f)))),
+        H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...frets.map(f => H('td', {}, INTERVALS[f])))));
+    const chip = (i: number) => {
+      const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(v === 'scale' && i === bluesPick), title: `${modeRoot} ${BLUES_SCALES[i][0]}: ${BLUES_SCALES[i][2]}` },
+        H('b', {}, modeRoot), ` ${BLUES_SCALES[i][0]}`);
+      b.addEventListener('click', () => { bluesPick = i; view = 'scale'; redraw(); });
+      return b;
+    };
+    text = H('div', { class: 'ds-text' },
+      H('p', { class: 'ds-title' }, H('b', {}, scaleName[0].toUpperCase() + scaleName.slice(1)), ` · ${what}`, info(id)),
+      table, H('p', { class: 'mg-head' }, 'Scales'), H('div', { class: 'modes blues' }, H('div', { class: 'mg-chips' }, ...BLUES_SCALES.map((_, i) => chip(i)))));
+  } else {
+    scaleName = `${modeRoot} ${MODES[modePick][0]}`; showPcs = names.map(pcOf); backPcs = showPcs;
 
-  // ---- the text: the scale (or mode) from its home, and the modes
-  const rows = MAJ.map((_, k) => {
-    const f = mod(MAJ[(modePick + k) % 7] - MAJ[modePick], 12), acc = f - MAJ[k];
-    const formula = (acc ? (acc < 0 ? '♭' : '♯') : '') + (k + 1);
-    return { name: names[(modePick + k) % 7], deg: String(k + 1), formula, ...interval(k, acc, f) };
-  });
-  const table = H('table', { class: 'smap', 'aria-label': `The notes of ${modeRoot} ${MODES[modePick][0]} from home` },
-    H('tbody', {},
-      H('tr', {}, H('th', {}, 'Note'), ...rows.map((r, k) => H('td', { class: k ? '' : 'home' }, r.name))),
-      H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...rows.map(r => H('td', { title: `${r.long}, ${r.semis} half step${r.semis === 1 ? '' : 's'} above ${modeRoot}` },
-        r.formula, H('small', {}, r.short))))));
-  const chip = (i: number) => {
-    const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(i === modePick), title: `${names[i]} ${MODES[i][0]}: ${MODES[i][1]}` },
-      H('b', {}, names[i]), ` ${MODES[i][0]}`);
-    b.addEventListener('click', () => { modePick = i; view = 'scale'; redraw(); });
-    return b;
-  };
-  const chips = H('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' }, ...MODE_GROUPS.map(([g, is]) =>
-    H('div', { class: 'mode-group', role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'mg-label' }, g), H('div', { class: 'mg-chips' }, ...is.map(chip)))));
-  const isKey = modePick === (home.minor ? 5 : 0);
-  const text = H('div', { class: 'ds-text' },
-    H('p', { class: 'ds-title' }, H('b', {}, `${modeRoot} ${MODES[modePick][0]}`), ` · ${isKey ? keyName : MODES[modePick][1]}`, info('keyNeck')),
-    table, H('p', { class: 'mg-head' }, 'Modes', info('modes')), chips);
+    // ---- the text: the scale (or mode) from its home, and the modes
+    const rows = MAJ.map((_, k) => {
+      const f = mod(MAJ[(modePick + k) % 7] - MAJ[modePick], 12), acc = f - MAJ[k];
+      const formula = (acc ? (acc < 0 ? '♭' : '♯') : '') + (k + 1);
+      return { name: names[(modePick + k) % 7], deg: String(k + 1), formula, ...interval(k, acc, f) };
+    });
+    const table = H('table', { class: 'smap', 'aria-label': `The notes of ${modeRoot} ${MODES[modePick][0]} from home` },
+      H('tbody', {},
+        H('tr', {}, H('th', {}, 'Note'), ...rows.map((r, k) => H('td', { class: k ? '' : 'home' }, r.name))),
+        H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...rows.map(r => H('td', { title: `${r.long}, ${r.semis} half step${r.semis === 1 ? '' : 's'} above ${modeRoot}` },
+          r.formula, H('small', {}, r.short))))));
+    const chip = (i: number) => {
+      const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(i === modePick), title: `${names[i]} ${MODES[i][0]}: ${MODES[i][1]}` },
+        H('b', {}, names[i]), ` ${MODES[i][0]}`);
+      b.addEventListener('click', () => { modePick = i; view = 'scale'; redraw(); });
+      return b;
+    };
+    const chips = H('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' }, ...MODE_GROUPS.map(([g, is]) =>
+      H('div', { class: 'mode-group', role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'mg-label' }, g), H('div', { class: 'mg-chips' }, ...is.map(chip)))));
+    const isKey = modePick === (home.minor ? 5 : 0);
+    text = H('div', { class: 'ds-text' },
+      H('p', { class: 'ds-title' }, H('b', {}, `${modeRoot} ${MODES[modePick][0]}`), ` · ${isKey ? keyName : MODES[modePick][1]}`, info('keyNeck')),
+      table, H('p', { class: 'mg-head' }, 'Modes', info('modes')), chips);
+  }
 
   // ---- what is shown: the 1, each note's name and label, the notes drawn bold
   const all = boxes(pcOf(home.name), home.minor), bx = all[boxIndex()];
   const one = v === 'chord' ? c!.root : modeRoot;
-  const onePc = pcOf(one), homePc = pcOf(home.name), keyPcs = names.map(pcOf);
+  const onePc = pcOf(one), homePc = pcOf(home.name);
   const nameOf = (pc: number) => pretty((v === 'chord' ? c!.notes.find(n => pcOf(n) === pc) ?? sc!.notes.find(n => pcOf(n.name) === pc)?.name : undefined)
-    ?? names.find(n => pcOf(n) === pc) ?? '');
+    ?? (bl ? spell(pc) : names.find(n => pcOf(n) === pc) ?? spell(pc)));
   const ivOf = (pc: number) => {
     if (v === 'scale') return degree(one, nameOf(pc));
     const i = c!.notes.findIndex(n => pcOf(n) === pc);
@@ -149,7 +183,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return sc!.notes.find(n => pcOf(n.name) === pc)?.label ?? degree(one, nameOf(pc), true);
   };
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor,
-    `The ${keyName} neck: ${v === 'chord' ? c!.name : `${modeRoot} ${MODES[modePick][0]}`}, ${st.all ? 'all boxes' : `the ${bx.shape} box`}`,
+    `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${st.all ? 'all boxes' : `the ${bx.shape} box`}`,
     FW, { sp: 24, shade: !st.all, onPick: () => { if (st.all) { st.all = false; save(); } }, all: { on: st.all, pick: set(() => { st.all = true; }) } });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
   const bold = new Map<string, number>();       // "string,fret" → pitch class
@@ -161,7 +195,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (v === 'scale') {
     for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
       const pc = pcAt(s, f);
-      if (keyPcs.includes(pc) && (st.all || inside(f))) bold.set(`${s},${f}`, pc);
+      if (showPcs.includes(pc) && (st.all || inside(f))) bold.set(`${s},${f}`, pc);
     }
   }
   if (v === 'chord' && st.shape) {
@@ -227,7 +261,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const label = nameOf;
   for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
     const pc = pcAt(s, f);
-    if (bold.has(`${s},${f}`) || !keyPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
+    if (bold.has(`${s},${f}`) || !backPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
     const cls = pc === homePc ? ' home' : '';
     svg.append(S('circle', { cx: x(f), cy: y(s), r: 7, class: 'sc-dot dim' + cls }),
       S('text', { x: x(f), y: y(s) + 3, class: 'sc-lab dim' + cls, 'text-anchor': 'middle' }, label(pc)));
@@ -261,15 +295,19 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     ? seg('Strings', [['-1', 'All'], ['3', '1–3'], ['2', '2–4'], ['1', '3–5'], ['0', '4–6']].map(([a, b]) => [a, b, a === '-1' ? 'Every string set' : `Strings ${b} (1 is high E)`] as const), String(st.set), q => set(() => { st.set = +q; })()) : null;
   const detail = seg('Detail', [['simple', 'Simple'], ['advanced', 'Advanced', 'Adds the chord scale, avoid notes and upper triads']] as const, st.adv ? 'advanced' : 'simple', q => set(() => { st.adv = q === 'advanced'; })());
   detail.classList.add('ds-detail');
-  const sub = v === 'chord' ? `${c!.name} · ${sc!.name} · counted from ${pretty(one)}` : `${modeRoot} ${MODES[modePick][0]} · counted from ${pretty(one)}`;
+  // what the neck shows, named: a kind tag (Chord or Scale), the name in bold, then how it is counted
+  const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+  const sub = H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, v === 'chord' ? 'Chord' : 'Scale'),
+    H('b', {}, v === 'chord' ? c!.name : cap(scaleName)),
+    H('span', { class: 'ds-how' }, v === 'chord' ? `its scale ${sc!.name} · counted from ${pretty(one)}` : `counted from ${pretty(one)}`));
   const tools = H('div', { class: 'ds-tools' }, ...[layers, strings].filter((q): q is NonNullable<typeof q> => !!q), detail);
   const neck = H('div', { class: 'ds-neck' }, tools, svg,
-    H('div', { class: 'ds-foot' }, H('p', { class: 'psub' }, sub), ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : [])));
+    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : [])));
 
   const parts_: Node[] = [text, neck];
   if (st.adv) {
     const pane = H('div', { class: 'ds-adv-in' });
-    renderAdvanced(pane, c, key, o.ev);
+    if (bl) bl.advanced(pane, c); else renderAdvanced(pane, c, key, o.ev);
     parts_.push(H('div', { class: 'ds-adv', 'aria-label': 'Advanced' }, pane));
   }
   el.replaceChildren(H('div', { class: 'dock-scale' + (st.adv ? ' adv' : '') }, ...parts_));

@@ -7,7 +7,7 @@ import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
-import { bookIcon, open as openKB, term } from './kb';
+import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
@@ -18,7 +18,7 @@ import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
-import { renderBlues } from './bluesPanel';
+import { renderBlues, renderBluesBasics, renderLead } from './bluesPanel';
 import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
@@ -30,7 +30,7 @@ type Home = [number, '' | 'm'];
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, basicsOpen: false, dockOpen: true, explain: true, circle: false,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, explain: true, circle: false,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9 };
 try {
@@ -41,7 +41,6 @@ try {
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
   settings.circle = !!s.circle;
   if (typeof s.explain === 'boolean') settings.explain = s.explain;
-  if (typeof s.basicsOpen === 'boolean') settings.basicsOpen = s.basicsOpen;   // folded by default; the user's last choice wins
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
@@ -81,40 +80,11 @@ const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0', title: 'Fit' }, '⤢'));
 const legend = H('div', { class: 'legend' });
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
-/** the left panel: what holds for the whole view (the blues' ideas), while the right one follows the selection */
-const side = H('aside', { class: 'panel side' });
-// the basics panel folds to a strip at the map's left edge: a chevron and its name, written down the strip
-const chevron = (dir: 'left' | 'right') => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
-  s.append(S('path', { d: dir === 'left' ? 'M10 3 L5 8 L10 13' : 'M6 3 L11 8 L6 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  return s;
-};
-// the left column: the basics, folding by a rail down its whole right edge (so it folds at any scroll position) to
-// a strip with its name
-type Fold = 'basicsOpen' | 'dockOpen';
+// the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
+setWidget('keyBasics', el => renderKeyBasics(el, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' }));
+setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
+type Fold = 'dockOpen';
 const toggle = (k: Fold) => { settings[k] = !settings[k]; save(); draw(); };
-const basicsRail = H('button', { type: 'button', class: 'rail' });
-basicsRail.addEventListener('click', () => toggle('basicsOpen'));
-const basicsBox = H('div', { class: 'lpanel' }, side, basicsRail);
-const colScroll = H('div', { class: 'lc-scroll' }, basicsBox);
-const strip = H('div', { class: 'lc-strip' });
-const leftCol = H('div', { class: 'leftcol' }, colScroll, strip);
-/** a folded panel: a bar with a chevron and its name, which opens it */
-const bar = (k: Fold, title: string, vertical = false) => {
-  const b = H('button', { type: 'button', class: 'pbar' + (vertical ? ' v' : ''), 'aria-expanded': 'false', title: `Open ${title}` }, chevron('right'), H('span', { class: 'vlabel' }, title));
-  b.addEventListener('click', () => toggle(k));
-  return b;
-};
-function sideChrome() {
-  const bTitle = side.querySelector('.phead h2')?.textContent ?? 'Basics', open = settings.basicsOpen;
-  leftCol.classList.toggle('collapsed', !open);
-  stage.classList.toggle('side-collapsed', !open);
-  strip.replaceChildren(...(open ? [] : [bar('basicsOpen', bTitle, true)]));
-  side.hidden = !open;
-  basicsRail.replaceChildren(chevron('left'));
-  basicsRail.hidden = !open;
-  basicsRail.setAttribute('aria-label', `Fold ${bTitle}`); basicsRail.title = `Fold ${bTitle}`;
-}
 
 // ---------------------------------------------------------------- the dock
 // under the map and the left column: the scale on the neck (its notes and modes in the key's boxes). Its
@@ -142,10 +112,8 @@ const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockBa
 const rightCol = H('div', { class: 'rightcol' }, panel);
 
 function dockChrome() {
-  const blues = settings.mode === 'blues';
-  dock.hidden = blues;
   dock.classList.toggle('folded', !settings.dockOpen); dockBody.hidden = !settings.dockOpen;
-  dockBar.set(`On the neck · ${keyName()}`, settings.dockOpen);
+  dockBar.set(`On the neck · ${settings.mode === 'blues' ? `blues in ${bluesRoot()}` : keyName()}`, settings.dockOpen);
 }
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
@@ -158,11 +126,25 @@ const drawScale = () => renderDock(scaleBox, {
     syncShowing();
   } },
 });
-const drawBasics = () => renderKeyBasics(side, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' });
+// in the blues: the same neck, the blues' scales beside it, the chord picked out (I7, IV7 or V7), and in Advanced
+// the lead over that chord
+let neckBluesChord: number | null = null;
+const drawBluesNeck = () => {
+  const root = bluesRoot(), b = blues(root), r = bluesChord === null ? null : readChord(b.chords[bluesChord].name);
+  if (bluesChord !== neckBluesChord) { neckBluesChord = bluesChord; if (bluesChord !== null) showOnNeck('chord'); }
+  renderDock(scaleBox, {
+    T: NAMES[mapRoot(home[0], 'm')], home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
+    keyName: `${root} blues`, chord: r?.ok ? r.chord : null, ev: { chord: () => {} },
+    blues: { advanced: pane => renderLead(pane, root, bluesChord) },
+  });
+};
 // the key's box, picked under the map or in the chord shapes: both redraw
-onBox(() => { if (settings.mode !== 'key') return; showCard(cardChord); });
+onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
+// under the map: how to read it, and how the view's key (or blues) is built, both in the knowledge base
+const howToKey = H('span', {}, ' · ', term('keyBasics', 'How a key is built'));
+const howToBlues = H('span', {}, ' · ', term('bluesBasics', 'How the blues is built'));
 const homePick = H('span', { class: 'k' }, 'Home');
-const stage = H('div', { class: 'stage three' }, leftCol,
+const stage = H('div', { class: 'stage three' },
   H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, zoomBar, lineSlot), legend),
   rightCol, dock);
 
@@ -174,24 +156,20 @@ app.append(
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
-const wide = matchMedia('(min-width: 1101px)'), threeCols = matchMedia('(min-width: 1351px)');
+const wide = matchMedia('(min-width: 1101px)');
 function fitPanels() {
   // the dock sits under the map and the left column (wide screens): they end above it; the right column runs
   // the window's height beside it
   const dh = wide.matches && !dock.hidden ? dock.offsetHeight + 12 : 0;
   document.documentElement.style.setProperty('--dock-h', `${dh}px`);
   // (the right column takes that height whole: the panel over the chord shapes, each scrolling by itself)
-  for (const p of [rightCol, leftCol]) {
-    const prop = p === rightCol ? 'height' : 'maxHeight';
-    if (!(p === leftCol ? threeCols : wide).matches || p.hidden) { p.style[prop] = ''; continue; }
-    p.style[prop] = `${Math.round(innerHeight - Math.max(12, p.getBoundingClientRect().top) - 12 - (p === leftCol ? dh : 0))}px`;
-  }
+  if (!wide.matches) rightCol.style.height = '';
+  else rightCol.style.height = `${Math.round(innerHeight - Math.max(12, rightCol.getBoundingClientRect().top) - 12)}px`;
 }
 new ResizeObserver(fitPanels).observe(dock);
 addEventListener('scroll', fitPanels, { passive: true });
 addEventListener('resize', fitPanels);
 wide.addEventListener('change', fitPanels);
-threeCols.addEventListener('change', fitPanels);
 requestAnimationFrame(fitPanels);
 
 // ---------------------------------------------------------------- the map
@@ -203,10 +181,9 @@ function draw() {
   const isBlues = settings.mode === 'blues';
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
-  if (isBlues) { drawBlues(); sideChrome(); dockChrome(); return; }
-  drawBasics();
+  howToKey.hidden = isBlues; howToBlues.hidden = !isBlues;
+  if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
-  sideChrome();
   dockChrome();
   const m = drawKeyMap();
   svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${m.name}`);
@@ -290,11 +267,13 @@ function drawBlues() {
     major: settings.major ? [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]] : null,   // A E B; F♯ C♯
     lead,
   });
-  renderBlues(panel, side, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: settings.lead }, {
+  renderBlues(panel, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: settings.lead }, {
     bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
   });
   syncBluesBar();
-  fitOnce(handle.box);
+  // fit what is drawn (its notes are larger than the key's), centred, with an even margin all round
+  const bb = svg.getBBox(), pad = 0.06 * Math.max(bb.width, bb.height);
+  fitOnce(bb.width ? [bb.x - pad, bb.y - pad, bb.width + 2 * pad, bb.height + 2 * pad] : handle.box);
   showBluesLegend();
 }
 const pentaBtn = H('button', { type: 'button', class: 'toggle' }, H('i', { 'aria-hidden': 'true' }), 'Minor pentatonic');
@@ -644,7 +623,7 @@ function explainButton() {
 }
 /** under the map: how to read it, an article in the knowledge base */
 function howTo() {
-  return H('p', { class: 'howto ex' }, term('readingMap', 'How to read the map'));
+  return H('p', { class: 'howto ex' }, term('readingMap', 'How to read the map'), howToKey, howToBlues);
 }
 
 // ---------------------------------------------------------------- go

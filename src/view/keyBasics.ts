@@ -1,4 +1,4 @@
-// The Key view's left panel: how a major scale is built, in steps, as the Blues basics builds the blues (the
+// The Key basics (an article in the knowledge base, drawn live for the home key): how a major scale is built, in steps, as the Blues basics builds the blues (the
 // scale on the neck, with its modes, is the dock under the map: neckDock.ts).
 // Three fundamentals a 3rd harmonic apart (IV ×3 → I ×3 → V); each with its 3rd and 5th harmonics, a major
 // triad (4 : 5 : 6); the seven notes those make, in just intonation against the frets; the minor chords

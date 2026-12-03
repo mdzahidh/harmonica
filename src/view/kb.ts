@@ -32,11 +32,16 @@ function inline(s: string, go: (id: string) => void): Node[] {
   if (at < s.length) out.push(document.createTextNode(s.slice(at)));
   return out;
 }
+// a block {{name}}: a live piece of the app, drawn for what is on screen (the Key basics for the home key)
+const widgets = new Map<string, (el: HTMLElement) => void>();
+export const setWidget = (name: string, draw: (el: HTMLElement) => void) => { widgets.set(name, draw); };
 export function markdown(text: string, go: (id: string) => void = open): Node[] {
   const out: Node[] = [];
   for (const block of text.split(/\n\s*\n/)) {
     const lines = block.split('\n').filter(l => l.trim());
     if (!lines.length) continue;
+    const w = lines.length === 1 && lines[0].trim().match(/^\{\{(\w+)\}\}$/);
+    if (w) { const el = H('div', { class: 'kb-widget' }); widgets.get(w[1])?.(el); out.push(el); continue; }
     const h = lines[0].match(/^(#{2,3})\s+(.*)$/);
     if (h && lines.length === 1) { out.push(H(h[1].length === 2 ? 'h3' : 'h4', {}, ...inline(h[2], go))); continue; }
     if (lines.every(l => l.startsWith('- '))) { out.push(H('ul', {}, ...lines.map(l => H('li', {}, ...inline(l.slice(2), go))))); continue; }
@@ -118,7 +123,7 @@ search.addEventListener('keydown', e => {   // Enter opens the first match
   first?.click();
 });
 
-const ordered = () => [...ARTICLES.values()].sort((a, b) => (GROUPS.indexOf(a.group) + 1 || 99) - (GROUPS.indexOf(b.group) + 1 || 99) || a.title.localeCompare(b.title));
+const ordered = () => [...ARTICLES.values()].sort((a, b) => (GROUPS.indexOf(a.group) + 1 || 99) - (GROUPS.indexOf(b.group) + 1 || 99) || a.order - b.order || a.title.localeCompare(b.title));
 /** a search's matches: title first, then summary, then text */
 function matches(q: string) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
