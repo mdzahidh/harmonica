@@ -6,7 +6,7 @@ import { chordScale, triadsOver, type OverTriad } from './chordScale';
 import { latticeOf, type TypedChord } from './chordText';
 import { info } from './info';
 import { glyph } from './notePanel';
-import { H, S } from './svg';
+import { H, S, warnIcon } from './svg';
 import { pcOf, pretty } from './theory';
 import type { Key } from './transitions';
 import { boxes, fretString, triadOver, type Voicing } from './voicings';
@@ -16,12 +16,6 @@ export type Shape = { name: string; root: number; shape: Pt[] };
 /** an upper triad picked (or let go): its shape on the map, and the chord it makes by name, for the neck */
 export interface ShapeEvents { chord(c: Shape | null): void }
 
-const warnIcon = () => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
-  s.append(S('path', { d: 'M8 1.8 L15 14.2 H1 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
-    S('path', { d: 'M8 6.2 V9.6 M8 11.9 V12', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
-  return s;
-};
 
 /** the chord's pitch classes, its bass, and what a guitarist may leave out (the 5th of a four-note chord, the 9 of a 13th) */
 export function parts(c: TypedChord) {
@@ -85,7 +79,7 @@ export function upperGroup(c: TypedChord, key: Key, keyName: string, ev: ShapeEv
         H('span', { class: 'res' }, t.inside ? 'in the chord' : `→ ${t.result}`),
         H('small', {}, t.notes.join(' · '), ' ', H('span', { class: 'formula' }, t.labels.join(' '))),
         ...(v ? [H('small', { class: 'fs' }, fretString(v))] : []),
-        ...(t.avoid ? [H('span', { class: 'avoid-why' }, warnIcon(), `${t.avoid.label}: ${t.avoid.why}`)] : [])));
+        ...(t.avoid ? [H('span', { class: 'avoid-why' }, warnIcon(14), `${t.avoid.label}: ${t.avoid.why}`)] : [])));
     b.title = 'Click to show it on the map';
     const shape: Shape = { name: t.inside ? c.name : t.result, root: r, shape: t.tones.map(([s, f]) => latticeOf(s, f)) };
     b.addEventListener('click', () => {
@@ -102,7 +96,7 @@ export function upperGroup(c: TypedChord, key: Key, keyName: string, ev: ShapeEv
     H('p', { class: 'gnote' }, `In the key of ${keyName}. Click a triad to show the chord it makes on the map and the neck.`),
     H('section', { class: 'psec' }, H('h3', {}, 'Chord scale', info('chordScale')),
       H('p', { class: 'cc-note' }, H('b', {}, sc.name), ` · ${sc.how}`), H('div', { class: 'chips' }, ...chips),
-      ...(avoids.length ? [H('p', { class: 'avoid-note' }, warnIcon(), H('span', {}, avoids.map(n => `${n.label} (${pretty(n.name)}): ${n.avoid}`).join('; ')), info('avoidNote'))] : [])),
+      ...(avoids.length ? [H('p', { class: 'avoid-note' }, warnIcon(14), H('span', {}, avoids.map(n => `${n.label} (${pretty(n.name)}): ${n.avoid}`).join('; ')), info('avoidNote'))] : [])),
     H('section', { class: 'psec' }, H('h3', {}, `Upper triads over ${pretty(c.root)}`, info('upperTriads')),
       ...(ts.length ? [H('div', { class: 'trows' }, ...ts.map(triadRow))] : [H('p', { class: 'cc-note' }, 'None.')])));
   return box;

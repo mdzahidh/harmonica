@@ -16,3 +16,11 @@ export function H<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
   e.append(...kids);
   return e;
 }
+
+/** the warning mark (a triangle with "!"), drawn in the text's colour: a chord or note outside the key */
+export const warnIcon = (size = 15) => {
+  const s = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true' });
+  s.append(S('path', { d: 'M8 1.8 L15 14.2 H1 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
+    S('path', { d: 'M8 6.2 V9.6 M8 11.9 V12', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  return s;
+};

@@ -24,7 +24,8 @@ Intervals are named by letter: in C, D♯ and E♭ are the same fret but count a
 
 ## A chord
 
-- **Chord Shape:** the chord's fullest shape in the box (muted strings x, a barre as a bar); where the box holds more than one, numbered buttons under the neck switch between them. **Fingers** shows the fingers to play it with. With All boxes on, the fullest shape in each of the five boxes. See [[voicings]].
+- **Chord Shape:** the chord's fullest shape in the box (muted strings x, a barre as a bar); where the box holds more than one, numbered buttons beside Chord Shape switch between them. **Fingers** shows the fingers to play it with. With All boxes on, the fullest shape in each of the five boxes. See [[voicings]].
+- **Its scale:** the line under the neck names the chord's scale. Where that is one of the key's modes (Dm in A minor: D Dorian), the name is a button: it shows that mode, as its button under Modes does. The modes beside the neck never change by themselves; the key's own (A Aeolian in A minor) wears a red ring.
 - **Triads:** its triads in close position on one set of three adjacent strings, named from the low E (6–4, 5–3, 4–2, 3–1; 6–4 first, where players look for them) or all four sets, every inversion, each shape's notes joined. A four-note chord offers the triads inside it (G7: G and B°). See [[closeTriads]].
 
 ## More on the chord

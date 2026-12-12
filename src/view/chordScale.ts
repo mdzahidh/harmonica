@@ -47,6 +47,7 @@ export interface ChordScale {
   name: string;           // "D Dorian", or the notes when the scale has no common name
   how: string;            // "the C major scale from D", "the A minor scale with the chord's G♯"
   notes: ScaleNote[];     // by letter from the root
+  outside: boolean;       // the chord has a note off the key's scale: it is not one of the key's own chords
 }
 
 export function chordScale(c: TypedChord, key: Key): ChordScale {
@@ -79,7 +80,7 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
   const how = changed.length
     ? `the ${keyName} scale with the chord’s ${changed.map(pretty).join(' and ')}`
     : pcOf(root) === pcOf(key.tonic) ? `the ${keyName} scale` : `the ${keyName} scale from ${pretty(root)}`;
-  return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how, notes };
+  return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how, notes, outside: changed.length > 0 };
 }
 
 export interface OverTriad {

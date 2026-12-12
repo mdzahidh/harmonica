@@ -81,6 +81,9 @@ export interface MapHandle {
   /** the flat map folding into the circle of fifths: 0 the map … 1 the top three rows in one line of fifths …
    *  2 bent into a circle … 3 the plain circle; done() when it gets there */
   circle(to: number, animate: boolean, done?: () => void): void;
+  /** where a zoom by the buttons centers (map units): the chord drawn from the toolbar or the panel, else the
+   *  chord or note selected; null with nothing picked */
+  focus(): [number, number] | null;
 }
 
 export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Layers, onPick: (t: MapTriangle) => void,
@@ -228,6 +231,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // ---- the selected chord
   const defs = svg.querySelector('defs')!;
   let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null, selExtra: Pt[] = [];
+  let chordAt: [number, number] | null = null;      // the drawn chord's centroid, for focus()
+  const centroid = (q: Pt[]): [number, number] => { const ps = q.map(P); return [ps.reduce((a, p) => a + p[0], 0) / ps.length, ps.reduce((a, p) => a + p[1], 0) / ps.length]; };
   function selectNote(p: Pt | null) {
     gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
     selPlace = null; selPoint = p;
@@ -318,6 +323,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // ---- a chord built from the selected note: its tones on the lattice, its intervals as the map draws them
   // (5ths and major 3rds solid, minor 3rds dotted), its triangles tinted, the selected note's copy as anchor
   function chord(c: { name: string; root: number; shape: Pt[] } | null) {
+    chordAt = null;
     if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); return; }
     transition(null);
     // anchored on the selection; a chord typed in, with nothing selected, on the tonic
@@ -330,6 +336,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       -q.reduce((s, p) => s + Math.hypot(P(p)[0] - ax, P(p)[1] - ay), 0)];
     const q = cands.sort((u, w) => { const a = score(u), b = score(w); return b[0] - a[0] || b[1] - a[1] || b[2] - a[2]; })[0];
     if (!q) return;
+    chordAt = centroid(q.filter(p => has.has(id(p))).length ? q.filter(p => has.has(id(p))) : q);
     // only what lies on the map is drawn: a tone off its edge is left out with its lines
     const on = (p: Pt) => has.has(id(p));
     const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1];
@@ -494,5 +501,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     svg.append(pc);
   }
 
-  return { box, select, transition, selectNote, chord, blues, circle };
+  const focus = (): [number, number] | null => chordAt ?? (selPlace ? centroid(tri(...selPlace)) : selPoint ? P(selPoint) as [number, number] : null);
+  return { box, select, transition, selectNote, chord, blues, circle, focus };
 }

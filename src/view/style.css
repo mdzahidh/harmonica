@@ -67,7 +67,6 @@ svg.map.panning { cursor: grabbing; }
 .legend .dot i { width: 24px; height: 14px; border-radius: 2px; display: inline-block; }
 
 /* the disclosure: a chevron in the text color that turns when open */
-.howto { margin: 14px 0 0; font-size: 14px; }
 
 @media (max-width: 980px) {
   svg.map { height: 62vh; }
@@ -491,8 +490,13 @@ button.alt[aria-pressed="true"] { border-color: #1d4ed8; color: #1d4ed8; }
 .mg-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); padding-bottom: 3px; border-bottom: 1px solid var(--line); }
 .mode-chip { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
 .mode-chip:hover { background: var(--soft); }
-.mode-chip[aria-pressed="true"] { border-color: #c53030; box-shadow: inset 0 0 0 1px #c53030; }
-.mode-chip[aria-pressed="true"] b { color: #c53030; }
+/* picked: filled, as every pressed button; the key's own scale: the home's red ring, picked or not */
+.mode-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.mode-chip.key { border-color: var(--home); box-shadow: inset 0 0 0 1px var(--home); }
+.mode-chip.key b { color: var(--home); }
+.mode-chip.key[aria-pressed="true"] { background: var(--ink); border-color: var(--home); }
+.mode-chip.key[aria-pressed="true"] b { color: #fca5a5; }
+.mode-chip.inline { font-size: 12px; padding: 0 7px; line-height: 1.5; vertical-align: baseline; }
 .mode-line { margin: 4px 0 0; }
 .mode-line .fs { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 /* the scale's notes from home: name, degree, interval */
@@ -514,12 +518,14 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
   .stage.three > .diagram { grid-column: 1; grid-row: 1; }
   .stage.three > .rightcol { grid-column: 2; grid-row: 1; }
   .stage.three > .dock { grid-column: 1; grid-row: 1; }   /* in the map's cell, over its lower part */
-  /* the legend in the white space at the map's left, out of the map's way (it lets clicks through) */
-  .mapwrap > .legend { position: absolute; left: 10px; top: 10px; max-width: 250px; padding: 8px 10px; gap: 10px; border-radius: 8px;
-    background: rgba(255, 255, 255, .9); pointer-events: none; }
-  .mapwrap > .legend .keys { flex-direction: column; gap: 7px; }
-  .mapwrap > .legend .ckey { flex-direction: column; gap: 10px; }
-  .mapwrap > .legend .cb { width: 100%; }
+  /* the legend in the white space at the map's left: its button, and under it its card (open at first) */
+  .mapwrap > .mapside { position: absolute; left: 10px; top: 10px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; }
+  .mapwrap > .mapside.folded { width: auto; }
+  .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
+    border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(16, 24, 40, .06); }
+  .mapside > .legend .keys { flex-direction: column; gap: 7px; }
+  .mapside > .legend .ckey { flex-direction: column; gap: 10px; }
+  .mapside > .legend .cb { width: 100%; }
   .line-slot { bottom: var(--dock-cover, 10px); }
   /* a fixed height (main.ts sets it from the dock's width), so switching what the dock shows never resizes the map */
   .dock-body { height: var(--dock-body-h, 36dvh); overflow-y: auto; overscroll-behavior: contain; }
@@ -539,9 +545,10 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); gap: var(--gap); align-items: start; }
 /* The text (the scale's table and its modes) is a 260px column at the dock's left, scrolling by itself; the neck
    takes the rest, centered in it: as wide as its column, no taller than the dock lets it be (the neck's drawing,
-   664 × 230, is 2.89 times as wide as it is tall; the row over it, the lines under it and the padding take 125px, measured with a chord shown).
+   664 × 230, is 2.89 times as wide as it is tall; main.ts sets --neck-w so the neck, its row over it and its lines
+   under it fill the dock's height down to 18px from its bottom; until it has, 125px is kept for those).
    Under 772px inside (260 + 32 + 480) the text goes under the neck */
-.dock-pane { --gap: 32px; --tw: 260px; --nh: calc((var(--dock-body-h, 36dvh) - 125px) * 2.89);
+.dock-pane { --gap: 32px; --tw: 260px; --nh: var(--neck-w, calc((var(--dock-body-h, 36dvh) - 125px) * 2.89));
   --cw: calc(100cqw - var(--tw) - var(--gap)); --nw: min(var(--cw), var(--nh)); }
 .dock-scale > .ds-neck { justify-self: center; width: min(100%, max(480px, var(--nw))); }
 @media (min-width: 1101px) {
@@ -554,8 +561,15 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .ds-back:hover { background: var(--soft); }
 .ds-tools .seg, .ds-head .seg { display: inline-flex; }
 .ds-foot { display: flex; flex-direction: column; gap: 2px; }
+/* side by side, the neck is centered in its column: its lines may run on into the column's free space at the
+   right (half the slack), so they keep to one line where the column allows */
+@container (min-width: 772px) {
+  .ds-foot { margin-right: calc((min(var(--cw), max(480px, var(--nw))) - var(--cw)) / 2); }
+  .dock-scale > .ds-neck { overflow: visible; }
+}
 .ds-foot .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; }   /* the shape's and the triads' pickers on one line */
 .ds-foot .ds-row > * { margin: 0; }
+.ds-foot .ds-row { font-size: 12px; }   /* the caption's size */
 .mg-head { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); display: flex; align-items: center; gap: 4px; }
 .ds-title { margin: 2px 0 6px; }
 .ds-title .info, .ds-title button { vertical-align: middle; margin-left: 4px; }
@@ -598,7 +612,6 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .kb-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted #1d4ed8; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .kb-term:hover { color: #1d4ed8; text-decoration-style: solid; }
 .kb-term:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 2px; }
-.howto .kb-term { color: var(--accent); font-weight: 600; }
 /* Explanations off: the panels keep names, numbers and diagrams; their sentences go */
 .kb-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(17, 24, 39, .28); }
 .kb-scrim[hidden], .kb[hidden] { display: none; }
@@ -653,9 +666,13 @@ html.kb-on { overflow: hidden; }
 .kb-widget .phead { display: none; }
 .kb-widget svg.between { max-width: 380px; height: auto; }
 /* under the neck: what it shows, a Chord or a Scale, its name in bold */
-.ds-what { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 0; font-size: 14px; }
+/* one run of text that wraps only where it must (not a row of boxes, each wrapping alone) */
+.ds-what { margin: 8px 0 0; font-size: 12px; line-height: 1.45; }   /* the toolbar's size: the neck keeps the room */
+.ds-what > .ds-kind { margin-right: 2px; font-size: 10px; }
+.ds-what > .warn { display: inline; white-space: nowrap; }
+.ds-what > .warn svg { vertical-align: -2px; margin-right: 4px; }
 .ds-kind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }   /* a label, not a button: no frame */
-.ds-what > b { font-size: 16px; font-weight: 800; }
+.ds-what > b { font-size: 13px; font-weight: 800; }
 .ds-how { color: var(--mute); }
 .bar.hl { box-shadow: inset 0 0 0 2px #1d4ed8; }   /* a move picked in the panel: the bars where it happens */
 .move small.mbars { color: #1d4ed8; font-weight: 600; }
@@ -697,3 +714,27 @@ table.harm.over .rub { color: #c2410c; }
    triads' strings, dim while the triads are off, still pick a set (and turn the triads on) */
 .ds-tools .seg button.off { opacity: .4; cursor: default; }
 .ds-tools .seg.sets.idle button:not(:first-child) { color: var(--mute); }
+
+/* ---- the guide: a help mark at the map's top left; open, its card drops over the legend */
+.mapwrap > .guide { position: absolute; left: 8px; top: 8px; z-index: 2; font-size: 13px; color: var(--ink); }
+.gd-head, .lg-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 50%; cursor: pointer; box-shadow: 0 1px 3px rgba(16, 24, 40, .08); }
+.gd-head:hover, .gd-head[aria-expanded="true"], .lg-btn:hover, .lg-btn[aria-expanded="true"] { background: var(--soft); border-color: #c9d0db; }
+.gd-head:focus-visible, .lg-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.gd-body { position: absolute; z-index: 3; left: 0; top: calc(100% + 6px); width: 250px; box-sizing: border-box; padding: 10px 12px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+.gd-title { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-weight: 700; font-size: 13.5px; }
+.gd-links { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 0 0 9px; border-bottom: 1px solid var(--line); }
+.gd-links .kb-term { font-weight: 600; color: var(--accent); }
+.gd-tip { padding-top: 8px; }
+.gd-tip-head { display: flex; align-items: center; justify-content: space-between; }
+.gd-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #b7791f; }
+.gd-next { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; }
+.gd-next:hover { background: var(--soft); }
+.gd-text { margin: 4px 0 4px; line-height: 1.45; color: var(--ink); transition: opacity .2s; }
+.gd-text.fade { opacity: 0; }
+.gd-more { font: inherit; font-size: 12.5px; font-weight: 600; color: #1d4ed8; background: none; border: 0; padding: 0; cursor: pointer; }
+.gd-more::after { content: ' →'; }
+.gd-more:hover { text-decoration: underline; }
+
+.legend[hidden] { display: none; }

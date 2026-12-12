@@ -7,6 +7,7 @@ import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
+import { guide } from './guide';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
@@ -30,7 +31,7 @@ type Home = [number, '' | 'm'];
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false, legendOpen: true,
   /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
   dockH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
@@ -45,6 +46,7 @@ try {
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
   settings.circle = !!s.circle;
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
+  if (typeof s.legendOpen === 'boolean') settings.legendOpen = s.legendOpen;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
@@ -83,6 +85,24 @@ const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0', title: 'Fit' }, '⤢'));
 const legend = H('div', { class: 'legend' });
+// at the map's left: the legend; by the map's top-left corner, its help (articles, and a tip)
+const guideCard = guide();
+// the legend: a button (a key's marks in a column) that opens or folds it, open at first, remembered
+const legendIcon = () => {
+  const g = S('svg', { viewBox: '0 0 20 20', width: 20, height: 20, 'aria-hidden': 'true' });
+  g.append(S('path', { d: 'M3.2 6.2 L5.2 2.8 L7.2 6.2 Z M3.2 9.2 L7.2 9.2 L5.2 12.6 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
+    S('path', { d: 'M3.2 16 H7.2 M10 4.8 H17 M10 10.4 H17 M10 16 H17', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  return g;
+};
+const legendBtn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend' }, legendIcon());
+const mapSide = H('div', { class: 'mapside' }, legendBtn, legend);
+const syncLegend = () => {
+  const o = settings.legendOpen;
+  legend.hidden = !o; mapSide.classList.toggle('folded', !o);
+  legendBtn.setAttribute('aria-expanded', String(o)); legendBtn.title = o ? 'Hide the legend' : 'Show the legend';
+};
+legendBtn.addEventListener('click', () => { settings.legendOpen = !settings.legendOpen; save(); syncLegend(); requestAnimationFrame(placeHelp); });
+syncLegend();
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
 setWidget('keyBasics', el => renderKeyBasics(el, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' }));
@@ -222,20 +242,17 @@ const drawBluesNeck = () => {
 };
 // the key's box, picked under the map or in the chord shapes: both redraw
 onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
-// under the map: how to read it, and how the view's key (or blues) is built, both in the knowledge base
-const howToKey = H('span', {}, ' · ', term('keyBasics', 'How a key is built'));
-const howToBlues = H('span', {}, ' · ', term('bluesBasics', 'How the blues is built'));
 const homePick = H('span', { class: 'k' }, 'Home');
+const mapwrap = H('div', { class: 'mapwrap' }, svg, mapSide, guideCard.el, zoomBar, lineSlot);
 const stage = H('div', { class: 'stage three' },
-  H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, legend, zoomBar, lineSlot)),
+  H('section', { class: 'diagram' }, layerBar, bluesBar, mapwrap),
   rightCol, dock);
 
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
     H('div', { class: 'hd-tools' }, kbButton())),
-  stage,
-  howTo());
+  stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
@@ -260,13 +277,28 @@ function fitPanels() {
     // (a narrow dock, under 772px inside, stacks the text under the neck: then both)
     const text = dockBody.querySelector<HTMLElement>('.ds-text')?.scrollHeight ?? 0;      // whole, even where it scrolls
     const neckNeed = neckW / 2.89 + 125, stacked = paneW < 772;
-    // by default: the text whole (it scrolls only when dragged shorter), and the neck as tall as fits in half the map
+    // by default: the text whole (it scrolls only where the window is too short for it), and the neck as tall as fits in half the map
     // (the dock's bar and margins in it); dragged, up to the map's top 80px
     const mapH = map.getBoundingClientRect().height, chromeH = dock.offsetHeight - dockBody.offsetHeight + 10;
     const auto = stacked ? Math.min(paneW / 2.89 + 125 + text + 20, mapH / 2 - chromeH) : Math.max(text + 26, Math.min(neckNeed, mapH / 2 - chromeH));
-    root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(160, settings.dockH ?? auto)))}px`);
+    // never shorter than its text (side by side), dragged or not: the modes stay whole wherever the window allows
+    const floor = stacked ? 160 : Math.max(160, text + 26);
+    root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(floor, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
-  } else { root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); }
+    // the neck as wide as lets it, the row over it and the lines under it fill the dock's height, ending 18px from
+    // its bottom (its drawing keeps its proportions; its column's width caps it). A wider neck may wrap its lines
+    // differently, so a second pass settles it
+    for (let pass = 0; pass < 2 && !stacked; pass++) {
+      const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg');
+      if (!nk || !ns) { root.removeProperty('--neck-w'); break; }
+      const r = ns.getBoundingClientRect(); if (!r.height) break;
+      const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
+      const h = dockBody.clientHeight - 18 - top - (nk.offsetHeight - r.height);
+      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
+    }
+    if (stacked) root.removeProperty('--neck-w');
+  } else { root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); root.removeProperty('--neck-w'); }
+  placeHelp();
   if (!wide.matches) rightCol.style.height = '';
   // from its top (12px off the window's, once scrolled) down to the stage's bottom, or to the window's
   else rightCol.style.height = `${Math.round(Math.min(innerHeight - 12, stage.getBoundingClientRect().bottom) - Math.max(12, rightCol.getBoundingClientRect().top))}px`;
@@ -282,16 +314,30 @@ requestAnimationFrame(fitPanels);
 // ---------------------------------------------------------------- the map
 // a fit keeps the map clear of what lies over it (wide screens): the legend at its left, the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: legend.offsetWidth ? legend.offsetLeft + legend.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 }
+  ? { left: mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 }
   : { left: 0, bottom: 0 });
 let lastHome = '';
-zoomBar.addEventListener('click', e => { const z = (e.target as HTMLElement).dataset.z; if (z) pz.zoom(+z); });
+// the help floats just left of the map's top-left corner and goes with it as the map moves, kept inside the
+// map's free space: right of the legend, left of the zoom buttons, above the dock
+function placeHelp() {
+  const ctm = svg.getScreenCTM(), el = guideCard.el;
+  if (!ctm || !handle) return;
+  const p = new DOMPoint(handle.box[0], handle.box[1]).matrixTransform(ctm), w = mapwrap.getBoundingClientRect();
+  const minL = wide.matches && mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 8 : 8;
+  const maxL = Math.max(minL, zoomBar.offsetLeft - el.offsetWidth - 10);
+  const maxT = Math.max(8, mapwrap.clientHeight - (wide.matches ? dock.offsetHeight + 10 : 0) - el.offsetHeight - 8);
+  el.style.left = `${Math.round(Math.min(maxL, Math.max(minL, p.x - w.left - el.offsetWidth - 6)))}px`;
+  el.style.top = `${Math.round(Math.min(maxT, Math.max(8, p.y - w.top)))}px`;
+}
+new MutationObserver(() => requestAnimationFrame(placeHelp)).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
+new ResizeObserver(() => requestAnimationFrame(placeHelp)).observe(mapwrap);
+zoomBar.addEventListener('click', e => { const z = (e.target as HTMLElement).dataset.z; if (z) pz.zoom(+z, +z ? handle.focus() : null); });
 
 function draw() {
   const isBlues = settings.mode === 'blues';
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
-  howToKey.hidden = isBlues; howToBlues.hidden = !isBlues;
+  guideCard.setMode(isBlues);
   if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
   dockChrome();
@@ -760,10 +806,6 @@ function kbButton() {
   return b;
 }
 
-/** under the map: how to read it, an article in the knowledge base */
-function howTo() {
-  return H('p', { class: 'howto ex' }, term('readingMap', 'How to read the map'), howToKey, howToBlues);
-}
 
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h[0] !== home[0] || h[1] !== home[1])) setHome(h); });

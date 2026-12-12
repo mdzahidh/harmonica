@@ -8,7 +8,7 @@ import type { Row } from '../core/cd';
 import { info } from './info';
 import { functionOf, keysOf, qualityName, stepWords, triadName, type Triad } from './theory';
 import { interpretation, movesIn, movesOut, movesToAnyKey, numeralOf, outsideReadings, roleIn, sameAsAnyKey, voiceMoves, type AnyIn, type In, type Key, type Out, type Quality, type Reading, type VoiceMove } from './transitions';
-import { H, S } from './svg';
+import { H, S, warnIcon } from './svg';
 
 /** a move to show on the map: the other chord, which way it goes, and its voices (note names) */
 export interface Preview { name: string; root: string; quality: Quality; dir: 'in' | 'out'; held: string[]; moves: VoiceMove[];
@@ -96,12 +96,6 @@ export function renderPanel(box: HTMLElement, t: Triad | null, row: Row | null, 
     H('p', { class: 'keys' }, ...fmt(k.major, 'major')), H('p', { class: 'keys' }, ...fmt(k.minor, 'minor'))));
 }
 
-const warnIcon = () => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 15, height: 15, 'aria-hidden': 'true' });
-  s.append(S('path', { d: 'M8 1.8 L15 14.2 H1 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
-    S('path', { d: 'M8 6.2 V9.6 M8 11.9 V12', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
-  return s;
-};
 /** a chord outside the key: what it can still do here, or a plain warning that it is far */
 function outsideBox(keyName: string, why: Reading[]) {
   return H('div', { class: 'outside' },

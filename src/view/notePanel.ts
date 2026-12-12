@@ -2,19 +2,13 @@
 // the lattice), then what it is in the home key. A row's click draws its chord on the map from the note.
 import { xy, type Pt } from '../core/cd';
 import { CHORD_TYPES, chordOn, noteInKey, type ChordType } from './notes';
-import { H, S } from './svg';
+import { H, S, warnIcon } from './svg';
 import { pcOf, pretty } from './theory';
 import type { Key } from './transitions';
 
 export interface ChordShape { name: string; root: number; shape: Pt[] }
 export interface NotePanelEvents { chord(c: ChordShape | null): void; close(): void }
 
-const warnIcon = () => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 15, height: 15, 'aria-hidden': 'true' });
-  s.append(S('path', { d: 'M8 1.8 L15 14.2 H1 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
-    S('path', { d: 'M8 6.2 V9.6 M8 11.9 V12', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
-  return s;
-};
 const typeOf = (sym: string) => CHORD_TYPES.find(c => c.sym === sym)!;
 
 /** a chord's shape on the lattice, small: its tones at their true places (the map's geometry), the
