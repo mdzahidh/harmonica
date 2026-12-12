@@ -738,3 +738,10 @@ table.harm.over .rub { color: #c2410c; }
 .gd-more:hover { text-decoration: underline; }
 
 .legend[hidden] { display: none; }
+
+/* the arrow from a repeat on the map to the chord or note it repeats: drawn in, its head after it */
+.map-link { stroke-dasharray: 1; stroke-dashoffset: 1; animation: map-link-in .45s ease-out forwards; }
+.map-link-head { opacity: 0; animation: map-link-head .15s .38s ease-out forwards; }
+@keyframes map-link-in { to { stroke-dashoffset: 0; } }
+@keyframes map-link-head { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .map-link { animation: none; stroke-dashoffset: 0; } .map-link-head { animation: none; opacity: 1; } }

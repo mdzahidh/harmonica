@@ -27,6 +27,8 @@ const FS = 0.2, NR = 0.4;                       // font size and note radius, la
 const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
 const idf = (p: Pt) => p[0] + ',' + p[1];
 let patSeq = 0;
+/** a link to draw once the map is redrawn (a click on a repeat can redraw it, in the Blues view) */
+let nextLink: [Pt, Pt, 'tri' | 'note'] | null = null;
 
 function patternDefs(svg: SVGSVGElement, unit: number) {
   const defs = S('defs'), ids = new Map<string, string>();
@@ -98,7 +100,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const pat = patternDefs(svg, 0.17);
   const root = S('g'), layer = (cls: string) => { const g = S('g', { class: cls }); root.append(g); return g; };
   const gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
-    gSel = layer('sel'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues');
+    gSel = layer('sel'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
+    gLink = layer('links');
+  gLink.setAttribute('pointer-events', 'none');
   gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none');
   gBluesBase.setAttribute('pointer-events', 'none'); gBlues.setAttribute('pointer-events', 'none');
   svg.append(root);
@@ -124,7 +128,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const r = t.row, q = tri(...t.place), c = q.map(P), ts = geo ? geo.triScale(q) : 1;
     const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3;
     const g = S('g', { class: 'tri' });
-    g.addEventListener('click', () => onPick(t));
+    g.addEventListener('click', () => {
+      // a repeat (faded, there for continuity) picks the chord where the map has it, and an arrow shows the way
+      const o = t.faded ? original(t) : null;
+      if (!o) { onPick(t); return; }
+      linkTo([centroidPt(tri(...t.place)), centroidPt(tri(...o.place)), 'tri'], () => onPick(o));
+    });
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl';
     const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL) : BARE_FILL, lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill, class: 'fill' }));
@@ -132,12 +141,14 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle' };
     if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME }, '★'));
     const cn = t.names.join(' / ');
-    const txt = cn + (t.numeral ? ` (${t.numeral})` : '');
+    // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
+    const txt = cn + (t.numeral && !t.faded ? ` (${t.numeral})` : '');
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
     const fsName = Math.min(cn.includes('/') ? FS * 0.85 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
-    const dist = t.home ? 'home' : distText(r.vl, r.td12, L), dy = ((L.vl || L.td) ? 0 : FS * 0.35) * ts;
+    const showDist = (L.vl || L.td) && !t.faded;
+    const dist = t.home ? 'home' : distText(r.vl, r.td12, L), dy = (showDist ? 0 : FS * 0.35) * ts;
     g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab }, txt));
-    if (L.vl || L.td) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
+    if (showDist) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
     if (t.faded) g.append(S('polygon', { points: pts(q), fill: '#fff', 'fill-opacity': 0.8, 'pointer-events': 'none' }));   // repeats, there for continuity: well back
     if (L.scale && !inKey.has(t.place.join())) {        // outside the scale boundary: one shade further back
       const o = S('polygon', { points: pts(q), fill: '#fff', 'fill-opacity': 0.6, 'pointer-events': 'none' });
@@ -200,7 +211,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (onPickNote) {
       g.setAttribute('class', 'note');
       const hit = S('circle', { cx: x, cy: y, r: NR, fill: 'transparent', 'pointer-events': 'all' });
-      hit.addEventListener('click', e => { e.stopPropagation(); onPickNote([n.a, n.b]); });
+      hit.addEventListener('click', e => {
+        e.stopPropagation();
+        // a repeat picks the note where the map uses it, and an arrow shows the way
+        const o = n.used ? null : originalNote(n.a, n.b);
+        if (!o) { onPickNote([n.a, n.b]); return; }
+        linkTo([[n.a, n.b], o, 'note'], () => onPickNote(o));
+      });
       g.append(hit);
     }
     const paint = (L.color === 'td' || L.color === 'vl') && enc.note_colour && on;
@@ -213,16 +230,57 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     } else g.append(S('circle', { cx: x, cy: y, r: NR, fill: '#fff', stroke: on ? '#a0aec0' : '#d5dbe3', 'stroke-width': NR * 0.06 }));
     const ink = paint ? (relLum(fillN) < 0.3 ? '#ffffff' : '#111827') : on ? '#1a202c' : '#a0aec0';
     const mute = paint ? ink : on ? '#52514e' : '#b8c2d0';
-    const dist = distText(n.vl, n.td12, L), one = n.names.length === 1;
+    // a repeat (a note no chord of the map's own uses) shows only its name
+    const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1;
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
     if (n.root) g.append(S('text', { x, y: y + NR * (y0 - 0.36), 'font-size': FS * 0.95, 'text-anchor': 'middle', fill: HOME }, '★'));
-    n.names.forEach((ln, i) => g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': 600, fill: ink, 'text-anchor': 'middle' }, ln)));
+    n.names.forEach((ln, i) => g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': 600, fill: ink, 'text-anchor': 'middle' },
+      n.used ? ln : ln.replace(/ \(.*\)$/, ''))));
     if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
     if (geo) { const k = geo.noteScale([n.a, n.b]); g.setAttribute('transform', `translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`); }
     gNotes.append(g); noteEls.push({ g, a: n.a, b: n.b, used: n.used });
+  }
+
+  // ---- repeats: a faded chord or note links to the one it repeats, the nearest of the map's own
+  const centroidPt = (q: Pt[]): Pt => [(q[0][0] + q[1][0] + q[2][0]) / 3, (q[0][1] + q[1][1] + q[2][1]) / 3];
+  const dist2 = (u: Pt, v: Pt) => { const [x1, y1] = P(u), [x2, y2] = P(v); return (x1 - x2) ** 2 + (y1 - y2) ** 2; };
+  function original(t: MapTriangle) {
+    const c = centroidPt(tri(...t.place));
+    return m.triangles.filter(u => !u.faded && u.chord === t.chord && u.place[0] === t.place[0])
+      .sort((u, w) => dist2(centroidPt(tri(...u.place)), c) - dist2(centroidPt(tri(...w.place)), c))[0] ?? null;
+  }
+  function originalNote(a: number, b: number): Pt | null {
+    const me = m.notes.find(n => n.a === a && n.b === b)!, key = me.names.join('|');
+    const o = m.notes.filter(n => n.used && n.names.join('|') === key).sort((u, w) => dist2([u.a, u.b], [a, b]) - dist2([w.a, w.b], [a, b]))[0];
+    return o ? [o.a, o.b] : null;
+  }
+  // pick the original, then draw the arrow (on this map, or on the one the pick draws anew)
+  function linkTo(l: [Pt, Pt, 'tri' | 'note'], pick: () => void) {
+    nextLink = l; pick();
+    if (nextLink && gLink.isConnected) { drawLink(...nextLink); nextLink = null; }
+  }
+  // a curved arrow from the repeat to the original: bowed away from the map's middle, drawn in as it appears
+  function drawLink(from: Pt, to: Pt, kind: 'tri' | 'note') {
+    gLink.replaceChildren();
+    const [x1, y1] = P(from), [x2, y2] = P(to), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 1e-6) return;
+    const [bx, by, bw, bh] = box, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    let nx = -dy / len, ny = dx / len;
+    if ((mx + nx - (bx + bw / 2)) ** 2 + (my + ny - (by + bh / 2)) ** 2 < (mx - nx - (bx + bw / 2)) ** 2 + (my - ny - (by + bh / 2)) ** 2) { nx = -nx; ny = -ny; }
+    const bow = Math.min(1.6, 0.28 * len), qx = mx + nx * bow, qy = my + ny * bow;
+    // clear of the shapes at both ends: a note's ring, or a little way into the triangle
+    const gap = kind === 'note' ? NR * 1.25 : 0.12;
+    const unit = (ax: number, ay: number) => { const l = Math.hypot(ax, ay); return [ax / l, ay / l]; };
+    const [sx, sy] = unit(qx - x1, qy - y1), [ex, ey] = unit(x2 - qx, y2 - qy);
+    const ax = x1 + sx * gap, ay = y1 + sy * gap, zx = x2 - ex * (gap + FS * 0.3), zy = y2 - ey * (gap + FS * 0.3);
+    const ink = '#1d4ed8', w = FS * 0.2, h = FS * 0.75;
+    gLink.append(
+      S('circle', { cx: ax, cy: ay, r: w * 1.1, fill: ink }),
+      S('path', { d: `M${ax} ${ay} Q${qx} ${qy} ${zx} ${zy}`, fill: 'none', stroke: ink, 'stroke-width': w, 'stroke-linecap': 'round', class: 'map-link', pathLength: 1 }),
+      S('path', { d: `M${zx + ex * h} ${zy + ey * h} L${zx - ey * h * 0.55} ${zy + ex * h * 0.55} L${zx + ey * h * 0.55} ${zy - ex * h * 0.55} Z`, fill: ink, class: 'map-link-head' }));
   }
 
   // bounds, as in the reference's viewBox
@@ -234,7 +292,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   let chordAt: [number, number] | null = null;      // the drawn chord's centroid, for focus()
   const centroid = (q: Pt[]): [number, number] => { const ps = q.map(P); return [ps.reduce((a, p) => a + p[0], 0) / ps.length, ps.reduce((a, p) => a + p[1], 0) / ps.length]; };
   function selectNote(p: Pt | null) {
-    gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
+    gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
     selPlace = null; selPoint = p;
     svg.classList.toggle('selecting', !!p);
     litSel = p ? [id(p)] : []; relight();
@@ -243,7 +301,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     gSel.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: '#111827', 'stroke-width': FS * 0.3 }));
   }
   function select(sel: Selection | null) {
-    gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
+    gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
     svg.classList.toggle('selecting', !!sel);
     selPlace = sel?.place ?? null; selExtra = sel?.extra ?? [];
     litSel = sel ? [vkey(tri(...sel.place)), ...tri(...sel.place).map(id)] : [];
@@ -502,5 +560,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   }
 
   const focus = (): [number, number] | null => chordAt ?? (selPlace ? centroid(tri(...selPlace)) : selPoint ? P(selPoint) as [number, number] : null);
+  // a link asked for by a click that redrew the map: drawn once whoever redrew it has selected the original
+  if (nextLink) { const l = nextLink; nextLink = null; requestAnimationFrame(() => { if (gLink.isConnected) drawLink(...l); }); }
   return { box, select, transition, selectNote, chord, blues, circle, focus };
 }
