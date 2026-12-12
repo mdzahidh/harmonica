@@ -24,9 +24,9 @@ Intervals are named by letter: in C, D♯ and E♭ are the same fret but count a
 
 ## A chord
 
-- **Shape:** the chord's fullest shape in the box (muted strings x, a barre as a bar), with the box's other shapes for it underneath. With All boxes on, the fullest shape in each of the five boxes. See [[voicings]].
-- **Triads:** its triads in close position on one set of three adjacent strings (1–3, 2–4, 3–5, 4–6) or all four sets, every inversion, each shape's notes joined. A four-note chord offers the triads inside it (G7: G and B°). See [[closeTriads]].
+- **Chord Shape:** the chord's fullest shape in the box (muted strings x, a barre as a bar); where the box holds more than one, numbered buttons under the neck switch between them. **Fingers** shows the fingers to play it with. With All boxes on, the fullest shape in each of the five boxes. See [[voicings]].
+- **Triads:** its triads in close position on one set of three adjacent strings, named from the low E (6–4, 5–3, 4–2, 3–1; 6–4 first, where players look for them) or all four sets, every inversion, each shape's notes joined. A four-note chord offers the triads inside it (G7: G and B°). See [[closeTriads]].
 
-## Simple and Advanced
+## More on the chord
 
-Advanced adds a pane beside the neck: the chord's [[chordScale|scale in the key]] with its [[avoidNote|avoid notes]], and the key's [[upperTriads|triads over the root]] as chord charts (click one to see it on the map). It also says how far the hand moves from the previous chord.
+The chord's [[chordScale|scale in the key]] with its [[avoidNote|avoid notes]], and the key's [[upperTriads|triads over the root]] as chord charts, are in the right panel under the chord. Click a triad there to see the chord it makes on the map and on the neck.

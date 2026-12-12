@@ -14,9 +14,6 @@ The chips show it: chord tones outlined, tensions plain, [[avoidNote|avoid notes
 
 **Numbers count from the chord's root**, not from home: in G, B is the 3 ([[intervals]]).
 
-**The panel:**
-
-- Simple: the chord's [[closeTriads|triads on the neck]].
-- Advanced: adds the chord scale and the [[upperTriads|upper triads]] over the root.
+**In the app:** the chord scale and the [[upperTriads|upper triads]] over the root are in the right panel, under the chord picked; its [[closeTriads|triads on the neck]] are on the neck under the map.
 
 The chord's shape in the key's box is drawn on [[keyNeck|the neck]] under the map.

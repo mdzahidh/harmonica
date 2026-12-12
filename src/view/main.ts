@@ -13,16 +13,16 @@ import { renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { onBox } from './neck';
-import { renderTypedPanel, type Shape } from './chordShapes';
+import { renderTypedPanel, upperGroup, type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
-import { renderBlues, renderBluesBasics, renderLead } from './bluesPanel';
-import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, triadAt, type Move, type Triad } from './theory';
+import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
+import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
-import { H, S } from './svg';
+import { H, S, HOME } from './svg';
 import './style.css';
 
 type Home = [number, '' | 'm'];
@@ -30,7 +30,11 @@ type Home = [number, '' | 'm'];
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, explain: true, circle: false,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
+  /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
+  dockH: null as number | null,
+  /** the right panel's width, as dragged (null: its usual width) */
+  panelW: null as number | null,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9 };
 try {
@@ -40,8 +44,9 @@ try {
   settings.penta = !!s.penta; settings.major = !!s.major;
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
   settings.circle = !!s.circle;
-  if (typeof s.explain === 'boolean') settings.explain = s.explain;
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
+  if (typeof s.dockH === 'number') settings.dockH = s.dockH;
+  if (typeof s.panelW === 'number') settings.panelW = s.panelW;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
   delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
@@ -71,11 +76,10 @@ const keyGrid = H('div', { class: 'keygrid', role: 'group', 'aria-label': 'Home 
 const layerBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Layers' });
 const bluesBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Blues' });
 const modeSeg = H('div', { class: 'tabs', role: 'tablist', 'aria-label': 'View' });
-const subtitle = H('span', { class: 'tagline' });
 const svg = S('svg', { class: 'map', role: 'img' });
 const lineSlot = H('div', { class: 'line-slot' });
 const zoomBar = H('div', { class: 'zoom' },
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: 'Zoom in' }, '+'),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, '+'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0', title: 'Fit' }, '⤢'));
 const legend = H('div', { class: 'legend' });
@@ -95,6 +99,12 @@ const chevronV = (up: boolean) => {
   s.append(S('path', { d: up ? 'M3 10 L8 5 L13 10' : 'M3 6 L8 11 L13 6', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
+/** a chevron across: right (›) folds the panel away to the right, left (‹) opens it */
+const chevronH = (open: boolean) => {
+  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  s.append(S('path', { d: open ? 'M6 3 L11 8 L6 13' : 'M10 3 L5 8 L10 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return s;
+};
 /** a fold bar: the whole bar a button, its name and a chevron at the right (up opens, down folds) */
 function foldBar(k: Fold, cls: string) {
   const name = H('span', { class: 'fb-name' }), chev = H('span', { class: 'fb-chev' });
@@ -107,9 +117,80 @@ function foldBar(k: Fold, cls: string) {
 }
 const dockBar = foldBar('dockOpen', 'dock-bar');
 const dockBody = H('div', { class: 'dock-body' }, scaleBox);
-const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockBar.el, dockBody);
+// its height: a grip on its top edge, dragged (or the arrow keys); a double click (or Enter) gives back the height
+// the neck needs
+const dockGrip = H('div', { class: 'dock-grip', role: 'separator', 'aria-orientation': 'horizontal', 'aria-label': 'The neck’s height', tabindex: '0',
+  title: 'Drag to change the height; double-click for the height the neck needs' });
+const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockGrip, dockBar.el, dockBody);
+{
+  const bodyH = () => dockBody.getBoundingClientRect().height;
+  const setH = (h: number | null) => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); };
+  dockGrip.addEventListener('pointerdown', e => {
+    if (!settings.dockOpen) return;
+    e.preventDefault(); dockGrip.setPointerCapture(e.pointerId); dock.classList.add('sizing');
+    const y0 = e.clientY, h0 = bodyH();
+    const move = (m: PointerEvent) => setH(h0 + y0 - m.clientY);
+    const up = () => { dockGrip.removeEventListener('pointermove', move); dock.classList.remove('sizing'); save(); };
+    dockGrip.addEventListener('pointermove', move);
+    dockGrip.addEventListener('pointerup', up, { once: true }); dockGrip.addEventListener('pointercancel', up, { once: true });
+  });
+  dockGrip.addEventListener('dblclick', () => { setH(null); save(); });
+  dockGrip.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowUp' ? 24 : e.key === 'ArrowDown' ? -24 : 0;
+    if (d) { e.preventDefault(); setH(bodyH() + d); save(); }
+    else if (e.key === 'Enter') { e.preventDefault(); setH(null); save(); }
+  });
+}
 
-const rightCol = H('div', { class: 'rightcol' }, panel);
+// The right panel (wide screens): folded to a rail until it has something to show (a chord, a note, the blues'
+// form), then open; it never folds itself, only its button does. Its left edge drags for its width
+const rcFold = H('button', { type: 'button', class: 'rc-fold' });
+const rcEdge = H('div', { class: 'rc-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The panel’s width', tabindex: '0',
+  title: 'Drag to change the width; double-click for the usual width' });
+const rightCol = H('div', { class: 'rightcol folded' }, rcEdge, rcFold, H('span', { class: 'rc-label', 'aria-hidden': 'true' }, 'Details'), panel);
+let panelOpen = false;
+function setPanel(open: boolean) {
+  panelOpen = open;
+  rightCol.classList.toggle('folded', !open);
+  rcFold.replaceChildren(chevronH(open));
+  rcFold.setAttribute('aria-expanded', String(open));
+  rcFold.title = open ? 'Fold the panel' : 'Open the panel';
+  sizePanel();
+}
+const sizePanel = () => {
+  const w = settings.panelW === null ? '' : `${Math.round(Math.max(300, Math.min(settings.panelW, innerWidth * 0.6)))}px`;
+  if (panelOpen) { if (w) stage.style.setProperty('--rw', w); else stage.style.removeProperty('--rw'); }
+  else stage.style.setProperty('--rw', '44px');
+  requestAnimationFrame(fitPanels);
+};
+rcFold.addEventListener('click', e => { e.stopPropagation(); setPanel(!panelOpen); });
+rightCol.addEventListener('click', () => { if (!panelOpen && wide.matches) setPanel(true); });
+{
+  const setW = (w: number | null) => { settings.panelW = w === null ? null : Math.round(w); sizePanel(); };
+  rcEdge.addEventListener('pointerdown', e => {
+    e.preventDefault(); rcEdge.setPointerCapture(e.pointerId); document.documentElement.classList.add('sizing-w');
+    const x0 = e.clientX, w0 = rightCol.getBoundingClientRect().width;
+    const move = (m: PointerEvent) => setW(w0 + x0 - m.clientX);
+    const up = () => { rcEdge.removeEventListener('pointermove', move); document.documentElement.classList.remove('sizing-w'); save(); };
+    rcEdge.addEventListener('pointermove', move);
+    rcEdge.addEventListener('pointerup', up, { once: true }); rcEdge.addEventListener('pointercancel', up, { once: true });
+  });
+  rcEdge.addEventListener('dblclick', () => { setW(null); save(); });
+  rcEdge.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowLeft' ? 24 : e.key === 'ArrowRight' ? -24 : 0;
+    if (d) { e.preventDefault(); setW(rightCol.getBoundingClientRect().width + d); save(); }
+    else if (e.key === 'Enter') { e.preventDefault(); setW(null); save(); }
+  });
+}
+// it opens when something new comes to show: a panel that holds more than the hint, for a selection it has not
+// opened for yet (so a fold holds until the next chord or note)
+let openedFor = '';
+new MutationObserver(() => {
+  const only = panel.childElementCount === 1 && panel.firstElementChild!.classList.contains('hint');
+  if (only || !panel.childElementCount) { openedFor = ''; return; }
+  const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
+  if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); }
+}).observe(panel, { childList: true });
 
 function dockChrome() {
   dock.classList.toggle('folded', !settings.dockOpen); dockBody.hidden = !settings.dockOpen;
@@ -119,23 +200,24 @@ function dockChrome() {
 const drawScale = () => renderDock(scaleBox, {
   T: NAMES[mapRoot(...home)], home: { name: NAMES[home[0]], minor: home[1] === 'm' }, key: { tonic: NAMES[home[0]], kind: home[1] },
   keyName: keyName(), chord: cardChord,
-  ev: { chord: (sh: Shape | null) => {   // an upper triad, picked in the Advanced pane: the one chord on the map; off, the selection's own
-    panel.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    lineSlot.replaceChildren();
-    handle.chord(sh ?? (typed ? typedShape(typed) : null));
-    syncShowing();
-  } },
 });
-// in the blues: the same neck, the blues' scales beside it, the chord picked out (I7, IV7 or V7), and in Advanced
-// the lead over that chord
+/** an upper triad picked in the panel: the chord it makes, on the map and the neck; let go, the selection's own */
+const upperEv = { chord: (sh: Shape | null) => {
+  lineSlot.replaceChildren(); handle.transition(null);
+  handle.chord(sh ?? (typed ? typedShape(typed) : null));
+  showCard(sh ? readName(sh.name) ?? cardChord : baseChord());
+} };
+// in the blues: the same neck, the blues' scales beside it, and the chord on display or the one picked out (I7, IV7
+// or V7); the lead over it is in the right panel
 let neckBluesChord: number | null = null;
 const drawBluesNeck = () => {
+  // the chord: the one on display (a move or a row picked, a chord clicked), else the one of the three picked out
   const root = bluesRoot(), b = blues(root), r = bluesChord === null ? null : readChord(b.chords[bluesChord].name);
   if (bluesChord !== neckBluesChord) { neckBluesChord = bluesChord; if (bluesChord !== null) showOnNeck('chord'); }
   renderDock(scaleBox, {
     T: NAMES[mapRoot(home[0], 'm')], home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
-    keyName: `${root} blues`, chord: r?.ok ? r.chord : null, ev: { chord: () => {} },
-    blues: { advanced: pane => renderLead(pane, root, bluesChord) },
+    keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
+    blues: true,
   });
 };
 // the key's box, picked under the map or in the chord shapes: both redraw
@@ -145,12 +227,13 @@ const howToKey = H('span', {}, ' · ', term('keyBasics', 'How a key is built'));
 const howToBlues = H('span', {}, ' · ', term('bluesBasics', 'How the blues is built'));
 const homePick = H('span', { class: 'k' }, 'Home');
 const stage = H('div', { class: 'stage three' },
-  H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, zoomBar, lineSlot), legend),
+  H('section', { class: 'diagram' }, layerBar, bluesBar, H('div', { class: 'mapwrap' }, svg, legend, zoomBar, lineSlot)),
   rightCol, dock);
 
 app.append(
-  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, subtitle), H('div', { class: 'hd-tools' }, explainButton(), kbButton())),
-  H('div', { class: 'pick' }, homePick, rootBtns, keyGrid),
+  // one bar: the title, the two views, then the home key; the knowledge base at its right
+  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
+    H('div', { class: 'hd-tools' }, kbButton())),
   stage,
   howTo());
 
@@ -158,22 +241,49 @@ app.append(
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
 const wide = matchMedia('(min-width: 1101px)');
 function fitPanels() {
-  // the dock sits under the map and the left column (wide screens): they end above it; the right column runs
-  // the window's height beside it
-  const dh = wide.matches && !dock.hidden ? dock.offsetHeight + 12 : 0;
-  document.documentElement.style.setProperty('--dock-h', `${dh}px`);
-  // (the right column takes that height whole: the panel over the chord shapes, each scrolling by itself)
+  // Wide screens: the map fills the window under the page's header (its box's controls over it measured), and
+  // the dock floats over the map's lower part, folded to its bar or open: it never resizes the map. Open, it is as
+  // tall as dragged, or as a neck the dock's full width needs beside the 260px text (the neck's drawing is 2.89
+  // times as wide as it is tall; the row over it, the lines under it and the padding take 125px) or as its text,
+  // whichever is taller, and always
+  // leaves the map's top 80px in view. The right column runs beside, as tall as the map's box
+  const root = document.documentElement.style;
+  const box = document.querySelector('.diagram'), map = document.querySelector('svg.map');
+  if (box && map) {
+    const b = box.getBoundingClientRect(), m = map.getBoundingClientRect();
+    root.setProperty('--map-chrome', `${Math.round(b.top + scrollY + (m.top - b.top) + (b.bottom - m.bottom) + 12)}px`);
+  }
+  if (wide.matches && map) {
+    const paneW = dock.clientWidth - 32, neckW = Math.max(480, paneW - 260 - 32);   // the neck is never narrower than 480px
+    const most = Math.max(160, map.getBoundingClientRect().height - 80 - 10 - (dock.offsetHeight - dockBody.offsetHeight));
+    // what it needs: the neck's height, or the text's beside it (the scale's table and modes) where that is taller
+    // (a narrow dock, under 772px inside, stacks the text under the neck: then both)
+    const text = dockBody.querySelector<HTMLElement>('.ds-text')?.scrollHeight ?? 0;      // whole, even where it scrolls
+    const neckNeed = neckW / 2.89 + 125, stacked = paneW < 772;
+    // by default: the text whole (it scrolls only when dragged shorter), and the neck as tall as fits in half the map
+    // (the dock's bar and margins in it); dragged, up to the map's top 80px
+    const mapH = map.getBoundingClientRect().height, chromeH = dock.offsetHeight - dockBody.offsetHeight + 10;
+    const auto = stacked ? Math.min(paneW / 2.89 + 125 + text + 20, mapH / 2 - chromeH) : Math.max(text + 26, Math.min(neckNeed, mapH / 2 - chromeH));
+    root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(160, settings.dockH ?? auto)))}px`);
+    root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
+  } else { root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); }
   if (!wide.matches) rightCol.style.height = '';
-  else rightCol.style.height = `${Math.round(innerHeight - Math.max(12, rightCol.getBoundingClientRect().top) - 12)}px`;
+  // from its top (12px off the window's, once scrolled) down to the stage's bottom, or to the window's
+  else rightCol.style.height = `${Math.round(Math.min(innerHeight - 12, stage.getBoundingClientRect().bottom) - Math.max(12, rightCol.getBoundingClientRect().top))}px`;
 }
 new ResizeObserver(fitPanels).observe(dock);
+// and when what the dock shows changes (its text's height sets the dock's own)
+new MutationObserver(() => requestAnimationFrame(fitPanels)).observe(scaleBox, { childList: true });
 addEventListener('scroll', fitPanels, { passive: true });
 addEventListener('resize', fitPanels);
 wide.addEventListener('change', fitPanels);
 requestAnimationFrame(fitPanels);
 
 // ---------------------------------------------------------------- the map
-const pz = panZoom(svg);
+// a fit keeps the map clear of what lies over it (wide screens): the legend at its left, the dock at its bottom
+const pz = panZoom(svg, () => wide.matches
+  ? { left: legend.offsetWidth ? legend.offsetLeft + legend.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 }
+  : { left: 0, bottom: 0 });
 let lastHome = '';
 zoomBar.addEventListener('click', e => { const z = (e.target as HTMLElement).dataset.z; if (z) pz.zoom(+z); });
 
@@ -250,10 +360,13 @@ function drawBlues() {
   svg.setAttribute('aria-label', `Blues in ${bluesRoot()} on the map`);
   const b = blues(bluesRoot()), n = m.notes.find(x => x.root)!, R: Pt = [n.a, n.b];
   const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
-  handle = renderMap(svg, m, enc(), BARE, t => {                 // click one of the three chords to pick it out
-    const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.place.join() === ['up', ...at(x.step)].join());
-    bluesChord = i >= 0 && i !== bluesChord ? i : null; bluesBarIdx = null; draw();
-  });
+  // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
+  // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
+  handle = renderMap(svg, m, enc(), BARE, t => {
+    const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
+    if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
+    bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
+  }, p => selectNote(selNote && selNote.join() === p.join() ? null : p));
   const roots = [-1, 0, 1].map(at);                              // IV ← I → V along the fifths
   // the lead's notes on the map: the fundamentals (D A E) and the ♭7s they reach (C G D), as in the pentatonic layer
   const cur = b.chords[bluesChord ?? 0], deg = [['4', '1', '5'], ['♭3', '♭7', '4']] as const;
@@ -267,14 +380,42 @@ function drawBlues() {
     major: settings.major ? [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]] : null,   // A E B; F♯ C♯
     lead,
   });
-  renderBlues(panel, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: settings.lead }, {
-    bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
-  });
+  if (selected || selNote) showBluesSelection();
+  else {
+    lineSlot.replaceChildren();
+    renderBlues(panel, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: settings.lead }, {
+      bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
+      preview: showMove,
+    });
+    // the chord picked is the map's selection, its ♭7 too, so a move from the panel draws from it as in the Key view
+    if (bluesChord !== null) { const pt = at(b.chords[bluesChord].step); handle.select({ place: ['up', ...pt], edges: [], extra: [sev(pt)] }); }
+    showCard(null);
+  }
+  const now = `blues|${home.join()}|${selected ? selected.place.join() : selNote ? 'n' + selNote.join() : bluesChord}`;
+  if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
   syncBluesBar();
   // fit what is drawn (its notes are larger than the key's), centred, with an even margin all round
   const bb = svg.getBBox(), pad = 0.06 * Math.max(bb.width, bb.height);
   fitOnce(bb.width ? [bb.x - pad, bb.y - pad, bb.width + 2 * pad, bb.height + 2 * pad] : handle.box);
   showBluesLegend();
+}
+/** a chord or a note clicked in the blues: what it is in the blues, and only that */
+function showBluesSelection() {
+  const root = bluesRoot();
+  lineSlot.replaceChildren();
+  if (selNote) {
+    const [nm, alt] = names(selNote);
+    renderBluesNote(panel, root, nm, alt, () => selectNote(null));
+    handle.selectNote(selNote);
+    showCard(null);
+    return;
+  }
+  const t = selected = model.triangles.find(x => samePlace(x.place, selected!.place)) ?? null;
+  if (!t) { draw(); return; }
+  const tr = triadOf(t);
+  renderBluesTriad(panel, root, triadName(tr), qualityName(tr), tr.names[0], tr.kind, tr.names, () => select(null));
+  handle.select({ place: t.place, edges: [] });
+  showCard(triadName(tr));
 }
 const pentaBtn = H('button', { type: 'button', class: 'toggle' }, H('i', { 'aria-hidden': 'true' }), 'Minor pentatonic');
 pentaBtn.addEventListener('click', () => { settings.penta = !settings.penta; save(); draw(); });
@@ -291,13 +432,13 @@ function syncBluesBar() {
   chordSeg.hidden = !settings.lead;
   chordSeg.replaceChildren(...blues(bluesRoot()).chords.map((x, i) => {
     const btn = H('button', { type: 'button', 'aria-pressed': String(i === (bluesChord ?? 0)) }, H('b', {}, x.name), ` ${x.numeral}`);
-    btn.addEventListener('click', () => { bluesChord = i; bluesBarIdx = null; draw(); });
+    btn.addEventListener('click', () => { bluesChord = i; bluesBarIdx = null; selected = null; selNote = null; draw(); });
     return btn;
   }));
 }
 function showBluesLegend() {
   const r = bluesRoot(), b = blues(r), items: Node[] = [
-    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: '#d69e2e' }, '★')), `home: ${r} minor, the blues’ root`),
+    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), `home: ${r} minor, the blues’ root`),
     item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: '#fdf3e1', stroke: '#111827', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
       S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: '#111827', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-dasharray': '0 4.5' })),
       'a dominant 7th: its major triad, and the dotted minor 3rd out to the ♭7'),
@@ -327,9 +468,11 @@ function setHome(h: Home) {
 
 // ---------------------------------------------------------------- the selected chord
 const keyName = () => `${NAMES[home[0]]} ${home[1] ? 'minor' : 'major'}`;
+const keyOf = () => ({ tonic: NAMES[home[0]], kind: home[1] });
 const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
-function select(t: MapTriangle | null) { selected = t; selNote = null; typed = null; showSelection(); }
-function selectNote(p: Pt | null) { selNote = p; selected = null; typed = null; showSelection(); }
+// in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
+function select(t: MapTriangle | null) { selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
+function selectNote(p: Pt | null) { selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
 /** P, R or L: the reflected triangle if it is drawn, else the nearest drawn copy of that chord */
 function follow(mv: Move) {
   const want = mv.target.place.join(), [, ta, tb] = mv.target.place;
@@ -350,7 +493,7 @@ function goChord(name: string, kind: '' | 'm') {
 }
 /** a move from the panel, for the map: the other chord's shape on the lattice, and its voices as pitch classes */
 const SHAPE: Record<Quality, Pt[]> = {
-  '': [[0, 0], [0, 1], [1, 0]], m: [[0, 0], [1, -1], [1, 0]], '7': [[0, 0], [0, 1], [1, 0], [2, -1]],
+  '': [[0, 0], [0, 1], [1, 0]], m: [[0, 0], [1, -1], [1, 0]], '7': [[0, 0], [0, 1], [1, 0], [2, -1]], m7: [[0, 0], [1, -1], [1, 0], [2, -1]],
   '°': [[0, 0], [1, -1], [2, -2]], '°7': [[0, 0], [1, -1], [2, -2], [3, -3]],
 };
 const transitionView = (p: Preview): TransitionView => ({
@@ -359,14 +502,17 @@ const transitionView = (p: Preview): TransitionView => ({
 });
 let shownFor = '';
 /** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
-function showMove(p: Preview | null) {
-  handle.transition(p && transitionView(p));
+function showMove(p: BluesPreview | null) {
+  // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
+  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality] }); }
+  else handle.transition(p && transitionView(p));
   showCard(p ? p.name : baseChord());
   if (!p || !p.here) { lineSlot.replaceChildren(); return; }
   const other = { name: p.name, root: p.root, quality: p.quality };
   const [src, dst] = p.dir === 'in' ? [other, p.here] : [p.here, other];
   const card = lineCard({ src, dst, held: p.held, moves: p.moves }, () => {
-    panel.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    panel.querySelectorAll('.move[aria-pressed="true"], .irow[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     showMove(null);
   });
   lineSlot.replaceChildren(card);
@@ -409,6 +555,7 @@ function showSelection() {
   if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
     renderTypedPanel(panel, typed, { close: () => select(null) });
+    panel.append(upperGroup(typed, keyOf(), keyName(), upperEv));
     handle.select(null);
     handle.chord(typedShape(typed));
     showCard(typed);
@@ -425,6 +572,8 @@ function showSelection() {
   renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName(), key: { tonic: NAMES[home[0]], kind: home[1] } },
     { preview: showMove, close: () => select(null) });
   if (!t || !tr) { handle.select(null); showCard(null); return; }
+  const rc = readName(triadName(tr));
+  if (rc) panel.append(upperGroup(rc, keyOf(), keyName(), upperEv));
   handle.select({
     place: t.place,
     edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, go: () => follow(m) })),
@@ -433,9 +582,9 @@ function showSelection() {
 }
 
 // ---------------------------------------------------------------- one chord on display
-// One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in a panel (a row there, or an
-// upper triad in the neck's Advanced pane). The neck under the map follows it, and whatever put it there is outlined in the map's
-// chord color: the Chord box, the panel's head, or the row.
+// One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in the panel (a move, a row, an
+// upper triad). The neck under the map follows it, and whatever put it there is outlined in the map's
+// chord color: the Chord box or the row (a chord clicked on the map is marked there already).
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
@@ -446,13 +595,13 @@ function showCard(c: TypedChord | string | null) {
   if (chord && chord.name !== cardChord?.name) showOnNeck('chord');     // a new chord: the neck shows it
   cardChord = chord;
   syncShowing();
-  if (settings.mode === 'key') drawScale();
+  if (settings.mode === 'key') drawScale(); else if (chord) drawBluesNeck();
   dockChrome();
 }
 function syncShowing() {
   document.querySelectorAll('.showing').forEach(e => e.classList.remove('showing'));
-  const row = scaleBox.querySelector('.trow[aria-pressed="true"]') ?? panel.querySelector('.move[aria-pressed="true"], .irow[aria-pressed="true"]');
-  (row ?? (typed ? chordBoxEl : selected ? panel.querySelector('.phead') : null))?.classList.add('showing');
+  const row = panel.querySelector('.move[aria-pressed="true"], .irow[aria-pressed="true"], .trow[aria-pressed="true"]');
+  (row ?? (typed ? chordBoxEl : null))?.classList.add('showing');     // the panel's own chord needs no frame
 }
 // a click on the map's background (not on a chord or a badge) clears the selection
 svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .badge, .note')) select(null); });
@@ -466,7 +615,7 @@ setInfoContext(() => {
 ([['key', 'Key'], ['blues', 'Blues']] as const).forEach(([v, l]) => {
   const btn = H('button', { type: 'button', role: 'tab', 'data-m': v }, l);
   btn.addEventListener('click', () => {
-    settings.mode = v; selected = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode();
+    settings.mode = v; selected = null; selNote = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode();
     // the blues opens in its own key: A, or the last one picked in this view
     if (v === 'blues') setHome([settings.bluesRoot, 'm']); else draw();
   });
@@ -474,7 +623,6 @@ setInfoContext(() => {
 });
 const syncMode = () => {
   modeSeg.querySelectorAll<HTMLButtonElement>('button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.m === settings.mode)));
-  subtitle.textContent = settings.mode === 'blues' ? 'the blues on the map' : 'the key’s neighborhood';
 };
 
 // ---------------------------------------------------------------- the picker
@@ -500,15 +648,17 @@ function syncPicker() {
 
 // ---------------------------------------------------------------- the layers
 const toggles: [keyof Omit<Layers, 'color'>, string][] = [
-  ['scale', 'Scale boundary'], ['vl', 'Voice-leading distance'], ['td', 'Tonal distance']];
+  ['scale', 'Scale boundary'], ['vl', 'VL'], ['td', 'TD']];
+// the distances by their short names, as the panel and the knowledge base write them; ⓘ and the tooltip in full
+const FULL: Partial<Record<keyof Layers, string>> = { vl: 'Voice-leading distance (VL): how far the fingers move', td: 'Tonal distance (TD): how far the harmony travels, by ear' };
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
-([['mm', 'major/minor'], ['td', 'tonal'], ['vl', 'voice-leading']] as const).forEach(([v, l]) => {
-  const b = H('button', { type: 'button', 'data-c': v }, l);
+([['mm', 'major/minor'], ['td', 'TD'], ['vl', 'VL']] as const).forEach(([v, l]) => {
+  const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue' : `Colored by ${FULL[v]!.split(':')[0]}, from home` }, l);
   b.addEventListener('click', () => { settings.layers.color = v; changed(); });
   colorSeg.append(b);
 });
 toggles.forEach(([k, label]) => {
-  const b = H('button', { type: 'button', class: 'toggle', 'data-l': k }, H('i', { 'aria-hidden': 'true' }), label);
+  const b = H('button', { type: 'button', class: 'toggle', 'data-l': k, ...(FULL[k] ? { title: FULL[k] } : {}) }, H('i', { 'aria-hidden': 'true' }), label);
   b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; changed(); });
   layerBar.append(H('span', { class: 'tg' }, b, info(k)));
 });
@@ -572,7 +722,7 @@ function edgeSwatch([x1, y1, x2, y2, dot]: typeof EDGES[number]) {
 function showLegend(ends: [string, string]) {
   const L = settings.layers;
   const items: Node[] = [
-    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: '#d69e2e' }, '★')), 'home chord and root'),
+    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), 'home chord and root'),
     ...EDGES.map(e => item(edgeSwatch(e), e[5])),
     item(H('b', { class: 'eg faded' }, 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
   ];
@@ -610,17 +760,6 @@ function kbButton() {
   return b;
 }
 
-/** Explanations: on, the panels explain themselves in sentences; off, they keep their names, numbers and
- *  diagrams (for daily look-up), and the sentences are a click away in ⓘ and the knowledge base */
-function explainButton() {
-  const b = H('button', { type: 'button', class: 'explain', 'aria-pressed': String(settings.explain),
-    title: 'Show the panels’ explanations (off: names, numbers and diagrams only; ⓘ and the knowledge base still explain)' },
-    H('span', { class: 'sw', 'aria-hidden': 'true' }), 'Explanations');
-  const sync = () => { b.setAttribute('aria-pressed', String(settings.explain)); document.documentElement.classList.toggle('terse', !settings.explain); requestAnimationFrame(fitPanels); };
-  b.addEventListener('click', () => { settings.explain = !settings.explain; save(); sync(); });
-  sync();
-  return b;
-}
 /** under the map: how to read it, an article in the knowledge base */
 function howTo() {
   return H('p', { class: 'howto ex' }, term('readingMap', 'How to read the map'), howToKey, howToBlues);
@@ -629,7 +768,9 @@ function howTo() {
 // ---------------------------------------------------------------- go
 window.addEventListener('hashchange', () => { const h = parseHash(); if (h && (h[0] !== home[0] || h[1] !== home[1])) setHome(h); });
 window.addEventListener('resize', () => draw());
-syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);
+setPanel(false); syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);
+// once the dock has its height (the first layout done), fit the map again, clear of it
+requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
 { // ?kb=modes opens the knowledge base at that article
   const k = new URLSearchParams(location.search).get('kb');
   if (k) openKB(k);

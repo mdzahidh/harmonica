@@ -1,4 +1,6 @@
 export const NS = 'http://www.w3.org/2000/svg';
+/** home's color, one red everywhere: the star on the map's home chord and note, the neck's 1 and home (CSS --home) */
+export const HOME = '#c53030';
 type Attrs = Record<string, string | number>;
 
 export function S<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs = {}, text?: string): SVGElementTagNameMap[K] {

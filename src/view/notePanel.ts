@@ -9,11 +9,6 @@ import type { Key } from './transitions';
 export interface ChordShape { name: string; root: number; shape: Pt[] }
 export interface NotePanelEvents { chord(c: ChordShape | null): void; close(): void }
 
-const closeIcon = () => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
-  s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
-  return s;
-};
 const warnIcon = () => {
   const s = S('svg', { viewBox: '0 0 16 16', width: 15, height: 15, 'aria-hidden': 'true' });
   s.append(S('path', { d: 'M8 1.8 L15 14.2 H1 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
@@ -66,10 +61,8 @@ const group = (title: string, note: string, ...body: Node[]) =>
 export function renderNotePanel(box: HTMLElement, note: string, alt: string | undefined, mapDegree: string, key: Key, keyName: string, ev: NotePanelEvents) {
   box.replaceChildren();
   const n = pretty(note), k = noteInKey(key, note), pc = pcOf(note);
-  const x = H('button', { type: 'button', class: 'pclose', 'aria-label': 'Close' }, closeIcon());
-  x.addEventListener('click', ev.close);
   box.append(
-    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt ? `note · also ${pretty(alt)}` : 'note')), x),
+    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt ? `note · also ${pretty(alt)}` : 'note'))),
     H('p', { class: 'pkey' }, ...(k.onScale ? [`Degree ${mapDegree} of ${keyName}`]
       : [H('span', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`), H('span', { class: 'but' }, `· degree ${mapDegree}`)])));
 

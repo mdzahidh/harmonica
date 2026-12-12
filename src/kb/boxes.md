@@ -19,6 +19,8 @@ Most guitar methods use this numbering. The numbers are the same in every key; t
 
 **Minor keys** name and number the boxes by their minor chord's shapes, which makes the numbers equal the minor pentatonic box numbers. In A minor, box 1 is the Am E shape at frets 5–8.
 
+**A chord in a box** takes its own shape there, which is the box's name only for the tonic chord. With a chord on the neck, each box is named by the chord's shape: in C major, G sits in the G box (frets 4–8) as its D shape, and in the E box (7–10) as its C shape.
+
 **Written with the word:** a shape is always "the E shape", never a bare E, so it is not read as the note E or the E chord.
 
 **Details:** each box holds an unbroken run of the scale from the low string to the high one. The A shape needs a one-fret stretch for that. A box that would start behind the nut becomes the open position, frets 0–4.

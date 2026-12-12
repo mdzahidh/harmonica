@@ -48,11 +48,14 @@ export interface FrameOpts {
   sp?: number; shade?: boolean; onPick?: (i: number) => void;
   /** an "All boxes" pill at the row's right end, after the boxes' names: on when the whole neck is shown */
   all?: { on: boolean; pick: () => void };
+  /** a chord on display: each box named by the shape the chord takes there (shapes[i] for all[i]), not the key's */
+  chord?: { name: string; shapes: string[] };
 }
 export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, aria: string, fw = FW, o: FrameOpts = {}): Frame {
   const FW = fw, x = (f: number) => fx(f, fw), narrow = fw < FW_NARROW + 1, shade = o.shade ?? true;
   const pick = (i: number) => { o.onPick?.(i); pickBox(i); };
-  const Y0 = 50, SP = o.sp ?? 15, W = X0 + FW * N + 6, Ht = Y0 + 5 * SP + 24;
+  // the fret numbers under the low string, clear of its dots (radius 12.5, with the box shading 9 below the string)
+  const Y0 = 50, SP = o.sp ?? 15, W = X0 + FW * N + 6, Ht = Y0 + 5 * SP + 30;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
   if (shade) svg.append(band(bx, y(5) - 9, y(0) + 9, fw));
@@ -82,14 +85,17 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     for (let j = 0; j < cxs.length; j++) cxs[j] = Math.min(hi, Math.max(lo, cxs[j]));
   }
   for (const [i, b] of all.entries()) {
-    const cx = cxs[i], top = TOP, on = shade && b === bx;
+    const cx = cxs[i], top = TOP, on = shade && b === bx, sh = o.chord?.shapes[i] ?? b.shape, no = shapeNo(sh);
     const g = S('g', { class: 'boxlab' + (on ? ' on' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(on),
-      'aria-label': `The ${b.shape} shape (${shapeNo(b.shape)}), frets ${b.lo} to ${b.hi}` });
-    g.append(S('title', {}, `The ${b.shape} shape of ${keyName}, frets ${b.lo}–${b.hi}: shape ${shapeNo(b.shape)}, numbered from the E shape (root on the 6th string)`
-      + (minor ? `; the same as minor pentatonic box ${shapeNo(b.shape)}` : '') + '. Click to pick it'),
+      'aria-label': o.chord ? `${o.chord.name} in its ${sh} shape (${no}), the ${b.shape} box, frets ${b.lo} to ${b.hi}`
+        : `The ${b.shape} shape (${no}), frets ${b.lo} to ${b.hi}` });
+    g.append(S('title', {}, (o.chord
+      ? `${o.chord.name} in its ${sh} shape (${no}), in ${keyName}’s ${b.shape} shape box, frets ${b.lo}–${b.hi}`
+      : `The ${b.shape} shape of ${keyName}, frets ${b.lo}–${b.hi}: shape ${no}, numbered from the E shape (root on the 6th string)`
+        + (minor ? `; the same as minor pentatonic box ${no}` : '')) + '. Click to pick it'),
       S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
     const t = S('text', { x: cx, y: top + 13, 'text-anchor': 'middle' });
-    t.append(S('tspan', { class: 'l' }, b.shape), S('tspan', { class: 'n', dx: 2 }, `(${shapeNo(b.shape)})`));
+    t.append(S('tspan', { class: 'l' }, sh), S('tspan', { class: 'n', dx: 2 }, `(${no})`));
     g.append(t, S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, 'shape'));
     const go = (e: Event) => { e.stopPropagation(); pick(i); };
     g.addEventListener('click', go);

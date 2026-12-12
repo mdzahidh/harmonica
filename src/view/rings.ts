@@ -8,7 +8,7 @@
 // Twelve fifths close each ring (12-TET): a point and the one 12 fifths along are one note, one place.
 import { degreeOf, fret, mod, names, pcTD, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
-import { S } from './svg';
+import { S, HOME } from './svg';
 
 const NR = 0.4, FS = 0.2;
 const flatXY = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
@@ -98,7 +98,7 @@ export function plainCircle(g: { ccx: number; ccy: number; R: number; tk: number
     grp.append(S('circle', { cx: x, cy: y, r: NC, fill: '#fff', stroke: inKey ? '#1a202c' : '#a0aec0', 'stroke-width': NC * (inKey ? 0.09 : 0.06) }));
     nm.forEach((t, i) => grp.append(S('text', { x, y: y + FS * (nm.length > 1 ? (i ? 0.75 : -0.08) : home ? 0.6 : 0.38), 'font-size': FS * (nm.length > 1 ? 0.75 : 1.05),
       'font-weight': 700, fill: inKey ? '#1a202c' : '#718096', 'text-anchor': 'middle' }, t)));
-    if (home) grp.append(S('text', { x, y: y - NC * 0.25, 'font-size': FS * 0.9, 'text-anchor': 'middle', fill: '#d69e2e' }, '★'));
+    if (home) grp.append(S('text', { x, y: y - NC * 0.25, 'font-size': FS * 0.9, 'text-anchor': 'middle', fill: HOME }, '★'));
   }
   return grp;
 }

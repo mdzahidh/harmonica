@@ -17,4 +17,5 @@ For a chord in the box picked, the app lists the shapes you can actually play th
 
 Example: G in C major's A shape is the barre at fret 3, 355433.
 
-**The hand's move** (Advanced) is how far the hand travels from the previous chord's nearest shape, in half steps: each note to the nearest note of the other shape, both ways, halved. Unlike the map's [[vl|VL]], which counts pitch classes, it hears the octave: the notes are where the fingers are.
+
+**Fingers** (the Fingers button over a shape): 1 index, 2 middle, 3 ring, 4 little, as guitar methods teach them. One finger per fret from the index, at fret 1 in the open position (Cmaj7 x32000 is 3 2); the lower string takes the lower finger on one fret (E 022100: 2 3 1). The index barres the lowest fret when the shape needs more than four fingers (F 133211: 1 3 4 2 1 1), or across adjacent top strings to free the little finger (xx3211: 3 2 1 1). Where the fingers run out they close up (the A-shape barre x35553: 1 2 3 4 1; many players lay the ring finger across those three instead). A shape no hand holds is not offered: with a barre, at most one note may sit a full three frets past it, so the whole G-shape barre (F: 13-12-10-10-10-13) gives way to its lower five strings, 13-12-10-10-10-x (4 3 1 1 1), and a 9th chord to the grip players use, x5455x for D9.

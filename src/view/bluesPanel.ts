@@ -3,12 +3,19 @@
 // whose map is its relative major's.
 import { info } from './info';
 import { term } from './kb';
-import { INTERVALS, blues, fitOver, intervalNote, pcOf, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
+import { INTERVALS, blues, fitOver, intervalNote, pcOf, pretty, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
+import { bluesMoves, type BluesMove, type BluesSub } from './bluesMoves';
+import { noteInBlues, chordInBlues, type Over } from './bluesContext';
 import { H, S } from './svg';
+import type { Preview } from './panel';
+import { chordNotes, voiceMoves } from './transitions';
 import { fret, xy } from '../core/cd';
 
 export interface BluesState { root: string; relMajor: string; chord: number | null; bar: number | null; lead: boolean }
-export interface BluesEvents { bar(i: number): void }
+/** a move picked in the panel, for the map, its card and the neck: as the Key view's, the picked chord at one end;
+ *  `away`: a ii–V, whose move is not into the picked chord itself (only its shape goes on the map) */
+export type BluesPreview = Preview & { away?: boolean };
+export interface BluesEvents { bar(i: number): void; preview(p: BluesPreview | null): void }
 
 const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
   H('section', { class: 'psec' }, H('h3', {}, title, info(key)), ...body);
@@ -22,24 +29,69 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     H('div', { class: 'phead' }, H('h2', {}, `Blues in ${st.root}`, H('span', { class: 'sub' }, b.chords.map(x => x.name).join(' · ')))),
     H('p', { class: 'pkey ex' }, `Home is ${st.root} minor: the notes and chords of ${st.relMajor} major, so it is the same map with the star on ${st.root}.`));
 
-  // with the lead layer on, its section leads: it is what the map is showing
-  if (st.lead) box.append(leadSection(st.root, b.chords[st.chord ?? 0], b));
-
-  // the 12-bar form: click a bar to pick out its chord
-  const grid = H('div', { class: 'bars' }, ...b.form.map((x, i) => {
+  // the 12-bar form: click a bar to pick out its chord; a move picked below rings the bars where it happens
+  const bars = b.form.map((x, i) => {
     const cur = st.bar === i, same = st.chord !== null && b.chords.indexOf(x) === st.chord;
     const btn = H('button', { type: 'button', class: `bar${cur ? ' cur' : same ? ' same' : ''}`, 'aria-pressed': String(cur) },
       H('b', {}, x.name), H('small', {}, x.numeral));
     btn.addEventListener('click', () => ev.bar(i));
     return btn;
-  }));
-  box.append(sec('The 12-bar form', 'twelveBar', grid));
-}
+  });
+  box.append(sec('The 12-bar form', 'twelveBar', H('div', { class: 'bars' }, ...bars)));
 
-/** the dock's Advanced pane in the blues: the lead over the chord picked (I7 when none is) */
-export function renderLead(pane: HTMLElement, root: string, chord: number | null) {
-  const b = blues(root);
-  pane.replaceChildren(leadSection(root, b.chords[chord ?? 0], b));
+  // the chord picked, as the Key view's panel: its tones, then the moves out of it and into it in the blues
+  if (st.chord === null) {
+    box.append(H('p', { class: 'hint' }, 'Click a chord or a note on the map, or a bar of the form, to find out what it does in the blues.'));
+    return;
+  }
+  const c = b.chords[st.chord], { moves, subs } = bluesMoves(st.root);
+  const ROLE = ['1', '3', '5', '♭7'];
+  const ring = (m: BluesMove | null) => bars.forEach((el, i) => el.classList.toggle('hl', !!m && m.bars.some(([f, t]) => i === f - 1 || i === t - 1)));
+  const here = { name: c.name, root: c.root, quality: '7' as const };
+  /** a row that shows its move: one at a time across the panel, on the map, in a card and on the neck */
+  const pick = (btn: HTMLElement, p: BluesPreview, m: BluesMove | null) => {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.title = 'Show this move on the map and the neck';
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      box.querySelectorAll('.move[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', String(on)); ring(on ? m : null);
+      ev.preview(on ? p : null);
+    });
+    return btn;
+  };
+  const rows = (list: BluesMove[]) => {
+    const btns = list.map(m => {
+      const btn = H('button', { type: 'button', class: 'move', 'aria-pressed': 'false' },
+        H('span', { class: 'mtxt' },
+          H('span', { class: 'ihead' }, H('b', {}, `${m.from.name} → ${m.to.name}`), H('span', { class: 'rn' }, `(${m.from.numeral} → ${m.to.numeral})`), H('span', { class: 'term' }, m.term)),
+          H('span', { class: 'about' }, m.why),
+          H('small', { class: 'vl' }, `${m.voices.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')}${m.held.length ? ` · keeps ${m.held.join('–')}` : ''}`),
+          H('small', { class: 'mbars' }, m.bars.length ? `Bar${m.bars.length > 1 ? 's' : ''} ${m.bars.map(([f, t]) => `${f} → ${t}`).join(', ')}` : '')));
+      const out = m.from.numeral === c.numeral, other = out ? m.to : m.from;
+      return pick(btn, { name: other.name, root: other.root, quality: '7', dir: out ? 'out' : 'in', held: m.held,
+        moves: m.voices.map(v => ({ from: v.from, to: v.to, frets: v.frets })), here }, m);
+    });
+    return H('div', { class: 'moves' }, ...btns);
+  };
+  // a substitute: its move into the next chord, by the shortest voice leading (into the picked chord, or for a ii–V
+  // into the V before it)
+  const sub = (x: BluesSub) => {
+    const btn = H('button', { type: 'button', class: 'move' }, H('span', { class: 'mtxt' },
+      H('span', { class: 'ihead' }, H('b', {}, `${x.chord} → ${x.to.name}`), H('span', { class: 'rn' }, `(${x.numeral} → ${x.to.numeral})`), H('span', { class: 'term' }, x.term)),
+      H('span', { class: 'about' }, x.why)));
+    const vm = voiceMoves(chordNotes(x.src.root, x.src.quality), x.next.tones);
+    return pick(btn, { ...x.src, dir: 'in', ...vm, here: { name: x.next.name, root: x.next.root, quality: '7' }, away: x.next.numeral !== c.numeral }, null);
+  };
+  const into = subs.filter(x => x.to.numeral === c.numeral);
+  box.append(H('div', { class: 'pgroup' },
+    H('h2', { class: 'gtitle' }, `${c.name} · ${c.numeral}`),
+    H('p', { class: 'pnotes' }, ...c.tones.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ` ${ROLE[i]}`])),
+    H('p', { class: 'gnote' }, `Its guide tones, ${c.tones[1]} and ${c.tones[3]} (its 3 and ♭7, a tritone apart), carry every move: click one to ring its bars in the form.`),
+    sec(`Out of ${c.name}`, 'bluesMoves', rows(moves.filter(m => m.from.numeral === c.numeral))),
+    sec(`Into ${c.name}`, 'bluesMoves', rows(moves.filter(m => m.to.numeral === c.numeral))),
+    ...(into.length ? [sec(`Substitutes into ${c.name}`, 'bluesSubs', H('div', { class: 'moves' }, ...into.map(sub)))] : []),
+    leadSection(st.root, c, b)));
 }
 
 /** the Blues basics, the ideas that hold for every chord (an article in the knowledge base, drawn live) */
@@ -248,4 +300,56 @@ function ruler(m: PracticeMove, root: string) {
   s.append(S('circle', { cx: x0, cy: Y, r: 4.5, fill: m.outside ? '#fff' : PENT, stroke: PENT, 'stroke-width': 1.6 }),
     S('rect', { x: x1 - 4, y: Y - 4, width: 8, height: 8, transform: `rotate(45 ${x1} ${Y})`, fill: m.harmonic === null ? '#c2410c' : FIT }));
   return s;
+}
+
+// ---------------------------------------------------------------- a note or a chord clicked in the Blues view
+// Shown on top of the Key view's own panel for it (read in the blues' minor key): first what it is in the blues.
+const listed = (xs: string[]) => xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+const TERM: Partial<Record<string, string>> = { '♭3': 'blue3', '♭5': 'bluesScale' };
+
+// (Escape or a click on the map's background clears what the panel shows)
+const head = (title: string, sub: string, _close: () => void) =>
+  H('div', { class: 'phead' }, H('h2', {}, title, H('span', { class: 'sub' }, sub)));
+
+/** a note in the blues: its interval and job, its scales, and its fit over I7, IV7 and V7; a note with no job
+ *  in the blues (in neither pentatonic, fitting no chord) gets its interval and nothing more */
+export function renderBluesNote(box: HTMLElement, root: string, note: string, alt: string | undefined, close: () => void) {
+  const n = noteInBlues(root, note), N = pretty(note), t = TERM[n.interval];
+  box.replaceChildren(head(N, alt ? `note · also ${pretty(alt)}` : 'note', close));
+  if (!n.scales.length && !n.bars) {
+    box.append(H('p', { class: 'pkey' }, `${n.interval} from ${root}: no job in the blues. It is in neither pentatonic and fits none of the three chords.`));
+    return;
+  }
+  const fit = (o: Over) => o.harmonic !== null
+    ? H('span', { class: 'ok' }, `fits, h${o.harmonic}`)
+    : H('span', { class: 'rub' }, o.bend ? `rubs: bend +${o.bend.frets} to ${o.bend.to}` : 'rubs');
+  box.append(
+    H('p', { class: 'pkey' }, `${n.interval} from ${root} · `, t ? term(t, n.name) : n.name),
+    H('p', { class: 'prole' }, n.role),
+    H('p', { class: 'pscales' }, n.scales.length ? `In the ${root} ${listed(n.scales)}.` : 'In neither pentatonic.'),
+    sec(`${N} over the three chords`, 'fit',
+      H('table', { class: 'harm over' },
+        H('thead', {}, H('tr', {}, ...['Chord', `${N} is its`, 'Fit'].map(h => H('th', {}, h)))),
+        H('tbody', {}, ...n.over.map(o => H('tr', {},
+          H('td', {}, H('b', {}, o.chord.name), ' ', H('small', {}, o.chord.numeral)), H('td', {}, o.interval), H('td', {}, fit(o)))))),
+      H('p', { class: 'psub' }, `It fits in ${n.bars} of the 12 bars.`)));
+}
+
+/** a triad other than the three: its numeral and job in the blues, and its notes against the two pentatonics;
+ *  a chord with no job in the blues gets its numeral and nothing more */
+export function renderBluesTriad(box: HTMLElement, root: string, name: string, quality: string, chordRoot: string, kind: '' | 'm', notes: string[], close: () => void) {
+  const c = chordInBlues(root, chordRoot, kind, notes);
+  box.replaceChildren(head(name, quality, close));
+  if (!c.role) {
+    box.append(H('p', { class: 'pkey' }, `${c.numeral} from ${root}: no standard job in the blues `, info('bluesChords')));
+    return;
+  }
+  const inMinor = c.tones.filter(x => x.minor), inMajor = c.tones.filter(x => x.major);
+  const share = (xs: typeof c.tones, s: string) => H('p', {}, `In the ${root} ${s} pentatonic: `,
+    xs.length ? H('b', {}, xs.map(x => x.name).join(' ')) : 'none', xs.length === 3 ? ' (all three)' : xs.length ? ` (${xs.length} of 3)` : '');
+  box.append(
+    H('p', { class: 'pkey' }, `${c.numeral} in the ${root} blues `, info('bluesChords')),
+    H('p', { class: 'pnotes' }, ...c.tones.flatMap((x, i) => [...(i ? [' · '] : []), H('b', {}, x.name), ` ${x.interval}`])),
+    H('p', { class: 'prole' }, c.role),
+    sec('Its notes in the lead', 'pentatonic', share(inMinor, 'minor'), share(inMajor, 'major')));
 }

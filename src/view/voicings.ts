@@ -81,6 +81,15 @@ export function boxes(tonic: number, minor: boolean): Box[] {
     return { shape: minor ? MINOR_NAME[n] : n, lo: Math.max(0, lo), hi: lo < 0 ? Math.max(hi, 4) : hi };
   }).sort((x, y) => x.lo - y.lo);
 }
+/** the shape a chord takes in one of the key's boxes: the chord's own five shapes lie in the windows boxes() gives
+ *  for its root (major, or minor named by the minor chord's shapes), and the box takes the one whose window sits
+ *  nearest it, around the neck. A chord other than the tonic takes another shape than the box's name: in C major's
+ *  G box (frets 4–8), G is played in its D shape (xx5787), and in the E box (7–10) in its C shape */
+export function chordShapeIn(b: Box, root: number, minor: boolean): string {
+  const mid = (x: Box) => (x.lo + x.hi) / 2, gap = (d: number) => Math.min(mod(d, 12), mod(-d, 12));
+  const own = boxes(root, minor);
+  return own.reduce((p, q) => (gap(mid(q) - mid(b)) < gap(mid(p) - mid(b)) ? q : p)).shape;
+}
 /** a shape lies in the box: its fretted notes inside it, open strings only in a box at the nut */
 export const inBox = (frets: (number | null)[], b: Box) =>
   frets.every(f => f === null || (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
@@ -135,10 +144,68 @@ function fingering(fr: (number | null)[]): { fingers: number; barre: number | nu
   if (!fretted.length) return { fingers: 0, barre: null };
   const minF = Math.min(...fretted.map(x => x[1])), on = fretted.filter(x => x[1] === minF).map(x => x[0]);
   if (played.some(([s, f]) => f === 0 && s > on[0] && s < on[on.length - 1])) return null;
-  if (fretted.length <= 4) return { fingers: fretted.length, barre: null };
+  if (fretted.length <= 4) return fingersFor(fr) ? { fingers: fretted.length, barre: null } : null;
   if (played.some(([s, f]) => s > on[0] && f < minF)) return null;              // an open string under the barre
   const fingers = 1 + fretted.filter(([, f]) => f > minF).length;
-  return fingers > 4 ? null : { fingers, barre: minF };
+  return fingers > 4 || !fingersFor(fr) ? null : { fingers, barre: minF };
+}
+
+/** the fingers a player puts on a shape, per string (1 index … 4 little; null on an open or muted string), or null
+ *  when no hand plays it. The rules guitar methods teach:
+ *  - one finger per fret from the index at the lowest fret (at fret 1 in the open position): a note k frets above
+ *    it wants finger k + 1 (Am barre 577555: 1 3 4 1 1 1, not 1 2 3; Cmaj7 x32000: 3 2), squeezed together only
+ *    where the fingers run out (A-shape barre x35553: 2 3 4); of equals, the higher fingers (Em 022000: 2 3);
+ *  - a higher finger never sits on a lower fret, and reaches at most one fret past its place;
+ *  - on one fret, the lower string takes the lower finger (E 022100: 2 3 1; G 320003: 3 2 4);
+ *  - the index barres the lowest fret when the shape needs more than four fingers (F 133211: 1 3 4 2 1 1), and may
+ *    lie across adjacent strings on that fret where it frees the fourth finger (xx3211: 3 2 1 1; A x02220 stays
+ *    1 2 3), but never across an open string
+ *    or a muted one, which it would sound; it does not barre strings apart (D xx0232 is 1 3 2, not a barre).
+ *  - with a barre, at most one note a full three frets past it: the whole G-shape barre (13-12-10-10-10-13 for F)
+ *    is no shape players hold; they take its parts (xx-10-10-10-13, or 13-12-10-10-10-x).
+ *  Of the fingerings these allow, the one nearest one finger per fret wins, a barre not needed counting one more */
+export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
+  const notes = fr.flatMap((f, s) => (f === null || f === 0 ? [] : [{ s, f }]));
+  const out: (number | null)[] = fr.map(() => null);
+  if (!notes.length) return out;
+  const minF = Math.min(...notes.map(n => n.f)), atMin = notes.filter(n => n.f === minF);
+  const lo = atMin[0].s, hi = atMin[atMin.length - 1].s;
+  // a barre: every string between its ends played at or above its fret; laid only by need, or on adjacent strings
+  const canBarre = atMin.length > 1 && fr.slice(lo, hi + 1).every(f => f !== null && f >= minF);
+  const adjacent = fr.slice(lo, hi + 1).every(f => f === minF);
+  const options = [false, ...(canBarre && (notes.length > 4 || (adjacent && notes.length === 4)) ? [true] : [])];
+  // the index's fret: the first in the open position (the hand stays there, Cmaj7 x32000 is 3 2), else the lowest
+  const base = fr.includes(0) ? 1 : minF;
+  let best: [number, number[]] | null = null;
+  for (const barre of options) {
+    const rest = barre ? notes.filter(n => n.f !== minF) : notes;
+    const fixed = barre ? atMin.map(n => ({ ...n, g: 1 })) : [];
+    const free = barre ? [2, 3, 4] : [1, 2, 3, 4];
+    if (rest.length > free.length) continue;
+    const g: number[] = [];
+    const walk = (i: number, used: Set<number>) => {
+      if (i === rest.length) {
+        const all = [...fixed, ...rest.map((n, j) => ({ ...n, g: g[j] }))];
+        for (const a of all) for (const b of all) {
+          if (a.g >= b.g) continue;
+          if (a.f > b.f || b.f - a.f > b.g - a.g + 1) return;           // order up the neck, and the reach
+          if (a.f === b.f && a.s > b.s) return;                          // on one fret, the lower string first
+        }
+        // with the index across the strings, one note at most a full three frets past it (the G-shape barre,
+        // 3 2 1 1 1 4 with both outer strings at the far end, is a stretch players leave for its parts)
+        if (barre && all.filter(n => n.f - minF >= 3).length > 1) return;
+        // ties go to the higher fingers, which keep the index free (Em 022000: 2 3; Fm 133111: 1 3 4 1 1 1)
+        const cost = all.reduce((c, n) => c + Math.abs(n.g - (n.f - base + 1)) - n.g / 1000, 0) + (barre && notes.length <= 4 ? 1 : 0);
+        if (!best || cost < best[0]) best = [cost, all.map(n => n.s * 10 + n.g)];
+        return;
+      }
+      for (const k of free) if (!used.has(k)) { g[i] = k; used.add(k); walk(i + 1, used); used.delete(k); }
+    };
+    walk(0, new Set());
+  }
+  if (!best) return null;
+  for (const x of (best as [number, number[]])[1]) out[Math.floor(x / 10)] = x % 10;
+  return out;
 }
 
 /** a triad over a bass note, as guitarists play an upper-structure triad: the triad on three adjacent strings

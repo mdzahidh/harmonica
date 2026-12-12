@@ -1,0 +1,73 @@
+// What a note or a chord clicked on the Blues view's map is in the blues (no DOM). Everything counts from the
+// blues' root: a note by its interval (1 ♭3 4 …), a chord by its numeral (♭III, ii …). A note's fit over each of
+// the three chords is computed (its harmonic number in that root's series, as in the lead layer); the roles are
+// the standard ones of blues and jazz-blues practice.
+import { mod } from '../core/cd';
+import { INTERVALS, blues, harmonicOf, intervalNote, pcOf, pretty, type BluesChord, type Interval } from './theory';
+
+const MINOR_PENTA = [0, 3, 5, 7, 10], BLUES_SCALE = [0, 3, 5, 6, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
+
+/** each interval's name and job in the blues, the same in every blues key */
+const NOTE_ROLE: Record<Interval, [string, string]> = {
+  '1': ['the root', 'Home: most phrases end here.'],
+  '♭2': ['a chromatic note', 'In neither pentatonic: a passing note a half step above the root.'],
+  '2': ['the 2nd (the 9th)', 'From the major pentatonic; B.B. King bends it a whole step to the 3.'],
+  '♭3': ['the blue third', 'The minor pentatonic’s 3rd against I7’s major 3rd: curled up toward the 3, or slid into it.'],
+  '3': ['the major 3rd', 'I7’s own 3rd, from the major pentatonic: reached by the ♭3 → 3 hammer-on or slide.'],
+  '4': ['the 4th', 'In the minor pentatonic and IV7’s root; often bent a whole step to the 5.'],
+  '♭5': ['the blue fifth', 'The blues scale’s one added note: a passing tone between the 4 and the 5.'],
+  '5': ['the 5th', 'In both pentatonics, and V7’s root.'],
+  '♭6': ['a chromatic note', 'In neither pentatonic: a passing note that falls to the 5.'],
+  '6': ['the 6th', 'The major pentatonic’s sweet note; bent a half step to the ♭7.'],
+  '♭7': ['the blue seventh', 'In the minor pentatonic and I7’s own 7th; bent up to the root.'],
+  '7': ['the major 7th', 'It clashes with I7’s ♭7: only a leading tone into the root, in passing.'],
+};
+
+export interface Over { chord: BluesChord; interval: Interval; harmonic: number | null;
+  /** a rubbing note: the nearest fit a half or whole step up, the bend */
+  bend: { frets: number; to: string; harmonic: number } | null }
+export interface NoteInBlues { interval: Interval; name: string; role: string; scales: string[]; over: Over[]; bars: number }
+
+/** a note (any spelling) in the blues on `root` */
+export function noteInBlues(root: string, note: string): NoteInBlues {
+  const b = blues(root), pc = pcOf(note), k = mod(pc - pcOf(root), 12), interval = INTERVALS[k];
+  const scales = [[MINOR_PENTA, 'minor pentatonic'], [BLUES_SCALE, 'blues scale'], [MAJOR_PENTA, 'major pentatonic']]
+    .filter(([s]) => (s as number[]).includes(k)).map(([, n]) => n as string);
+  const over = b.chords.map((c): Over => {
+    const h = harmonicOf(pc - pcOf(c.root));
+    let bend: Over['bend'] = null;
+    if (h === null) for (const up of [1, 2]) {
+      const hp = harmonicOf(pc + up - pcOf(c.root));
+      if (hp !== null) { bend = { frets: up, to: pretty(intervalNote(c.root, mod(pc + up - pcOf(c.root), 12))), harmonic: hp }; break; }
+    }
+    return { chord: c, interval: INTERVALS[mod(pc - pcOf(c.root), 12)], harmonic: h, bend };
+  });
+  const bars = b.form.filter(c => harmonicOf(pc - pcOf(c.root)) !== null).length;
+  return { interval, name: NOTE_ROLE[interval][0], role: NOTE_ROLE[interval][1], scales, over, bars };
+}
+
+const ROMAN = ['I', '♭II', 'II', '♭III', 'III', 'IV', '♭V', 'V', '♭VI', 'VI', '♭VII', 'VII'];
+/** a triad's job in the blues, by its numeral (lower case: minor); the three dominant 7ths have their own panel */
+const CHORD_ROLE: Record<string, string> = {
+  i: 'The minor blues’ home, as i7: its ♭3 is a chord tone there, so the whole minor pentatonic sits on it.',
+  iv: 'The minor blues’ IV, as iv7.',
+  ii: 'As ii7, bar 9 of a jazz blues (ii7 → V7 → I7), and the ii of the turnaround.',
+  iii: 'As iii7, the turnaround of a jazz blues: iii7 → VI7 → ii7 → V7.',
+  v: 'As v7 → I7, the ii–V into IV: bar 4 of a jazz blues.',
+  vi: 'As vi7, the I → vi → ii → V turnaround.',
+  '♭II': 'As ♭II7, the tritone substitute for V7: it slides into I7 from a half step above.',
+  II: 'As II7, the V of V: II7 → V7 in a turnaround.',
+  '♭III': 'The ♭III of blues rock: its notes are the minor pentatonic’s ♭3, 5 and ♭7, the lead’s own notes as a chord (riffs like I → ♭III → IV).',
+  '♭VI': 'As ♭VI7: bar 9 of a minor blues (♭VI7 → V7), and in a turnaround it slides a half step down onto V7.',
+  VI: 'As VI7, the V of ii: bar 8 of a jazz blues, I7 → VI7 → ii7 → V7.',
+  '♭VII': 'The ♭VII of blues rock: the ♭7, 2 and 4 from the root; ♭VII → IV → I is the rock ending.',
+};
+export interface ChordInBlues { numeral: string; role: string; tones: { name: string; interval: Interval; minor: boolean; major: boolean }[] }
+/** a triad (root, kind, its three notes) in the blues on `root` */
+export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', notes: string[]): ChordInBlues {
+  const k = mod(pcOf(chordRoot) - pcOf(root), 12), numeral = kind ? ROMAN[k].replace(/[IV]+/, s => s.toLowerCase()) : ROMAN[k];
+  return {
+    numeral, role: CHORD_ROLE[numeral] ?? '',
+    tones: notes.map(n => { const i = mod(pcOf(n) - pcOf(root), 12); return { name: n, interval: INTERVALS[i], minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
+  };
+}

@@ -1,5 +1,5 @@
 :root {
-  --ink: #111827; --mute: #5b6472; --line: #e3e7ee; --soft: #f6f7f9; --card: #ffffff; --accent: #2b4c7e; --gold: #d69e2e;
+  --ink: #111827; --mute: #5b6472; --line: #e3e7ee; --soft: #f6f7f9; --card: #ffffff; --accent: #2b4c7e; --gold: #d69e2e; --home: #c53030;
   --warn: #9a5800; --warn-bg: #fff8eb; --warn-line: #f0d29a;
   color-scheme: light; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fbfbfc;
   font-size: 15px; line-height: 1.45;
@@ -12,7 +12,6 @@ button, select { font: inherit; color: inherit; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 0 10px; }
 .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
-.brand .tagline { color: var(--mute); }
 /* the two views, as tabs after the title */
 .brand { align-items: center; }
 .tabs { display: inline-flex; gap: 6px; margin-left: 14px; }
@@ -26,7 +25,7 @@ h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
 .btn.ghost { background: transparent; }
 .btn.icon { width: 32px; height: 32px; padding: 0; font-size: 18px; line-height: 1; }
 
-.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-left: 14px; }   /* in the top bar, after the views */
 .k { color: var(--mute); font-size: 13px; }
 .roots { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
 .roots button, .seg button { border: 0; background: transparent; padding: 6px 9px; min-width: 38px; cursor: pointer; }
@@ -36,7 +35,7 @@ h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
 
 .diagram { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
 .mapwrap { position: relative; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
-svg.map { -webkit-tap-highlight-color: transparent; display: block; width: 100%; height: clamp(320px, calc(100vh - 240px - var(--dock-h, 0px)), 1600px); touch-action: none; user-select: none; cursor: grab; font-family: inherit; }
+svg.map { -webkit-tap-highlight-color: transparent; display: block; width: 100%; height: clamp(300px, calc(100dvh - var(--map-chrome, 240px)), 1600px); touch-action: none; user-select: none; cursor: grab; font-family: inherit; }
 svg.map.panning { cursor: grabbing; }
 .zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
 
@@ -90,19 +89,18 @@ svg.map .tri { cursor: pointer; }
 svg.map .tri:hover .fill { filter: brightness(0.96); }
 svg.map .badge { cursor: pointer; }
 .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 14px 16px; position: sticky; top: 12px; }
-/* side by side, each column stays in view: a panel no taller than the window scrolls by itself, and the map stays put */
+/* side by side, each column stays in view: a panel no taller than the window scrolls by itself. The map is sized
+   so that it and the dock fill the window (main.ts), so it needs no pinning, which would slide it over the dock
+   once the page scrolls on to the how-to */
 @media (min-width: 1101px) {
   .panel { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
-  .diagram { position: sticky; top: 12px; }
-  /* sticky stops at the stage's bottom: the stage at least a window tall lets each column stick whole */
-  .stage { min-height: calc(100vh - 24px); min-height: calc(100dvh - 24px); }
 }
 .panel .hint { margin: 0; color: var(--mute); }
 .phead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .phead h2 { margin: 0; font-size: 24px; line-height: 1.1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .phead h2 .sub { font-size: 14px; font-weight: 500; color: var(--mute); }
-.pclose, .info-close { border: 0; background: transparent; color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; cursor: pointer; flex: none; }
-.pclose:hover, .info-close:hover { background: var(--soft); }
+.info-close { border: 0; background: transparent; color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; cursor: pointer; flex: none; }
+.info-close:hover { background: var(--soft); }
 .pkey { margin: 6px 0 2px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .pkey .fn { font-weight: 600; }
 .pnotes { margin: 2px 0; color: var(--mute); }
@@ -147,7 +145,7 @@ button.info:hover, button.info[aria-expanded="true"] { background: var(--soft); 
 .info-math[open] summary::before { transform: rotate(45deg); }
 .info-math p { color: var(--mute); }
 
-.stage.three { grid-template-columns: minmax(0, 1fr) clamp(360px, 26vw, 480px); }
+.stage.three { grid-template-columns: minmax(0, 1fr) var(--rw, clamp(360px, 26vw, 480px)); }
 @media (max-width: 1100px) {
   .stage, .stage.three { grid-template-columns: 1fr; }
   .panel { position: static; }
@@ -177,7 +175,7 @@ table.fits tr.pass td:last-child { color: var(--mute); }
 ul.bends { list-style: none; margin: 0; padding: 0; }
 ul.bends li { padding: 4px 0; border-bottom: 1px solid var(--line); }
 ul.bends li b { color: #b45309; }
-ul.bends .star { color: #d69e2e; }
+ul.bends .star { color: var(--home); }
 ul.bends small { color: var(--mute); display: block; }
 @media (max-width: 980px) { .pick .mode { margin-left: 0; } }
 table.harm { width: 100%; border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; }
@@ -262,11 +260,6 @@ button.irow:hover { border-color: #c4ccd8; background: var(--soft); }
 .ihead b { font-size: 15px; }
 .ihead .term { color: var(--mute); }
 .irow small.vl { margin-top: 3px; color: var(--mute); font-variant-numeric: tabular-nums; }
-
-/* "⌘ + scroll to zoom": shown briefly when a plain scroll passes over the map */
-.zoomhint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 16px; border-radius: 10px;
-  background: rgba(17, 24, 39, .82); color: #fff; font-size: 15px; font-weight: 600; pointer-events: none; opacity: 0; transition: opacity .2s; }
-.zoomhint.on { opacity: 1; }
 
 /* lattice hairlines: 1.3 screen px at any zoom (--upx = map units per screen px, set by panZoom) */
 svg.map line.hair { stroke-width: calc(1.3px * var(--upx, 0.01)); }
@@ -404,7 +397,7 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd .fd-x { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
 .fd .fd-open { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
 .fd .fd-open.fd-root { fill: var(--ink); }
-.fd .fd-barre { stroke: var(--ink); stroke-opacity: 0.3; stroke-width: 15; stroke-linecap: round; }
+.fd .fd-barre { stroke: var(--ink); stroke-opacity: 0.3; stroke-width: 20; stroke-linecap: round; }
 .fd .fd-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
 .fd .fd-dot.fd-root { fill: var(--ink); }
 .fd .fd-lab { font-size: 10px; font-weight: 700; fill: var(--ink); }
@@ -475,8 +468,8 @@ button.alt[aria-pressed="true"] { border-color: #1d4ed8; color: #1d4ed8; }
 /* the neck under the map: the key's notes as a dim backdrop (home tinted red); the notes shown bold, the 1 red,
    the key's home (where it is not the 1) ringed red */
 .fd .sc-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
-.fd .sc-dot.one { fill: #c53030; stroke: #c53030; }
-.fd .sc-dot.home { stroke: #c53030; stroke-width: 2.4; }
+.fd .sc-dot.one { fill: var(--home); stroke: var(--home); }
+.fd .sc-dot.home { stroke: var(--home); stroke-width: 2.4; }
 .fd .sc-dot.tri { stroke: #1d4ed8; stroke-width: 2.2; }   /* a triad's note over the shape */
 .fd .sc-dot.dim { fill: #eef1f5; stroke: #d5dbe3; stroke-width: 1; }
 .fd .sc-dot.dim.home { fill: #f6dede; stroke: #e6b3b3; }
@@ -484,12 +477,18 @@ button.alt[aria-pressed="true"] { border-color: #1d4ed8; color: #1d4ed8; }
 .fd .sc-lab.one { fill: #fff; }
 .fd .sc-lab.dim { font-size: 8.5px; font-weight: 600; fill: #9aa4b2; }
 .fd .sc-lab.dim.home { fill: #c98a8a; }
-.fd .sc-iv { font-size: 9.5px; font-weight: 700; fill: #1d4ed8; pointer-events: none; }
-.fd .sc-note.one .sc-iv { fill: #c53030; }
-.modes { display: grid; grid-template-columns: auto 1fr; gap: 5px 8px; margin: 6px 0; align-items: center; }
-.mode-group { display: contents; }
-.mg-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.mg-label { grid-column: 1; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+.fd .sc-iv { font-size: 8px; font-weight: 700; fill: #1d4ed8; pointer-events: none; }   /* under the name, in the dot */
+.fd .sc-iv.one { fill: #fff; }
+.fd .fd-finger { fill: var(--ink); stroke: var(--card); stroke-width: 1.5; }
+.fd .fd-finger-n { font-size: 10px; font-weight: 800; fill: var(--card); pointer-events: none; }
+/* the modes in groups, one under the other: each group's name, underlined, over its modes on one line; narrow, so
+   the neck beside them has the room */
+.modes { display: flex; flex-direction: column; gap: 9px; margin: 6px 0 2px; }
+.mode-group { display: flex; flex-direction: column; gap: 5px; }
+.mg-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.modes:not(.blues) .mg-chips { flex-wrap: nowrap; }
+.modes:not(.blues) .mode-chip { padding: 2px 7px; font-size: 12.5px; white-space: nowrap; }
+.mg-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); padding-bottom: 3px; border-bottom: 1px solid var(--line); }
 .mode-chip { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
 .mode-chip:hover { background: var(--soft); }
 .mode-chip[aria-pressed="true"] { border-color: #c53030; box-shadow: inset 0 0 0 1px #c53030; }
@@ -502,7 +501,7 @@ table.smap th { text-align: left; font-size: 11.5px; font-weight: 700; text-tran
 table.smap td { padding: 3px 2px; border-bottom: 1px solid var(--line); }
 table.smap tr:last-child td { border-bottom: 0; }
 table.smap tr:first-child td { font-weight: 700; }
-table.smap td.home { color: #c53030; }
+table.smap td.home { color: var(--home); }
 table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute); line-height: 1.1; }
 
 /* ---- the dock: the scale on the neck, under the map and the left column (the right column runs the window's
@@ -510,42 +509,49 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .dock { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 -4px 14px rgba(17, 24, 39, .06); }
 .dock[hidden], .dock-body[hidden], .dock-pane[hidden] { display: none; }
 @media (min-width: 1101px) {
-  .dock { position: sticky; bottom: 12px; margin-bottom: 12px; z-index: 6; align-self: end; }   /* the same 12px off the window's edge as the right column */
-  .stage.three > .diagram { grid-row: 1; }
-  .stage.three > .rightcol { grid-column: -2; grid-row: 1 / span 2; }
-  .stage.three > .dock { grid-column: 1 / -2; grid-row: 2; }
-  /* a fixed height, so switching what the dock shows never resizes the map above it */
-  .dock-body { height: 36vh; height: 36dvh; overflow-y: auto; overscroll-behavior: contain; }
+  /* the dock floats over the map's lower part, in the map's own grid cell: open or folded, it never resizes the map */
+  .dock { position: relative; z-index: 6; align-self: end; margin: 0 10px 10px; box-shadow: 0 -6px 24px rgba(17, 24, 39, .14); }
+  .stage.three > .diagram { grid-column: 1; grid-row: 1; }
+  .stage.three > .rightcol { grid-column: 2; grid-row: 1; }
+  .stage.three > .dock { grid-column: 1; grid-row: 1; }   /* in the map's cell, over its lower part */
+  /* the legend in the white space at the map's left, out of the map's way (it lets clicks through) */
+  .mapwrap > .legend { position: absolute; left: 10px; top: 10px; max-width: 250px; padding: 8px 10px; gap: 10px; border-radius: 8px;
+    background: rgba(255, 255, 255, .9); pointer-events: none; }
+  .mapwrap > .legend .keys { flex-direction: column; gap: 7px; }
+  .mapwrap > .legend .ckey { flex-direction: column; gap: 10px; }
+  .mapwrap > .legend .cb { width: 100%; }
+  .line-slot { bottom: var(--dock-cover, 10px); }
+  /* a fixed height (main.ts sets it from the dock's width), so switching what the dock shows never resizes the map */
+  .dock-body { height: var(--dock-body-h, 36dvh); overflow-y: auto; overscroll-behavior: contain; }
 }
 .dock:not(.folded) .dock-bar { border-bottom: 1px solid var(--line); }
-.dock-pane { padding: 8px 16px 18px; font-size: 14px; container-type: inline-size; }
-.dock-scale { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
-/* the neck's width, the same in Simple and Advanced: what its column has beside the Advanced pane (wide), or
-   beside the scale's table (narrower, the pane under them), so switching never moves or resizes it; and no
-   taller than lets the row over it and the lines under it fit in the dock with room to spare (the neck's
-   drawing is 3.33 times as wide as it is tall; the row and lines take up to 150px).
-   The row of buttons over it takes the column's width as it is beside the Advanced pane (--cw), so they too stay put */
-.dock-pane { --cw: calc(100cqw - 300px - 290px - 40px); --nh: calc((36dvh - 150px) * 3.33); --nw: min(var(--cw), var(--nh)); }
-@container (max-width: 1180px) { .ds-neck { --cw: 100%; --nw: min(100%, var(--nh)); } }
-.dock-scale.adv { grid-template-columns: 300px minmax(0, 1fr) 290px; }
-@container (max-width: 1180px) {   /* no room for a third column: the Advanced pane goes under the two, which stay put */
-  .dock-scale.adv { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "text neck" "adv adv"; }
-  .dock-scale.adv > .ds-neck { grid-area: neck; } .dock-scale.adv > .ds-adv { grid-area: adv; } .dock-scale.adv > .ds-text { grid-area: text; }
-  .ds-adv { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); min-height: 0; }
-  .ds-adv-in { position: static; }
+/* the grip on the dock's top edge: drag it for the dock's height (wide screens, open) */
+.dock-grip { display: none; }
+@media (min-width: 1101px) {
+  .dock:not(.folded) .dock-grip { display: block; position: absolute; left: 0; right: 0; top: -7px; height: 14px; cursor: ns-resize; z-index: 2; touch-action: none; }
+  .dock-grip::after { content: ''; position: absolute; left: 50%; top: 3px; width: 48px; height: 8px; margin-left: -24px; border-radius: 4px;
+    background: #6b7280; border: 2px solid var(--card); box-sizing: border-box; }
+  .dock-grip:hover::after, .dock.sizing .dock-grip::after { background: var(--ink); }
+  .dock-grip:focus-visible { outline: none; } .dock-grip:focus-visible::after { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+  .dock.sizing, .dock.sizing * { user-select: none; cursor: ns-resize; }
 }
-@container (max-width: 900px) { .dock-scale, .dock-scale.adv { grid-template-columns: 1fr; grid-template-areas: "neck" "adv" "text"; } }
-/* the Advanced pane: as tall as the neck beside it, scrolling by itself */
-.ds-adv { position: relative; align-self: stretch; min-height: 220px; border-left: 1px solid var(--line); padding-left: 14px; }
-.ds-adv-in { position: absolute; inset: 0 0 0 14px; overflow-y: auto; overscroll-behavior: contain; font-size: 13px; padding-right: 4px; }
-.ds-adv .cc-sec h4:first-child { margin-top: 4px; }
-@container (max-width: 900px) { .ds-adv { border-left: 0; padding-left: 0; min-height: 0; } .ds-adv-in { position: static; } }
+.dock-pane { padding: 8px 16px 18px; font-size: 14px; container-type: inline-size; }
+.dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+/* The text (the scale's table and its modes) is a 260px column at the dock's left, scrolling by itself; the neck
+   takes the rest, centered in it: as wide as its column, no taller than the dock lets it be (the neck's drawing,
+   664 × 230, is 2.89 times as wide as it is tall; the row over it, the lines under it and the padding take 125px, measured with a chord shown).
+   Under 772px inside (260 + 32 + 480) the text goes under the neck */
+.dock-pane { --gap: 32px; --tw: 260px; --nh: calc((var(--dock-body-h, 36dvh) - 125px) * 2.89);
+  --cw: calc(100cqw - var(--tw) - var(--gap)); --nw: min(var(--cw), var(--nh)); }
+.dock-scale > .ds-neck { justify-self: center; width: min(100%, max(480px, var(--nw))); }
+@media (min-width: 1101px) {
+  .dock-scale > .ds-text { max-height: calc(var(--dock-body-h, 36dvh) - 26px); overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+}
+@container (max-width: 771px) { .dock-scale { grid-template-columns: 1fr; grid-template-areas: "neck" "text"; } .dock-scale > .ds-neck { grid-area: neck; } .dock-scale > .ds-text { grid-area: text; max-height: none; overflow: visible; } .ds-neck { --cw: 100%; --nw: min(100%, var(--nh)); } }
 .ds-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
-.ds-tools { flex-wrap: nowrap; white-space: nowrap; } .ds-tools .ds-detail { margin-left: auto; }
+.ds-tools { flex-wrap: nowrap; white-space: nowrap; height: 28px; }   /* the same height with or without its buttons: the neck under it never moves */
 .ds-back { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: #1d4ed8; font-weight: 600; cursor: pointer; }
-.ds-back:hover { background: var(--soft); }   /* Simple/Advanced: the whole dock's, at its top right */
-/* upper triads: as many columns as the pane is wide */
-.ds-adv .trows { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.ds-back:hover { background: var(--soft); }
 .ds-tools .seg, .ds-head .seg { display: inline-flex; }
 .ds-foot { display: flex; flex-direction: column; gap: 2px; }
 .ds-foot .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; }   /* the shape's and the triads' pickers on one line */
@@ -555,9 +561,9 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .ds-title .info, .ds-title button { vertical-align: middle; margin-left: 4px; }
 .ds-neck .psub { margin: 6px 0 0; }
 /* one size for the neck, whatever is switched on: as wide as its column allows, up to a fixed cap */
-.dock .fd.neck { display: block; width: 100%; max-width: max(520px, var(--nw)); min-width: 520px; }
+.dock .fd.neck { display: block; width: 100%; min-width: 480px; max-width: none; }   /* as wide as its column (not the side panel's 420px) */
 .ds-neck { overflow-x: auto; }
-.ds-neck > .ds-foot { max-width: max(520px, var(--nw)); } .ds-neck > .ds-tools { max-width: var(--cw); }   /* at the column's left, so it never moves when the Advanced pane comes and goes */
+
 
 /* a fold bar: the whole bar folds or opens its panel; the chevron at its right in the text color */
 .foldbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 9px 12px; border: 0; background: var(--soft); color: var(--ink); font: inherit; font-weight: 700; font-size: 14px; text-align: left; cursor: pointer; }
@@ -587,20 +593,13 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .kb-open:hover { background: var(--soft); border-color: #c4ccd8; }
 /* the header's tools: Explanations (a switch) and the knowledge base */
 .hd-tools { display: flex; align-items: center; gap: 10px; }
-.explain { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 7px 12px; font: inherit; font-weight: 600; cursor: pointer; }
-.explain:hover { background: var(--soft); border-color: #c4ccd8; }
-.explain .sw { position: relative; width: 30px; height: 18px; border-radius: 9px; background: #9aa4b2; transition: background .15s; flex: none; }
-.explain .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
-.explain[aria-pressed="true"] .sw { background: #1d4ed8; }
-.explain[aria-pressed="true"] .sw::after { transform: translateX(12px); }
-.explain:focus-visible, .kb-open:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.kb-open:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 /* a term linked to its article: text with a dotted underline, the knowledge base on a click */
 .kb-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted #1d4ed8; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .kb-term:hover { color: #1d4ed8; text-decoration-style: solid; }
 .kb-term:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; border-radius: 2px; }
 .howto .kb-term { color: var(--accent); font-weight: 600; }
 /* Explanations off: the panels keep names, numbers and diagrams; their sentences go */
-.terse .ex, .terse .gnote { display: none !important; }
 .kb-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(17, 24, 39, .28); }
 .kb-scrim[hidden], .kb[hidden] { display: none; }
 .kb { position: fixed; top: 0; right: 0; bottom: 0; z-index: 81; width: min(1040px, 100vw); display: flex; flex-direction: column; background: var(--card); box-shadow: -10px 0 30px rgba(17, 24, 39, .18); }
@@ -652,10 +651,49 @@ html.kb-on { overflow: hidden; }
 /* a live piece of the app inside an article (the Key and Blues basics): its own title is the article's */
 .kb-widget { margin: 10px 0; }
 .kb-widget .phead { display: none; }
-.terse .kb-widget .ex { display: revert !important; }   /* an article explains, whatever the switch */
 .kb-widget svg.between { max-width: 380px; height: auto; }
 /* under the neck: what it shows, a Chord or a Scale, its name in bold */
 .ds-what { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 0; font-size: 14px; }
 .ds-kind { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }   /* a label, not a button: no frame */
 .ds-what > b { font-size: 16px; font-weight: 800; }
 .ds-how { color: var(--mute); }
+.bar.hl { box-shadow: inset 0 0 0 2px #1d4ed8; }   /* a move picked in the panel: the bars where it happens */
+.move small.mbars { color: #1d4ed8; font-weight: 600; }
+.move.static { cursor: default; }
+.move.static:hover { border-color: var(--line); background: var(--card); }
+/* a note over the blues' three chords: fits green, rubs orange (the lead layer's colors) */
+table.harm.over td:last-child, table.harm.over th:last-child { text-align: left; }
+table.harm.over .ok { color: #15803d; font-weight: 600; }
+table.harm.over .rub { color: #c2410c; }
+.pscales { margin: 6px 0 0; }
+
+/* ---- the right panel's rail, fold button and width grip (wide screens) */
+.rc-edge, .rc-fold, .rc-label { display: none; }
+@media (min-width: 1101px) {
+  .rightcol { position: sticky; }
+  .rc-fold { display: grid; place-items: center; position: absolute; left: -15px; top: 12px; z-index: 4; width: 30px; height: 30px; padding: 0;
+    border: 1px solid #c4ccd8; border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 1px 4px rgba(17, 24, 39, .12); }
+  .rc-fold:hover { background: var(--soft); border-color: var(--ink); }
+  .rc-fold:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  .rightcol:not(.folded) .rc-edge { display: block; position: absolute; left: -11px; top: 50px; bottom: 0; width: 12px; cursor: ew-resize; z-index: 3; touch-action: none; }
+  .rc-edge::after { content: ''; position: absolute; left: 2px; top: 50%; width: 8px; height: 48px; margin-top: -24px; border-radius: 4px;
+    background: #6b7280; border: 2px solid var(--card); box-sizing: border-box; }
+  .rc-edge:hover::after, .sizing-w .rc-edge::after { background: var(--ink); }
+  .rc-edge:focus-visible { outline: none; } .rc-edge:focus-visible::after { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+  .sizing-w, .sizing-w * { user-select: none; cursor: ew-resize !important; }
+  /* folded: a rail the panel's height, its button at the top and its name down it; a click anywhere opens it */
+  .rightcol.folded { border: 1px solid var(--line); border-radius: 12px; background: var(--card); cursor: pointer; }
+  .rightcol.folded:hover { background: var(--soft); }
+  .rightcol.folded > .panel { display: none; }
+  .rightcol.folded .rc-fold { left: 6px; border-color: transparent; box-shadow: none; border-radius: 8px; background: transparent; }
+  /* open: the button in the panel's top-right corner, a plain icon button like the panel's own; the head keeps clear */
+  .rightcol:not(.folded) .rc-fold { left: auto; right: 10px; top: 12px; width: 30px; height: 30px; border-color: transparent; box-shadow: none; border-radius: 8px; }
+  .rightcol:not(.folded) .rc-fold:hover { border-color: transparent; background: var(--soft); }
+  .rightcol .panel .phead, .rightcol .panel > .hint:first-child { padding-right: 34px; }
+  .rightcol.folded .rc-label { display: block; writing-mode: vertical-rl; margin: 56px auto 0; font-weight: 700; font-size: 14px; color: var(--ink); letter-spacing: .04em; }
+}
+
+/* the neck's controls: a control that does not apply now is dimmed, not removed, so the row never shifts; the
+   triads' strings, dim while the triads are off, still pick a set (and turn the triads on) */
+.ds-tools .seg button.off { opacity: .4; cursor: default; }
+.ds-tools .seg.sets.idle button:not(:first-child) { color: var(--mute); }

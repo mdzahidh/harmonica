@@ -1,6 +1,5 @@
-// The chord on display, in words and small charts: the Advanced pane beside the neck under the map (the chord
-// scale in the key with its avoid notes, and the key's triads over the root, each as a chord chart), and the
-// right panel for a chord typed in the toolbar. The chord on the neck itself is drawn in neckDock.ts. The theory
+// The chord on display, in words and small charts, for the right panel: the chord scale in the key with its avoid
+// notes and the key's triads over the root, each as a chord chart; and the panel for a chord typed in the toolbar. The chord on the neck itself is drawn in neckDock.ts. The theory
 // is in chordScale.ts and voicings.ts; this file only draws.
 import { mod, type Pt } from '../core/cd';
 import { chordScale, triadsOver, type OverTriad } from './chordScale';
@@ -14,13 +13,9 @@ import { boxes, fretString, triadOver, type Voicing } from './voicings';
 import { boxIndex } from './neck';
 
 export type Shape = { name: string; root: number; shape: Pt[] };
+/** an upper triad picked (or let go): its shape on the map, and the chord it makes by name, for the neck */
 export interface ShapeEvents { chord(c: Shape | null): void }
 
-const icon = (d: string) => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
-  s.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  return s;
-};
 const warnIcon = () => {
   const s = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
   s.append(S('path', { d: 'M8 1.8 L15 14.2 H1 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
@@ -67,14 +62,11 @@ function diagram(v: Voicing, labelOf: (midi: number) => string, rootPc: number, 
   return svg;
 }
 
-// ---------------------------------------------------------------- the Advanced pane
-/** beside the neck (Advanced): the chord scale in the key, its avoid notes, and the key's triads over the root
- *  as chord charts; a triad's row shows the chord it makes on the map (through ev) */
-export function renderAdvanced(box: HTMLElement, c: TypedChord | null, key: Key, ev: ShapeEvents) {
-  if (!c) {
-    box.replaceChildren(H('p', { class: 'cc-note' }, 'Pick a chord: its scale in the key, avoid notes and upper triads show here.'));
-    return;
-  }
+// ---------------------------------------------------------------- chord scale and upper triads
+/** in the right panel: the chord scale in the key, its avoid notes, and the key's triads over the root as chord
+ *  charts; a triad's row shows the chord it makes on the map and the neck (through ev) */
+export function upperGroup(c: TypedChord, key: Key, keyName: string, ev: ShapeEvents) {
+  const box = H('div', { class: 'pgroup upper' });
   const sc = chordScale(c, key), r = pcOf(c.root);
   const chips = sc.notes.map(n => {
     const chip = H('span', { class: 'chip' + (n.tone ? ' tone' : '') + (n.avoid ? ' avoid' : '') }, H('b', {}, pretty(n.name)), ' ', n.label);
@@ -98,29 +90,30 @@ export function renderAdvanced(box: HTMLElement, c: TypedChord | null, key: Key,
     const shape: Shape = { name: t.inside ? c.name : t.result, root: r, shape: t.tones.map(([s, f]) => latticeOf(s, f)) };
     b.addEventListener('click', () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
-      box.querySelectorAll('.trow[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      (box.closest('.panel') ?? box).querySelectorAll('[aria-pressed="true"]').forEach(x => x.setAttribute('aria-pressed', 'false'));
       b.setAttribute('aria-pressed', String(on));
       ev.chord(on ? shape : null);
     });
     return b;
   };
   const ts = triadsOver(c, sc);
-  box.replaceChildren(
-    H('section', { class: 'cc-sec' }, H('h4', {}, 'Chord scale', info('chordScale')),
+  box.append(
+    H('h2', { class: 'gtitle' }, `${c.name}: chord scale and upper triads`),
+    H('p', { class: 'gnote' }, `In the key of ${keyName}. Click a triad to show the chord it makes on the map and the neck.`),
+    H('section', { class: 'psec' }, H('h3', {}, 'Chord scale', info('chordScale')),
       H('p', { class: 'cc-note' }, H('b', {}, sc.name), ` · ${sc.how}`), H('div', { class: 'chips' }, ...chips),
       ...(avoids.length ? [H('p', { class: 'avoid-note' }, warnIcon(), H('span', {}, avoids.map(n => `${n.label} (${pretty(n.name)}): ${n.avoid}`).join('; ')), info('avoidNote'))] : [])),
-    H('section', { class: 'cc-sec' }, H('h4', {}, `Upper triads over ${pretty(c.root)}`, info('upperTriads')),
+    H('section', { class: 'psec' }, H('h3', {}, `Upper triads over ${pretty(c.root)}`, info('upperTriads')),
       ...(ts.length ? [H('div', { class: 'trows' }, ...ts.map(triadRow))] : [H('p', { class: 'cc-note' }, 'None.')])));
+  return box;
 }
 
 // ---------------------------------------------------------------- the panel for a chord typed in the toolbar
 /** the chord typed in: its name, notes and shape on the lattice (its shapes and triads are on the neck under the map) */
-export function renderTypedPanel(box: HTMLElement, c: TypedChord, ev: { close(): void }) {
+export function renderTypedPanel(box: HTMLElement, c: TypedChord, _ev: { close(): void }) {
   box.replaceChildren();
-  const x = H('button', { type: 'button', class: 'pclose', 'aria-label': 'Close' }, icon('M4 4l8 8M12 4l-8 8'));
-  x.addEventListener('click', ev.close);
   box.append(
-    H('div', { class: 'phead' }, H('h2', {}, c.name, H('span', { class: 'sub' }, c.type ? c.type.name : 'chord')), x),
+    H('div', { class: 'phead' }, H('h2', {}, c.name, H('span', { class: 'sub' }, c.type ? c.type.name : 'chord'))),
     H('div', { class: 'typed' }, glyph(c.shape), H('div', {},
       H('p', { class: 'pnotes' }, ...c.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ` ${c.formula[i]}`]),
         ...(c.bass ? [` · bass ${pretty(c.bass)}`] : [])),

@@ -5,7 +5,7 @@ import { fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapTriangle } from '../core/map';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
-import { S } from './svg';
+import { S, HOME } from './svg';
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
 export interface Layers {
@@ -44,6 +44,8 @@ function patternDefs(svg: SVGSVGElement, unit: number) {
 export interface Selection {
   place: [TriKind, number, number];
   edges: { edge: [Pt, Pt]; label: string; go(): void }[];
+  /** notes the selected chord adds to its triangle (a dominant 7th's ♭7), for the voices of a transition */
+  extra?: Pt[];
 }
 /** the blues view: the three fundamentals' dominant 7ths, and the minor pentatonic as a layer */
 export interface BluesOverlay {
@@ -125,7 +127,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     g.append(S('polygon', { points: pts(q), fill, class: 'fill' }));
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle' };
-    if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: '#d69e2e' }, '★'));
+    if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME }, '★'));
     const cn = t.names.join(' / ');
     const txt = cn + (t.numeral ? ` (${t.numeral})` : '');
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
@@ -209,9 +211,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const ink = paint ? (relLum(fillN) < 0.3 ? '#ffffff' : '#111827') : on ? '#1a202c' : '#a0aec0';
     const mute = paint ? ink : on ? '#52514e' : '#b8c2d0';
     const dist = distText(n.vl, n.td12, L), one = n.names.length === 1;
-    // the tonic: a gold star inside its circle, just above the name, which steps down to make room
+    // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
-    if (n.root) g.append(S('text', { x, y: y + NR * (y0 - 0.36), 'font-size': FS * 0.95, 'text-anchor': 'middle', fill: '#d69e2e' }, '★'));
+    if (n.root) g.append(S('text', { x, y: y + NR * (y0 - 0.36), 'font-size': FS * 0.95, 'text-anchor': 'middle', fill: HOME }, '★'));
     n.names.forEach((ln, i) => g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': 600, fill: ink, 'text-anchor': 'middle' }, ln)));
     if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
@@ -225,7 +227,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   // ---- the selected chord
   const defs = svg.querySelector('defs')!;
-  let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null;
+  let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null, selExtra: Pt[] = [];
   function selectNote(p: Pt | null) {
     gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
     selPlace = null; selPoint = p;
@@ -238,7 +240,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   function select(sel: Selection | null) {
     gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
     svg.classList.toggle('selecting', !!sel);
-    selPlace = sel?.place ?? null;
+    selPlace = sel?.place ?? null; selExtra = sel?.extra ?? [];
     litSel = sel ? [vkey(tri(...sel.place)), ...tri(...sel.place).map(id)] : [];
     relight();
     if (!sel) return;
@@ -263,7 +265,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     gMoveBase.replaceChildren(); gMove.replaceChildren();
     litMove = []; relight();
     if (!t || !selPlace) return;
-    const here = tri(...selPlace), [cx0, cy0] = here.map(P).reduce(([x, y], [u, v]) => [x + u / 3, y + v / 3], [0, 0]);
+    const here = [...tri(...selPlace), ...selExtra], [cx0, cy0] = tri(...selPlace).map(P).reduce(([x, y], [u, v]) => [x + u / 3, y + v / 3], [0, 0]);
     // place the other chord: the copy of its shape with the most tones drawn whose voices travel least on the
     // map (each moving voice to its note, each held note onto itself), then nearest the selected chord
     const at = (q: Pt[], pc: number) => q.find(p => fret(p) === pc);

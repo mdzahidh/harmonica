@@ -19,13 +19,13 @@ import { moves, pcOf, spellUp, type Move, type MoveKey, type Triad } from './the
 const MAJOR = majorJson as unknown as MajorData, MINOR = minorJson as unknown as MinorData;
 
 export interface Key { tonic: string; kind: '' | 'm' }
-export type Quality = '' | 'm' | '7' | '°' | '°7';
+export type Quality = '' | 'm' | '7' | 'm7' | '°' | '°7';
 
 // ---------------------------------------------------------------- chords and numerals
 const LETTERS = 'CDEFGAB', ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const SCALE = { '': [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
 const SHAPE: Record<Quality, [number, number][]> = {
-  '': [[2, 4], [4, 7]], m: [[2, 3], [4, 7]], '7': [[2, 4], [4, 7], [6, 10]], '°': [[2, 3], [4, 6]], '°7': [[2, 3], [4, 6], [6, 9]],
+  '': [[2, 4], [4, 7]], m: [[2, 3], [4, 7]], '7': [[2, 4], [4, 7], [6, 10]], m7: [[2, 3], [4, 7], [6, 10]], '°': [[2, 3], [4, 6]], '°7': [[2, 3], [4, 6], [6, 9]],
 };
 export const chordNotes = (root: string, q: Quality) => [root, ...SHAPE[q].map(([s, f]) => spellUp(root, s, f))];
 export const chordName = (root: string, q: Quality) => root + q;
@@ -35,8 +35,8 @@ export function numeralOf(key: Key, root: string, q: Quality) {
   const deg = mod(LETTERS.indexOf(root[0]) - LETTERS.indexOf(key.tonic[0]), 7);
   let acc = mod(pcOf(root) - pcOf(key.tonic) - SCALE[key.kind][deg] + 6, 12) - 6;
   if (key.kind && deg === 6 && acc === 1 && (q === '°' || q === '°7')) acc = 0;   // minor's leading-tone chord
-  const r = q === 'm' || q === '°' || q === '°7' ? ROMAN[deg].toLowerCase() : ROMAN[deg];
-  return (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)) + r + (q === 'm' ? '' : q);
+  const r = q === 'm' || q === 'm7' || q === '°' || q === '°7' ? ROMAN[deg].toLowerCase() : ROMAN[deg];
+  return (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)) + r + (q === 'm' ? '' : q === 'm7' ? '7' : q);
 }
 const qualityOf = (t: Triad): Quality => t.kind;
 const strip7 = (n: string) => n.replace(/7$/, '');

@@ -22,18 +22,13 @@ function previews(b: HTMLElement, p: Preview, ev: PanelEvents) {
   b.title = 'Show this move on the map';
   b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') !== 'true';
-    b.closest('.panel, aside, body')!.querySelectorAll('[aria-pressed="true"].move, [aria-pressed="true"].irow').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.closest('.panel, aside, body')!.querySelectorAll('[aria-pressed="true"].move, [aria-pressed="true"].irow, [aria-pressed="true"].trow').forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', String(on));
     ev.preview(on ? p : null);
   });
   return b;
 }
 
-const closeIcon = () => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
-  s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
-  return s;
-};
 const sec = (title: string, infoKey: Parameters<typeof info>[0], ...body: Node[]) =>
   H('section', { class: 'psec' }, H('h3', {}, title, info(infoKey)), ...body);
 /** a group of sections under one heading ("Any key", "C major chord: in the context of the key of A minor") and a note on how its degrees count */
@@ -48,8 +43,6 @@ export function renderPanel(box: HTMLElement, t: Triad | null, row: Row | null, 
     box.append(H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
     return;
   }
-  const x = H('button', { type: 'button', class: 'pclose', 'aria-label': 'Close' }, closeIcon());
-  x.addEventListener('click', ev.close);
   const rn = row?.key || '', fn = rn ? functionOf(rn) : '';
   const roles = t.kind ? ['root', '♭3rd', '5th'] : ['root', '3rd', '5th'];
   // outside the key's own chords: warn, and say why it may still matter (or, in the key section, that it is far)
@@ -58,7 +51,7 @@ export function renderPanel(box: HTMLElement, t: Triad | null, row: Row | null, 
 
   // the chord: name, place in the key, notes
   box.append(
-    H('div', { class: 'phead' }, H('h2', {}, triadName(t), H('span', { class: 'sub' }, qualityName(t))), x),
+    H('div', { class: 'phead' }, H('h2', {}, triadName(t), H('span', { class: 'sub' }, qualityName(t)))),
     H('p', { class: 'pkey' },
       ...(row?.home ? [`Home chord, ${rn} of ${ctx.keyName}`] : rn ? [`${rn} in ${ctx.keyName}`]
         : [H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`), ...(why.length ? [H('span', { class: 'but' }, `· ${why.map(w => w.head).join(' · ')}`)] : [])]),
