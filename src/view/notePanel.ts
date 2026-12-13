@@ -52,27 +52,20 @@ const sec = (title: string, ...body: Node[]) => H('section', { class: 'psec' }, 
 const group = (title: string, note: string, ...body: Node[]) =>
   H('div', { class: 'pgroup' }, H('h2', { class: 'gtitle' }, title), ...(note ? [H('p', { class: 'gnote' }, note)] : []), ...body);
 
-export function renderNotePanel(box: HTMLElement, note: string, alt: string | undefined, mapDegree: string, key: Key, keyName: string, ev: NotePanelEvents) {
-  box.replaceChildren();
-  const n = pretty(note), k = noteInKey(key, note), pc = pcOf(note);
-  box.append(
-    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt ? `note · also ${pretty(alt)}` : 'note'))),
-    H('p', { class: 'pkey' }, ...(k.onScale ? [`Degree ${mapDegree} of ${keyName}`]
-      : [H('span', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`), H('span', { class: 'but' }, `· degree ${mapDegree}`)])));
+/** a degree as a Beginner reads it: "the 4th note", "the ♭6th note" (the map's degree, 1 … 7 with any accidental) */
+const nth = (d: string) => { const m = d.match(/(\d)$/); if (!m) return d; const k = +m[1]; return `${d.slice(0, -1)}${k}${k === 1 ? 'st' : k === 2 ? 'nd' : k === 3 ? 'rd' : 'th'}`; };
 
-  // ---- any key: the chords built on it, common to advanced
-  const groups = [...new Set(CHORD_TYPES.map(c => c.group))];
-  const row = (c: ChordType) => {
-    const on = chordOn(note, c);
-    const b = H('button', { type: 'button', class: 'move crow' }, glyph(on.shape),
-      H('span', { class: 'mtxt' },
-        H('span', { class: 'ihead' }, H('b', {}, on.name), H('span', { class: 'term' }, c.name)),
-        H('small', {}, on.notes.join(' · '), H('span', { class: 'formula' }, `  ${on.formula.join(' ')}`)),
-        H('span', { class: 'about' }, c.use)));
-    return shows(b, { name: on.name, root: pc, shape: on.shape }, ev);
-  };
-  box.append(group('Any key', `Chords with ${n} as the root, the most common first. Each shape is the chord on the map’s lattice.`,
-    ...groups.map(g => sec(g, H('div', { class: 'moves' }, ...CHORD_TYPES.filter(c => c.group === g).map(row))))));
+/** the note panel, by level (as the chord panel): the home key first, then the chords built on the note.
+ *  Beginner: its place in the key and the key's chords that hold it; Intermediate adds its role, the key's chords on
+ *  it, what is worth knowing and every chord type on it; Advanced adds its pure pitch (`pure`, from the lattice) */
+export function renderNotePanel(box: HTMLElement, note: string, alt: string | undefined, mapDegree: string, key: Key, keyName: string, ev: NotePanelEvents,
+  level: 'beginner' | 'intermediate' | 'advanced' = 'intermediate', pure?: string[]) {
+  box.replaceChildren();
+  const n = pretty(note), k = noteInKey(key, note), pc = pcOf(note), beginner = level === 'beginner', adv = level === 'advanced';
+  box.append(
+    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt && !beginner ? `note · also ${pretty(alt)}` : 'note'))),
+    H('p', { class: 'pkey' }, ...(k.onScale ? [beginner ? `The ${nth(mapDegree)} note of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
+      : [H('span', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));
 
   // ---- the home key
   const chordRow = (name: string, numeral: string, root: string, sym: string, what: string) => {
@@ -82,12 +75,29 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
     return H('li', {}, shows(b, { name: pretty(name), root: pcOf(root), shape: chordOn(root, t).shape }, ev));
   };
   const keyBody: Node[] = [];
-  if (!k.onScale) keyBody.push(H('div', { class: 'outside' }, H('p', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`), H('p', {}, k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
-  else if (k.role) keyBody.push(H('p', { class: 'prole' }, H('b', {}, 'Key role: '), k.role));
-  if (k.inChords.length) keyBody.push(sec(`The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
-    ...k.inChords.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, `its ${c.part}`)))));
-  if (k.onIt.length) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },
+  if (!k.onScale) keyBody.push(H('div', { class: 'outside' }, H('p', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`),
+    H('p', {}, beginner ? 'It is not one of the key’s seven notes.' : k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
+  else if (k.role && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, 'Key role: '), k.role));
+  if (k.inChords.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
+    ...k.inChords.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, beginner ? '' : `its ${c.part}`)))));
+  if (k.onIt.length && !beginner) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },
     ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, c.quality === '7' && key.kind === 'm' ? 'with the raised 7th (harmonic minor)' : '')))));
-  if (k.facts.length) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
-  box.append(group(`Note ${n}: in the context of the key of ${keyName}`, `Degrees count from the tonic, ${pretty(key.tonic)}.`, ...keyBody));
+  if (k.facts.length && !beginner) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
+  // (where the notes already give its pure pitch, in cents, they say it)
+  if (adv && pure?.length && !k.facts.some(f => f.includes('¢'))) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));
+  box.append(group(beginner ? `${n} in ${keyName}` : `Note ${n}: in the context of the key of ${keyName}`, beginner ? '' : `Degrees count from the tonic, ${pretty(key.tonic)}.`, ...keyBody));
+
+  // ---- chords built on it, in any key (Beginner: the major and minor chords only)
+  const groups = [...new Set(CHORD_TYPES.map(c => c.group))].filter(g => !beginner || g === 'Triads');
+  const row = (c: ChordType) => {
+    const on = chordOn(note, c);
+    const b = H('button', { type: 'button', class: 'move crow' }, glyph(on.shape),
+      H('span', { class: 'mtxt' },
+        H('span', { class: 'ihead' }, H('b', {}, on.name), H('span', { class: 'term' }, c.name)),
+        H('small', {}, on.notes.join(' · '), ...(beginner ? [] : [H('span', { class: 'formula' }, `  ${on.formula.join(' ')}`)])),
+        H('span', { class: 'about' }, c.use)));
+    return shows(b, { name: on.name, root: pc, shape: on.shape }, ev);
+  };
+  box.append(group(beginner ? `Chords built on ${n}` : 'Any key', beginner ? '' : `Chords with ${n} as the root, the most common first. Each shape is the chord on the map’s lattice.`,
+    ...groups.map(g => sec(g, H('div', { class: 'moves' }, ...CHORD_TYPES.filter(c => c.group === g && (!beginner || c.sym === '' || c.sym === 'm')).map(row))))));
 }
