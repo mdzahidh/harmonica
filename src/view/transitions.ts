@@ -39,6 +39,9 @@ export function numeralOf(key: Key, root: string, q: Quality) {
   return (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)) + r + (q === 'm' ? '' : q === 'm7' ? '7' : q);
 }
 /** its Roman numeral in the key: the core triad's numeral, then the rest of its symbol (V7, Imaj7, iiø7, Vsus4) */
+/** an applied numeral as the level reads it: "V7/V" (Advanced, the textbook's shorthand) or "V7 of V" (below
+ *  it: the slash says the first numeral counts from the second, the second from home) */
+export const ofNumeral = (s: string, short: boolean) => short ? s : s.replace(/(\S+)\/(\S+)/g, '$1 of $2');
 export function numeralFor(key: Key, c: { root: string; formula: string[]; type?: { sym: string } }) {
   const s = c.type?.sym ?? '';
   if ((['', 'm', '7', 'm7', '°', '°7'] as string[]).includes(s)) return numeralOf(key, c.root, s as Quality);

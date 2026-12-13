@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readChord } from '../src/view/chordText';
-import { numeralFor } from '../src/view/transitions';
+import { numeralFor, ofNumeral } from '../src/view/transitions';
 
 const C = { tonic: 'C', kind: '' as const }, Am = { tonic: 'A', kind: 'm' as const };
 const num = (k: typeof C | typeof Am, n: string) => { const r = readChord(n); if (!r.ok) throw new Error(n); return numeralFor(k, r.chord); };
@@ -19,5 +19,15 @@ describe('numerals in the home key, for any chord', () => {
     expect(num(Am, 'Bø7')).toBe('iiø7');
     expect(num(C, 'Am6')).toBe('vi6');
     expect(num(C, 'A♭maj7')).toBe('♭VImaj7');
+  });
+});
+
+describe('ofNumeral: applied numerals by level', () => {
+  it('spells the slash out below Advanced and keeps it at Advanced', () => {
+    expect(ofNumeral('V7/V → V', false)).toBe('V7 of V → V');
+    expect(ofNumeral('subV7/ii → ii', false)).toBe('subV7 of ii → ii');
+    expect(ofNumeral('(D → G, V/VII → VII)', false)).toBe('(D → G, V of VII → VII)');
+    expect(ofNumeral('V7/V → V', true)).toBe('V7/V → V');
+    expect(ofNumeral('ii → V', false)).toBe('ii → V');
   });
 });

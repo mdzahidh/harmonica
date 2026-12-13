@@ -14,7 +14,7 @@ import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Previe
 import { chromaticMoves, resolutions } from './resolutions';
 import { H, warnIcon } from './svg';
 import { functionOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
-import { chordNotes, numeralFor, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
+import { chordNotes, numeralFor, ofNumeral, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
@@ -97,12 +97,12 @@ const voiceText = (held: string[], mv: VoiceMove[]) =>
   [...(held.length ? [`keeps ${held.join('–')}`] : []), ...(mv.length ? [mv.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
 
 function moveRow(m: MoveRow, lv: Level, ev: PanelEvents) {
-  const beginner = lv === 'beginner';
+  const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   const b = H('button', { type: 'button', class: 'mrow' },
     ...(m.badge ? [H('span', { class: 'mbadge' }, m.badge)] : []),
     H('span', { class: 'mtxt' },
-      H('span', { class: 'mhead' }, H('b', {}, m.other.name), ...(m.nums ? [H('span', { class: 'nums' }, m.nums)] : []),
-        H('span', { class: 'term' }, beginner ? plainTerm(m.term) : m.term),
+      H('span', { class: 'mhead' }, H('b', {}, m.other.name), ...(m.nums ? [H('span', { class: 'nums' }, of(m.nums))] : []),
+        H('span', { class: 'term' }, beginner ? plainTerm(m.term) : of(m.term)),
         ...(m.home ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : [])),
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
       // shown when the row is picked: the notes' line, the voices, any diagram
@@ -155,7 +155,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
       ...(beginner ? [H('span', { class: 'nums' }, `(${num})`)] : [` · ${num}`])));
     if (beginner) job.append(H('p', { class: 'plain' }, why.length ? `${why[0].head}: it borrows a note from outside the key.` : 'It uses notes from outside the key.'));
-    else if (why.length) job.append(H('ul', { class: 'outside' }, ...why.map(w => H('li', {}, H('b', {}, w.head), `: ${w.why}`))));
+    else if (why.length) job.append(H('ul', { class: 'outside' }, ...why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, lv === 'advanced')}`))));
     else job.append(H('p', { class: 'plain' }, `No standard role in ${ctx.keyName}: the moves below get here, but nothing in the key leads here naturally.`));
   }
   if (mid && ctx.row && !ctx.row.home) job.append(H('p', { class: 'pdist' }, `From ${ctx.homeName}: `,
