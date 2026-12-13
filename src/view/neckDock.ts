@@ -426,10 +426,29 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // the card floats beside it, so it takes no room of its own; folded at first, remembered
     const card = H('div', { class: 'legend nk-card' }, H('div', { class: 'keys' }, ...items));
     const btn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend of the neck' }, legendIcon());
-    const sync = () => { card.hidden = !nkLegendOpen; btn.setAttribute('aria-expanded', String(nkLegendOpen)); btn.title = nkLegendOpen ? 'Hide the legend' : 'Show the legend'; };
+    // open, the card goes where it hides least: beside the button over the text, or over the neck beside the button
+    // or at its far end, scored by how much of the text column, the box and the active dots it would cover
+    const place = () => {
+      if (card.hidden || !wrap.isConnected) return;
+      const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, nk = svg.getBoundingClientRect();
+      const lefts = [-(w + 6), 34, nk.right - host.left - w];
+      const avoid: [DOMRect, number][] = [
+        ...[...(wrap.closest('.dock-scale')?.querySelectorAll('.ds-text > *') ?? [])].map(e => [e.getBoundingClientRect(), 3] as [DOMRect, number]),
+        ...[...svg.querySelectorAll('.fd-box')].map(e => [e.getBoundingClientRect(), 1] as [DOMRect, number]),
+        ...[...svg.querySelectorAll('circle:not(.dim)')].map(e => [e.getBoundingClientRect(), 2] as [DOMRect, number])];
+      const cost = (l: number) => avoid.reduce((sum, [r, k]) => {
+        const x = Math.max(0, Math.min(r.right, host.left + l + w) - Math.max(r.left, host.left + l)),
+          y = Math.max(0, Math.min(r.bottom, host.top + h) - Math.max(r.top, host.top));
+        return sum + k * x * y;
+      }, 0) + (host.left + l < 0 || host.left + l + w > innerWidth ? 1e9 : 0);
+      card.style.right = 'auto';
+      card.style.left = `${lefts.reduce((b, l) => cost(l) < cost(b) ? l : b)}px`;
+    };
+    const sync = () => { card.hidden = !nkLegendOpen; btn.setAttribute('aria-expanded', String(nkLegendOpen)); btn.title = nkLegendOpen ? 'Hide the legend' : 'Show the legend'; requestAnimationFrame(place); };
     btn.addEventListener('click', () => { nkLegendOpen = !nkLegendOpen; try { localStorage.setItem('harmonica-neck-legend', nkLegendOpen ? '1' : '0'); } catch { /* none */ } sync(); });
+    const wrap = H('div', { class: 'nk-legend' }, btn, card);
     sync();
-    return H('div', { class: 'nk-legend' }, btn, card);
+    return wrap;
   };
 
   // ---- the controls: one row over the neck, the same in every state (what does not apply is dimmed): the shape;
@@ -501,8 +520,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(scaleName)),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));
   const tools = H('div', { class: 'ds-tools' }, ...groups);
+  const legendEl = neckKey();
   const neck = H('div', { class: 'ds-neck' }, tools, svg,
-    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : [])), ...(neckKey() ? [neckKey()!] : []));
+    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : [])), ...(legendEl ? [legendEl] : []));
 
   el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck));
 }
