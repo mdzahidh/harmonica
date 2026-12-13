@@ -55,6 +55,8 @@ map, neck, note panel, Blues). A level hides controls; it never changes what the
 
 ## Next: a full audit by the musician and teacher (the role in CLAUDE.md)
 
+First pass done 2026-12-13: the findings are in `AUDIT-2026-12-13.md`, to fix together with Zahid.
+
 A thorough pass over the whole app and the knowledge base, as a musician, guitarist and teacher at every level.
 Prompted by the fixes of 2026-12-13 (cadence names read with the wrong home, V7 of a diminished chord, a fourth
 "subtonic" function), which had shipped unnoticed. Findings are listed first and agreed with Zahid before fixing.
