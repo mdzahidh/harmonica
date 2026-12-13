@@ -400,10 +400,10 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd .fd-pos { font-size: 12px; font-weight: 700; fill: var(--ink); }
 .fd .fd-x { stroke: #dc2626; stroke-width: 2; stroke-linecap: round; }   /* a muted string: red, wherever a shape is drawn */
 .fd .fd-open { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
-.fd .fd-open.fd-root { fill: var(--ink); }
+.fd .fd-open.fd-root { fill: var(--home); stroke: var(--home); }   /* the root red, as on the neck */
 .fd .fd-barre { stroke: var(--ink); stroke-opacity: 0.3; stroke-width: 20; stroke-linecap: round; }
 .fd .fd-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
-.fd .fd-dot.fd-root { fill: var(--ink); }
+.fd .fd-dot.fd-root { fill: var(--home); stroke: var(--home); }
 .fd .fd-lab { font-size: 10px; font-weight: 700; fill: var(--ink); }
 .fd .fd-lab.fd-root { fill: #fff; }
 
