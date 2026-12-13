@@ -52,3 +52,25 @@ map, neck, note panel, Blues). A level hides controls; it never changes what the
 - **Neck, Advanced:** modes of melodic and harmonic minor; voicing names (drop 2, drop 3).
 - **Knowledge base:** by level, when Zahid wants it.
 - Check every level in Safari.
+
+## Next: a full audit by the musician and teacher (the role in CLAUDE.md)
+
+A thorough pass over the whole app and the knowledge base, as a musician, guitarist and teacher at every level.
+Prompted by the fixes of 2026-12-13 (cadence names read with the wrong home, V7 of a diminished chord, a fourth
+"subtonic" function), which had shipped unnoticed. Findings are listed first and agreed with Zahid before fixing.
+
+- **Theory:** every name, numeral, function, cadence and move term in the panels and tables (`transitions.ts`,
+  `resolutions.ts`, `notes.ts`, `chordText.ts`, `chordScale.ts`, the blues tables), checked in major and minor
+  keys, on every key chord and the common outside ones; spelling (enharmonics, double accidentals).
+- **Guitar:** chord shapes, fingerings, the CAGED boxes and their numbering, triads and inversions, avoid notes,
+  bends, the blues neck; are they how players actually play and teach them?
+- **Teaching, by level:** what each of Beginner, Intermediate and Advanced sees; whether each level is a true
+  superset, whether Beginner wording is plain and still right, and what is missing or would only confuse.
+- **Knowledge base:** every article in `src/kb/` for correctness, standard terms (and the book's), level, and
+  consistency with what the app shows; dead or missing links.
+- **Consistency:** one convention everywhere (numerals, "V7 of V" vs "V7/V", colors, edge code, the 1 ♭3 4 5 ♭7
+  degree numbering), and the same thing named the same way in the map, panels, neck and KB.
+- **Method:** sweep the app in the browser per key and level (as the checks this session did), read every table
+  and article, and record each finding with the evidence and the proposed fix. Book or reference issues go to
+  `ERRATA.md`, not here.
+
