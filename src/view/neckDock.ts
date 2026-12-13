@@ -115,6 +115,12 @@ const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both penta
 let bluesPick = 0;
 let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 
+/** a five-pointed star (the map's home mark) as a path, centred on (cx, cy), r its outer radius */
+const starPath = (cx: number, cy: number, r: number) => Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * 0.45 : r;
+  return `${i ? 'L' : 'M'}${(cx + k * Math.cos(a)).toFixed(2)} ${(cy + k * Math.sin(a)).toFixed(2)}`;
+}).join('') + 'Z';
+
 export function renderDock(el: HTMLElement, o: DockInput) {
   const { T, home, key, keyName, chord: c } = o;
   const beginner = o.level === 'beginner', advanced = o.level === 'advanced';
@@ -299,6 +305,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
 
   // ---- the dots: the backdrop (the key's notes, small and dim), then the notes shown
   const label = nameOf;
+  // the key's home note: the map's mark, a red star, at the dot's upper left (clear of the finger badge and the
+  // inversion tag at its right); red rings are the avoid notes', a red fill the 1
+  let homeSeen = false;
+  const homeStar = (cx: number, cy: number, r: number) => {
+    homeSeen = true;
+    return S('path', { d: starPath(cx, cy, r), class: 'home-star' });
+  };
   for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
     const pc = pcAt(s, f);
     if (bold.has(`${s},${f}`) || !backPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
@@ -312,6 +325,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (av) { dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`)); avoidSeen = true; }
     svg.append(dot,
       S('text', { x: x(f), y: y(s) + 3, class: 'sc-lab dim' + cls, 'text-anchor': 'middle' }, label(pc)));
+    if (pc === homePc) svg.append(homeStar(x(f) - 7, y(s) - 7, 4.6));
   }
   svg.append(...under);
   // a muted string: a red x at both its ends, by the nut and past the last fret, so it reads from anywhere on the neck
@@ -339,14 +353,19 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         S('text', { x: bx_, y: by + 3.5, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k)));
       g.querySelector('title')!.textContent += `; finger ${k}`;
     }
+    if (pc === homePc) g.append(homeStar(x(f) - 11, y(s) - 11, 5.5));
     svg.append(g);
   }
   svg.append(...invTags);
   // the key to what Advanced marks on the neck, only what is drawn
   const neckKey = () => {
-    if (!avoidSeen && !invTags.length) return null;
+    const rootSeen = [...bold.values()].includes(onePc);
+    if (!homeSeen && !rootSeen && !avoidSeen && !invTags.length) return null;
     const sw = (...k: SVGElement[]) => { const g = S('svg', { viewBox: '0 0 22 18', width: 22, height: 18, 'aria-hidden': 'true' }); g.append(...k); return g; };
     return H('p', { class: 'neck-key' },
+      ...(homeSeen ? [H('span', {}, sw(S('path', { d: starPath(11, 9, 7), class: 'home-star' })), `Home: ${pretty(home.name)}, the key’s home note`)] : []),
+      ...(rootSeen ? [H('span', {}, sw(S('circle', { cx: 11, cy: 9, r: 7, class: 'key-root' })),
+        `The 1: ${pretty(one)}, the ${v === 'chord' ? 'chord’s root' : 'scale’s first note'}`)] : []),
       ...(avoidSeen ? [H('span', {}, sw(S('circle', { cx: 11, cy: 9, r: 7, class: 'sc-dot dim avoid' })),
         `Avoid note: a half step above a chord tone, it clashes if held over ${c!.name}`)] : []),
       ...(invTags.length ? [H('span', {}, sw(S('text', { x: 11, y: 13.5, class: 'inv-tag', 'text-anchor': 'middle' }, 'R')),

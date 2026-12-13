@@ -484,14 +484,11 @@ button.alt[aria-pressed="true"] { border-color: #1d4ed8; color: #1d4ed8; }
    the key's home (where it is not the 1) ringed red */
 .fd .sc-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
 .fd .sc-dot.one { fill: var(--home); stroke: var(--home); }
-.fd .sc-dot.home { stroke: var(--home); stroke-width: 2.4; }
 .fd .sc-dot.tri { stroke: #1d4ed8; stroke-width: 2.2; }   /* a triad's note over the shape */
 .fd .sc-dot.dim { fill: #eef1f5; stroke: #d5dbe3; stroke-width: 1; }
-.fd .sc-dot.dim.home { fill: #f6dede; stroke: #e6b3b3; }
 .fd .sc-lab { font-size: 10.5px; font-weight: 700; fill: var(--ink); pointer-events: none; }
 .fd .sc-lab.one { fill: #fff; }
 .fd .sc-lab.dim { font-size: 8.5px; font-weight: 600; fill: #9aa4b2; }
-.fd .sc-lab.dim.home { fill: #c98a8a; }
 .fd .sc-iv { font-size: 8px; font-weight: 700; fill: #1d4ed8; pointer-events: none; }   /* under the name, in the dot */
 .fd .sc-iv.one { fill: #fff; }
 .fd .fd-finger { fill: var(--ink); stroke: var(--card); stroke-width: 1.5; }
@@ -869,3 +866,6 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .neck-key span { display: inline-flex; align-items: center; gap: 6px; }
 .neck-key .inv-tag { font-size: 13px; font-weight: 700; fill: #1d4ed8; }
 .neck-key circle { fill: #fff; stroke: #dc2626; stroke-width: 1.8; }
+/* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
+.home-star { fill: var(--home); stroke: #fff; stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }
+.neck-key circle.key-root { fill: var(--home); stroke: var(--home); }
