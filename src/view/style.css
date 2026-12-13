@@ -773,3 +773,15 @@ table.harm.over .rub { color: #c2410c; }
 .gd-draft[hidden], .gd-links .kb-term[hidden] { display: none; }
 .gd-links .kb-term { text-align: left; }
 .gd-soon { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+/* a picked chord's half-step moves, listed: the arrow, the note that moves, the chord it makes */
+.steps .srows { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.srow { display: grid; grid-template-columns: 18px 76px minmax(70px, auto) 1fr; align-items: baseline; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 13px;
+  color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.srow:hover { background: var(--soft); }
+.srow .sarrow { font-weight: 700; color: var(--ink); }
+.srow .snote { color: var(--mute); white-space: nowrap; }
+.srow .stype { color: var(--mute); font-size: 12px; }
+.steps .shead { margin: 10px 0 0; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+.srow.theory { background: var(--soft); border-style: dashed; }
+.srow.theory b { font-weight: 600; color: var(--mute); }

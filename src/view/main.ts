@@ -8,6 +8,7 @@ import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp } from './guide';
+import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
@@ -609,9 +610,12 @@ function showSelection() {
   if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
     renderTypedPanel(panel, typed, { close: () => select(null) });
+    // its half-step moves: badges on the map's notes, and a list in the panel; either goes to the chord it makes
+    const steps = halfSteps(typed), go = (name: string) => { chordIn.value = name; readTyped(); };
+    if (steps.length) panel.append(halfStepSection(typed, steps, go));
     panel.append(upperGroup(typed, keyOf(), keyName(), upperEv));
     handle.select(null);
-    handle.chord(typedShape(typed));
+    handle.chord(typedShape(typed), 'pick', steps.filter(m => m.use).map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`, go: () => go(m.chord.name) })));
     showCard(typed);
     return;
   }
@@ -639,6 +643,23 @@ function showSelection() {
 // One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in the panel (a move, a row, an
 // upper triad). The neck under the map follows it, and whatever put it there is outlined in the map's
 // chord color: the Chord box or the row (a chord clicked on the map is marked there already).
+/** a typed chord's half-step moves, listed: the note that moves, and the chord it makes. Those in common use
+ *  first, each named (a line cliché, a suspension …); the rest, correct but rarely heard as a change, apart */
+function halfStepSection(c: TypedChord, steps: HalfStep[], go: (name: string) => void) {
+  const row = (m: HalfStep) => {
+    const b = H('button', { type: 'button', class: 'srow' + (m.use ? '' : ' theory'),
+      title: `${m.from} → ${m.to}: ${m.chord.name} (${m.kind})${m.use ? `. ${m.use.name}: ${m.use.about}` : ''}. Click to go there` },
+      H('span', { class: 'sarrow' }, m.dir > 0 ? '↑' : '↓'), H('span', { class: 'snote' }, `${m.from} → ${m.to}`),
+      H('b', {}, m.chord.name), H('span', { class: 'stype' }, m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind));
+    b.addEventListener('click', () => go(m.chord.name));
+    return b;
+  };
+  const known = steps.filter(m => m.use), rare = steps.filter(m => !m.use);
+  return H('section', { class: 'psec steps' }, H('h3', {}, 'Half-step moves', info('halfSteps')),
+    H('p', { class: 'about' }, `One note of ${c.name} moves a half step and the rest stay: the smoothest changes there are.`),
+    ...(known.length ? [H('p', { class: 'shead' }, 'In common use'), H('div', { class: 'srows' }, ...known.map(row))] : []),
+    ...(rare.length ? [H('p', { class: 'shead', title: 'Correct, but players seldom reach for these as a change' }, 'Rarely used'), H('div', { class: 'srows' }, ...rare.map(row))] : []));
+}
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
