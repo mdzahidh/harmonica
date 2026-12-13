@@ -99,6 +99,7 @@ const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Aeolian rise/, 'Up a whole step, rock style', 'Up a whole step, rock style'],
   [/^To the dominant/, 'Straight to the tension chord', 'Straight to the tension chord'],
   [/^Up a 5th/, 'Rises a 5th: a soft, light step', 'Rises a 5th: a soft, light step'],
+  [/^Up a 4th/, 'Leaving home for the 4 chord', 'Up a 4th: a step away'],
   [/^(Up|Down) a (whole|half) step/, 'One step along', 'One step along'], [/^Tonic substitute/, 'Almost home', 'Almost home'],
   [/^Line cliché/, 'One voice walks inside the chord', 'One voice walks inside the chord'],
   [/^Pachelbel step/, 'A step from Pachelbel’s Canon', 'A step from Pachelbel’s Canon'],

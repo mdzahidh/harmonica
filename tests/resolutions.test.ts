@@ -48,7 +48,7 @@ describe('resolutions read in a home key', () => {
   it('a cadence keeps its name where its numerals hold', () => {
     expect(named('F', 'C', 'C')).toBe('Plagal cadence');
     expect(named('G7', 'Am', 'C')).toBe('Deceptive cadence');
-    expect(named('E7', 'F', 'A')).toBe('Deceptive cadence, minor');      // V7 → VI in A minor
+    expect(named('E7', 'F', 'A')).toBe('Deceptive cadence to ♭VI');      // V7 → VI in A minor
     expect(named('G', 'A', 'A')).toBe('Mixolydian cadence');            // ♭VII → I onto a Picardy A
   });
   it('elsewhere the move is named by what holds in any key', () => {

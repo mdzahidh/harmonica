@@ -65,7 +65,7 @@ const cents = ([n, d]: [number, number]) => Math.round(1200 * Math.log2(n / d));
 const OFF: Record<'' | 'm', Record<number, string>> = {
   '': {
     1: '♭2 (or ♯1): the Neapolitan’s root and the Phrygian color; as ♯1 it leads up to 2, the 3rd of V7/ii.',
-    3: '♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, iv, ♭III).',
+    3: '♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).',
     6: '♯4 (or ♭5): the Lydian 4th, and the leading tone of V, the 3rd of V7/V; as ♭5, the blues’ passing note.',
     8: '♭6 (or ♯5): borrowed from the parallel minor (iv, ♭VI); as ♯5 it leads up to 6, the 3rd of V7/vi.',
     10: '♭7: the Mixolydian 7th and the blues’ ♭7; the root of the backdoor ♭VII, and the 7th of I7 (V7/IV).',
@@ -143,7 +143,9 @@ export function noteInKey(key: Key, note: string): NoteInKey {
   const name = pretty(note);
   if (s === 0) out.facts.push(`Home: every chord of the key is heard against ${name}.`);
   const tt = key.kind ? [2, 8] : [11, 5];
-  if (tt.includes(s)) out.facts.push(`One end of the scale’s tritone (${key.kind ? '2–♭6' : '7–4'}): the restless interval that pulls V7 home.`);
+  if (tt.includes(s)) out.facts.push(key.kind
+    ? `One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.`
+    : `One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.`);
   if (!key.kind && s === 11) out.facts.push(`The leading tone: a half step below home, it rises to it.`);
   if (key.kind && s === 10) out.facts.push(`Natural minor’s ♭7 is a whole step below home, so it does not pull there; raised a half step it becomes the leading tone.`);
   if (out.pedigree && out.pedigree !== 'the root') out.facts.push(`Its family tree: ${out.pedigree}.`);
