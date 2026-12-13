@@ -135,13 +135,15 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const spell = (pc: number) => intervalNote(home.name, pc - pcOf(home.name));
   let scaleName: string, showPcs: number[], backPcs: number[], text: HTMLElement;
   if (bl) {
-    // ---- the text, in the blues: the scale picked, from the blues' root, and the three scales
+    // ---- the text, in the blues: the scale picked, from the blues' root, and the three scales (Beginner: the
+    // minor pentatonic, by its notes)
+    if (beginner) bluesPick = 0;
     const [nm, frets, what, id] = BLUES_SCALES[bluesPick];
     scaleName = `${modeRoot} ${nm}`; showPcs = frets.map(f => mod(pcOf(modeRoot) + f, 12)); backPcs = BLUES_BACK.map(f => mod(pcOf(modeRoot) + f, 12));
     const table = H('table', { class: 'smap', 'aria-label': `The notes of the ${scaleName}` },
       H('tbody', {},
         H('tr', {}, H('th', {}, 'Note'), ...frets.map((f, k) => H('td', { class: k ? '' : 'home' }, spell(pcOf(modeRoot) + f)))),
-        H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...frets.map(f => H('td', {}, INTERVALS[f])))));
+        ...(beginner ? [] : [H('tr', { class: 'iv' }, H('th', {}, 'Interval'), ...frets.map(f => H('td', {}, INTERVALS[f])))])));
     const chip = (i: number) => {
       const b = H('button', { type: 'button', class: 'mode-chip', 'aria-pressed': String(v === 'scale' && i === bluesPick), title: `${modeRoot} ${BLUES_SCALES[i][0]}: ${BLUES_SCALES[i][2]}` },
         H('b', {}, modeRoot), ` ${BLUES_SCALES[i][0]}`);
@@ -150,7 +152,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     };
     text = H('div', { class: 'ds-text' },
       H('p', { class: 'ds-title' }, H('b', {}, scaleName[0].toUpperCase() + scaleName.slice(1)), ` · ${what}`, info(id)),
-      table, H('p', { class: 'mg-head' }, 'Scales'), H('div', { class: 'modes blues' }, H('div', { class: 'mg-chips' }, ...BLUES_SCALES.map((_, i) => chip(i)))));
+      table, ...(beginner ? [] : [H('p', { class: 'mg-head' }, 'Scales'), H('div', { class: 'modes blues' }, H('div', { class: 'mg-chips' }, ...BLUES_SCALES.map((_, i) => chip(i))))]));
   } else {
     scaleName = `${modeRoot} ${MODES[modePick][0]}`; showPcs = names.map(pcOf); backPcs = showPcs;
 
@@ -289,8 +291,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
     const pc = pcAt(s, f);
     if (bold.has(`${s},${f}`) || !backPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
-    // Advanced: the chord scale's avoid notes ringed red (a half step over a chord tone, they clash if held)
-    const av = advanced && v === 'chord' ? sc?.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
+    // Advanced: the chord scale's avoid notes ringed red (a half step over a chord tone, they clash if held); not in
+    // the blues, where the 4 over I7 is a staple
+    const av = advanced && v === 'chord' && !bl ? sc?.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
     const cls = (pc === homePc ? ' home' : '') + (av ? ' avoid' : '');
     const dot = S('circle', { cx: x(f), cy: y(s), r: 7, class: 'sc-dot dim' + cls });
     if (av) dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`));
@@ -372,10 +375,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const sub = v === 'chord' && beginner
     // Beginner: the chord, its notes, and its place in the key in plain words
     ? H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name), ` · ${c!.notes.map(pretty).join(' ')}`,
-      ...(sc!.outside ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : [` · in ${keyName}`]))
+      ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : [` · in ${keyName}`]))
     : v === 'chord'
     ? H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name),
-      ...(sc!.outside ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
+      ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`))
     : H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(scaleName)),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));

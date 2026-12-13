@@ -264,7 +264,7 @@ const drawBluesNeck = () => {
   renderDock(scaleBox, {
     T: NAMES[mapRoot(home[0], 'm')], home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
-    blues: true,
+    blues: true, level: settings.level,
   });
 };
 // the key's box, picked under the map or in the chord shapes: both redraw
@@ -442,6 +442,8 @@ function fitOnce(box: [number, number, number, number]) {
 // Home is the blues' minor key, drawn on its relative major's map (A minor: C major's). On it: the three
 // fundamentals' dominant 7ths, and as a layer the minor pentatonic, the fundamentals plus their 7th harmonics.
 const bluesRoot = () => NAMES[home[0]];
+/** the blues' layers at this level: Beginner has the minor pentatonic only (no major one, no lead's fit) */
+const bluesMajor = () => settings.major && settings.level !== 'beginner', bluesLead = () => settings.lead && settings.level !== 'beginner';
 function drawBlues() {
   // the notes are named as intervals from the blues' root against its major scale (1 ♭3 4 5 ♭7, 3, 6…),
   // the guitarist's system, as in the panel: unlike the key's degrees (3̂), it needs only the root
@@ -456,7 +458,7 @@ function drawBlues() {
   const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), BARE, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
@@ -464,20 +466,21 @@ function drawBlues() {
   const roots = [-1, 0, 1].map(at);                              // IV ← I → V along the fifths
   // the lead's notes on the map: the fundamentals (D A E) and the ♭7s they reach (C G D), as in the pentatonic layer
   const cur = b.chords[bluesChord ?? 0], deg = [['4', '1', '5'], ['♭3', '♭7', '4']] as const;
-  const lead = settings.lead ? [roots, roots.map(sev)].flatMap((run, k) => run.map((pt, i) => {
+  // (the harmonic numbers are Advanced; before that a note fits ✓ or rubs X)
+  const lead = bluesLead() ? [roots, roots.map(sev)].flatMap((run, k) => run.map((pt, i) => {
     const h = fitOver(b.note(deg[k][i]), cur);
-    return { pt, label: h ? String(h) : 'X', fit: h !== null };
+    return { pt, label: h ? (settings.level === 'advanced' ? String(h) : '✓') : 'X', fit: h !== null };
   })) : null;
   handle.blues({
-    chords: b.chords.map((x, i) => ({ root: at(x.step), name: x.name, numeral: x.numeral, current: i === (settings.lead ? bluesChord ?? 0 : bluesChord) })),
+    chords: b.chords.map((x, i) => ({ root: at(x.step), name: x.name, numeral: x.numeral, current: i === (bluesLead() ? bluesChord ?? 0 : bluesChord) })),
     pentatonic: settings.penta ? [roots, roots.map(sev)] : null,
-    major: settings.major ? [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]] : null,   // A E B; F♯ C♯
+    major: bluesMajor() ? [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]] : null,   // A E B; F♯ C♯
     lead,
   });
   if (selected || selNote) showBluesSelection();
   else {
     lineSlot.replaceChildren();
-    renderBlues(panel, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: settings.lead }, {
+    renderBlues(panel, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
       bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
       preview: showMove,
     });
@@ -499,7 +502,7 @@ function showBluesSelection() {
   lineSlot.replaceChildren();
   if (selNote) {
     const [nm, alt] = names(selNote);
-    renderBluesNote(panel, root, nm, alt, () => selectNote(null));
+    renderBluesNote(panel, root, nm, alt, () => selectNote(null), settings.level);
     handle.selectNote(selNote);
     showCard(null);
     return;
@@ -523,7 +526,9 @@ function syncBluesBar() {
   pentaBtn.setAttribute('aria-pressed', String(settings.penta));
   majorBtn.setAttribute('aria-pressed', String(settings.major));
   leadBtn.setAttribute('aria-pressed', String(settings.lead));
-  chordSeg.hidden = !settings.lead;
+  chordSeg.hidden = !bluesLead();
+  // Beginner: the minor pentatonic alone; the major one and the lead's fit come later
+  for (const b of [majorBtn, leadBtn]) (b.closest('.tg') as HTMLElement).hidden = settings.level === 'beginner';
   chordSeg.replaceChildren(...blues(bluesRoot()).chords.map((x, i) => {
     const btn = H('button', { type: 'button', 'aria-pressed': String(i === (bluesChord ?? 0)) }, H('b', {}, x.name), ` ${x.numeral}`);
     btn.addEventListener('click', () => { bluesChord = i; bluesBarIdx = null; selected = null; selNote = null; draw(); });
@@ -540,15 +545,16 @@ function showBluesLegend() {
   if (settings.penta) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#2563eb', 'stroke-opacity': 0.22, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 })),
     `the ${r} minor pentatonic: the fundamentals ${[1, 0, 2].map(i => b.chords[i].root).join(' ')} and their ♭7s ${[1, 0, 2].map(i => b.chords[i].tones[3]).join(' ')}`));
-  if (settings.lead) {
+  if (bluesLead()) {
     const badge = (col: string, t: string) => swatch(S('circle', { cx: 14, cy: 8, r: 7, fill: col }),
       S('text', { x: 14, y: 11.5, 'font-size': 10, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, t));
-    items.push(item(badge('#15803d', '3'), `fits ${b.chords[bluesChord ?? 0].name}: the note’s harmonic number`), item(badge('#c2410c', 'X'), 'rubs: a note to bend from'));
+    const adv = settings.level === 'advanced';
+    items.push(item(badge('#15803d', adv ? '3' : '✓'), `fits ${b.chords[bluesChord ?? 0].name}${adv ? ': the note’s harmonic number' : ''}`), item(badge('#c2410c', 'X'), 'rubs: a note to bend from'));
   }
-  if (settings.major) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#db2777', 'stroke-opacity': 0.2, 'stroke-width': 9, 'stroke-linecap': 'round' }),
+  if (bluesMajor()) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#db2777', 'stroke-opacity': 0.2, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 })),
     `the ${r} major pentatonic: ${(['1', '2', '3', '5', '6'] as const).map(d => intervalNote(r, INTERVALS.indexOf(d))).join(' ')}, borrowed over ${b.chords[0].name}`));
-  items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
+  if (settings.level !== 'beginner') items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
   legend.replaceChildren(H('div', { class: 'keys' }, ...items));
 }
 

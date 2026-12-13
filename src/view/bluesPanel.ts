@@ -11,7 +11,11 @@ import type { Preview } from './panel';
 import { chordNotes, voiceMoves } from './transitions';
 import { fret, xy } from '../core/cd';
 
-export interface BluesState { root: string; relMajor: string; chord: number | null; bar: number | null; lead: boolean }
+type Lv = 'beginner' | 'intermediate' | 'advanced';
+export interface BluesState { root: string; relMajor: string; chord: number | null; bar: number | null; lead: boolean;
+  /** the learner's level. Beginner: the form, three moves each way, what fits (✓ or X) and the top bends; Intermediate
+   *  adds the guide tones, the voices and every move and bend; Advanced the harmonic numbers and the substitutes */
+  level?: Lv }
 /** a move picked in the panel, for the map, its card and the neck: as the Key view's, the picked chord at one end;
  *  `away`: a ii–V, whose move is not into the picked chord itself (only its shape goes on the map) */
 export type BluesPreview = Preview & { away?: boolean };
@@ -60,13 +64,14 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     });
     return btn;
   };
+  const lv = st.level ?? 'intermediate', beginner = lv === 'beginner', adv = lv === 'advanced';
   const rows = (list: BluesMove[]) => {
-    const btns = list.map(m => {
+    const btns = list.slice(0, beginner ? 3 : undefined).map(m => {
       const btn = H('button', { type: 'button', class: 'move', 'aria-pressed': 'false' },
         H('span', { class: 'mtxt' },
           H('span', { class: 'ihead' }, H('b', {}, `${m.from.name} → ${m.to.name}`), H('span', { class: 'rn' }, `(${m.from.numeral} → ${m.to.numeral})`), H('span', { class: 'term' }, m.term)),
           H('span', { class: 'about' }, m.why),
-          H('small', { class: 'vl' }, `${m.voices.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')}${m.held.length ? ` · keeps ${m.held.join('–')}` : ''}`),
+          ...(beginner ? [] : [H('small', { class: 'vl' }, `${m.voices.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')}${m.held.length ? ` · keeps ${m.held.join('–')}` : ''}`)]),
           H('small', { class: 'mbars' }, m.bars.length ? `Bar${m.bars.length > 1 ? 's' : ''} ${m.bars.map(([f, t]) => `${f} → ${t}`).join(', ')}` : '')));
       const out = m.from.numeral === c.numeral, other = out ? m.to : m.from;
       return pick(btn, { name: other.name, root: other.root, quality: '7', dir: out ? 'out' : 'in', held: m.held,
@@ -87,11 +92,12 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
   box.append(H('div', { class: 'pgroup' },
     H('h2', { class: 'gtitle' }, `${c.name} · ${c.numeral}`),
     H('p', { class: 'pnotes' }, ...c.tones.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ` ${ROLE[i]}`])),
-    H('p', { class: 'gnote' }, `Its guide tones, ${c.tones[1]} and ${c.tones[3]} (its 3 and ♭7, a tritone apart), carry every move: click one to ring its bars in the form.`),
+    beginner ? H('p', { class: 'gnote' }, 'Click a move to see it on the map and ring its bars in the form.')
+      : H('p', { class: 'gnote' }, `Its guide tones, ${c.tones[1]} and ${c.tones[3]} (its 3 and ♭7, a tritone apart), carry every move: click one to ring its bars in the form.`),
     sec(`Out of ${c.name}`, 'bluesMoves', rows(moves.filter(m => m.from.numeral === c.numeral))),
     sec(`Into ${c.name}`, 'bluesMoves', rows(moves.filter(m => m.to.numeral === c.numeral))),
-    ...(into.length ? [sec(`Substitutes into ${c.name}`, 'bluesSubs', H('div', { class: 'moves' }, ...into.map(sub)))] : []),
-    leadSection(st.root, c, b)));
+    ...(into.length && adv ? [sec(`Substitutes into ${c.name}`, 'bluesSubs', H('div', { class: 'moves' }, ...into.map(sub)))] : []),
+    leadSection(st.root, c, b, lv)));
 }
 
 /** the Blues basics, the ideas that hold for every chord (an article in the knowledge base, drawn live) */
@@ -223,21 +229,22 @@ function betweenFrets(root: string, I: BluesChord) {
 }
 
 /** the lead over one chord: which pentatonic notes fit, then each bend on its own short pitch ruler */
-function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>) {
+function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>, lv: Lv = 'intermediate') {
+  const adv = lv === 'advanced';
   const penta = (['1', '♭3', '4', '5', '♭7'] as const).map(b.note);
   const fits = penta.filter(n => fitOver(n, c) !== null).length;
   const chips = H('p', { class: 'chips' }, ...penta.map(n => {
     const h = fitOver(n, c);
-    return H('span', { class: `chip ${h ? 'fit' : 'rub'}` }, H('b', {}, n.name), H('i', {}, h ? String(h) : 'X'));
+    return H('span', { class: `chip ${h ? 'fit' : 'rub'}` }, H('b', {}, n.name), H('i', {}, h ? (adv ? String(h) : '✓') : 'X'));
   }));
   const mv = practiceMoves(root, c);
   return H('section', { class: 'psec' },
     H('h3', {}, `The lead over ${c.name}`, info('fit')),
-    H('p', {}, H('b', {}, `${fits} of 5`), ` pentatonic notes are harmonics of ${c.root} (the number); the rest rub (X).`),
+    H('p', {}, H('b', {}, `${fits} of 5`), adv ? ` pentatonic notes are harmonics of ${c.root} (the number); the rest rub (X).` : ` notes of the minor pentatonic fit over ${c.name} (✓); the rest rub (X): bend or slide them onto a note that fits.`),
     chips,
     H('h3', { class: 'sub3' }, 'Bends and slides, most played first', info('bends')),
     commonNote(c, b),
-    H('ol', { class: 'moves-r' }, ...mv.map(m => H('li', { class: m.kind },
+    H('ol', { class: 'moves-r' }, ...mv.slice(0, lv === 'beginner' ? 3 : undefined).map(m => H('li', { class: m.kind },
       moveLine(m, root, c), H('small', {}, m.why + '.'), ...(m.kind === 'hold' ? [] : [ruler(m, root)])))));
 }
 
@@ -313,7 +320,7 @@ const head = (title: string, sub: string, _close: () => void) =>
 
 /** a note in the blues: its interval and job, its scales, and its fit over I7, IV7 and V7; a note with no job
  *  in the blues (in neither pentatonic, fitting no chord) gets its interval and nothing more */
-export function renderBluesNote(box: HTMLElement, root: string, note: string, alt: string | undefined, close: () => void) {
+export function renderBluesNote(box: HTMLElement, root: string, note: string, alt: string | undefined, close: () => void, lv: Lv = 'intermediate') {
   const n = noteInBlues(root, note), N = pretty(note), t = TERM[n.interval];
   box.replaceChildren(head(N, alt ? `note · also ${pretty(alt)}` : 'note', close));
   if (!n.scales.length && !n.bars) {
@@ -321,7 +328,7 @@ export function renderBluesNote(box: HTMLElement, root: string, note: string, al
     return;
   }
   const fit = (o: Over) => o.harmonic !== null
-    ? H('span', { class: 'ok' }, `fits, h${o.harmonic}`)
+    ? H('span', { class: 'ok' }, lv === 'advanced' ? `fits, h${o.harmonic}` : 'fits')
     : H('span', { class: 'rub' }, o.bend ? `rubs: bend +${o.bend.frets} to ${o.bend.to}` : 'rubs');
   box.append(
     H('p', { class: 'pkey' }, `${n.interval} from ${root} · `, t ? term(t, n.name) : n.name),
