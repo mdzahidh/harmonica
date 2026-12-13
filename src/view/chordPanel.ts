@@ -218,7 +218,12 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     if (goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root) && g.other.name.slice(g.other.root.length) === r.chord.name.slice(r.chord.root.length))) continue;
     // its name where the numerals hold in the key (G7 → C in C: V7 → I); else what holds in any key (C → G in
     // A minor is III → VII: up a 5th, no plagal cadence)
-    const to = numeralFor(key, r.chord), named = holdsInKey(r, key.tonic, key.kind === 'm') ? { term: r.term, about: r.about } : asMotion(c, r);
+    const holds = holdsInKey(r, key.tonic, key.kind === 'm');
+    // a move out of the key is worth a row when it lands in the parallel key (C → Fm, E → A in A minor) or its
+    // cadence holds; one named only by its root motion (C → D♭: up a half step) is not where the chord goes
+    if (leaves && !holds && !inKey({ tonic: key.tonic, kind: key.kind ? '' : 'm' }, r.chord.notes)) continue;
+    const to = numeralFor(key, r.chord), named = holds
+      ? { term: key.kind === 'm' ? r.term.replace(' to ♭VI', '') : r.term, about: r.about } : asMotion(c, r);
     const at = GOES[key.kind][core]?.indexOf(to.replace(/7$/, '')) ?? -1;
     goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${to}`, term: named.term, why: named.about,
       ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind), rank: (at >= 0 && inKey(key, r.chord.notes) ? at : 50 + goes.length) + (leaves ? 100 : 0) });
