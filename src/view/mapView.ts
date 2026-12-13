@@ -3,7 +3,7 @@
 // chord's outline and the P/R/L badge on each edge; a move picked in the panel is drawn over it.
 import { fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
-import type { MapModel, MapTriangle } from '../core/map';
+import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S, HOME } from './svg';
 
@@ -83,7 +83,10 @@ export interface MapHandle {
   /** a selected note (its lattice point), instead of a chord */
   selectNote(p: Pt | null): void;
   /** a chord built from the selected note (or holding it), drawn on the map: its tones as lattice steps from its root */
-  chord(c: { name: string; root: number; shape: Pt[] } | null, look?: 'pick' | 'move', steps?: StepBadge[]): void;
+  /** at: a picked chord's place on the lattice (where a move showed it), in place of the one the map would choose */
+  chord(c: { name: string; root: number; shape: Pt[] } | null, look?: 'pick' | 'move', steps?: StepBadge[], at?: Pt[] | null): void;
+  /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
+  moveAt(): Pt[] | null;
   blues(b: BluesOverlay | null): void;
   /** the flat map folding into the circle of fifths: 0 the map … 1 the top three rows in one line of fifths …
    *  2 bent into a circle … 3 the plain circle; done() when it gets there */
@@ -118,6 +121,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   gBluesBase.setAttribute('pointer-events', 'none'); gBlues.setAttribute('pointer-events', 'none');
   svg.append(root);
   const has = new Set(m.notes.map(n => id([n.a, n.b])));
+  // the map's own notes: not its faded repeats. A chord is drawn on these where it can be
+  const ownNotes = new Set(m.notes.filter(n => n.used).map(n => id([n.a, n.b])));
 
   // the scale boundary steps everything outside the key back one shade: chords not among the key's own
   // places, and notes off the scale (the key's triangles and the tritone's chain). Whatever an interaction
@@ -221,7 +226,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const [x, y] = P([n.a, n.b]), on = n.used, g = S('g', { 'pointer-events': 'none', 'data-n': id([n.a, n.b]) });
     // a click on a note selects it (the Key view): the circle takes the click, its text does not
     if (onPickNote) {
-      g.setAttribute('class', 'note');
+      g.setAttribute('class', n.used ? 'note' : 'note rep');   // rep: a faded repeat
       const hit = S('circle', { cx: x, cy: y, r: NR, fill: 'transparent', 'pointer-events': 'all' });
       hit.addEventListener('click', e => {
         e.stopPropagation();
@@ -276,8 +281,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       .sort((u, w) => dist2(centroidPt(tri(...u.place)), c) - dist2(centroidPt(tri(...w.place)), c))[0] ?? null;
   }
   function originalNote(a: number, b: number): Pt | null {
-    const me = m.notes.find(n => n.a === a && n.b === b)!, key = me.names.join('|');
-    const o = m.notes.filter(n => n.used && n.names.join('|') === key).sort((u, w) => dist2([u.a, u.b], [a, b]) - dist2([w.a, w.b], [a, b]))[0];
+    // the same fret on the map's own notes (the torus's same point); the same spelling first, then the nearest. A
+    // repeat's label has no numeral or distance, so labels are compared by the note's name alone
+    const base = (n: MapNote) => n.names[0].replace(/ \(.*\)$/, ''), me = m.notes.find(n => n.a === a && n.b === b)!, f = fret([a, b]);
+    const o = m.notes.filter(n => n.used && fret([n.a, n.b]) === f)
+      .sort((u, w) => +(base(w) === base(me)) - +(base(u) === base(me)) || dist2([u.a, u.b], [a, b]) - dist2([w.a, w.b], [a, b]))[0];
     return o ? [o.a, o.b] : null;
   }
   // pick the original, then draw the arrow (on this map, or on the one the pick draws anew)
@@ -316,6 +324,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const defs = svg.querySelector('defs')!;
   let selPlace: [TriKind, number, number] | null = null, selPoint: Pt | null = null, selExtra: Pt[] = [];
   let chordAt: [number, number] | null = null;
+  let moveQ: Pt[] | null = null;                     // where the move shown draws its other chord: Go goes there
   let pickQ: Pt[] | null = null;                     // a picked chord's notes, where it is drawn: a move's anchor      // the drawn chord's centroid, for focus()
   const centroid = (q: Pt[]): [number, number] => { const ps = q.map(P); return [ps.reduce((a, p) => a + p[0], 0) / ps.length, ps.reduce((a, p) => a + p[1], 0) / ps.length]; };
   // a move's badge: a click shows the move (the other chord, the voices' arrows, the card); a double click goes
@@ -360,7 +369,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   defs.append(mkMv);
   function transition(t: TransitionView | null) {
     gMoveBase.replaceChildren(); gMove.replaceChildren();
-    litMove = []; relight();
+    litMove = []; relight(); moveQ = null;
     if (!t || !(selPlace || pickQ)) return;
     // from the selected triangle, or from a picked chord (typed in) where it is drawn
     const here = selPlace ? [...tri(...selPlace), ...selExtra] : pickQ!, base = selPlace ? tri(...selPlace) : pickQ!;
@@ -372,9 +381,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const cands = m.notes.filter(n => fret([n.a, n.b]) === t.root).map(n => t.shape.map(([da, db]) => [n.a + da, n.b + db] as Pt));
     const travel = (q: Pt[]) => [...t.moves.map(v => t.dir === 'in' ? d(at(q, v.from), at(here, v.to)) : d(at(here, v.from), at(q, v.to))),
       ...t.held.map(pc => d(at(q, pc), at(here, pc)))].reduce((a, b) => a + b, 0);
-    const score = (q: Pt[]) => [q.filter(p => has.has(id(p))).length, -travel(q) - 0.01 * q.reduce((s, p) => s + Math.hypot(P(p)[0] - cx0, P(p)[1] - cy0), 0)];
+    // on a triangle of the map's own (not a faded repeat) first, then on its own notes, then the most tones drawn,
+    // then the shortest travel
+    const ownTris = new Set(m.triangles.filter(u => !u.faded).map(u => vkey(tri(...u.place))));
+    const score = (q: Pt[]) => [(ownTris.has(vkey(q.slice(0, 3))) ? 1000 : 0) + q.filter(p => ownNotes.has(id(p))).length * 100 + q.filter(p => has.has(id(p))).length, -travel(q) - 0.01 * q.reduce((s, p) => s + Math.hypot(P(p)[0] - cx0, P(p)[1] - cy0), 0)];
     const other = cands.sort((u, w) => { const [a1, d1] = score(u), [a2, d2] = score(w); return a2 - a1 || d2 - d1; })[0];
     if (!other) return;
+    moveQ = other;
     litMove = [vkey(other.slice(0, 3)), ...other.map(id)]; relight();   // its triangle (if drawn) and notes come forward
     const cp = other.map(P), tri3 = cp.slice(0, 3), dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
     // its shape: a dashed blue triangle (a diminished chord is a line of minor 3rds), a 7th as a dotted step out
@@ -428,10 +441,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // (5ths and major 3rds solid, minor 3rds dotted), its triangles tinted, the selected note's copy as anchor
   // look: 'pick', a chord picked (typed in, or from a note's chords), drawn as a click on the map draws its pick: a
   // near-black outline along its edges; 'move', the other end of a move in the panel, in the moves' blue
-  function chord(c: { name: string; root: number; shape: Pt[] } | null, look: 'pick' | 'move' = 'pick', steps: StepBadge[] = []) {
+  function chord(c: { name: string; root: number; shape: Pt[] } | null, look: 'pick' | 'move' = 'pick', steps: StepBadge[] = [], at: Pt[] | null = null) {
     chordAt = null; if (look === 'pick') pickQ = null;
     gPick.replaceChildren(); gBadge.querySelectorAll('.step').forEach(b => b.remove());
-    if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); return; }
+    if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); moveQ = null; return; }
     transition(null);
     // anchored on the selection; a chord typed in, with nothing selected, on the tonic
     const tonic = m.notes.find(n => n.root), anchor = selPoint ?? (selPlace ? tri(...selPlace)[0] : tonic ? [tonic.a, tonic.b] as Pt : null);
@@ -442,19 +455,21 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const near = (q: Pt[]) => q.reduce((s, p) => s + Math.hypot(P(p)[0] - ax, P(p)[1] - ay), 0);
     const through = (q: Pt[]) => (q.some(p => id(p) === id(anchor)) ? 1 : 0);
     let q: Pt[] | undefined;
-    if (look === 'pick') {
+    if (look === 'pick' && at && at.length === c.shape.length && fret(at[0]) === c.root) q = at;   // where its move showed it
+    else if (look === 'pick') {
       // picked: the copy in the key's own part of the map, not on its faded repeats: its root on the map and at
       // most one tone past its edge (drawn there as a ghost); the most tones on the map's own notes, then the one
       // through the selected note, then the nearest the key's middle
-      const most = Math.max(0, ...cands.map(nOn)), own = new Set(m.notes.filter(n => n.used).map(n => id([n.a, n.b])));
-      const nOwn = (u: Pt[]) => u.filter(p => own.has(id(p))).length;
+      const most = Math.max(0, ...cands.map(nOn)), nOwn = (u: Pt[]) => u.filter(p => ownNotes.has(id(p))).length;
       q = cands.filter(u => on(u[0]) && nOn(u) >= most - 1)
         .sort((u, w) => nOwn(w) - nOwn(u) || through(w) - through(u) || near(u) - near(w))[0];
     } else {
       // a move's other end: the copy with the most tones on the map; then through the selected note; then the nearest
-      q = cands.sort((u, w) => nOn(w) - nOn(u) || through(w) - through(u) || near(u) - near(w))[0];
+      const nOwn = (u: Pt[]) => u.filter(p => ownNotes.has(id(p))).length;
+      q = cands.sort((u, w) => nOwn(w) - nOwn(u) || nOn(w) - nOn(u) || through(w) - through(u) || near(u) - near(w))[0];
     }
     if (!q) return;
+    if (look === 'move') moveQ = q;
     chordAt = centroid(q.filter(on).length ? q.filter(on) : q);
     if (look === 'pick') pickQ = q;
     // a move's other end draws only what lies on the map; a picked chord draws a tone past the edge as a ghost
@@ -654,5 +669,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const focus = (): [number, number] | null => chordAt ?? (selPlace ? centroid(tri(...selPlace)) : selPoint ? P(selPoint) as [number, number] : null);
   // a link asked for by a click that redrew the map: drawn once whoever redrew it has selected the original
   if (nextLink) { const l = nextLink; nextLink = null; requestAnimationFrame(() => { if (gLink.isConnected) drawLink(...l); }); }
-  return { box, select, transition, selectNote, chord, blues, circle, focus };
+  return { box, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };
 }

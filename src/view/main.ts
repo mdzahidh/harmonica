@@ -11,7 +11,7 @@ import { mapHelp, neckHelp } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
-import { previews, renderPanel, type Preview } from './panel';
+import { previews, renderPanel, resolveSection, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { onBox } from './neck';
@@ -536,7 +536,9 @@ const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.pla
 // a pick on the map (or in the panel) empties the chord box: it would name another chord. Typing a plain triad
 // picks its triangle, as a click would, and leaves the box as typed
 let fromTyping = false;
-const clearTyped = () => { if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
+// a chord gone to from a move: drawn where the move showed it, until the box is typed in again
+let pinAt: Pt[] | null = null;
+const clearTyped = () => { if (!fromTyping) pinAt = null; if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
 function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
 function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
 
@@ -544,13 +546,13 @@ function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; 
 // Every chord (or note) gone to in the Key view is a stop on a trail: Back and Forward step along it, as a
 // browser's do. A move only shown is not a stop; Go makes it one. Typing makes one stop per chord read, not one
 // per key pressed. Fifty stops at most
-type Stop = { home: string } & ({ kind: 'tri'; place: string; name: string } | { kind: 'typed'; text: string } | { kind: 'note'; p: Pt; name: string } | { kind: 'none' });
+type Stop = { home: string } & ({ kind: 'tri'; place: string; name: string } | { kind: 'typed'; text: string; at: Pt[] | null } | { kind: 'note'; p: Pt; name: string } | { kind: 'none' });
 const trail: Stop[] = [];
 let stopAt = -1, replaying = false, typedAt = 0;
 const stopName = (s: Stop) => s.kind === 'tri' ? s.name : s.kind === 'typed' ? s.text : s.kind === 'note' ? `the note ${s.name}` : 'nothing picked';
 function current(): Stop {
   const h = home.join();
-  if (typed) return { home: h, kind: 'typed', text: typed.name };
+  if (typed) return { home: h, kind: 'typed', text: typed.name, at: pinAt };
   if (selected) { const tr = triadOf(selected); return { home: h, kind: 'tri', place: selected.place.join(), name: triadName(tr) }; }
   if (selNote) return { home: h, kind: 'note', p: selNote, name: names(selNote)[0] };
   return { home: h, kind: 'none' };
@@ -575,7 +577,7 @@ function goStop(i: number) {
     stopAt = i;
     if (s.home !== home.join()) { const [r, k] = s.home.split(','); setHome([+r, k as '' | 'm']); }
     if (s.kind === 'tri') select(model.triangles.find(t => t.place.join() === s.place) ?? null);
-    else if (s.kind === 'typed') { chordIn.value = s.text; readTyped(); }
+    else if (s.kind === 'typed') { chordIn.value = s.text; pinAt = s.at; readTyped(); }
     else if (s.kind === 'note') selectNote(s.p);
     else select(null);
   } finally { replaying = false; }
@@ -610,8 +612,13 @@ function goChord(name: string, kind: '' | 'm') {
 /** go to a move's other chord: a major or minor triad is picked on the map (its copy nearest the selection), any
  *  other chord as if typed in */
 function goTo(p: Preview) {
-  if (!p.shape && (p.quality === '' || p.quality === 'm')) goChord(p.root, p.quality);
-  else { chordIn.value = p.name; readTyped(); }
+  // where the move showed it: that triangle, or that copy of the chord
+  const at = handle.moveAt(), ids = (q: Pt[]) => q.map(x => x.join()).sort().join('|');
+  if (!p.shape && (p.quality === '' || p.quality === 'm')) {
+    const t = at && model.triangles.find(u => !u.faded && ids(tri(...u.place)) === ids(at.slice(0, 3)));
+    // (else, as when it is drawn faded: the drawn copy nearest it)
+    if (t) select(t); else if (at) select(nearest(p.root, p.quality, at[0][0], at[0][1])); else goChord(p.root, p.quality);
+  } else { chordIn.value = p.name; pinAt = at; readTyped(); }
 }
 /** a badge on the map shows its move as its row in the panel does: the row, found by its move, is pressed */
 function showRow(key: string) {
@@ -685,12 +692,14 @@ function showSelection() {
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
     renderTypedPanel(panel, typed, { close: () => select(null) });
     // its half-step moves: badges on the map's notes, and a list in the panel; either goes to the chord it makes
-    const steps = halfSteps(typed), go = (name: string) => { chordIn.value = name; readTyped(); };
+    const steps = halfSteps(typed), go = (name: string) => { chordIn.value = name; pinAt = handle.moveAt(); readTyped(); };   // where the move showed it
+    const res = resolveSection(typed, { preview: showMove, close: () => select(null) }, { name: typed.name, root: typed.root, quality: '' }, [home[0], home[1]]);
+    if (res) panel.append(res);
     if (steps.length) panel.append(halfStepSection(typed, steps));
     panel.append(upperGroup(typed, keyOf(), keyName(), upperEv));
     handle.select(null);
     handle.chord(typedShape(typed), 'pick', steps.filter(m => m.use).map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
-      show: () => { showRow(`out|${m.chord.name}`); }, go: () => go(m.chord.name) })));
+      show: () => { showRow(`out|${m.chord.name}`); }, go: () => go(m.chord.name) })), pinAt);
     showCard(typed);
     return;
   }
@@ -702,7 +711,7 @@ function showSelection() {
     showCard(null);
     return;
   }
-  renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName(), key: { tonic: NAMES[home[0]], kind: home[1] } },
+  renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName(), key: { tonic: NAMES[home[0]], kind: home[1] }, home: [home[0], home[1]] },
     { preview: showMove, close: () => select(null) });
   if (!t || !tr) { handle.select(null); showCard(null); return; }
   const rc = readName(triadName(tr));
@@ -849,7 +858,7 @@ function readTyped() {
   }
   else if (!chordIn.value.trim() && typed) select(null);
 }
-chordIn.addEventListener('input', readTyped);
+chordIn.addEventListener('input', () => { pinAt = null; readTyped(); });
 chordIn.addEventListener('keydown', e => { if (e.key === 'Enter') readTyped(); });
 chordBoxEl = H('span', { class: 'chordbox' }, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, info('chordText'), chordErr);
 layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl));   // wraps with its divider

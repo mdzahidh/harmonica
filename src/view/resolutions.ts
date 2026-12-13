@@ -1,0 +1,101 @@
+// Resolutions: where a chord goes when it resolves, by what it is (a dominant 7th, a ii, a leading-tone chord …),
+// as the standard cadences and progressions teach them, the commonest first. Named from the chord's own root:
+// G7 reads as V7, so G7 → C is V7 → I. Pure: no DOM.
+import { mod } from '../core/cd';
+import { readChord, type TypedChord } from './chordText';
+import { pcOf, spellUp } from './theory';
+
+export interface Resolution {
+  /** the chord it resolves to */
+  chord: TypedChord;
+  /** "V7 → I": the move read with the source as its usual degree */
+  numerals: string;
+  /** the move's standard name, and a line on why it works */
+  term: string; about: string;
+}
+
+type Family = 'dom' | 'sus' | 'maj' | 'min' | 'hdim' | 'dim7' | 'dim' | 'aug' | 'sus2';
+/** [letter steps, half steps, the target's chord symbol, numerals, term, about] */
+type Rule = [number, number, string, string, string, string];
+
+const DOM: Rule[] = [
+  [3, 5, '', 'V7 → I', 'Authentic cadence', 'The tritone closes in: the 3rd rises a half step to the new root, the ♭7 falls a half step to its 3rd.'],
+  [3, 5, 'm', 'V7 → i', 'Authentic cadence, minor', 'The same pull into a minor home: the ♭7 falls a whole step to the ♭3.'],
+  [1, 2, 'm', 'V7 → vi', 'Deceptive cadence', 'The leading tone rises to home as the ear expects, but the bass steps up to vi: a surprise that keeps the song going.'],
+  [1, 1, '', 'V7 → ♭VI', 'Deceptive cadence, minor', 'In a minor key the bass steps up a half step to ♭VI instead of home.'],
+  [-1, -1, '', '♭II7 → I', 'Tritone substitute', 'Read as ♭II7, it stands in for the V7 a tritone away: the two share their tritone (G7’s B–F is D♭7’s C♭–F), so it resolves to the same I, its root sliding down a half step instead of falling a 5th.'],
+];
+const RULES: Record<Family, Rule[]> = {
+  dom: DOM,
+  sus: [
+    [0, 0, '', 'Vsus4 → V', 'Suspension', 'The 4th falls a half step to the 3rd: the suspension resolves.'],
+    [3, 5, '', 'Vsus4 → I', 'Sus dominant', 'In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home.'],
+  ],
+  maj: [
+    [3, 5, '', 'V → I', 'Authentic cadence', 'The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it.'],
+    [4, 7, '', 'IV → I', 'Plagal cadence', 'The “Amen” close: the root rises a 5th to home, and the 4th falls to the 3rd.'],
+    [3, 5, 'm', 'V → i', 'Authentic cadence, minor', 'The major V of a minor key (its raised 7th) pulls into the minor home.'],
+    [1, 2, 'm', 'V → vi', 'Deceptive cadence', 'Where the ear expects home, the bass steps up to vi.'],
+    [1, 2, '', '♭VII → I', 'Mixolydian cadence', 'The rock close: up a whole step to home, as in ♭VI → ♭VII → I.'],
+  ],
+  min: [
+    [3, 5, '7', 'ii → V7', 'The ii–V', 'The root falls a 5th to the dominant: the first step of ii–V–I, the backbone of jazz and standards.'],
+    [4, 7, '', 'iv → I', 'Minor plagal cadence', 'The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.'],
+    [4, 7, 'm', 'iv → i', 'Plagal cadence, minor', 'In a minor key, iv falls back to i: the minor “Amen”.'],
+    [3, 5, 'm', 'vi → ii', 'Down a 5th', 'Minor to minor round the circle of 5ths (iii → vi → ii), each root a 5th below the last.'],
+  ],
+  hdim: [
+    [3, 5, '7', 'iiø7 → V7', 'Minor ii–V', 'The ii–V of a minor key: Bø7 → E7 → Am. Its ♭5 is the key’s ♭6, falling to the dominant’s 5th.'],
+    [1, 1, '', 'viiø7 → I', 'Leading-tone 7th', 'A dominant 9th without its root: every note steps into the major chord a half step up.'],
+  ],
+  dim7: [
+    [1, 1, 'm', 'vii°7 → i', 'Leading-tone diminished 7th', 'Each note moves a step into the minor chord a half step up: the root rises to its root, the 𝄫7 falls to its 5th.'],
+    [1, 1, '', 'vii°7 → I', 'Leading-tone diminished 7th', 'The same pull into a major home, borrowed from minor: the darkest way into I.'],
+    [0, 0, '', '°7 → I', 'Common-tone diminished', 'A neighbor chord: the root holds and the other notes step back onto the major chord on it.'],
+  ],
+  dim: [
+    [1, 1, '', 'vii° → I', 'Leading-tone triad', 'Its root, the leading tone, rises a half step; its tritone closes in onto home.'],
+    [1, 1, 'm', 'vii° → i', 'Leading-tone triad, minor', 'The same pull into a minor home.'],
+    [3, 5, '', 'ii° → V', 'Minor ii–V', 'In a minor key ii° leads to V, as ii does in major.'],
+  ],
+  aug: [
+    [3, 5, '', 'V+ → I', 'Augmented dominant', 'The ♯5 pushes up a half step to the new 3rd; the root falls a 5th as a dominant’s does.'],
+    [3, 5, 'm', 'V+ → i', 'Augmented dominant, minor', 'Into a minor home the ♯5 is held as the new ♭3.'],
+  ],
+  sus2: [
+    [0, 0, '', 'sus2 → I', 'Suspension', 'The 2nd rises a whole step to the 3rd.'],
+    [0, 0, 'm', 'sus2 → i', 'Suspension', 'The 2nd rises a half step to a minor 3rd.'],
+  ],
+};
+
+/** what the chord is, from its tones above the root */
+function family(c: TypedChord): Family | null {
+  const f = new Set(c.formula);
+  const h = (x: string) => f.has(x);
+  if (h('3') && h('♭7')) return 'dom';
+  if (h('4') && !h('3') && !h('♭3')) return 'sus';
+  if (h('2') && !h('3') && !h('♭3')) return 'sus2';
+  if (h('♭3') && h('♭5')) return h('♭7') ? 'hdim' : h('𝄫7') || h('6') ? 'dim7' : 'dim';
+  if (h('3') && h('♯5')) return 'aug';
+  if (h('3')) return 'maj';
+  if (h('♭3')) return 'min';
+  return null;
+}
+const FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+const SIMPLE: Record<string, string> = { 'F♭': 'E', 'C♭': 'B', 'E♯': 'F', 'B♯': 'C' };
+
+/** the chord's resolutions, the commonest first */
+export function resolutions(c: TypedChord): Resolution[] {
+  const fam = family(c);
+  if (!fam) return [];
+  // a minor 7th goes to the dominant 7th (ii7 → V7); a plain minor triad to the plain V
+  return RULES[fam].flatMap(([steps, semis, sym0, numerals, term, about]) => {
+    const s7 = c.formula.includes('♭7');
+    const sym = fam === 'min' && sym0 === '7' && !s7 ? '' : fam === 'sus' && steps === 0 && s7 ? '7' : sym0;
+    let root = spellUp(c.root, mod(steps, 7), mod(semis, 12));
+    if (/♯♯|♭♭|𝄪|𝄫/.test(root)) root = FLAT[pcOf(root)];
+    root = SIMPLE[root] ?? root;
+    const r = readChord(root + sym);
+    return r.ok ? [{ chord: r.chord, numerals: sym === sym0 ? numerals : sym === '7' ? 'V7sus4 → V7' : numerals.replace('V7', 'V'), term, about }] : [];
+  });
+}

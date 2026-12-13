@@ -7,6 +7,9 @@
 import type { Pt, Row } from '../core/cd';
 import { info } from './info';
 import { functionOf, keysOf, qualityName, stepWords, triadName, type Triad } from './theory';
+import { resolutions, type Resolution } from './resolutions';
+import { pcOf } from './theory';
+import { readChord, type TypedChord } from './chordText';
 import { interpretation, movesIn, movesOut, movesToAnyKey, numeralOf, outsideReadings, roleIn, sameAsAnyKey, voiceMoves, type AnyIn, type In, type Key, type Out, type Quality, type Reading, type VoiceMove } from './transitions';
 import { H, S, warnIcon } from './svg';
 
@@ -33,13 +36,32 @@ export function previews(b: HTMLElement, p: Preview, ev: PanelEvents) {
   return b;
 }
 
+/** where the chord goes when it resolves (V7 → I, ii → V7 …), the commonest first: rows that show the move */
+export function resolveSection(c: TypedChord, ev: PanelEvents, here?: Preview['here'], home?: [number, '' | 'm']) {
+  // the one that lands on the key's home chord comes first, marked
+  const isHome = (r: Resolution) => !!home && pcOf(r.chord.root) === home[0] && r.chord.type?.sym === home[1];
+  const rs = resolutions(c).sort((a, b) => +isHome(b) - +isHome(a));
+  if (!rs.length) return null;
+  const rows = rs.map(r => {
+    const sym = r.chord.type?.sym, triad = sym === '' || sym === 'm', { held, moves } = voiceMoves(c.notes, r.chord.notes);
+    const b = H('button', { type: 'button', class: 'srow res', title: `${r.term}: ${r.about} Click to show the move on the map` },
+      H('span', { class: 'snote' }, r.numerals), H('b', {}, r.chord.name),
+      H('span', { class: 'stype' }, r.term, ...(isHome(r) ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : [])));
+    return previews(b, { name: r.chord.name, root: r.chord.root, quality: triad ? sym as Quality : '', ...(triad ? {} : { shape: r.chord.shape }),
+      dir: 'out', held, moves, ...(here ? { here } : {}) }, ev);
+  });
+  return H('section', { class: 'psec steps' }, H('h3', {}, 'Resolves to', info('toAny')),
+    H('p', { class: 'about' }, `Where ${c.name} goes when it resolves, read from its own root; the commonest first.`),
+    H('div', { class: 'srows' }, ...rows));
+}
+
 const sec = (title: string, infoKey: Parameters<typeof info>[0], ...body: Node[]) =>
   H('section', { class: 'psec' }, H('h3', {}, title, info(infoKey)), ...body);
 /** a group of sections under one heading ("Any key", "C major chord: in the context of the key of A minor") and a note on how its degrees count */
 const group = (title: string, note: string, ...body: Node[]) =>
   H('div', { class: 'pgroup' }, H('h2', { class: 'gtitle' }, title), H('p', { class: 'gnote' }, note), ...body);
 
-export function renderPanel(box: HTMLElement, t: Triad | null, row: Row | null, ctx: { homeName: string; keyName: string; key: Key }, events: PanelEvents) {
+export function renderPanel(box: HTMLElement, t: Triad | null, row: Row | null, ctx: { homeName: string; keyName: string; key: Key; home?: [number, '' | 'm'] }, events: PanelEvents) {
   box.replaceChildren();
   // every move a row shows has the selected chord at its other end
   const ev: PanelEvents = { ...events, preview: p => events.preview(p && t ? { ...p, here: { name: triadName(t), root: t.names[0], quality: t.kind } } : null) };
@@ -76,6 +98,7 @@ export function renderPanel(box: HTMLElement, t: Triad | null, row: Row | null, 
     [H('small', {}, `keeps ${o.move.keeps.join('–')} · ${o.move.from} → ${o.move.to}, ${stepWords(o.move.frets)}`)], ev));
   box.append(group('Any key', `Numerals and degrees count from the chord's own root, ${t.names[0]}, as if it were home.`,
     sec('Transitions', 'moves', H('div', { class: 'moves' }, ...pairAny)),
+    ...(([readChord(name)].flatMap(r => r.ok ? [resolveSection(r.chord, ev, undefined, ctx.home)] : [])).filter(x => !!x) as HTMLElement[]),
     sec(`Pull to ${name}`, 'toAny', H('div', { class: 'moves' }, ...any.filter(a => a.kind === 'V7' || a.kind === 'sub').map(a => anyRow(a, name, `${numeralOf(own, a.root, a.quality)} → ${self}`, ev))))));
 
   // ---- the home key: the same pairs with their numerals and the notes' line for each direction, and the ranked moves in
