@@ -1,11 +1,10 @@
 // The chord on display, in words and small charts, for the right panel: the chord scale in the key with its avoid
-// notes and the key's triads over the root, each as a chord chart; and the panel for a chord typed in the toolbar. The chord on the neck itself is drawn in neckDock.ts. The theory
+// notes and the key's triads over the root, each as a chord chart; the chord panel itself is chordPanel.ts. The chord on the neck itself is drawn in neckDock.ts. The theory
 // is in chordScale.ts and voicings.ts; this file only draws.
 import { mod, type Pt } from '../core/cd';
 import { chordScale, triadsOver, type OverTriad } from './chordScale';
 import { latticeOf, type TypedChord } from './chordText';
 import { info } from './info';
-import { glyph } from './notePanel';
 import { H, S, warnIcon } from './svg';
 import { pcOf, pretty } from './theory';
 import type { Key } from './transitions';
@@ -101,16 +100,3 @@ export function upperGroup(c: TypedChord, key: Key, keyName: string, ev: ShapeEv
       ...(ts.length ? [H('div', { class: 'trows' }, ...ts.map(triadRow))] : [H('p', { class: 'cc-note' }, 'None.')])));
   return box;
 }
-
-// ---------------------------------------------------------------- the panel for a chord typed in the toolbar
-/** the chord typed in: its name, notes and shape on the lattice (its shapes and triads are on the neck under the map) */
-export function renderTypedPanel(box: HTMLElement, c: TypedChord, _ev: { close(): void }) {
-  box.replaceChildren();
-  box.append(
-    H('div', { class: 'phead' }, H('h2', {}, c.name, H('span', { class: 'sub' }, c.type ? c.type.name : 'chord'))),
-    H('div', { class: 'typed' }, glyph(c.shape), H('div', {},
-      H('p', { class: 'pnotes' }, ...c.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ` ${c.formula[i]}`]),
-        ...(c.bass ? [` · bass ${pretty(c.bass)}`] : [])),
-      ...(c.type ? [H('p', { class: 'about' }, c.type.use)] : []))));
-}
-

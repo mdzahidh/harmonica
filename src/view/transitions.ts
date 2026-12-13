@@ -38,6 +38,14 @@ export function numeralOf(key: Key, root: string, q: Quality) {
   const r = q === 'm' || q === 'm7' || q === '°' || q === '°7' ? ROMAN[deg].toLowerCase() : ROMAN[deg];
   return (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)) + r + (q === 'm' ? '' : q === 'm7' ? '7' : q);
 }
+/** its Roman numeral in the key: the core triad's numeral, then the rest of its symbol (V7, Imaj7, iiø7, Vsus4) */
+export function numeralFor(key: Key, c: { root: string; formula: string[]; type?: { sym: string } }) {
+  const s = c.type?.sym ?? '';
+  if ((['', 'm', '7', 'm7', '°', '°7'] as string[]).includes(s)) return numeralOf(key, c.root, s as Quality);
+  const q: Quality = c.formula.includes('♭3') ? (c.formula.includes('♭5') ? '°' : 'm') : '', n = numeralOf(key, c.root, q);
+  if (s === 'ø7') return n.replace('°', 'ø7');
+  return n + (q === 'm' ? s.replace(/^m/, '') : s);
+}
 const qualityOf = (t: Triad): Quality => t.kind;
 const strip7 = (n: string) => n.replace(/7$/, '');
 

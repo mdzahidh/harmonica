@@ -42,7 +42,7 @@ const RULES: Record<Family, Rule[]> = {
     [3, 5, '7', 'ii → V7', 'The ii–V', 'The root falls a 5th to the dominant: the first step of ii–V–I, the backbone of jazz and standards.'],
     [4, 7, '', 'iv → I', 'Minor plagal cadence', 'The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.'],
     [4, 7, 'm', 'iv → i', 'Plagal cadence, minor', 'In a minor key, iv falls back to i: the minor “Amen”.'],
-    [3, 5, 'm', 'vi → ii', 'Down a 5th', 'Minor to minor round the circle of 5ths (iii → vi → ii), each root a 5th below the last.'],
+    [3, 5, 'm', 'vi → ii', 'Down a 5th', 'Minor to minor, the root a 5th lower: one step round the circle of 5ths.'],
   ],
   hdim: [
     [3, 5, '7', 'iiø7 → V7', 'Minor ii–V', 'The ii–V of a minor key: Bø7 → E7 → Am. Its ♭5 is the key’s ♭6, falling to the dominant’s 5th.'],

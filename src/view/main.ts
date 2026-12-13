@@ -11,11 +11,12 @@ import { mapHelp, neckHelp } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
-import { previews, renderPanel, resolveSection, type Preview } from './panel';
+import { type Preview } from './panel';
+import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { onBox } from './neck';
-import { renderTypedPanel, upperGroup, type Shape } from './chordShapes';
+import { type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
@@ -38,7 +39,9 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   /** the right panel's width, as dragged (null: its usual width) */
   panelW: null as number | null,
   /** the blues' key, A unless changed: the most played blues key on guitar */
-  bluesRoot: 9 };
+  bluesRoot: 9,
+  /** the learner's level: how much the chord panel says (the rest of the app follows later; ROADMAP.md) */
+  level: 'intermediate' as Level };
 try {
   const s = JSON.parse(localStorage.getItem(STORE) || '{}');
   Object.assign(settings.layers, s.layers || {});
@@ -46,6 +49,7 @@ try {
   settings.penta = !!s.penta; settings.major = !!s.major;
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
   settings.circle = !!s.circle;
+  if (LEVELS.includes(s.level)) settings.level = s.level;
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   if (typeof s.legendOpen === 'boolean') settings.legendOpen = s.legendOpen;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
@@ -262,10 +266,25 @@ const stage = H('div', { class: 'stage three' },
   H('section', { class: 'diagram' }, layerBar, bluesBar, mapwrap),
   rightCol, dock);
 
+// the learner's level: Beginner, Intermediate or Advanced
+const levelSeg = H('div', { class: 'seg level', role: 'group', 'aria-label': 'Level' });
+const LEVEL_TIP: Record<Level, string> = {
+  beginner: 'Plain words: what the chord is, where it goes, what leads here',
+  intermediate: 'Function, cadences and voice leading by name',
+  advanced: 'Everything: substitutes, rare moves, chord scales, the chord read on its own',
+};
+for (const lv of LEVELS) {
+  const b = H('button', { type: 'button', 'data-level': lv, title: LEVEL_TIP[lv] }, lv[0].toUpperCase() + lv.slice(1));
+  b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); if (settings.mode === 'key') showSelection(); });
+  levelSeg.append(b);
+}
+function syncLevel() { levelSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === settings.level))); }
+syncLevel();
+
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
-    H('div', { class: 'hd-tools' }, kbButton())),
+    H('div', { class: 'hd-tools' }, levelSeg, kbButton())),
   stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
@@ -647,7 +666,7 @@ function showMove(p: BluesPreview | null) {
   const other = { name: p.name, root: p.root, quality: p.quality };
   const [src, dst] = p.dir === 'in' ? [other, p.here] : [p.here, other];
   const card = lineCard({ src, dst, held: p.held, moves: p.moves }, () => {
-    panel.querySelectorAll('.move[aria-pressed="true"], .irow[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    panel.querySelectorAll('[aria-pressed="true"]:is(.move, .irow, .srow, .mrow, .mchip)').forEach(b => b.setAttribute('aria-pressed', 'false'));
     panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     showMove(null);
   }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined);
@@ -683,6 +702,9 @@ function draggable(card: HTMLElement) {
     head.addEventListener('pointercancel', up, { once: true });
   });
 }
+const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
+  ({ key: keyOf(), keyName: keyName(), homeName: name(...home), triad, row });
+const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) } };
 function showSelection() {
   lineSlot.replaceChildren();
   const t = selected, tr = t ? triadOf(t) : null;
@@ -690,16 +712,16 @@ function showSelection() {
   const now = `${home.join()}|${typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : ''}`;
   if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
-    renderTypedPanel(panel, typed, { close: () => select(null) });
-    // its half-step moves: badges on the map's notes, and a list in the panel; either goes to the chord it makes
-    const steps = halfSteps(typed), go = (name: string) => { chordIn.value = name; pinAt = handle.moveAt(); readTyped(); };   // where the move showed it
-    const res = resolveSection(typed, { preview: showMove, close: () => select(null) }, { name: typed.name, root: typed.root, quality: '' }, [home[0], home[1]]);
-    if (res) panel.append(res);
-    if (steps.length) panel.append(halfStepSection(typed, steps));
-    panel.append(upperGroup(typed, keyOf(), keyName(), upperEv));
+    const c = typed;
+    renderChordPanel(panel, c, chordCtx(null, null), settings.level, chordEv);
+    // its half-step moves in common use: badges on the map's notes. A click shows the move (its row, where the
+    // panel lists it at this level); a double click goes to the chord it makes
+    const steps = halfSteps(c), go = (name: string) => { chordIn.value = name; pinAt = handle.moveAt(); readTyped(); };   // where the move showed it
+    const stepPv = (m: HalfStep): Preview => ({ name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
+      held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }], here: { name: c.name, root: c.root, quality: '' } });
     handle.select(null);
-    handle.chord(typedShape(typed), 'pick', steps.filter(m => m.use).map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
-      show: () => { showRow(`out|${m.chord.name}`); }, go: () => go(m.chord.name) })), pinAt);
+    handle.chord(typedShape(c), 'pick', steps.filter(m => m.use).map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
+      show: () => { if (!showRow(`out|${m.chord.name}`)) showMove(stepPv(m)); }, go: () => go(m.chord.name) })), pinAt);
     showCard(typed);
     return;
   }
@@ -711,11 +733,12 @@ function showSelection() {
     showCard(null);
     return;
   }
-  renderPanel(panel, tr, t?.row ?? null, { homeName: name(...home), keyName: keyName(), key: { tonic: NAMES[home[0]], kind: home[1] }, home: [home[0], home[1]] },
-    { preview: showMove, close: () => select(null) });
-  if (!t || !tr) { handle.select(null); showCard(null); return; }
-  const rc = readName(triadName(tr));
-  if (rc) panel.append(upperGroup(rc, keyOf(), keyName(), upperEv));
+  const rc = tr && readName(triadName(tr));
+  if (!t || !tr || !rc) {
+    panel.replaceChildren(H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
+    handle.select(null); showCard(null); return;
+  }
+  renderChordPanel(panel, rc, chordCtx(tr, t.row), settings.level, chordEv);
   handle.select({
     place: t.place,
     edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
@@ -727,25 +750,6 @@ function showSelection() {
 // One chord is shown at a time: typed in the toolbar, clicked on the map, or picked in the panel (a move, a row, an
 // upper triad). The neck under the map follows it, and whatever put it there is outlined in the map's
 // chord color: the Chord box or the row (a chord clicked on the map is marked there already).
-/** a typed chord's half-step moves, listed: the note that moves, and the chord it makes. Those in common use
- *  first, each named (a line cliché, a suspension …); the rest, correct but rarely heard as a change, apart */
-function halfStepSection(c: TypedChord, steps: HalfStep[]) {
-  const row = (m: HalfStep) => {
-    const b = H('button', { type: 'button', class: 'srow' + (m.use ? '' : ' theory'),
-      title: `${m.from} → ${m.to}: ${m.chord.name} (${m.kind})${m.use ? `. ${m.use.name}: ${m.use.about}` : ''}. Click to show the move on the map` },
-      H('span', { class: 'sarrow' }, m.dir > 0 ? '↑' : '↓'), H('span', { class: 'snote' }, `${m.from} → ${m.to}`),
-      H('b', {}, m.chord.name), H('span', { class: 'stype' }, m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind));
-    // like every move in the panel: a click shows it on the map, with its card; the card's Go goes there
-    return previews(b, { name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
-      held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }],
-      here: { name: c.name, root: c.root, quality: '' } }, { preview: showMove, close: () => select(null) });
-  };
-  const known = steps.filter(m => m.use), rare = steps.filter(m => !m.use);
-  return H('section', { class: 'psec steps' }, H('h3', {}, 'Half-step moves', info('halfSteps')),
-    H('p', { class: 'about' }, `One note of ${c.name} moves a half step and the rest stay: the smoothest changes there are.`),
-    ...(known.length ? [H('p', { class: 'shead' }, 'In common use'), H('div', { class: 'srows' }, ...known.map(row))] : []),
-    ...(rare.length ? [H('p', { class: 'shead', title: 'Correct, but players seldom reach for these as a change' }, 'Rarely used'), H('div', { class: 'srows' }, ...rare.map(row))] : []));
-}
 const typedShape = (c: TypedChord) => ({ name: c.name, root: pcOf(c.root), shape: c.shape });
 const readName = (n: string) => { const r = readChord(n); return r.ok ? r.chord : null; };
 /** the chord the selection itself shows, when no row is picked */
@@ -761,7 +765,7 @@ function showCard(c: TypedChord | string | null) {
 }
 function syncShowing() {
   document.querySelectorAll('.showing').forEach(e => e.classList.remove('showing'));
-  const row = panel.querySelector('.move[aria-pressed="true"], .irow[aria-pressed="true"], .trow[aria-pressed="true"]');
+  const row = panel.querySelector('[aria-pressed="true"]:is(.move, .irow, .trow, .srow, .mrow, .mchip)');
   (row ?? (typed ? chordBoxEl : null))?.classList.add('showing');     // the panel's own chord needs no frame
 }
 // a click on the map's background (not on a chord or a badge) clears the selection

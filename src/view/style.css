@@ -796,3 +796,42 @@ table.harm.over .rub { color: #c2410c; }
 .srow.theory { background: var(--soft); border-style: dashed; }
 .srow.theory b { font-weight: 600; color: var(--mute); }
 .tag.home { color: #c53030; border-color: #f2b8b8; }
+
+/* ---- the chord panel (chordPanel.ts): one row for every move, the same at every level */
+.cjob .plain { margin: 2px 0 6px; color: var(--ink); }
+.cjob ul.outside { padding-left: 28px; }
+.nums { color: var(--mute); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pkey .nums { margin-left: 4px; }
+.mrows { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.mrow { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; font: inherit; font-size: 13.5px; color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+.mrow:hover { border-color: #c4ccd8; background: var(--soft); }
+.mrow[aria-pressed="true"] { border-color: #1d4ed8; box-shadow: 0 0 0 1px #1d4ed8 inset; }
+.mbadge { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 12.5px;
+  display: grid; place-items: center; flex: none; margin-top: 1px; }
+.mbadge.none { background: transparent; border: 2px solid #c4ccd8; width: 10px; height: 10px; margin: 6px 6px 0; }
+.mrow .mtxt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.mhead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mhead b { font-size: 14.5px; }
+.mhead .term { color: var(--ink); }
+.mrow .about { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: #3b4556; }
+/* a picked row opens: the notes' line, the voices, any diagram */
+.mrow .more { display: none; }
+.mrow[aria-pressed="true"] .more { display: block; margin-top: 4px; }
+.mrow .more small.vl { display: block; margin-top: 4px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.mrow .more .ttd { display: block; margin-top: 6px; }
+.mrows.rare .mrow { background: var(--soft); border-style: dashed; }
+.mmore { margin: 4px 0 0; font-size: 12px; color: var(--mute); }
+.mchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mchip { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.mchip:hover { background: var(--soft); border-color: #c4ccd8; }
+.mchip[aria-pressed="true"] { border-color: #1d4ed8; color: #1d4ed8; box-shadow: 0 0 0 1px #1d4ed8 inset; }
+.csec .shead { margin: 10px 0 0; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+/* Advanced: the chord read as its own home, folded */
+details.own { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+details.own > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+details.own > summary::-webkit-details-marker { display: none; }
+details.own > summary::before { content: ''; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+details.own[open] > summary::before { transform: rotate(45deg); }
+/* the level switch in the top bar */
+.seg.level button { min-width: 0; padding: 6px 11px; font: inherit; font-size: 13.5px; }
