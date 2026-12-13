@@ -185,11 +185,34 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (i >= 0) return c!.formula[i];
     return sc!.notes.find(n => pcOf(n.name) === pc)?.label ?? degree(one, nameOf(pc), true);
   };
+  // ---- what the chord has in each box: its shapes, its triads. A box with nothing to show is dimmed, its name
+  // saying why; a string set with no triad in the box is dimmed in the row over the neck
+  const p = v === 'chord' ? parts(c!) : null;
+  const fit = (b: typeof bx) => boxVoicings(p!.pcs, p!.bass, p!.optional, b).sort((a, z) => z.midi.length - a.midi.length || a.fingers - z.fingers);
+  const shapesIn = v === 'chord' && st.shape ? all.map(b => fit(b)) : null;
+  // the chord's triads (a chord of four notes or more offers the triads inside it, G7: G and B°); where the set
+  // picked has none here, the first that has one is shown (the pick itself is kept for the next chord)
+  const own = v === 'chord' && sc ? triadsIn(c!, sc) : [];
+  if (own.length && triadFor !== c!.name) { triadFor = c!.name; triadPick = 0; }
+  const triT = own.length ? own[Math.min(triadPick, own.length - 1)] : null;
+  const triAll = triT ? closeTriads(triT.pcs) : [];
+  const here = triAll.filter(tr => st.all || inBox(tr.frets, bx));
+  const hasSet = SETS.map((_, k) => here.some(tr => tr.set === k));
+  const setNow = st.set < 0 ? (here.length ? -1 : null) : hasSet[st.set] ? st.set : (k => k >= 0 ? k : null)(hasSet.indexOf(true));
+  const why = v === 'chord' ? all.map((b, i) => {
+    const shapeOn = !!shapesIn, triOn = st.triads && !!triT;
+    const noShape = shapeOn && !shapesIn![i].length, noTri = triOn && !triAll.some(tr => inBox(tr.frets, b));
+    if ((shapeOn && !noShape) || (triOn && !noTri) || (!shapeOn && !triOn)) return null;
+    const bass = pretty(c!.bass ?? c!.root);
+    return [noShape ? `no ${c!.name} shape with ${bass} in the bass fits` : '', noTri ? `no ${triT!.name} triad lies in` : '']
+      .filter(Boolean).join(', and ').replace(/^n/, 'N') + ` the ${b.shape} box (frets ${b.lo}–${b.hi})`;
+  }) : undefined;
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${st.all ? 'all boxes' : `the ${bx.shape} box`}`,
     FW, { sp: 30, shade: !st.all, onPick: () => { if (st.all) { st.all = false; save(); } }, all: { on: st.all, pick: set(() => { st.all = true; }) },
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
-      chord: v === 'chord' ? { name: c!.name, shapes: all.map(b => chordShapeIn(b, onePc, c!.formula.includes('♭3') && !c!.formula.includes('3'))) } : undefined });
+      chord: v === 'chord' ? { name: c!.name, shapes: all.map(b => chordShapeIn(b, onePc, c!.formula.includes('♭3') && !c!.formula.includes('3'))) } : undefined,
+      none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
   const bold = new Map<string, number>();       // "string,fret" → pitch class
   const tri = new Set<string>();                // of those, the triads' notes not in the shape
@@ -207,12 +230,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
   if (v === 'chord' && st.shape) {
     // the fullest shape in the box (one note per string), the fewest fingers first; in all boxes, each box's own
-    const p = parts(c!);
-    const fit = (b: typeof bx) => boxVoicings(p.pcs, p.bass, p.optional, b).sort((a, z) => z.midi.length - a.midi.length || a.fingers - z.fingers);
     const sel = `${c!.name}|${bx.lo}`;
     if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; }
-    const here = fit(bx), pickV = here[Math.min(shapePick, here.length - 1)] ?? null;
-    const shown: Voicing[] = st.all ? all.map(b => fit(b)[0]).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
+    const inThis = shapesIn![all.indexOf(bx)], pickV = inThis[Math.min(shapePick, inThis.length - 1)] ?? null;
+    const shown: Voicing[] = st.all ? shapesIn!.map(q => q[0]).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
     for (const w of shown) {
       w.frets.forEach((f, s) => { if (f !== null) bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); });
       // the hand on it: a barre where the index lies across strings (F 133211, and xx3211's two top strings)
@@ -225,28 +246,22 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     }
     if (!st.all && pickV) pickV.frets.forEach((f, s) => { if (f === null) muted.push(s); });
     // the neck shows the shape; under it only what it cannot: that no shape fits here
-    if (!st.all && !pickV) caption = [H('p', { class: 'cc-shape' }, `No ${c!.name} shape with ${pretty(c!.bass ?? c!.root)} in the bass fits this box; try the next one.`)];
-    // the other shapes this box holds: numbered beside Chord Shape in the row over the neck
-    else if (!st.all && here.length > 1) here.forEach((w, i) => alts.push([fretString(w), w === pickV, () => { shapePick = i; }]));
+    // (no shape here: its box is dimmed, its name saying why.) The other shapes this box holds: numbered beside
+    // Chord Shape in the row over the neck
+    if (!st.all && inThis.length > 1) inThis.forEach((w, i) => alts.push([fretString(w), w === pickV, () => { shapePick = i; }]));
   }
   if (v === 'chord' && st.triads) {
-    // the chord's triads in close position on a string set (or all four), every inversion; a chord of four
-    // notes or more offers the triads inside it (G7: G and B°)
-    const own = sc ? triadsIn(c!, sc) : [];
-    if (own.length) {
-      if (triadFor !== c!.name) { triadFor = c!.name; triadPick = 0; }
-      const t = own[Math.min(triadPick, own.length - 1)];
-      let n = 0;
-      for (const tr of closeTriads(t.pcs)) {
-        if ((st.set >= 0 && tr.set !== st.set) || (!st.all && !inBox(tr.frets, bx))) continue;
-        n++;
+    // the chord's triads in close position on a string set (or all four), every inversion
+    if (triT) {
+      const t = triT;
+      for (const tr of here) {
+        if (setNow === null || (setNow >= 0 && tr.set !== setNow)) continue;
         tr.frets.forEach((f, i) => {
           const at = `${tr.set + i},${f}`;
           if (!bold.has(at)) { bold.set(at, pcAt(tr.set + i, f)); if (st.shape) tri.add(at); }
         });
         under.push(S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' }));
       }
-      if (!n) caption.push(H('p', { class: 'cc-shape' }, `No ${t.name} triad on ${st.set >= 0 ? `strings ${SETS[st.set]}` : 'any string set'} in this box; try another box or set.`));
       if (own.length > 1) caption.push(H('div', { class: 'alts' }, H('span', { class: 'cc-note' }, 'Triad:'),
         seg('Triad', own.map((q, i) => [String(i), q.name] as const), String(triadPick), q => { triadPick = +q; redraw(); })));
     } else caption.push(H('p', { class: 'cc-shape' }, `${c!.name} holds no triad.`));
@@ -262,7 +277,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       S('text', { x: x(f), y: y(s) + 3, class: 'sc-lab dim' + cls, 'text-anchor': 'middle' }, label(pc)));
   }
   svg.append(...under);
-  for (const s of muted) { const cx = X0 - 14, cy = y(s); svg.append(S('path', { d: `M${cx - 3.5} ${cy - 3.5}l7 7M${cx + 3.5} ${cy - 3.5}l-7 7`, class: 'fd-x' })); }
+  // a muted string: a red x at both its ends, by the nut and past the last fret, so it reads from anywhere on the neck
+  // and its line dotted (the frame draws the six strings low E first)
+  const strs = svg.querySelectorAll('.fd-str');
+  for (const s of muted) strs[s]?.classList.add('muted');
+  for (const s of muted) for (const cx of [X0 - 14, X0 + FW * 15 + 11]) {
+    const cy = y(s);
+    svg.append(S('path', { d: `M${cx - 3.5} ${cy - 3.5}l7 7M${cx + 3.5} ${cy - 3.5}l-7 7`, class: 'fd-x' }));
+  }
   for (const [at, pc] of bold) {
     const [s, f] = at.split(',').map(Number);
     const cls = (pc === onePc ? ' one' : pc === homePc ? ' home' : '') + (tri.has(at) ? ' tri' : '');
@@ -298,8 +320,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       g('Chord shape', pressed('Chord Shape', st.shape, 'The chord’s fullest shape in the box', either('shape')),
         ...alts.map(([fr, on, go], i) => pressed(String(i + 1), on, `Shape ${i + 1} of ${alts.length} in this box: ${fr}`, go))),
       g('Triads', pressed('Triads', st.triads, 'Its triads in close position, every inversion, linked (over the shape: blue rings)', either('triads')),
-        ...[0, 1, 2, 3, -1].map(k => pressed(k < 0 ? 'All' : SETS[k], st.triads && st.set === k,
-          k < 0 ? 'Triads on every string set' : `Triads on strings ${SETS[k]} (6 is the low E)`, () => { st.set = k; st.triads = true; }, false))),
+        ...[0, 1, 2, 3, -1].map(k => {
+          const none = !!triT && (k < 0 ? !here.length : !hasSet[k]);
+          return pressed(k < 0 ? 'All' : SETS[k], st.triads && setNow === k,
+            none ? `No ${triT!.name} triad on ${k < 0 ? 'any string set' : `strings ${SETS[k]}`} in ${st.all ? 'any box' : 'this box'}`
+              : k < 0 ? 'Triads on every string set' : `Triads on strings ${SETS[k]} (6 is the low E)`, () => { st.set = k; st.triads = true; }, none);
+        })),
       g('Fingers', pressed('Fingers', st.fingers && st.shape && !st.all, st.shape && !st.all ? 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little'
         : 'Fingers show on the chord shape in one box', () => { st.fingers = !st.fingers; }, !st.shape || st.all)),
     ];

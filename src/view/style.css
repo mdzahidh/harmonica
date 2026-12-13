@@ -390,10 +390,11 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .avoid-why { display: flex; gap: 5px; align-items: flex-start; font-size: 13px; color: #b42318; margin-top: 2px; }
 .seg.small button { font-size: 12px; padding: 3px 8px; }
 .fd .fd-str { stroke: var(--ink); stroke-width: 1.2; }
+.fd .fd-str.muted { stroke: #9aa3af; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 6; }   /* a muted string: round dots */
 .fd .fd-fret { stroke: #9aa5b4; stroke-width: 1.2; }
 .fd .fd-nut { stroke: var(--ink); stroke-width: 4; }
 .fd .fd-pos { font-size: 12px; font-weight: 700; fill: var(--ink); }
-.fd .fd-x { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.fd .fd-x { stroke: #dc2626; stroke-width: 2; stroke-linecap: round; }   /* a muted string: red, wherever a shape is drawn */
 .fd .fd-open { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
 .fd .fd-open.fd-root { fill: var(--ink); }
 .fd .fd-barre { stroke: var(--ink); stroke-opacity: 0.3; stroke-width: 20; stroke-linecap: round; }
@@ -458,6 +459,11 @@ button.alt[aria-pressed="true"] { border-color: #1d4ed8; color: #1d4ed8; }
 .boxneck .boxlab text.w { font-size: 9.5px; font-weight: 500; fill: var(--mute); letter-spacing: .02em; }
 .boxneck .boxlab.on text, .boxneck .boxlab.on .n { fill: #fff; }
 .boxneck .boxlab:focus-visible { outline: none; }
+/* a box where the chord has nothing to show: dimmed, dashed, its name saying why on hover */
+.boxneck .boxlab.none { cursor: not-allowed; }
+.boxneck .boxlab.none rect, .boxneck .boxlab.none:hover rect { fill: #f6f7f9; stroke: #d5dbe3; stroke-dasharray: 3 3; }
+.boxneck .boxlab.none text, .boxneck .boxlab.none .n { fill: #a8b0bc; }
+.boxneck .boxlab.on.none rect { stroke: #1d4ed8; stroke-dasharray: 3 3; }
 .boxneck .boxlab:focus-visible rect { stroke: #1d4ed8; stroke-width: 2.4; }
 .fd.neck { display: block; width: 100%; height: auto; max-width: 420px; }
 .line-card .lc-head { cursor: grab; touch-action: none; user-select: none; }
