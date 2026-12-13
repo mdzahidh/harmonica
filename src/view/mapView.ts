@@ -148,7 +148,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle' };
     if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME }, '★'));
-    const cn = t.names.join(' / ');
+    // (a root spelled with a double sharp or flat comes second, after the fret's plain name, as the notes' do)
+    const cn = (t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${t.numeral})` : '');
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
@@ -243,8 +244,19 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
     if (n.root) g.append(S('text', { x, y: y + NR * (y0 - 0.36), 'font-size': FS * 0.95, 'text-anchor': 'middle', fill: HOME }, '★'));
-    n.names.forEach((ln, i) => g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': 600, fill: ink, 'text-anchor': 'middle' },
-      n.used ? ln : ln.replace(/ \(.*\)$/, ''))));
+    // A spelling with a double sharp or flat (F♯♯, where the lattice reaches G a comma off, by another chain of
+    // 5ths and 3rds) comes second, in italics, under the fret's plain name (G): the guitar's name first, the
+    // lattice's kept. Single sharps and flats keep the lattice's order (C♯ / D♭)
+    const dbl = n.names.length === 2 && /♯♯|♭♭/.test(n.names[0]), lines = dbl ? [n.names[1], n.names[0]] : n.names;
+    lines.forEach((ln, i) => {
+      const lattice = dbl && i === 1, txt = (n.used ? ln : ln.replace(/ \(.*\)$/, '')).replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+      g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
+        fill: lattice ? mute : ink, 'text-anchor': 'middle' }, txt));
+    });
+    if (dbl) {
+      const plain = n.names[1].replace(/ \(.*\)$/, ''), spelled = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+      g.querySelector('circle')?.append(S('title', {}, `${plain} on the guitar. On the lattice this point is ${spelled}: in pure tuning a comma away from ${plain}, which the lattice reaches by other steps of 5ths and 3rds`));
+    }
     if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));
