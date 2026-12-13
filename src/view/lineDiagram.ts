@@ -11,6 +11,9 @@ export interface LineMove {
   src: { name: string; root: string; quality?: Quality };
   dst: { name: string; root: string };
   held: string[]; moves: VoiceMove[];
+  /** a note the target adds that no voice moves to (C → Cadd9: D), and one the source drops that goes nowhere
+   *  (Cadd9 → C: D): drawn on its own line alone, with no arrow */
+  added?: string[]; dropped?: string[];
 }
 
 const U = 24, PADL = 64, PADR = 18, TT = ['#c53030', '#7c3aed'];
@@ -21,7 +24,9 @@ export function lineDiagram(m: LineMove) {
   const at = (n: string) => mod(pcOf(n) - pcOf(m.dst.root), 12);
   const voices = [...m.held.map(n => ({ from: n, to: n, a: at(n), b: at(n), frets: 0 })),
     ...m.moves.map(v => ({ from: v.from, to: v.to, a: at(v.to) - v.frets, b: at(v.to), frets: v.frets }))];
-  const xs = voices.flatMap(v => [v.a, v.b]), lo = Math.min(...xs) - 1, hi = Math.max(...xs) + 1;
+  // an added or dropped note: in close position over the target's root, as the others
+  const added = (m.added ?? []).map(n => ({ n, b: at(n) })), dropped = (m.dropped ?? []).map(n => ({ n, a: at(n) }));
+  const xs = [...voices.flatMap(v => [v.a, v.b]), ...added.map(v => v.b), ...dropped.map(v => v.a)], lo = Math.min(...xs) - 1, hi = Math.max(...xs) + 1;
   // every tritone in the moving chord (a dominant 7th has one, its 3rd and 7th; a diminished 7th two), each
   // bracketed over the top line in its own color, its two notes in that color: these are what pull
   const tts: [typeof voices[number], typeof voices[number]][] = [];
@@ -30,7 +35,8 @@ export function lineDiagram(m: LineMove) {
   const ttOf = (v: typeof voices[number]) => tts.findIndex(p => p.includes(v));
   const x = (st: number) => PADL + (st - lo) * U, W = x(hi) + PADR;
   const svg = S('svg', { class: 'line-diagram', width: W, height: H_, viewBox: `0 0 ${W} ${H_}`, role: 'img',
-    'aria-label': `${m.src.name} to ${m.dst.name}: ` + voices.map(v => v.frets ? `${v.from} to ${v.to}, ${v.frets > 0 ? 'up' : 'down'} ${Math.abs(v.frets)}` : `${v.from} held`).join('; ') });
+    'aria-label': `${m.src.name} to ${m.dst.name}: ` + [...voices.map(v => v.frets ? `${v.from} to ${v.to}, ${v.frets > 0 ? 'up' : 'down'} ${Math.abs(v.frets)}` : `${v.from} held`),
+      ...added.map(v => `${v.n} added`), ...dropped.map(v => `${v.n} dropped`)].join('; ') });
   const el = (n: keyof SVGElementTagNameMap, a: Record<string, string | number>, text?: string) => { const e = S(n, a); if (text) e.textContent = text; svg.append(e); return e; };
 
   // the two pitch lines, a tick on every half step, the chords' names at the left
@@ -67,6 +73,15 @@ export function lineDiagram(m: LineMove) {
   for (const b of new Set(voices.map(v => v.b))) {
     el('circle', { cx: x(b), cy: Y2, r: 6, class: 'n dst' });
     el('text', { x: x(b), y: Y2 + 22, class: 'nm' }, voices.find(v => v.b === b)!.to);
+  }
+  // a note added (no arrow comes to it) or dropped (no arrow leaves it): the note alone on its line
+  for (const v of added) if (!voices.some(u => u.b === v.b)) {
+    el('circle', { cx: x(v.b), cy: Y2, r: 6, class: 'n dst' });
+    el('text', { x: x(v.b), y: Y2 + 22, class: 'nm' }, v.n);
+  }
+  for (const v of dropped) if (!voices.some(u => u.a === v.a)) {
+    el('circle', { cx: x(v.a), cy: Y1, r: 6, class: 'n src' });
+    el('text', { x: x(v.a), y: Y1 - 12, class: 'nm' }, v.n);
   }
   return svg;
 }

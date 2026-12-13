@@ -705,7 +705,11 @@ function showMove(p: BluesPreview | null) {
   if (!p || !p.here) { lineSlot.replaceChildren(); return; }
   const other = { name: p.name, root: p.root, quality: p.quality };
   const [src, dst] = p.dir === 'in' ? [other, p.here] : [p.here, other];
-  const card = lineCard({ src, dst, held: p.held, moves: p.moves }, () => {
+  // a note the move adds (C → Cadd9: D) or drops, which no voice leads to or from: on the card with no arrow
+  const pcs = (nm: string) => readName(nm)?.notes ?? [], into = new Set([...p.held, ...p.moves.map(v => v.to)].map(pcOf)),
+    outOf = new Set([...p.held, ...p.moves.map(v => v.from)].map(pcOf));
+  const added = pcs(dst.name).filter(n => !into.has(pcOf(n))), dropped = pcs(src.name).filter(n => !outOf.has(pcOf(n)));
+  const card = lineCard({ src, dst, held: p.held, moves: p.moves, added, dropped }, () => {
     panel.querySelectorAll('[aria-pressed="true"]:is(.move, .irow, .srow, .mrow, .mchip)').forEach(b => b.setAttribute('aria-pressed', 'false'));
     panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     showMove(null);
