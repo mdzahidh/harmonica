@@ -7,7 +7,7 @@ import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
-import { guide } from './guide';
+import { mapHelp, neckHelp } from './guide';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { renderPanel, type Preview } from './panel';
@@ -86,7 +86,7 @@ const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0', title: 'Fit' }, '⤢'));
 const legend = H('div', { class: 'legend' });
 // at the map's left: the legend; by the map's top-left corner, its help (articles, and a tip)
-const guideCard = guide();
+const guideCard = mapHelp();
 // the legend: a button (a key's marks in a column) that opens or folds it, open at first, remembered
 const legendIcon = () => {
   const g = S('svg', { viewBox: '0 0 20 20', width: 20, height: 20, 'aria-hidden': 'true' });
@@ -141,6 +141,8 @@ const dockBody = H('div', { class: 'dock-body' }, scaleBox);
 // the neck needs
 const dockGrip = H('div', { class: 'dock-grip', role: 'separator', 'aria-orientation': 'horizontal', 'aria-label': 'The neck’s height', tabindex: '0',
   title: 'Drag to change the height; double-click for the height the neck needs' });
+// the neck's help: at the fretboard's top left, over the string names (put back each time the neck is drawn)
+const neckGuide = neckHelp();
 const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockGrip, dockBar.el, dockBody);
 {
   const bodyH = () => dockBody.getBoundingClientRect().height;
@@ -306,6 +308,8 @@ function fitPanels() {
 new ResizeObserver(fitPanels).observe(dock);
 // and when what the dock shows changes (its text's height sets the dock's own)
 new MutationObserver(() => requestAnimationFrame(fitPanels)).observe(scaleBox, { childList: true });
+new MutationObserver(() => { const n = scaleBox.querySelector('.ds-neck'); if (n && neckGuide.el.parentNode !== n) n.append(neckGuide.el); })
+  .observe(scaleBox, { childList: true, subtree: true });
 addEventListener('scroll', fitPanels, { passive: true });
 addEventListener('resize', fitPanels);
 wide.addEventListener('change', fitPanels);
@@ -337,7 +341,7 @@ function draw() {
   const isBlues = settings.mode === 'blues';
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
-  guideCard.setMode(isBlues);
+  guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
   if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
   dockChrome();

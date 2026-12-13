@@ -18,8 +18,15 @@ describe('the knowledge base', () => {
       for (const s of a.see) expect(ids, `${a.id} see ${s}`).toContain(s);
     }
   });
+  it('every help card link and tip names an article, and no tip is said twice', () => {
+    const g = readFileSync('src/view/guide.ts', 'utf8');
+    for (const m of g.matchAll(/\[\s*'(\w+)',\s*'[^']*',\s*'(?:key|blues)'\]|kb: '(\w+)'/g)) expect(ids, m[1] ?? m[2]).toContain(m[1] ?? m[2]);
+    const texts = [...g.matchAll(/text: '([^']*)'/g)].map(m => m[1]);
+    expect(texts.length).toBeGreaterThan(30);
+    expect(new Set(texts).size).toBe(texts.length);
+  });
   it('every ⓘ and linked term in the app has its article', () => {
-    const src = ['info', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const src = ['info', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main', 'guide'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     const keys = new Set([...src.matchAll(/(?:info|term)\('(\w+)'/g), ...src.matchAll(/sec\(\s*(?:'[^']*'|`[^`]*`)\s*,\s*'(\w+)'/g)].map(m => m[1]));
     const entries = [...readFileSync('src/view/info.ts', 'utf8').matchAll(/^ {2}(\w+): [{n]/gm)].map(m => m[1]);
     for (const k of [...keys, ...entries]) expect(ids, k).toContain(k);
