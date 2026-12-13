@@ -246,7 +246,7 @@ function dockChrome() {
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
   T: NAMES[mapRoot(...home)], home: { name: NAMES[home[0]], minor: home[1] === 'm' }, key: { tonic: NAMES[home[0]], kind: home[1] },
-  keyName: keyName(), chord: cardChord,
+  keyName: keyName(), chord: cardChord, level: settings.level,
 });
 /** an upper triad picked in the panel: the chord it makes, on the map and the neck; let go, the selection's own */
 const upperEv = { chord: (sh: Shape | null) => {

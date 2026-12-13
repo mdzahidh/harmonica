@@ -75,6 +75,8 @@ export function degree(root: string, n: string, tension = false) {
 
 /** the triads' string sets by index (0: the three low strings), named from the low E, 6, as players count them */
 const SETS = ['6–4', '5–3', '4–2', '3–1'];
+/** a close triad by its bass: the root, the 3rd or the 5th lowest */
+const INV = ['root position', '1st inversion', '2nd inversion'];
 
 // ---------------------------------------------------------------- small controls
 function seg<T extends string>(label: string, opts: readonly (readonly [T, string, string?])[], now: T, pick: (v: T) => void) {
@@ -96,6 +98,8 @@ export interface DockInput {
   chord: TypedChord | null;                   // the chord on display, if any
   /** the Blues view: the same neck, with the blues' scales beside it */
   blues?: boolean;
+  /** the learner's level: Beginner sees the key's notes and the chord's shape; Advanced adds inversions and avoid notes */
+  level?: 'beginner' | 'intermediate' | 'advanced';
 }
 
 // the Blues view's scales, as frets above its root: what the text beside the neck offers in place of the modes
@@ -110,6 +114,10 @@ let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 
 export function renderDock(el: HTMLElement, o: DockInput) {
   const { T, home, key, keyName, chord: c } = o;
+  const beginner = o.level === 'beginner', advanced = o.level === 'advanced';
+  // Beginner: the key's own scale (no modes to turn to), the chord's shape alone (no triads), one box at a time
+  if (beginner && !o.blues) modePick = home.minor ? 5 : 0;
+  const triadsOn = st.triads && !beginner, shapeOn = st.shape || beginner, allOn = st.all && !beginner;
   const redraw = () => renderDock(el, o);
   const set = (f: () => void) => () => { f(); save(); redraw(); };
   const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T: the key's seven notes
@@ -168,9 +176,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const chips = H('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' }, ...MODE_GROUPS.map(([g, is]) =>
       H('div', { class: 'mode-group', role: 'group', 'aria-label': `${g} modes` }, H('span', { class: 'mg-label' }, g), H('div', { class: 'mg-chips' }, ...is.map(chip)))));
     const isKey = modePick === (home.minor ? 5 : 0);
-    text = H('div', { class: 'ds-text' },
-      H('p', { class: 'ds-title' }, H('b', {}, `${modeRoot} ${MODES[modePick][0]}`), ` · ${isKey ? keyName : MODES[modePick][1]}`, info('keyNeck')),
-      table, H('p', { class: 'mg-head' }, 'Modes', info('modes')), chips);
+    text = beginner
+      ? H('div', { class: 'ds-text' }, H('p', { class: 'ds-title' }, H('b', {}, `The notes of ${keyName}`), info('keyNeck')),
+        H('table', { class: 'smap', 'aria-label': `The notes of ${keyName}` }, H('tbody', {},
+          H('tr', {}, H('th', {}, 'Note'), ...rows.map((r, k) => H('td', { class: k ? '' : 'home' }, r.name))))))
+      : H('div', { class: 'ds-text' },
+        H('p', { class: 'ds-title' }, H('b', {}, `${modeRoot} ${MODES[modePick][0]}`), ` · ${isKey ? keyName : MODES[modePick][1]}`, info('keyNeck')),
+        table, H('p', { class: 'mg-head' }, 'Modes', info('modes')), chips);
   }
 
   // ---- what is shown: the 1, each note's name and label, the notes drawn bold
@@ -189,18 +201,18 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // saying why; a string set with no triad in the box is dimmed in the row over the neck
   const p = v === 'chord' ? parts(c!) : null;
   const fit = (b: typeof bx) => boxVoicings(p!.pcs, p!.bass, p!.optional, b).sort((a, z) => z.midi.length - a.midi.length || a.fingers - z.fingers);
-  const shapesIn = v === 'chord' && st.shape ? all.map(b => fit(b)) : null;
+  const shapesIn = v === 'chord' && shapeOn ? all.map(b => fit(b)) : null;
   // the chord's triads (a chord of four notes or more offers the triads inside it, G7: G and B°); where the set
   // picked has none here, the first that has one is shown (the pick itself is kept for the next chord)
   const own = v === 'chord' && sc ? triadsIn(c!, sc) : [];
   if (own.length && triadFor !== c!.name) { triadFor = c!.name; triadPick = 0; }
   const triT = own.length ? own[Math.min(triadPick, own.length - 1)] : null;
   const triAll = triT ? closeTriads(triT.pcs) : [];
-  const here = triAll.filter(tr => st.all || inBox(tr.frets, bx));
+  const here = triAll.filter(tr => allOn || inBox(tr.frets, bx));
   const hasSet = SETS.map((_, k) => here.some(tr => tr.set === k));
   const setNow = st.set < 0 ? (here.length ? -1 : null) : hasSet[st.set] ? st.set : (k => k >= 0 ? k : null)(hasSet.indexOf(true));
   const why = v === 'chord' ? all.map((b, i) => {
-    const shapeOn = !!shapesIn, triOn = st.triads && !!triT;
+    const shapeOn = !!shapesIn, triOn = triadsOn && !!triT;
     const noShape = shapeOn && !shapesIn![i].length, noTri = triOn && !triAll.some(tr => inBox(tr.frets, b));
     if ((shapeOn && !noShape) || (triOn && !noTri) || (!shapeOn && !triOn)) return null;
     const bass = pretty(c!.bass ?? c!.root);
@@ -208,8 +220,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       .filter(Boolean).join(', and ').replace(/^n/, 'N') + ` the ${b.shape} box (frets ${b.lo}–${b.hi})`;
   }) : undefined;
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor,
-    `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${st.all ? 'all boxes' : `the ${bx.shape} box`}`,
-    FW, { sp: 30, shade: !st.all, onPick: () => { if (st.all) { st.all = false; save(); } }, all: { on: st.all, pick: set(() => { st.all = true; }) },
+    `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box`}`,
+    FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
       chord: v === 'chord' ? { name: c!.name, shapes: all.map(b => chordShapeIn(b, onePc, c!.formula.includes('♭3') && !c!.formula.includes('3'))) } : undefined,
       none: why });
@@ -224,16 +236,16 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (v === 'scale') {
     for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
       const pc = pcAt(s, f);
-      if (showPcs.includes(pc) && (st.all || inside(f))) bold.set(`${s},${f}`, pc);
+      if (showPcs.includes(pc) && (allOn || inside(f))) bold.set(`${s},${f}`, pc);
     }
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
-  if (v === 'chord' && st.shape) {
+  if (v === 'chord' && shapeOn) {
     // the fullest shape in the box (one note per string), the fewest fingers first; in all boxes, each box's own
     const sel = `${c!.name}|${bx.lo}`;
     if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; }
     const inThis = shapesIn![all.indexOf(bx)], pickV = inThis[Math.min(shapePick, inThis.length - 1)] ?? null;
-    const shown: Voicing[] = st.all ? shapesIn!.map(q => q[0]).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
+    const shown: Voicing[] = allOn ? shapesIn!.map(q => q[0]).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
     for (const w of shown) {
       w.frets.forEach((f, s) => { if (f !== null) bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); });
       // the hand on it: a barre where the index lies across strings (F 133211, and xx3211's two top strings)
@@ -242,26 +254,31 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         const bf = w.frets[on1[0]]!;
         under.push(S('line', { x1: x(bf), y1: y(on1[0]), x2: x(bf), y2: y(on1[on1.length - 1]), class: 'fd-barre' }));
       }
-      if (st.fingers && !st.all) g.forEach((k, s) => { if (k !== null && !(k === 1 && s !== on1[0])) fingerAt.set(`${s},${w.frets[s]}`, k); });
+      if (st.fingers && !allOn) g.forEach((k, s) => { if (k !== null && !(k === 1 && s !== on1[0])) fingerAt.set(`${s},${w.frets[s]}`, k); });
     }
-    if (!st.all && pickV) pickV.frets.forEach((f, s) => { if (f === null) muted.push(s); });
+    if (!allOn && pickV) pickV.frets.forEach((f, s) => { if (f === null) muted.push(s); });
     // the neck shows the shape; under it only what it cannot: that no shape fits here
     // (no shape here: its box is dimmed, its name saying why.) The other shapes this box holds: numbered beside
     // Chord Shape in the row over the neck
-    if (!st.all && inThis.length > 1) inThis.forEach((w, i) => alts.push([fretString(w), w === pickV, () => { shapePick = i; }]));
+    if (!allOn && inThis.length > 1) inThis.forEach((w, i) => alts.push([fretString(w), w === pickV, () => { shapePick = i; }]));
   }
-  if (v === 'chord' && st.triads) {
+  if (v === 'chord' && triadsOn) {
     // the chord's triads in close position on a string set (or all four), every inversion
     if (triT) {
-      const t = triT;
+      const t = triT, drawn: typeof here = [];
       for (const tr of here) {
         if (setNow === null || (setNow >= 0 && tr.set !== setNow)) continue;
         tr.frets.forEach((f, i) => {
           const at = `${tr.set + i},${f}`;
-          if (!bold.has(at)) { bold.set(at, pcAt(tr.set + i, f)); if (st.shape) tri.add(at); }
+          if (!bold.has(at)) { bold.set(at, pcAt(tr.set + i, f)); if (shapeOn) tri.add(at); }
         });
-        under.push(S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' }));
+        const ln = S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' });
+        ln.append(S('title', {}, INV[tr.inv])); under.push(ln);
+        drawn.push(tr);
       }
+      // Advanced: which inversion each is, along the neck (the bass, on the lowest string, names it)
+      if (advanced && drawn.length) caption.push(H('p', { class: 'cc-shape inv' }, H('b', {}, 'Inversions'), ' along the neck: ',
+        drawn.sort((a, b) => Math.min(...a.frets) - Math.min(...b.frets) || a.set - b.set).map(tr => `${INV[tr.inv]} (frets ${tr.frets.join('-')})`).join(' · ')));
       if (own.length > 1) caption.push(H('div', { class: 'alts' }, H('span', { class: 'cc-note' }, 'Triad:'),
         seg('Triad', own.map((q, i) => [String(i), q.name] as const), String(triadPick), q => { triadPick = +q; redraw(); })));
     } else caption.push(H('p', { class: 'cc-shape' }, `${c!.name} holds no triad.`));
@@ -272,8 +289,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
     const pc = pcAt(s, f);
     if (bold.has(`${s},${f}`) || !backPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
-    const cls = pc === homePc ? ' home' : '';
-    svg.append(S('circle', { cx: x(f), cy: y(s), r: 7, class: 'sc-dot dim' + cls }),
+    // Advanced: the chord scale's avoid notes ringed red (a half step over a chord tone, they clash if held)
+    const av = advanced && v === 'chord' ? sc?.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
+    const cls = (pc === homePc ? ' home' : '') + (av ? ' avoid' : '');
+    const dot = S('circle', { cx: x(f), cy: y(s), r: 7, class: 'sc-dot dim' + cls });
+    if (av) dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`));
+    svg.append(dot,
       S('text', { x: x(f), y: y(s) + 3, class: 'sc-lab dim' + cls, 'text-anchor': 'middle' }, label(pc)));
   }
   svg.append(...under);
@@ -312,7 +333,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     b.addEventListener('click', () => { if (!off) set(go)(); });
     return b;
   };
-  const either = (k: 'shape' | 'triads') => () => { st[k] = !st[k]; if (!st.shape && !st.triads) st[k === 'shape' ? 'triads' : 'shape'] = true; };
+  const either = (k: 'shape' | 'triads') => () => { if (beginner) return; st[k] = !st[k]; if (!st.shape && !st.triads) st[k === 'shape' ? 'triads' : 'shape'] = true; };
   let groups: HTMLElement[] = [];
   if (v === 'chord') {
     const g = (label: string, ...bs: HTMLElement[]) => H('div', { class: 'seg small', role: 'group', 'aria-label': label }, ...bs);
@@ -326,11 +347,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
             none ? `No ${triT!.name} triad on ${k < 0 ? 'any string set' : `strings ${SETS[k]}`} in ${st.all ? 'any box' : 'this box'}`
               : k < 0 ? 'Triads on every string set' : `Triads on strings ${SETS[k]} (6 is the low E)`, () => { st.set = k; st.triads = true; }, none);
         })),
-      g('Fingers', pressed('Fingers', st.fingers && st.shape && !st.all, st.shape && !st.all ? 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little'
-        : 'Fingers show on the chord shape in one box', () => { st.fingers = !st.fingers; }, !st.shape || st.all)),
+      g('Fingers', pressed('Fingers', st.fingers && shapeOn && !allOn, shapeOn && !allOn ? 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little'
+        : 'Fingers show on the chord shape in one box', () => { st.fingers = !st.fingers; }, !shapeOn || allOn)),
     ];
     groups[1].classList.add('sets');
     if (!st.triads) groups[1].classList.add('idle');
+    // Beginner: the shape and its fingers; the triads come later
+    if (beginner) groups.splice(1, 1);
   } else if (c) {
     const back = H('button', { type: 'button', class: 'ds-back', title: `Show ${c.name} on the neck again` }, `Show ${c.name}`);
     back.addEventListener('click', () => { view = 'chord'; redraw(); });
@@ -346,7 +369,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     b.addEventListener('click', () => { modePick = chordModeIx; view = 'scale'; redraw(); });
     return b;
   };
-  const sub = v === 'chord'
+  const sub = v === 'chord' && beginner
+    // Beginner: the chord, its notes, and its place in the key in plain words
+    ? H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name), ` · ${c!.notes.map(pretty).join(' ')}`,
+      ...(sc!.outside ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : [` · in ${keyName}`]))
+    : v === 'chord'
     ? H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name),
       ...(sc!.outside ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`))
