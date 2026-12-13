@@ -861,11 +861,18 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .ds-what .pair .pc[aria-pressed="true"].other { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 .ds-what .pair .pc-arrow { color: var(--ink); }
 
-/* the key to what Advanced marks on the neck (avoid notes, inversion tags): only what is drawn */
-.neck-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; font-size: 12.5px; color: var(--mute); }
-.neck-key span { display: inline-flex; align-items: center; gap: 6px; }
-.neck-key .inv-tag { font-size: 13px; font-weight: 700; fill: #1d4ed8; }
-.neck-key circle { fill: #fff; stroke: #dc2626; stroke-width: 1.8; }
 /* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
 .home-star { fill: var(--home); stroke: #fff; stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }
-.neck-key circle.key-root { fill: var(--home); stroke: var(--home); }
+/* the neck's legend, as the map's: a round button under the neck's help mark, its card floating beside it */
+.ds-neck > .nk-legend { position: absolute; left: -6px; top: 78px; z-index: 5; }
+@container (min-width: 772px) {
+  .ds-neck > .nk-legend { top: 66px; left: calc(-14px - min(28px, (32px + (var(--cw) - min(var(--cw), max(480px, var(--nw)))) / 2) / 2)); }
+}
+.nk-legend .lg-btn { width: 28px; height: 28px; box-shadow: none; }
+.nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 270px; box-sizing: border-box; padding: 10px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+.nk-legend .nk-card[hidden] { display: none; }
+.nk-legend .keys { flex-direction: column; gap: 7px; }
+.nk-legend .key-root { fill: var(--home); stroke: var(--home); }
+.nk-legend .key-avoid { fill: #fff; stroke: #dc2626; stroke-width: 1.8; }
+.nk-legend .inv-tag { font-size: 13px; font-weight: 700; fill: #1d4ed8; }

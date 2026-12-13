@@ -115,6 +115,15 @@ const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both penta
 let bluesPick = 0;
 let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 
+// the neck's legend: folded at first, remembered
+let nkLegendOpen = (() => { try { return localStorage.getItem('harmonica-neck-legend') === '1'; } catch { return false; } })();
+/** the legend's mark, as the map's: a key's marks in a column */
+const legendIcon = () => {
+  const g = S('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' });
+  g.append(S('path', { d: 'M3.2 6.2 L5.2 2.8 L7.2 6.2 Z M3.2 9.2 L7.2 9.2 L5.2 12.6 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
+    S('path', { d: 'M3.2 16 H7.2 M10 4.8 H17 M10 10.4 H17 M10 16 H17', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  return g;
+};
 /** a five-pointed star (the map's home mark) as a path, centred on (cx, cy), r its outer radius */
 const starPath = (cx: number, cy: number, r: number) => Array.from({ length: 10 }, (_, i) => {
   const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * 0.45 : r;
@@ -244,6 +253,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const tri = new Set<string>();                // of those, the triads' notes not in the shape
   const under: SVGElement[] = [];               // drawn under the dots: triads' links, barres
   const invTags: SVGElement[] = [];             // over them (Advanced): each triad's inversion
+  const tagged: { set: number; frets: number[]; inv: number }[] = [];
   let avoidSeen = false;                        // an avoid note ringed (Advanced): the key under the neck says what it is
   const muted: number[] = [];
   const fingerAt = new Map<string, number>();     // "string,fret" → the finger on it (the overlay), once per barre
@@ -290,12 +300,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         });
         const ln = S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' });
         ln.append(S('title', {}, INV[tr.inv])); under.push(ln);
-        // Advanced: its inversion tagged beside it on the neck (R, 1st, 2nd: the bass, on its lowest string, decides)
-        if (advanced) {
-          const tx = x(Math.max(...tr.frets)) + 22, ty = y(tr.set + 1) + 4;    // in the gap before the next fret's dot
-          invTags.push(S('text', { x: tx, y: ty, class: 'inv-tag', 'text-anchor': 'middle' }, INV_TAG[tr.inv]));
-          invTags[invTags.length - 1].append(S('title', {}, `${INV[tr.inv]}: ${tr.frets.map((f, i) => pretty(nameOf(pcAt(tr.set + i, f)))).join(' ')} from the bass`));
-        }
+        if (advanced) tagged.push(tr);       // its inversion tagged once every dot is placed (below)
         drawn.push(tr);
       }
       if (own.length > 1) caption.push(H('div', { class: 'alts' }, H('span', { class: 'cc-note' }, 'Triad:'),
@@ -356,20 +361,60 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (pc === homePc) g.append(homeStar(x(f) - 11, y(s) - 11, 5.5));
     svg.append(g);
   }
+  // Advanced: each triad's inversion (R, 1st, 2nd: the bass, on its lowest string, decides), by its middle note, in
+  // the clearest of the spots around it: away from every dot, finger badge, triad line and other tag
+  {
+    const obst: [number, number, number][] = [];           // [x, y, radius]
+    for (let s_ = 0; s_ < 6; s_++) for (let f = 0; f <= 15; f++) {
+      const at = `${s_},${f}`;
+      if (bold.has(at)) obst.push([x(f), y(s_), 12.5]);
+      else if (backPcs.includes(pcAt(s_, f))) obst.push([x(f), y(s_), 7]);
+      const k = fingerAt.get(at);
+      if (k) obst.push([x(f) + 18, y(s_), 7]);
+    }
+    const segs: [number, number, number, number][] = tagged.flatMap(t => t.frets.slice(1).map((f, i) =>
+      [x(t.frets[i]), y(t.set + i), x(f), y(t.set + i + 1)] as [number, number, number, number]));
+    segs.push([X0, y(0), X0, y(5)]);                           // the nut
+    const segDist = (px: number, py: number, [ax, ay, bx2, by2]: [number, number, number, number]) => {
+      const dx = bx2 - ax, dy = by2 - ay, l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+      return Math.hypot(px - ax - t * dx, py - ay - t * dy) - 3;
+    };
+    const OFFS: [number, number][] = [[22, 0], [-22, 0], [20, -15], [-20, -15], [20, 15], [-20, 15], [0, -17], [0, 17]];
+    for (const tr of tagged) {
+      const mx = x(tr.frets[1]), my = y(tr.set + 1), R = 8;
+      // on the fretboard: not out past the nut among the string names
+      const clear = ([dx, dy]: [number, number]) => mx + dx < x(0) - 6 ? -Infinity : Math.min(...obst.map(([ox, oy, r]) => Math.hypot(mx + dx - ox, my + dy - oy) - r),
+        ...segs.map(sg => segDist(mx + dx, my + dy, sg))) - R;
+      const [dx, dy] = OFFS.reduce((b, o) => (clear(o) > clear(b) + 0.5 ? o : b), OFFS[0]);
+      const t = S('text', { x: mx + dx, y: my + dy + 4, class: 'inv-tag', 'text-anchor': 'middle' }, INV_TAG[tr.inv]);
+      t.append(S('title', {}, `${INV[tr.inv]}: ${tr.frets.map((f, i) => pretty(nameOf(pcAt(tr.set + i, f)))).join(' ')} from the bass`));
+      invTags.push(t); obst.push([mx + dx, my + dy, R]);
+    }
+  }
   svg.append(...invTags);
   // the key to what Advanced marks on the neck, only what is drawn
   const neckKey = () => {
     const rootSeen = [...bold.values()].includes(onePc);
     if (!homeSeen && !rootSeen && !avoidSeen && !invTags.length) return null;
-    const sw = (...k: SVGElement[]) => { const g = S('svg', { viewBox: '0 0 22 18', width: 22, height: 18, 'aria-hidden': 'true' }); g.append(...k); return g; };
-    return H('p', { class: 'neck-key' },
-      ...(homeSeen ? [H('span', {}, sw(S('path', { d: starPath(11, 9, 7), class: 'home-star' })), `Home: ${pretty(home.name)}, the key’s home note`)] : []),
-      ...(rootSeen ? [H('span', {}, sw(S('circle', { cx: 11, cy: 9, r: 7, class: 'key-root' })),
-        `The 1: ${pretty(one)}, the ${v === 'chord' ? 'chord’s root' : 'scale’s first note'}`)] : []),
-      ...(avoidSeen ? [H('span', {}, sw(S('circle', { cx: 11, cy: 9, r: 7, class: 'sc-dot dim avoid' })),
-        `Avoid note: a half step above a chord tone, it clashes if held over ${c!.name}`)] : []),
-      ...(invTags.length ? [H('span', {}, sw(S('text', { x: 11, y: 13.5, class: 'inv-tag', 'text-anchor': 'middle' }, 'R')),
-        'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []));
+    const sw = (...k: SVGElement[]) => { const g = S('svg', { class: 'sw', viewBox: '0 0 28 16', width: 28, height: 16, 'aria-hidden': 'true' }); g.append(...k); return g; };
+    const item = (k: SVGElement, t: string) => H('span', { class: 'item' }, k, H('span', {}, t));
+    const items = [
+      ...(homeSeen ? [item(sw(S('path', { d: starPath(14, 8, 7), class: 'home-star' })), `home: ${pretty(home.name)}, the key’s home note`)] : []),
+      ...(rootSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 7, class: 'key-root' })),
+        `the 1: ${pretty(one)}, the ${v === 'chord' ? 'chord’s root' : 'scale’s first note'}`)] : []),
+      ...(avoidSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 6.5, class: 'key-avoid' })),
+        `avoid note: a half step above a chord tone, it clashes if held over ${c!.name}`)] : []),
+      ...(invTags.length ? [item(sw(S('text', { x: 14, y: 12.5, class: 'inv-tag', 'text-anchor': 'middle' }, 'R')),
+        'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []),
+    ];
+    // as the map's legend: a round button that opens or folds a card, in the gutter under the neck's help mark;
+    // the card floats beside it, so it takes no room of its own; folded at first, remembered
+    const card = H('div', { class: 'legend nk-card' }, H('div', { class: 'keys' }, ...items));
+    const btn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend of the neck' }, legendIcon());
+    const sync = () => { card.hidden = !nkLegendOpen; btn.setAttribute('aria-expanded', String(nkLegendOpen)); btn.title = nkLegendOpen ? 'Hide the legend' : 'Show the legend'; };
+    btn.addEventListener('click', () => { nkLegendOpen = !nkLegendOpen; try { localStorage.setItem('harmonica-neck-legend', nkLegendOpen ? '1' : '0'); } catch { /* none */ } sync(); });
+    sync();
+    return H('div', { class: 'nk-legend' }, btn, card);
   };
 
   // ---- the controls: one row over the neck, the same in every state (what does not apply is dimmed): the shape;
@@ -442,7 +487,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   const neck = H('div', { class: 'ds-neck' }, tools, svg,
-    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []), ...(neckKey() ? [neckKey()!] : [])));
+    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : [])), ...(neckKey() ? [neckKey()!] : []));
 
   el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck));
 }
