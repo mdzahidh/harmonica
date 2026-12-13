@@ -876,3 +876,5 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .nk-legend .key-root { fill: var(--home); stroke: var(--home); }
 .nk-legend .key-avoid { fill: #fff; stroke: #dc2626; stroke-width: 1.8; }
 .nk-legend .inv-tag { font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+/* a move's row or chip: a double click goes there, so its text is not selected on the way */
+.mrow, .mchip { user-select: none; -webkit-user-select: none; }

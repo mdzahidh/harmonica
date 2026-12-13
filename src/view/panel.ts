@@ -14,7 +14,9 @@ export interface Preview { name: string; root: string; quality: Quality; dir: 'i
   shape?: Pt[];
   /** the selected chord, the move's other end (filled in by the panel) */
   here?: { name: string; root: string; quality: Quality } }
-export interface PanelEvents { preview(p: Preview | null): void; close(): void }
+export interface PanelEvents { preview(p: Preview | null): void; close(): void;
+  /** go to the move's other chord, as the card's Go does (a double click on its row) */
+  go?(p: Preview): void }
 
 /** a row that shows its move on the map: a toggle, one at a time across the panel; the key never changes. A badge
  *  on the map for the same move finds it by data-move */
@@ -27,6 +29,14 @@ export function previews(b: HTMLElement, p: Preview, ev: PanelEvents) {
     b.closest('.panel, aside, body')!.querySelectorAll('[aria-pressed="true"].move, [aria-pressed="true"].irow, [aria-pressed="true"].trow, [aria-pressed="true"].srow, [aria-pressed="true"].mrow, [aria-pressed="true"].mchip').forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', String(on));
     ev.preview(on ? p : null);
+  });
+  // a double click goes there, as the card's Go does: its two clicks have shown the move and hidden it again, so
+  // it is shown once more (Go lands where the move was drawn) and then gone to
+  if (ev.go) b.addEventListener('dblclick', e => {
+    e.preventDefault();
+    b.setAttribute('aria-pressed', 'true');
+    ev.preview(p);
+    ev.go!(p);
   });
   return b;
 }

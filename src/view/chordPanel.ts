@@ -109,7 +109,7 @@ function moveRow(m: MoveRow, lv: Level, ev: PanelEvents) {
       // shown when the row is picked: the notes' line, the voices, any diagram
       H('span', { class: 'more' }, ...(!beginner && m.story ? [H('q', { class: 'story' }, m.story)] : []),
         H('small', { class: 'vl' }, voiceText(m.held, m.moves)), ...(beginner ? [] : m.extra ?? []))));
-  b.title = 'Click to show this move on the map and the neck';
+  b.title = ev.go ? 'Click to show this move on the map and the neck; double-click to go there' : 'Click to show this move on the map and the neck';
   // one of the six move shapes by its quality; any other chord by its own tones on the lattice
   const q = m.other.q;
   const p: Preview = { name: m.other.name, root: m.other.root, quality: q ?? '', ...(q === null ? { shape: m.other.shape } : {}),
@@ -128,7 +128,7 @@ const list = (rows: HTMLElement[], lv: Level, more?: string) => {
 export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx, lv: Level, events: ChordEvents) {
   box.replaceChildren();
   const { key } = ctx, here = { name: c.name, root: c.root, quality: (ctx.triad?.kind ?? '') as Quality };
-  const ev: PanelEvents = { ...events, preview: p => events.preview(p && { ...p, here }) };
+  const ev: PanelEvents = { ...events, preview: p => events.preview(p && { ...p, here }), ...(events.go ? { go: (p: Preview) => events.go!({ ...p, here }) } : {}) };
   const fq = familyQ(c), cq = coreQ(c), num = numeralFor(key, c), core = numeralOf(key, c.root, cq);
   const tonic = { root: key.tonic }, isHome = same(c, fq, tonic, key.kind) && !c.bass;
   const inside = inKey(key, c.notes), fn = inside ? functionOf(core) : '';

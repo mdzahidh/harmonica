@@ -767,7 +767,7 @@ function draggable(card: HTMLElement) {
 }
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
   ({ key: keyOf(), keyName: keyName(), homeName: name(...home), triad, row });
-const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) } };
+const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) }, go: p => goTo(p) };
 /** a note's pure pitch, for the Advanced note panel: its interval to home as 3ᵃ·5ᵇ (a harmonic of home, or home one
  *  of its harmonics, where the steps all go one way), and that interval pure against its frets (12-TET) */
 function pureLines(p: Pt, nm: string): string[] {
