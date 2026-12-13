@@ -208,7 +208,8 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   }
   // (the tritone sub's own resolution, down a half step to a chord outside the key, is for Advanced)
   for (const r of resolutions(c)) {
-    if (r.term === 'Tritone substitute' && !adv) continue;
+    // (G7 read as ♭II7 of F♯ is not where G7 goes in C: only a substitute that lands in the key, D♭7 → C)
+    if (r.term === 'Tritone substitute' && (!adv || !inKey(key, r.chord.notes))) continue;
     // a cadence that leaves the key (D♭ → G♭ read in C) only at Advanced; onto the tonic's root (V7 → i) at every level
     const leaves = !inKey(key, r.chord.notes) && pcOf(r.chord.root) !== pcOf(key.tonic);
     if (!adv && leaves) continue;

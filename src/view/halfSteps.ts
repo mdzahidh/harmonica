@@ -52,23 +52,29 @@ const plain = (n: string) => (/[𝄪𝄫]|♯♯|♭♭/.test(n) ? FLAT[pcOf(n)]
 // ---- which moves are in common use: standard teaching, as patterns over chord types. Same root unless said;
 // either direction. A chord is read under every name it has (Dm7 is also F6), so a move counts where any
 // reading fits a pattern
-const SAME: [string, string[][], string][] = [
+// a line is [the pair's first chord → its second, the way back] where the two directions read differently
+const SAME: [string, string[][], string | [string, string]][] = [
   ['Major ↔ minor', [['', 'm'], ['7', 'm7'], ['6', 'm6'], ['maj7', 'mMaj7']], 'The 3rd moves a half step: the parallel major or minor (P on the map).'],
   ['Suspension', [['sus4', ''], ['7sus4', '7'], ['sus2', 'm']], 'A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.'],
   ['Line cliché', [['', '+'], ['+', '6'], ['6', '7'], ['m', 'mMaj7'], ['mMaj7', 'm7'], ['m7', 'm6']],
     'One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.'],
-  ['Major 7th ↔ dominant', [['maj7', '7']], 'The 7th drops a half step: I becomes V7 of IV.'],
+  ['Major 7th ↔ dominant', [['maj7', '7']], ['The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.',
+    'The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.']],
   ['Altered 5th', [['7', '+7'], ['7', '7♭5']], 'The dominant’s 5th bends up or down a half step toward the next chord: jazz.'],
   ['Half-diminished ↔ minor 7th', [['ø7', 'm7']], 'The 5th moves: ii of a minor key and ii of a major key.'],
   ['Half- ↔ fully diminished', [['ø7', '°7']], 'The 7th moves: vii in natural and in harmonic minor.'],
-  ['Diminished ↔ minor', [['°', 'm']], 'The 5th moves: a passing diminished chord settles to minor.'],
+  ['Diminished ↔ minor', [['°', 'm']], ['The 5th rises a half step: a passing diminished chord settles to minor.',
+    'The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.']],
 ];
 type Reading = { r: number; sym: string };
 /** the pattern the move fits, read first under the names shown (roots r0 and r1), then under any other */
 function useOf(from: number[], to: number[], r0: number, r1: number): (Use & { x?: Reading; y?: Reading }) | null {
   const a = readings(from), b = readings(to), shown = (x: Reading, y: Reading) => +(x.r === r0 && y.r === r1);
-  const hits = SAME.flatMap(([name, pairs, about], k) => a.flatMap(x => b.flatMap(y =>
-    x.r === y.r && pairs.some(([p, q]) => (x.sym === p && y.sym === q) || (x.sym === q && y.sym === p)) ? [{ name, about, x, y, k }] : [])));
+  const hits = SAME.flatMap(([name, pairs, ab], k) => a.flatMap(x => b.flatMap(y => {
+    if (x.r !== y.r) return [];
+    const fwd = pairs.some(([p, q]) => x.sym === p && y.sym === q), back = pairs.some(([p, q]) => x.sym === q && y.sym === p);
+    return fwd || back ? [{ name, about: typeof ab === 'string' ? ab : ab[fwd ? 0 : 1], x, y, k }] : [];
+  })));
   hits.sort((u, w) => shown(w.x, w.y) - shown(u.x, u.y) || u.k - w.k);
   if (hits.length) { const { k: _k, ...h } = hits[0]; return h; }
   for (const x of a) for (const y of b) {

@@ -41,13 +41,16 @@ export function numeralOf(key: Key, root: string, q: Quality) {
 /** its Roman numeral in the key: the core triad's numeral, then the rest of its symbol (V7, Imaj7, iiø7, Vsus4) */
 /** an applied numeral as the level reads it: "V7/V" (Advanced, the textbook's shorthand) or "V7 of V" (below
  *  it: the slash says the first numeral counts from the second, the second from home) */
-export const ofNumeral = (s: string, short: boolean) => short ? s : s.replace(/(\S+)\/(\S+)/g, '$1 of $2');
-export function numeralFor(key: Key, c: { root: string; formula: string[]; type?: { sym: string } }) {
-  const s = c.type?.sym ?? '';
+export const ofNumeral = (s: string, short: boolean) => short ? s : s.replace(/(\S+)\/([♭♯]?(?:[IV]+|[iv]+)(?![a-z])\S*)/g, '$1 of $2');
+export function numeralFor(key: Key, c: { root: string; formula: string[]; type?: { sym: string }; name?: string }) {
+  // a chord with no type of the app's own (Dm11, G7♯9, CmMaj7): its symbol as typed, after the root, before a slash
+  const s = c.type?.sym ?? (c.name ? c.name.slice(c.root.length).replace(/\/[A-G][♯♭]?$/, '') : '');
   if ((['', 'm', '7', 'm7', '°', '°7'] as string[]).includes(s)) return numeralOf(key, c.root, s as Quality);
   const q: Quality = c.formula.includes('♭3') ? (c.formula.includes('♭5') ? '°' : 'm') : '', n = numeralOf(key, c.root, q);
   if (s === 'ø7') return n.replace('°', 'ø7');
-  return n + (q === 'm' ? s.replace(/^m/, '') : s);
+  // the minor-major 7th as i(maj7): "imaj7" would misread as a major chord's
+  const rest = q === 'm' ? s.replace(/^m(?!aj)/, '') : q === '°' ? s.replace(/^(dim|°)/, '') : s;
+  return n + (q === 'm' && /^[Mm]aj/.test(rest) ? `(${rest.replace(/^M/, 'm')})` : rest);
 }
 const qualityOf = (t: Triad): Quality => t.kind;
 const strip7 = (n: string) => n.replace(/7$/, '');
@@ -153,7 +156,9 @@ export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number,
   if (own) out.push(own);
   if (s === 1 && !t.kind) out.push({ head: 'Neapolitan', why: '♭II: a predominant a half step above home, usually in first inversion, on its way to V.' });
   if (!t.kind) {   // a major chord a fifth above one of the key's own major or minor chords (not home) is its V
-    const root = spellUp(t.names[0], 3, 5), q = (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
+    // in a minor key, a major chord on 2 points at the key's major V (harmonic minor's), not at natural v: B → E in A minor
+    const root = spellUp(t.names[0], 3, 5), toV = key.kind === 'm' && mod(pcOf(root) - pcOf(key.tonic), 12) === 7;
+    const q = toV ? '' as const : (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
     if (q !== undefined && pcOf(root) !== pcOf(key.tonic)) {
       const num = numeralOf(key, root, q), tgt = chordName(root, q);
       out.push({ head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${t.names[1]}, is a leading tone to ${root}, so for a moment ${tgt} sounds like home (${triadNameOf(t)} → ${tgt}, V/${num} → ${num}).` });
@@ -288,7 +293,10 @@ export function voiceMoves(src: string[], dst: string[]) {
   for (let code = 0; code < dst.length ** src.length; code++) {
     const pick = src.map((_, i) => Math.floor(code / dst.length ** i) % dst.length);
     if (src.length >= dst.length && new Set(pick).size < dst.length) continue;
-    const c = pick.reduce((s, j, i) => s + Math.abs(d(src[i], dst[j])), 0) + pick.filter((j, i) => d(src[i], dst[j]) !== 0).length / 100;
+    // the least motion; among equals, the fewest voices moving, then the smallest largest leap (IV → V: every voice
+    // up a step, F G, A B, C D, rather than F falling a 3rd to D)
+    const c = pick.reduce((s, j, i) => s + Math.abs(d(src[i], dst[j])), 0) + pick.filter((j, i) => d(src[i], dst[j]) !== 0).length / 100
+      + Math.max(...pick.map((j, i) => Math.abs(d(src[i], dst[j])))) / 1000;
     if (c < cost) { cost = c; best = pick; }
   }
   const held: string[] = [], mv: VoiceMove[] = [];
