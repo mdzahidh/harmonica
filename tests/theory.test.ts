@@ -116,7 +116,7 @@ describe('moves as played, ranked (Chapter 10 and blues lessons)', () => {
     'slide D→E 4→53', 'slide G→A ♭7→11', 'bend F♯→G 6→♭77', 'bend B→C♯ 2→35', 'bend C→D ♭3→4X']));
   it('over D7: hold the C; the Blues Bend B → C', () => expect(show('A', 1)).toEqual(['bend G→A ♭7→13', 'hold C→C ♭3→♭37', 'bend D→E 4→59',
     'slide F→F♯ ♭6→65', 'bend B→C 2→♭37']));
-  it('over E7', () => expect(show('A', 2)).toEqual(['bend G→G♯ ♭7→75', 'bend D→E 4→51', 'bend C→D ♭3→47', 'slide F→E ♭6→51', 'bend G→A ♭7→1X']));
+  it('over E7', () => expect(show('A', 2)).toEqual(['curl G→G♯ ♭7→75', 'bend D→E 4→51', 'bend C→D ♭3→47', 'slide F→E ♭6→51', 'bend G→A ♭7→1X']));
   it('spells from the root in any key', () => expect(show('E♭', 0)[0]).toBe('curl G♭→G ♭3→35'));
 });
 

@@ -31,7 +31,7 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
   const b = blues(st.root);
   box.replaceChildren(
     H('div', { class: 'phead' }, H('h2', {}, `Blues in ${st.root}`, H('span', { class: 'sub' }, b.chords.map(x => x.name).join(' · ')))),
-    H('p', { class: 'pkey ex' }, `Home is ${st.root} minor: the notes and chords of ${st.relMajor} major, so it is the same map with the star on ${st.root}.`));
+    H('p', { class: 'pkey ex' }, `Home is ${st.root}. The lead plays the ${st.root} minor pentatonic, notes of ${st.relMajor} major, so the map is ${st.relMajor} major’s with the star on ${st.root}; the three chords are dominant 7ths, and their 3rds (${blues(st.root).chords.map(x => x.tones[1]).join(', ')}) lie outside it: the rub the blues lives on.`));
 
   // the 12-bar form: click a bar to pick out its chord; a move picked below rings the bars where it happens
   const bars = b.form.map((x, i) => {
@@ -222,7 +222,7 @@ function betweenFrets(root: string, I: BluesChord) {
     s,
     H('ul', { class: 'reasons' },
       li('blue 3rd', 'The scale has the ♭3, the chord the 3: curl, bend or slide ♭3 → 3, or hover between ', info('blue3')),
-      li('blue 5th', 'Passed, not held: slide 4 → ♭5 → 5'),
+      li('blue 5th', 'Mostly passed: slide 4 → ♭5 → 5; sometimes bent up from the 4 and held for the tension'),
       li('7th harmonic', '31¢ under the ♭7 fret: play the ♭7 (close, and the band plays it) or bend up from the 6 ', info('harmonic7')),
       li('resolve', 'A note that rubs glides onto a chord tone: 4 → 5, ♭7 → 1'),
       li('tension', 'The reverse: bend onto a note that rubs, then let go')));
@@ -247,7 +247,7 @@ function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>, l
     H('h3', { class: 'sub3' }, 'Bends and slides, most played first', info('bends')),
     commonNote(c, b),
     H('ol', { class: 'moves-r' }, ...mv.slice(0, lv === 'beginner' ? 3 : undefined).map(m => H('li', { class: m.kind },
-      moveLine(m, root, c), H('small', {}, m.why + '.'), ...(m.kind === 'hold' ? [] : [ruler(m, root)])))));
+      moveLine(m, root, c), H('small', {}, (lv === 'beginner' ? m.why.split(' | ')[0] : m.why.replace(' | ', '. ')) + '.'), ...(m.kind === 'hold' ? [] : [ruler(m, root)])))));
 }
 
 /** what every move is about: the pentatonic lacks each chord's 3rd (its 5th harmonic), and the space

@@ -55,7 +55,7 @@ export function bluesMoves(root: string) {
       why: `It shares ${V.name}’s tritone and slides into ${I.name} by half steps from above: bar 12 of a jazz blues.` },
     { chord: n(3, 6, '°7'), src: src(3, 6, '°7'), next: I, numeral: '♯iv°7', to: I, term: 'passing diminished chord',
       why: `Bar 6, after ${IV.name}: the bass climbs ${P(IV.root)} → ${n(3, 6, '')} → ${P(I.tones[2])}, ${I.name}’s 5th, back home by half steps.` },
-    { chord: `${n(4, 7, 'm7')} → ${I.name}`, src: src(4, 7, 'm7'), next: I, numeral: 'ii–V of IV', to: IV, term: 'a ii–V into IV',
+    { chord: `${n(4, 7, 'm7')} → ${I.name}`, src: src(4, 7, 'm7'), next: I, numeral: 'v7 → I7', to: IV, term: 'a ii–V into IV',
       why: `Bar 4 of a jazz blues: ${I.name} gets its own ii, so the move into ${IV.name} is a ii–V–I in ${P(IV.root)}.` },
     { chord: n(5, 8, '7'), src: src(5, 8, '7'), next: V, numeral: '♭VI7', to: V, term: 'chromatic approach',
       why: `In the turnaround, every note of ${n(5, 8, '7')} slides a half step down onto ${V.name}.` },
