@@ -99,3 +99,42 @@ export function resolutions(c: TypedChord): Resolution[] {
     return r.ok ? [{ chord: r.chord, numerals: sym === sym0 ? numerals : sym === '7' ? 'V7sus4 → V7' : numerals.replace('V7', 'V'), term, about }] : [];
   });
 }
+
+// ---------------------------------------------------------------- chromatic moves of a major or minor triad
+// The color shifts of film and late-Romantic harmony, as neo-Riemannian theory names them: the four chromatic
+// mediants (same quality, root a 3rd away, one note shared), the slide (the 3rd kept, root and 5th a half step
+// away) and the hexatonic pole (nothing kept, every voice a half step: the farthest triad a smooth move reaches).
+export interface Chromatic { chord: TypedChord; term: string; about: string; level: 'intermediate' | 'advanced' }
+/** [letter steps, half steps, the target is minor, term, about, level]; from a major triad, then a minor one */
+type CRule = [number, number, boolean, string, string, 'intermediate' | 'advanced'];
+const MEDIANT_ABOUT = 'Same quality, the root a 3rd away, one note kept: a bright, cinematic shift that leaves the key behind.';
+const CHROMATIC: Record<'' | 'm', CRule[]> = {
+  '': [
+    [2, 4, false, 'Chromatic mediant (major 3rd up)', MEDIANT_ABOUT, 'intermediate'],
+    [5, 8, false, 'Chromatic mediant (major 3rd down)', MEDIANT_ABOUT, 'intermediate'],
+    [2, 3, false, 'Chromatic mediant (minor 3rd up)', MEDIANT_ABOUT, 'intermediate'],
+    [5, 9, false, 'Chromatic mediant (minor 3rd down)', MEDIANT_ABOUT, 'intermediate'],
+    [0, 1, true, 'Slide', 'The 3rd is kept; root and 5th both slide up a half step, and major turns minor.', 'advanced'],
+    [5, 8, true, 'Hexatonic pole', 'No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores.', 'advanced'],
+  ],
+  m: [
+    [2, 4, true, 'Chromatic mediant (major 3rd up)', MEDIANT_ABOUT, 'intermediate'],
+    [5, 8, true, 'Chromatic mediant (major 3rd down)', MEDIANT_ABOUT, 'intermediate'],
+    [2, 3, true, 'Chromatic mediant (minor 3rd up)', MEDIANT_ABOUT, 'intermediate'],
+    [5, 9, true, 'Chromatic mediant (minor 3rd down)', MEDIANT_ABOUT, 'intermediate'],
+    [0, -1, false, 'Slide', 'The 3rd is kept; root and 5th both slide down a half step, and minor turns major.', 'advanced'],
+    [2, 4, false, 'Hexatonic pole', 'No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches.', 'advanced'],
+  ],
+};
+/** a major or minor triad's chromatic moves (none for any other chord) */
+export function chromaticMoves(c: TypedChord): Chromatic[] {
+  const f = c.formula.join(' '), kind = f === '1 3 5' ? '' : f === '1 ♭3 5' ? 'm' : null;
+  if (kind === null) return [];
+  return CHROMATIC[kind].flatMap(([steps, semis, minor, term, about, level]) => {
+    let root = spellUp(c.root, mod(steps, 7), mod(semis, 12));
+    if (/♯♯|♭♭|𝄪|𝄫/.test(root)) root = FLAT[pcOf(root)];
+    root = SIMPLE[root] ?? root;
+    const r = readChord(root + (minor ? 'm' : ''));
+    return r.ok ? [{ chord: r.chord, term, about, level }] : [];
+  });
+}

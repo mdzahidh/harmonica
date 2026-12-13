@@ -11,7 +11,7 @@ import { halfSteps, type HalfStep } from './halfSteps';
 import { info } from './info';
 import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
-import { resolutions } from './resolutions';
+import { chromaticMoves, resolutions } from './resolutions';
 import { H, warnIcon } from './svg';
 import { functionOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
 import { chordNotes, numeralFor, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
@@ -177,9 +177,26 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // (the tritone sub's own resolution, down a half step to a chord outside the key, is for Advanced)
   for (const r of resolutions(c)) {
     if (r.term === 'Tritone substitute' && !adv) continue;
+    // a cadence that leaves the key (D♭ → G♭ read in C) only at Advanced; onto the tonic's root (V7 → i) at every level
+    const leaves = !inKey(key, r.chord.notes) && pcOf(r.chord.root) !== pcOf(key.tonic);
+    if (!adv && leaves) continue;
     if (goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root) && g.other.name.slice(g.other.root.length) === r.chord.name.slice(r.chord.root.length))) continue;
     goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${numeralFor(key, r.chord)}`, term: r.term, why: r.about,
-      ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind), rank: 50 + goes.length });
+      ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind), rank: 50 + goes.length + (leaves ? 100 : 0) });
+  }
+  // the two classical predominants with an altered note, where the chord is one: the Neapolitan (♭II) and the
+  // German sixth (sounds as the dominant 7th on ♭6), both to V (Advanced)
+  const V = chordOf(spellUp(key.tonic, 4, 7)), sharp4 = spellUp(key.tonic, 3, 6);
+  if (adv && V && num === '♭II') goes.push({ dir: 'out', other: otherOf(V), nums: `${num} → V`, term: 'Neapolitan to dominant',
+    why: `A predominant a half step above home, usually in first inversion: its ♭2 (${c.root}) falls to the leading tone (${V.notes[1]}) and its ♭6 to 5 (${V.root}). Dark and dramatic, mostly in minor keys.`,
+    ...voiceMoves(c.notes, V.notes), rank: 40 });
+  if (adv && V && c.type?.sym === '7' && (num === '♭VI7' || num === 'VI7')) {
+    // the same sound as the tritone sub of V7/V, which the resolutions list already: one row, both names
+    const k = goes.findIndex(g => g.other.name === V.name);
+    if (k >= 0) goes.splice(k, 1);
+    goes.push({ dir: 'out', other: otherOf(V), nums: `Ger+6 → V`, term: 'German augmented 6th (= subV7/V)',
+      why: `Heard as ${c.name}, but its ${c.notes[3]} is spelled ${sharp4}: the augmented 6th ${c.root}–${sharp4} spreads outward by half steps onto the octave ${V.root}, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.`,
+      ...voiceMoves(c.notes, V.notes), rank: 40 });
   }
   goes.sort((a, b) => +!!b.home - +!!a.home || a.rank - b.rank);
   if (goes.length) box.append(section('Where it goes', 'function',
@@ -222,6 +239,13 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     H('div', { class: 'mrows' }, ...smooth, ...knownRows.slice(0, ctx.triad ? CAP[lv] : CAP[lv])),
     ...(adv && rare.length ? [H('p', { class: 'shead', title: 'Correct, but players seldom reach for these as a change' }, 'Rarely used'),
       H('div', { class: 'mrows rare' }, ...stepRows(rare))] : [])));
+
+  // ---- 5b. chromatic moves: a triad's mediants (Intermediate), its slide and hexatonic pole (Advanced)
+  const chroma = mid ? chromaticMoves(c).filter(m => m.level === 'intermediate' || adv) : [];
+  if (chroma.length) box.append(section('Chromatic moves', 'chromatic',
+    H('p', { class: 'about' }, 'Color shifts outside the key, by one or no shared note: the sound of film scores.'),
+    H('div', { class: 'mrows' }, ...chroma.map(m => moveRow({ dir: 'out', other: otherOf(m.chord), nums: numeralFor(key, m.chord),
+      term: m.term, why: m.about, ...voiceMoves(c.notes, m.chord.notes) }, lv, ev)))));
 
   // ---- 6. stands in for: the key's chords with the same job and two notes in common; a dominant's tritone sub
   if (mid && inside && fn) {

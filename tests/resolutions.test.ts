@@ -26,3 +26,15 @@ describe('resolutions', () => {
     expect(res('F♯')[0]).toBe('V → I: B');
   });
 });
+
+import { chromaticMoves } from '../src/view/resolutions';
+describe('chromatic moves', () => {
+  const ch = (n: string) => { const r = readChord(n); if (!r.ok) throw new Error(n); return chromaticMoves(r.chord).map(x => `${x.term}: ${x.chord.name}`); };
+  it('from C: the four mediants, the slide, the hexatonic pole', () =>
+    expect(ch('C')).toEqual(['Chromatic mediant (major 3rd up): E', 'Chromatic mediant (major 3rd down): A♭', 'Chromatic mediant (minor 3rd up): E♭',
+      'Chromatic mediant (minor 3rd down): A', 'Slide: C♯m', 'Hexatonic pole: A♭m']));
+  it('from Am: minor mediants, the slide down to A♭, the pole C♯', () =>
+    expect(ch('Am')).toEqual(['Chromatic mediant (major 3rd up): C♯m', 'Chromatic mediant (major 3rd down): Fm', 'Chromatic mediant (minor 3rd up): Cm',
+      'Chromatic mediant (minor 3rd down): F♯m', 'Slide: A♭', 'Hexatonic pole: C♯']));
+  it('only for plain triads', () => expect(ch('G7')).toEqual([]));
+});
