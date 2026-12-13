@@ -204,7 +204,7 @@ const IN: Record<string, Rule[]> = {
     r(0, 0, '', 'Departure', 'Home to the subdominant: the first move of I–IV–V–I.'),
     DOM,
     r(5, 9, 'm', 'Relative step', 'vi and IV share two notes: the turn in I–V–vi–IV.'),
-    r(4, 7, '', 'Blues turnaround (V–IV–I)', 'V–IV runs against the classical flow: the standard move in blues and rock.'),
+    r(4, 7, '', 'Rock cadence (V–IV–I)', 'V–IV runs against the classical flow and walks back home V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
     r(2, 4, 'm', 'Pachelbel step', 'iii–IV: the bass rises a half step, as in …vi–iii–IV–I.'),
     SUB,
   ],

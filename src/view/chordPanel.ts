@@ -53,6 +53,14 @@ const KEY_CHORDS: Record<'' | 'm', [number, number, Quality][]> = {
   '': [[0, 0, ''], [1, 2, 'm'], [2, 4, 'm'], [3, 5, ''], [4, 7, ''], [5, 9, 'm'], [6, 11, '°']],
   m: [[0, 0, 'm'], [1, 2, '°'], [2, 3, ''], [3, 5, 'm'], [4, 7, 'm'], [4, 7, ''], [5, 8, ''], [6, 10, '']],
 };
+/** where each chord of the key goes, the commonest first: one ranking per source chord, after the standard tables
+ *  of harmonic progression (Piston, Kostka–Payne), with the pop and rock moves (V–vi–IV, VI–VII–i) folded in */
+const GOES: Record<'' | 'm', Record<string, string[]>> = {
+  '': { I: ['IV', 'V', 'vi', 'ii', 'iii'], ii: ['V', 'vii°', 'IV', 'vi'], iii: ['vi', 'IV', 'ii'], IV: ['V', 'I', 'ii', 'vi'],
+    V: ['I', 'vi', 'IV'], vi: ['ii', 'IV', 'V', 'iii'], 'vii°': ['I', 'iii'] },
+  m: { i: ['iv', 'V', 'VI', 'VII', 'III', 'ii°', 'v'], 'ii°': ['V', 'i'], III: ['VI', 'iv', 'VII'], iv: ['V', 'i', 'VII', 'ii°'],
+    V: ['i', 'VI'], v: ['VI', 'i', 'iv'], VI: ['VII', 'V', 'iv', 'ii°', 'III'], VII: ['III', 'i', 'VI'] },
+};
 const keyChords = (key: Key) => KEY_CHORDS[key.kind].map(([s, f, q]) => ({ root: spellUp(key.tonic, s, f), q }));
 
 // ---------------------------------------------------------------- plain words for Beginner
@@ -68,19 +76,38 @@ const PLAIN_FN: Record<string, string> = {
   tonic: 'Restful: home, or a stand-in for it.', subdominant: 'Moves away from home.',
   dominant: 'The tension chord: it pulls you home.',
 };
-/** a move's standard name in a beginner's words */
-const PLAIN_TERM: [RegExp, string][] = [
-  [/^Authentic cadence/, 'Home: the strongest ending'], [/^Deceptive resolution/, 'Surprise: it steps up instead'], [/^Deceptive/, 'Surprise: sounds like home, but isn’t'],
-  [/^Plagal|Minor plagal/, 'The “amen” ending: a soft way home'], [/^Secondary dominant/, 'Its own pull chord'],
-  [/^Tritone substitute/, 'A jazz pull from a half step above'], [/^The ii–V|^Predominant to dominant|^Minor ii–V/, 'The run-up to the tension chord'],
-  [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural step'], [/^Departure/, 'Leaving home'],
-  [/^Relative/, 'Its relative: most notes shared, other mood'], [/^Suspension|^Sus dominant/, 'A held note settles'],
-  [/^Leading-tone (chord|triad|seventh|diminished|7th)/, 'Steps up into home'], [/^Leading-tone exchange/, 'Swap one note: a close neighbor'],
-  [/^Parallel (major|minor)/, 'Same root, other mood'], [/^Backdoor|^Mixolydian cadence|^Subtonic cadence|^Aeolian/, 'The rock way home: from a step below'],
-  [/^To the dominant/, 'Straight to the tension chord'], [/^Up a 5th/, 'Rises a 5th: a soft, light step'],
-  [/^(Up|Down) a (whole|half) step/, 'One step along'], [/^Tonic substitute/, 'Almost home'], [/^Line cliché/, 'One voice walks inside the chord'],
+/** a move's standard name in a beginner's words: [the term, said when it lands on home, said when it lands elsewhere];
+ *  each pattern anchored to its exact term, and "home" said only of the key's home chord */
+const PLAIN_TERM: [RegExp, string, string][] = [
+  [/^Authentic cadence/, 'Home: the strongest ending', 'A strong pull: the tension resolves'],
+  [/^Deceptive resolution/, 'Surprise: it steps up instead', 'Surprise: it steps up instead'],
+  [/^Deceptive/, 'Surprise: sounds like home, but isn’t', 'Surprise: sounds like home, but isn’t'],
+  [/^(Plagal|Minor plagal) cadence/, 'The “amen” ending: a soft way home', 'The “amen” move: a soft landing'],
+  [/^Plagal motion/, 'The “amen” move: a soft landing', 'The “amen” move: a soft landing'],
+  [/^Secondary dominant/, 'Its own pull chord', 'Its own pull chord'],
+  [/^Tritone substitute/, 'A jazz pull from a half step above', 'A jazz pull from a half step above'],
+  [/^The ii–V|^Predominant to dominant|^Minor ii–V/, 'The run-up to the tension chord', 'The run-up to the tension chord'],
+  [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural step', 'Falls a 5th: a strong, natural step'],
+  [/^Departure/, 'Leaving home', 'Leaving home'],
+  [/^Relative (major|minor)$/, 'Its relative: most notes shared, other mood', 'Its relative: most notes shared, other mood'],
+  [/^Relative step/, 'A close neighbor: two notes shared', 'A close neighbor: two notes shared'],
+  [/^Suspension|^Sus dominant/, 'A held note settles', 'A held note settles'],
+  [/^Leading-tone (chord|triad|seventh|diminished|7th)/, 'Steps up into home', 'Steps up into the next chord'],
+  [/^Leading-tone exchange/, 'Swap one note: a close neighbor', 'Swap one note: a close neighbor'],
+  [/^Parallel (major|minor)/, 'Same root, other mood', 'Same root, other mood'],
+  [/^Backdoor|^Mixolydian cadence|^Subtonic cadence/, 'The rock way home: from a step below', 'Up a whole step, rock style'],
+  [/^Aeolian rise/, 'Up a whole step, rock style', 'Up a whole step, rock style'],
+  [/^To the dominant/, 'Straight to the tension chord', 'Straight to the tension chord'],
+  [/^Up a 5th/, 'Rises a 5th: a soft, light step', 'Rises a 5th: a soft, light step'],
+  [/^(Up|Down) a (whole|half) step/, 'One step along', 'One step along'], [/^Tonic substitute/, 'Almost home', 'Almost home'],
+  [/^Line cliché/, 'One voice walks inside the chord', 'One voice walks inside the chord'],
+  [/^Pachelbel step/, 'A step from Pachelbel’s Canon', 'A step from Pachelbel’s Canon'],
+  [/^Within the predominant/, 'Same job, one more step before the tension chord', 'Same job, one more step before the tension chord'],
+  [/^Rock cadence/, 'The rock way back home', 'The rock way back home'],
+  [/^Natural-minor v/, 'Back home, gently', 'Back home, gently'],
+  [/^Step up/, 'One step up', 'One step up'],
 ];
-const plainTerm = (t: string) => PLAIN_TERM.find(([re]) => re.test(t))?.[1] ?? t;
+const plainTerm = (t: string, home = false) => { const p = PLAIN_TERM.find(([re]) => re.test(t)); return p ? p[home ? 1 : 2] : t; };
 
 // ---------------------------------------------------------------- one move: a row
 interface MoveRow {
@@ -89,6 +116,8 @@ interface MoveRow {
   other: { name: string; root: string; notes: string[]; q: Quality | null; shape: TypedChord['shape'] };
   badge?: string; nums?: string; term: string; why?: string; story?: string;
   held: string[]; moves: VoiceMove[]; home?: boolean; extra?: Node[];
+  /** a move into the chord shown: it lands on home when that chord is the key's home */
+  landsHome?: boolean;
 }
 const otherOf = (c: TypedChord) => {
   const s = c.type?.sym;
@@ -103,7 +132,7 @@ function moveRow(m: MoveRow, lv: Level, ev: PanelEvents) {
     ...(m.badge ? [H('span', { class: 'mbadge' }, m.badge)] : []),
     H('span', { class: 'mtxt' },
       H('span', { class: 'mhead' }, H('b', {}, m.other.name), ...(m.nums ? [H('span', { class: 'nums' }, of(m.nums))] : []),
-        H('span', { class: 'term' }, beginner ? plainTerm(m.term) : of(m.term)),
+        H('span', { class: 'term' }, beginner ? plainTerm(m.term, m.landsHome ?? m.home) : of(m.term)),
         ...(m.home ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : [])),
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
       // shown when the row is picked: the notes' line, the voices, any diagram
@@ -149,7 +178,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     job.append(H('p', { class: 'pkey' }, isHome ? 'Home chord' : beginner ? `In ${ctx.keyName}: ${plainDegree(num)}` : `${num} in ${ctx.keyName}`,
       ...(beginner ? [H('span', { class: 'nums' }, isHome ? `(${num})` : `(${num})`)] : []),
       ...(fn && !beginner ? [' · ', H('span', { class: 'fn' }, fn), info('function')] : [])));
-    if (beginner) job.append(H('p', { class: 'plain' }, isHome ? 'Where the music rests.' : PLAIN_FN[fn] ?? ''));
+    if (beginner) job.append(H('p', { class: 'plain' }, isHome ? 'Where the music rests.' : core === 'v' || core === 'VII' ? 'Leans toward home, without the strong pull of V.' : PLAIN_FN[fn] ?? ''));
     const r = mid ? roleIn(key, core) : undefined;
     if (r?.role && r.line && !isHome) job.append(H('p', { class: 'prole' }, H('b', {}, 'Key role: '), `${r.role} (${r.line})`));
   } else {
@@ -171,8 +200,9 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     for (const i of movesIn(key, yt)) if (same(i, i.quality, c, fq)) {
       const yc = chordOf(y.root + y.q);
       if (!yc || goes.some(g => g.other.name === yc.name)) continue;
-      goes.push({ dir: 'out', other: otherOf(yc), nums: `${num} → ${numeralOf(key, y.root, y.q)}`, term: i.term, why: i.why, story: i.story,
-        ...voiceMoves(c.notes, yc.notes), home: same(y, y.q, tonic, key.kind), rank: i.rank });
+      const to = numeralOf(key, y.root, y.q), at = GOES[key.kind][core]?.indexOf(to) ?? -1;
+      goes.push({ dir: 'out', other: otherOf(yc), nums: `${num} → ${to}`, term: i.term, why: i.why, story: i.story,
+        ...voiceMoves(c.notes, yc.notes), home: same(y, y.q, tonic, key.kind), rank: at >= 0 ? at : 20 + i.rank });
     }
   }
   // (the tritone sub's own resolution, down a half step to a chord outside the key, is for Advanced)
@@ -181,12 +211,14 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     // a cadence that leaves the key (D♭ → G♭ read in C) only at Advanced; onto the tonic's root (V7 → i) at every level
     const leaves = !inKey(key, r.chord.notes) && pcOf(r.chord.root) !== pcOf(key.tonic);
     if (!adv && leaves) continue;
+    if (beginner && !inKey(key, r.chord.notes)) continue;      // G7 → Cm in C: the parallel minor is not for Beginner
     if (goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root) && g.other.name.slice(g.other.root.length) === r.chord.name.slice(r.chord.root.length))) continue;
     // its name where the numerals hold in the key (G7 → C in C: V7 → I); else what holds in any key (C → G in
     // A minor is III → VII: up a 5th, no plagal cadence)
     const to = numeralFor(key, r.chord), named = holdsInKey(r, key.tonic, key.kind === 'm') ? { term: r.term, about: r.about } : asMotion(c, r);
+    const at = GOES[key.kind][core]?.indexOf(to.replace(/7$/, '')) ?? -1;
     goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${to}`, term: named.term, why: named.about,
-      ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind), rank: 50 + goes.length + (leaves ? 100 : 0) });
+      ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind), rank: (at >= 0 && inKey(key, r.chord.notes) ? at : 50 + goes.length) + (leaves ? 100 : 0) });
   }
   // the two classical predominants with an altered note, where the chord is one: the Neapolitan (♭II) and the
   // German sixth (sounds as the dominant 7th on ♭6), both to V (Advanced)
@@ -202,7 +234,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
       why: `Heard as ${c.name}, but its ${c.notes[3]} is spelled ${sharp4}: the augmented 6th ${c.root}–${sharp4} spreads outward by half steps onto the octave ${V.root}, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.`,
       ...voiceMoves(c.notes, V.notes), rank: 40 });
   }
-  goes.sort((a, b) => +!!b.home - +!!a.home || a.rank - b.rank);
+  goes.sort((a, b) => a.rank - b.rank);
   if (goes.length) box.append(section('Where it goes', 'function',
     H('p', { class: 'about' }, beginner ? `The chords ${c.name} likes to move to, the most natural first.` : 'What the ear expects next, the strongest and commonest first.'),
     list(goes.map(g => moveRow(g, lv, ev)), lv, lv === 'beginner' ? 'Intermediate' : 'Advanced')));
@@ -213,7 +245,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   const leads = movesIn(key, bareTriad(c.root, cq)).filter(i => !same(i, i.quality, c, fq)).map(i => {
     const vm = voiceMoves(chordNotes(i.root, i.quality), c.notes), oc = chordOf(i.chord);
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);
-    return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm,
+    return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm, landsHome: isHome,
       extra: dom && tt && cq !== '°' ? [tritoneDiagram(tt)] : [] }] : [];
   }).flat();
   if (leads.length) box.append(section('What leads here', 'into',
