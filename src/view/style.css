@@ -852,3 +852,14 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .level-hint[hidden] { display: none; }
 .lh-close { display: grid; place-items: center; width: 22px; height: 22px; border: 0; background: transparent; color: var(--ink); border-radius: 6px; cursor: pointer; }
 .lh-close:hover { background: rgba(0,0,0,.06); }
+
+/* a move on show: its two chords over the neck, source first, each in its color on the map (the selection
+   near-black, the other chord the moves' blue); the one on the neck filled */
+.ds-what .pair { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; margin-right: 4px; }
+.ds-what .pair .pc { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 12px; border-radius: 8px; cursor: pointer;
+  background: var(--card); border: 2px solid currentColor; }
+.ds-what .pair .pc.sel { color: #111827; }
+.ds-what .pair .pc.other { color: #1d4ed8; }
+.ds-what .pair .pc[aria-pressed="true"].sel { background: #111827; border-color: #111827; color: #fff; }
+.ds-what .pair .pc[aria-pressed="true"].other { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.ds-what .pair .pc-arrow { color: var(--ink); }

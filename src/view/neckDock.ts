@@ -100,6 +100,9 @@ export interface DockInput {
   blues?: boolean;
   /** the learner's level: Beginner sees the key's notes and the chord's shape; Advanced adds inversions and avoid notes */
   level?: 'beginner' | 'intermediate' | 'advanced';
+  /** a move on show: its two chords, source first, each in its color on the map (the selection near-black, the
+   *  other chord blue); the one pressed is on the neck, and a click turns the neck to the other */
+  pair?: { items: { name: string; role: 'sel' | 'other' }[]; on: number; pick(i: number): void };
 }
 
 // the Blues view's scales, as frets above its root: what the text beside the neck offers in place of the modes
@@ -372,15 +375,30 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     b.addEventListener('click', () => { modePick = chordModeIx; view = 'scale'; redraw(); });
     return b;
   };
+  // a move on show: its two chords in the line under the neck, in place of the chord's name; a click turns the
+  // neck from one to the other
+  let pairEl: HTMLElement | null = null;
+  if (o.pair) {
+    const pr = o.pair;
+    const bs = pr.items.map((it, i) => {
+      const b = H('button', { type: 'button', class: `pc ${it.role}`, 'aria-pressed': String(view === 'chord' && pr.on === i),
+        title: `Show ${it.name} on the neck` }, it.name);
+      b.addEventListener('click', () => { view = 'chord'; if (pr.on === i) redraw(); else pr.pick(i); });
+      return b;
+    });
+    const arrow = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, class: 'pc-arrow', 'aria-hidden': 'true' });
+    arrow.append(S('path', { d: 'M2 8h11M9 4l4 4-4 4', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    pairEl = H('span', { class: 'pair', role: 'group', 'aria-label': 'The move’s two chords on the neck' }, bs[0], arrow, bs[1]);
+  }
   const sub = v === 'chord' && beginner
     // Beginner: the chord, its notes, and its place in the key in plain words
-    ? H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name), ` · ${c!.notes.map(pretty).join(' ')}`,
+    ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]), ` · ${c!.notes.map(pretty).join(' ')}`,
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : [` · in ${keyName}`]))
     : v === 'chord'
-    ? H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name),
+    ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]),
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`))
-    : H('p', { class: 'ds-what' }, H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(scaleName)),
+    : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(scaleName)),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   const neck = H('div', { class: 'ds-neck' }, tools, svg,

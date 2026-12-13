@@ -81,6 +81,8 @@ let model!: MapModel, handle: MapHandle;   // set by draw(), which runs before a
 let selected: MapTriangle | null = null;          // the chord clicked on the map
 let selNote: Pt | null = null;                    // or the note clicked on it
 let typed: TypedChord | null = null;              // or the chord typed in the toolbar
+/** a move on show, for the neck: the selection's chord and the other one, which comes first, which is on the neck */
+let neckPair: { sel: TypedChord; other: TypedChord; srcFirst: boolean; on: 'sel' | 'other' } | null = null;
 let chordBoxEl: HTMLElement | null = null;        // the toolbar's Chord box (set below)
 let bluesChord: number | null = null, bluesBarIdx: number | null = null;   // the blues view: I7 / IV7 / V7 picked out, and the bar clicked
 
@@ -246,11 +248,11 @@ function dockChrome() {
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
   T: NAMES[mapRoot(...home)], home: { name: NAMES[home[0]], minor: home[1] === 'm' }, key: { tonic: NAMES[home[0]], kind: home[1] },
-  keyName: keyName(), chord: cardChord, level: settings.level,
+  keyName: keyName(), chord: cardChord, level: settings.level, pair: pairInput(),
 });
 /** an upper triad picked in the panel: the chord it makes, on the map and the neck; let go, the selection's own */
 const upperEv = { chord: (sh: Shape | null) => {
-  lineSlot.replaceChildren(); handle.transition(null);
+  lineSlot.replaceChildren(); handle.transition(null); neckPair = null;
   handle.chord(sh ?? (typed ? typedShape(typed) : null));
   showCard(sh ? readName(sh.name) ?? cardChord : baseChord());
 } };
@@ -264,7 +266,7 @@ const drawBluesNeck = () => {
   renderDock(scaleBox, {
     T: NAMES[mapRoot(home[0], 'm')], home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
-    blues: true, level: settings.level,
+    blues: true, level: settings.level, pair: pairInput(),
   });
 };
 // the key's box, picked under the map or in the chord shapes: both redraw
@@ -689,7 +691,15 @@ const transitionView = (p: Preview): TransitionView => ({
   moves: p.moves.map(v => ({ from: pcOf(v.from), to: pcOf(v.to), frets: v.frets })),
 });
 let shownFor = '';
-let shownPv: BluesPreview | null = null;          // the move shown on the map, to draw again on a redrawn map
+let shownPv: BluesPreview | null = null;
+/** the neck's two buttons for the move on show (source first), in the map's colors */
+function pairInput() {
+  const np = neckPair;
+  if (!np) return undefined;
+  const order: ('sel' | 'other')[] = np.srcFirst ? ['sel', 'other'] : ['other', 'sel'];
+  return { items: order.map(r => ({ name: np[r].name, role: r })), on: order.indexOf(np.on),
+    pick: (i: number) => { np.on = order[i]; showCard(np[np.on]); } };
+}          // the move shown on the map, to draw again on a redrawn map
 let noteChord: Parameters<MapHandle['chord']>[0] = null;   // a note panel's chord, drawn from the note
 /** a move on the map: its other chord, or its transition from the selection */
 function paintMove(p: BluesPreview | null) {
@@ -701,7 +711,10 @@ function showMove(p: BluesPreview | null) {
   shownPv = p;
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
   paintMove(p);
-  showCard(p ? p.name : baseChord());
+  // the neck stays on the selection; the move's two chords, side by side over it, turn it to the other and back
+  const selC = p?.here ? readName(p.here.name) : null, othC = p ? readName(p.name) : null;
+  neckPair = selC && othC ? { sel: selC, other: othC, srcFirst: p!.dir !== 'in', on: 'sel' } : null;
+  showCard(neckPair ? neckPair.sel : p ? p.name : baseChord());
   if (!p || !p.here) { lineSlot.replaceChildren(); return; }
   const other = { name: p.name, root: p.root, quality: p.quality };
   const [src, dst] = p.dir === 'in' ? [other, p.here] : [p.here, other];
@@ -797,7 +810,7 @@ function paintSelection() {
   if (shownPv) paintMove(shownPv);
 }
 function showSelection() {
-  lineSlot.replaceChildren(); shownPv = null; noteChord = null;
+  lineSlot.replaceChildren(); shownPv = null; noteChord = null; neckPair = null;
   const t = selected, tr = t ? triadOf(t) : null;
   // a new chord, note or key starts at the top of the panel; a redraw of the same one keeps its scroll
   const now = `${home.join()}|${typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : ''}`;
