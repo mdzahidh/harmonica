@@ -58,7 +58,8 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   const pick = (i: number) => { o.onPick?.(i); pickBox(i); };
   // the fret numbers under the low string, clear of its dots (radius 12.5, with the box shading 9 below the string);
   // room past fret 15 for a muted string's mark at that end
-  const Y0 = 50, SP = o.sp ?? 15, W = X0 + FW * N + 20, Ht = Y0 + 5 * SP + 30;
+  // (the box names in one line on the wide neck, so the frame starts higher; two lines on the narrow one)
+  const Y0 = narrow ? 50 : 39, SP = o.sp ?? 15, W = X0 + FW * N + 20, Ht = Y0 + 5 * SP + 30;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
   if (shade) svg.append(band(bx, y(5) - 9, y(0) + 9, fw));
@@ -74,10 +75,10 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     all.forEach((b, i) => { if (Math.abs((b.lo + b.hi) / 2 - at) < Math.abs((all[best].lo + all[best].hi) / 2 - at)) best = i; });
     if (!o.none?.[best]) pick(best);
   });
-  // each box's name over the middle of its box, in two lines, "A (4)" over "shape" (never a bare letter, which
-  // would read as a note or a chord), narrow enough to sit over its own frets; where boxes overlap so much that
-  // two names would touch (E major's E and D boxes, a fret apart), they part just enough
-  const PILL = narrow ? 36 : 48, GAP = 3, TOP = 4, PH = 31;
+  // each box's name over the middle of its box, "A (4) shape" in one line (in two on the narrow neck, "A (4)" over
+  // "shape"; never a bare letter, which would read as a note or a chord); where boxes overlap so much that two
+  // names would touch (E major's E and D boxes, a fret apart), they part just enough
+  const PILL = narrow ? 36 : 70, GAP = 3, TOP = 4, PH = narrow ? 31 : 20;
   const mid = all.map(b => { const [x1, x2] = bandX(b, fw); return (x1 + x2) / 2; }), cxs = [...mid];
   const D = PILL + GAP, lo = PILL / 2 + 2, end = W - 2 - PILL / 2, hi = o.all ? end - D : end;
   for (let it = 0; it < 60; it++) {          // touching neighbours part evenly, each pair a half each way
@@ -101,16 +102,22 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
       S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
     const t = S('text', { x: cx, y: top + 13, 'text-anchor': 'middle' });
     t.append(S('tspan', { class: 'l' }, sh), S('tspan', { class: 'n', dx: 2 }, `(${no})`));
-    g.append(t, S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, 'shape'));
+    if (narrow) g.append(t, S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, 'shape'));
+    else { t.append(S('tspan', { class: 'w', dx: 4 }, 'shape')); t.setAttribute('y', String(top + 14)); g.append(t); }
     const go = (e: Event) => { e.stopPropagation(); if (!why) pick(i); };
     g.addEventListener('click', go);
     g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } });
     svg.append(g);
   }
   const pill = (g: SVGElement, cx: number, top: number, l: string, w: string, go: (e: Event) => void) => {
-    g.append(S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }),
-      S('text', { x: cx, y: top + 13, 'text-anchor': 'middle', class: 'l' }, l),
+    g.append(S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
+    if (narrow) g.append(S('text', { x: cx, y: top + 13, 'text-anchor': 'middle', class: 'l' }, l),
       S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, w));
+    else {
+      const t = S('text', { x: cx, y: top + 14, 'text-anchor': 'middle' });
+      t.append(S('tspan', { class: 'l' }, l), S('tspan', { class: 'w', dx: 4 }, w));
+      g.append(t);
+    }
     g.addEventListener('click', go);
     g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } });
     svg.append(g);
