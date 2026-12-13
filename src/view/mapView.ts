@@ -394,6 +394,32 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const mkMv = S('marker', { id: 'arr-mv', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 3.2, markerHeight: 3.2, orient: 'auto' });
   mkMv.append(S('path', { d: 'M0,0 L10,5 L0,10 z', fill: MV }));
   defs.append(mkMv);
+  /** the other chord of a move, in the moves' blue, drawn after (over) the selection: its triangles tinted, its
+   *  edges in the map's code (5ths and major 3rds solid, minor 3rds dotted; Beginner all solid), a tone with no
+   *  lattice neighbor in it on a thin line from the root, and every note of it on the map ringed, a note it adds
+   *  (C → Cadd9: D) as much as one an arrow reaches */
+  function drawOther(q: Pt[]) {
+    const on = (p: Pt) => has.has(id(p));
+    const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1];
+      return on(u) && on(w) && (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
+    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) for (let k = j + 1; k < q.length; k++)
+      if (adj(q[i], q[j]) && adj(q[j], q[k]) && adj(q[i], q[k]))
+        gMoveBase.append(S('polygon', { points: [q[i], q[j], q[k]].map(p => P(p).join(',')).join(' '), fill: MV, 'fill-opacity': 0.14 }));
+    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
+      const [[x1, y1], [x2, y2]] = [P(q[i]), P(q[j])], dot = !beginner && isThird(q[i], q[j]);
+      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: MV, 'stroke-linecap': 'round',
+        ...(dot ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
+    }
+    const alone = (p: Pt) => !q.some(o => o !== p && adj(o, p));
+    for (const p of q.slice(1)) if (on(p) && on(q[0]) && alone(p)) {
+      const [[x1, y1], [x2, y2]] = [P(q[0]), P(p)];
+      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: MV, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
+    }
+    for (const p of q.filter(on)) {
+      const [x, y] = P(p);
+      gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.16 }));
+    }
+  }
   function transition(t: TransitionView | null) {
     gMoveBase.replaceChildren(); gMove.replaceChildren();
     litMove = []; relight(); moveQ = null;
@@ -416,25 +442,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (!other) return;
     moveQ = other;
     litMove = [vkey(other.slice(0, 3)), ...other.map(id)]; relight();   // its triangle (if drawn) and notes come forward
+    // its shape, drawn over the selection (C → C6: the blue over the black): the map's edge code in the moves' blue
+    drawOther(other);
     const cp = other.map(P), tri3 = cp.slice(0, 3), dim = t.shape.length >= 3 && t.shape[2][0] === 2 && t.shape[2][1] === -2;
-    // its shape: a dashed blue triangle (a diminished chord is a line of minor 3rds), a 7th as a dotted step out
-    if (t.free) {
-      // any chord: its lattice edges dashed, its triangles lightly filled
-      const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1]; return Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1); };
-      for (let i = 0; i < other.length; i++) for (let j = i + 1; j < other.length; j++) for (let k = j + 1; k < other.length; k++)
-        if (adj(other[i], other[j]) && adj(other[j], other[k]) && adj(other[i], other[k]))
-          gMoveBase.append(S('polygon', { points: [cp[i], cp[j], cp[k]].map(p => p.join(',')).join(' '), fill: MV, 'fill-opacity': 0.12 }));
-      for (let i = 0; i < other.length; i++) for (let j = i + 1; j < other.length; j++) if (adj(other[i], other[j]))
-        gMoveBase.append(S('line', { x1: cp[i][0], y1: cp[i][1], x2: cp[j][0], y2: cp[j][1], stroke: MV, 'stroke-width': FS * 0.2,
-          'stroke-dasharray': `${FS * 0.5} ${FS * 0.3}`, 'stroke-linecap': 'round' }));
-    } else if (dim) gMoveBase.append(S('polyline', { points: cp.map(p => p.join(',')).join(' '), fill: 'none', stroke: MV, 'stroke-width': FS * 0.2,
-      'stroke-dasharray': `${FS * 0.5} ${FS * 0.3}`, 'stroke-linecap': 'round' }));
-    else {
-      gMoveBase.append(S('polygon', { points: tri3.map(p => p.join(',')).join(' '), fill: MV, 'fill-opacity': 0.12, stroke: MV, 'stroke-width': FS * 0.2,
-        'stroke-dasharray': `${FS * 0.5} ${FS * 0.3}`, 'stroke-linejoin': 'round' }));
-      if (cp[3]) gMoveBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: cp[3][0], y2: cp[3][1], stroke: MV, 'stroke-width': FS * (beginner ? 0.2 : 0.3),
-        'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
-    }
     // its name, where the map's own label would not say it (a 7th or diminished chord)
     if (t.shape.length > 3 || dim || t.free) {
       const n = dim || t.free ? cp.length : 3;
@@ -442,10 +452,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       gMove.append(S('text', { x: lx, y: ly + FS * 1.9, 'font-size': FS * 1.05, 'font-weight': 700, fill: MV, 'text-anchor': 'middle',
         stroke: '#fff', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, t.name));
     }
-    // each voice: from its note in one chord to its note in the other, labeled in frets; held notes ringed
+    // each voice: from its note in one chord to its note in the other, labeled in frets
     const [src, dst] = t.dir === 'in' ? [other, here] : [here, other];
-    const ring = (p: Pt) => { const [x, y] = P(p); gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.12 })); };
-    for (const pc of t.held) for (const p of new Set([at(src, pc), at(dst, pc)])) if (p) ring(p);
     for (const mv of t.moves) {
       const a = at(src, mv.from), b = at(dst, mv.to);
       if (!a || !b) continue;
@@ -455,7 +463,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const cx = (x1 + x2) / 2 + nx * bend, cy = (y1 + y2) / 2 + ny * bend;
       const trim = (x: number, y: number, r: number) => { const l = Math.hypot(cx - x, cy - y); return [x + (cx - x) / l * r, y + (cy - y) / l * r]; };
       const [sx, sy] = trim(x1, y1, nr(a) * 1.2), [ex, ey] = trim(x2, y2, nr(b) * 1.3);
-      ring(a);
       gMove.append(S('path', { d: `M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}`, fill: 'none', stroke: MV, 'stroke-width': FS * 0.16, 'stroke-linecap': 'round', 'marker-end': 'url(#arr-mv)' }));
       // the label a third of the way along, nearer the source: the middle often falls on a badge or a chord's name
       const k = 0.35, mx = (1 - k) ** 2 * x1 + 2 * k * (1 - k) * cx + k * k * x2, my = (1 - k) ** 2 * y1 + 2 * k * (1 - k) * cy + k * k * y2;
@@ -505,19 +512,17 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       return shown(u) && shown(w) && (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
     const third = (u: Pt, w: Pt) => !beginner && isThird(u, w);
     const pick = look === 'pick', ink = pick ? '#111827' : MV, gBase = pick ? gPick : gMoveBase;
-    if (!pick) for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) for (let k = j + 1; k < q.length; k++)
-      if (adj(q[i], q[j]) && adj(q[j], q[k]) && adj(q[i], q[k]))
-        gMoveBase.append(S('polygon', { points: [q[i], q[j], q[k]].map(p => P(p).join(',')).join(' '), fill: MV, 'fill-opacity': 0.14 }));
-    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
+    if (!pick) drawOther(q);     // a move's other end: as a transition draws it
+    else for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
       const [[x1, y1], [x2, y2]] = [P(q[i]), P(q[j])];
       // picked: every edge as the pick's outline (a triangle typed in looks just like one clicked)
       gBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-linecap': 'round',
-        ...(pick ? (!(on(q[i]) && on(q[j])) ? { 'stroke-width': FS * 0.3, 'stroke-dasharray': `${FS * 0.45} ${FS * 0.4}`, 'stroke-opacity': 0.7 }
-          : third(q[i], q[j]) ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) : third(q[i], q[j]) ? { 'stroke-width': FS * 0.3, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.2 }) }));
+        ...(!(on(q[i]) && on(q[j])) ? { 'stroke-width': FS * 0.3, 'stroke-dasharray': `${FS * 0.45} ${FS * 0.4}`, 'stroke-opacity': 0.7 }
+          : third(q[i], q[j]) ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
     }
     // a tone with no lattice neighbor in the chord (a 9th, a 13th) hangs on a thin dashed line from the root
     const alone = (p: Pt) => !q.some(o => o !== p && adj(o, p));
-    for (const p of q.slice(1)) if (shown(p) && on(q[0]) && alone(p)) {
+    if (pick) for (const p of q.slice(1)) if (shown(p) && on(q[0]) && alone(p)) {
       const [[x1, y1], [x2, y2]] = [P(q[0]), P(p)];
       gBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
     }
@@ -528,9 +533,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       gPick.append(S('circle', { cx: x, cy: y, r: NR, fill: '#fff', 'fill-opacity': 0.9, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.3} ${FS * 0.25}` }),
         S('text', { x, y: y + FS * 0.2, 'font-size': FS * 0.6, 'font-weight': 600, fill: ink, 'text-anchor': 'middle' }, spell(p[0], p[1])));
     }
-    for (const p of q.filter(on)) if (!pick || alone(p)) {
+    if (pick) for (const p of q.filter(on)) if (alone(p)) {
       const [x, y] = P(p);
-      (pick ? gPick : gMove).append(S('circle', { cx: x, cy: y, r: nr(p) * (pick ? 1.12 : 1.16), fill: 'none', stroke: ink, 'stroke-width': pick ? FS * 0.3 : NR * 0.12 }));
+      gPick.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: ink, 'stroke-width': FS * 0.3 }));
     }
     // its half-step moves: on each note that can move, a dark badge with an arrow, up to its upper right and down
     // to its lower right (as P, R and L sit on a picked triangle's edges); a click goes to the chord it makes
