@@ -28,13 +28,27 @@ Not in the app yet; to review with Zahid before adding (2026-12-12):
 - **Cadential 6/4:** I in second inversion over the bass's 5, resolving to V. Needs inversions, which the app does
   not model yet.
 
-## Next milestone: the level beyond the chord panel
+## Done: the level across the app (2026-12-13)
 
-Decided with Zahid on 2026-12-12: the switch is global, but so far only the chord panel follows it. Next:
+Decided with Zahid on 2026-12-12 (function coloring as Beginner's default: his OK; faded repeats as ghosts: OK; order
+map, neck, note panel, Blues). A level hides controls; it never changes what the others are set to.
 
-- **Map:** what Beginner hides or simplifies (P/R/L badges and their letters, half-step badges, VL/TD layers,
-  faded repeats' arrows, the legend's terms).
-- **Neck dock:** Beginner without modes, interval rows or upper triads; Advanced with the chord scale and avoid notes.
-- **Note panel** and the **Blues** view's panels: the same three levels.
-- **Help cards and tips:** pick tips by level.
-- **Knowledge base:** not yet (Zahid: "not the documentation yet").
+- **Map:** color by function (a fourth Color option, Beginner's default). Beginner: no VL/TD, faded repeats as blank
+  ghosts, one name per note, no fret counts on a move's arrows, no half-step badges, a shorter legend, how-to tips and
+  first articles only, the key's chords offered in the Chord box. Advanced: rare half-step badges, a note's pure
+  ratio and cents on hover, the move's VL in its card.
+- **Neck:** Beginner: the key's notes, names only, the chord's shape and fingers. Advanced: inversions named, avoid
+  notes ringed (Key view only).
+- **Note panel:** the home key first. Beginner: "the 4th note of A minor" and the key's chords that hold it.
+  Advanced: its pure pitch where the notes do not already give it.
+- **Blues:** Beginner: the minor pentatonic, three moves each way, ✓ / X, the top bends. Advanced: harmonic numbers,
+  substitutes.
+- A first visit's hint by the switch: "New to theory? Try Beginner."
+
+## Later: levels, still to do
+
+- **Neck, Beginner:** the plan said one box (the one nearest the nut); the five box buttons stay for now, so a
+  beginner can still move along the neck. Review with Zahid.
+- **Neck, Advanced:** modes of melodic and harmonic minor; voicing names (drop 2, drop 3).
+- **Knowledge base:** by level, when Zahid wants it.
+- Check every level in Safari.

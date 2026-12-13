@@ -287,6 +287,19 @@ for (const lv of LEVELS) {
   b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); });
   levelSeg.append(b);
 }
+// a first visit: one line by the switch, until a level is picked or the line is closed
+const HINT = 'harmonica-level-hint';
+const closeIcon = () => { const g = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
+  g.append(S('path', { d: 'M4 4 L12 12 M12 4 L4 12', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' })); return g; };
+const levelHint = H('div', { class: 'level-hint', role: 'note' }, H('span', {}, 'New to theory? Try ', H('b', {}, 'Beginner'), '.'));
+{
+  const x = H('button', { type: 'button', class: 'lh-close', 'aria-label': 'Close the hint', title: 'Close' }, closeIcon());
+  x.addEventListener('click', () => dropHint());
+  levelHint.append(x);
+  try { if (localStorage.getItem(HINT)) levelHint.hidden = true; } catch { /* no storage */ }
+}
+function dropHint() { levelHint.hidden = true; try { localStorage.setItem(HINT, '1'); } catch { /* no storage */ } }
+levelSeg.addEventListener('click', dropHint);
 function syncLevel() {
   levelSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === settings.level)));
   setGuideLevel(settings.level);
@@ -297,7 +310,7 @@ syncLevel();
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
-    H('div', { class: 'hd-tools' }, levelSeg, kbButton())),
+    H('div', { class: 'hd-tools' }, H('div', { class: 'level-wrap' }, levelSeg, levelHint), kbButton())),
   stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
