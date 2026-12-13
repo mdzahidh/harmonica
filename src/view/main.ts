@@ -952,10 +952,12 @@ const item = (sw: Node | null, ...text: (Node | string)[]) => H('span', { class:
 
 // the three edge directions as drawn: → solid, ↗ solid at the lattice's 70°, ↘ dotted. Along the arrow
 // each goes up (×3/2, ×5/4, ×6/5 after an octave); right to left gives the inversion (P4, m6, M6).
+// The solid ones are generators: the upper note is harmonic 3 or 5 of the lower. The dotted one is not:
+// 6/5 = (3/2)/(5/4), the two notes are harmonics 5 and 6 of a root a major 3rd below (the book's "cousins").
 const EDGES: [number, number, number, number, boolean, string][] = [
-  [2, 8, 26, 8, false, 'perfect 5th'],
-  [10.5, 15, 17.5, 1, false, 'major 3rd'],
-  [10.5, 1, 17.5, 15, true, 'minor 3rd'],
+  [2, 8, 26, 8, false, 'perfect 5th · harmonic 3'],
+  [10.5, 15, 17.5, 1, false, 'major 3rd · harmonic 5'],
+  [10.5, 1, 17.5, 15, true, 'minor 3rd · not a harmonic'],
 ];
 /** an edge swatch with its arrowhead: the arrow points to the note the interval above */
 function edgeSwatch([x1, y1, x2, y2, dot]: typeof EDGES[number]) {

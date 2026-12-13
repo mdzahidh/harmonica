@@ -9,11 +9,13 @@ see: intervals, harmonics, tuning, vl, td, color
 
 Read left to right, every edge goes up in pitch:
 
-| Edge | Interval | Ratio | Example |
-|---|---|---|---|
-| one step right | perfect 5th | 3/2 | C → G |
-| one step up the slant ↗ | major 3rd | 5/4 | C → E |
-| the dotted slant down ↘ | minor 3rd | 6/5 | C → E♭ |
+| Edge | Interval | Ratio | Example | Harmonic link |
+|---|---|---|---|---|
+| one step right | perfect 5th | 3/2 | C → G | G is harmonic 3 of C |
+| one step up the slant ↗ | major 3rd | 5/4 | C → E | E is harmonic 5 of C |
+| the dotted slant down ↘ | minor 3rd | 6/5 | C → E♭ | none direct |
+
+The solid edges are the map's two generators: parent to child, the upper note a [[harmonics|harmonic]] of the lower. The dotted edge is not a step of its own. It is a 5th up and a major 3rd back (6/5 = 3/2 ÷ 5/4), and neither note is a harmonic of the other: C and E♭ are harmonics 5 and 6 of A♭, a major 3rd below C. Cousins, not parent and child, so the map draws the link dotted.
 
 Read right to left, each edge gives its [[inversion|inversion]]: a perfect 4th, a minor 6th, a major 6th. Every note on the map is 3ᵃ·5ᵇ times home, so a step right multiplies by 3 and a step up the slant by 5: the 3rd and 5th [[harmonics|harmonics]]. The angle between the two axes is set so that every edge is drawn at its true tonal distance: close on the page means close to the ear.
 
