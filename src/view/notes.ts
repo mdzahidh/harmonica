@@ -68,7 +68,7 @@ const OFF: Record<'' | 'm', Record<number, string>> = {
     3: '♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).',
     6: '♯4 (or ♭5): the Lydian 4th, and the leading tone of V, the 3rd of V7/V; as ♭5, the blues’ passing note.',
     8: '♭6 (or ♯5): borrowed from the parallel minor (iv, ♭VI); as ♯5 it leads up to 6, the 3rd of V7/vi.',
-    10: '♭7: the Mixolydian 7th and the blues’ ♭7; the root of the backdoor ♭VII, and the 7th of I7 (V7/IV).',
+    10: '♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, the Mixolydian cadence), and the 7th of I7 (V7/IV).',
   },
   m: {
     1: '♭2: the Neapolitan’s root (♭II) and the Phrygian color.',

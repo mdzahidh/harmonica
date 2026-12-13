@@ -1,6 +1,6 @@
 // The panel for a clicked note: the chords built on it in any key (common to advanced, each with its shape on
 // the lattice), then what it is in the home key. A row's click draws its chord on the map from the note.
-import { xy, type Pt } from '../core/cd';
+import { mod, xy, type Pt } from '../core/cd';
 import { CHORD_TYPES, chordOn, noteInKey, type ChordType } from './notes';
 import { H, S, warnIcon } from './svg';
 import { pcOf, pretty } from './theory';
@@ -53,7 +53,7 @@ const group = (title: string, note: string, ...body: Node[]) =>
   H('div', { class: 'pgroup' }, H('h2', { class: 'gtitle' }, title), ...(note ? [H('p', { class: 'gnote' }, note)] : []), ...body);
 
 /** a degree as a Beginner reads it: "the 4th note", "the ♭6th note" (the map's degree, 1 … 7 with any accidental) */
-const nth = (d: string) => { const m = d.match(/(\d)$/); if (!m) return d; const k = +m[1]; return `${d.slice(0, -1)}${k}${k === 1 ? 'st' : k === 2 ? 'nd' : k === 3 ? 'rd' : 'th'}`; };
+const nth = (d0: string) => { const d = d0.replace(/\u0302/g, ''), m = d.match(/(\d)$/); if (!m) return d; const k = +m[1]; return `${d.slice(0, -1)}${k}${k === 1 ? 'st' : k === 2 ? 'nd' : k === 3 ? 'rd' : 'th'}`; };
 
 /** the note panel, by level (as the chord panel): the home key first, then the chords built on the note.
  *  Beginner: its place in the key and the key's chords that hold it; Intermediate adds its role, the key's chords on
@@ -62,9 +62,12 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   level: 'beginner' | 'intermediate' | 'advanced' = 'intermediate', pure?: string[]) {
   box.replaceChildren();
   const n = pretty(note), k = noteInKey(key, note), pc = pcOf(note), beginner = level === 'beginner', adv = level === 'advanced';
+  // a minor key's raised 7th (G♯ in A minor) is off the natural-minor scale, yet the key's V and V7 hold it
+  const raised = key.kind === 'm' && mod(pc - pcOf(key.tonic), 12) === 11 && /7/.test(mapDegree);   // spelled as a 7th, not A♭
   box.append(
     H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt && !beginner ? `note · also ${pretty(alt)}` : 'note'))),
-    H('p', { class: 'pkey' }, ...(k.onScale ? [beginner ? `The ${nth(mapDegree)} note of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
+    H('p', { class: 'pkey' }, ...(raised ? [beginner ? `The raised 7th of ${keyName}` : `The raised 7th of ${keyName} · degree ${mapDegree}`]
+      : k.onScale ? [beginner ? `The ${nth(mapDegree)} note of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
       : [H('span', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));
 
   // ---- the home key
@@ -75,7 +78,8 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
     return H('li', {}, shows(b, { name: pretty(name), root: pcOf(root), shape: chordOn(root, t).shape }, ev));
   };
   const keyBody: Node[] = [];
-  if (!k.onScale) keyBody.push(H('div', { class: 'outside' }, H('p', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`),
+  if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not in the plain minor scale: raised a half step, it is the leading tone, used in the key’s V and V7.' : k.off ?? ''));
+  else if (!k.onScale) keyBody.push(H('div', { class: 'outside' },
     H('p', {}, beginner ? 'It is not one of the key’s seven notes.' : k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
   else if (k.role && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, 'Key role: '), k.role));
   if (k.inChords.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
