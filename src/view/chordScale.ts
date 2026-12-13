@@ -65,7 +65,7 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
   const dominant = toneFrets.includes(4) && toneFrets.includes(10);
   const sus = !toneFrets.includes(3) && !toneFrets.includes(4) && (toneFrets.includes(5) || toneFrets.includes(2));
   const labelOf = (n: string) => c.formula[c.notes.findIndex(x => pcOf(x) === pcOf(n))];
-  const notes: ScaleNote[] = [...byLetter.entries()].sort((a, b) => a[0] - b[0]).map(([s, n]) => {
+  const build = (byLetter: Map<number, string>): ScaleNote[] => [...byLetter.entries()].sort((a, b) => a[0] - b[0]).map(([s, n]) => {
     const f = frets(root, n), tone = tonePcs.has(pcOf(n));
     const out: ScaleNote = { name: n, steps: s, frets: f, label: tone ? labelOf(n) : tensionName(s, f), tone };
     if (tone) return out;
@@ -74,14 +74,71 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
     else if (below && (!dominant || f === 5)) out.avoid = `a half step above the ${labelOf(below) === '1' ? 'root' : labelOf(below)}`;
     return out;
   });
-  const set = notes.map(n => n.frets).sort((a, b) => a - b).join();
-  const mode = notes.length === 7 ? MODES[set] : undefined;
+  const modeOf = (ns: ScaleNote[]) => ns.length === 7 ? MODES[ns.map(n => n.frets).sort((a, b) => a - b).join()] : undefined;
   const keyName = `${pretty(key.tonic)} ${key.kind ? 'minor' : 'major'}`;
-  const how = changed.length
+  let notes = build(byLetter), mode = modeOf(notes);
+  let how = changed.length
     ? `the ${keyName} scale with the chord’s ${changed.map(pretty).join(' and ')}`
     : pcOf(root) === pcOf(key.tonic) ? `the ${keyName} scale` : `the ${keyName} scale from ${pretty(root)}`;
+  // the key's notes with the chord's in their place hold only where they make a scale players use over this kind of
+  // chord (A♭ in C: A♭ B C D E♭ F G, "Lydian ♯2", is no one's; G♯m in C: G♯ A B C D♯ E F, no scale at all)
+  if (changed.length && !suits(mode, toneFrets, changed.length)) mode = undefined;
+  // a chord borrowed from the parallel key takes that key's scale (A♭ in C: C minor's, A♭ Lydian; E♭, ♭III, E♭
+  // Ionian; B♭, ♭VII, B♭ Mixolydian: modal mixture borrows from the parallel minor into a major key, while a minor
+  // key's raised 6th and 7th are its own, so E7 in A minor stays its V7); a chord nearer the parallel key than the
+  // key, where the key makes no scale
+  if (changed.length) {
+    const par: Key = { tonic: key.tonic, kind: key.kind ? '' : 'm' }, pl = new Map<number, string>();
+    for (const n of keyScale(par)) pl.set(steps(root, n), n);
+    const pch = c.notes.filter(n => pcOf(pl.get(steps(root, n))!) !== pcOf(n));
+    for (const n of c.notes) pl.set(steps(root, n), n);
+    const pn = build(pl), pm = modeOf(pn), parName = `${pretty(par.tonic)} ${par.kind ? 'minor' : 'major'}`;
+    if (pm && suits(pm, toneFrets, pch.length) && ((!pch.length && !key.kind) || (!mode && pch.length < changed.length))) {
+      notes = pn; mode = pm;
+      how = pch.length ? `the ${parName} scale with the chord’s ${pch.map(pretty).join(' and ')} (borrowed from the parallel key)`
+        : `the ${parName} scale from ${pretty(root)} (borrowed from the parallel key)`;
+    }
+  }
+  // far from both, the key gives no context: the chord takes the scale players reach for over its kind of chord,
+  // if that scale holds all its notes, and the line says so
+  if (!mode && changed.length) {
+    const d = DEFAULT_SCALE.find(([test]) => test(toneFrets));
+    if (d && toneFrets.every(f => d[1].includes(f))) {
+      const own = new Map<number, string>(d[1].map((f, s) => [s, spellUp(root, s, f)] as [number, string]));
+      for (const n of c.notes) own.set(steps(root, n), n);
+      notes = build(own); mode = modeOf(notes);
+      how = `the usual one over a ${d[2]} (no scale of ${keyName} fits it)`;
+    }
+  }
   return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how, notes, outside: changed.length > 0 };
 }
+
+// the scales players use over a chord, and which kind each suits: the modes of major, harmonic minor's for a
+// dominant (Phrygian dominant), melodic minor's (Mixolydian ♭13, Lydian dominant and the altered scale for a
+// dominant, Locrian ♮2 for a half-diminished chord), and harmonic minor's 7th mode for a diminished 7th
+const PLAIN_MODES = new Set(['Ionian (major)', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Aeolian (natural minor)', 'Locrian',
+  'harmonic minor', 'melodic minor', 'Locrian ♮2', 'altered 𝄫7']);
+const DOMINANT_MODES = new Set(['Phrygian dominant', 'Mixolydian ♭13', 'Lydian dominant', 'altered']);
+function suits(mode: string | undefined, tones: number[], changed: number) {
+  if (!mode) return false;
+  if (PLAIN_MODES.has(mode)) return true;
+  if (!DOMINANT_MODES.has(mode) || !tones.includes(4)) return false;
+  // a dominant 7th takes any; a plain major triad only the dominant of a minor key (E in A minor: Phrygian
+  // dominant, its 3rd the one note raised), not a far one (F♯ in C)
+  return tones.includes(10) || (mode === 'Phrygian dominant' && changed <= 1);
+}
+
+// the scale players reach for over a chord with no context, by its kind (the common chord-scale defaults):
+// [its kind, by the chord's frets above the root; the scale's frets; the chord named for the line]
+const has = (fs: number[], ...want: number[]) => want.every(w => fs.includes(w));
+const DEFAULT_SCALE: [(fs: number[]) => boolean, number[], string][] = [
+  [fs => has(fs, 3, 6, 10), [0, 1, 3, 5, 6, 8, 10], 'half-diminished chord'],
+  [fs => has(fs, 3, 11), [0, 2, 3, 5, 7, 9, 11], 'minor-major 7th chord'],
+  [fs => has(fs, 4, 10), [0, 2, 4, 5, 7, 9, 10], 'dominant 7th chord'],
+  [fs => has(fs, 3, 7), [0, 2, 3, 5, 7, 9, 10], 'minor chord'],
+  [fs => has(fs, 4, 7), [0, 2, 4, 5, 7, 9, 11], 'major chord'],
+  [fs => has(fs, 5, 7) || has(fs, 2, 7), [0, 2, 4, 5, 7, 9, 10], 'sus chord'],
+];
 
 export interface OverTriad {
   name: string;           // the triad: "Am"

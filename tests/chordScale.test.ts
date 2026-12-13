@@ -28,6 +28,18 @@ describe('the chord scale', () => {
     expect(scaleOf('A7', K('C')).name).toBe('A Mixolydian ♭13');     // V7/ii: 9 and ♭13 from the key
     expect(scaleOf('C7', K('C')).name).toBe('C Mixolydian');         // V7/IV
   });
+  it('a chord borrowed from the parallel minor takes its scale', () => {
+    expect(scaleOf('A♭', K('C')).name).toBe('A♭ Lydian');             // ♭VI, not "Lydian ♯2"
+    expect(scaleOf('E♭', K('C')).name).toBe('E♭ Ionian (major)');     // ♭III
+    expect(scaleOf('B♭', K('C')).name).toBe('B♭ Mixolydian');         // ♭VII
+    expect(scaleOf('Fm', K('C')).how).toBe('the C minor scale from F (borrowed from the parallel key)');
+  });
+  it('far from the key: the usual scale for the chord, said so', () => {
+    const g = scaleOf('G♯m', K('C'));
+    expect([g.name, g.how]).toEqual(['G♯ Dorian', 'the usual one over a minor chord (no scale of C major fits it)']);
+    expect(scaleOf('F♯', K('C')).name).toBe('F♯ Ionian (major)');     // no Phrygian dominant over a far triad
+    expect(scaleOf('G♯m7b5', K('C')).name).toBe('G♯ Locrian');        // no altered scale over a half-diminished chord
+  });
 });
 
 describe('avoid notes: a half step above a chord tone', () => {

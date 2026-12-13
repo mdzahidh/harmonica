@@ -76,7 +76,7 @@ export function degree(root: string, n: string, tension = false) {
 /** the triads' string sets by index (0: the three low strings), named from the low E, 6, as players count them */
 const SETS = ['6–4', '5–3', '4–2', '3–1'];
 /** a close triad by its bass: the root, the 3rd or the 5th lowest */
-const INV = ['root position', '1st inversion', '2nd inversion'];
+const INV = ['root position', '1st inversion', '2nd inversion'], INV_TAG = ['R', '1st', '2nd'];
 
 // ---------------------------------------------------------------- small controls
 function seg<T extends string>(label: string, opts: readonly (readonly [T, string, string?])[], now: T, pick: (v: T) => void) {
@@ -194,7 +194,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const all = boxes(pcOf(home.name), home.minor), bx = all[boxIndex()];
   const one = v === 'chord' ? c!.root : modeRoot;
   const onePc = pcOf(one), homePc = pcOf(home.name);
-  const nameOf = (pc: number) => pretty((v === 'chord' ? c!.notes.find(n => pcOf(n) === pc) ?? sc!.notes.find(n => pcOf(n.name) === pc)?.name : undefined)
+  // a chord tone as the chord spells it; any other note of the key as the key does (F, not G♯ Dorian's E♯); the rest
+  // as the chord's scale does
+  const keyNote = (pc: number) => (bl ? undefined : names.find(n => pcOf(n) === pc));
+  const nameOf = (pc: number) => pretty((v === 'chord' ? c!.notes.find(n => pcOf(n) === pc) ?? keyNote(pc) ?? sc!.notes.find(n => pcOf(n.name) === pc)?.name : undefined)
     ?? (bl ? spell(pc) : names.find(n => pcOf(n) === pc) ?? spell(pc)));
   const ivOf = (pc: number) => {
     if (v === 'scale') return degree(one, nameOf(pc));
@@ -234,6 +237,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const bold = new Map<string, number>();       // "string,fret" → pitch class
   const tri = new Set<string>();                // of those, the triads' notes not in the shape
   const under: SVGElement[] = [];               // drawn under the dots: triads' links, barres
+  const invTags: SVGElement[] = [];             // over them (Advanced): each triad's inversion
+  let avoidSeen = false;                        // an avoid note ringed (Advanced): the key under the neck says what it is
   const muted: number[] = [];
   const fingerAt = new Map<string, number>();     // "string,fret" → the finger on it (the overlay), once per barre
   let caption: Node[] = [];
@@ -279,11 +284,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         });
         const ln = S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' });
         ln.append(S('title', {}, INV[tr.inv])); under.push(ln);
+        // Advanced: its inversion tagged beside it on the neck (R, 1st, 2nd: the bass, on its lowest string, decides)
+        if (advanced) {
+          const tx = x(Math.max(...tr.frets)) + 22, ty = y(tr.set + 1) + 4;    // in the gap before the next fret's dot
+          invTags.push(S('text', { x: tx, y: ty, class: 'inv-tag', 'text-anchor': 'middle' }, INV_TAG[tr.inv]));
+          invTags[invTags.length - 1].append(S('title', {}, `${INV[tr.inv]}: ${tr.frets.map((f, i) => pretty(nameOf(pcAt(tr.set + i, f)))).join(' ')} from the bass`));
+        }
         drawn.push(tr);
       }
-      // Advanced: which inversion each is, along the neck (the bass, on the lowest string, names it)
-      if (advanced && drawn.length) caption.push(H('p', { class: 'cc-shape inv' }, H('b', {}, 'Inversions'), ' along the neck: ',
-        drawn.sort((a, b) => Math.min(...a.frets) - Math.min(...b.frets) || a.set - b.set).map(tr => `${INV[tr.inv]} (frets ${tr.frets.join('-')})`).join(' · ')));
       if (own.length > 1) caption.push(H('div', { class: 'alts' }, H('span', { class: 'cc-note' }, 'Triad:'),
         seg('Triad', own.map((q, i) => [String(i), q.name] as const), String(triadPick), q => { triadPick = +q; redraw(); })));
     } else caption.push(H('p', { class: 'cc-shape' }, `${c!.name} holds no triad.`));
@@ -296,10 +304,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (bold.has(`${s},${f}`) || !backPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
     // Advanced: the chord scale's avoid notes ringed red (a half step over a chord tone, they clash if held); not in
     // the blues, where the 4 over I7 is a staple
-    const av = advanced && v === 'chord' && !bl ? sc?.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
+    // (only for a chord of the key, whose scale is one of the key's modes: an outside chord has no context to clash
+    // with; and only where the chord is shown, its box, as its shape)
+    const av = advanced && v === 'chord' && !bl && sc && !sc.outside && (allOn || inside(f)) ? sc.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
     const cls = (pc === homePc ? ' home' : '') + (av ? ' avoid' : '');
     const dot = S('circle', { cx: x(f), cy: y(s), r: 7, class: 'sc-dot dim' + cls });
-    if (av) dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`));
+    if (av) { dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`)); avoidSeen = true; }
     svg.append(dot,
       S('text', { x: x(f), y: y(s) + 3, class: 'sc-lab dim' + cls, 'text-anchor': 'middle' }, label(pc)));
   }
@@ -331,6 +341,17 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     }
     svg.append(g);
   }
+  svg.append(...invTags);
+  // the key to what Advanced marks on the neck, only what is drawn
+  const neckKey = () => {
+    if (!avoidSeen && !invTags.length) return null;
+    const sw = (...k: SVGElement[]) => { const g = S('svg', { viewBox: '0 0 22 18', width: 22, height: 18, 'aria-hidden': 'true' }); g.append(...k); return g; };
+    return H('p', { class: 'neck-key' },
+      ...(avoidSeen ? [H('span', {}, sw(S('circle', { cx: 11, cy: 9, r: 7, class: 'sc-dot dim avoid' })),
+        `Avoid note: a half step above a chord tone, it clashes if held over ${c!.name}`)] : []),
+      ...(invTags.length ? [H('span', {}, sw(S('text', { x: 11, y: 13.5, class: 'inv-tag', 'text-anchor': 'middle' }, 'R')),
+        'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []));
+  };
 
   // ---- the controls: one row over the neck, the same in every state (what does not apply is dimmed): the shape;
   // the triads with their strings, the low strings first, as players look for them; the fingers on the shape
@@ -402,7 +423,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   const neck = H('div', { class: 'ds-neck' }, tools, svg,
-    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : [])));
+    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []), ...(neckKey() ? [neckKey()!] : [])));
 
   el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck));
 }
