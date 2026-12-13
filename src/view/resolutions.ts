@@ -152,7 +152,10 @@ export function asMotion(c: TypedChord, r: Resolution): { term: string; about: s
     if (iv === 1 || iv === 2) return { term: 'Deceptive resolution', about: `It points at the chord a 5th below, but the bass steps up to ${t} instead.` };
   }
   // what holds in any key: a suspension settling, a leading-tone chord into the chord a half step up, a neighbor
-  if (iv === 0 || fam === 'dim' || fam === 'dim7' || (fam === 'hdim' && iv === 1)) return { term: r.term, about: r.about };
+  // a ii° or iiø7 falling a 5th onto a dominant points at the minor chord a 5th below that (B° → E in C: ii°–V of Am)
+  if ((fam === 'dim' || fam === 'hdim') && iv === 5) return { term: 'Minor ii–V, applied',
+    about: `${c.name} and ${t} make the ii–V of ${spellUp(r.chord.root, 3, 5)} minor: ${t} points on at ${spellUp(r.chord.root, 3, 5)}m.` };
+  if (iv === 0 || ((fam === 'dim' || fam === 'dim7' || fam === 'hdim') && iv === 1)) return { term: r.term, about: r.about };
   const [term, about] = MOTION[iv] ?? [r.term, r.about];
   return { term, about };
 }
@@ -165,6 +168,7 @@ export interface Chromatic { chord: TypedChord; term: string; about: string; lev
 /** [letter steps, half steps, the target is minor, term, about, level]; from a major triad, then a minor one */
 type CRule = [number, number, boolean, string, string, 'intermediate' | 'advanced'];
 const MEDIANT_ABOUT = 'Same quality, the root a 3rd away, one note kept: a bright, cinematic shift that leaves the key behind.';
+const MEDIANT_ABOUT_M = 'Same quality, the root a 3rd away, one note kept: a dark, shadowy shift that leaves the key behind.';
 const CHROMATIC: Record<'' | 'm', CRule[]> = {
   '': [
     [2, 4, false, 'Chromatic mediant (major 3rd up)', MEDIANT_ABOUT, 'intermediate'],
@@ -175,10 +179,10 @@ const CHROMATIC: Record<'' | 'm', CRule[]> = {
     [5, 8, true, 'Hexatonic pole', 'No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches. An eerie, uncanny sound in film scores.', 'advanced'],
   ],
   m: [
-    [2, 4, true, 'Chromatic mediant (major 3rd up)', MEDIANT_ABOUT, 'intermediate'],
-    [5, 8, true, 'Chromatic mediant (major 3rd down)', MEDIANT_ABOUT, 'intermediate'],
-    [2, 3, true, 'Chromatic mediant (minor 3rd up)', MEDIANT_ABOUT, 'intermediate'],
-    [5, 9, true, 'Chromatic mediant (minor 3rd down)', MEDIANT_ABOUT, 'intermediate'],
+    [2, 4, true, 'Chromatic mediant (major 3rd up)', MEDIANT_ABOUT_M, 'intermediate'],
+    [5, 8, true, 'Chromatic mediant (major 3rd down)', MEDIANT_ABOUT_M, 'intermediate'],
+    [2, 3, true, 'Chromatic mediant (minor 3rd up)', MEDIANT_ABOUT_M, 'intermediate'],
+    [5, 9, true, 'Chromatic mediant (minor 3rd down)', MEDIANT_ABOUT_M, 'intermediate'],
     [0, -1, false, 'Slide', 'The 3rd is kept; root and 5th both slide down a half step, and minor turns major.', 'advanced'],
     [2, 4, false, 'Hexatonic pole', 'No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches.', 'advanced'],
   ],

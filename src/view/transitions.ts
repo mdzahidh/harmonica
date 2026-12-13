@@ -34,7 +34,9 @@ export const chordName = (root: string, q: Quality) => root + q;
 export function numeralOf(key: Key, root: string, q: Quality) {
   const deg = mod(LETTERS.indexOf(root[0]) - LETTERS.indexOf(key.tonic[0]), 7);
   let acc = mod(pcOf(root) - pcOf(key.tonic) - SCALE[key.kind][deg] + 6, 12) - 6;
-  if (key.kind && deg === 6 && acc === 1 && (q === '°' || q === '°7')) acc = 0;   // minor's leading-tone chord
+  // minor's 7th degree: VII on the natural 7th (G in A minor), vii° on the raised one (G♯°); a diminished chord on
+  // the natural 7th (G°) is then ♭vii°, so the two do not share a numeral
+  if (key.kind && deg === 6 && (q === '°' || q === '°7')) acc -= 1;
   const r = q === 'm' || q === 'm7' || q === '°' || q === '°7' ? ROMAN[deg].toLowerCase() : ROMAN[deg];
   return (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)) + r + (q === 'm' ? '' : q === 'm7' ? '7' : q);
 }
@@ -75,8 +77,7 @@ export const roleIn = (key: Key, numeral: string) => ROLE[`${key.kind}:${strip7(
 
 // ---------------------------------------------------------------- moves out: P, R, L
 const OUT: Record<MoveKey, [string, string]> = {   // [from a major chord, from a minor chord]: standard teaching
-  P: ['Same root, the 3rd drops a half step: major turns minor. Taking a chord from the parallel key like this is modal mixture.',
-    'Same root, the 3rd rises a half step: minor turns major. Ending a minor piece on the major chord is a Picardy third.'],
+  P: ['Same root, the 3rd drops a half step: major turns minor.', 'Same root, the 3rd rises a half step: minor turns major.'],
   R: ['Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.',
     'Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.'],
   L: ['Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.',
@@ -93,7 +94,16 @@ export function movesOut(key: Key, t: Triad): Out[] {
     const to = numeralOf(key, m.target.names[0], qualityOf(m.target));
     const back = moves(m.target).find(b => b.key === m.key)!;
     const f = noteMove(key, 'out', from, to)?.line, b = noteMove(key, 'out', to, from)?.line;
-    return { move: m, from, to, about: OUT[m.key][t.kind ? 1 : 0],
+    // P: what the new chord is to the key: its own again (E → Em in C), the parallel key's (modal mixture), or home
+    // turned major at the end of a minor piece (the Picardy third)
+    let about = OUT[m.key][t.kind ? 1 : 0];
+    if (m.key === 'P') {
+      const par = { tonic: key.tonic, kind: key.kind ? '' as const : 'm' as const };
+      about += inKey(key, m.target.names) ? ' Here it lands back in the key.'
+        : key.kind && !m.target.kind && pcOf(m.target.names[0]) === pcOf(key.tonic) ? ' Ending a minor piece on the major chord is a Picardy third.'
+        : inKey(par, m.target.names) ? ' Taking a chord from the parallel key like this is modal mixture.' : '';
+    }
+    return { move: m, from, to, about,
       story: f ?? lineFor(key, m, t, from, to), backName: back.name, backStory: b ?? lineFor(key, back, m.target, to, from),
       storyNoted: !!f, backNoted: !!b };
   });
@@ -141,7 +151,7 @@ const BORROWED: Record<string, Record<number, Reading>> = {   // [key kind][semi
     5.5: { head: 'Minor iv', why: 'From the parallel minor (modal mixture): iv → I is the minor plagal cadence, its ♭6 sinking to 5.' },
     7.5: { head: 'Mixolydian v', why: 'The dominant without its leading tone, from the parallel minor or Mixolydian: a soft, modal pull home.' },
     8: { head: 'Borrowed ♭VI', why: 'From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.' },
-    10: { head: 'Backdoor ♭VII', why: 'From the parallel minor or Mixolydian: ♭VII → I, the backdoor cadence, ♭7 rising a whole step to 1.' },
+    10: { head: 'Borrowed ♭VII', why: 'From the parallel minor or Mixolydian: ♭VII → I is the Mixolydian cadence, ♭7 rising a whole step to 1 (with a 7th, ♭VII7 → I, jazz’s backdoor).' },
   },
   m: {
     0: { head: 'Picardy third', why: 'The parallel major’s tonic: a minor piece that ends on it closes bright.' },
@@ -191,7 +201,7 @@ const IN: Record<string, Rule[]> = {
     r(3, 5, '', 'Plagal cadence', 'The “amen”: the root is held as a common tone. Softer than V–I.'),
     r(6, 11, '°', 'Leading-tone chord', 'Dominant function without the dominant’s root: the tritone closes onto the root and 3rd.'),
     r(3, 5, 'm', 'Minor plagal cadence', 'The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.'),
-    r(6, 10, '', 'Backdoor cadence', 'From a whole step below, as in rock and in jazz (♭VII7–I): a gentler, Mixolydian close.'),
+    r(6, 10, '', 'Mixolydian cadence', 'From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.'),
     { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.' },
   ],
   ':ii': [
@@ -224,6 +234,40 @@ const IN: Record<string, Rule[]> = {
     r(0, 0, '', 'Relative minor', 'The same key turned to its darker side.'),
     r(2, 4, 'm', 'Descending fifth', 'iii–vi in the circle of fifths.'),
     DOM, SUB,
+  ],
+  // the leading-tone triad: approached from the predominants, or passing between two positions of home
+  ':vii°': [
+    r(3, 5, '', 'Predominant to dominant', 'IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi.'),
+    r(1, 2, 'm', 'Predominant to dominant', 'ii–vii°: two notes stay; vii° is V7 without its root.'),
+    r(0, 0, '', 'Passing chord', 'I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.'),
+  ],
+  // the major key's chords borrowed from its parallel minor (modal mixture)
+  ':iv': [
+    r(3, 5, '', 'Modal mixture', 'IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home.'),
+    r(0, 0, '', 'Borrowed subdominant', 'Home to the minor iv of the parallel key.'),
+    DOM, SUB,
+  ],
+  ':♭VI': [
+    r(0, 0, '', 'Borrowed ♭VI', 'Home to the parallel minor’s ♭VI: the bass falls a major 3rd, two notes stay.'),
+    r(4, 7, '7', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI.'),
+    r(3, 5, 'm', 'Relative step', 'iv and ♭VI share two notes, both from the parallel minor.'),
+    DOM, SUB,
+  ],
+  ':♭VII': [
+    r(5, 8, '', 'Aeolian rise', '♭VI–♭VII, on the way home: the Aeolian cadence ♭VI–♭VII–I of rock and film.'),
+    r(3, 5, '', 'Descending fifth', 'IV–♭VII–I: a rock move, falling by fifths into home from a step below.'),
+    r(3, 5, 'm', 'Descending fifth', 'iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I.'),
+    DOM, SUB,
+  ],
+  ':♭III': [
+    r(0, 0, '', 'Borrowed ♭III', 'Home to the parallel minor’s ♭III: rock’s bright jump, as in I–♭III–IV.'),
+    r(6, 10, '', 'Descending fifth', '♭VII–♭III: the circle of fifths in the parallel minor.'),
+    DOM, SUB,
+  ],
+  'm:ii°': [
+    r(3, 5, 'm', 'Within the predominant', 'iv–ii°: they share two notes and the same job before V.'),
+    r(5, 8, '', 'Descending fifth', 'VI–ii°: one step of the circle of fifths toward V.'),
+    r(0, 0, 'm', 'Departure', 'Home to the predominant, on the way to V.'),
   ],
   'm:i': [
     { from: 'dom', term: 'Authentic cadence', why: 'Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close.' },

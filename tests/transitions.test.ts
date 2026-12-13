@@ -63,7 +63,9 @@ describe('the key changes the story, not the moves', () => {
     expect(movesIn(C, minor(0)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['G7 V7', 'G V', 'D♭7 ♭II7']);
   });
   it('a chord outside the key gets its secondary dominant and substitute, spelled as players write them', () =>
-    expect(movesIn(C, major(3)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['B♭7 V7/♭III', 'E7 subV7/♭III']));
+    expect(movesIn(C, major(6)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C♯7 V7/♯IV', 'G7 subV7/♯IV']));
+  it('a chord borrowed from the parallel minor gets the moves that lead to it in the key', () =>
+    expect(movesIn(C, major(3)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C I', 'B♭ ♭VII', 'E7 subV7/♭III']));
 });
 
 describe('moves to a chord in any key', () => {
@@ -143,7 +145,7 @@ describe('in the key: only what the key adds', () => {
     expect(heads(Am, major(4))).toEqual(['The minor key’s dominant']);    // E in A minor
     expect(heads(Am, major(9))).toEqual(['Picardy third', 'V of iv']);     // A in A minor
     expect(heads(C, major(2))).toEqual(['V of V']);
-    expect(heads(C, major(10))).toEqual(['Backdoor ♭VII']);
+    expect(heads(C, major(10))).toEqual(['Borrowed ♭VII']);
     expect(heads(C, minor(5))).toEqual(['Minor iv']);
     expect(heads(C, major(1))).toEqual(['Neapolitan']);
     expect(heads(C, minor(3))).toEqual([]);                                // D♯m: far, nothing to say
