@@ -70,7 +70,8 @@ function plainDegree(num: string) {
   const m = num.match(/^([♭♯]*)(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)/);
   if (!m) return num;
   const deg = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(m[2].toUpperCase());
-  return `the ${m[1]}${ORD[deg]} chord`;
+  // "the 7 chord" would read as a 7th chord: the 7th degree is named in words
+  return deg === 6 ? `the chord on the ${m[1]}7th degree` : `the ${m[1]}${ORD[deg]} chord`;
 }
 const PLAIN_FN: Record<string, string> = {
   tonic: 'Restful: home, or a stand-in for it.', subdominant: 'Moves away from home.',

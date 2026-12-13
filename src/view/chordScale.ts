@@ -32,7 +32,7 @@ const MODES: Record<string, string> = {
   '0,2,4,5,7,9,11': 'Ionian (major)', '0,2,3,5,7,9,10': 'Dorian', '0,1,3,5,7,8,10': 'Phrygian', '0,2,4,6,7,9,11': 'Lydian',
   '0,2,4,5,7,9,10': 'Mixolydian', '0,2,3,5,7,8,10': 'Aeolian (natural minor)', '0,1,3,5,6,8,10': 'Locrian',
   '0,2,3,5,7,8,11': 'harmonic minor', '0,1,4,5,7,8,10': 'Phrygian dominant', '0,1,3,5,6,9,10': 'Locrian ♮6',
-  '0,2,4,5,8,9,11': 'Ionian ♯5', '0,2,3,6,7,9,10': 'Dorian ♯4', '0,3,4,6,7,9,11': 'Lydian ♯2', '0,1,3,4,6,8,9': 'altered 𝄫7',
+  '0,2,4,5,8,9,11': 'Ionian ♯5', '0,2,3,6,7,9,10': 'Dorian ♯4', '0,3,4,6,7,9,11': 'Lydian ♯2', '0,1,3,4,6,8,9': 'Ultralocrian', '0,1,3,5,6,8,9': 'Locrian 𝄫7',
   '0,2,3,5,7,9,11': 'melodic minor', '0,1,3,5,7,9,10': 'Dorian ♭2', '0,2,4,6,8,9,11': 'Lydian augmented',
   '0,2,4,6,7,9,10': 'Lydian dominant', '0,2,4,5,7,8,10': 'Mixolydian ♭13', '0,2,3,5,6,8,10': 'Locrian ♮2', '0,1,3,4,6,8,10': 'altered',
 };
@@ -111,14 +111,16 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
       how = `the usual one over a ${d[2]} (no scale of ${keyName} fits it)`;
     }
   }
-  return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how, notes, outside: changed.length > 0 };
+  const dim7 = c.formula.includes('𝄫7') ? '; the diminished scale (whole–half) fits any °7 too' : '';
+  return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how: how + dim7, notes, outside: changed.length > 0 };
 }
 
 // the scales players use over a chord, and which kind each suits: the modes of major, harmonic minor's for a
 // dominant (Phrygian dominant), melodic minor's (Mixolydian ♭13, Lydian dominant and the altered scale for a
-// dominant, Locrian ♮2 for a half-diminished chord), and harmonic minor's 7th mode for a diminished 7th
+// dominant, Locrian ♮2 for a half-diminished chord), and for a diminished 7th the 7th mode of harmonic minor
+// (Ultralocrian) or of harmonic major (Locrian 𝄫7); the diminished scale, which fits any °7, is named beside them
 const PLAIN_MODES = new Set(['Ionian (major)', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Aeolian (natural minor)', 'Locrian',
-  'harmonic minor', 'melodic minor', 'Locrian ♮2', 'altered 𝄫7']);
+  'harmonic minor', 'melodic minor', 'Locrian ♮2', 'Ultralocrian', 'Locrian 𝄫7']);
 const DOMINANT_MODES = new Set(['Phrygian dominant', 'Mixolydian ♭13', 'Lydian dominant', 'altered']);
 function suits(mode: string | undefined, tones: number[], changed: number) {
   if (!mode) return false;
@@ -154,6 +156,18 @@ export interface OverTriad {
 }
 const QUALITY: Record<string, string> = { '4,7': '', '3,7': 'm', '3,6': '°', '4,8': '+' };
 
+/** a 7th chord with tensions, named as lead sheets write it: the highest natural extension names the chord when the
+ *  ones below it are there too (G7 + 9 + 11 is G11; + 9 + 13 is G13, with an 11 as G13(11)); anything else in
+ *  parentheses (G7(♭9, ♭13), G7(11, 13)) */
+function extended(c: TypedChord, base: string, adds: string[]) {
+  const sym = c.type?.sym ?? '', head = { '7': '', maj7: 'maj', m7: 'm' }[sym];
+  if (head === undefined || c.bass) return `${base}(${adds.join(', ')})`;
+  const has = (x: string) => adds.includes(x), alt = adds.filter(x => !['9', '11', '13'].includes(x));
+  const top = has('9') && has('13') ? '13' : has('9') && has('11') ? '11' : has('9') ? '9' : null;
+  if (!top) return `${base}(${adds.join(', ')})`;
+  const rest = [...(top === '13' && has('11') && head !== 'm' ? ['11'] : []), ...alt];
+  return `${pretty(c.root)}${head}${top}${rest.length ? `(${rest.join(', ')})` : ''}`;
+}
 /** the scale's triads over the chord's root, stacked in thirds from it: on 1, 3, 5, 7, 9, 11, 13 */
 export function triadsOver(c: TypedChord, sc: ChordScale): OverTriad[] {
   if (sc.notes.length !== 7) return [];
@@ -171,7 +185,7 @@ export function triadsOver(c: TypedChord, sc: ChordScale): OverTriad[] {
     const bad = extra.find(n => n.avoid);
     return [{
       name: pretty(ns[0].name) + q, notes: ns.map(n => pretty(n.name)), labels: ns.map(n => n.label), adds, inside: !extra.length,
-      result: !extra.length ? c.name : type ? pretty(root) + type.sym : `${base}(${adds.join(', ')})`,
+      result: !extra.length ? c.name : type ? pretty(root) + type.sym : extended(c, base, adds),
       ...(bad ? { avoid: { label: bad.label, why: bad.avoid! } } : {}), tones,
     }];
   });

@@ -206,7 +206,7 @@ const IN: Record<string, Rule[]> = {
   ],
   ':ii': [
     r(5, 9, 'm', 'Descending fifth', 'The circle-of-fifths motion that drives vi–ii–V–I.'),
-    r(0, 0, '', 'Step up from home', 'Opens the I–ii–V–I turnaround.'),
+    r(0, 0, '', 'Step up from home', 'Opens I–ii–V–I, the ii–V–I with home in front.'),
     r(3, 5, '', 'Within the predominant', 'IV and ii share two notes and the same function: IV–ii adds motion before V.'),
     DOM, SUB,
   ],
@@ -225,7 +225,7 @@ const IN: Record<string, Rule[]> = {
   ],
   ':V': [
     r(1, 2, 'm', 'Predominant to dominant', 'ii–V: the most common approach to V in classical and jazz writing.'),
-    r(3, 5, '', 'Predominant to dominant', 'IV–V: the root rises a step, the crisis in I–IV–V–I.'),
+    r(3, 5, '', 'Predominant to dominant', 'IV–V: the root rises a step, the turn toward home in I–IV–V–I.'),
     r(0, 0, '', 'To the dominant', 'Home straight to the dominant; a phrase that stops on V is a half cadence.'),
     DOM, SUB,
   ],
