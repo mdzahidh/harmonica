@@ -11,7 +11,7 @@ import { halfSteps, type HalfStep } from './halfSteps';
 import { info } from './info';
 import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
-import { chromaticMoves, resolutions } from './resolutions';
+import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
 import { H, warnIcon } from './svg';
 import { functionOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
 import { chordNotes, numeralFor, ofNumeral, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
@@ -66,18 +66,19 @@ function plainDegree(num: string) {
 }
 const PLAIN_FN: Record<string, string> = {
   tonic: 'Restful: home, or a stand-in for it.', subdominant: 'Moves away from home.',
-  dominant: 'The tension chord: it pulls you home.', subtonic: 'A step below home: it leads back without tension.',
+  dominant: 'The tension chord: it pulls you home.',
 };
 /** a move's standard name in a beginner's words */
 const PLAIN_TERM: [RegExp, string][] = [
-  [/^Authentic cadence/, 'Home: the strongest ending'], [/^Deceptive/, 'Surprise: sounds like home, but isn’t'],
+  [/^Authentic cadence/, 'Home: the strongest ending'], [/^Deceptive resolution/, 'Surprise: it steps up instead'], [/^Deceptive/, 'Surprise: sounds like home, but isn’t'],
   [/^Plagal|Minor plagal/, 'The “amen” ending: a soft way home'], [/^Secondary dominant/, 'Its own pull chord'],
   [/^Tritone substitute/, 'A jazz pull from a half step above'], [/^The ii–V|^Predominant to dominant|^Minor ii–V/, 'The run-up to the tension chord'],
   [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural step'], [/^Departure/, 'Leaving home'],
   [/^Relative/, 'Its relative: most notes shared, other mood'], [/^Suspension|^Sus dominant/, 'A held note settles'],
   [/^Leading-tone (chord|triad|seventh|diminished|7th)/, 'Steps up into home'], [/^Leading-tone exchange/, 'Swap one note: a close neighbor'],
   [/^Parallel (major|minor)/, 'Same root, other mood'], [/^Backdoor|^Mixolydian cadence|^Subtonic cadence|^Aeolian/, 'The rock way home: from a step below'],
-  [/^Half-cadence/, 'Stops on the tension chord'], [/^Tonic substitute/, 'Almost home'], [/^Line cliché/, 'One voice walks inside the chord'],
+  [/^To the dominant/, 'Straight to the tension chord'], [/^Up a 5th/, 'Rises a 5th: a soft, light step'],
+  [/^(Up|Down) a (whole|half) step/, 'One step along'], [/^Tonic substitute/, 'Almost home'], [/^Line cliché/, 'One voice walks inside the chord'],
 ];
 const plainTerm = (t: string) => PLAIN_TERM.find(([re]) => re.test(t))?.[1] ?? t;
 
@@ -181,7 +182,10 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     const leaves = !inKey(key, r.chord.notes) && pcOf(r.chord.root) !== pcOf(key.tonic);
     if (!adv && leaves) continue;
     if (goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root) && g.other.name.slice(g.other.root.length) === r.chord.name.slice(r.chord.root.length))) continue;
-    goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${numeralFor(key, r.chord)}`, term: r.term, why: r.about,
+    // its name where the numerals hold in the key (G7 → C in C: V7 → I); else what holds in any key (C → G in
+    // A minor is III → VII: up a 5th, no plagal cadence)
+    const to = numeralFor(key, r.chord), named = holdsInKey(r, key.tonic, key.kind === 'm') ? { term: r.term, about: r.about } : asMotion(c, r);
+    goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${to}`, term: named.term, why: named.about,
       ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind), rank: 50 + goes.length + (leaves ? 100 : 0) });
   }
   // the two classical predominants with an altered note, where the chord is one: the Neapolitan (♭II) and the

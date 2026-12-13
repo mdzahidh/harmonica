@@ -211,7 +211,7 @@ const IN: Record<string, Rule[]> = {
   ':V': [
     r(1, 2, 'm', 'Predominant to dominant', 'ii–V: the most common approach to V in classical and jazz writing.'),
     r(3, 5, '', 'Predominant to dominant', 'IV–V: the root rises a step, the crisis in I–IV–V–I.'),
-    r(0, 0, '', 'Half-cadence motion', 'Home straight to the dominant; a phrase that stops on V is a half cadence.'),
+    r(0, 0, '', 'To the dominant', 'Home straight to the dominant; a phrase that stops on V is a half cadence.'),
     DOM, SUB,
   ],
   ':vi': [
@@ -248,20 +248,20 @@ const IN: Record<string, Rule[]> = {
   ],
   'm:V': [
     r(3, 5, 'm', 'Predominant to dominant', 'iv–V: the minor key’s main approach to its borrowed dominant.'),
-    r(5, 8, '', 'Andalusian close', 'VI–V: the bass falls a half step, the end of i–VII–VI–V.'),
+    r(5, 8, '', 'Down a half step', 'VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.'),
     r(1, 2, '°', 'Predominant to dominant', 'ii°–V: the minor-key ii–V.'),
-    r(0, 0, 'm', 'Half-cadence motion', 'Home straight to the dominant.'),
+    r(0, 0, 'm', 'To the dominant', 'Home straight to the dominant; a phrase that stops on V is a half cadence.'),
     DOM, SUB,
   ],
   'm:VI': [
     r(0, 0, 'm', 'Leading-tone exchange', 'The 5th rises a half step and two notes stay.'),
     r(4, 7, '7', 'Deceptive cadence', 'The leading tone still rises, but onto VI instead of i.'),
-    r(6, 10, '', 'Andalusian step', 'VII–VI: the descending bass of i–VII–VI–V.'),
+    r(6, 10, '', 'Down a whole step', 'VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.'),
     r(2, 3, '', 'Descending fifth', 'III–VI in the circle of fifths.'),
     DOM, SUB,
   ],
   'm:VII': [
-    r(0, 0, 'm', 'Andalusian descent', 'The bass steps down a whole step: the start of i–VII–VI–V.'),
+    r(0, 0, 'm', 'Down a whole step', 'The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.'),
     r(5, 8, '', 'Aeolian rise', 'VI–VII, on the way back to i without a leading tone.'),
     r(3, 5, 'm', 'Descending fifth', 'iv–VII–III: the circle of fifths toward the relative major.'),
     DOM, SUB,
@@ -305,7 +305,11 @@ export function movesIn(key: Key, t: Triad): In[] {
   const isTonic = pcOf(X) === pcOf(key.tonic);
   const rules = IN[`${key.kind}:${num}`] ?? (isTonic ? OTHER_MODE_TONIC : OUTSIDE);
   const out: In[] = [];
+  // a diminished or augmented triad has no perfect 5th and cannot sound like a home of its own: nothing tonicizes
+  // it, so no secondary dominant (or its substitute) leads to it
+  const stable = q === '' || q === 'm';
   for (const rule of rules) {
+    if ((rule.from === 'dom' || rule.from === 'sub') && !stable && !isTonic) continue;
     let root: string, rq: Quality, numeral: string;
     if (rule.from === 'dom') { root = spellUp(X, 4, 7); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : `V7/${num}`; }
     else if (rule.from === 'sub') { root = simple(spellUp(X, 1, 1)); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : `subV7/${num}`; }

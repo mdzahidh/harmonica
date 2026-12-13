@@ -1030,7 +1030,7 @@ function showLegend(ends: [string, string]) {
   if (L.scale && L.level !== 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));
-  if (L.color === 'fn') items.push(...(['tonic', 'subdominant', 'dominant', 'subtonic'] as const).map(f =>
+  if (L.color === 'fn') items.push(...(['tonic', 'subdominant', 'dominant'] as const).map(f =>
     item(swatch(S('rect', { x: 4, y: 2, width: 20, height: 12, rx: 3, fill: FN_FILL[f], stroke: '#2d3748', 'stroke-width': 1.2 })),
       H('b', {}, f), `: ${FN_WORD[f]}`)));
   if (L.color === 'mm') items.push(

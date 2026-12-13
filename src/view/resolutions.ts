@@ -54,7 +54,7 @@ const RULES: Record<Family, Rule[]> = {
     [0, 0, '', '°7 → I', 'Common-tone diminished', 'A neighbor chord: the root holds and the other notes step back onto the major chord on it.'],
   ],
   dim: [
-    [1, 1, '', 'vii° → I', 'Leading-tone triad', 'Its root, the leading tone, rises a half step; its tritone closes in onto home.'],
+    [1, 1, '', 'vii° → I', 'Leading-tone triad', 'Its root, the leading tone, rises a half step; its tritone closes in onto the chord it leads to.'],
     [1, 1, 'm', 'vii° → i', 'Leading-tone triad, minor', 'The same pull into a minor home.'],
     [3, 5, '', 'ii° → V', 'Minor ii–V', 'In a minor key ii° leads to V, as ii does in major.'],
   ],
@@ -98,6 +98,51 @@ export function resolutions(c: TypedChord): Resolution[] {
     const r = readChord(root + sym);
     return r.ok ? [{ chord: r.chord, numerals: sym === sym0 ? numerals : sym === '7' ? 'V7sus4 → V7' : numerals.replace('V7', 'V'), term, about }] : [];
   });
+}
+
+// ---------------------------------------------------------------- read in a home key
+// The table reads each move with its target as home (C → G as IV → I). In a key that names the move rightly only
+// where the numerals hold there: in A minor C → G is III → VII, no plagal cadence, as C → Dm (III → iv) is no
+// deceptive one. Elsewhere the move keeps what holds in any key: a dominant's pull onto the chord it points at, a
+// leading-tone chord's onto the chord a half step up, a suspension; any other is named by its root motion.
+
+/** the half steps above home of the degree a numeral names, as the table writes them (from the major scale, with
+ *  its accidental): "♭VI" → 8, "vi" → 9, "I" → 0 */
+const halfStepsOf = (num: string) => {
+  const m = num.match(/^([♭♯]?)(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)/);
+  if (!m) return null;
+  const deg = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(m[2].toUpperCase());
+  return mod([0, 2, 4, 5, 7, 9, 11][deg] + (m[1] === '♭' ? -1 : m[1] === '♯' ? 1 : 0), 12);
+};
+/** whether the move is what the table names it in this key: its target stands where the table's numeral puts it
+ *  above home (the source follows, a fixed step from it). Compared in half steps, as a minor key writes its 7th
+ *  degree VII where the table writes ♭VII: G → A in A minor is ♭VII → I, the Mixolydian close onto a Picardy A */
+export function holdsInKey(r: Resolution, tonic: string, minor = false) {
+  const t = r.numerals.split(' → ')[1] ?? '', to = halfStepsOf(t);
+  // a major key's own diatonic minors (V → vi, vi → ii) are not a minor key's: there the deceptive cadence is V → VI
+  if (minor && /^(ii|iii|vi)\b/.test(t)) return false;
+  return to !== null && to === mod(pcOf(r.chord.root) - pcOf(tonic), 12);
+}
+const MOTION: Record<number, [string, string]> = {
+  5: ['Down a 5th', 'The root falls a 5th (up a 4th): the strongest root motion, one step round the circle of 5ths.'],
+  7: ['Up a 5th', 'The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.'],
+  2: ['Up a whole step', 'The root rises a whole step: no note is shared, every voice moves.'],
+  1: ['Up a half step', 'The root rises a half step.'],
+  10: ['Down a whole step', 'The root falls a whole step.'],
+  11: ['Down a half step', 'The root slides down a half step.'],
+};
+/** the move named as it holds in a key where its numerals do not: what the chord itself does, or its root motion */
+export function asMotion(c: TypedChord, r: Resolution): { term: string; about: string } {
+  const fam = family(c), t = r.chord.name, iv = mod(pcOf(r.chord.root) - pcOf(c.root), 12);
+  if (fam === 'dom' || fam === 'aug') {
+    if (iv === 5) return { term: 'Secondary dominant', about: `Its 3rd rises a half step to ${r.chord.root}${fam === 'dom' ? `, its 7th falls to ${t}’s 3rd` : ''}: for a moment ${t} sounds like home.` };
+    if (iv === 11) return { term: 'Tritone substitute', about: `It shares its tritone with the dominant 7th of ${t}, a tritone away, and resolves to ${t} with its root sliding down a half step.` };
+    if (iv === 1 || iv === 2) return { term: 'Deceptive resolution', about: `It points at the chord a 5th below, but the bass steps up to ${t} instead.` };
+  }
+  // what holds in any key: a suspension settling, a leading-tone chord into the chord a half step up, a neighbor
+  if (iv === 0 || fam === 'dim' || fam === 'dim7' || (fam === 'hdim' && iv === 1)) return { term: r.term, about: r.about };
+  const [term, about] = MOTION[iv] ?? [r.term, r.about];
+  return { term, about };
 }
 
 // ---------------------------------------------------------------- chromatic moves of a major or minor triad

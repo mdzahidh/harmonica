@@ -17,9 +17,9 @@ export interface Layers {
   /** the learner's level: how much the map says (Beginner: no faded names, one spelling per note, no fret counts) */
   level?: 'beginner' | 'intermediate' | 'advanced';
 }
-/** function in the key: home (and its stand-ins) at rest, away, the tension that pulls home, the step below home */
-export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4', subtonic: '#e6defa' };
-export const FN_WORD: Record<string, string> = { tonic: 'home: at rest', subdominant: 'away from home', dominant: 'tension: pulls home', subtonic: 'a step below home' };
+/** function in the key, Riemann's three: home (and its stand-ins) at rest, away, the tension that pulls home */
+export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4' };
+export const FN_WORD: Record<string, string> = { tonic: 'home: at rest', subdominant: 'away from home', dominant: 'tension: pulls home' };
 export const BARE_FILL = '#f1f3f6';
 /** major / minor: a light red ▲, a light blue ▼ */
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';

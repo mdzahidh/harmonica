@@ -47,8 +47,8 @@ map, neck, note panel, Blues). A level hides controls; it never changes what the
 
 ## Later: levels, still to do
 
-- **Neck, Beginner:** the plan said one box (the one nearest the nut); the five box buttons stay for now, so a
-  beginner can still move along the neck. Review with Zahid.
+(Decided 2026-12-13: the Beginner neck keeps all five boxes.)
+
 - **Neck, Advanced:** modes of melodic and harmonic minor; voicing names (drop 2, drop 3).
 - **Knowledge base:** by level, when Zahid wants it.
 - Check every level in Safari.

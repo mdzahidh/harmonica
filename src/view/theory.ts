@@ -122,7 +122,9 @@ export function keysOf(t: Triad) {
 // ---------------------------------------------------------------- function in the home key
 const FUNCTION: Record<string, string> = {
   I: 'tonic', vi: 'tonic', iii: 'tonic', IV: 'subdominant', ii: 'subdominant', V: 'dominant', 'vii°': 'dominant',
-  i: 'tonic', III: 'tonic', iv: 'subdominant', VI: 'subdominant', 'ii°': 'subdominant', v: 'dominant', VII: 'subtonic',
+  // minor: VII, the chord on the subtonic (♭7), is a dominant without a leading tone: it leads to III as its V, or
+  // back to i in the Aeolian cadence (VI–VII–i). Three functions, as Riemann's theory has them; "subtonic" is a degree
+  i: 'tonic', III: 'tonic', iv: 'subdominant', VI: 'subdominant', 'ii°': 'subdominant', v: 'dominant', VII: 'dominant',
 };
 export const functionOf = (numeral: string) => FUNCTION[numeral] ?? '';
 

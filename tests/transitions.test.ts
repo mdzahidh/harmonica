@@ -44,7 +44,7 @@ describe('the key changes the story, not the moves', () => {
     expect(movesIn(G, g).slice(0, 2).map(i => `${i.chord} ${i.term}`)).toEqual(['D7 Authentic cadence', 'D Authentic cadence (V, no 7th)']);
     expect(movesIn(C, g)[0]).toMatchObject({ chord: 'Dm', numeral: 'ii' });
     expect(movesIn(C, g).find(i => i.chord === 'D7')?.numeral).toBe('V7/V');
-    expect(movesIn(Am, g)[0]).toMatchObject({ chord: 'Am', term: 'Andalusian descent' });
+    expect(movesIn(Am, g)[0]).toMatchObject({ chord: 'Am', term: 'Down a whole step' });
   });
   it('into Am in A minor: E7 first, then iv; B♭7 as the tritone substitute', () => {
     const ins = movesIn(Am, minor(9));
