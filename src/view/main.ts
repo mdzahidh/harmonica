@@ -689,11 +689,18 @@ const transitionView = (p: Preview): TransitionView => ({
   moves: p.moves.map(v => ({ from: pcOf(v.from), to: pcOf(v.to), frets: v.frets })),
 });
 let shownFor = '';
-/** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
-function showMove(p: BluesPreview | null) {
-  // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
+let shownPv: BluesPreview | null = null;          // the move shown on the map, to draw again on a redrawn map
+let noteChord: Parameters<MapHandle['chord']>[0] = null;   // a note panel's chord, drawn from the note
+/** a move on the map: its other chord, or its transition from the selection */
+function paintMove(p: BluesPreview | null) {
   if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality] }, 'move'); }
   else handle.transition(p && transitionView(p));
+}
+/** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
+function showMove(p: BluesPreview | null) {
+  shownPv = p;
+  // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
+  paintMove(p);
   showCard(p ? p.name : baseChord());
   if (!p || !p.here) { lineSlot.replaceChildren(); return; }
   const other = { name: p.name, root: p.root, quality: p.quality };
@@ -758,8 +765,32 @@ function pureLines(p: Pt, nm: string): string[] {
   out.push(`Its fret is ${et}¢ above ${h}: the pure interval is ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ from it.`);
   return out;
 }
+/** the selection on the map (and the move shown, or the note's chord): on its own after a redraw of the map alone */
+function paintSelection() {
+  if (typed) {
+    const c = typed, steps = halfSteps(c), go = (name: string) => { chordIn.value = name; pinAt = handle.moveAt(); readTyped(); };   // where the move showed it
+    // its half-step moves in common use: badges on the map's notes. A click shows the move (its row, where the
+    // panel lists it at this level); a double click goes to the chord it makes
+    const stepPv = (m: HalfStep): Preview => ({ name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
+      held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }], here: { name: c.name, root: c.root, quality: '' } });
+    handle.select(null);
+    const badged = settings.level === 'beginner' ? [] : steps.filter(m => m.use || settings.level === 'advanced');
+    handle.chord(typedShape(c), 'pick', badged.map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
+      show: () => { if (!showRow(`out|${m.chord.name}`)) showMove(stepPv(m)); }, go: () => go(m.chord.name) })), pinAt);
+  } else if (selNote) {
+    handle.selectNote(selNote);
+    if (noteChord) handle.chord(noteChord);
+  } else if (selected) {
+    const tr = triadOf(selected);
+    handle.select({
+      place: selected.place,
+      edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
+    });
+  } else handle.select(null);
+  if (shownPv) paintMove(shownPv);
+}
 function showSelection() {
-  lineSlot.replaceChildren();
+  lineSlot.replaceChildren(); shownPv = null; noteChord = null;
   const t = selected, tr = t ? triadOf(t) : null;
   // a new chord, note or key starts at the top of the panel; a redraw of the same one keeps its scroll
   const now = `${home.join()}|${typed ? 'typed ' + typed.name : tr ? tr.names.join() + tr.kind : selNote ? 'note ' + selNote.join() : ''}`;
@@ -767,23 +798,15 @@ function showSelection() {
   if (typed) {   // a chord typed in the toolbar: drawn on the map from the tonic, its own panel
     const c = typed;
     renderChordPanel(panel, c, chordCtx(null, null), settings.level, chordEv);
-    // its half-step moves in common use: badges on the map's notes. A click shows the move (its row, where the
-    // panel lists it at this level); a double click goes to the chord it makes
-    const steps = halfSteps(c), go = (name: string) => { chordIn.value = name; pinAt = handle.moveAt(); readTyped(); };   // where the move showed it
-    const stepPv = (m: HalfStep): Preview => ({ name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
-      held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }], here: { name: c.name, root: c.root, quality: '' } });
-    handle.select(null);
-    const badged = settings.level === 'beginner' ? [] : steps.filter(m => m.use || settings.level === 'advanced');
-    handle.chord(typedShape(c), 'pick', badged.map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
-      show: () => { if (!showRow(`out|${m.chord.name}`)) showMove(stepPv(m)); }, go: () => go(m.chord.name) })), pinAt);
+    paintSelection();
     showCard(typed);
     return;
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
     const [nm, alt] = names(selNote);
     renderNotePanel(panel, nm, alt, degreeOf(nm, fret(selNote), home[0], home[1]), { tonic: NAMES[home[0]], kind: home[1] }, keyName(),
-      { chord: c => { handle.chord(c); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
-    handle.selectNote(selNote);
+      { chord: c => { noteChord = c; handle.chord(c); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
+    paintSelection();
     showCard(null);
     return;
   }
@@ -793,10 +816,7 @@ function showSelection() {
     handle.select(null); showCard(null); return;
   }
   renderChordPanel(panel, rc, chordCtx(tr, t.row), settings.level, chordEv);
-  handle.select({
-    place: t.place,
-    edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
-  });
+  paintSelection();
   showCard(tr.names[0] + tr.kind);
 }
 
@@ -874,12 +894,12 @@ const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color co
 ([['fn', 'function'], ['mm', 'major/minor'], ['td', 'TD'], ['vl', 'VL']] as const).forEach(([v, l]) => {
   const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue'
     : v === 'fn' ? 'Each chord of the key by its job: home (at rest), away, or tension that pulls home' : `Colored by ${FULL[v]!.split(':')[0]}, from home` }, l);
-  b.addEventListener('click', () => { if (settings.level === 'beginner' && (v === 'fn' || v === 'mm')) settings.colorB = v; else settings.layers.color = v; changed(); });
+  b.addEventListener('click', () => { if (settings.level === 'beginner' && (v === 'fn' || v === 'mm')) settings.colorB = v; else settings.layers.color = v; restyled(); });
   colorSeg.append(b);
 });
 toggles.forEach(([k, label]) => {
   const b = H('button', { type: 'button', class: 'toggle', 'data-l': k, ...(FULL[k] ? { title: FULL[k] } : {}) }, H('i', { 'aria-hidden': 'true' }), label);
-  b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; changed(); });
+  b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; restyled(); });
   layerBar.append(H('span', { class: 'tg' }, b, info(k)));
 });
 // the circle of fifths: the map's top three rows morph into it (and back), then the rings grow out of it
@@ -945,6 +965,16 @@ function syncLayers() {
   layerBar.querySelectorAll<HTMLElement>('.toggle[data-l="vl"], .toggle[data-l="td"]').forEach(b => { (b.closest('.tg') as HTMLElement).hidden = b0; });
 }
 function changed() { save(); syncLayers(); draw(); }
+/** a color or a layer changed: the map alone is drawn again; the selection, the panel (its rows pressed, its
+ *  sections open, its scroll), the move shown and its card all stay as they were */
+function restyled() {
+  save(); syncLayers();
+  if (settings.mode !== 'key') { draw(); return; }
+  drawKeyMap();
+  paintSelection();
+  showLegend(model.tritone.ends);
+  if (settings.circle && !ringMode) handle.circle(3, false);
+}
 
 // ---------------------------------------------------------------- the legend: only what is drawn
 const swatch = (...kids: SVGElement[]) => { const s = S('svg', { class: 'sw', viewBox: '0 0 28 16', 'aria-hidden': 'true' }); s.append(...kids); return s; };
