@@ -90,6 +90,17 @@ export function chordShapeIn(b: Box, root: number, minor: boolean): string {
   const own = boxes(root, minor);
   return own.reduce((p, q) => (gap(mid(q) - mid(b)) < gap(mid(p) - mid(b)) ? q : p)).shape;
 }
+/** the CAGED shape a voicing is, read from where its lowest root lies and which way the hand reaches from it: root
+ *  on the 6th string, the rest at or above its fret, E (022100, F♯m 244222); at or below, G (320003); on the 5th,
+ *  A (x02220, Bm x24432) or C (x32010); on the 4th, D (xx0232). Null when no root is on the three low strings */
+export function shapeOf(v: Voicing, root: number): string | null {
+  const s = v.frets.findIndex((f, i) => f !== null && i < 3 && mod(TUNING[i] + f, 12) === mod(root, 12));
+  if (s < 0) return null;
+  if (s === 2) return 'D';
+  const r = v.frets[s]!, rest = v.frets.filter((f, i): f is number => f !== null && i > s);
+  const up = rest.filter(f => f > r).length, down = rest.filter(f => f < r).length;
+  return s === 0 ? (down > up ? 'G' : 'E') : (down > up ? 'C' : 'A');
+}
 /** a shape lies in the box: its fretted notes inside it, open strings only in a box at the nut */
 export const inBox = (frets: (number | null)[], b: Box) =>
   frets.every(f => f === null || (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
@@ -114,7 +125,9 @@ export function boxVoicings(tones: number[], bass: number, optional: number[], b
     const fg = fingering(fr);
     if (!fg) return;
     const v: Voicing = { frets: fr, midi: played.map(([s, f]) => TUNING[s] + f), pos: fretted.length ? Math.min(...fretted) : 0, ...fg };
-    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - v.midi[v.midi.length - 1] / 100;
+    // of equals, the narrower hand: B in E major's open box is x24442, not x21402 (a four-fret stretch round an open B)
+    const span = fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0;
+    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100;
     const low = played[0][0], had = best.get(low);
     if (!had || score > had[0]) best.set(low, [score, v]);
   });

@@ -1,9 +1,9 @@
 // The dock under the map: one fretboard for the key. The key's seven notes cover the whole neck, dimmed, as a
-// backdrop (its home tinted red); on top, what is looked at is drawn bold: the scale (or one of its modes), or
+// backdrop; on top, what is looked at is drawn bold: the scale (or one of its modes), or
 // the chord on display (its shape, or its triads on a string set), in the picked box or in all five. Notes are
 // named by letter, with the interval beside it; an interval counts from the 1 of what is shown, drawn red: the mode's
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
-// tensions 9 11 13). The key's home, where it is not the 1, keeps a red ring. Beside the neck, the scale's
+// tensions 9 11 13). The key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord scale, avoid notes and upper triads are in the right panel (chordShapes.ts).
 import { mod } from '../core/cd';
 import { chordScale, triadsOver, type ChordScale } from './chordScale';
@@ -14,7 +14,7 @@ import { bandX, boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S, warnIcon } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
-import { boxes, boxVoicings, chordShapeIn, closeTriads, fingersFor, fretString, inBox, TUNING, type Voicing } from './voicings';
+import { boxes, boxVoicings, chordShapeIn, closeTriads, fingersFor, fretString, inBox, shapeOf, TUNING, type Voicing } from './voicings';
 
 /** the triads inside a chord, each rising from its root (G7: G B D and B D F); a triad that is no stack of the
  *  scale's 3rds (a sus chord) is its own */
@@ -246,7 +246,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box`}`,
     FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
-      chord: v === 'chord' ? { name: c!.name, shapes: all.map(b => chordShapeIn(b, onePc, c!.formula.includes('♭3') && !c!.formula.includes('3'))) } : undefined,
+      // (named from the voicing drawn there, where one is: Bm in G major's C box is the A-shape barre x24432)
+      chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => (shapesIn?.[i]?.length && shapeOf(shapesIn[i][Math.min(shapePick, shapesIn[i].length - 1)], onePc))
+        || chordShapeIn(b, onePc, c!.formula.includes('♭3') && !c!.formula.includes('3'))) } : undefined,
       none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
   const bold = new Map<string, number>();       // "string,fret" → pitch class

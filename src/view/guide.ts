@@ -48,7 +48,7 @@ const MAP_TIPS: Tip[] = [
 ];
 const NECK_TIPS: Tip[] = [
   ...pool('key', 'app', [
-    { text: 'Every number on the neck counts from the 1 of what is shown, drawn red; the key’s home keeps a red ring.', kb: 'keyNeck' },
+    { text: 'Every number on the neck counts from the 1 of what is shown, filled red; a red star marks the key’s home.', kb: 'keyNeck' },
     { text: 'Drag the neck’s top edge to make it taller or shorter; double-click it for the height it needs.', kb: 'keyNeck' },
     { text: 'Click a box’s name over the neck to see the key, and the chord, under the hand there. All boxes shows the whole neck.', kb: 'boxes' },
     { text: 'Triads 6–4 puts the chord on the three thickest strings, where players look first; then try 5–3, 4–2 and 3–1.', kb: 'closeTriads' },
