@@ -13,7 +13,19 @@ export interface PanZoom {
 export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1], last: [number, number, number, number] = [0, 0, 1, 1];
   // --upx: map units per screen pixel, so CSS can draw lines a fixed number of screen pixels wide
-  const scale = () => svg.style.setProperty('--upx', String(toUser(0, 0)[2]));
+  // and each hairline (line.hair) 1.3 screen px wide, set as its attribute: WebKit does not repaint a line whose
+  // width comes from a calc() on --upx when only the variable changes (edges went missing in Safari after a zoom)
+  const scale = () => {
+    const upx = toUser(0, 0)[2];
+    svg.style.setProperty('--upx', String(upx));
+    const w = String(1.3 * upx);
+    const hs = svg.querySelectorAll('line.hair');
+    hs.forEach(l => l.setAttribute('stroke-width', w));
+    // and WebKit keeps a line's old paint area after the zoom, drawing it cut short or not at all: the group taken
+    // out and put back, its lines are laid out afresh
+    const g = hs[0]?.parentNode;
+    if (g?.parentNode) g.parentNode.insertBefore(g, g.nextSibling);
+  };
   const set = () => { svg.setAttribute('viewBox', vb.join(' ')); scale(); };
   // the view (w × h) that puts map point (ux, uy) at screen point (sx, sy), as the SVG's "meet" places it
   const viewFor = (w: number, h: number, ux: number, uy: number, sx: number, sy: number) => {

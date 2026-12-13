@@ -185,6 +185,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     gTris.append(g);
   }
 
+  // a hairline's width at the present zoom (panZoom keeps it 1.3 screen px as the zoom changes)
+  const hair = 1.3 * (parseFloat(svg.style.getPropertyValue('--upx')) || 0.01);
   // 2. every lattice edge in the window: → (5th / 4th) and ↗ (major 3rd / minor 6th) solid,
   //    ↘ (minor 3rd / major 6th) dotted: round dots, as wide as a bold line is thick, so they read at any zoom
   //    (Beginner: all solid; intervals, and so the minor 3rd's dots, come at Intermediate)
@@ -197,7 +199,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (.hair, scaled by --upx from panZoom), not vector-effect: non-scaling-stroke, which Chrome and Safari
     // sometimes repaint only in part after a zoom or pan, leaving an edge cut off.
     const ln = S('line', { x1, y1, x2, y2, stroke: '#2d3748', 'stroke-opacity': 0.8, 'stroke-linecap': 'round',
-      ...(dot ? { 'stroke-width': FS * 0.18, 'stroke-dasharray': `0 ${FS * 0.45}` } : { class: 'hair' }) });
+      ...(dot ? { 'stroke-width': FS * 0.18, 'stroke-dasharray': `0 ${FS * 0.45}` } : { class: 'hair', 'stroke-width': hair }) });
     gEdges.append(ln);
     // the scale boundary: a line between two scale notes stays; any other steps back with the chords
     const ia = id([n.a, n.b]), ib = id([n.a + da, n.b + db]);

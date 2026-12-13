@@ -264,8 +264,9 @@ button.irow:hover { border-color: #c4ccd8; background: var(--soft); }
 .ihead .term { color: var(--mute); }
 .irow small.vl { margin-top: 3px; color: var(--mute); font-variant-numeric: tabular-nums; }
 
-/* lattice hairlines: 1.3 screen px at any zoom (--upx = map units per screen px, set by panZoom) */
-svg.map line.hair { stroke-width: calc(1.3px * var(--upx, 0.01)); }
+/* lattice hairlines (line.hair): 1.3 screen px at any zoom, their stroke-width set by panZoom as an attribute.
+   Not a CSS calc() on a custom property: WebKit (Safari) does not repaint a line when only the variable changes,
+   and after a zoom some edges, or all, went missing */
 
 /* the panel's two groups: what holds in any key, and what the home key adds */
 .pgroup { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--ink); }
