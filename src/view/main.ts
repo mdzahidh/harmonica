@@ -714,8 +714,11 @@ function showMove(p: BluesPreview | null) {
     panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     showMove(null);
   }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined);
-  // Advanced: the move's voice-leading distance, the frets the voices travel in all
-  if (settings.level === 'advanced') card.querySelector('.lc-head b')?.append(H('span', { class: 'lc-vl', title: 'Voice-leading distance: the frets the moving voices travel in all' },
+  // Intermediate up: the move's voice-leading distance, the frets on its arrows added up. Only between chords of
+  // as many notes, where the arrows pair every note one to one (each card's sum is then the least pairing, VL);
+  // with a note added or dropped (C → Cadd9) VL is not defined, and the card says none
+  const sameSize = !added.length && !dropped.length && pcs(src.name).length === pcs(dst.name).length;
+  if (settings.level !== 'beginner' && sameSize) card.querySelector('.lc-head b')?.append(H('span', { class: 'lc-vl', title: 'Voice-leading distance: the frets the moving voices travel in all' },
     ` · VL ${p.moves.reduce((a, v) => a + Math.abs(v.frets), 0)}`));
   lineSlot.replaceChildren(card);
   draggable(card);
