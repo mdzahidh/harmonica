@@ -6,9 +6,10 @@
 // thirds) the inner, at R_out = 1.6 R and 1/R_out + 1/R_in = 2·cos 15° / R: three points on rays 15° apart are
 // then collinear, so every ↘↘ chain (a diminished triad, its ends a tritone) is a straight line, as on the map.
 // Twelve fifths close each ring (12-TET): a point and the one 12 fifths along are one note, one place.
-import { degreeOf, fret, mod, names, pcTD, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
+import { fret, mod, names, pcTD, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { S, HOME } from './svg';
+import { keyDegree } from './homeMap';
 
 const NR = 0.4, FS = 0.2;
 const flatXY = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
@@ -75,7 +76,7 @@ export function ringModel(m: MapModel, r0: number, k0: '' | 'm', g: RingGeo): Ma
   const notes: MapNote[] = [];
   for (const b of [1, 0, -1]) for (let i = 0; i < 12; i++) {
     const a = start(tk, b) + i, p: Pt = [a, b], f = fret([a - ah, b - bh]);
-    notes.push({ a, b, xy: xy(p), names: names(p).map(s => `${s} (${degreeOf(s, fret(p), r0, k0)})`), vl: Math.min(f, 12 - f), td12: pcTD(f),
+    notes.push({ a, b, xy: xy(p), names: names(p).map(s => `${s} (${keyDegree(s, fret(p), r0, k0)})`), vl: Math.min(f, 12 - f), td12: pcTD(f),
       used: used.has(id(p)), root: a === ah && b === bh, tritoneEnd: id(p) === id(chain[0]) || id(p) === id(chain[2]) });
   }
   return { ...m, rows: [-1, 1], triangles, notes };

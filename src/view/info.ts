@@ -1,6 +1,7 @@
 // ⓘ: a term's quick look-up. A popup with its one-line summary and a fact drawn from what is on screen (the home key
 // or the chord selected), and a link to its full article in the knowledge base (kb.ts, src/kb/<term>.md).
-import { NAMES, type Row } from '../core/cd';
+import type { Row } from '../core/cd';
+import { mapRoot, tonicName } from './homeMap';
 import { blues, cycle, dominantOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
 import { article, open as openKB, setFacts } from './kb';
 import { H, S } from './svg';
@@ -42,17 +43,17 @@ export const INFO: Record<string, Entry> = {
   },
   scale: {
     fact: c => {
-      const [r, k] = c.home, tonic = k ? NAMES[(r + 3) % 12] : NAMES[r];
+      const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
       const up = spellUp(tonic, 4, 7), sharp = spellUp(tonic, 3, 6);
-      const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7), h = NAMES[r];
+      const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7), h = tonicName(r, k);
       const tt = !k ? `The tritone here is ${lt}–${four}; put ${v} under it and you get ${v}7, the engine of ${v}7 → ${tonic}. `
         : `${c.keyName} (natural minor) has its relative major’s tritone, ${lt}–${four}, in ii°; for a real pull home, minor keys raise the 7th: ${spellUp(h, 4, 7)}7 → ${c.homeName}. `;
-      return tt + `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${NAMES[(r + 7) % 12]} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
+      return tt + `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${tonicName(r + 7, 'm')} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
     },
   },
   circle: {
     fact: c => {
-      const [r, k] = c.home, tonic = k ? NAMES[(r + 3) % 12] : NAMES[r];
+      const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
       const arc = [spellUp(tonic, 3, 5), tonic, spellUp(tonic, 4, 7), spellUp(tonic, 1, 2), spellUp(tonic, 5, 9), spellUp(tonic, 2, 4), spellUp(tonic, 6, 11)];
       return `${c.keyName} is the arc ${arc.join(' ')}: a fifth below the tonic to five above. One step clockwise, ${spellUp(tonic, 4, 7)} major, keeps six of them and sharpens ${arc[0]}.`;
     },
@@ -93,7 +94,7 @@ export const INFO: Record<string, Entry> = {
     fact: c => {
       const t = c.sel;
       if (!t) return 'Click a chord to see which of its moves the key gives a meaning to.';
-      const key = { tonic: NAMES[c.home[0]], kind: c.home[1] }, os = movesOut(key, t), n = os.filter(o => interpretation(o)).length;
+      const key = { tonic: tonicName(...c.home), kind: c.home[1] }, os = movesOut(key, t), n = os.filter(o => interpretation(o)).length;
       return `${n} of ${triadName(t)}’s three moves ${n === 1 ? 'reads' : 'read'} differently in ${c.keyName}.`;
     },
   },
@@ -101,7 +102,7 @@ export const INFO: Record<string, Entry> = {
     fact: c => {
       const t = c.sel;
       if (!t) return 'Click a chord to see what leads into it in this key.';
-      const key = { tonic: NAMES[c.home[0]], kind: c.home[1] }, ins = movesIn(key, t);
+      const key = { tonic: tonicName(...c.home), kind: c.home[1] }, ins = movesIn(key, t);
       return ins.length ? `In ${c.keyName}, the first move that pulls toward ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term.toLowerCase()}.` : '';
     },
   },
@@ -150,13 +151,13 @@ export const INFO: Record<string, Entry> = {
   },
   keyFundamentals: {
     fact: c => {
-      const t = NAMES[c.home[1] ? (c.home[0] + 3) % 12 : c.home[0]];
+      const t = tonicName(mapRoot(...c.home), '');
       return `In ${t} major: ${spellUp(t, 3, 5)} → ${t} → ${spellUp(t, 4, 7)}. Two of the three are the IV and V of every 12-bar blues in ${t}.`;
     },
   },
   keyTriads: {
     fact: c => {
-      const t = NAMES[c.home[1] ? (c.home[0] + 3) % 12 : c.home[0]];
+      const t = tonicName(mapRoot(...c.home), '');
       return `${spellUp(t, 3, 5)} ${spellUp(t, 5, 9)} ${t}, ${t} ${spellUp(t, 2, 4)} ${spellUp(t, 4, 7)} and ${spellUp(t, 4, 7)} ${spellUp(t, 6, 11)} ${spellUp(t, 1, 2)}: every note of ${t} major, each once (only ${t} and ${spellUp(t, 4, 7)} twice).`;
     },
   },
@@ -165,7 +166,7 @@ export const INFO: Record<string, Entry> = {
   },
   keyChords: {
     fact: c => {
-      const t = NAMES[c.home[1] ? (c.home[0] + 3) % 12 : c.home[0]];
+      const t = tonicName(mapRoot(...c.home), '');
       return `In ${t} major, ii is ${spellUp(t, 1, 2)}m: on the map its ${spellUp(t, 1, 2)} is up and to the left of ${spellUp(t, 3, 5)}, not the ${spellUp(t, 1, 2)} to the right of ${spellUp(t, 4, 7)}.`;
     },
   },
@@ -173,7 +174,7 @@ export const INFO: Record<string, Entry> = {
     fact: () => '',
   },
   keyRelative: {
-    fact: c => c.home[1] ? `${c.keyName} uses the notes of ${NAMES[(c.home[0] + 3) % 12]} major.` : `${c.keyName}’s relative minor is ${spellUp(NAMES[c.home[0]], 5, 9)} minor.`,
+    fact: c => c.home[1] ? `${c.keyName} uses the notes of ${tonicName(mapRoot(...c.home), '')} major.` : `${c.keyName}’s relative minor is ${tonicName(c.home[0] + 9, 'm')} minor.`,
   },
   fundamentals: {
     fact: c => {

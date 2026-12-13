@@ -110,11 +110,12 @@ const MINOR_KEYS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯', 'D', 
 /** a key as written on sheet music: a theoretical key (G♯ major) becomes its enharmonic twin (A♭ major) */
 const practical = (n: string, list: string[]) => list.includes(n) ? n
   : list.filter(k => pcOf(k) === pcOf(n)).sort((x, y) => x.length - y.length)[0];
-/** the major and natural-minor keys whose chords include this triad, with its numeral in each */
+/** the major and minor keys whose chords include this triad, with its numeral in each: natural minor, plus the
+ *  major V every minor key takes from its harmonic form (E is V in A minor) */
 export function keysOf(t: Triad) {
   const R = t.names[0];
   const maj: [number, number, string][] = t.kind ? [[6, 10, 'ii'], [5, 8, 'iii'], [2, 3, 'vi']] : [[0, 0, 'I'], [4, 7, 'IV'], [3, 5, 'V']];
-  const min: [number, number, string][] = t.kind ? [[0, 0, 'i'], [4, 7, 'iv'], [3, 5, 'v']] : [[5, 9, 'III'], [2, 4, 'VI'], [1, 2, 'VII']];
+  const min: [number, number, string][] = t.kind ? [[0, 0, 'i'], [4, 7, 'iv'], [3, 5, 'v']] : [[5, 9, 'III'], [2, 4, 'VI'], [1, 2, 'VII'], [3, 5, 'V']];
   const fmt = (list: string[], rows: [number, number, string][]) => rows.map(([s, f, rn]) => ({ key: practical(spellUp(R, s, f), list), numeral: rn }));
   return { major: fmt(MAJOR_KEYS, maj), minor: fmt(MINOR_KEYS, min) };
 }

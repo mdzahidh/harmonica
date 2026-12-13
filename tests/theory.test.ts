@@ -65,7 +65,7 @@ describe('keys that contain a triad', () => {
   it('C major chord', () => {
     const k = keysOf(C);
     expect(k.major.map(x => x.key + ' ' + x.numeral)).toEqual(['C I', 'G IV', 'F V']);
-    expect(k.minor.map(x => x.key + ' ' + x.numeral)).toEqual(['A III', 'E VI', 'D VII']);
+    expect(k.minor.map(x => x.key + ' ' + x.numeral)).toEqual(['A III', 'E VI', 'D VII', 'F V']);
   });
   it('A minor chord', () => {
     const k = keysOf(Am);
@@ -134,4 +134,13 @@ describe('practiceMoves: the main reason for each move', () => {
   it('over A7', () => expect(rs(0)).toEqual(['blue 3rd', 'resolve', 'resolve', 'blue 5th', 'resolve', '7th harmonic', 'blue 3rd', 'tension']));
   it('over D7', () => expect(rs(1)).toEqual(['resolve', '7th harmonic', 'resolve', 'blue 3rd', '7th harmonic']));
   it('over E7', () => expect(rs(2)).toEqual(['blue 3rd', 'resolve', 'resolve', 'resolve', 'tension']));
+});
+
+describe('key tonics as the map spells them', () => {
+  it('D♭ major, D♯ minor, G♯ minor', async () => {
+    const { tonicName, keyDegree } = await import('../src/view/homeMap');
+    expect([tonicName(1, ''), tonicName(3, 'm'), tonicName(8, 'm'), tonicName(10, 'm'), tonicName(6, '')]).toEqual(['D♭', 'D♯', 'G♯', 'B♭', 'F♯']);
+    expect(keyDegree('B', 11, 3, 'm')).toBe('6̂'); expect(keyDegree('C♯', 1, 3, 'm')).toBe('7̂');   // not ♯♯5̂, ♯♯6̂
+    expect(keyDegree('D♭', 1, 1, '')).toBe('1̂');
+  });
 });

@@ -6,13 +6,27 @@
 // (shifted by the comma 81/80, or by a further 12 fifths for E/C♯m, F♯/E♭m and B/A♭m, which then
 // spells C♯m as D♭♭…). Drawing the major's copy keeps the two maps identical, spelling included.
 // Every number still comes from core: the minor home's rows are matched to the major map by chord.
-import { degreeOf, fret, mod, names, pcTD, type Pt, type Row } from '../core/cd';
+import { fret, mod, names, pcTD, type Pt, type Row } from '../core/cd';
 import { buildMap, type MapModel } from '../core/map';
 
 const key = (r: Row) => `${r.root}|${r.kind}`;
 
 /** the relative major's root: the one map a key and its relative minor share */
 export const mapRoot = (r: number, k: '' | 'm') => k === '' ? r : mod(r + 3, 12);
+
+/** a key's tonic as the map spells its home (and as players write it): D♭ major (5♭, not C♯'s 7♯), G♯ minor
+ *  (5♯, not A♭'s 7♭), D♯ minor (6♯, on F♯ major's map, its relative) */
+const MAJOR = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const MINOR = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'];
+export const tonicName = (r: number, k: '' | 'm') => (k === '' ? MAJOR : MINOR)[mod(r, 12)];
+const STEPS = { '': [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
+/** a note's scale degree (♭3̂, ♯4̂ …) in the key on root r, counted by letter from the tonic as tonicName spells it
+ *  (core's degreeOf spells the root its own way, E♭ for D♯ minor, and gives C♯ there as ♯♯6̂) */
+export function keyDegree(nm: string, f: number, r: number, k: '' | 'm') {
+  const L = (x: string) => 'CDEFGAB'.indexOf(x[0]);
+  const d = mod(L(nm) - L(tonicName(r, k)), 7), diff = mod(f - (r + STEPS[k][d]) + 6, 12) - 6;
+  return (diff > 0 ? '♯'.repeat(diff) : '♭'.repeat(-diff)) + (d + 1) + '̂';
+}
 
 /** below: rows of notes under the neighbourhood. The Key view adds one: it repeats the pitches three rows
  *  up, shifted along the fifths, so the map shows how its top continues (three major 3rds make an octave) */
@@ -40,7 +54,7 @@ export function homeMap(r0: number, k0: '' | 'm', below = 0): MapModel {
     }),
     notes: M.notes.map(n => {
       const p: Pt = [n.a, n.b], f = fret([n.a - ra, n.b - rb]);
-      return { ...n, names: names(p).map(s => `${s} (${degreeOf(s, fret(p), r0, 'm')})`),
+      return { ...n, names: names(p).map(s => `${s} (${keyDegree(s, fret(p), r0, 'm')})`),
         vl: Math.min(f, 12 - f), td12: pcTD(f), root: n.a === ra && n.b === rb };
     }),
     tritone: { ...M.tritone, chord: `${M.tritone.row.chord} (${rowOf.get(key(M.tritone.row))!.key})`, row: rowOf.get(key(M.tritone.row))! },

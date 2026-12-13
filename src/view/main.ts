@@ -1,10 +1,10 @@
 // Harmonica: the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
-import { NAMES, degreeOf, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
+import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { homeMap, mapRoot } from './homeMap';
+import { homeMap, keyDegree, mapRoot, tonicName } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
@@ -132,7 +132,7 @@ legendBtn.addEventListener('click', () => { settings.legendOpen = !settings.lege
 syncLegend();
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
-setWidget('keyBasics', el => renderKeyBasics(el, NAMES[mapRoot(...home)], { name: NAMES[home[0]], minor: home[1] === 'm' }));
+setWidget('keyBasics', el => renderKeyBasics(el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }));
 setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
 type Fold = 'dockOpen';
 const toggle = (k: Fold) => { settings[k] = !settings[k]; save(); draw(); };
@@ -247,7 +247,7 @@ function dockChrome() {
 }
 // the neck under the map: the key's scale (or a mode) or the chord on display, in the picked box or all five
 const drawScale = () => renderDock(scaleBox, {
-  T: NAMES[mapRoot(...home)], home: { name: NAMES[home[0]], minor: home[1] === 'm' }, key: { tonic: NAMES[home[0]], kind: home[1] },
+  T: tonicName(mapRoot(...home), ''), home: { name: tonicName(...home), minor: home[1] === 'm' }, key: keyOf(),
   keyName: keyName(), chord: cardChord, level: settings.level, pair: pairInput(),
 });
 /** an upper triad picked in the panel: the chord it makes, on the map and the neck; let go, the selection's own */
@@ -264,7 +264,7 @@ const drawBluesNeck = () => {
   const root = bluesRoot(), b = blues(root), r = bluesChord === null ? null : readChord(b.chords[bluesChord].name);
   if (bluesChord !== neckBluesChord) { neckBluesChord = bluesChord; if (bluesChord !== null) showOnNeck('chord'); }
   renderDock(scaleBox, {
-    T: NAMES[mapRoot(home[0], 'm')], home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
+    T: spellUp(root, 2, 3), home: { name: root, minor: true }, key: { tonic: root, kind: 'm' },
     keyName: `${root} blues`, chord: cardChord ?? (r?.ok ? r.chord : null),
     blues: true, level: settings.level, pair: pairInput(),
   });
@@ -495,7 +495,7 @@ function drawBlues() {
   if (selected || selNote) showBluesSelection();
   else {
     lineSlot.replaceChildren();
-    renderBlues(panel, { root: bluesRoot(), relMajor: NAMES[mapRoot(home[0], 'm')], chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
+    renderBlues(panel, { root: bluesRoot(), relMajor: spellUp(bluesRoot(), 2, 3), chord: bluesChord, bar: bluesBarIdx, lead: bluesLead(), level: settings.level }, {
       bar: i => { const c = b.chords.indexOf(b.form[i]); [bluesBarIdx, bluesChord] = bluesBarIdx === i ? [null, null] : [i, c]; draw(); },
       preview: showMove,
     });
@@ -583,8 +583,9 @@ function setHome(h: Home) {
 }
 
 // ---------------------------------------------------------------- the selected chord
-const keyName = () => `${NAMES[home[0]]} ${home[1] ? 'minor' : 'major'}`;
-const keyOf = () => ({ tonic: NAMES[home[0]], kind: home[1] });
+const keyName = () => `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`;
+const keyOf = () => ({ tonic: tonicName(...home), kind: home[1] });
+const homeName = () => tonicName(...home) + home[1];
 const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
 // in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
 // a pick on the map (or in the panel) empties the chord box: it would name another chord. Typing a plain triad
@@ -766,14 +767,14 @@ function draggable(card: HTMLElement) {
   });
 }
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
-  ({ key: keyOf(), keyName: keyName(), homeName: name(...home), triad, row });
+  ({ key: keyOf(), keyName: keyName(), homeName: homeName(), triad, row });
 const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) }, go: p => goTo(p) };
 /** a note's pure pitch, for the Advanced note panel: its interval to home as 3ᵃ·5ᵇ (a harmonic of home, or home one
  *  of its harmonics, where the steps all go one way), and that interval pure against its frets (12-TET) */
 function pureLines(p: Pt, nm: string): string[] {
   const root = model.notes.find(n => n.root);
   if (!root) return [];
-  const da = p[0] - root.a, db = p[1] - root.b, h = NAMES[home[0]];
+  const da = p[0] - root.a, db = p[1] - root.b, h = tonicName(...home);
   const sup = (k: number) => String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
   const ratio = [da ? `3${da === 1 ? '' : sup(da)}` : '', db ? `5${db === 1 ? '' : sup(db)}` : ''].filter(Boolean).join('·') || '1';
   const cents = ((1200 * (da * Math.log2(3) + db * Math.log2(5))) % 1200 + 1200) % 1200, et = mod(7 * da + 4 * db, 12) * 100;
@@ -824,7 +825,7 @@ function showSelection() {
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
     const [nm, alt] = names(selNote);
-    renderNotePanel(panel, nm, alt, degreeOf(nm, fret(selNote), home[0], home[1]), { tonic: NAMES[home[0]], kind: home[1] }, keyName(),
+    renderNotePanel(panel, nm, alt, keyDegree(nm, fret(selNote), home[0], home[1]), keyOf(), keyName(),
       { chord: c => { noteChord = c; handle.chord(c); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
     paintSelection();
     showCard(null);
@@ -867,7 +868,7 @@ svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1]).neighbourhood;
-  return { home, homeName: name(...home), keyName: keyName(), rows, sel: selected ? triadOf(selected) : null, selRow: selected?.row ?? null };
+  return { home, homeName: homeName(), keyName: keyName(), rows, sel: selected ? triadOf(selected) : null, selRow: selected?.row ?? null };
 });
 
 // ---------------------------------------------------------------- the view switch
@@ -893,7 +894,7 @@ NAMES.forEach((n, r) => {
 for (let i = 0; i < 12; i++) {
   const r = mod(7 * i, 12), m = mod(r + 9, 12);
   const key = (root: number, k: '' | 'm') => {
-    const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, NAMES[root] + k);
+    const b = H('button', { type: 'button', 'data-r': root, 'data-k': k }, tonicName(root, k) + k);
     b.addEventListener('click', () => setHome([root, k]));
     return b;
   };
