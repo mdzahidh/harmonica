@@ -521,8 +521,12 @@ const keyName = () => `${NAMES[home[0]]} ${home[1] ? 'minor' : 'major'}`;
 const keyOf = () => ({ tonic: NAMES[home[0]], kind: home[1] });
 const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
 // in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
-function select(t: MapTriangle | null) { selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
-function selectNote(p: Pt | null) { selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
+// a pick on the map (or in the panel) empties the chord box: it would name another chord. Typing a plain triad
+// picks its triangle, as a click would, and leaves the box as typed
+let fromTyping = false;
+const clearTyped = () => { if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
+function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
+function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
 /** P, R or L: the reflected triangle if it is drawn, else the nearest drawn copy of that chord */
 function follow(mv: Move) {
   const want = mv.target.place.join(), [, ta, tb] = mv.target.place;
@@ -554,7 +558,7 @@ let shownFor = '';
 /** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
 function showMove(p: BluesPreview | null) {
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
-  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality] }); }
+  if (p?.away) { handle.transition(null); handle.chord({ name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality] }, 'move'); }
   else handle.transition(p && transitionView(p));
   showCard(p ? p.name : baseChord());
   if (!p || !p.here) { lineSlot.replaceChildren(); return; }
@@ -734,7 +738,17 @@ function readTyped() {
   const r = readChord(chordIn.value);
   chordIn.classList.toggle('bad', !r.ok && !!r.error);
   chordErr.replaceChildren(...(!r.ok && r.error ? [r.error] : []));
-  if (r.ok) { typed = r.chord; selected = null; selNote = null; showSelection(); }
+  if (r.ok) {
+    // a plain major or minor triad (no other bass) is a triangle of the map: picked as a click picks it, with its
+    // moves and its place in the key; the copy nearest home
+    const c = r.chord, f = c.formula.join(' ');
+    if ((f === '1 3 5' || f === '1 ♭3 5') && (!c.bass || pcOf(c.bass) === pcOf(c.root))) {
+      const [, a, b] = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0];
+      const t = nearest(c.root, f === '1 3 5' ? '' : 'm', a, b);
+      if (t) { fromTyping = true; select(t); fromTyping = false; return; }
+    }
+    typed = c; selected = null; selNote = null; showSelection();
+  }
   else if (!chordIn.value.trim() && typed) select(null);
 }
 chordIn.addEventListener('input', readTyped);

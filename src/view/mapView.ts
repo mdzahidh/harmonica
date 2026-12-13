@@ -78,7 +78,7 @@ export interface MapHandle {
   /** a selected note (its lattice point), instead of a chord */
   selectNote(p: Pt | null): void;
   /** a chord built from the selected note (or holding it), drawn on the map: its tones as lattice steps from its root */
-  chord(c: { name: string; root: number; shape: Pt[] } | null): void;
+  chord(c: { name: string; root: number; shape: Pt[] } | null, look?: 'pick' | 'move'): void;
   blues(b: BluesOverlay | null): void;
   /** the flat map folding into the circle of fifths: 0 the map … 1 the top three rows in one line of fifths …
    *  2 bent into a circle … 3 the plain circle; done() when it gets there */
@@ -100,10 +100,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const pat = patternDefs(svg, 0.17);
   const root = S('g'), layer = (cls: string) => { const g = S('g', { class: cls }); root.append(g); return g; };
   const gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
-    gSel = layer('sel'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
+    gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
     gLink = layer('links');
   gLink.setAttribute('pointer-events', 'none');
-  gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none');
+  gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none'); gPick.setAttribute('pointer-events', 'none');
   gBluesBase.setAttribute('pointer-events', 'none'); gBlues.setAttribute('pointer-events', 'none');
   svg.append(root);
   const has = new Set(m.notes.map(n => id([n.a, n.b])));
@@ -380,8 +380,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   // ---- a chord built from the selected note: its tones on the lattice, its intervals as the map draws them
   // (5ths and major 3rds solid, minor 3rds dotted), its triangles tinted, the selected note's copy as anchor
-  function chord(c: { name: string; root: number; shape: Pt[] } | null) {
+  // look: 'pick', a chord picked (typed in, or from a note's chords), drawn as a click on the map draws its pick: a
+  // near-black outline along its edges; 'move', the other end of a move in the panel, in the moves' blue
+  function chord(c: { name: string; root: number; shape: Pt[] } | null, look: 'pick' | 'move' = 'pick') {
     chordAt = null;
+    gPick.replaceChildren();
     if (!c) { gMoveBase.replaceChildren(); gMove.replaceChildren(); litMove = []; relight(); return; }
     transition(null);
     // anchored on the selection; a chord typed in, with nothing selected, on the tonic
@@ -400,20 +403,27 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1];
       return on(u) && on(w) && (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
     const third = (u: Pt, w: Pt) => Math.abs(w[0] - u[0]) === 1 && w[1] - u[1] === -(w[0] - u[0]);
-    for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) for (let k = j + 1; k < q.length; k++)
+    const pick = look === 'pick', ink = pick ? '#111827' : MV, gBase = pick ? gPick : gMoveBase;
+    if (!pick) for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) for (let k = j + 1; k < q.length; k++)
       if (adj(q[i], q[j]) && adj(q[j], q[k]) && adj(q[i], q[k]))
         gMoveBase.append(S('polygon', { points: [q[i], q[j], q[k]].map(p => P(p).join(',')).join(' '), fill: MV, 'fill-opacity': 0.14 }));
     for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
       const [[x1, y1], [x2, y2]] = [P(q[i]), P(q[j])];
-      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: MV, 'stroke-linecap': 'round',
-        ...(third(q[i], q[j]) ? { 'stroke-width': FS * 0.3, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.2 }) }));
+      // picked: every edge as the pick's outline (a triangle typed in looks just like one clicked)
+      gBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-linecap': 'round',
+        ...(pick ? { 'stroke-width': FS * 0.3 } : third(q[i], q[j]) ? { 'stroke-width': FS * 0.3, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.2 }) }));
     }
     // a tone with no lattice neighbor in the chord (a 9th, a 13th) hangs on a thin dashed line from the root
-    for (const p of q.slice(1)) if (on(p) && on(q[0]) && !q.some(o => o !== p && adj(o, p))) {
+    const alone = (p: Pt) => !q.some(o => o !== p && adj(o, p));
+    for (const p of q.slice(1)) if (on(p) && on(q[0]) && alone(p)) {
       const [[x1, y1], [x2, y2]] = [P(q[0]), P(p)];
-      gMoveBase.append(S('line', { x1, y1, x2, y2, stroke: MV, 'stroke-width': FS * 0.1, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
+      gBase.append(S('line', { x1, y1, x2, y2, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.4} ${FS * 0.3}` }));
     }
-    for (const p of q.filter(on)) { const [x, y] = P(p); gMove.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.16, fill: 'none', stroke: MV, 'stroke-width': NR * 0.12 })); }
+    // its notes ringed (picked: only a note no edge reaches, as a picked note is ringed)
+    for (const p of q.filter(on)) if (!pick || alone(p)) {
+      const [x, y] = P(p);
+      (pick ? gPick : gMove).append(S('circle', { cx: x, cy: y, r: nr(p) * (pick ? 1.12 : 1.16), fill: 'none', stroke: ink, 'stroke-width': pick ? FS * 0.3 : NR * 0.12 }));
+    }
     // its name: inside its first triangle, under the map's own chord name; a chord with no triangle (sus,
     // diminished) at its middle, moved below any note circle it would sit on
     const mean = (ps: Pt[]) => ps.map(P).reduce(([x, y], [u, v]) => [x + u / ps.length, y + v / ps.length], [0, 0]);
@@ -423,7 +433,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     let [lx, ly] = mean(tr ?? q);
     if (tr) ly += FS * 1.05;
     else if (m.notes.some(n => Math.hypot(P([n.a, n.b])[0] - lx, P([n.a, n.b])[1] - ly) < NR * 1.3)) ly += NR * 1.75;
-    gMove.append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * 0.95, 'font-weight': 700, fill: MV, 'text-anchor': 'middle',
+    // (a plain triad picked on its own triangle needs no name: the map's is there)
+    const ownTri = pick && q.length === 3 && !!tr && m.triangles.some(t => vkey(tri(...t.place)) === vkey(q) && t.names.some(n => n === c.name));
+    if (!ownTri) gMove.append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * 0.95, 'font-weight': 700, fill: ink, 'text-anchor': 'middle',
       stroke: '#fff', 'stroke-width': FS * 0.2, 'paint-order': 'stroke' }, c.name));
     // its notes and any triangle among them come forward under the scale boundary
     litMove = [...q.map(id), ...q.flatMap((a, i) => q.slice(i + 1).flatMap((b, j) => q.slice(i + j + 2).map(c3 => vkey([a, b, c3]))))];
