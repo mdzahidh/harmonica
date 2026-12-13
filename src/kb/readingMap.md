@@ -25,6 +25,15 @@ Read right to left, each edge gives its [[inversion|inversion]]: a perfect 4th, 
 
 With **Scale boundary** on, the six triangles inside it are the key's chords (I ii iii IV V vi). The red band is the scale's [[tritone|tritone]], the two ends of its diminished chord vii°. A note can appear twice, a [[comma|comma]] apart: on a guitar they are the same fret.
 
+## The map wraps round
+
+On pure ratios the grid is endless: no chain of 5ths and 3rds ever lands exactly on its start ([[comma|comma]]). A guitar ignores those small misses. A 5th is 7 frets and a major 3rd 4, so the note at (a, b) is fret 7a + 4b, counted modulo 12. Two moves come back to the same fret:
+
+- **4 fifths right, 1 third down**, (4, −1): 28 − 4 = 24 frets, two octaves. In pure tuning, the syntonic comma (21.5¢).
+- **3 thirds up**, (0, 3): 12 frets, one octave. In pure tuning, the lesser diesis 128/125 (41¢).
+
+Glue the grid along those two steps and it closes into a ring with a hole: a torus, with exactly 12 points (|4·3 − (−1)·0| = 12), one per fret. That is the fretboard's own shape, as the neck repeats every 12 frets. The map shows one window of the endless sheet. A faded chord or note at its edge is a point the torus has already drawn: click it, and an arrow goes to its copy, which is on the same frets.
+
 ## Two distances
 
 - **[[vl|Voice-leading distance]] (VL)** counts the frets your fingers move when each note goes to its nearest note in the next chord.

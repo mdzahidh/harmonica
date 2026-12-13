@@ -11,7 +11,7 @@ import { mapHelp, neckHelp } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
-import { renderPanel, type Preview } from './panel';
+import { previews, renderPanel, type Preview } from './panel';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { onBox } from './neck';
@@ -85,6 +85,17 @@ const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, '+'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0', title: 'Fit' }, '⤢'));
+// back and forward through the chords picked (the trail: see remember())
+const navIcon = (back: boolean) => {
+  const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  g.append(S('path', { d: back ? 'M10 3 L5 8 L10 13' : 'M6 3 L11 8 L6 13', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return g;
+};
+const backBtn = H('button', { type: 'button', class: 'btn icon', 'aria-label': 'Back' }, navIcon(true));
+const fwdBtn = H('button', { type: 'button', class: 'btn icon', 'aria-label': 'Forward' }, navIcon(false));
+backBtn.addEventListener('click', () => goStop(stopAt - 1));
+fwdBtn.addEventListener('click', () => goStop(stopAt + 1));
+const navBar = H('div', { class: 'mapnav', role: 'group', 'aria-label': 'Back and forward through the chords picked' }, backBtn, fwdBtn);
 const legend = H('div', { class: 'legend' });
 // at the map's left: the legend; by the map's top-left corner, its help (articles, and a tip)
 const guideCard = mapHelp();
@@ -246,7 +257,7 @@ const drawBluesNeck = () => {
 // the key's box, picked under the map or in the chord shapes: both redraw
 onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
 const homePick = H('span', { class: 'k' }, 'Home');
-const mapwrap = H('div', { class: 'mapwrap' }, svg, mapSide, guideCard.el, zoomBar, lineSlot);
+const mapwrap = H('div', { class: 'mapwrap' }, svg, mapSide, guideCard.el, navBar, zoomBar, lineSlot);
 const stage = H('div', { class: 'stage three' },
   H('section', { class: 'diagram' }, layerBar, bluesBar, mapwrap),
   rightCol, dock);
@@ -526,8 +537,58 @@ const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.pla
 // picks its triangle, as a click would, and leaves the box as typed
 let fromTyping = false;
 const clearTyped = () => { if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
-function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
-function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else showSelection(); }
+function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
+function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
+
+// ---------------------------------------------------------------- back and forth
+// Every chord (or note) gone to in the Key view is a stop on a trail: Back and Forward step along it, as a
+// browser's do. A move only shown is not a stop; Go makes it one. Typing makes one stop per chord read, not one
+// per key pressed. Fifty stops at most
+type Stop = { home: string } & ({ kind: 'tri'; place: string; name: string } | { kind: 'typed'; text: string } | { kind: 'note'; p: Pt; name: string } | { kind: 'none' });
+const trail: Stop[] = [];
+let stopAt = -1, replaying = false, typedAt = 0;
+const stopName = (s: Stop) => s.kind === 'tri' ? s.name : s.kind === 'typed' ? s.text : s.kind === 'note' ? `the note ${s.name}` : 'nothing picked';
+function current(): Stop {
+  const h = home.join();
+  if (typed) return { home: h, kind: 'typed', text: typed.name };
+  if (selected) { const tr = triadOf(selected); return { home: h, kind: 'tri', place: selected.place.join(), name: triadName(tr) }; }
+  if (selNote) return { home: h, kind: 'note', p: selNote, name: names(selNote)[0] };
+  return { home: h, kind: 'none' };
+}
+function remember() {
+  if (replaying || settings.mode !== 'key') return;
+  const s = current(), last = trail[stopAt];
+  if (last && JSON.stringify(last) === JSON.stringify(s)) return;
+  if (s.kind === 'none' && !last) return;
+  // a chord typed in a moment after the last one, still typing: the same stop, updated
+  if (s.kind === 'typed' && last?.kind === 'typed' && Date.now() - typedAt < 1500) { trail[stopAt] = s; typedAt = Date.now(); syncNav(); return; }
+  if (s.kind === 'typed') typedAt = Date.now();
+  trail.splice(stopAt + 1, trail.length, s); stopAt = trail.length - 1;
+  if (trail.length > 50) { trail.shift(); stopAt--; }
+  syncNav();
+}
+function goStop(i: number) {
+  const s = trail[i];
+  if (!s) return;
+  replaying = true;
+  try {
+    stopAt = i;
+    if (s.home !== home.join()) { const [r, k] = s.home.split(','); setHome([+r, k as '' | 'm']); }
+    if (s.kind === 'tri') select(model.triangles.find(t => t.place.join() === s.place) ?? null);
+    else if (s.kind === 'typed') { chordIn.value = s.text; readTyped(); }
+    else if (s.kind === 'note') selectNote(s.p);
+    else select(null);
+  } finally { replaying = false; }
+  syncNav();
+}
+function syncNav() {
+  const b = trail[stopAt - 1], f = trail[stopAt + 1];
+  (backBtn as HTMLButtonElement).disabled = !b; (fwdBtn as HTMLButtonElement).disabled = !f;
+  backBtn.title = b ? `Back to ${stopName(b)}` : 'Back: nothing before this';
+  fwdBtn.title = f ? `Forward to ${stopName(f)}` : 'Forward: nothing after this';
+  navBar.hidden = settings.mode !== 'key';
+}
+syncNav();
 /** P, R or L: the reflected triangle if it is drawn, else the nearest drawn copy of that chord */
 function follow(mv: Move) {
   const want = mv.target.place.join(), [, ta, tb] = mv.target.place;
@@ -546,13 +607,26 @@ function goChord(name: string, kind: '' | 'm') {
   const [, a, b] = selected?.place ?? ['up', 0, 0];
   select(nearest(name, kind, a, b));
 }
+/** go to a move's other chord: a major or minor triad is picked on the map (its copy nearest the selection), any
+ *  other chord as if typed in */
+function goTo(p: Preview) {
+  if (!p.shape && (p.quality === '' || p.quality === 'm')) goChord(p.root, p.quality);
+  else { chordIn.value = p.name; readTyped(); }
+}
+/** a badge on the map shows its move as its row in the panel does: the row, found by its move, is pressed */
+function showRow(key: string) {
+  const b = panel.querySelector<HTMLElement>(`[data-move="${CSS.escape(key)}"]`);
+  if (!b) return false;
+  b.click(); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  return true;
+}
 /** a move from the panel, for the map: the other chord's shape on the lattice, and its voices as pitch classes */
 const SHAPE: Record<Quality, Pt[]> = {
   '': [[0, 0], [0, 1], [1, 0]], m: [[0, 0], [1, -1], [1, 0]], '7': [[0, 0], [0, 1], [1, 0], [2, -1]], m7: [[0, 0], [1, -1], [1, 0], [2, -1]],
   '°': [[0, 0], [1, -1], [2, -2]], '°7': [[0, 0], [1, -1], [2, -2], [3, -3]],
 };
 const transitionView = (p: Preview): TransitionView => ({
-  name: p.name, root: pcOf(p.root), shape: SHAPE[p.quality], dir: p.dir, held: p.held.map(pcOf),
+  name: p.name, root: pcOf(p.root), shape: p.shape ?? SHAPE[p.quality], free: !!p.shape, dir: p.dir, held: p.held.map(pcOf),
   moves: p.moves.map(v => ({ from: pcOf(v.from), to: pcOf(v.to), frets: v.frets })),
 });
 let shownFor = '';
@@ -569,7 +643,7 @@ function showMove(p: BluesPreview | null) {
     panel.querySelectorAll('.move[aria-pressed="true"], .irow[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
     panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     showMove(null);
-  });
+  }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined);
   lineSlot.replaceChildren(card);
   draggable(card);
   requestAnimationFrame(() => moveCard(0, 0));   // a card of another size keeps the place, inside the map
@@ -612,10 +686,11 @@ function showSelection() {
     renderTypedPanel(panel, typed, { close: () => select(null) });
     // its half-step moves: badges on the map's notes, and a list in the panel; either goes to the chord it makes
     const steps = halfSteps(typed), go = (name: string) => { chordIn.value = name; readTyped(); };
-    if (steps.length) panel.append(halfStepSection(typed, steps, go));
+    if (steps.length) panel.append(halfStepSection(typed, steps));
     panel.append(upperGroup(typed, keyOf(), keyName(), upperEv));
     handle.select(null);
-    handle.chord(typedShape(typed), 'pick', steps.filter(m => m.use).map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`, go: () => go(m.chord.name) })));
+    handle.chord(typedShape(typed), 'pick', steps.filter(m => m.use).map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
+      show: () => { showRow(`out|${m.chord.name}`); }, go: () => go(m.chord.name) })));
     showCard(typed);
     return;
   }
@@ -634,7 +709,7 @@ function showSelection() {
   if (rc) panel.append(upperGroup(rc, keyOf(), keyName(), upperEv));
   handle.select({
     place: t.place,
-    edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, go: () => follow(m) })),
+    edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
   });
   showCard(tr.names[0] + tr.kind);
 }
@@ -645,14 +720,16 @@ function showSelection() {
 // chord color: the Chord box or the row (a chord clicked on the map is marked there already).
 /** a typed chord's half-step moves, listed: the note that moves, and the chord it makes. Those in common use
  *  first, each named (a line cliché, a suspension …); the rest, correct but rarely heard as a change, apart */
-function halfStepSection(c: TypedChord, steps: HalfStep[], go: (name: string) => void) {
+function halfStepSection(c: TypedChord, steps: HalfStep[]) {
   const row = (m: HalfStep) => {
     const b = H('button', { type: 'button', class: 'srow' + (m.use ? '' : ' theory'),
-      title: `${m.from} → ${m.to}: ${m.chord.name} (${m.kind})${m.use ? `. ${m.use.name}: ${m.use.about}` : ''}. Click to go there` },
+      title: `${m.from} → ${m.to}: ${m.chord.name} (${m.kind})${m.use ? `. ${m.use.name}: ${m.use.about}` : ''}. Click to show the move on the map` },
       H('span', { class: 'sarrow' }, m.dir > 0 ? '↑' : '↓'), H('span', { class: 'snote' }, `${m.from} → ${m.to}`),
       H('b', {}, m.chord.name), H('span', { class: 'stype' }, m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind));
-    b.addEventListener('click', () => go(m.chord.name));
-    return b;
+    // like every move in the panel: a click shows it on the map, with its card; the card's Go goes there
+    return previews(b, { name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
+      held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }],
+      here: { name: c.name, root: c.root, quality: '' } }, { preview: showMove, close: () => select(null) });
   };
   const known = steps.filter(m => m.use), rare = steps.filter(m => !m.use);
   return H('section', { class: 'psec steps' }, H('h3', {}, 'Half-step moves', info('halfSteps')),
@@ -768,7 +845,7 @@ function readTyped() {
       const t = nearest(c.root, f === '1 3 5' ? '' : 'm', a, b);
       if (t) { fromTyping = true; select(t); fromTyping = false; return; }
     }
-    typed = c; selected = null; selNote = null; showSelection();
+    typed = c; selected = null; selNote = null; showSelection(); remember();
   }
   else if (!chordIn.value.trim() && typed) select(null);
 }

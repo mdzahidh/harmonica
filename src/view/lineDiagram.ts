@@ -8,7 +8,7 @@ import { pcOf } from './theory';
 import type { Quality, VoiceMove } from './transitions';
 
 export interface LineMove {
-  src: { name: string; root: string; quality: Quality };
+  src: { name: string; root: string; quality?: Quality };
   dst: { name: string; root: string };
   held: string[]; moves: VoiceMove[];
 }
@@ -72,7 +72,7 @@ export function lineDiagram(m: LineMove) {
 }
 
 /** the card on the map that holds the diagram: a grip to drag it by, a title, the diagram, a close button */
-export function lineCard(m: LineMove, close: () => void) {
+export function lineCard(m: LineMove, close: () => void, go?: { name: string; act: () => void }) {
   const x = H('button', { type: 'button', class: 'lc-close', 'aria-label': 'Close' });
   const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
   s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
@@ -81,5 +81,9 @@ export function lineCard(m: LineMove, close: () => void) {
   // a grip: the head drags the card around the map
   const g = S('svg', { viewBox: '0 0 10 16', width: 10, height: 16, class: 'lc-grip', 'aria-hidden': 'true' });
   for (const cx of [2.5, 7.5]) for (const cy of [3, 8, 13]) g.append(S('circle', { cx, cy, r: 1.5, fill: 'currentColor' }));
-  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, `${m.src.name} → ${m.dst.name}`), x), lineDiagram(m));
+  // going there: the move was only shown; this makes its other chord the one picked (Back returns)
+  const goB = go ? H('button', { type: 'button', class: 'lc-go', title: `Make ${go.name} the chord on display` }, `Go to ${go.name}`) : null;
+  goB?.addEventListener('click', go!.act);
+  return H('div', { class: 'line-card' }, H('div', { class: 'lc-head', title: 'Drag to move' }, g, H('b', {}, `${m.src.name} → ${m.dst.name}`), x), lineDiagram(m),
+    ...(goB ? [H('div', { class: 'lc-foot' }, goB)] : []));
 }

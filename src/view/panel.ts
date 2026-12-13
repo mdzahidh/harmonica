@@ -4,7 +4,7 @@
 // then the keys it belongs to. Wording follows the
 // book (Chapters 7–8) for the moves and standard teaching for their names; the quoted lines are Zahid's
 // harmony notes (reference/key-story), shown where they hold in every key.
-import type { Row } from '../core/cd';
+import type { Pt, Row } from '../core/cd';
 import { info } from './info';
 import { functionOf, keysOf, qualityName, stepWords, triadName, type Triad } from './theory';
 import { interpretation, movesIn, movesOut, movesToAnyKey, numeralOf, outsideReadings, roleIn, sameAsAnyKey, voiceMoves, type AnyIn, type In, type Key, type Out, type Quality, type Reading, type VoiceMove } from './transitions';
@@ -12,17 +12,21 @@ import { H, S, warnIcon } from './svg';
 
 /** a move to show on the map: the other chord, which way it goes, and its voices (note names) */
 export interface Preview { name: string; root: string; quality: Quality; dir: 'in' | 'out'; held: string[]; moves: VoiceMove[];
+  /** any other chord (a half-step move's): its tones as lattice steps from its root, in place of the quality's shape */
+  shape?: Pt[];
   /** the selected chord, the move's other end (filled in by the panel) */
   here?: { name: string; root: string; quality: Quality } }
 export interface PanelEvents { preview(p: Preview | null): void; close(): void }
 
-/** a row that shows its move on the map: a toggle, one at a time across the panel; the key never changes */
-function previews(b: HTMLElement, p: Preview, ev: PanelEvents) {
+/** a row that shows its move on the map: a toggle, one at a time across the panel; the key never changes. A badge
+ *  on the map for the same move finds it by data-move */
+export function previews(b: HTMLElement, p: Preview, ev: PanelEvents) {
   b.setAttribute('aria-pressed', 'false');
-  b.title = 'Show this move on the map';
+  b.dataset.move = `${p.dir}|${p.name}`;
+  if (!b.title) b.title = 'Show this move on the map';
   b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') !== 'true';
-    b.closest('.panel, aside, body')!.querySelectorAll('[aria-pressed="true"].move, [aria-pressed="true"].irow, [aria-pressed="true"].trow').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.closest('.panel, aside, body')!.querySelectorAll('[aria-pressed="true"].move, [aria-pressed="true"].irow, [aria-pressed="true"].trow, [aria-pressed="true"].srow').forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', String(on));
     ev.preview(on ? p : null);
   });
