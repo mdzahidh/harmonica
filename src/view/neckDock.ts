@@ -10,7 +10,7 @@ import { chordScale, triadsOver, type ChordScale } from './chordScale';
 import { parts } from './chordShapes';
 import type { TypedChord } from './chordText';
 import { info } from './info';
-import { boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
+import { bandX, boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S, warnIcon } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
@@ -254,6 +254,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const under: SVGElement[] = [];               // drawn under the dots: triads' links, barres
   const invTags: SVGElement[] = [];             // over them (Advanced): each triad's inversion
   const tagged: { set: number; frets: number[]; inv: number }[] = [];
+  const starEls: SVGElement[] = [], linked: { set: number; frets: number[] }[] = [];
   let avoidSeen = false;                        // an avoid note ringed (Advanced): the key under the neck says what it is
   const muted: number[] = [];
   const fingerAt = new Map<string, number>();     // "string,fret" → the finger on it (the overlay), once per barre
@@ -300,7 +301,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         });
         const ln = S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' });
         ln.append(S('title', {}, INV[tr.inv])); under.push(ln);
-        if (advanced) tagged.push(tr);       // its inversion tagged once every dot is placed (below)
+        linked.push(tr); if (advanced) tagged.push(tr);       // its inversion tagged once every dot is placed (below)
         drawn.push(tr);
       }
       if (own.length > 1) caption.push(H('div', { class: 'alts' }, H('span', { class: 'cc-note' }, 'Triad:'),
@@ -313,10 +314,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // the key's home note: the map's mark, a red star, at the dot's upper left (clear of the finger badge and the
   // inversion tag at its right); red rings are the avoid notes', a red fill the 1
   let homeSeen = false;
-  const homeStar = (cx: number, cy: number, r: number) => {
-    homeSeen = true;
-    return S('path', { d: starPath(cx, cy, r), class: 'home-star' });
-  };
+  const homes: [number, number, number][] = [];     // [x, y, the dot's radius]: each star placed once all is drawn
+  const homeStar = (cx: number, cy: number, r: number) => { homeSeen = true; homes.push([cx, cy, r]); };
   for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
     const pc = pcAt(s, f);
     if (bold.has(`${s},${f}`) || !backPcs.includes(pc) || (f === 0 && muted.includes(s))) continue;
@@ -330,7 +329,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     if (av) { dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`)); avoidSeen = true; }
     svg.append(dot,
       S('text', { x: x(f), y: y(s) + 3, class: 'sc-lab dim' + cls, 'text-anchor': 'middle' }, label(pc)));
-    if (pc === homePc) svg.append(homeStar(x(f) - 7, y(s) - 7, 4.6));
+    if (pc === homePc) homeStar(x(f), y(s), 7);
   }
   svg.append(...under);
   // a muted string: a red x at both its ends, by the nut and past the last fret, so it reads from anywhere on the neck
@@ -358,7 +357,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         S('text', { x: bx_, y: by + 3.5, class: 'fd-finger-n', 'text-anchor': 'middle' }, String(k)));
       g.querySelector('title')!.textContent += `; finger ${k}`;
     }
-    if (pc === homePc) g.append(homeStar(x(f) - 11, y(s) - 11, 5.5));
+    if (pc === homePc) homeStar(x(f), y(s), 12.5);
     svg.append(g);
   }
   // Advanced: each triad's inversion (R, 1st, 2nd: the bass, on its lowest string, decides), by its middle note, in
@@ -372,9 +371,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const k = fingerAt.get(at);
       if (k) obst.push([x(f) + 18, y(s_), 7]);
     }
-    const segs: [number, number, number, number][] = tagged.flatMap(t => t.frets.slice(1).map((f, i) =>
+    const segs: [number, number, number, number][] = linked.flatMap(t => t.frets.slice(1).map((f, i) =>
       [x(t.frets[i]), y(t.set + i), x(f), y(t.set + i + 1)] as [number, number, number, number]));
     segs.push([X0, y(0), X0, y(5)]);                           // the nut
+    if (!allOn) {                                              // the box's outline
+      const [bx1, bx2] = bandX(bx), t0 = y(5) - 9, t1 = y(0) + 9;
+      segs.push([bx1, t0, bx2, t0], [bx1, t1, bx2, t1], [bx1, t0, bx1, t1], [bx2, t0, bx2, t1]);
+    }
     const segDist = (px: number, py: number, [ax, ay, bx2, by2]: [number, number, number, number]) => {
       const dx = bx2 - ax, dy = by2 - ay, l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
       return Math.hypot(px - ax - t * dx, py - ay - t * dy) - 3;
@@ -390,7 +393,19 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       t.append(S('title', {}, `${INV[tr.inv]}: ${tr.frets.map((f, i) => pretty(nameOf(pcAt(tr.set + i, f)))).join(' ')} from the bass`));
       invTags.push(t); obst.push([mx + dx, my + dy, R]);
     }
+    // the home stars, at the corner of their dot clearest of the rest (the dot itself aside)
+    for (const [hx, hy, r] of homes) {
+      const k = r * 0.95, sr = r > 10 ? 5.5 : 4.6;
+      const corners: [number, number][] = [[-k, -k], [k, -k], [-k, k], [k, k]];
+      const clear = ([dx, dy]: [number, number]) => Math.min(
+        ...obst.filter(([ox, oy]) => ox !== hx || oy !== hy).map(([ox, oy, rr]) => Math.hypot(hx + dx - ox, hy + dy - oy) - rr),
+        ...segs.map(sg => segDist(hx + dx, hy + dy, sg)));
+      const [dx, dy] = corners.reduce((b, o) => (clear(o) > clear(b) + 0.5 ? o : b), corners[0]);
+      starEls.push(S('path', { d: starPath(hx + dx, hy + dy, sr), class: 'home-star' }));
+      obst.push([hx + dx, hy + dy, sr]);
+    }
   }
+  svg.append(...starEls);
   svg.append(...invTags);
   // the key to what Advanced marks on the neck, only what is drawn
   const neckKey = () => {

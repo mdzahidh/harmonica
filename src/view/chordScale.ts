@@ -96,6 +96,7 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
     if (pm && suits(pm, toneFrets, pch.length) && ((!pch.length && !key.kind) || (!mode && pch.length < changed.length))) {
       notes = pn; mode = pm;
       how = pch.length ? `the ${parName} scale with the chord’s ${pch.map(pretty).join(' and ')} (borrowed from the parallel key)`
+        : pcOf(root) === pcOf(par.tonic) ? `the ${parName} scale (borrowed from the parallel key)`
         : `the ${parName} scale from ${pretty(root)} (borrowed from the parallel key)`;
     }
   }
