@@ -16,6 +16,18 @@ export function spellUp(n: string, steps: number, semis: number) {
   const li = mod(LETTERS.indexOf(n[0]) + steps, 7), acc = mod(pcOf(n) + semis - LETTER_PC[li] + 6, 12) - 6;
   return LETTERS[li] + (ACC[acc] ?? (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)));
 }
+/** a chord root as players write it: no double accidentals, no E♯ B♯ F♭ C♭ (E7, not F♭7; G°7, not F𝄪°7) */
+export function plainName(n: string) {
+  if (!/[𝄫𝄪]|♯♯|♭♭/.test(n) && !['E♯', 'B♯', 'F♭', 'C♭'].includes(n)) return n;
+  const pc = pcOf(n), nat = LETTER_PC.indexOf(pc), sharp = /[♯𝄪]/.test(n);
+  return nat >= 0 ? LETTERS[nat] : sharp ? LETTERS[LETTER_PC.indexOf(pc - 1)] + '♯' : LETTERS[LETTER_PC.indexOf((pc + 1) % 12)] + '♭';
+}
+/** the blues' ♭5 above a root: spelled ♭5 unless that takes a double flat or an F♭/C♭, then as the ♯4 (the book:
+ *  "E♭ when it falls to the 4th, D♯ when it rises to the 5th"; in E♭ the blue 5th is A, not B𝄫) */
+export function flatFive(root: string) {
+  const n = spellUp(root, 4, 6);
+  return /𝄫|♭♭/.test(n) || n === 'F♭' || n === 'C♭' ? spellUp(root, 3, 6) : n;
+}
 /** core spellings use repeated ♯/♭; show doubles with their proper signs */
 export const pretty = (n: string) => n.replace('♯♯', '𝄪').replace('♭♭', '𝄫');
 
@@ -152,9 +164,15 @@ export function blues(root: string) {
     const r = spellUp(root, s, f);
     return { numeral, root: r, name: r + '7', tones: [r, spellUp(r, 2, 4), spellUp(r, 4, 7), spellUp(r, 6, 10)], step };
   });
-  const note = (d: BluesDegree): BluesNote => { const [s, f] = DEG[d]; const n = spellUp(root, s, f); return { degree: d, name: n, pc: pcOf(n) }; };
+  const note = (d: BluesDegree): BluesNote => { const [s, f] = DEG[d]; const n = d === '♭5' ? flatFive(root) : spellUp(root, s, f); return { degree: d, name: n, pc: pcOf(n) }; };
   return { chords, note, form: [0, 0, 0, 0, 1, 1, 0, 0, 2, 1, 0, 2].map(i => chords[i]) };
 }
+/** how a lead note sits over a dominant 7th, `frets` above its root: a low harmonic fits; the ♭3 against the
+ *  chord's own 3 is the blue note, the blues' signature rub, played on purpose (held, curled, or slid to the 3);
+ *  the 6 is the 13th, a color tone (A13, B.B. King's 6); the rest rub and want a bend or slide */
+export type Mark = 'fit' | 'blue' | 'color' | 'rub';
+export const markOf = (frets: number): Mark => harmonicOf(frets) !== null ? 'fit' : mod(frets, 12) === 3 ? 'blue' : mod(frets, 12) === 9 ? 'color' : 'rub';
+export const markOver = (n: BluesNote, c: BluesChord) => markOf(n.pc - pcOf(c.root));
 /** fit of a lead note over a chord: its harmonic number in the chord root's series, or null (X) */
 export const fitOver = (n: BluesNote, c: BluesChord) => harmonicOf(n.pc - pcOf(c.root));
 /** the book's rule: a bend starts on a note that fits badly (X) and glides up a half or whole step to
@@ -183,7 +201,11 @@ export const INTERVALS = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6
 const STEPS = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
 export type Interval = typeof INTERVALS[number];
 /** the note k frets above a root, spelled as that interval (♭3 above A is C, 3 is C♯) */
-export const intervalNote = (root: string, k: number) => spellUp(root, STEPS[mod(k, 12)], mod(k, 12));
+export const intervalNote = (root: string, k: number) => {
+  if (mod(k, 12) === 6) return flatFive(root);
+  const n = spellUp(root, STEPS[mod(k, 12)], mod(k, 12));
+  return /[𝄫𝄪]/.test(n) ? plainName(n) : n;        // ♭2 of A♭: A, not B𝄫
+};
 const fretOf = (i: Interval) => INTERVALS.indexOf(i);
 
 /** a move players use over one chord, ranked by how common or important it is. Full bends and slides

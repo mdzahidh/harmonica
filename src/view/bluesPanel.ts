@@ -3,7 +3,7 @@
 // whose map is its relative major's.
 import { info } from './info';
 import { term } from './kb';
-import { INTERVALS, blues, fitOver, intervalNote, pcOf, pretty, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
+import { INTERVALS, blues, fitOver, intervalNote, markOver, pcOf, pretty, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
 import { bluesMoves, type BluesMove, type BluesSub } from './bluesMoves';
 import { noteInBlues, chordInBlues, type Over } from './bluesContext';
 import { H, S } from './svg';
@@ -232,15 +232,17 @@ function betweenFrets(root: string, I: BluesChord) {
 function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>, lv: Lv = 'intermediate') {
   const adv = lv === 'advanced';
   const penta = (['1', '♭3', '4', '5', '♭7'] as const).map(b.note);
-  const fits = penta.filter(n => fitOver(n, c) !== null).length;
+  const fits = penta.filter(n => fitOver(n, c) !== null).length, blue = penta.find(n => markOver(n, c) === 'blue');
   const chips = H('p', { class: 'chips' }, ...penta.map(n => {
-    const h = fitOver(n, c);
-    return H('span', { class: `chip ${h ? 'fit' : 'rub'}` }, H('b', {}, n.name), H('i', {}, h ? (adv ? String(h) : '✓') : 'X'));
+    const h = fitOver(n, c), mk = markOver(n, c);
+    return H('span', { class: `chip ${mk}` }, H('b', {}, n.name), H('i', {}, h ? (adv ? String(h) : '✓') : mk === 'blue' ? '~' : 'X'));
   }));
   const mv = practiceMoves(root, c);
   return H('section', { class: 'psec' },
     H('h3', {}, `The lead over ${c.name}`, info('fit')),
-    H('p', {}, H('b', {}, `${fits} of 5`), adv ? ` pentatonic notes are harmonics of ${c.root} (the number); the rest rub (X).` : ` notes of the minor pentatonic fit over ${c.name} (✓); the rest rub (X): bend or slide them onto a note that fits.`),
+    H('p', {}, H('b', {}, `${fits} of 5`), adv ? ` pentatonic notes are harmonics of ${c.root} (the number)` : ` notes of the minor pentatonic fit over ${c.name} (✓)`,
+      blue ? `; ${blue.name} is the blue note (~), ${c.name}’s ♭3 against its 3: rub it on purpose, curl it or slide it to ${intervalNote(c.root, 4)}` : '',
+      adv ? '; the rest rub (X).' : '; the rest rub (X): bend or slide them onto a note that fits.'),
     chips,
     H('h3', { class: 'sub3' }, 'Bends and slides, most played first', info('bends')),
     commonNote(c, b),
@@ -329,6 +331,8 @@ export function renderBluesNote(box: HTMLElement, root: string, note: string, al
   }
   const fit = (o: Over) => o.harmonic !== null
     ? H('span', { class: 'ok' }, lv === 'advanced' ? `fits, h${o.harmonic}` : 'fits')
+    : o.mark === 'blue' ? H('span', { class: 'blue' }, `the blue note: rub it, or curl it to ${intervalNote(o.chord.root, 4)}`)
+    : o.mark === 'color' ? H('span', { class: 'ok' }, 'fits: the 13th, a color tone')
     : H('span', { class: 'rub' }, o.bend ? `rubs: bend +${o.bend.frets} to ${o.bend.to}` : 'rubs');
   box.append(
     H('p', { class: 'pkey' }, `${n.interval} from ${root} · `, t ? term(t, n.name) : n.name),

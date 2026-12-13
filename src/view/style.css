@@ -194,6 +194,8 @@ table.harm .h7 { color: #b45309; font-weight: 600; }
 .chip i { font-style: normal; font-weight: 700; color: #fff; border-radius: 999px; min-width: 18px; text-align: center; font-size: 12px; padding: 1px 4px; }
 .chip.fit { border-color: #15803d; } .chip.fit i { background: #15803d; }
 .chip.rub { border-color: #c2410c; } .chip.rub i { background: #c2410c; }
+.chip.blue { border-color: #1d4ed8; } .chip.blue i { background: #1d4ed8; font-size: 15px; line-height: 15px; }
+table.harm.over .blue { color: #1d4ed8; font-weight: 600; }
 h3.sub3 { margin-top: 12px; }
 svg.ruler { display: block; margin: 2px 0 2px; max-width: 100%; height: auto; }
 .tier { color: var(--mute); font-size: 12px; font-weight: 600; }

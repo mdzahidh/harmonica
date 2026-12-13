@@ -6,7 +6,7 @@ import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S, HOME } from './svg';
-import { functionOf } from './theory';
+import { functionOf, type Mark } from './theory';
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
 export interface Layers {
@@ -64,7 +64,7 @@ export interface BluesOverlay {
   /** the major pentatonic's points, as runs of fifths (the I and V's 5ths; the IV and I's 3rds) */
   major: Pt[][] | null;
   /** the lead over the current chord: each pentatonic point's harmonic number, or X */
-  lead: { pt: Pt; label: string; fit: boolean }[] | null;
+  lead: { pt: Pt; label: string; mark: Mark }[] | null;
 }
 /** a move between the selected chord and another, shown on the map: the other chord's shape and an arrow
  *  for each voice that moves (pitch classes; the view places the other chord next to the selected one) */
@@ -620,9 +620,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     }
     // the lead: a badge on each pentatonic note, its harmonic number over the current chord (green) or X (orange)
     if (b.lead) for (const n of b.lead) {
-      const [x, y] = P(n.pt), bx = x + NR * 0.8, by = y - NR * 0.8, col = n.fit ? '#15803d' : '#c2410c';
+      const [x, y] = P(n.pt), bx = x + NR * 0.8, by = y - NR * 0.8, col = n.mark === 'fit' ? '#15803d' : n.mark === 'blue' ? '#1d4ed8' : '#c2410c';
       gBlues.append(S('circle', { cx: bx, cy: by, r: NR * 0.4, fill: col, stroke: '#fff', 'stroke-width': NR * 0.06 }),
-        S('text', { x: bx, y: by + NR * 0.15, 'font-size': NR * 0.46, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, n.label));
+        S('text', { x: bx, y: by + NR * 0.15, 'font-size': NR * (n.label === '~' ? 0.62 : 0.46), 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, n.label));
     }
   }
 

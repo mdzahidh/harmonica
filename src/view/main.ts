@@ -22,7 +22,7 @@ import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
-import { INTERVALS, spellUp, blues, fitOver, intervalNote, moves, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
+import { INTERVALS, spellUp, blues, fitOver, intervalNote, markOver, moves, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
@@ -483,8 +483,8 @@ function drawBlues() {
   const cur = b.chords[bluesChord ?? 0], deg = [['4', '1', '5'], ['♭3', '♭7', '4']] as const;
   // (the harmonic numbers are Advanced; before that a note fits ✓ or rubs X)
   const lead = bluesLead() ? [roots, roots.map(sev)].flatMap((run, k) => run.map((pt, i) => {
-    const h = fitOver(b.note(deg[k][i]), cur);
-    return { pt, label: h ? (settings.level === 'advanced' ? String(h) : '✓') : 'X', fit: h !== null };
+    const n = b.note(deg[k][i]), h = fitOver(n, cur), mark = markOver(n, cur);
+    return { pt, label: h ? (settings.level === 'advanced' ? String(h) : '✓') : mark === 'blue' ? '~' : 'X', mark };
   })) : null;
   handle.blues({
     chords: b.chords.map((x, i) => ({ root: at(x.step), name: x.name, numeral: x.numeral, current: i === (bluesLead() ? bluesChord ?? 0 : bluesChord) })),
@@ -564,7 +564,7 @@ function showBluesLegend() {
     const badge = (col: string, t: string) => swatch(S('circle', { cx: 14, cy: 8, r: 7, fill: col }),
       S('text', { x: 14, y: 11.5, 'font-size': 10, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, t));
     const adv = settings.level === 'advanced';
-    items.push(item(badge('#15803d', adv ? '3' : '✓'), `fits ${b.chords[bluesChord ?? 0].name}${adv ? ': the note’s harmonic number' : ''}`), item(badge('#c2410c', 'X'), 'rubs: a note to bend from'));
+    items.push(item(badge('#15803d', adv ? '3' : '✓'), `fits ${b.chords[bluesChord ?? 0].name}${adv ? ': the note’s harmonic number' : ''}`), ...((bluesChord ?? 0) !== 1 ? [item(badge('#1d4ed8', '~'), 'the blue note: the ♭3 against the chord’s 3, rubbed on purpose')] : []), item(badge('#c2410c', 'X'), 'rubs: a note to bend from'));
   }
   if (bluesMajor()) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#db2777', 'stroke-opacity': 0.2, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 })),

@@ -3,7 +3,7 @@
 // two notes by half steps (or, V → IV, by whole steps together). The voices are computed from the chords, the
 // names and the why are the standard ones. Then the common substitutes, each still a pull into one of the three.
 import { mod } from '../core/cd';
-import { blues, pcOf, pretty, spellUp, type BluesChord } from './theory';
+import { blues, pcOf, plainName, pretty, spellUp, type BluesChord } from './theory';
 import type { Quality } from './transitions';
 
 export interface Voice { from: string; to: string; frets: number }
@@ -48,8 +48,8 @@ export function bluesMoves(root: string) {
       `The tritone closes in: ${P(V.tones[1])}, the leading tone, rises to ${P(I.root)}, and ${P(V.tones[3])} falls to ${P(I.tones[1])}. Players also let ${P(V.tones[1])} fall to ${P(I.tones[3])}, the blues’ ♭7.`,
       [I.root, I.tones[1]]),
   ];
-  const n = (s: number, f: number, q: string) => P(spellUp(root, s, f)) + q;
-  const src = (s: number, f: number, q: Quality) => ({ name: n(s, f, q), root: P(spellUp(root, s, f)), quality: q });
+  const n = (s: number, f: number, q: string) => plainName(spellUp(root, s, f)) + q;
+  const src = (s: number, f: number, q: Quality) => ({ name: n(s, f, q), root: plainName(spellUp(root, s, f)), quality: q });
   const subs: BluesSub[] = ([
     { chord: n(1, 1, '7'), src: src(1, 1, '7'), next: I, numeral: '♭II7', to: I, term: 'tritone substitute for V7',
       why: `It shares ${V.name}’s tritone and slides into ${I.name} by half steps from above: bar 12 of a jazz blues.` },

@@ -3,7 +3,7 @@
 // the three chords is computed (its harmonic number in that root's series, as in the lead layer); the roles are
 // the standard ones of blues and jazz-blues practice.
 import { mod } from '../core/cd';
-import { INTERVALS, blues, harmonicOf, intervalNote, pcOf, pretty, type BluesChord, type Interval } from './theory';
+import { INTERVALS, blues, harmonicOf, intervalNote, markOf, pcOf, pretty, type BluesChord, type Interval, type Mark } from './theory';
 
 const MINOR_PENTA = [0, 3, 5, 7, 10], BLUES_SCALE = [0, 3, 5, 6, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
 
@@ -23,7 +23,7 @@ const NOTE_ROLE: Record<Interval, [string, string]> = {
   '7': ['the major 7th', 'It clashes with I7’s ♭7: only a leading tone into the root, in passing.'],
 };
 
-export interface Over { chord: BluesChord; interval: Interval; harmonic: number | null;
+export interface Over { chord: BluesChord; interval: Interval; harmonic: number | null; mark: Mark;
   /** a rubbing note: the nearest fit a half or whole step up, the bend */
   bend: { frets: number; to: string; harmonic: number } | null }
 export interface NoteInBlues { interval: Interval; name: string; role: string; scales: string[]; over: Over[]; bars: number }
@@ -36,11 +36,12 @@ export function noteInBlues(root: string, note: string): NoteInBlues {
   const over = b.chords.map((c): Over => {
     const h = harmonicOf(pc - pcOf(c.root));
     let bend: Over['bend'] = null;
-    if (h === null) for (const up of [1, 2]) {
+    const mark = markOf(pc - pcOf(c.root));
+    if (mark === 'rub') for (const up of [1, 2]) {
       const hp = harmonicOf(pc + up - pcOf(c.root));
       if (hp !== null) { bend = { frets: up, to: pretty(intervalNote(c.root, mod(pc + up - pcOf(c.root), 12))), harmonic: hp }; break; }
     }
-    return { chord: c, interval: INTERVALS[mod(pc - pcOf(c.root), 12)], harmonic: h, bend };
+    return { chord: c, interval: INTERVALS[mod(pc - pcOf(c.root), 12)], harmonic: h, mark, bend };
   });
   const bars = b.form.filter(c => harmonicOf(pc - pcOf(c.root)) !== null).length;
   return { interval, name: NOTE_ROLE[interval][0], role: NOTE_ROLE[interval][1], scales, over, bars };

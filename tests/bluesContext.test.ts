@@ -6,9 +6,12 @@ describe('a note in the blues', () => {
     const n = noteInBlues('A', 'C');
     expect(n.interval).toBe('♭3');
     expect(n.scales).toEqual(['minor pentatonic', 'blues scale']);
-    expect(n.over.map(o => [o.chord.name, o.interval, o.harmonic, o.bend && `+${o.bend.frets} ${o.bend.to}`]))
-      .toEqual([['A7', '♭3', null, '+1 C♯'], ['D7', '♭7', 7, null], ['E7', '♭6', null, '+2 D']]);
+    expect(n.over.map(o => [o.chord.name, o.interval, o.harmonic, o.mark, o.bend && `+${o.bend.frets} ${o.bend.to}`]))
+      .toEqual([['A7', '♭3', null, 'blue', null], ['D7', '♭7', 7, 'fit', null], ['E7', '♭6', null, 'rub', '+2 D']]);
     expect(n.bars).toBe(3);      // D7 in bars 5, 6 and 10
+  });
+  it('F♯ in A: the 6, a color tone over A7 (its 13th), not a rub', () => {
+    expect(noteInBlues('A', 'F♯').over[0].mark).toBe('color');
   });
   it('E in A: the 5th, fits over all three, every bar', () => {
     const n = noteInBlues('A', 'E');
