@@ -82,22 +82,32 @@ const NECK_TIPS: Tip[] = [
 const EVERY = 45_000;
 
 /** what a help card holds: its name, its articles (in order, for one view each), its tips */
-interface Spec { name: string; label: string; store: string; links: [string, string, Tip['view']][]; tips: Tip[] }
+interface Spec { name: string; label: string; store: string; links: [string, string, Tip['view'], Lv?][]; tips: Tip[] }
+// ---- the learner's level: Beginner sees the first articles and only how-to tips, without the distances
+type Lv = 'beginner' | 'intermediate' | 'advanced';
+const RANK: Record<Lv, number> = { beginner: 0, intermediate: 1, advanced: 2 };
+let level: Lv = 'intermediate';
+const guides: (() => void)[] = [];
+/** set the level for every help card (the links and tips each shows) */
+export function setGuideLevel(lv: Lv) { level = lv; guides.forEach(f => f()); }
+/** articles a Beginner's tips should not lead to yet */
+const LATER = new Set(['vl', 'td', 'color', 'comma', 'tuning']);
+const tipFits = (t: Tip) => level !== 'beginner' || (t.kind === 'app' && !LATER.has(t.kb));
 const MAP: Spec = {
   name: 'The map', label: 'Help with the map', store: 'harmonica-tip',
   links: [['readingMap', 'How to read this map', 'key'], ['harmonicsChords', 'Harmonics and chords: the fundamentals', 'key'],
     ['moves', 'The smoothest moves: P, R, L', 'key'], ['kingdoms', 'The major and minor kingdoms', 'key'],
-    ['vl', 'Voice-leading distance (VL)', 'key'], ['td', 'Tonal distance (TD)', 'key'],
+    ['vl', 'Voice-leading distance (VL)', 'key', 'intermediate'], ['td', 'Tonal distance (TD)', 'key', 'intermediate'],
     ['bluesBasics', 'Blues fundamentals: how it is built', 'blues'], ['bends', 'Bends, curls and slides', 'blues'],
-    ['bluesLeads', 'Playing leads over the chords', 'blues'], ['bluesMoves', 'Moves between the blues’ chords', 'blues'],
+    ['bluesLeads', 'Playing leads over the chords', 'blues', 'intermediate'], ['bluesMoves', 'Moves between the blues’ chords', 'blues', 'intermediate'],
     ['bluesGreats', 'How the greats play', 'blues']],
   tips: MAP_TIPS,
 };
 const NECK: Spec = {
   name: 'On the neck', label: 'Help with the neck', store: 'harmonica-tip-neck',
-  links: [['scaleBuilt', 'How a scale is built', 'key'], ['boxes', 'The five boxes (CAGED)', 'key'], ['closeTriads', 'Triads on the neck', 'key'],
-    ['modes', 'Modes and chord scales', 'key'],
-    ['pentatonic', 'The minor pentatonic', 'blues'], ['bluesScale', 'The blues scale', 'blues'], ['majorPentatonic', 'The major pentatonic', 'blues'],
+  links: [['scaleBuilt', 'How a scale is built', 'key'], ['boxes', 'The five boxes (CAGED)', 'key'], ['closeTriads', 'Triads on the neck', 'key', 'intermediate'],
+    ['modes', 'Modes and chord scales', 'key', 'intermediate'],
+    ['pentatonic', 'The minor pentatonic', 'blues'], ['bluesScale', 'The blues scale', 'blues', 'intermediate'], ['majorPentatonic', 'The major pentatonic', 'blues', 'intermediate'],
     ['blue3', 'The blue third', 'blues']],
   tips: NECK_TIPS,
 };
@@ -127,8 +137,8 @@ function help(spec: Spec, inBar = false): Guide {
   // the head: a help mark (a ? in a ring, in the text's color); open, the card drops over the legend
   const head = H('button', { type: 'button', class: 'gd-head', 'aria-expanded': String(open), 'aria-label': spec.label, title: `${spec.label}: articles, and a tip` }, helpIcon());
   // an article still to be written says so, beside its link
-  const linkEls = spec.links.map(([id, t, v]) => [ARTICLES.get(id)?.draft
-    ? H('span', { class: 'gd-draft' }, term(id, t), H('span', { class: 'gd-soon', title: 'Still being written: a short note and links for now' }, 'soon')) : term(id, t), v] as const);
+  const linkEls = spec.links.map(([id, t, v, min]) => [ARTICLES.get(id)?.draft
+    ? H('span', { class: 'gd-draft' }, term(id, t), H('span', { class: 'gd-soon', title: 'Still being written: a short note and links for now' }, 'soon')) : term(id, t), v, min ?? 'beginner'] as const);
   const links = H('div', { class: 'gd-links' }, ...linkEls.map(([b]) => b));
   const text = H('p', { class: 'gd-text' });
   const more = H('button', { type: 'button', class: 'gd-more' }, 'More');
@@ -146,7 +156,7 @@ function help(spec: Spec, inBar = false): Guide {
 
   // the tips for this view: the two kinds in turn (how to use the app, then a fact), each kind in its order,
   // starting from a random one that is not last visit's first
-  const pool = () => TIPS.map((t, i) => [t, i] as const).filter(([t]) => t.view === (blues ? 'blues' : 'key'));
+  const pool = () => TIPS.map((t, i) => [t, i] as const).filter(([t]) => t.view === (blues ? 'blues' : 'key') && tipFits(t));
   let at = -1;
   const show = (i: number) => {
     at = i; const t = TIPS[i];
@@ -159,7 +169,7 @@ function help(spec: Spec, inBar = false): Guide {
   const lastOf: Record<Tip['kind'], number> = { app: -1, lore: -1 };
   const step = () => {
     const p = pool(), cur = TIPS[at]?.kind ?? 'lore', other = cur === 'app' ? 'lore' : 'app';
-    const kind = p.some(([t]) => t.kind === other) ? other : cur, list = p.filter(([t]) => t.kind === kind);
+    const kind = p.some(([t]) => t.kind === other) ? other : p.some(([t]) => t.kind === cur) ? cur : p[0][0].kind, list = p.filter(([t]) => t.kind === kind);
     const k = list.findIndex(([, i]) => i === lastOf[kind]);
     const i = list[(k + 1) % list.length][1];
     lastOf[kind] = i; show(i);
@@ -198,12 +208,14 @@ function help(spec: Spec, inBar = false): Guide {
   };
   head.addEventListener('click', e => { e.stopPropagation(); open = !open; sync(); });
   sync();
+  // the links and the tip for this view and level
+  const refresh = () => {
+    for (const [l, v, min] of linkEls) l.hidden = (!!v && v !== (blues ? 'blues' : 'key')) || RANK[min] > RANK[level];
+    if (TIPS[at] && !pool().some(([, i]) => i === at)) step();
+  };
+  guides.push(refresh);
   return {
     el,
-    setMode(b) {
-      blues = b;
-      for (const [l, v] of linkEls) l.hidden = !!v && v !== (b ? 'blues' : 'key');
-      if (TIPS[at]?.view && TIPS[at].view !== (b ? 'blues' : 'key')) step();
-    },
+    setMode(b) { blues = b; refresh(); },
   };
 }

@@ -835,3 +835,6 @@ details.own > summary::before { content: ''; width: 8px; height: 8px; border: so
 details.own[open] > summary::before { transform: rotate(45deg); }
 /* the level switch in the top bar */
 .seg.level button { min-width: 0; padding: 6px 11px; font: inherit; font-size: 13.5px; }
+
+.lc-vl { font-weight: 500; color: var(--mute); }
+.layers .tg[hidden], .seg button[hidden] { display: none; }

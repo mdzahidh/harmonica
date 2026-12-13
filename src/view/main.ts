@@ -7,10 +7,10 @@ import { type MapModel, type MapTriangle } from '../core/map';
 import { homeMap, mapRoot } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
-import { mapHelp, neckHelp } from './guide';
+import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
-import { MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
+import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { lineCard } from './lineDiagram';
@@ -22,7 +22,7 @@ import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
-import { INTERVALS, blues, fitOver, intervalNote, moves, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
+import { INTERVALS, spellUp, blues, fitOver, intervalNote, moves, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
@@ -41,7 +41,9 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9,
   /** the learner's level: how much the chord panel says (the rest of the app follows later; ROADMAP.md) */
-  level: 'intermediate' as Level };
+  level: 'intermediate' as Level,
+  /** Beginner's own color choice (function, or major / minor): the other levels keep theirs in layers.color */
+  colorB: 'fn' as 'fn' | 'mm' };
 try {
   const s = JSON.parse(localStorage.getItem(STORE) || '{}');
   Object.assign(settings.layers, s.layers || {});
@@ -50,6 +52,7 @@ try {
   if (Number.isInteger(s.bluesRoot) && s.bluesRoot >= 0 && s.bluesRoot < 12) settings.bluesRoot = s.bluesRoot; settings.lead = !!s.lead;
   settings.circle = !!s.circle;
   if (LEVELS.includes(s.level)) settings.level = s.level;
+  if (s.colorB === 'mm' || s.colorB === 'fn') settings.colorB = s.colorB;
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   if (typeof s.legendOpen === 'boolean') settings.legendOpen = s.legendOpen;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
@@ -64,7 +67,13 @@ try {
 }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch { /* no storage */ } };
 /** the book's color code (Parula, TD on [0, 12] or VL), keyed by the color layer */
-const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: settings.layers.color === 'vl' ? 'vl' : 'td' });
+const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: layersNow().color === 'vl' ? 'vl' : 'td' });
+/** the layers as drawn at this level: Beginner has no VL or TD, and its own color (function by default); a
+ *  level hides controls without changing what the others are set to */
+function layersNow(): Layers {
+  const L = settings.layers, b = settings.level === 'beginner';
+  return { ...L, vl: b ? false : L.vl, td: b ? false : L.td, color: b ? settings.colorB : L.color, level: settings.level };
+}
 
 const parseHash = (): Home | null => { const m = location.hash.match(/^#(\d{1,2})(m?)$/); return m && +m[1] < 12 ? [+m[1], m[2] as '' | 'm'] : null; };
 let home: Home = parseHash() ?? [0, ''];
@@ -275,10 +284,14 @@ const LEVEL_TIP: Record<Level, string> = {
 };
 for (const lv of LEVELS) {
   const b = H('button', { type: 'button', 'data-level': lv, title: LEVEL_TIP[lv] }, lv[0].toUpperCase() + lv.slice(1));
-  b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); if (settings.mode === 'key') showSelection(); });
+  b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); });
   levelSeg.append(b);
 }
-function syncLevel() { levelSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === settings.level))); }
+function syncLevel() {
+  levelSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === settings.level)));
+  setGuideLevel(settings.level);
+  document.body.dataset.level = settings.level;
+}
 syncLevel();
 
 app.append(
@@ -397,7 +410,7 @@ function drawKeyMap() {
   const flat = homeMap(home[0], home[1], 1);
   ringGeo = ringMode ? ringGeometry(mapBox(flat), tonicK(flat), smooth(ringGrow)) : null;
   model = ringGeo ? ringModel(flat, home[0], home[1], ringGeo) : flat;
-  handle = renderMap(svg, model, enc(), settings.layers, t => select(t), p => selectNote(p), ringGeo ?? undefined);
+  handle = renderMap(svg, model, enc(), layersNow(), t => select(t), p => selectNote(p), ringGeo ?? undefined);
   return model;
 }
 function growTo(to: number, done: () => void) {
@@ -540,6 +553,7 @@ function showBluesLegend() {
 }
 
 function setHome(h: Home) {
+  queueMicrotask(syncChordList);
   if (mapRoot(...h) !== mapRoot(...home)) { selected = null; selNote = null; }   // to the relative key the map, and the selection, stay
   home = h;
   if (settings.mode === 'blues' && h[0] !== settings.bluesRoot) { settings.bluesRoot = h[0]; save(); }
@@ -670,6 +684,9 @@ function showMove(p: BluesPreview | null) {
     panel.querySelectorAll('.bar.hl').forEach(b => b.classList.remove('hl'));
     showMove(null);
   }, settings.mode === 'key' ? { name: p.name, act: () => goTo(p) } : undefined);
+  // Advanced: the move's voice-leading distance, the frets the voices travel in all
+  if (settings.level === 'advanced') card.querySelector('.lc-head b')?.append(H('span', { class: 'lc-vl', title: 'Voice-leading distance: the frets the moving voices travel in all' },
+    ` · VL ${p.moves.reduce((a, v) => a + Math.abs(v.frets), 0)}`));
   lineSlot.replaceChildren(card);
   draggable(card);
   requestAnimationFrame(() => moveCard(0, 0));   // a card of another size keeps the place, inside the map
@@ -720,7 +737,8 @@ function showSelection() {
     const stepPv = (m: HalfStep): Preview => ({ name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
       held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }], here: { name: c.name, root: c.root, quality: '' } });
     handle.select(null);
-    handle.chord(typedShape(c), 'pick', steps.filter(m => m.use).map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
+    const badged = settings.level === 'beginner' ? [] : steps.filter(m => m.use || settings.level === 'advanced');
+    handle.chord(typedShape(c), 'pick', badged.map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
       show: () => { if (!showRow(`out|${m.chord.name}`)) showMove(stepPv(m)); }, go: () => go(m.chord.name) })), pinAt);
     showCard(typed);
     return;
@@ -812,14 +830,15 @@ function syncPicker() {
 }
 
 // ---------------------------------------------------------------- the layers
-const toggles: [keyof Omit<Layers, 'color'>, string][] = [
+const toggles: ['scale' | 'vl' | 'td', string][] = [
   ['scale', 'Scale boundary'], ['vl', 'VL'], ['td', 'TD']];
 // the distances by their short names, as the panel and the knowledge base write them; ⓘ and the tooltip in full
 const FULL: Partial<Record<keyof Layers, string>> = { vl: 'Voice-leading distance (VL): how far the fingers move', td: 'Tonal distance (TD): how far the harmony travels, by ear' };
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
-([['mm', 'major/minor'], ['td', 'TD'], ['vl', 'VL']] as const).forEach(([v, l]) => {
-  const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue' : `Colored by ${FULL[v]!.split(':')[0]}, from home` }, l);
-  b.addEventListener('click', () => { settings.layers.color = v; changed(); });
+([['fn', 'function'], ['mm', 'major/minor'], ['td', 'TD'], ['vl', 'VL']] as const).forEach(([v, l]) => {
+  const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue'
+    : v === 'fn' ? 'Each chord of the key by its job: home (at rest), away, or tension that pulls home' : `Colored by ${FULL[v]!.split(':')[0]}, from home` }, l);
+  b.addEventListener('click', () => { if (settings.level === 'beginner' && (v === 'fn' || v === 'mm')) settings.colorB = v; else settings.layers.color = v; changed(); });
   colorSeg.append(b);
 });
 toggles.forEach(([k, label]) => {
@@ -864,13 +883,30 @@ function readTyped() {
 }
 chordIn.addEventListener('input', () => { pinAt = null; readTyped(); });
 chordIn.addEventListener('keydown', e => { if (e.key === 'Enter') readTyped(); });
-chordBoxEl = H('span', { class: 'chordbox' }, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, info('chordText'), chordErr);
+// Beginner: typing offers the key's own chords and their 7ths (any chord is still read)
+const chordList = H('datalist', { id: 'chord-list' });
+function syncChordList() {
+  const b = settings.level === 'beginner' && settings.mode === 'key';
+  if (b) chordIn.setAttribute('list', 'chord-list'); else chordIn.removeAttribute('list');
+  if (!b) return;
+  const k = keyOf(), steps: [number, number][] = k.kind ? [[0, 0], [1, 2], [2, 3], [3, 5], [4, 7], [5, 8], [6, 10]] : [[0, 0], [1, 2], [2, 4], [3, 5], [4, 7], [5, 9], [6, 11]];
+  const qs = k.kind ? ['m', '°', '', 'm', 'm', '', ''] : ['', 'm', 'm', '', '', 'm', '°'];
+  const sev = k.kind ? ['m7', 'ø7', 'maj7', 'm7', 'm7', 'maj7', '7'] : ['maj7', 'm7', 'm7', 'maj7', '7', 'm7', 'ø7'];
+  const roots = steps.map(([s, f]) => spellUp(k.tonic, s, f));
+  chordList.replaceChildren(...[...roots.map((r, i) => r + qs[i]), ...roots.map((r, i) => r + sev[i]), ...(k.kind ? [spellUp(k.tonic, 4, 7) + '7'] : [])]
+    .map(v => H('option', { value: v })));
+}
+syncChordList();
+chordBoxEl = H('span', { class: 'chordbox' }, chordList, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, info('chordText'), chordErr);
 layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl));   // wraps with its divider
 layerBar.append(H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg));
 function syncLayers() {
-  layerBar.querySelectorAll<HTMLButtonElement>('.toggle[data-l]').forEach(b => b.setAttribute('aria-pressed', String(settings.layers[b.dataset.l as keyof Omit<Layers, 'color'>])));
+  layerBar.querySelectorAll<HTMLButtonElement>('.toggle[data-l]').forEach(b => b.setAttribute('aria-pressed', String(settings.layers[b.dataset.l as 'scale' | 'vl' | 'td'])));
   circleBtn.setAttribute('aria-pressed', String(settings.circle));
-  colorSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === settings.layers.color)));
+  const b0 = settings.level === 'beginner', col = layersNow().color;
+  colorSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.c === col)); b.hidden = b0 && (b.dataset.c === 'td' || b.dataset.c === 'vl'); });
+  // Beginner: no distances (VL, TD) to switch on
+  layerBar.querySelectorAll<HTMLElement>('.toggle[data-l="vl"], .toggle[data-l="td"]').forEach(b => { (b.closest('.tg') as HTMLElement).hidden = b0; });
 }
 function changed() { save(); syncLayers(); draw(); }
 
@@ -895,16 +931,20 @@ function edgeSwatch([x1, y1, x2, y2, dot]: typeof EDGES[number]) {
 }
 
 function showLegend(ends: [string, string]) {
-  const L = settings.layers;
+  const L = layersNow();
   const items: Node[] = [
     item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), 'home chord and root'),
-    ...EDGES.map(e => item(edgeSwatch(e), e[5])),
-    item(H('b', { class: 'eg faded' }, 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
+    // (Beginner: the edges' intervals are for later)
+    ...(L.level === 'beginner' ? [] : EDGES.map(e => item(edgeSwatch(e), e[5]))),
+    item(H('b', { class: 'eg faded' }, L.level === 'beginner' ? '' : 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
   ];
   if (L.scale) items.push(item(swatch(S('line', { x1: 3, y1: 8, x2: 25, y2: 8, stroke: SCALE_INK, 'stroke-width': 3, 'stroke-linecap': 'round' })), 'the scale boundary: the key’s chords'));
-  if (L.scale) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
+  if (L.scale && L.level !== 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));
+  if (L.color === 'fn') items.push(...(['tonic', 'subdominant', 'dominant', 'subtonic'] as const).map(f =>
+    item(swatch(S('rect', { x: 4, y: 2, width: 20, height: 12, rx: 3, fill: FN_FILL[f], stroke: '#2d3748', 'stroke-width': 1.2 })),
+      H('b', {}, f), `: ${FN_WORD[f]}`)));
   if (L.color === 'mm') items.push(
     item(swatch(S('polygon', { points: '6,14 14,2 22,14', fill: MAJOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'major'),
     item(swatch(S('polygon', { points: '6,2 22,2 14,14', fill: MINOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'minor'));

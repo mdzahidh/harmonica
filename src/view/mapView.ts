@@ -6,14 +6,20 @@ import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S, HOME } from './svg';
+import { functionOf } from './theory';
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
 export interface Layers {
   scale: boolean;      // the key's outline, continued along its tritone
   vl: boolean;         // melodic distance (frets) in the labels
   td: boolean;         // harmonic distance (TD₁₂) in the labels
-  color: 'off' | 'mm' | 'td' | 'vl';   // off: bare (the blues view); mm: major / minor; td, vl: the book's Parula code
+  color: 'off' | 'mm' | 'td' | 'vl' | 'fn';   // off: bare (the blues view); mm: major / minor; td, vl: the book's Parula code; fn: function in the key
+  /** the learner's level: how much the map says (Beginner: no faded names, one spelling per note, no fret counts) */
+  level?: 'beginner' | 'intermediate' | 'advanced';
 }
+/** function in the key: home (and its stand-ins) at rest, away, the tension that pulls home, the step below home */
+export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4', subtonic: '#e6defa' };
+export const FN_WORD: Record<string, string> = { tonic: 'home: at rest', subdominant: 'away from home', dominant: 'tension: pulls home', subtonic: 'a step below home' };
 export const BARE_FILL = '#f1f3f6';
 /** major / minor: a light red ▲, a light blue ▼ */
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';
@@ -139,6 +145,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     for (const [e, a, b] of dimEdge) e.style.opacity = (sel.has(a) && sel.has(b)) || (mv.has(a) && mv.has(b)) ? '' : '0.3';
   }
 
+  const beginner = L.level === 'beginner', advanced = L.level === 'advanced';
   // 1. triangles: fill, dots, star, name, VL | TD, then the fade overlay for copies outside the tile
   for (const t of m.triangles) {
     const r = t.row, q = tri(...t.place), c = q.map(P), ts = geo ? geo.triScale(q) : 1;
@@ -151,7 +158,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       linkTo([tri(...t.place), tri(...o.place), 'tri'], () => onPick(o));
     });
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl';
-    const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL) : BARE_FILL, lv = on ? level(v, d, enc) : 0;
+    const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL)
+      : L.color === 'fn' ? FN_FILL[t.numeral ? functionOf(t.numeral) : ''] ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill, class: 'fill' }));
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle' };
@@ -164,7 +172,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const fsName = Math.min(cn.includes('/') ? FS * 0.85 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
     const showDist = (L.vl || L.td) && !t.faded;
     const dist = t.home ? 'home' : distText(r.vl, r.td12, L), dy = (showDist ? 0 : FS * 0.35) * ts;
-    g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab }, txt));
+    // (Beginner: a repeat is a blank ghost; a click still shows where the map has it)
+    if (!(t.faded && beginner)) g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab }, txt));
     if (showDist) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
     if (t.faded) g.append(S('polygon', { points: pts(q), fill: '#fff', 'fill-opacity': 0.8, 'pointer-events': 'none' }));   // repeats, there for continuity: well back
     if (L.scale && !inKey.has(t.place.join())) {        // outside the scale boundary: one shade further back
@@ -228,6 +237,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (onPickNote) {
       g.setAttribute('class', n.used ? 'note' : 'note rep');   // rep: a faded repeat
       const hit = S('circle', { cx: x, cy: y, r: NR, fill: 'transparent', 'pointer-events': 'all' });
+      // Advanced: the point's pure pitch, 3ᵃ·5ᵇ above C, against its fret (12-TET): the comma made audible
+      if (advanced) {
+        const c = ((1200 * (n.a * Math.log2(3) + n.b * Math.log2(5))) % 1200 + 1200) % 1200, f = fret([n.a, n.b]) * 100;
+        const dev = ((c - f + 1800) % 1200) - 600, nm = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+        const pw = (k: number, b: string) => (k === 0 ? '' : `${b}${k === 1 ? '' : String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d])}`);
+        hit.append(S('title', {}, `${nm}: pure ratio ${[pw(n.a, '3'), pw(n.b, '5')].filter(Boolean).join('·') || '1'} above C, ${c.toFixed(1)}¢; its fret is ${f}¢, ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ away`));
+      }
       hit.addEventListener('click', e => {
         e.stopPropagation();
         // a repeat picks the note where the map uses it, and an arrow shows the way
@@ -248,16 +264,18 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const ink = paint ? (relLum(fillN) < 0.3 ? '#ffffff' : '#111827') : on ? '#1a202c' : '#a0aec0';
     const mute = paint ? ink : on ? '#52514e' : '#b8c2d0';
     // a repeat (a note no chord of the map's own uses) shows only its name
-    const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1;
+    const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1 || beginner;
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
     if (n.root) g.append(S('text', { x, y: y + NR * (y0 - 0.36), 'font-size': FS * 0.95, 'text-anchor': 'middle', fill: HOME }, '★'));
     // A spelling with a double sharp or flat (F♯♯, where the lattice reaches G a comma off, by another chain of
     // 5ths and 3rds) comes second, in italics, under the fret's plain name (G): the guitar's name first, the
     // lattice's kept. Single sharps and flats keep the lattice's order (C♯ / D♭)
-    const dbl = n.names.length === 2 && /♯♯|♭♭/.test(n.names[0]), lines = dbl ? [n.names[1], n.names[0]] : n.names;
+    const dbl = n.names.length === 2 && /♯♯|♭♭/.test(n.names[0]);
+    // Beginner: one name, the fret's; a repeat, none
+    const lines = beginner ? (n.used ? [dbl ? n.names[1] : n.names[0]] : []) : dbl ? [n.names[1], n.names[0]] : n.names;
     lines.forEach((ln, i) => {
-      const lattice = dbl && i === 1, txt = (n.used ? ln : ln.replace(/ \(.*\)$/, '')).replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+      const lattice = dbl && i === 1 && !beginner, txt = (n.used ? ln : ln.replace(/ \(.*\)$/, '')).replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
       g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
         fill: lattice ? mute : ink, 'text-anchor': 'middle' }, txt));
     });
@@ -432,7 +450,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       gMove.append(S('path', { d: `M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}`, fill: 'none', stroke: MV, 'stroke-width': FS * 0.16, 'stroke-linecap': 'round', 'marker-end': 'url(#arr-mv)' }));
       // the label a third of the way along, nearer the source: the middle often falls on a badge or a chord's name
       const k = 0.35, mx = (1 - k) ** 2 * x1 + 2 * k * (1 - k) * cx + k * k * x2, my = (1 - k) ** 2 * y1 + 2 * k * (1 - k) * cy + k * k * y2;
-      gMove.append(S('text', { x: mx + nx * FS * 0.9, y: my + ny * FS * 0.9 + FS * 0.3, 'font-size': FS * 0.85, 'font-weight': 700,
+      if (!beginner) gMove.append(S('text', { x: mx + nx * FS * 0.9, y: my + ny * FS * 0.9 + FS * 0.3, 'font-size': FS * 0.85, 'font-weight': 700,
         fill: MV, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, `${mv.frets > 0 ? '+' : '−'}${Math.abs(mv.frets)}`));
     }
   }
