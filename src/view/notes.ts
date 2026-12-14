@@ -132,10 +132,10 @@ export function noteInKey(key: Key, note: string): NoteInKey {
     const d = MIN.find(n => mod(n.pc - 9, 12) === s);
     if (d) Object.assign(out, { role: `${d.caste}: ${MINOR_ROLE[s]}`, ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, 'm') });
   }
-  // the key's chords that hold it
+  // the key's chords that hold it, as spelled: in A minor A♭ is no tone of E (V); G♯ is (RB6)
   for (const [h, q] of COMMON[key.kind]) {
     const root = spellUp(key.tonic, [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6][h], h);
-    const ns = notesOf(root, q), i = ns.findIndex(n => pcOf(n) === pcOf(note));
+    const ns = notesOf(root, q), i = ns.findIndex(n => pretty(n) === pretty(note));
     if (i >= 0) out.inChords.push({ chord: root + q, numeral: numeralOf(key, root, q), root, quality: q, part: ROLE[i] });
   }
   // the key's own chords on it: stack the scale's 3rds (natural minor; V and V7 on 5 in minor too)

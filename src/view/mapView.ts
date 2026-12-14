@@ -8,7 +8,7 @@ import { dimLabel } from './homeMap';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S, HOME } from './svg';
 import { drawn, keyOwn, ordered } from './homeMap';
-import { functionOf, type Mark } from './theory';
+import { functionOf, stepRatio, type Mark } from './theory';
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
 export interface Layers {
@@ -243,19 +243,21 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // 5. notes: white circle (or colored), name (degree) per name, VL | TD from the home root
   const home = m.notes.find(n => n.root);
   for (const n of m.notes) {
-    const [x, y] = P([n.a, n.b]), on = n.used, g = S('g', { 'pointer-events': 'none', 'data-n': id([n.a, n.b]) });
+    const [x, y] = P([n.a, n.b]), on = n.used, g = S('g', { 'pointer-events': 'none', 'data-n': id([n.a, n.b]) }), tips: string[] = [];
     // a click on a note selects it (the Key view): the circle takes the click, its text does not
     if (onPickNote) {
       g.setAttribute('class', n.used ? 'note' : 'note rep');   // rep: a faded repeat
       const hit = S('circle', { cx: x, cy: y, r: NR, fill: 'transparent', 'pointer-events': 'all' });
       // Advanced: the point's pure pitch, 3ᵃ·5ᵇ above C, against its fret (12-TET): the comma made audible
       // measured from the key's tonic, as the note panel measures it (finding M5: it was measured from C in every key)
+      // (as the note panel words it: the ratio folded into the octave, then its cents; one tooltip with the lattice line
+      // below, where there is one: RB5)
       if (advanced && home && !geo) {     // (not on the rings: they close only in 12-TET, RB4)
-        const da = n.a - home.a, db = n.b - home.b, hn = home.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
-        const c = ((1200 * (da * Math.log2(3) + db * Math.log2(5))) % 1200 + 1200) % 1200, f = fret([da, db]) * 100;
-        const dev = ((c - f + 1800) % 1200) - 600, nm = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+        const da = n.a - home.a, db = n.b - home.b, hn = drawn(home.names[0].replace(/ \(.*\)$/, ''));
+        const [num, den] = stepRatio([da, db]), c = 1200 * Math.log2(num / den), f = fret([da, db]) * 100;
+        const dev = ((c - f + 1800) % 1200) - 600, nm = drawn(ordered(n.names)[0].replace(/ \(.*\)$/, ''));
         const pw = (k: number, b: string) => (k === 0 ? '' : `${b}${k === 1 ? '' : String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d])}`);
-        hit.append(S('title', {}, `${nm}: pure ratio ${[pw(da, '3'), pw(db, '5')].filter(Boolean).join('·') || '1'} above ${hn}, ${c.toFixed(1)}¢; its fret is ${f}¢, ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ away`));
+        tips.push(`${nm}: ${num}/${den} (${[pw(da, '3'), pw(db, '5')].filter(Boolean).join('·') || '1'} on the lattice) above ${hn}, ${c.toFixed(1)}¢, octaves folded; its fret is ${f}¢, ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ away`);
       }
       hit.addEventListener('click', e => {
         e.stopPropagation();
@@ -298,8 +300,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     });
     if (dbl) {
       const plain = n.names[1].replace(/ \(.*\)$/, ''), spelled = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
-      g.querySelector('circle')?.append(S('title', {}, `${plain} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${plain}`));
+      tips.push(`${plain} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${plain}`);
     }
+    if (tips.length) g.querySelector('circle')?.append(S('title', {}, tips.join('. ')));
     if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }
     if (L.scale && n.tritoneEnd) g.append(S('circle', { cx: x, cy: y, r: NR * 1.14, fill: 'none', stroke: '#e53e3e', 'stroke-width': NR * 0.16 }));

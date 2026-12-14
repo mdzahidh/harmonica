@@ -263,7 +263,7 @@ export const SCENARIOS = [
         if (!(ms > 0 && ms <= max)) bad.push(`${ms}ms${cpu > 1 ? ` on a ${cpu}× slower processor` : ''} (budget ${max}ms)`); }
       check(!bad.length, 'the map is drawn after ' + bad.join(' and ')); } },
 
-  { name: 'map-note-names', finding: 'M4, M5', does: 'In every key: on the map a note\'s second name (C♯ under D♭) carries no degree, the key\'s own double sharp leads (C𝄪 (7), the raised 7th of D♯ minor), and at Advanced the hover over a note measures it from the key\'s tonic (E major: E is 1 above E, 0.0¢; G♯ is 5 above E, 386.3¢, −13.7¢ from its fret), and never says "a comma" of a gap that is not one.',
+  { name: 'map-note-names', finding: 'M4, M5', does: 'In every key: on the map a note\'s second name (C♯ under D♭) carries no degree, the key\'s own double sharp leads (C𝄪 (7), the raised 7th of D♯ minor), and at Advanced the hover over a note measures it from the key\'s tonic as the note panel does, its ratio folded into the octave, in one tooltip per note (E major: E is 1/1 above E, 0.0¢; G♯ is 5/4 above E, 386.3¢, −13.7¢ from its fret), and never says "a comma" of a gap that is not one.',
     async run(t) { const bad = [];
       for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {
         const pg = await t.open(`/#${r}${k}`);
@@ -275,10 +275,14 @@ export const SCENARIOS = [
         await pg.click('button[data-level=advanced]');
         const tips = await pg.$$eval('.mapwrap svg g.note circle > title', e => e.map(x => x.textContent));
         const tonic = await pg.evaluate(() => document.querySelector('.dock-bar')?.textContent.match(/· ([A-G][♯♭]?) (major|minor)/)?.[1] ?? '');
-        if (!tips.some(x => new RegExp(`^${tonic}: pure ratio 1 above ${tonic}, 0\\.0¢`).test(x))) bad.push(`key ${r}${k}: no hover reads ${tonic} as 1 above ${tonic}`);
+        if (!tips.some(x => new RegExp(`^${tonic}: 1/1 \\(1 on the lattice\\) above ${tonic}, 0\\.0¢`).test(x))) bad.push(`key ${r}${k}: no hover reads ${tonic} as 1/1 above ${tonic}`);
+        // one tooltip per note, and every ratio folded into the octave, as the panel gives it (RB5)
+        const many = await pg.$$eval('.mapwrap svg g.note circle', cs => cs.filter(c => c.querySelectorAll(':scope > title').length > 1).length);
+        if (many) bad.push(`key ${r}${k}: ${many} notes carry more than one tooltip`);
+        for (const x of tips) { const m = x.match(/^\S+: (\d+)\/(\d+) /); if (m && !(+m[1] >= +m[2] && +m[1] < 2 * +m[2])) bad.push(`key ${r}${k}: an unfolded ratio "${x.slice(0, 40)}"`); }
         if (tips.some(x => /above C,/.test(x)) && tonic !== 'C') bad.push(`key ${r}${k}: a hover measures from C`);
         if (tips.some(x => /a comma/.test(x))) bad.push(`key ${r}${k}: a hover says "a comma"`);
-        if (r === 4 && !k && !tips.some(x => x.startsWith('G♯: pure ratio 5 above E, 386.3¢; its fret is 400¢, −13.7¢'))) bad.push('E major: G♯ is not read as 5/4 above E, −13.7¢'); }
+        if (r === 4 && !k && !tips.some(x => x.startsWith('G♯: 5/4 (5 on the lattice) above E, 386.3¢, octaves folded; its fret is 400¢, −13.7¢'))) bad.push('E major: G♯ is not read as 5/4 above E, −13.7¢'); }
       check(!bad.length, some([...new Set(bad)], 4)); } },
 
   { name: 'borrowed-goes', finding: 'K32', does: 'In every major key at Intermediate, type the borrowed ♭VI (A♭ in C, A in D♭) and ♭II (D♭ in C): "Where it goes" lists ♭VI → V, ♭VI → ♭VII and ♭VI → I, and ♭II → V, each to the right chord.',

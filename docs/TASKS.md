@@ -395,7 +395,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
   (they close only in 12-TET), or one line that says so.
 
 ### RR2.26 · RB5, RB6 · The Advanced hover and the chords that hold a point
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.26
 - **Outcome:** the hover reads like the panel (ratio folded into the octave); a chord holds the note only as
   spelled at that point.
 

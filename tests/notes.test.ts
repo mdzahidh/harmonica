@@ -47,6 +47,11 @@ describe('a note in a key', () => {
     expect(k.inChords.map(c => `${c.chord} ${c.part}`)).toEqual(['F root', 'G7 7th', 'Dm 3rd', 'B° 5th']);
     expect(k.onIt.map(c => `${c.chord} ${c.numeral}`)).toEqual(['F IV', 'Fmaj7 IVmaj7']);
   });
+  it('RB6: A♭ in A minor is no tone of E (V): the chords are matched by spelling, not by fret', () => {
+    expect(noteInKey(Am, 'A♭').inChords.map(c => c.chord)).toEqual([]);
+    expect(noteInKey(C, 'E♭').inChords.map(c => c.chord)).toEqual([]);           // D♯ is no tone of C major's chords either
+    expect(noteInKey(C, 'E').inChords.map(c => c.chord)).toEqual(['C', 'Am', 'Em']);
+  });
   it('B♭ in C major: off the scale, the Mixolydian ♭7', () => {
     const k = noteInKey(C, 'B♭');
     expect(k).toMatchObject({ degree: '♭7', onScale: false });
