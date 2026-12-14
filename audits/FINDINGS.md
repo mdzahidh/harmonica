@@ -68,9 +68,6 @@ caught it.
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
-| RB2 | Medium | Circle of fifths, minor keys: the leading tone appears only as "♭1" (A♭ for G♯) in 11 of 12 keys | SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | open |
-| RB3 | Medium | Circle of fifths, minor keys: the major dominant has no numeral (the map says E (V)) | THEORY-1 | fresh read of RR2 (audits/review-rr2-b.md) | open |
-| RB4 | Medium | Circle of fifths, Advanced: a Pure pitch for a ring position, which closes only in 12-TET (C reads 160/81) | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RB5 | Medium | Advanced hover: an unfolded ratio beside folded cents ("pure ratio 3 above C, 702.0¢"); detour notes carry two titles | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RB6 | Medium | "The key's chords that hold X" is by pitch class beside a pure pitch by point (A♭ (♭1) in A minor "held by E (V)") | THEORY-9 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RA21 | Low | v and VII contradict themselves ("weak, modal pull home" beside "does not pull home") | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
@@ -86,6 +83,9 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RB2 | Medium | Circle of fifths, minor keys: the leading tone appears only as "♭1" (A♭ for G♯) in 11 of 12 keys | SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-14 RR2.25 |
+| RB3 | Medium | Circle of fifths, minor keys: the major dominant has no numeral (the map says E (V)) | THEORY-1 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-14 RR2.25 |
+| RB4 | Medium | Circle of fifths, Advanced: a Pure pitch for a ring position, which closes only in 12-TET (C reads 160/81) | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-14 RR2.25 |
 | RA15 | Medium | A °7 that is the key's own vii°7 on another root (B°7, D°7, F°7 in A minor) is marked Outside | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.24 |
 | RA16 | Medium | C7sus4 in C gets C Aeolian, "borrowed from the parallel key"; a 7sus4 takes Mixolydian | THEORY-8 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.24 |
 | RA12 | Medium | VII7's tritone substitute is numbered ♭IV7 or ♯III7 in minor keys (subV7/III) | THEORY-1 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.23 |

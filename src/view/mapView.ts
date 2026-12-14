@@ -250,7 +250,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const hit = S('circle', { cx: x, cy: y, r: NR, fill: 'transparent', 'pointer-events': 'all' });
       // Advanced: the point's pure pitch, 3ᵃ·5ᵇ above C, against its fret (12-TET): the comma made audible
       // measured from the key's tonic, as the note panel measures it (finding M5: it was measured from C in every key)
-      if (advanced && home) {
+      if (advanced && home && !geo) {     // (not on the rings: they close only in 12-TET, RB4)
         const da = n.a - home.a, db = n.b - home.b, hn = home.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
         const c = ((1200 * (da * Math.log2(3) + db * Math.log2(5))) % 1200 + 1200) % 1200, f = fret([da, db]) * 100;
         const dev = ((c - f + 1800) % 1200) - 600, nm = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');

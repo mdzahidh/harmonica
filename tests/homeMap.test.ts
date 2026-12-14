@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NAMES, fret } from '../src/core/cd';
+import { NAMES, fret, tri } from '../src/core/cd';
 import { buildMap } from '../src/core/map';
 import { homeMap } from '../src/view/homeMap';
 
@@ -108,6 +108,26 @@ describe('SPELL-1: a double sharp the key spells is its first name (the fresh re
     for (let r = 0; r < 12; r++) {
       expect(at(r, 1, 1).split(' ')[1], `key ${r}m`).toBe('7');
       expect(at(r, 0, 1).split(' ')[1], `key ${r}m`).toBe('3');
+    }
+  });
+});
+
+import { mapBox, ringGeometry, ringModel, tonicK } from '../src/view/rings';
+describe('THEORY-1, SPELL-1: the circle of fifths in minor keys (the fresh read of RR2, RR2.25)', () => {
+  const ring = (r: number) => { const flat = homeMap(r, 'm', 1), g = ringGeometry(mapBox(flat), tonicK(flat), 1); return ringModel(flat, r, 'm', g); };
+  it('RB2: in every minor key the leading tone on the circle is named as the 7th, the Picardy 3rd as the 3rd', () => {
+    for (let r = 0; r < 12; r++) {
+      const m = ring(r), lt = (r + 11) % 12, p3 = (r + 4) % 12;
+      const at = (pc: number) => m.notes.filter(n => fret([n.a, n.b]) === pc).map(n => n.names[0]);
+      expect(at(lt).some(n => / \(7\)$/.test(n)), `key ${r}m: ${at(lt)}`).toBe(true);
+      expect(at(lt).some(n => / \(♭1\)$/.test(n)), `key ${r}m: ${at(lt)}`).toBe(false);
+      expect(at(p3).some(n => / \(♭4\)$/.test(n)), `key ${r}m: ${at(p3)}`).toBe(false);
+    }
+  });
+  it('RB3: in every minor key the circle numbers the major dominant V, as the flat map does', () => {
+    for (let r = 0; r < 12; r++) {
+      const V = ring(r).triangles.find(t => !t.faded && t.place[0] === 'up' && fret(tri(...t.place)[0]) === (r + 7) % 12);
+      expect(V?.numeral, `key ${r}m`).toBe('V');
     }
   });
 });

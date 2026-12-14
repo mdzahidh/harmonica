@@ -311,7 +311,7 @@ export const SCENARIOS = [
           else if (lv === 'beginner' && x.includes('augmented')) bad.push(`${ii} (beginner): the row speaks of an augmented 2nd`); } }
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'note-pure-pitch', finding: 'N5', does: 'In C major, click every note on the map at each level: at Beginner and Intermediate no note panel gives cents; at Advanced the two Ds read their own ratios, 9/8 (203.9¢, the D of V) and 10/9 (182.4¢, the D of ii).',
+  { name: 'note-pure-pitch', finding: 'N5', does: 'In C major, click every note on the map at each level: at Beginner and Intermediate no note panel gives cents; at Advanced the two Ds read their own ratios, 9/8 (203.9¢, the D of V) and 10/9 (182.4¢, the D of ii); on the circle of fifths, whose rings close only in 12-TET, no note gives cents.',
     async run(t) { const bad = [], pg = await t.open('/'), ds = new Set();
       for (const lv of ['beginner', 'intermediate', 'advanced']) {
         await pg.click(`button[data-level=${lv}]`);
@@ -323,6 +323,12 @@ export const SCENARIOS = [
           if (lv !== 'advanced' && /¢/.test(text)) bad.push(`${lv}: the panel of ${h} gives cents`);
           if (lv === 'advanced' && h === 'D') ds.add(text.match(/From C: (\d+\/\d+)[^,]*, ([\d.]+)¢/)?.slice(1).join(' ') ?? 'none'); } }
       check(ds.has('9/8 203.9') && ds.has('10/9 182.4'), `the Ds at Advanced read ${[...ds].join(', ') || 'nothing'}`);
+      // on the circle of fifths no point has a pure pitch: its rings close only in 12-TET (RB4)
+      await pg.emulateMedia({ reducedMotion: 'reduce' }); await pg.click('button.toggle[data-circle]'); await pg.waitForTimeout(300);
+      await pg.$$eval('svg.map g.note:not(.rep)', gs => gs[0].querySelector('circle[pointer-events=all]').dispatchEvent(new MouseEvent('click', { bubbles: true })));
+      await pg.waitForTimeout(30);
+      if (/¢/.test(await panelText(pg))) bad.push('on the circle, a note panel gives cents');
+      if (await pg.$$eval('svg.map g.note circle > title', e => e.some(x => /¢/.test(x.textContent)))) bad.push('on the circle, a hover gives cents');
       check(!bad.length, some([...new Set(bad)], 4)); } },
 
   { name: 'circle-names', finding: 'M2', does: 'In every key, turn on the circle of fifths and click each chord name on it that is in view: the panel opens on that chord (in C, "G (V)" opens G, not Em).',

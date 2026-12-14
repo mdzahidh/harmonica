@@ -61,13 +61,15 @@ export function ringModel(m: MapModel, r0: number, k0: '' | 'm', g: RingGeo): Ma
   const root = m.notes.find(n => n.root)!, ah = root.a, bh = root.b;
   const byChord = new Map(m.neighbourhood.filter(r => r.place[0] !== 'dim').map(r => [`${r.root}|${r.kind}`, r]));
   const keyPlaces = new Set(m.keyPlaces.map(p => p.join()));
+  // the numerals as the flat map writes them (a minor key's major dominant is V there, not the core's v: RB3)
+  const flatNum = new Map(m.triangles.filter(t => !t.faded && t.numeral).map(t => [`${fret(tri(...t.place)[0])}|${t.place[0]}`, t.numeral]));
   const triangles: MapTriangle[] = [];
   for (const b of [0, -1]) for (const kind of ['up', 'dn'] as TriKind[]) for (let i = 0; i < 12; i++) {
     // each chord once per band, its root in its row's window
     const a = start(tk, kind === 'up' ? b : b + 1) + i, q = tri(kind, a, b), r = byChord.get(`${fret(q[0])}|${kind === 'up' ? '' : 'm'}`);
     if (!r) continue;
     const inside = b < 0;
-    triangles.push({ chord: r.chord, names: names(q[0]).map(n => n + r.kind), numeral: r.key, order: r.order, place: [kind, a, b],
+    triangles.push({ chord: r.chord, names: names(q[0]).map(n => n + r.kind), numeral: flatNum.get(`${fret(q[0])}|${kind}`) ?? r.key, order: r.order, place: [kind, a, b],
       home: r.home, star: r.home && !inside && keyPlaces.has([kind, a, b].join()), faded: inside,
       label: r.home ? 'home' : `${r.vl} | ${r.td12.toFixed(1)}`, row: r });
   }
@@ -76,7 +78,11 @@ export function ringModel(m: MapModel, r0: number, k0: '' | 'm', g: RingGeo): Ma
   const notes: MapNote[] = [];
   for (const b of [1, 0, -1]) for (let i = 0; i < 12; i++) {
     const a = start(tk, b) + i, p: Pt = [a, b], f = fret([a - ah, b - bh]);
-    notes.push({ a, b, xy: xy(p), names: names(p).map(s => `${s} (${keyDegree(s, fret(p), r0, k0)})`), vl: Math.min(f, 12 - f), td12: pcTD(f),
+    // named from the copy the key spells, twelve fifths along at the same place on the ring: G♯ (7), A minor's leading
+    // tone, not the window's A♭ (♭1) (RB2); else the window's own
+    const named = (q: Pt) => names(q).map(s => `${s} (${keyDegree(s, fret(q), r0, k0)})`);
+    const nm = [p, [a - 12, b] as Pt, [a + 12, b] as Pt].map(named).find(ns => /\(\d\u0302?\)$/.test(ns[0])) ?? named(p);
+    notes.push({ a, b, xy: xy(p), names: nm, vl: Math.min(f, 12 - f), td12: pcTD(f),
       used: used.has(id(p)), root: a === ah && b === bh, tritoneEnd: id(p) === id(chain[0]) || id(p) === id(chain[2]) });
   }
   return { ...m, rows: [-1, 1], triangles, notes };

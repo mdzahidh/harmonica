@@ -390,7 +390,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
 **Tier:** theory · **Status:** done 2026-12-14 RR2.24
 
 ### RR2.25 · RB2, RB3, RB4 · The circle of fifths in minor keys
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.25
 - **Outcome:** the leading tone named as the 7th, the major dominant numbered V, and no pure pitch on the rings
   (they close only in 12-TET), or one line that says so.
 

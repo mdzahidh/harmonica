@@ -779,7 +779,8 @@ const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upp
 /** a note's pure pitch, for the Advanced note panel, from the lattice point clicked (notes.ts, `purePitch`) */
 function pureLines(p: Pt, nm: string): string[] {
   const root = model.notes.find(n => n.root), ns = model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? [];
-  if (!root) return [];
+  // the rings close only in 12-TET (twelve fifths are one place): a position is no single pure pitch (RB4)
+  if (!root || ringGeo) return [];
   // the fret's plain name over a lattice detour (D over C𝄪 in F♯ major): say which point this is, as its ratio is that one's
   const via = ns.length === 2 && /♯♯|♭♭/.test(ns[0]) && !keyOwn(ns[0]) ? drawn(ns[0]) : null;
   return [...(via ? [`On the lattice this point is ${via}: the same fret as ${nm}, reached by another chain of 5ths and 3rds, so its pure pitch is ${via.replace(/ \(.*\)$/, '')}'s.`] : []),
