@@ -61,6 +61,7 @@ export interface TypedChord {
   bass?: string;         // the note after a slash, or the lowest note listed
   type?: ChordType;      // the panel's chord type with the same tones, if any
   unnamed?: true;        // notes typed that spell no chord the app can name, in any inversion (C D♭ D)
+  foreignBass?: true;    // the bass after a slash is not one of the chord's notes (G7/C♯): added to the chord
 }
 export type ReadResult = { ok: true; chord: TypedChord } | { ok: false; error: string };
 
@@ -171,12 +172,14 @@ function fromSymbol(s: string): ReadResult {
   degs.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   const tones = [...new Set(degs)].map(d => [label(d), ...DEG[d]] as [string, number, number]);
   // a bass note that is not a chord tone is added to the chord
-  if (bass && !tones.some(t => mod(t[2], 12) === mod(pcOf(bass!) - pcOf(root), 12))) {
-    const [bs, bf] = interval(root, bass);
+  const foreign = !!bass && !tones.some(t => mod(t[2], 12) === mod(pcOf(bass!) - pcOf(root), 12));
+  if (foreign) {
+    const [bs, bf] = interval(root, bass!);
     tones.push([DEGREE[`${bs},${bf}`] ?? '?', bs, bf]);
   }
   const shown = (pretty(root) + typed.replace(/b(?=\d)/g, '♭').replace(/#/g, '♯')) + (bass ? '/' + pretty(bass) : '');
-  return { ok: true, chord: build(shown, root, tones, bass) };
+  const chord = build(shown, root, tones, bass);
+  return { ok: true, chord: foreign ? { ...chord, foreignBass: true } : chord };
 }
 
 /** the notation, short: for the input's tooltip */

@@ -238,7 +238,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §14.
 
 ### RR2.2 · K40, K42 · A role is shown only where its premises hold
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR2.2
 - **Outcome (requirement SAY-3):** "secondary dominant" needs a major 3rd and no major 7th. A chord whose
   type the panel does not know gets no role from its root's triad. A bass note that is not in the chord
   removes the role and the cadence rows written for the plain chord (G7/C♯ is not "V7 → I, authentic").

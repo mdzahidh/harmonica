@@ -162,7 +162,8 @@ const BORROWED: Record<string, Record<number, Reading>> = {   // [key kind][semi
 /** why a chord outside the key is worth knowing about (none: it is simply far from the key) */
 export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number, home: string): Reading[] {
   const s = mod(pcOf(t.names[0]) - pcOf(key.tonic), 12), out: Reading[] = [];
-  const own = BORROWED[key.kind][s + (t.kind ? 0.5 : 0)];
+  // (each borrowed chord is a major or a minor triad: a diminished one is none of them)
+  const own = t.kind === '' || t.kind === 'm' ? BORROWED[key.kind][s + (t.kind ? 0.5 : 0)] : undefined;
   if (own) out.push(own);
   if (s === 1 && !t.kind) out.push({ head: 'Neapolitan', why: '♭II: a predominant a half step above home, usually in first inversion, on its way to V.' });
   if (!t.kind) {   // a major chord a fifth above one of the key's own major or minor chords (not home) is its V

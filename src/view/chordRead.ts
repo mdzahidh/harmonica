@@ -45,6 +45,17 @@ const same = (a: { root: string }, qa: Quality, b: { root: string }, qb: Quality
  *  intervals and nothing more. Any role, numeral or move would be read from the first note's triad alone, which the
  *  notes may not even contain (requirement SAY-1). */
 export const saysLess = (c: TypedChord) => !!c.unnamed;
+/** the triad the chord holds on its root: major (3 5), minor (♭3 5) or diminished (♭3 ♭5); none for a sus, augmented,
+ *  power or no-5th chord. A role read from a triad needs the chord to hold that triad. */
+export function triadQ(c: TypedChord): Quality | null {
+  if (has(c, '3') && has(c, '5')) return '';
+  if (has(c, '♭3') && has(c, '5')) return 'm';
+  if (has(c, '♭3') && has(c, '♭5')) return '°';
+  return null;
+}
+/** the chord is one the panel knows: one of its types, or a dominant or minor 7th with tensions (C7♯9, Dm11), read
+ *  as its family. Any other (Cmaj7♯5♭9♯11, C7sus4, C5) gets no role or key move read from its root's triad. */
+export const knownKind = (c: TypedChord) => !!c.type || (has(c, '3') && has(c, '♭7')) || (has(c, '♭3') && has(c, '5') && has(c, '♭7'));
 
 /** the key's own chords, by [letter steps, half steps, quality] from the tonic (a minor key's V too) */
 const KEY_CHORDS: Record<'' | 'm', [number, number, Quality][]> = {
@@ -104,25 +115,39 @@ export interface ChordReading {
 }
 const NOTHING: ChordReading = { job: null, goes: [], leads: [], smooth: [], steps: [], rare: [], chroma: [], subs: [], colors: [] };
 
+/** the chord's job in the home key: its numeral, function, role, and why a chord from outside is there; null for notes
+ *  the app cannot name */
+export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
+  if (saysLess(c)) return null;
+  const { key } = ctx, inside = inKey(key, c.notes);
+  // a bass outside the chord (G7/C♯) is not the plain chord the numerals, roles and cadences are written for: it gets
+  // whether its notes lie in the key, and the moves of its own notes, only
+  if (c.foreignBass) return { inside, isHome: false, num: '', core: '', fn: '', why: [] };
+  const fq = familyQ(c), cq = coreQ(c), num = numeralFor(key, c), core = numeralOf(key, c.root, cq);
+  const isHome = same(c, fq, { root: key.tonic }, key.kind) && !c.bass, fn = inside ? functionOf(core) : '';
+  const known = knownKind(c), tq = triadQ(c);
+  // a role only where its premises hold (requirement SAY-3): the chord is a kind the panel knows and holds the triad
+  // the role is read from, and a secondary dominant has no major 7th
+  const why: Reading[] = known && tq !== null && (!inside || (ctx.row && !ctx.row.home && !ctx.row.key))
+    ? outsideReadings(key, ctx.triad ?? bareTriad(c.root, tq), !!ctx.row?.group.includes('near'), ctx.row?.td12 ?? 99, ctx.homeName)
+      .filter(w => !(w.head.startsWith('V of') && has(c, '7'))) : [];
+  const r = inside && atLeast(lv, 'intermediate') && known ? roleIn(key, core) : undefined;
+  return { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}) };
+}
+
 /** everything the chord panel claims about chord c in the home key, at level lv */
 export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
-  if (saysLess(c)) return NOTHING;
-  const { key } = ctx;
-  const fq = familyQ(c), cq = coreQ(c), num = numeralFor(key, c), core = numeralOf(key, c.root, cq);
-  const tonic = { root: key.tonic }, isHome = same(c, fq, tonic, key.kind) && !c.bass;
-  const inside = inKey(key, c.notes), fn = inside ? functionOf(core) : '';
+  const job = jobIn(c, ctx, lv);
+  if (!job) return NOTHING;
+  const { key } = ctx, foreign = !!c.foreignBass;
+  const fq = familyQ(c), cq = coreQ(c), { num, core, isHome } = job, tonic = { root: key.tonic };
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
-
-  // ---- its job in the key
-  const why: Reading[] = !inside || (ctx.row && !ctx.row.home && !ctx.row.key)
-    ? outsideReadings(key, ctx.triad ?? bareTriad(c.root, cq), !!ctx.row?.group.includes('near'), ctx.row?.td12 ?? 99, ctx.homeName) : [];
-  const r = inside && mid ? roleIn(key, core) : undefined;
-  const job: Job = { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}) };
+  const known = knownKind(c) && !foreign, inside = job.inside, fn = job.fn;
 
   // ---- where it goes: the key's own moves out of it (the move tables read backward), then the chord's
   // resolutions, the one onto home first
   const goes: (MoveData & { rank: number })[] = [];
-  for (const y of keyChords(key)) {
+  if (known) for (const y of keyChords(key)) {
     const yt = bareTriad(y.root, y.q);
     for (const i of movesIn(key, yt)) if (same(i, i.quality, c, fq)) {
       const yc = chordOf(y.root + y.q);
@@ -133,7 +158,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     }
   }
   // (the tritone sub's own resolution, down a half step to a chord outside the key, is for Advanced)
-  for (const r of resolutions(c)) {
+  for (const r of foreign ? [] : resolutions(c)) {
     // (G7 read as ♭II7 of F♯ is not where G7 goes in C: only a substitute that lands in the key, D♭7 → C)
     if (r.term === 'Tritone substitute' && (!adv || !inKey(key, r.chord.notes))) continue;
     // a cadence that leaves the key (D♭ → G♭ read in C) only at Advanced; onto the tonic's root (V7 → i) at every level
@@ -171,7 +196,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
 
   // ---- what leads here: the key's ranked moves into its core triad, to this chord's own notes
   const v7 = chordNotes(spellUp(c.root, 4, 7), '7'), tt: Tritone = { lt: v7[1], sev: v7[3], root: c.root, third: chordNotes(c.root, cq)[1], to3rd: cq === 'm' ? 3 : 4 };
-  const leads: MoveData[] = movesIn(key, bareTriad(c.root, cq)).filter(i => !same(i, i.quality, c, fq)).flatMap(i => {
+  const leads: MoveData[] = !known ? [] : movesIn(key, bareTriad(c.root, cq)).filter(i => !same(i, i.quality, c, fq)).flatMap(i => {
     const vm = voiceMoves(chordNotes(i.root, i.quality), c.notes), oc = chordOf(i.chord);
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);
     return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm, landsHome: isHome,
@@ -194,11 +219,11 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     ...(mid ? { nums: `${m.from} → ${m.to}` } : {}), term: m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind,
     why: m.use?.about, held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }] });
   // a triad's P and L are its half-step moves already: its other ones from Intermediate; any other chord's at every level
-  const known = ctx.triad && beginner ? [] : steps.filter(m => m.use).map(step);
+  const common = ctx.triad && beginner ? [] : steps.filter(m => m.use).map(step);
   const rare = adv ? steps.filter(m => !m.use).map(step) : [];
 
   // ---- chromatic moves: a triad's mediants (Intermediate), its slide and hexatonic pole (Advanced)
-  const chroma: MoveData[] = (mid ? chromaticMoves(c).filter(m => m.level === 'intermediate' || adv) : []).map(m => ({ dir: 'out', other: otherOf(m.chord),
+  const chroma: MoveData[] = (mid && !foreign ? chromaticMoves(c).filter(m => m.level === 'intermediate' || adv) : []).map(m => ({ dir: 'out', other: otherOf(m.chord),
     nums: numeralFor(key, m.chord), term: m.term, why: m.about + (inKey(key, m.chord.notes) ? '' : ' It leaves the key behind.'), ...voiceMoves(c.notes, m.chord.notes) }));
 
   // ---- stands in for: the key's chords with the same job and two notes in common; a dominant's tritone sub
@@ -225,5 +250,5 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  return { job, goes, leads, smooth, steps: known, rare, chroma, subs, colors };
+  return { job, goes, leads, smooth, steps: common, rare, chroma, subs, colors };
 }

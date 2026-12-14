@@ -119,17 +119,17 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 2. its job in the key
   const job = H('div', { class: 'cjob' });
   if (j.inside) {
-    job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num)}` : `${j.num} in ${ctx.keyName}`,
-      ...(beginner ? [H('span', { class: 'nums' }, `(${j.num})`)] : []),
+    job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num)}` : `${j.num} in ${ctx.keyName}`,
+      ...(beginner && j.num ? [H('span', { class: 'nums' }, `(${j.num})`)] : []),
       ...(j.fn && !beginner ? [' · ', H('span', { class: 'fn' }, j.fn), info('function')] : [])));
     if (beginner) job.append(H('p', { class: 'plain' }, j.isHome ? 'Where the music rests.' : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, without the strong pull of V.' : PLAIN_FN[j.fn] ?? ''));
     if (j.role) job.append(H('p', { class: 'prole' }, H('b', {}, 'Key role: '), `${j.role.role} (${j.role.line})`));
   } else {
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
-      ...(beginner ? [H('span', { class: 'nums' }, `(${j.num})`)] : [` · ${j.num}`])));
+      ...(!j.num ? [] : beginner ? [H('span', { class: 'nums' }, `(${j.num})`)] : [` · ${j.num}`])));
+    // a role only where one holds; where none does, nothing is said about it (absence is not a claim)
     if (beginner) job.append(H('p', { class: 'plain' }, j.why.length ? `${j.why[0].head}: ${borrowsLine(ctx.key, c.notes)}.` : 'It uses notes from outside the key.'));
     else if (j.why.length) job.append(H('ul', { class: 'outside' }, ...j.why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, adv)}`))));
-    else job.append(H('p', { class: 'plain' }, `No standard role in ${ctx.keyName}: the moves below get here, but nothing in the key leads here naturally.`));
   }
   if (mid && ctx.row && !ctx.row.home) job.append(H('p', { class: 'pdist' }, `From ${ctx.homeName}: `,
     H('b', {}, `VL ${ctx.row.vl}`), info('vl'), ' · ', H('b', {}, `TD ${ctx.row.td12.toFixed(2)}`), info('td')));

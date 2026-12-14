@@ -24,7 +24,6 @@ caught it.
 |---|---|---|---|---|---|
 | K37 | High | The V chord of a minor key is treated three ways: "the tension chord" in the panel, "Outside A minor" on the neck, unnumbered and uncolored on the map | THEORY-2, UXC-2 | b §4 | open (decision 4 agreed 2026-12-13: TASKS.md) |
 | K39 | High | A diminished 7th from outside the key is read from its root alone: G°7 in C major is "v°7 · Mixolydian v: the dominant without its leading tone", and C♯°7 (vii°7 of ii, the commonest passing diminished) has "No standard role" | SAY-3, THEORY-2 | b §14 | open |
-| K40 | High | An altered chord the panel has no type for (Cmaj7♯5♭9♯11) is called "V of IV: a secondary dominant", though it has a major 7th | SAY-3 | b §14 | open |
 | M2 | High | On the circle of fifths one major chord per key cannot be picked by its name: clicking "G (V)" in C selects Em | MAP-2 | b §5 | open |
 | N3 | High | The note panel is titled by the lattice spelling, not by the name clicked: C♯ opens as D♭, G can open as F𝄪 | SPELL-1 | b §6 | open |
 | G4 | High | The playability test rejects standard open chords: A7 is never x02020, and D°7 has no shape at the nut | VOIC-2 | b §7 | open |
@@ -45,7 +44,6 @@ caught it.
 | K34 | Medium | In a minor key, VII is labeled "dominant" with no qualifier | THEORY-2 | b §4 | open (decision 4 agreed 2026-12-13: TASKS.md) |
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
 | K41 | Medium | C♭ typed opens as B: the spelling typed is changed without a word | SPELL-1 | b §14 | open |
-| K42 | Medium | A bass note outside the chord is ignored in the role: G7/C♯ reads as plain V7 with an authentic cadence | SAY-3 | b §14 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M4 | Medium | A second name on the map carries a degree no analysis uses | THEORY-1 | b §5 | open |
 | M5 | Medium | The Advanced hover measures every note from C, whatever the key | SPELL-2 | b §5 | open |
@@ -91,6 +89,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K40 | High | An altered chord the panel has no type for (Cmaj7♯5♭9♯11) is called "V of IV: a secondary dominant", though it has a major 7th | SAY-3 | b §14 | fixed 2026-12-13 RR2.2 |
+| K42 | Medium | A bass note outside the chord is ignored in the role: G7/C♯ reads as plain V7 with an authentic cadence | SAY-3 | b §14 | fixed 2026-12-13 RR2.2 |
 | K38 | High | Notes typed that spell no named chord (C D♭ D; the open strings E A D G B) get a numeral, a role and resolutions read from the first note alone ("V of IV … its 3rd, E", of a chord with no E) | SAY-1 | b §14 | fixed 2026-12-13 RR2.1 |
 | KB-drafts | Medium | Five draft articles sit on the learner's path (four of the eleven Beginner links in the help cards) | KB-4 | b §9 | fixed 2026-12-13 RR1.10 |
 | K31 | Medium | The tritone-substitute explanation garbles itself when the root was respelled ("A is A written from B") | THEORY-4 | b §4 | fixed 2026-12-13 RR1.9 |
