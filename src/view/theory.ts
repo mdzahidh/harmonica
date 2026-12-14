@@ -30,6 +30,8 @@ export function flatFive(root: string) {
   return /𝄫|♭♭/.test(n) || n === 'F♭' || n === 'C♭' ? spellUp(root, 3, 6) : n;
 }
 /** core spellings use repeated ♯/♭; show doubles with their proper signs */
+/** Decision 6: how TD is introduced, word for word, wherever the app introduces it. */
+export const TD_IS = "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.";
 export const pretty = (n: string) => n.replace('♯♯', '𝄪').replace('♭♭', '𝄫');
 
 // ---------------------------------------------------------------- a triangle and its parts

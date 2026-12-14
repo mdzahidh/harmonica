@@ -73,7 +73,7 @@ Aliases (files in `tests/`):
 | MODEL-2 | VL, TD, TD₁₂, the orders and the note and chord labels agree with `golden/` in every value. | G1 | M | ✅ | `core: test vectors (SPEC §9, home = C)`, `audit: golden` |
 | MODEL-3 | The physics port passes the reference check. | G1, G8 | M | ✅ | `audit: story`, `story: noteName: 44 Hz is F1 (the Am virtual root), 440 Hz is A4` |
 | MODEL-4 | `reference/` and `golden/` are never edited, and the app reads nothing at run time: what it needs is bundled at build time. | G1 | M | ✅ | `audit: locked`, `audit: offline` |
-| MODEL-5 | Where a measure or a term is the app's own (TD, TD₁₂, the map's bands, any coined name), the text says so and gives the standard term first. | G1, G8 | M | 🟡 | manual: review audit |
+| MODEL-5 | Where a measure or a term is the app's own (TD, TD₁₂, the map's bands, any coined name), the text says so and gives the standard term first. | G1, G8 | M | 🟡 | `audit: never-shown`, `ui-check: td-words`, manual: review audit |
 
 ### SAY — It says less rather than something wrong
 

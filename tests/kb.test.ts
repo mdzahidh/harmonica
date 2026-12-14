@@ -133,6 +133,17 @@ describe('every number in an article that the app can compute agrees with it', (
     expect(vl(C, G).moves.map(x => `${x.from}→${x.to}`).sort()).toEqual(['C→B', 'E→D']);
     expect(body).not.toMatch(/pair the voices as for VL/);
   });
+  it('RR4.1 (S2): TD is introduced as the app’s own measure, decision 6 word for word, with Partch’s odd limit computed', async () => {
+    const { TD_IS } = await import('../src/view/theory');
+    const body = ARTICLES.get('td')!.body, odd = (p: number, q: number) => { while (p % 2 === 0) p /= 2; while (q % 2 === 0) q /= 2; return Math.max(p, q); };
+    expect(TD_IS).toBe("TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.");
+    expect(body).toContain(TD_IS);
+    expect(ARTICLES.get('readingMap')!.body).toContain(TD_IS);
+    expect(body).toMatch(/Partch's \(\*Genesis of a Music\*, 1949\)/);
+    for (const [p, q] of [[3, 2], [5, 4], [6, 5], [16, 15]]) expect(body).toContain(`log₂${odd(p, q)} = ${Math.log2(odd(p, q)).toFixed(2)}`);
+    expect(body).toMatch(/not voice-leading distance .*not a count of P, L, R steps, and not a measure of what listeners report/);
+    for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/\bby ear\b|\bto the ear\b|\bfor the ear\b|what the ear hears|sounds like a gentle shift|another world/i);
+  });
   it('the tritone band the map draws, and the Pythagorean comma', () => {
     const ch = homeMap(0, '').tritone.chain, band = stepInterval(ch[0], ch[ch.length - 1]);
     expect(ARTICLES.get('tritone')!.body).toContain(`${band.ratio.join('/')} (${band.cents.toFixed(0)}¢)`);

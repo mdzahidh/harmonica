@@ -24,7 +24,7 @@ import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
-import { INTERVALS, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
+import { INTERVALS, TD_IS, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
@@ -914,11 +914,11 @@ function syncPicker() {
 const toggles: ['scale' | 'vl' | 'td', string][] = [
   ['scale', 'Scale boundary'], ['vl', 'VL'], ['td', 'TD']];
 // the distances by their short names, as the panel and the knowledge base write them; ⓘ and the tooltip in full
-const FULL: Partial<Record<keyof Layers, string>> = { vl: 'Voice-leading distance (VL): how many half steps the notes move in all', td: 'Tonal distance (TD): how far the harmony travels, by ear' };
+const FULL: Partial<Record<keyof Layers, string>> = { vl: 'Voice-leading distance (VL): how many half steps the notes move in all', td: `Tonal distance (TD). ${TD_IS}` };
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
 ([['fn', 'function'], ['mm', 'major/minor'], ['td', 'TD'], ['vl', 'VL']] as const).forEach(([v, l]) => {
   const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue'
-    : v === 'fn' ? 'Each chord of the key by its job: home (at rest), away, or tension that pulls home' : `Colored by ${FULL[v]!.split(':')[0]}, from home` }, l);
+    : v === 'fn' ? 'Each chord of the key by its job: home (at rest), away, or tension that pulls home' : v === 'td' ? `Colored by tonal distance (TD) from home. ${TD_IS}` : 'Colored by voice-leading distance (VL) from home' }, l);
   b.addEventListener('click', () => { if (settings.level === 'beginner' && (v === 'fn' || v === 'mm')) settings.colorB = v; else settings.layers.color = v; restyled(); });
   colorSeg.append(b);
 });
@@ -1056,7 +1056,7 @@ function colorKey() {
   const dot = (lv: number) => H('i', { style: lv ? `background:radial-gradient(rgba(0,0,0,.55) 1.1px, transparent 1.5px) 0 0 / ${10 / Math.sqrt(lv)}px ${10 / Math.sqrt(lv)}px, #c9ced6` : 'background:#c9ced6' });
   const lvls = levelsShown(e);
   return H('div', { class: 'ckey' },
-    H('div', { class: 'cb' }, H('div', { class: 'k' }, q === 'td' ? 'Color = tonal distance (TD)' : 'Color = voice-leading distance (VL, frets)'), bar, ticks),
+    H('div', { class: 'cb' }, q === 'td' ? H('div', { class: 'k', title: TD_IS }, 'Color = tonal distance (TD), the app’s own measure') : H('div', { class: 'k' }, 'Color = voice-leading distance (VL, frets)'), bar, ticks),
     H('div', { class: 'pats' }, H('div', { class: 'k' }, q === 'td' ? 'Dots = voice-leading distance in frets (none while smooth, ≤ 2)' : 'Dots = tonal distance band'),
       H('div', {}, ...levelText(e).map((s, i) => H('span', { class: 'dot' }, dot(lvls[i]), s)))));
 }

@@ -19,7 +19,7 @@ Read left to right, every edge goes up in pitch:
 
 The solid edges are the map's two generators: parent to child, the upper note a [[harmonics|harmonic]] of the lower. The dotted edge is not a step of its own. It is a 5th up and a major 3rd back (6/5 = 3/2 ÷ 5/4), and neither note is a harmonic of the other: C and E♭ are harmonics 5 and 6 of A♭, a major 3rd below C. Cousins, not parent and child, so the map draws the link dotted.
 
-Read right to left, each edge gives its [[inversion|inversion]]: a perfect 4th, a minor 6th, a major 6th. Every note on the map is 3ᵃ·5ᵇ times home, so a step right multiplies by 3 and a step up the slant by 5: the 3rd and 5th [[harmonics|harmonics]]. The angle between the two axes is set so that every edge is drawn at its true tonal distance: close on the page means close to the ear.
+Read right to left, each edge gives its [[inversion|inversion]]: a perfect 4th, a minor 6th, a major 6th. Every note on the map is 3ᵃ·5ᵇ times home, so a step right multiplies by 3 and a step up the slant by 5: the 3rd and 5th [[harmonics|harmonics]]. The angle between the two axes is set so that every edge is drawn at its true [[td|tonal distance]]: a short edge is a simple ratio.
 
 ## Triangles are chords
 
@@ -41,6 +41,6 @@ Glue the grid along those two steps and it closes into a ring with a hole: a tor
 ## Two distances
 
 - **[[vl|Voice-leading distance]] (VL)** counts the half steps the notes move in all, each to its nearest note in the next chord.
-- **[[td|Tonal distance]] (TD)** measures how far the harmony travels on the grid.
+- **[[td|Tonal distance]] (TD).** TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.
 
 A move can be near for the hand and far in the model, or the reverse: C → Fm is VL 2 but TD₁₂ 8.07, while C → G is VL 3 and TD₁₂ 4.77.

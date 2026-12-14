@@ -11,7 +11,8 @@
     "\\bthe book\\b|\\bChapter \\d|Harmonic Grid": "cites the book, which is not a source (CLAUDE.md, What counts as correct)",
     "\\bZahid\\b": "names the author's private notes as a source",
     "\\bsrc/|\\breference/|\\.ts\\b|\\.json\\b": "a developer path in text a user reads",
-    "(?-i:\\bHarmonica\\b)": "the app's old name (it is Tonnetz since 2026-12-13, decision 14); harmonica the instrument is fine"
+    "(?-i:\\bHarmonica\\b)": "the app's old name (it is Tonnetz since 2026-12-13, decision 14); harmonica the instrument is fine",
+    "\\bby ear\\b|\\bto the ear\\b|\\bfor the ear\\b|what the ear hears": "tonal distance (TD) is this app's own model, not a measure of what listeners hear (decision 6, S2); TD is introduced with decision 6's sentence"
   },
   "british_spellings": [
     "colour",

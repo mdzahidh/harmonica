@@ -359,6 +359,25 @@ export const SCENARIOS = [
       if (!rub) bad.push('no note that rubs found'); else if (!/bend up \d frets? to/.test(rub) || /\+\d/.test(rub)) bad.push(`"${rub}"`);
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'td-words', finding: 'S2', does: 'In C at Advanced, with color set to TD: the legend reads "tonal distance (TD), the app’s own measure", and the TD button, the TD layer and the legend each say, in their tooltip, "TD is this app\'s own measure … It is a model, not a standard unit." Picking a chord outside the key that is close by (C minor, TD 4.6), its panel gives one number, "TD", never "TD₁₂", and nowhere in the panel or the ⓘ article on TD does the app say what the ear hears ("by ear", "to the ear").',
+    async run(t) { const bad = [], pg = await t.open('/'); const S = "TD is this app's own measure.", M = 'It is a model, not a standard unit.';
+      await pg.click('button[data-level=advanced]').catch(() => {}); await pg.click('button[data-c=td]'); await pg.waitForTimeout(150);
+      const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
+      if (!leg.includes('tonal distance (TD), the app’s own measure')) bad.push(`legend: "${leg.slice(0, 120)}"`);
+      for (const sel of ['button[data-c=td]', 'button.toggle[data-l=td]', '.ckey .cb .k']) {
+        const tt = (await pg.getAttribute(sel, 'title').catch(() => null)) ?? '';
+        if (!tt.includes(S) || !tt.includes(M)) bad.push(`${sel}: tooltip "${tt.slice(0, 80)}"`); }
+      const ab = pg.locator('.mapwrap svg g.tri', { hasText: /^Cm( |$)/ }).first();
+      if (await ab.count()) { await ab.click({ force: true }); await pg.waitForTimeout(150);
+        const txt = await panelText(pg);
+        if (/TD₁₂/.test(txt)) bad.push('the panel names TD₁₂ as well as TD');
+        if (!/Close by/.test(txt)) bad.push('Cm has no "Close by" line'); else if (!txt.includes(S)) bad.push('the "Close by" line does not introduce TD');
+        if (/by ear|to the ear|for the ear/i.test(txt)) bad.push('the panel says what the ear hears'); } else bad.push('no Cm triangle on the map');
+      await pg.click('button.toggle[data-l=td] ~ .info, .tg:has(button[data-l=td]) .info').catch(() => {}); await pg.waitForTimeout(150);
+      const pop = ((await pg.textContent('body')) ?? '');
+      if (/by ear|to the ear|what the ear hears/i.test(pop)) bad.push('the page says what the ear hears');
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');

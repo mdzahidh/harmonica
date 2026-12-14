@@ -519,7 +519,7 @@ once; the Mediums are the tasks below; the Lows wait for after the review.
 The app's own model called its own, one explanation called one explanation, standard terms first.
 
 ### RR4.1 · S2 · Tonal distance is labeled as the app's own measure
-**Tier:** theory · **Waits on:** decision 6 · **Status:** todo
+**Tier:** theory · **Waits on:** decision 6 · **Status:** done 2026-12-14 RR4.1
 - **Outcome:** the sentence of decision 6, word for word, wherever TD is introduced (its tooltip, today "how far the harmony
   travels, by ear"; the legend; `td`;
   `readingMap`; the panel's "Close by" line). One name for one number in one panel (TD or TD₁₂, not both).

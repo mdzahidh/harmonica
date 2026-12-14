@@ -36,7 +36,6 @@ caught it.
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
 | H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | open |
 | S1 | Medium | The harmonic-series reading of the blues is stated as fact | SAY-4 | b §11 | open (decision 5 agreed 2026-12-13: TASKS.md) |
-| S2 | Medium | Tonal distance (TD) is the app's own measure, and the app presents it as what the ear hears | MODEL-5 | b §11 | open (decision 6 agreed 2026-12-13: TASKS.md) |
 | S3 | Medium | Coined terms ("the three fundamentals", "kingdoms") are used as if they were theory terms | MODEL-5 | b §11 | open (decision 7 agreed 2026-12-13: TASKS.md) |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
@@ -72,6 +71,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| S2 | Medium | Tonal distance (TD) is the app's own measure, and the app presents it as what the ear hears | MODEL-5 | b §11 | fixed 2026-12-14 RR4.1 |
 | RNA4 | Medium | Nothing on screen tells a taught grip from "a shape that fits" (58 % of first shapes are off the list); only a hover on the numbered buttons | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.13 |
 | RNA5 | Medium | The G box leads with whole six-string G-form barres (C7 875556, C6 875555, Cadd9 87575x), which the app's own article says players leave for their parts | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.12 |
 | RNA6 | Medium | 3x333x is fingered 1 2 3 4 on one fret; methods give 2 x 3 3 3 x (a ring-finger barre) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.12 |

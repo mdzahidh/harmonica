@@ -14,7 +14,7 @@ import minorJson from '../../reference/key-story/data/minor.json';
 import transitionsJson from '../../reference/key-story/data/transitions.json';
 import { mod } from '../core/cd';
 import type { MajorData, MinorData } from '../core/keyStory';
-import { moves, pcOf, plainName, spellUp, tritoneLine, type Move, type MoveKey, type Triad } from './theory';
+import { TD_IS, moves, pcOf, plainName, spellUp, tritoneLine, type Move, type MoveKey, type Triad } from './theory';
 
 const MAJOR = majorJson as unknown as MajorData, MINOR = minorJson as unknown as MinorData;
 
@@ -184,7 +184,7 @@ export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number,
       out.push({ head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${t.names[1]}, is a leading tone to ${root}, so for a moment ${tgt} sounds like home (${triadNameOf(t)} → ${tgt}, V/${num} → ${num}).` });
     }
   }
-  if (near) out.push({ head: 'Close by', why: `TD₁₂ ${td12.toFixed(2)} from ${home}, as near as some of the key’s own chords: it borrows easily.` });
+  if (near) out.push({ head: 'Close by', why: `TD ${td12.toFixed(2)} from ${home}, as low as some of the key’s own chords. ${TD_IS}` });
   return out;
 }
 const triadNameOf = (t: Triad) => t.names[0] + t.kind;

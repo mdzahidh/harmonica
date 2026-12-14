@@ -4,9 +4,13 @@ summary: Tonal distance (TD) is this app's own measure of how far apart two note
 group: The map
 ---
 
-**Between two notes:** how simply they are related. Notes that sit low in one harmonic series sound close: C and G (a 5th), C and E (a major 3rd). A half step or a tritone is far, even though it is a short reach on the neck.
+TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.
 
-**Between two chords:** pair each note of the first chord with a note of the second and add up the tonal distances of the moves. TD takes the pairing that costs least, which need not be the pairing [[vl|VL]] takes (the fewest frets). A low TD sounds like a gentle shift; a high TD sounds like stepping into another world.
+**Between two notes:** how simple the ratio between them is. Notes that sit low in one harmonic series have a small TD: C and G (a 5th), C and E (a major 3rd). A half step or a tritone has a large TD, even though it is a short reach on the neck.
+
+**Between two chords:** pair each note of the first chord with a note of the second and add up the tonal distances of the moves. TD takes the pairing that costs least, which need not be the pairing [[vl|VL]] takes (the fewest frets).
+
+**Where it comes from.** The odd limit is Harry Partch's (*Genesis of a Music*, 1949). Summing it over the voices of two chords, and averaging it over the pure ratios near a fret (TD₁₂, below), are this app's own. TD is not voice-leading distance (that is [[vl|VL]]), not a count of P, L, R steps, and not a measure of what listeners report.
 
 ## The math
 

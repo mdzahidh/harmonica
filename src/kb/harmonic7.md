@@ -4,7 +4,7 @@ summary: The 7th harmonic (7/4) is not on this map, which is built from harmonic
 group: The blues
 ---
 
-The ♭7 the ear wants over A7 is A’s 7th harmonic: a G about a third of a fret below the G fret. No fret holds it; singers, slide players and short bends reach it by ear. The map can only draw a G built from 3s and 5s: the dotted line out of each chord is a stand-in.
+The ♭7 the ear wants over A7 is A’s 7th harmonic: a G about a third of a fret below the G fret. No fret holds it; singers, slide players and short bends can reach it. The map can only draw a G built from 3s and 5s: the dotted line out of each chord is a stand-in.
 
 ## The math
 
