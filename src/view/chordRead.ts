@@ -253,7 +253,9 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
 
   // ---- what leads here: the key's ranked moves into its core triad, to this chord's own notes
   const v7 = chordNotes(spellUp(c.root, 4, 7), '7'), tt: Tritone = { lt: v7[1], sev: v7[3], root: c.root, third: chordNotes(c.root, cq)[1], to3rd: cq === 'm' ? 3 : 4 };
-  const leads: MoveData[] = !known ? [] : movesIn(key, bareTriad(c.root, cq)).filter(i => !same(i, i.quality, c, fq)).flatMap(i => {
+  // (a diminished 7th the key does not hold, B°7 with A♭ in A minor, is not its triad's job, ii°, the predominant: it is
+  // read by where its notes lead, and nothing is read into it: finding RA6)
+  const leads: MoveData[] = !known || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq)).filter(i => !same(i, i.quality, c, fq)).flatMap(i => {
     const vm = voiceMoves(chordNotes(i.root, i.quality), c.notes), oc = chordOf(i.chord);
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);
     return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm, landsHome: isHome,

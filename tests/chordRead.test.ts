@@ -384,3 +384,16 @@ describe('SPELL-2: a minor key’s raised 7th names only its leading-tone chords
     expect(readIn(read('G#°7'), ctx('A', 'm'), 'intermediate').goes.map(g => g.other.name)).toContain('Am');
   });
 });
+
+describe('THEORY-2: a diminished 7th the key does not hold is not its triad’s job (the fresh read of RR2, RA6)', () => {
+  const MINORS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  it('in every minor key, ii°7 (with ♭♭7, the key’s vii°7 respelled) is never led into as a predominant', () => {
+    for (const t of MINORS) {
+      const k = ctx(t, 'm'), s = plainName(spellUp(t, 1, 2)) + '°7';
+      for (const lv of LEVELS) expect(readIn(read(s), k, lv).leads.map(m => m.term).join(' '), `${s} in ${t} minor (${lv})`).not.toMatch(/predominant/i);
+    }
+  });
+  it('the key’s own vii°7 keeps what leads to it (G♯°7 in A minor)', () => {
+    expect(readIn(read('G#°7'), ctx('A', 'm'), 'intermediate').goes.map(g => g.nums)).toContain('vii°7 → i');
+  });
+});
