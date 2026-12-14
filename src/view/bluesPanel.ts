@@ -1,5 +1,5 @@
-// The blues panel (the book's Chapter 10), first layer: the three fundamentals and their dominant 7ths,
-// and the minor pentatonic as those fundamentals plus their 7th harmonics. Home is the blues' minor key,
+// The blues panel, first layer: the three roots (I IV V) and their dominant 7ths, and the minor pentatonic
+// read as those roots plus their 7ths (decision 5: one explanation, said as one). Home is the blues' minor key,
 // whose map is its relative major's.
 import { info } from './info';
 import { term } from './kb';
@@ -190,7 +190,8 @@ function betweenFrets(root: string, I: BluesChord) {
   const W = 290, Y = 40, x = (c: number) => 14 + c * 0.218;
   const s = S('svg', { class: 'between', viewBox: `0 0 ${W} 100`, width: W, height: 100, role: 'img', 'aria-label': 'The frets against the blue areas' });
   // the blue 3rd from the ♭3 fret up to 5/4, where a curl goes; faint below the fret down to 7/6 (267¢),
-  // the book's lower edge, reached by voices and the harmonica rather than the guitar
+  // a lower edge the app draws, reached by voices and the harmonica rather than the guitar (decision 5 says blue
+  // notes are areas, not ratios: RR4.2 revisits these edges)
   const AREAS: [number, number, string][] = [[300, 1200 * Math.log2(5 / 4), 'blue 3rd'], [1200 * Math.log2(11 / 8), 600, 'blue 5th'], [1200 * Math.log2(7 / 4), 1000, '7/4']];
   s.append(S('rect', { x: x(1200 * Math.log2(7 / 6)), y: Y - 13, width: x(300) - x(1200 * Math.log2(7 / 6)), height: 26, fill: BEND, 'fill-opacity': 0.07 }));
   for (const [lo, hi, l] of AREAS) s.append(

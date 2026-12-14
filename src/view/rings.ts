@@ -1,4 +1,4 @@
-// The circle of fifths as the book's three rings (Chapter 5): the map's rows −1, 0, +1 around the key wrapped
+// The circle of fifths as three rings: the map's rows −1, 0, +1 around the key wrapped
 // once around a center, drawn by the same renderer as the flat map, so everything on it works the same.
 //
 // A lattice point (a, b) lies on spoke a + b/2 (where it lies across the flat map: x / log₂3), so a triangle

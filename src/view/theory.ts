@@ -22,8 +22,9 @@ export function plainName(n: string) {
   const pc = pcOf(n), nat = LETTER_PC.indexOf(pc), sharp = /[♯𝄪]/.test(n);
   return nat >= 0 ? LETTERS[nat] : sharp ? LETTERS[LETTER_PC.indexOf(pc - 1)] + '♯' : LETTERS[LETTER_PC.indexOf((pc + 1) % 12)] + '♭';
 }
-/** the blues' ♭5 above a root: spelled ♭5 unless that takes a double flat or an F♭/C♭, then as the ♯4 (the book:
- *  "E♭ when it falls to the 4th, D♯ when it rises to the 5th"; in E♭ the blue 5th is A, not B𝄫) */
+/** the blues' ♭5 above a root: spelled ♭5 unless that takes a double flat or an F♭/C♭, then as the ♯4, the name
+ *  players write (in A it is E♭, the usual spelling of the blues scale; in E♭ the blue 5th is A, not B𝄫). Strictly a
+ *  passing note is spelled by its direction (E♭ falling to D, D♯ rising to E): a convention the app does not follow */
 export function flatFive(root: string) {
   const n = spellUp(root, 4, 6);
   return /𝄫|♭♭/.test(n) || n === 'F♭' || n === 'C♭' ? spellUp(root, 3, 6) : n;
@@ -100,7 +101,7 @@ export function cycle(root: number, kind: '' | 'm', seq: MoveKey[]) {
 export interface Dominant {
   v7: string; notes: string[]; tritone: [string, string];
   resolves: [string, string, number][];          // the tritone: [from, to, signed frets]
-  voices: { role: string; from: string; to: string; frets: number; job: string }[];   // all four, as in the book's table
+  voices: { role: string; from: string; to: string; frets: number; job: string }[];   // all four voices of V7 → the chord
   sub: string; subNotes: string[];
 }
 /** V7 of a triad (root R): R+P5 with its M3 (the leading tone) and m7 (4̂); the tritone 7̂–4̂ resolves by step */
@@ -147,8 +148,8 @@ const FUNCTION: Record<string, string> = {
 };
 export const functionOf = (numeral: string) => FUNCTION[numeral] ?? '';
 
-// ---------------------------------------------------------------- the blues (the book's Chapter 10)
-// Three fundamentals, I IV V, one step each way along the fifths row. Each chord is harmonics 4–7 of
+// ---------------------------------------------------------------- the blues
+// The 12-bar blues' three roots, I IV V, one step each way along the fifths row. Each chord is harmonics 4–7 of
 // its root (a dominant 7th). The lead is one fixed scale; over each chord a note either fits (it is a
 // low harmonic of that root: 1, 3, 5, 7 or 9) or rubs (X). Fit is judged in 12-TET pitch classes.
 export type BluesDegree = '1' | '2' | '♭3' | '3' | '4' | '♭5' | '5' | '6' | '♭7';
@@ -181,8 +182,8 @@ export const markOf = (frets: number): Mark => harmonicOf(frets) !== null ? 'fit
 export const markOver = (n: BluesNote, c: BluesChord) => markOf(n.pc - pcOf(c.root));
 /** fit of a lead note over a chord: its harmonic number in the chord root's series, or null (X) */
 export const fitOver = (n: BluesNote, c: BluesChord) => harmonicOf(n.pc - pcOf(c.root));
-/** the book's rule: a bend starts on a note that fits badly (X) and glides up a half or whole step to
- *  one that fits; plus ♭7 → 1 over I7, the strongest arrival. The ♭5 is a passing note, not bent here. */
+/** a bend starts on a note that is not a chord tone (or the 9th) of the chord under it and glides up a half or whole
+ *  step onto one that is, as blues players use it; plus ♭7 → 1 over I7, the strongest arrival. The ♭5 is a passing note, not bent here. */
 /** each harmonic spelled from the chord root: 1 = root, 3 = 5th, 5 = 3rd, 7 = ♭7th, 9 = 9th */
 const H_SPELL: Record<number, [number, number]> = { 1: [0, 0], 3: [4, 7], 5: [2, 4], 7: [6, 10], 9: [1, 2] };
 export function bendsOver(c: BluesChord, notes: BluesNote[]): Bend[] {
@@ -245,8 +246,8 @@ export function stepInterval(from: Pt, to: Pt) {
 
 /** a move players use over one chord, ranked by how common or important it is. Full bends and slides
  *  aim at the fret (the band's chord is on the frets, and nobody bends to fix 14¢); only the blue third
- *  and the low 7/4 stop between frets. Ranking: the book's Chapter 10 "In practice" and the consensus
- *  of blues guitar lessons (see the conversation's sources); there is no corpus count behind it. */
+ *  and the low 7/4 stop between frets. Ranking: a convention drawn from common blues guitar teaching;
+ *  there is no corpus count behind it. */
 export interface PracticeMove {
   rank: number;
   kind: 'bend' | 'curl' | 'slide' | 'hold';

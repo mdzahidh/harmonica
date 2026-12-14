@@ -50,7 +50,6 @@ caught it.
 | S1 | Medium | The harmonic-series reading of the blues is stated as fact | SAY-4 | b §11 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | S2 | Medium | Tonal distance (TD) is the app's own measure, and the app presents it as what the ear hears | MODEL-5 | b §11 | open (decision 6 agreed 2026-12-13: TASKS.md) |
 | S3 | Medium | Coined terms ("the three fundamentals", "kingdoms") are used as if they were theory terms | MODEL-5 | b §11 | open (decision 7 agreed 2026-12-13: TASKS.md) |
-| T1 | Medium | Three test blocks take the book as their authority ("matches the book (Chapter 8)", "the blues in A (Chapter 10)", "the bends the book names"): what they lock is unverified until derived from standard theory | SAY-5 | b §14 | open |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
 | U6 | Medium | Small marks, against the rule for small controls | FAM-1 | b §12 | open |
@@ -74,6 +73,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| T1 | Medium | Three test blocks take the book as their authority ("matches the book (Chapter 8)", "the blues in A (Chapter 10)", "the bends the book names"): what they lock is unverified until derived from standard theory | SAY-5 | b §14 | fixed 2026-12-14 RR2.12 |
 | N5 | Medium | Tuning detail in the note panel is at the wrong level and tied to the wrong point | LVL-3, DEEP-2 | b §6 | fixed 2026-12-14 RR2.11 |
 | K16 | Medium | ii° → V shows F → G♯, an augmented 2nd, as the voice move | THEORY-4 | a; b §2 | fixed 2026-12-13 RR2.10 |
 | K32 | Medium | Borrowed ♭VI and ♭II have no "Where it goes" below Advanced | THEORY-3 | b §4 | fixed 2026-12-13 RR2.9 |

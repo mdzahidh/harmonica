@@ -591,7 +591,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     gTris.setAttribute('opacity', '0.4'); gEdges.setAttribute('opacity', '0.4');
     gNotes.querySelectorAll<SVGGElement>('g[data-n]').forEach(g => { if (!focus.has(g.dataset.n!)) g.setAttribute('opacity', '0.3'); });
     // each chord: its ▲ (harmonics 4 : 5 : 6) and the ♭7 as the dotted minor 3rd out of the 5th, the walk of thirds
-    // root ↗ 3rd ↘ 5th ↘ ♭7 (the book's Chapter 4). The 7th harmonic itself has no lattice point.
+    // root ↗ 3rd ↘ 5th ↘ ♭7 (5-limit: the ♭7 is reached as 9/5 here). The 7th harmonic itself has no lattice point.
     const sevens: Pt[] = [];
     for (const c of b.chords) {
       const [a, bb] = c.root, q: Pt[] = [c.root, [a, bb + 1], [a + 1, bb]], sev: Pt = [a + 2, bb - 1];

@@ -331,7 +331,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §6.
 
 ### RR2.12 · T1 · Tests that take the book as their authority
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.12
 - **Outcome:** each of the three blocks is derived from standard theory (show the derivation in the test's
   comment), then renamed for what it asserts. Comments that say "the book's rule" go the same way.
   Anything that does not hold is a new finding, not a silent change.
