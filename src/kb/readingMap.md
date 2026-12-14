@@ -5,6 +5,8 @@ group: The map
 see: intervals, harmonics, tuning, vl, td, color
 ---
 
+Tonnetz is German for 'tone network', the name of this kind of map. Leonhard Euler drew the first one in 1739.
+
 ## The grid
 
 Read left to right, every edge goes up in pitch:

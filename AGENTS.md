@@ -39,7 +39,7 @@ to be wrong, to mislead or to confuse. A wrong chord name, a shape no hand can h
 the app the trust of the people it is for.
 
 The app was called Harmonica until 2026-12-13. The folder, the repository and the names of the browser's
-stored settings still say `harmonica`, and so does the screen until task RR1.11 is done.
+stored settings still say `harmonica` (so a user's settings survive); the screen says Tonnetz since task RR1.11.
 
 The owner, Zahid, is technical (maths, signal processing, graphics) and is not a music professional. He does
 not read or change code. He decides goals, requirements, teaching judgments and anything that leaves this

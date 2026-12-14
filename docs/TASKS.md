@@ -215,7 +215,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §9.
 
 ### RR1.11 · — · The name: Tonnetz
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-13 RR1.11
 - **Outcome (decision 14):** the header and the page's title read "Tonnetz", with the subtitle "a map of
   harmony for guitar" beside the name in the header and in the page's description. "Harmonica" is shown
   nowhere. The names under which settings are kept in the browser do not change (a user's settings survive).

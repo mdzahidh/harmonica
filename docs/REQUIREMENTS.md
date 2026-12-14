@@ -234,6 +234,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | FAM-1 | Small controls are clearly visible: at least 14px, drawn as icons, the pointer cursor on what acts on a click, and a "?" cursor only on what explains itself on a click. | G9, G6 | M | 🟡 | `ui-check: ui-rules` |
 | FAM-2 | Everything works without a mouse: Tab reaches every control and every chord on the map, the focus is always visible, and Esc closes what is open. | G9 | S | 🟡 | `ui-check: keyboard`, `ui-check: info-popups` |
+| FAM-3 | The app says what it is: it is named Tonnetz, with "a map of harmony for guitar" beside the name in the header and in the page's description, and no other name for it is shown (decision 14). | G9, G7 | M | ✅ | `ui-check: first-load`, `audit: never-shown` |
 
 ### PLAT — Every browser
 

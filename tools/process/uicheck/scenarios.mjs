@@ -57,12 +57,15 @@ export async function sweep(t) {
 const where = p => `${p.chord} in ${p.key} (${p.lv})`;
 
 export const SCENARIOS = [
-  { name: 'first-load', does: 'Open the app: the map of C major is drawn, the 24 keys and three levels are offered, nothing errors, and nothing is loaded from another site.',
+  { name: 'first-load', does: 'Open the app: it is named Tonnetz, "a map of harmony for guitar"; the map of C major is drawn, the 24 keys and three levels are offered, nothing errors, and nothing is loaded from another site.',
     async run(t) { const pg = await t.open('/');
       check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, 'the map has fewer than 20 chords');
       check(await pg.$$eval('header button[data-r][data-k]', e => e.length) === 24, 'the header does not offer 24 keys');
       check(await pg.evaluate(() => document.body.dataset.level) === 'intermediate', 'the level does not start at Intermediate');
-      check((await pg.textContent('.dock-bar')).includes('C major'), 'the neck is not titled C major'); } },
+      check((await pg.textContent('.dock-bar')).includes('C major'), 'the neck is not titled C major');
+      check((await pg.textContent('header h1')).trim() === 'Tonnetz' && await pg.title() === 'Tonnetz', 'the app is not named Tonnetz in the header and the title');
+      check((await pg.textContent('header .tagline')).trim() === 'a map of harmony for guitar', 'no subtitle beside the name');
+      check(!/\bHarmonica\b/.test(await pg.textContent('body')), 'the old name "Harmonica" is on screen'); } },
 
   { name: 'first-step', finding: 'U2', does: 'On a first visit, without clicking anything, a user can see what to do first.',
     async run(t) { const pg = await t.open('/');

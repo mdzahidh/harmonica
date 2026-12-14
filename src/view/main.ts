@@ -1,4 +1,4 @@
-// Harmonica: the key's neighborhood map. The map, the numbers and the color code are the book's
+// Tonnetz (named Harmonica until 2026-12-13; the settings kept in the browser keep that name, so they survive): the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
@@ -311,7 +311,7 @@ syncLevel();
 
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
-  H('header', {}, H('div', { class: 'brand' }, H('h1', {}, 'Harmonica'), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
+  H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
     H('div', { class: 'hd-tools' }, H('div', { class: 'level-wrap' }, levelSeg, levelHint), kbButton())),
   stage);
 

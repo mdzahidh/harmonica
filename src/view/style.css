@@ -12,6 +12,9 @@ button, select { font: inherit; color: inherit; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 0 10px; }
 .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+/* the name, and under it what it is: most guitarists will not know the word */
+.brand .name { display: flex; flex-direction: column; gap: 1px; }
+.brand .tagline { margin: 0; font-size: 13px; color: var(--mute); }
 /* the two views, as tabs after the title */
 .brand { align-items: center; }
 .tabs { display: inline-flex; gap: 6px; margin-left: 14px; }
