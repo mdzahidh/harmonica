@@ -63,7 +63,7 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 3 | K33: the "Key role" lines and note roles taken from the private notes ("return engine", "the doorknob"). | Hide them. Show the standard statement instead: the chord's function, and for a note its scale-degree name and tendency (table in RR4.4). The wording goes to Newton as errata; a line returns only once it is restated in standard terms and checked. | agreed 2026-12-13 |
 | 4 | K37, K34: a minor key's dominants. | **V** (major, E in A minor): numeral V, the dominant color, "uses the raised 7th, G♯, the leading tone"; the neck names it the key's V, never "Outside". **v** (Em) and **VII** (G): "no leading tone: a weak, modal pull home", and VII is also "V of III". VI is listed as a stand-in for i, which is why V → VI is the deceptive cadence. | agreed 2026-12-13 |
 | 5 | S1, B9: the harmonic-series account of the blues. | One explanation, said as one: "One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled. The fretted ♭7 is 31¢ above harmonic 7. Singers, slides and bends can reach the lower pitch." (1000¢ − 968.8¢ = 31.2¢.) "The true ♭7" becomes "the 7th harmonic". Blue notes are pitch areas, not fixed ratios: no ratio is printed as a blue note's edge. | agreed 2026-12-13 |
-| 6 | S2: tonal distance (TD). | Where TD is introduced: "TD is this app's own measure, from the simplicity of the ratios between the notes. It is a model, not a standard unit." Nothing says "by ear" or "what the ear hears". The numbers stay (locked). From C, TD₁₂ puts E and A♭ (4.74) nearer than F and G (4.77), which no standard account of chord relations does. | agreed 2026-12-13 |
+| 6 | S2: tonal distance (TD). | The definition stays as it is (locked). Where TD is introduced: "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit." Nothing says "by ear" or "what the ear hears". From C, TD₁₂ puts E and A♭ (4.74) nearer than F and G (4.77), which no standard account of chord relations does. | agreed 2026-12-13 (the sentence sharpened the same day, F11) |
 | 7 | S3: coined terms. | "The three fundamentals" → "the three roots (I, IV, V)"; "fundamental" only for harmonic 1 of a tone; "the shadow tonic" → "the relative minor"; "the Blues Bend" → "a bend from the 6 toward the ♭7"; "kingdoms", "castes", "return engine", "cousins" dropped. "Fits" and "rubs" stay as plain words, with the standard term given once (chord tone or available tension; avoid note). | agreed 2026-12-13 |
 | 8 | G15: the scale of a borrowed ♭VII in a major key. | Chord tones plus the key's own notes (the standard chord-scale derivation). B♭ and B♭maj7 in C: B♭ C D E F G A, **B♭ Lydian**. B♭7 in C: B♭ C D E F G A♭, **B♭ Lydian dominant** (Lydian ♭7). Mixolydian would bring E♭, which neither the chord nor the key has. A minor key's own VII stays Mixolydian (G in A minor). The tests that lock Mixolydian change. | agreed 2026-12-13 |
 | 9 | G11: grips with one muted inner string. | Yes, from Intermediate: 3x343x (G7), 3x443x (Gmaj7), 3x333x (Gm7), 7x776x (Bø7). They are the standard shell grips; the fretting finger mutes the 5th string. | agreed 2026-12-13 |
@@ -410,7 +410,7 @@ The app's own model called its own, one explanation called one explanation, stan
 
 ### RR4.1 · S2 · Tonal distance is labeled as the app's own measure
 **Tier:** theory · **Waits on:** decision 6 · **Status:** todo
-- **Outcome:** the sentence of decision 6 wherever TD is introduced (its tooltip, today "how far the harmony
+- **Outcome:** the sentence of decision 6, word for word, wherever TD is introduced (its tooltip, today "how far the harmony
   travels, by ear"; the legend; `td`;
   `readingMap`; the panel's "Close by" line). One name for one number in one panel (TD or TD₁₂, not both).
 - The `td` article says where the measure comes from, each number computed in the test: for one interval TD
@@ -418,10 +418,6 @@ The app's own model called its own, one explanation called one explanation, stan
   log₂5 = 2.32. Summing it over the voices of two chords, and averaging over the pure ratios near a fret
   (TD₁₂), are the app's own. It is not voice-leading distance (that is VL), not a count of P, L, R steps, and
   not a measure of what listeners report.
-- **Offered to Zahid on 2026-12-13, not yet answered** (use the agreed sentence of decision 6 unless he has
-  said yes): "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry
-  Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a
-  model, not a standard unit."
 - **Test:** `audit.json`'s never-shown list gains "by ear", "to the ear" and "what the ear hears"; requirement
   MODEL-5 gets that audit check.
 - **Evidence:** b §11.
