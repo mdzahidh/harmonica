@@ -1,0 +1,204 @@
+# Tonnetz: goals, and how features flow down from them
+
+This is the top of the design. Everything else (the [requirements](REQUIREMENTS.md), the
+[features](FEATURES.md), the [architecture](ARCH.md), the [roadmap](../ROADMAP.md), the UI) answers to it:
+
+- **Every feature serves at least one goal.** A feature that serves none, or works against one, is changed or
+  removed.
+- **Every goal is backed by features.** A goal without enough features is a gap, and the gap goes on the
+  roadmap.
+- **Every feature is specified as testable requirements**, each linked to the tests that prove it.
+  `bin/goal-health` turns the results into a health score per goal and per feature.
+
+Goals given by Zahid on 2026-12-13 (feedback F1 in [FEEDBACK_LOG.md](FEEDBACK_LOG.md)); the wording, the
+tensions and the points marked *added* are Claude's reading, for him to correct.
+
+---
+
+## 1. What Tonnetz is for, and for whom
+
+Tonnetz is a working instrument for understanding harmony on the guitar: a key's neighborhood drawn as a map,
+with every chord, note, move and shape one click away.
+
+**Who uses it:**
+- **Professional music teachers**, to teach with: in a lesson, on a shared screen, as something to send a
+  student home with.
+- **Musicians, mostly guitarists, at every level**, from a beginner to a highly professional player.
+
+**What they use it for.** They come back to it regularly to **understand**, to **compose** and to
+**experiment** on their own musical journey. Teaching matters, and it happens as **learning by doing**: the
+user does something (picks a chord, tries a move, changes the key) and the app answers. The app is not a
+course to read through.
+
+## 2. Top-level goals
+
+| ID | Goal | In one line |
+|---|---|---|
+| **G1** | **Correct and sound** | Every statement about theory, the instrument and what musicians do holds against established theory and playing practice. Correctness is paramount: it is better to say less than to be wrong, to mislead or to confuse. A user may explore past what the knowledge base covers, and the app still never says something false or senseless about what they built. |
+| **G2** | **Learning by doing, at every level** | A beginner, an intermediate player and a professional each get an app that is complete and in their own words, and each learns by acting and seeing the answer. A teacher can teach with it. |
+| **G3** | **True to the guitar** | What the neck shows is how the guitar is played and taught: shapes a hand can hold, the names guitarists use, the blues as it is played. |
+| **G4** | **Doorways to depth** | Whoever wants to learn about a thing can do so inside the app, in the context of what is on screen, through doorways that are easy to find and never in the way. |
+| **G5** | **A clean tool for the working musician** | A player who already knows the terms has a clean, functional tool for trying ideas and looking up progressions, cadences and moves, with no clutter. |
+| **G6** | **Every screen used well** | On each device (desktop first, then phone, then tablet) the layout and sizes make what matters in the context clear and readable: which chord, which note, which string, which box, which intervals, which fingers. What does not matter there is hidden or dimmed. |
+| **G7** | **Artful and elegant** | The look and the presentation suit people who love music: the app itself evokes art, and the art serves the function. |
+| **G8** | **The maths and physics of music, told truly and well** | The app does not shy away from the deep technical ground when it shows why music works. It is accurate, told with a human voice and a poetic touch where that fits, names the real people behind the ideas, and uses no more jargon than the truth needs. It is built in layers, from what a thing means in music down to the maths and physics beneath. |
+| **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
+| **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
+
+### Principles that follow from G1
+
+These bind every change, and CLAUDE.md's *What counts as correct* states the standard they are checked against.
+
+- **Say less rather than be wrong.** When the app cannot state something with confidence it shows the facts it
+  has (the notes, the intervals) and stops.
+- **Exploration is free; nonsense is not.** A user can build any chord, in any key, however impractical. The
+  app may say that a chord has no usual name or cannot be played. It never dresses such a chord in a numeral,
+  a role or a resolution that makes no sense.
+- **The plain statement comes first** (*added*). A poetic line may follow a true plain one and never replaces
+  it. History and attributions are facts too: an idea is credited to who found it, and a legend is told as a
+  legend.
+- **The app's own model is called its own.** Tonal distance, its bands and any coined term are labeled as the
+  app's, with the standard term given first.
+- **Every request is weighed first.** A request or a piece of feedback is judged as a musician and teacher
+  would judge it before it is built, and is declined, with the reason, when it is unsound
+  (CLAUDE.md, *Feedback*).
+
+### Scope
+
+- **In:** harmony as a guitarist meets it: keys, chords, their functions and moves, scales and modes, the
+  neck and its shapes, the blues, tuning and the harmonic series as the ground beneath them.
+- **Out, for now:** rhythm and time, notation and tab editing, ear training as drills, other instruments'
+  fingerings, accounts and stored user data. (Sound, and building a progression, are *in* and not yet built:
+  see §7b.)
+
+## 3. Tensions, and how they are resolved
+
+| Tension | Resolution |
+|---|---|
+| **G4 (everything can be learned here) vs G5 (no clutter).** | Depth is one click away and never on screen by default: an ⓘ beside the term, "More" into the knowledge base. The working surface carries names and numbers, not explanations. |
+| **G2 (levels add) vs G5 (the professional wants the cleanest view).** | A higher level adds *vocabulary and reach* (more chords, more moves, the standard terms), not more prose. Explanations written for a learner belong to the lower levels and to the knowledge base. Today Advanced is the longest panel, which works against G5: see §7a. |
+| **G1 (say less) vs G2 (a beginner needs a plain answer).** | Plain words must still be true words. If the true statement cannot be made plain, the Beginner level leaves it out and the knowledge base carries it. A simplification that is false is not shown. |
+| **G1 (exploration without nonsense) vs G5 (try anything).** | The app accepts any input and scales its claims to what it can derive: a named chord gets its full panel, an unnamed set of notes gets its notes and intervals. |
+| **G8 (a poetic touch, real people) vs G1.** | The plain statement comes first; names, dates and stories are checked like any other fact. |
+| **G8 (the app's own beautiful model) vs G1 (standard theory).** | The locked map and its distances stay as they are, labeled as the app's own, with the standard idea each one models named beside it. |
+| **G7 (artful) vs G6 (readable).** | Readability wins where they meet: no ornament may cost legibility of a name, a number or a finger position. |
+| **G6 (desktop first) vs phone and tablet.** | One layout idea, three arrangements. The desktop is designed first and fully; the phone must at least never hide what a tap opened. |
+| **G3 (how players really play) vs G1 (one right answer).** | Where practice varies (fingerings, box numbering, names of shapes) the app shows the commonest form and says it is a convention. |
+| **G7 (artful) vs G10 (light).** | Motion is allowed only as the answer to an action, and it ends. Nothing animates, redraws or runs on a timer while the user is not acting. |
+| **G4, G8 and what comes next (a growing knowledge base, sound) vs G10 (a small, quick first load).** | What the first view does not need is loaded when it is asked for. The first load has a size budget (`audit.json`, `budgets`). |
+| **A pure browser app (ARCH §7) vs G10.** | With no server, every computation runs on the user's device, so the budgets are also held on a processor four times slower than the desktop's. |
+
+## 4. Terms
+
+- **Goal:** an outcome the app exists for (G1 to G10).
+- **Capability:** a group of features that together serve a goal (for example *NECK, the neck and its
+  boxes*). The headings in REQUIREMENTS.md.
+- **Feature:** something a user can use (for example `info-popup`), named in [FEATURES.md](FEATURES.md) under
+  its capability, with the requirements that specify it.
+- **Requirement:** one testable statement a feature must meet, with an ID (`SPELL-2`), its goals, a priority
+  (**M**ust / **S**hould / **C**ould), a status and how it is verified.
+- **Test:** what verifies a requirement. Automated: a unit test (vitest), a ui-check scenario that walks the
+  feature in a browser like a user, or an automated audit check. A stated manual check can be added and does
+  not replace an automated one.
+- **Target:** a browser that ui-check runs in. WebKit (Safari's engine) and Chromium (Chrome's) are required.
+  Safari itself and a real phone are checked by hand before a release.
+- **Finding:** something a review audit found wrong, kept in [audits/FINDINGS.md](../audits/FINDINGS.md) until
+  it is fixed, with the requirement it breaks.
+- **Level:** Beginner, Intermediate or Advanced, set by one switch for the whole app.
+- **Locked:** a definition of the app's own model that does not change without Zahid's explicit OK (CLAUDE.md,
+  *Locked*). Locked means "do not change", not "standard theory".
+
+## 5. The flowdown
+
+Goals → capabilities. The features under each capability are in [FEATURES.md](FEATURES.md), the requirements
+in [REQUIREMENTS.md](REQUIREMENTS.md), and the dashboard shows the whole tree with its scores.
+
+```
+G1 Correct and sound
+├── THEORY  What the app says about harmony holds
+├── SPELL   One spelling rule
+├── MODEL   The app's own model, locked and labeled
+└── SAY     It says less rather than something wrong
+G2 Learning by doing, at every level
+├── LVL     Three levels
+└── DO      Learning by doing
+G3 True to the guitar
+├── NECK    The neck and its boxes
+├── VOIC    Voicings a hand can play
+└── BLUES   The blues
+G4 Doorways to depth
+├── INFO    Quick answers where you are
+└── KB      The knowledge base
+G5 A clean tool for the working musician
+├── PANEL   The chord look-up
+├── NOTE    The note look-up
+└── MAP     The map and the circle
+G6 Every screen used well
+└── LAYOUT  Layout and readability
+G7 Artful and elegant
+└── ART     The look
+G8 The maths and physics of music, told truly and well
+└── DEEP    Depth in layers
+G9 Consistent and familiar
+├── UXC     Consistent
+├── FAM     Familiar
+└── PLAT    Every browser
+G10 Fast and light
+└── PERF    Speed and weight
+```
+
+## 6. Health score
+
+`bin/goal-health` reads REQUIREMENTS.md, FEATURES.md and the register of findings, runs every linked unit
+test, reads the last ui-check result of each scenario in each browser and the last automated audit, and rolls
+the results up:
+
+- **A requirement's score:**
+  - **1.0:** built (✅), every linked test passes in every required browser, and no finding is open against
+    it;
+  - **0.5:** built with no automated test, built with a test not yet run, partly built (🟡), or built with an
+    open Medium or Low finding;
+  - **0:** a gap (⬜), a linked test fails, or a High finding is open against it.
+- **Weights by priority:** Must 3, Should 2, Could 1.
+- **A goal's health** is the weighted average over the requirements that name it; **a feature's**, over its
+  requirements.
+- It also lists the built requirements with no automated test, and any problem in the map: a requirement in
+  no feature, a feature with none, a link to a test or scenario that does not exist, a scenario that verifies
+  nothing, a finding that names no requirement. A problem in the map fails a unit test too
+  (`tests/process.test.ts`).
+
+The dashboard, `.goal-health/index.html`, shows the same at every level (goal → capability → requirement →
+test), with the ui-check scenarios per browser, the last audit and the open findings.
+
+The score answers "how well are we meeting each goal?" and points at the gaps that cost the most. It measures
+what is specified and tested, so it can only be as honest as the requirements are complete: the review audit
+(§7, AUDIT.md) is what finds a missing requirement.
+
+## 7. The goal audit
+
+Done at each milestone, and whenever feedback has been taken in ([AUDIT.md](../AUDIT.md) §3): features that
+work against a goal, goals not yet backed, and feedback that points at a goal or requirement we lack.
+
+### 7a. Features that work against a goal (change or remove)
+
+| # | What | Against | Proposed action |
+|---|---|---|---|
+| A1 | Advanced shows the most prose of the three levels (a median of 3,192 characters a panel, against 592 at Beginner). | G5 | Decide what a level adds (finding U10, LVL-4): terms and reach, not explanation. |
+| A2 | A chord the app has no name for still gets a numeral, a role and resolutions. | G1 | Scale the panel to what can be derived (findings K38, K39, K40; SAY-1, SAY-3). |
+| A3 | Tonal distance is presented as what the ear hears. | G1, G8 | Label it as the app's own model (finding S2, decision 6). |
+| A4 | The map opens too small to read, with the details folded away. | G6, G2 | Findings U1, U2. |
+| A5 | Beginner text carries theory jargon. | G2 | Findings K35, B8, M3, H4 (LVL-3). |
+
+### 7b. Gaps (goals not yet fully backed)
+
+| Gap | Goal | Requirement |
+|---|---|---|
+| Sound: a chord, a move or a progression cannot be heard. "Understand, compose, experiment" without hearing is half the instrument, and a teacher needs it most. | G2, G5 | DO-5 |
+| Composing: there is nowhere to put chords in a row and keep them. | G2, G5 | DO-6 |
+| A link that carries the whole state, for a teacher to share or project. | G2 | DO-7 |
+| A compact Advanced view for the professional. | G5 | LVL-4 |
+| Tablet layout; a usable phone layout. | G6 | LAYOUT-2, LAYOUT-3 |
+| A stated design language and a design review. | G7 | ART-1, ART-2 |
+| Articles in layers, from the music down to the maths; people and history. | G8 | DEEP-1, DEEP-3, DEEP-4 |
+| Numbers in the articles checked by code. | G1 | KB-3 |
+| Safari itself and a real phone, checked before a release. | G9 | PLAT-2 |

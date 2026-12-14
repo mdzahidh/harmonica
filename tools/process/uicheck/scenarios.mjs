@@ -1,0 +1,266 @@
+// The ui-check scenarios: each walks one feature the way a user would, in a real browser, and says in plain
+// words what the user does and sees. A scenario verifies a requirement (docs/REQUIREMENTS.md links it by name).
+// One that fails today because of a finding already in the register (audits/FINDINGS.md) names it in `finding`:
+// it is then reported as known, not as a new failure, until the finding is fixed.
+//
+// A scenario gets `t`: t.open(path, {viewport, mobile}) → a fresh page; t.cfg (audit.json); t.sweep() → every
+// chord panel of the swept keys at the three levels; t.rule(text) records a UI-rule finding; t.full.
+export const DESKTOP = { width: 1440, height: 900 }, PHONE = { width: 390, height: 844 };
+const check = (ok, msg) => { if (!ok) throw new Error(msg); };
+const some = (list, n = 4) => list.slice(0, n).join(' · ') + (list.length > n ? ` … (${list.length})` : '');
+const panelText = pg => pg.evaluate(() => document.querySelector('aside.panel').innerText);
+/** the chord named in the panel's title, without the chord type written after it */
+const title = pg => pg.evaluate(() => document.querySelector('aside.panel h2')?.firstChild?.textContent.trim() ?? '');
+const type = async (pg, s) => { await pg.fill('#chord-in', ''); await pg.fill('#chord-in', s); await pg.waitForTimeout(40); };
+const LEVELS = ['beginner', 'intermediate', 'advanced'];
+/** runs in the page before the app starts: counts redraws and timers, and notes when the map is first drawn */
+const COUNT = () => { window.__p = { raf: 0, timers: 0, drawn: 0 };
+  const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => raf(now => { window.__p.raf++; f(now); });
+  for (const n of ['setTimeout', 'setInterval']) { const o = window[n].bind(window); window[n] = (f, ...a) => o((...x) => { window.__p.timers++; return typeof f === 'function' ? f(...x) : undefined; }, ...a); }
+  new MutationObserver((_, o) => { if (document.querySelector('svg.map g.tri')) { window.__p.drawn = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); };
+
+// ---- spelling helpers for the sweep (letters and half steps, as theory spells a chord on a scale degree)
+const LETTERS = 'CDEFGAB', PC = [0, 2, 4, 5, 7, 9, 11], ACC = { '♯': 1, '♭': -1, '𝄪': 2, '𝄫': -2 };
+export const pcOf = n => ((PC[LETTERS.indexOf(n[0])] + [...n.slice(1)].reduce((s, c) => s + (ACC[c] ?? 0), 0)) % 12 + 12) % 12;
+const up = (n, steps, semis) => { const li = (LETTERS.indexOf(n[0]) + steps) % 7, acc = ((pcOf(n) + semis - PC[li] + 6) % 12 + 12) % 12 - 6;
+  return LETTERS[li] + ({ 2: '𝄪', '-2': '𝄫' }[acc] ?? (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc))); };
+/** a chord name → [root name, the rest of the symbol] */
+export const rootOf = name => { const m = name.match(/^([A-G][♯♭𝄪𝄫]*)(.*)$/); return m ? [m[1], m[2]] : null; };
+// [letter steps, half steps, symbol] from the tonic: the key's chords and 7ths, then the usual chords from outside
+const MAJ = [[0, 0, ''], [1, 2, 'm'], [2, 4, 'm'], [3, 5, ''], [4, 7, ''], [5, 9, 'm'], [6, 11, '°'],
+  [0, 0, 'maj7'], [1, 2, 'm7'], [2, 4, 'm7'], [3, 5, 'maj7'], [4, 7, '7'], [5, 9, 'm7'], [6, 11, 'ø7'],
+  [0, 0, 'm'], [3, 5, 'm'], [5, 8, ''], [6, 10, ''], [2, 3, ''], [1, 1, ''], [1, 2, ''], [2, 4, ''], [5, 9, ''], [6, 11, ''], [4, 7, 'm'],
+  [1, 2, '7'], [2, 4, '7'], [5, 9, '7'], [0, 0, '7'], [1, 1, '7'], [5, 8, '7'], [3, 6, '°7'], [0, 0, '6'], [3, 5, '6'], [0, 0, 'add9'], [4, 7, 'sus4'], [4, 7, '7sus4'], [4, 7, '+']];
+const MIN = [[0, 0, 'm'], [1, 2, '°'], [2, 3, ''], [3, 5, 'm'], [4, 7, 'm'], [4, 7, ''], [5, 8, ''], [6, 10, ''],
+  [0, 0, 'm7'], [1, 2, 'ø7'], [2, 3, 'maj7'], [3, 5, 'm7'], [4, 7, '7'], [5, 8, 'maj7'], [6, 10, '7'], [6, 11, '°'],
+  [0, 0, ''], [3, 5, ''], [1, 1, ''], [1, 2, ''], [1, 2, '7'], [5, 8, '7'], [1, 1, '7'], [0, 0, 'm6'], [0, 0, 'mMaj7'], [6, 10, 'm']];
+
+/** Every chord panel of the swept keys, at the three levels: what the sweep scenarios read. */
+export async function sweep(t) {
+  const pg = await t.open('/'), out = [];
+  const keys = await pg.$$eval('header button[data-r][data-k]', els => els.map(e => ({ r: e.dataset.r, k: e.dataset.k, label: e.textContent.trim() })));
+  for (const key of keys.filter(k => t.full || t.cfg.sweep_keys_sample.includes(k.label))) {
+    await pg.click(`header button[data-r="${key.r}"][data-k="${key.k}"]`);
+    const tonic = key.k === 'm' ? key.label.slice(0, -1) : key.label;
+    for (const lv of LEVELS) {
+      await pg.click(`button[data-level=${lv}]`);
+      for (const [i, [steps, semis, sym]] of (key.k === 'm' ? MIN : MAJ).entries()) {
+        const chord = up(tonic, steps, semis) + sym; await pg.fill('#chord-in', ''); await pg.fill('#chord-in', chord); await pg.waitForTimeout(15);
+        out.push({ key: key.label, lv, chord, tonic: i === 0, ...await pg.evaluate(() => { const p = document.querySelector('aside.panel');
+          return { text: p.innerText, err: document.querySelector('.cerr')?.textContent || '', rows: [...p.querySelectorAll('section')].flatMap(s => {
+            const sec = s.querySelector('h3')?.textContent.trim() || ''; return [...s.querySelectorAll('.mrow, .mchip')].map(r => ({ sec, name: (r.querySelector('.mhead b') || r).textContent.trim() })); }) }; }) });
+      }
+    }
+  }
+  check(out.length > 0, 'the sweep read no panel'); return out;
+}
+const where = p => `${p.chord} in ${p.key} (${p.lv})`;
+
+export const SCENARIOS = [
+  { name: 'first-load', does: 'Open the app: the map of C major is drawn, the 24 keys and three levels are offered, nothing errors, and nothing is loaded from another site.',
+    async run(t) { const pg = await t.open('/');
+      check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, 'the map has fewer than 20 chords');
+      check(await pg.$$eval('header button[data-r][data-k]', e => e.length) === 24, 'the header does not offer 24 keys');
+      check(await pg.evaluate(() => document.body.dataset.level) === 'intermediate', 'the level does not start at Intermediate');
+      check((await pg.textContent('.dock-bar')).includes('C major'), 'the neck is not titled C major'); } },
+
+  { name: 'first-step', finding: 'U2', does: 'On a first visit, without clicking anything, a user can see what to do first.',
+    async run(t) { const pg = await t.open('/');
+      const r = await pg.evaluate(() => { const p = document.querySelector('aside.panel'), b = p.getBoundingClientRect();
+        return { text: p.innerText.trim(), shown: b.width > 150 && b.height > 30 && b.left < innerWidth && b.top < innerHeight && getComputedStyle(p).visibility !== 'hidden' && !document.querySelector('.rightcol').classList.contains('folded') }; });
+      check(r.shown && /click/i.test(r.text), `the first instruction is not on screen (the details panel is ${r.shown ? 'shown but says nothing to do' : 'folded away'})`); } },
+
+  { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen, every chord name and note name on the map is large enough to read.',
+    async run(t) { const pg = await t.open('/'), want = t.cfg.readable;
+      const h = await pg.evaluate(() => { const hs = sel => [...document.querySelectorAll(sel)].filter(e => !/^[★\s]*$/.test(e.textContent)).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
+        return { chord: Math.min(...hs('.mapwrap svg g.tri text')), note: Math.min(...hs('.mapwrap svg g.note text')) }; });
+      check(h.chord >= want.chord_name_px && h.note >= want.note_name_px, `the smallest chord name is ${h.chord.toFixed(1)}px high (at least ${want.chord_name_px}) and the smallest note name ${h.note.toFixed(1)}px (at least ${want.note_name_px})`); } },
+
+  { name: 'pick-key', does: 'Click each of the 24 keys: the map, the neck and the address follow, with no error.',
+    async run(t) { const pg = await t.open('/');
+      for (const k of await pg.$$eval('header button[data-r][data-k]', els => els.map(e => ({ r: e.dataset.r, k: e.dataset.k, label: e.textContent.trim() })))) {
+        await pg.click(`header button[data-r="${k.r}"][data-k="${k.k}"]`);
+        check(await pg.evaluate(() => location.hash) === `#${k.r}${k.k}`, `${k.label}: the address did not follow`);
+        check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, `${k.label}: the map is not drawn`);
+        const bar = await pg.textContent('.dock-bar'), tonic = k.k === 'm' ? k.label.slice(0, -1) : k.label;
+        check(bar.includes(`${tonic} ${k.k === 'm' ? 'minor' : 'major'}`), `${k.label}: the neck is titled "${bar.trim()}"`); } } },
+
+  { name: 'pick-chord', does: 'Click the G chord on the map of C major: the panel opens on G with where it goes and what leads here; click a move and it is drawn on the map.',
+    async run(t) { const pg = await t.open('/');
+      await pg.locator('.mapwrap svg g.tri', { hasText: /^G \(V\)$/ }).first().click();
+      check(await title(pg) === 'G', `the panel opened on "${await title(pg)}", not G`);
+      const heads = await pg.$$eval('aside.panel h3', e => e.map(x => x.textContent.trim()));
+      for (const h of ['Where it goes', 'What leads here']) check(heads.includes(h), `the panel has no "${h}"`);
+      await pg.click('aside.panel .mrow');
+      check(await pg.getAttribute('aside.panel .mrow', 'aria-pressed') === 'true', 'the move row does not show as picked');
+      check(await pg.$$eval('.mapwrap svg g.trans *', e => e.length) > 0, 'the move is not drawn on the map'); } },
+
+  { name: 'type-chord', does: 'Type G7, then F#m7b5, then the notes C E G Bb: each opens in the panel. Type H7: the box says why it cannot be read, and the panel does not guess.',
+    async run(t) { const pg = await t.open('/');
+      for (const [typed, want] of [['G7', 'G7'], ['F#m7b5', null], ['C E G Bb', 'C7']]) { await type(pg, typed);
+        check(!(await pg.textContent('.cerr')).trim(), `${typed}: refused`); const h = await title(pg);
+        check(want ? h === want : h.startsWith('F♯'), `${typed}: the panel is titled "${h}"`); }
+      await type(pg, 'H7'); check((await pg.textContent('.cerr')).trim().length > 10, 'H7: no reason given');
+      check(!(await pg.$('aside.panel h2')), 'H7: the panel shows a chord all the same'); } },
+
+  { name: 'typed-says-less', finding: 'K38', does: 'Type notes that spell no named chord (C Db D; the open strings E A D G B): the panel shows the notes and their intervals, and claims no numeral, role or resolution.',
+    async run(t) { const pg = await t.open('/'), bad = [];
+      for (const typed of ['C Db D', 'E A D G B', 'C F# B F']) { await type(pg, typed);
+        const r = await pg.evaluate(() => ({ rows: document.querySelectorAll('aside.panel .mrow').length, text: document.querySelector('aside.panel').innerText }));
+        if (r.rows || /secondary dominant|\btonic\b|subdominant|\bV of\b/i.test(r.text)) bad.push(`${typed}: ${r.rows} moves, and "${(r.text.match(/[^\n]*(secondary dominant|tonic|V of)[^\n]*/i) || [''])[0].slice(0, 90)}"`); }
+      check(!bad.length, some(bad, 3)); } },
+
+  { name: 'levels', does: 'Switch between Beginner, Intermediate and Advanced with G7 open in C major: the panel changes, and Beginner reads shortest.',
+    async run(t) { const pg = await t.open('/?chord=G'); await type(pg, 'G7'); const len = {};
+      for (const lv of LEVELS) { await pg.click(`button[data-level=${lv}]`); check(await pg.evaluate(() => document.body.dataset.level) === lv, `${lv}: not applied`); len[lv] = (await panelText(pg)).length; }
+      check(len.beginner < len.intermediate, `Beginner (${len.beginner} characters) is not shorter than Intermediate (${len.intermediate})`); } },
+
+  { name: 'sweep-no-errors', does: 'Open every chord of every swept key at every level: each is read, and the browser logs no error.',
+    async run(t) { const bad = (await t.sweep()).filter(p => p.err); check(!bad.length, 'not read: ' + some(bad.map(where))); } },
+
+  { name: 'sweep-home', does: 'In every swept key, at every level, the key\'s own tonic chord is called the home chord.',
+    async run(t) { const bad = (await t.sweep()).filter(p => p.tonic && !/home chord/i.test(p.text)); check(!bad.length, 'not called home: ' + some(bad.map(where))); } },
+
+  { name: 'sweep-superset', does: 'A higher level only adds: every move a chord\'s panel lists at Beginner is listed at Intermediate, and every Intermediate one at Advanced.',
+    async run(t) { const by = {}, bad = [];
+      for (const p of await t.sweep()) (by[p.key + '|' + p.chord] ??= {})[p.lv] = new Set(p.rows.map(r => r.name));
+      for (const [k, v] of Object.entries(by)) for (const [lo, hi] of [['beginner', 'intermediate'], ['intermediate', 'advanced']]) {
+        const lost = [...v[lo]].filter(x => !v[hi].has(x)); if (lost.length) bad.push(`${k.replace('|', ': ')} loses ${lost.join(', ')} at ${hi}`); }
+      check(!bad.length, some(bad)); } },
+
+  { name: 'sweep-duplicates', finding: 'K29', does: 'No panel section lists the same chord twice under two spellings (A♭m and G♯m).',
+    async run(t) { const bad = [];
+      for (const p of await t.sweep()) { const seen = {};
+        for (const r of p.rows) { const c = rootOf(r.name); if (!c) continue; const k = `${r.sec}|${pcOf(c[0])}|${c[1]}`;
+          if (seen[k] && seen[k] !== r.name) bad.push(`${where(p)}: ${seen[k]} and ${r.name} under "${r.sec}"`); seen[k] ??= r.name; } }
+      check(!bad.length, some(bad)); } },
+
+  { name: 'sweep-spelling', finding: 'K30', does: 'No panel names a chord on a double-flat root (B𝄫7, E𝄫7): players write A7 and D7.',
+    async run(t) { const bad = [];
+      for (const p of await t.sweep()) for (const r of p.rows) if (/^[A-G]𝄫/.test(r.name)) bad.push(`${where(p)}: ${r.name}`);
+      check(!bad.length, some([...new Set(bad)])); } },
+
+  { name: 'sweep-beginner-words', finding: 'K35', does: 'A Beginner panel uses none of the listed theory terms (audit.json, beginner_jargon).',
+    async run(t) { const words = t.cfg.beginner_jargon.words, hits = {}; let n = 0;
+      const panels = (await t.sweep()).filter(p => p.lv === 'beginner');
+      for (const p of panels) { const found = words.filter(w => new RegExp(`\\b${w}`, 'i').test(p.text)); if (found.length) n++; for (const w of found) hits[w] = (hits[w] || 0) + 1; }
+      check(!n, `${n} of ${panels.length} Beginner panels: ` + Object.entries(hits).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} ×${c}`).join(', ')); } },
+
+  { name: 'info-popups', does: 'Click every ⓘ on screen (G open in C major): each opens a popup with a one-line answer and a way into the knowledge base, and Esc closes it. "More" opens the article.',
+    async run(t) { const pg = await t.open('/?chord=G'), n = await pg.$$eval('button.info', e => e.filter(x => x.getClientRects().length).length);
+      check(n >= 10, `only ${n} ⓘ marks on screen`);
+      for (let i = 0; i < n; i++) { const b = pg.locator('button.info:visible').nth(i), label = await b.getAttribute('aria-label') || await b.textContent();
+        await b.scrollIntoViewIfNeeded(); await b.click();
+        check(!(await pg.evaluate(() => document.querySelector('.info-pop').hidden)), `${label}: no popup`);
+        check((await pg.textContent('.info-pop .info-lead')).trim().length > 8, `${label}: the popup has no answer`);
+        check(await pg.$('.info-pop .info-more'), `${label}: no way into the knowledge base`);
+        await pg.keyboard.press('Escape'); check(await pg.evaluate(() => document.querySelector('.info-pop').hidden), `${label}: Esc does not close it`); }
+      await pg.locator('button.info:visible').first().click(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(150);
+      check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },
+
+  { name: 'kb-articles', does: 'Open the knowledge base and every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer.',
+    async run(t) { const pg = await t.open('/'); await pg.click('button.kb-open');
+      const n = await pg.$$eval('.kb-item', e => e.length); check(n >= 50, `only ${n} articles listed`);
+      for (let i = 0; i < n; i++) { const it = pg.locator('.kb-item').nth(i), name = (await it.textContent()).trim(); await it.click();
+        check((await pg.textContent('.kb-page h2')).trim() === name, `${name}: the page is titled otherwise`);
+        check((await pg.textContent('.kb-page')).trim().length > name.length + 20, `${name}: an empty page`); }
+      await pg.fill('.kb-search', 'tritone'); await pg.waitForTimeout(120);
+      const found = await pg.$$eval('.kb-item', e => e.filter(x => x.getClientRects().length).length);
+      check(found >= 1 && found < n, `searching "tritone" lists ${found} of ${n}`);
+      await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+      check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), 'Esc does not close the drawer'); } },
+
+  { name: 'blues', does: 'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
+    async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
+      check(roots.length === 12, `${roots.length} roots offered`);
+      for (const r of roots) { await pg.click(`button.root[data-r="${r}"]`); const name = (await pg.textContent(`button.root[data-r="${r}"]`)).trim();
+        check(await pg.$$eval('button.bar', e => e.length) === 12, `${name}: not 12 bars`);
+        check((await pg.textContent('.dock-bar')).includes(`blues in ${name}`), `${name}: the neck is titled "${(await pg.textContent('.dock-bar')).trim()}"`);
+        const first = (await pg.textContent('button.bar')).trim(); check(first.startsWith(`${name}7`), `${name}: bar 1 reads "${first}"`); }
+      await pg.click('button.bar'); check((await panelText(pg)).length > 100, 'clicking a bar opens nothing'); } },
+
+  { name: 'neck-boxes', does: 'With G open in C major, the neck offers the key\'s five boxes and all five together; clicking a box picks it.',
+    async run(t) { const pg = await t.open('/?chord=G');
+      check(await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length) === 5, 'the neck does not offer five boxes'); check(await pg.$('.dock-body g.boxlab.all'), 'no "all boxes"');
+      const other = pg.locator('.dock-body g.boxlab:not(.all):not(.on)').first(), label = await other.textContent(); await other.click(); await pg.waitForTimeout(100);
+      check((await pg.textContent('.dock-body g.boxlab.on')) === label, 'the clicked box is not the picked one'); } },
+
+  { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
+    async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
+      await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');
+      check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, 'the rings hold fewer than 20 chords');
+      await pg.click(btn); await pg.waitForTimeout(250); check(!(await pg.$('.mapwrap svg.circling')), 'the rings stay after turning it off'); } },
+
+  { name: 'phone', finding: 'U3', does: 'On a phone (390 × 844): the page does not scroll sideways, and after picking a chord its panel is on screen.',
+    async run(t) { const pg = await t.open('/?chord=G', { viewport: PHONE, mobile: true }); await pg.waitForTimeout(300);
+      const r = await pg.evaluate(() => ({ wide: document.documentElement.scrollWidth, w: innerWidth, top: document.querySelector('aside.panel').getBoundingClientRect().top, h: innerHeight }));
+      check(r.wide <= r.w + 1 && r.top < r.h, `${r.wide > r.w + 1 ? `the page is ${r.wide}px wide on a ${r.w}px screen; ` : ''}${r.top >= r.h ? `the chord's panel starts ${Math.round(r.top)}px down, below the ${r.h}px screen` : ''}`); } },
+
+  { name: 'keyboard', finding: 'U5', does: 'Without a mouse: Tab reaches the map\'s chords, and every control shows where the focus is.',
+    async run(t) { const pg = await t.open('/');
+      check(await pg.$$eval('.mapwrap svg g.tri', e => e.filter(x => x.tabIndex >= 0).length) > 0, 'no chord on the map can be reached with Tab'); } },
+
+  { name: 'ui-rules', finding: 'U6', does: 'Every control on screen follows the rules for small controls: big enough to see and hit, the pointer cursor on what acts on click, an icon drawn (not a text glyph), and a "?" cursor only on what explains itself on click.',
+    async run(t) { const min = t.cfg.small_control_px, all = [];
+      for (const path of ['/?chord=G', '/?view=blues']) { const pg = await t.open(path);
+        all.push(...await pg.evaluate(([min, path]) => { const out = [], seen = new Set();
+          const say = (e, what) => { const k = what + '|' + (e.getAttribute('aria-label') || e.title || e.textContent || e.className).trim().slice(0, 40); if (!seen.has(k)) { seen.add(k); out.push(`${path} ${k.split('|')[1] || e.tagName}: ${what}`); } };
+          for (const e of document.querySelectorAll('button, [role=button], summary, a[href]')) { const r = e.getBoundingClientRect(); if (!r.width || e.disabled) continue;
+            const cs = getComputedStyle(e), txt = e.textContent.trim();
+            if (Math.min(r.width, r.height) < min) say(e, `${Math.round(r.width)}×${Math.round(r.height)}px, smaller than ${min}px`);
+            if (!['pointer', 'help'].includes(cs.cursor) && !/resize/.test(cs.cursor) && !['aria-pressed', 'aria-current', 'aria-selected'].some(a => e.getAttribute(a) === 'true') && !e.classList.contains('off')) say(e, `acts on click but has the ${cs.cursor} cursor`);
+            if (txt.length === 1 && /[^\w+−-]/u.test(txt) && !e.querySelector('svg')) say(e, `its icon is the text glyph "${txt}"`);
+            if (parseFloat(cs.fontSize) < 11 && txt) say(e, `its text is ${cs.fontSize}`); }
+          for (const e of document.querySelectorAll('*')) if (getComputedStyle(e).cursor === 'help' && !e.closest('button, [role=button], a') && e.getClientRects().length && ![...e.children].some(c => getComputedStyle(c).cursor === 'help')) say(e, 'has the "?" cursor but is not a control that explains itself on click');
+          for (const e of document.querySelectorAll('details > summary')) if (getComputedStyle(e).listStyleType !== 'none') say(e, 'uses the browser\'s default disclosure marker');
+          return out; }, [min, path])); }
+      for (const r of all) t.rule(r); check(!all.length, `${all.length} findings: ` + some(all, 3)); } },
+
+  // ---- fast and light (GOALS G10): timed on the production build; the budgets are in audit.json, `budgets`
+  { name: 'speed-first-view', does: 'Open the app: the map is drawn within the budget, also on a processor four times slower (the slow run in Chromium only).',
+    async run(t) { const b = t.cfg.budgets, bad = [];
+      for (const cpu of t.target === 'chromium' ? [1, b.slow_cpu] : [1]) { const pg = await t.open('/', { cpu, init: COUNT });
+        const ms = Math.round(await pg.evaluate(() => window.__p.drawn)), max = cpu > 1 ? b.first_view_slow_ms : b.first_view_ms;
+        if (!(ms > 0 && ms <= max)) bad.push(`${ms}ms${cpu > 1 ? ` on a ${cpu}× slower processor` : ''} (budget ${max}ms)`); }
+      check(!bad.length, 'the map is drawn after ' + bad.join(' and ')); } },
+
+  { name: 'speed-response', does: 'Pick a key, type a chord, switch level, pick a move, turn the circle on, open an ⓘ and the knowledge base: each answers on screen within the budget, also on a processor four times slower.',
+    async run(t) { const b = t.cfg.budgets, bad = [];
+      for (const cpu of t.target === 'chromium' ? [1, b.slow_cpu] : [1]) { const pg = await t.open('/', { cpu }), max = cpu > 1 ? b.response_slow_ms : b.response_ms, slow = [];
+        const act = async (what, sel, value) => { const ms = await pg.evaluate(async ([sel, value]) => { const e = document.querySelector(sel), t0 = performance.now();
+            if (value === null) e.click(); else { e.value = value; e.dispatchEvent(new Event('input', { bubbles: true })); }
+            await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); return performance.now() - t0; }, [sel, value ?? null]);
+          if (ms > max) slow.push(`${what} ${Math.round(ms)}ms`); };
+        await act('the key of E', 'header button[data-r="4"][data-k=""]'); await act('the key of C♯ minor', 'header button[data-r="1"][data-k="m"]'); await act('the key of C', 'header button[data-r="0"][data-k=""]');
+        await act('typing G7', '#chord-in', 'G7'); await act('typing F♯ø7', '#chord-in', 'F#m7b5');
+        await act('Beginner', 'button[data-level=beginner]'); await act('Advanced', 'button[data-level=advanced]'); await act('a move', 'aside.panel .mrow');
+        await act('the circle', 'button.toggle[data-circle]'); await act('the flat map', 'button.toggle[data-circle]');
+        await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await act('an article', '.kb-item');
+        if (slow.length) bad.push(`${cpu > 1 ? `on a ${cpu}× slower processor ` : ''}over ${max}ms: ${slow.join(', ')}`); }
+      check(!bad.length, bad.join('; ')); } },
+
+  { name: 'idle-quiet', does: 'Open the app and leave it alone for three seconds: nothing animates, redraws or runs on a timer.',
+    async run(t) { const pg = await t.open('/?chord=G', { init: COUNT }), b = t.cfg.budgets; await pg.waitForTimeout(600);
+      await pg.evaluate(() => { window.__p.raf = 0; window.__p.timers = 0; }); await pg.waitForTimeout(3000);
+      const r = await pg.evaluate(() => ({ ...window.__p, anim: document.getAnimations().filter(a => a.playState === 'running').length }));
+      check(r.raf <= b.idle_frames && r.timers <= b.idle_timers && r.anim === 0, `in 3 idle seconds: ${r.raf} redraws, ${r.timers} timers fired, ${r.anim} animations running`); } },
+
+  { name: 'smooth-pan-zoom', does: 'Drag the map and zoom it: every frame arrives in time for a smooth 60 a second.',
+    async run(t) { const pg = await t.open('/'), b = t.cfg.budgets, box = await pg.locator('svg.map').boundingBox();
+      await pg.evaluate(() => { window.__f = []; let last = performance.now(); const tick = now => { window.__f.push(now - last); last = now; if (!window.__stop) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+      await pg.mouse.move(box.x + 300, box.y + 300); await pg.mouse.down(); for (let i = 0; i < 60; i++) await pg.mouse.move(box.x + 300 + i * 4, box.y + 300 + i * 2); await pg.mouse.up();
+      for (let i = 0; i < 20; i++) { await pg.keyboard.down('Control'); await pg.mouse.wheel(0, -30); await pg.keyboard.up('Control'); }
+      const f = (await pg.evaluate(() => { window.__stop = true; return window.__f; })).slice(2).sort((x, y) => x - y), mid = f[f.length >> 1], worst = f[f.length - 1];
+      check(f.length > 10 && mid <= b.frame_median_ms && worst <= b.frame_worst_ms, `${f.length} frames: the median took ${mid?.toFixed(1)}ms (budget ${b.frame_median_ms}) and the worst ${worst?.toFixed(0)}ms (budget ${b.frame_worst_ms})`); } },
+
+  { name: 'no-growth', does: 'Walk all 24 keys with a chord open, three times over: the page holds no more after the third walk than after the first, and stays small.',
+    async run(t) { const pg = await t.open('/'), b = t.cfg.budgets, keys = await pg.$$eval('header button[data-r][data-k]', e => e.map(x => [x.dataset.r, x.dataset.k]));
+      const walk = async () => { for (const k of keys) { await pg.evaluate(([r, m]) => document.querySelector(`header button[data-r="${r}"][data-k="${m}"]`).click(), k); await pg.fill('#chord-in', 'G7'); } };
+      const size = async () => { let heap = null; if (pg.cdp) { await pg.cdp.send('HeapProfiler.collectGarbage'); heap = (await pg.cdp.send('Runtime.getHeapUsage')).usedSize / 1e6; }
+        return { nodes: await pg.evaluate(() => document.querySelectorAll('*').length), heap }; };
+      await walk(); const a = await size(); await walk(); await walk(); const z = await size(), bad = [];
+      if (z.nodes > a.nodes * 1.02) bad.push(`${a.nodes} elements after one walk, ${z.nodes} after three`);
+      if (z.nodes > b.max_elements) bad.push(`${z.nodes} elements on the page (budget ${b.max_elements})`);
+      if (z.heap !== null && (z.heap > a.heap * 1.2 + 1 || z.heap > b.max_heap_mb)) bad.push(`memory ${a.heap.toFixed(1)}MB after one walk, ${z.heap.toFixed(1)}MB after three (budget ${b.max_heap_mb}MB, and no growth past a fifth)`);
+      check(!bad.length, bad.join('; ')); } },
+];

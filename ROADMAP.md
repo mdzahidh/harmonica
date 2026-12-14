@@ -1,5 +1,36 @@
 # Roadmap
 
+## Now: the reviewer release
+
+**The aim** (feedback F7, 2026-12-13): a version Zahid sends, as a link, to a highly professional guitarist
+for early review. It carries no known technical mistake and nothing misleading, it says less wherever it is
+not sure, and it looks made for people who love music. Goals G1 and G3 first, then G2, G6 and G7.
+
+No audit can promise that nothing is wrong: finding what we cannot see is what the reviewer is for. What this
+release promises is that everything we know to be wrong is fixed and held by a test, that unfinished parts are
+hidden, not shown rough, and that a fresh, independent review found nothing more.
+
+| | Milestone | What a user gets | Closes | Tasks |
+|---|---|---|---|---|
+| RR0 | Ground | (Zahid) the 15 decisions agreed (done 2026-12-13); the process committed | | 2 |
+| RR1 | **True statements** | Every sentence in the panels, the ⓘ popups, the tips and the 57 articles holds; drafts and the book's citations are gone; the articles' numbers are checked by code; the app is named Tonnetz | 14 High, 15 Medium, 4 Low | 11 |
+| RR2 | **No nonsense, and one rule** | Whatever is typed, the app claims only what it can derive; a minor key's dominants, a note's name and number, and chord spelling follow one rule on the map, in the panel and on the neck | 6 High, 13 Medium | 12 |
+| RR3 | **True on the neck** | Every shape is one a hand holds and a player would choose; shapes and boxes are named as guitarists name them; the blues' scales are the blues' | 4 High, 8 Medium, 2 Low | 7 |
+| RR4 | **Honest labels** | The app's own measure is called its own; the harmonic-series account of the blues is one explanation; coined terms give way to standard ones | 2 High, 8 Medium | 4 |
+| RR5 | **Each level clean** | Beginner reads in plain words that are still true, on the map, in the panel, the Blues view, the popups and the tips | 6 Medium | 4 |
+| RR6 | **The first minute, and the look** | The map opens readable with a first step in view; a phone shows what was tapped; one design language, chosen by Zahid from three studies | 3 High | 5 |
+| RR7 | **The gate** | A fresh review audit that finds nothing; every check green; Zahid's own look in Safari and on a phone; a one-page note for the reviewer; deploy on his word | | 5 |
+
+- **The tasks,** each with its outcome, its test and the model tier it needs, and **the decisions** they wait
+  on, are in [docs/TASKS.md](docs/TASKS.md). `bash bin/release-check` prints how far the release is.
+- **Order.** RR1 to RR5 in order; they can run at night from the queue (`docs/NIGHT_QUEUE.md`). RR6 is done
+  with Zahid by day and can start at once, alongside.
+- **The gate** (decision 15): zero High findings open; zero Medium findings open against a correctness
+  requirement; every task done; the fresh review; Zahid's look. `bin/deploy` refuses while a High is open.
+- **Left out on purpose** (decision 11), and told to the reviewer: sound, building a progression, a share
+  link, a compact Advanced view, a full phone layout. They are the milestone after the review, shaped by
+  what he says.
+
 ## Done: a learning level for the chord panel (2026-12-12)
 
 A global Beginner / Intermediate / Advanced switch in the top bar (default Intermediate). For now it shapes only the
@@ -53,9 +84,17 @@ map, neck, note panel, Blues). A level hides controls; it never changes what the
 - **Knowledge base:** by level, when Zahid wants it.
 - Check every level in Safari.
 
-## Next: a full audit by the musician and teacher (the role in CLAUDE.md)
+## Done: a full audit by the musician and teacher (2026-12-13)
 
-First pass done 2026-12-13: the findings are in `AUDIT-2026-12-13.md`, to fix together with Zahid.
+First pass done 2026-12-13: the findings are in `audits/AUDIT-2026-12-13.md`, to fix together with Zahid.
+Second pass, the same day, after those fixes: `audits/AUDIT-2026-12-13b.md` (every key and level, the live UI, every tooltip
+and ⓘ, every chord shape), with a fix plan in priority order and the decisions it needs.
+
+Since 2026-12-13 (feedback F3) the work runs under a written process: the goals are `docs/GOALS.md`, every open
+finding is a row in `audits/FINDINGS.md` naming the requirement it breaks, and the fix plan below is worked
+through it (CLAUDE.md, *Modes of development*, *Audits*, *Feedback*). Each fix closes its finding and adds
+the test that would have caught it. The gaps the goals show (sound, building a progression, a compact
+Advanced view, phone and tablet layouts, layered articles) are listed in `docs/GOALS.md` §7b.
 
 A thorough pass over the whole app and the knowledge base, as a musician, guitarist and teacher at every level.
 Prompted by the fixes of 2026-12-13 (cadence names read with the wrong home, V7 of a diminished chord, a fourth
@@ -68,11 +107,12 @@ Prompted by the fixes of 2026-12-13 (cadence names read with the wrong home, V7 
   bends, the blues neck; are they how players actually play and teach them?
 - **Teaching, by level:** what each of Beginner, Intermediate and Advanced sees; whether each level is a true
   superset, whether Beginner wording is plain and still right, and what is missing or would only confuse.
-- **Knowledge base:** every article in `src/kb/` for correctness, standard terms (and the book's), level, and
+- **Knowledge base:** every article in `src/kb/` for correctness, standard terms, level, and
   consistency with what the app shows; dead or missing links.
 - **Consistency:** one convention everywhere (numerals, "V7 of V" vs "V7/V", colors, edge code, the 1 ♭3 4 5 ♭7
   degree numbering), and the same thing named the same way in the map, panels, neck and KB.
 - **Method:** sweep the app in the browser per key and level (as the checks this session did), read every table
-  and article, and record each finding with the evidence and the proposed fix. Book or reference issues go to
-  `ERRATA.md`, not here.
+  and article, and record each finding with the evidence and the proposed fix. Issues in `reference/key-story/` go to
+  `ERRATA.md`, not here. The book is no longer a reference (CLAUDE.md, "What counts as correct"): a claim the app
+  took from it is checked against standard theory like any other, and reported as an app finding.
 

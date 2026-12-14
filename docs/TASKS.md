@@ -1,0 +1,580 @@
+# The reviewer release: decisions and tasks
+
+**The aim** (feedback F7, [ROADMAP.md](../ROADMAP.md)): a version Zahid can send, as a link, to a highly
+professional guitarist for early review. It must carry **no known technical mistake and nothing misleading**,
+and it must look made for people who love music.
+
+This file is the work queue for that release. Any model can take a task from it. Read
+[AGENTS.md](../AGENTS.md) first: it says how to take a task, what proves it done, and when to stop.
+
+- **Evidence.** `b §4` means section 4 of [the second audit](../audits/AUDIT-2026-12-13b.md); `a` is
+  [the first](../audits/AUDIT-2026-12-13.md). Each finding
+  there has what was seen, the derivation, the fix proposed and the place in the code. Read the finding
+  before you start; this file only adds what the task must achieve and the test that holds it.
+- **Tier.** Who should take the task:
+  - `any`: the outcome is fully given. Any capable coding model.
+  - `theory`: the change decides what the app says about music, or how a hand plays. Claude Opus 5.5 or a
+    stronger model (Fable or Mythos), or another maker's top model. A smaller model (Sonnet, Haiku), or one
+    that is not sure which it is, takes `any` tasks only. Every `theory` result gets a second, independent
+    read before the release (RR7.1).
+  - `with Zahid`: taste or a teaching judgment. Interactive only, never at night.
+- **Waits on.** A decision in the table below. The whole task is not started until that line reads
+  **agreed**. Only Zahid makes a line read agreed.
+- **Status.** `todo` · `done <date> <task id>` · `shelved: <the question it waits on>`. Change it in the
+  task's own commit. The task id stands for the commit, whose name begins with it (`git log --grep '^RR2.3'`).
+- **Where the test goes.** A pure module (no screen) is tested in `tests/<module>.test.ts`; what only the
+  screen shows, in a ui-check scenario (`tools/process/uicheck/scenarios.mjs`). Either is linked from its
+  requirement's "Verified by". A new test file needs a row in the alias table at the top of REQUIREMENTS.md.
+- **Order.** Milestones in order, tasks in order within one. A task that waits is skipped, not guessed.
+- **The end of a milestone.** When its last task is done: `bash bin/test`, `bash bin/ui-check --full`,
+  `bash bin/audit`, `bash bin/release-check`; the summary at the top of `docs/BATCH_LOG.md`; then stop. Before
+  the next milestone starts, a fresh session (the strongest model at hand, given nothing but the rule) reads
+  every sentence, name and shape the milestone changed against CLAUDE.md's *What counts as correct*. What it
+  finds is a new finding in the register and a new task here.
+
+### Starting a session
+
+Say one of these to the model. It needs nothing else: CLAUDE.md and AGENTS.md carry the rest.
+
+- **A batch (you are away):** "Batch mode. Read AGENTS.md and follow it. Work through docs/TASKS.md from the
+  first task that is `todo`, in order, one commit per task, to the end of milestone RR1. Skip tasks marked
+  `with Zahid`. Then do the end of the milestone as TASKS.md says, and stop."
+- **Interactive (you are there):** "Read AGENTS.md. Take the next `todo` task in docs/TASKS.md and show me
+  the result running before you commit."
+- **At night:** put task ids in `docs/NIGHT_QUEUE.md`, one bullet each (`- RR1.3`); `bash bin/nightly` builds
+  them, each by the model its tier asks for.
+- **The milestone's read:** "Read AGENTS.md and CLAUDE.md. Review audit, as AUDIT.md §1 describes, of
+  everything changed since the tag `<the milestone's start>`: every sentence, name and shape, by derivation.
+  Change no code. New findings go in audits/FINDINGS.md with a task in docs/TASKS.md."
+
+- `bash bin/release-check` prints how far the release is. `tests/process.test.ts` fails if a finding the
+  release must close has no task here, or a task names a finding that does not exist.
+
+## Decisions (Zahid's)
+
+A task that **waits on** decision N is not started until its line below reads **agreed**. The recommendation is what
+is what is built; the derivation is given so it can be judged. Numbers 1–10 are the audit's (b §2). **Zahid agreed all
+15 on 2026-12-13,** and then named the app Tonnetz (decision 14).
+
+| # | Question | Recommended, and why | Status |
+|---|---|---|---|
+| 1 | K16: ii° → V shows F → G♯, an augmented 2nd, as a voice's move. | Keep the shortest motion (it is the app's own VL measure, which is locked) and add one line from Intermediate: "F → G♯ is an augmented 2nd. In part-writing F falls to E and the leading tone is reached from above." Standard practice avoids the melodic augmented 2nd between ♭6 and the raised 7. | agreed 2026-12-13 |
+| 2 | N2: how a minor key's notes are numbered. | One numbering for notes everywhere: against the major scale, 1 2 ♭3 4 5 ♭6 ♭7 (the guitar and jazz convention, and what the Blues view already uses). No carets. Say once, in the note panel: "numbered against the major scale". Chord numerals in a minor key stay i ii° III iv v VI VII (the classical convention), said once to be a convention. Which numerals a working guitarist expects (III or ♭III) is a question for the reviewer. | agreed 2026-12-13 |
+| 3 | K33: the "Key role" lines and note roles taken from the private notes ("return engine", "the doorknob"). | Hide them. Show the standard statement instead: the chord's function, and for a note its scale-degree name and tendency (table in RR4.4). The wording goes to Newton as errata; a line returns only once it is restated in standard terms and checked. | agreed 2026-12-13 |
+| 4 | K37, K34: a minor key's dominants. | **V** (major, E in A minor): numeral V, the dominant color, "uses the raised 7th, G♯, the leading tone"; the neck names it the key's V, never "Outside". **v** (Em) and **VII** (G): "no leading tone: a weak, modal pull home", and VII is also "V of III". VI is listed as a stand-in for i, which is why V → VI is the deceptive cadence. | agreed 2026-12-13 |
+| 5 | S1, B9: the harmonic-series account of the blues. | One explanation, said as one: "One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled. The fretted ♭7 is 31¢ above harmonic 7. Singers, slides and bends can reach the lower pitch." (1000¢ − 968.8¢ = 31.2¢.) "The true ♭7" becomes "the 7th harmonic". Blue notes are pitch areas, not fixed ratios: no ratio is printed as a blue note's edge. | agreed 2026-12-13 |
+| 6 | S2: tonal distance (TD). | Where TD is introduced: "TD is this app's own measure, from the simplicity of the ratios between the notes. It is a model, not a standard unit." Nothing says "by ear" or "what the ear hears". The numbers stay (locked). From C, TD₁₂ puts E and A♭ (4.74) nearer than F and G (4.77), which no standard account of chord relations does. | agreed 2026-12-13 |
+| 7 | S3: coined terms. | "The three fundamentals" → "the three roots (I, IV, V)"; "fundamental" only for harmonic 1 of a tone; "the shadow tonic" → "the relative minor"; "the Blues Bend" → "a bend from the 6 toward the ♭7"; "kingdoms", "castes", "return engine", "cousins" dropped. "Fits" and "rubs" stay as plain words, with the standard term given once (chord tone or available tension; avoid note). | agreed 2026-12-13 |
+| 8 | G15: the scale of a borrowed ♭VII in a major key. | Chord tones plus the key's own notes (the standard chord-scale derivation). B♭ and B♭maj7 in C: B♭ C D E F G A, **B♭ Lydian**. B♭7 in C: B♭ C D E F G A♭, **B♭ Lydian dominant** (Lydian ♭7). Mixolydian would bring E♭, which neither the chord nor the key has. A minor key's own VII stays Mixolydian (G in A minor). The tests that lock Mixolydian change. | agreed 2026-12-13 |
+| 9 | G11: grips with one muted inner string. | Yes, from Intermediate: 3x343x (G7), 3x443x (Gmaj7), 3x333x (Gm7), 7x776x (Bø7). They are the standard shell grips; the fretting finger mutes the 5th string. | agreed 2026-12-13 |
+| 10 | G16: the string set triads open on. | The top three strings (3–1), where triads are first taught and where players comp. | agreed 2026-12-13 |
+| 11 | What the reviewer release leaves out. | No sound, no progression builder, no share link, no compact Advanced view (U10, LVL-4). Each is told to the reviewer as known and not yet built. All are after the review. | agreed 2026-12-13 |
+| 12 | The phone, for this release. | The minimum only: no sideways scrolling, what a tap opens is on screen, names readable (RR6.3). The reviewer is told the app is designed for a laptop screen. A full phone layout comes after. | agreed 2026-12-13 |
+| 13 | Draft articles (five today). | Hidden until finished: not listed, not linked. Say less. | agreed 2026-12-13 |
+| 14 | The name. "Harmonica" is another instrument, and a guitarist sent the link may expect a harmonica app. | **Tonnetz** (Zahid, 2026-12-13, feedback F9): the map's own name, German for "tone network"; Euler drew the first in 1739. With the subtitle "a map of harmony for guitar" wherever the name shows, since most guitarists will not know the word. | agreed 2026-12-13 |
+| 15 | The gate for sending the link. | Zero High findings open; zero Medium findings open against a correctness requirement (THEORY, SPELL, MODEL, SAY, NECK, VOIC, BLUES, and INFO-2, KB-2, DEEP-2); every task below done; a fresh review audit that finds none; Zahid's own look in Safari and on a phone. `bin/deploy` keeps refusing while a High is open. | agreed 2026-12-13 |
+
+## RR0 · Ground
+
+### RR0.1 · — · Agree the decisions above
+**Tier:** with Zahid · **Status:** done 2026-12-13 (all 15 agreed by Zahid in the chat)
+- He answers "agree" or names the numbers to change. Each line's Status becomes `agreed <date>`, and the
+  finding's status in the register changes from `decision N` to `open`.
+
+### RR0.2 · — · Commit the process and this plan
+**Tier:** with Zahid · **Status:** done 2026-12-13 RR0.2
+- One commit on `key-story`, made when Zahid asked for the handover.
+- Still his, and optional: `chmod +x bin/*` once (until then every script runs as `bash bin/<name>`), and
+  `bash bin/nightly --install` to run the night queue at 03:30.
+
+## RR1 · True statements
+
+Text on screen and in the articles that is false today. Mostly wording; the right statement is given.
+
+### RR1.1 · K27, K28 · A chord's resolution lines name only what the chord has
+**Tier:** theory · **Status:** todo
+- **Wrong today:** "Imaj7 → vi7 … the 7th becomes the new chord's 5th"; the three lines written for a major
+  7th are shown for 6, add9 and maj9 chords ("its 7th … is held" of a chord with no 7th).
+- **Outcome:** each line is built from the two chords' notes. Cmaj7 → Am7 reads "three notes stay; the 7th
+  steps down to the new root" (C E G stay; B falls a whole step to A). A line never names a chord member the
+  chord lacks, and "stays" is said only of notes both chords hold.
+- **Test:** for every chord type in the resolution table, on all 12 roots: every member a line names is in
+  the chord, and every note it says stays is in both chords.
+- **Evidence:** b §4.
+
+### RR1.2 · H1, H2, H3 · Three ⓘ facts
+**Tier:** theory · **Status:** todo
+- **H1:** the two keys named are the chord's own key (where a major triad is I, a minor triad vi) and the
+  next key clockwise on the circle of fifths. For Am: C and G (they differ by one note, F and F♯). For C: C
+  and G. **Test:** for all 24 triads the two keys named differ by exactly one
+  note and both contain the triad.
+- **H2:** "In A, all three roots are open bass strings. In E, two are, and B7 is an easy open chord."
+- **H3:** in a minor key the arc is the same seven notes, counted from its own tonic: A minor is F C G D A E B,
+  four fifths below the tonic to two above. One step clockwise is E minor (one more sharp), one step back is
+  D minor. **Test:** in all 12 minor keys the neighbor named is the minor key a fifth above.
+- **Evidence:** b §10.
+
+### RR1.3 · KB5 · Key basics: where ii's D comes from
+**Tier:** any · **Status:** todo
+- **Outcome:** "ii, Dm, needs its D a 5th under A: 10/9" (5/3 ÷ 3/2 = 10/9, 182¢), a comma (81/80) under
+  the 9/8 D that V needs. The interval's name is computed from the two ratios, not typed.
+- **Test:** the widget's interval name agrees with its ratio in every key.
+- **Evidence:** b §9.
+
+### RR1.4 · M1 · The key's diminished chord, spelled from the key
+**Tier:** any · **Status:** todo
+- **Outcome:** the label's root is the key's own scale note (the 7th of a major key, the 2nd of a minor
+  key), which is the first note of the tritone label beside it. E major: D♯°. F♯ major: E♯°.
+- **Locked:** the chord name the core returns for this label is compared with `golden/`. Leave it as it is.
+  Change only what the map draws: take the root from the tritone's first note, which the core already
+  returns spelled right. `npm run check` still agrees 100 %.
+- **Test:** in every key the app offers, the label drawn has the tritone label's first note as its root (a
+  ui-check scenario over the 24 keys with the scale boundary on, or a unit test if the label is built in a
+  pure function).
+- **Evidence:** b §5.
+
+### RR1.5 · KB6, KB-bends, KB-upperTriads, KB-voicings, KB-boxes, KB-majorPentatonic, KB-blue3, KB-avoidNote · Guitar facts in the articles
+**Tier:** theory · **Status:** todo
+- `keyNeck`: in G major's C box (frets 7–10) Bm is 799777, the **E-shape** barre. The A-shape Bm, x24432, is
+  in G major's E box. Fix the code comment that repeats the error.
+- `bends`: a full bend raises a note a whole step, to the pitch **two frets** up; a half bend, one fret.
+- `upperTriads`: Am over **Dm7** adds the 9th (Dm9). Over a bare D bass it has no 3rd (Am/D).
+- `voicings`: 355433 is G's **E shape**. G's A shape is the barre at fret 10, x-10-12-12-12-10.
+- `boxes`: "one common numbering", not "most guitar methods". Check the frets it gives against the app.
+- `majorPentatonic`: "Play the A minor pentatonic shape three frets lower and it is A major pentatonic." The
+  notes are those of F♯ minor pentatonic, and the root A now lies under the fourth finger, not the first.
+- `blue3`: the major 3rd, 400¢, is fret 4. Fret 3 is the ♭3.
+- `avoidNote`: on a dominant 7th the ♭9 and ♭13 are tensions in common use, not avoid notes; its avoid note
+  is the 11. The summary names its subject ("An avoid note is …").
+- **Test:** a table of the grips the articles name (chord, frets, shape), each checked against the voicing
+  code; the wrong phrases above are asserted gone.
+- **Evidence:** b §9.
+
+### RR1.6 · KB7, KB-tritone, KB-td, KB-tdNumber, KB-readingMap, KB-circle, KB-harmonics, KB-fit · Numbers and the model in the articles
+**Tier:** theory · **Status:** todo
+- Every number is **computed from the app's own core** before it is written. Nothing is typed from memory.
+- `fit`: the rule the app applies is harmonics 1, 3, 5, 7 and 9 of the chord's root (its root, 5th, 3rd, ♭7
+  and 9th). State that rule. Describe the three marks the screen has (✓, ~, X), and say that harmonic 3 is the
+  chord's 5th and harmonic 5 its 3rd.
+- `tritone`: name the size of the band the map actually draws (find the two lattice points it joins).
+- `td`: TD takes its own smallest pairing of the voices, not VL's. Give both values the screen can show (pure
+  and 12-TET) for the worked example.
+- `readingMap`: an example that is near for the hand and far in the model, by the app's numbers (C → Fm: VL 2).
+  Remove "the torus is the fretboard's own shape": a neck that repeats every 12 frets is a circle of 12 notes.
+- `circle`: twelve pure fifths **overshoot** seven octaves by the Pythagorean comma (23.5¢). The syntonic
+  comma is 21.5¢ wherever it is given.
+- `harmonics`: the first overtone is the 2nd harmonic.
+- **Test (new, requirement KB-3):** every ratio in an article that has cents beside it agrees with
+  1200·log₂(p/q) to the precision printed; every TD and VL quoted is what the core returns.
+- **Evidence:** b §9.
+
+### RR1.7 · KB-summaries, KB-readings, S4, H6 · Nothing unsourced or misdirected
+**Tier:** theory · **Status:** todo
+- No text a user reads cites the book, the private notes or a developer path; the page's description is
+  rewritten. `bin/audit`'s `never-shown` check passes with no finding.
+- Every article summary (it is the ⓘ's tooltip) is one sentence that names its subject and is true on its
+  own. "The minor pentatonic is 1 ♭3 4 5 ♭7: five notes of the minor scale."
+- `readings`: "the relative minor", not "the shadow tonic".
+- An ⓘ opens the article about the thing it sits beside. Where no article fits, it has no "More" link.
+- **Test:** each summary contains its article's subject; each ⓘ's article is the one named for its section.
+- **Evidence:** b §9, §10, §11.
+
+### RR1.8 · H7, H8, H9, B10 · Tooltips, facts and tips
+**Tier:** theory · **Status:** todo
+- P, R, L say what they are: "P: parallel (C → Cm)", "R: relative (C → Am)", "L: leading-tone exchange
+  (C → Em)".
+- VL: "how many half steps the notes move in all". Not "how far the fingers move". (TD's tooltip is RR4.1.)
+- G7 → C in A minor is not "from outside the key": G7 is in A natural minor.
+- The comma is 21.5¢ everywhere.
+- Tips: "Every movable **major** chord shape is one of five open chords." "Sweet Home Alabama is usually heard
+  as D Mixolydian; some hear G major." The Simpsons line is removed (its mode is argued over): say less, and
+  do not put another song in its place from memory.
+- Blues: the ⓘ and the tip describe the three marks the panel has (✓ fits, ~ the blue note, X rubs).
+- **Test:** the wrong phrases asserted gone; the P, R, L tooltip built from the move's own data.
+- **Evidence:** b §8, §10.
+
+### RR1.9 · K31 · Wording in the move tables
+**Tier:** theory · **Status:** todo
+- The tritone-substitute line compares the right notes: "the same tritone as F7's, A and E♭ (written D♯ in
+  B7)". It quotes the chord at hand, never G7's as a fixed example.
+- Minor, V7 → VI: the leading tone rises to the tonic note as before; it is the bass that goes to ♭6.
+- "iv–V": V is the key's dominant, with the raised 7th. It is not borrowed.
+- "Leaves the key behind" is said only of a move that lands outside the key.
+- "It borrows a note" counts the notes: A♭ in C brings two (A♭ and E♭).
+- "V → IV" is never called a way "home": the row lands on IV.
+- "Read G7 as its own home" → "G7 on its own, in any key". "Round the circle" → "around".
+- **Test:** for the tritone line, the two pitches named are the chord's own 3rd and 7th in every key
+  (compared by pitch: E♭ and D♯ are one).
+- **Evidence:** b §4 (K31, and "Wording in the move tables" under K36).
+
+### RR1.10 · KB-drafts · Draft articles are hidden
+**Tier:** any · **Waits on:** decision 13 · **Status:** todo
+- **Outcome (requirement KB-4):** a draft is not listed, not linked from a help card or an ⓘ at any level,
+  and not opened by its address.
+- **Test:** no draft's id in any list or link the app builds.
+- **Evidence:** b §9.
+
+### RR1.11 · — · The name: Tonnetz
+**Tier:** any · **Status:** todo
+- **Outcome (decision 14):** the header and the page's title read "Tonnetz", with the subtitle "a map of
+  harmony for guitar" beside the name in the header and in the page's description. "Harmonica" is shown
+  nowhere. The names under which settings are kept in the browser do not change (a user's settings survive).
+- One sentence where the app introduces itself (the knowledge base's start, or the map's own article):
+  "Tonnetz is German for 'tone network', the name of this kind of map. Leonhard Euler drew the first one in
+  1739." Nothing more about its history unless it is checked against a source.
+- **Test:** ui-check `first-load` asserts the name and the subtitle; "Harmonica" joins the never-shown list
+  in `audit.json`.
+
+## RR2 · No nonsense, and one rule
+
+What the app derives. Each needs a sweep over every key and level as its test.
+
+### RR2.1 · K38 · Notes that spell no named chord get their notes and intervals only
+**Tier:** theory · **Status:** todo
+- **Outcome (requirement SAY-1):** no numeral, no role, no "where it goes" for a set of notes the app cannot
+  name. C D♭ D and E A D G B show their notes and intervals and stop.
+- **Test:** ui-check `typed-says-less` passes (it fails today on this finding). A unit sweep: every 3- and
+  4-note set on C that has no named type yields no numeral, role or move.
+- **Evidence:** b §14.
+
+### RR2.2 · K40, K42 · A role is shown only where its premises hold
+**Tier:** theory · **Status:** todo
+- **Outcome (requirement SAY-3):** "secondary dominant" needs a major 3rd and no major 7th. A chord whose
+  type the panel does not know gets no role from its root's triad. A bass note that is not in the chord
+  removes the role and the cadence rows written for the plain chord (G7/C♯ is not "V7 → I, authentic").
+- **Absence is shown as absence.** The app never says "no standard role" or "nothing leads here": that is a
+  claim too, and it was false of C♯°7. It shows the facts and no role line.
+- **Test:** every chord type the Chord box accepts, on 12 roots, in C major and A minor: no role line names
+  a quality the chord lacks. SAY-3 gets this as its automated test.
+- **Evidence:** b §14.
+
+### RR2.3 · K39 · A diminished 7th is read by where its notes lead
+**Tier:** theory · **Status:** todo
+- **The theory:** a diminished 7th is four notes a minor 3rd apart, so each of them can be a leading tone:
+  the chord is vii°7 of the four chords whose roots lie a half step above its notes. There are only three
+  such chords, each with four names: C♯°7 = E°7 = G°7 = B♭°7 (C♯ E G B♭), leading to D, F, A♭ and B.
+- **Targets:** the major and minor triads of the home key (in a minor key, V too) whose root is a half step
+  above one of the chord's notes. A diminished triad is never a target. In C major, C♯ E G B♭ has two:
+  Dm (ii) and F (IV).
+- **Outcome:** one row per target, in the key's order, each naming the spelling that leads there: "as
+  C♯°7: vii°7 of ii → Dm", "as E°7: vii°7 of IV → F". If the root typed is itself the leading tone of a
+  target, that row comes first. The chord's name stays as typed (G°7 stays G°7). A target that is the tonic
+  reads plain "vii°7" (B°7 → C in C major; G♯°7 → Am in A minor, where it is the key's own leading-tone
+  7th). With no target in the key: no role, no rows, the notes and intervals only.
+- Never "Mixolydian v", never "no standard role" (both are in the code today: search for the phrases). The
+  common-tone diminished is left out on purpose: say less.
+- **Test:** in every key, a diminished 7th typed on each of the 12 roots: the four spellings of one chord
+  list the same targets; in C major C♯°7 and G°7 both list Dm and F; in A minor G♯°7 lists Am.
+- **Evidence:** b §14.
+
+### RR2.4 · K41 · The spelling typed is the spelling shown
+**Tier:** any · **Status:** todo
+- **Outcome:** C♭ stays C♭ (IV of G♭ major). Double sharps and flats can be typed as two signs ("F##dim7",
+  "Ebb"). C2, C4 and C7+ are refused with a hint ("write Csus2 or Cadd9").
+- **Test:** unit tests on the chord reader; ui-check `type-chord` extended.
+- **Evidence:** b §14, b §4 (K36).
+
+### RR2.5 · K37, K34 · A minor key's dominants, treated one way
+**Tier:** theory · **Waits on:** decision 4 · **Status:** todo
+- **Outcome:** as decision 4, the same on the map, in the panel and on the neck. The avoid ring shows over
+  V7. V's scale in a minor key is Phrygian dominant (the 5th mode of harmonic minor).
+- **Test:** in all 12 minor keys: V has its numeral and the dominant color on the map; the neck never says
+  "Outside" of it; the panels of v and VII say "no leading tone"; requirement THEORY-2 gets this test.
+- **Evidence:** b §4.
+
+### RR2.6 · N3, N4, N2 · A note is named as it was clicked, and numbered one way
+**Tier:** theory · **Waits on:** decision 2 for the numbering · **Status:** todo
+- **Outcome:** the note panel's title and chord list use the name shown where the user clicked (C♯ in a
+  blues in A, never D♭). The other spelling is the "also" line from Intermediate. The heading's degree and
+  the description's degree are the same number.
+- **Test:** every note drawn on the map, in every key and in the 12 blues keys: the title equals the label
+  clicked, and one degree appears in the heading and the description.
+- **Evidence:** b §6.
+
+### RR2.7 · M2 · On the circle of fifths every name picks its own chord
+**Tier:** any · **Status:** todo
+- **Test (ui-check, new):** in every key, a click on each chord name of the circle opens the panel of that
+  chord. Today "G (V)" in C opens Em.
+- **Evidence:** b §5.
+
+### RR2.8 · K29, K30, M4, M5 · One spelling rule everywhere
+**Tier:** theory · **Status:** todo
+- **The rule:** a chord of the key takes its letters from the key's scale. A chord from outside is spelled
+  from what it does: a secondary dominant from its target (V of vi in C is E, with G♯), a borrowed chord from
+  its degree (♭VI), a tritone substitute a half step above its target. Where that root would be a double
+  flat or sharp, or F♭, C♭, E♯ or B♯ outside a key that has it, the player's name is used (A7, not B𝄫7), as
+  "What leads here" and the Blues view already do.
+- **Outcome:** no section lists one chord twice under two spellings (rows are matched by pitch). A second
+  name on the map carries no degree. The Advanced hover measures a note from the key's tonic, and "a comma"
+  is said only of 21.5¢.
+- **Test:** ui-check `sweep-duplicates` and `sweep-spelling` pass in all 24 keys (both fail today on these
+  findings).
+- **Evidence:** b §4, §5.
+
+### RR2.9 · K32 · Borrowed ♭VI and ♭II say where they go
+**Tier:** theory · **Status:** todo
+- **Outcome, from Intermediate:** ♭VI → V; ♭VI → ♭VII (→ I); ♭VI → I; ♭II → V.
+- **Test:** in every major key the panels of ♭VI and ♭II list these rows at Intermediate and Advanced.
+- **Evidence:** b §4.
+
+### RR2.10 · K16 · The augmented 2nd in ii° → V
+**Tier:** theory · **Waits on:** decision 1 · **Status:** todo
+- **Outcome:** as decision 1. **Test:** in every minor key the line appears on ii° → V and on no move
+  without an augmented 2nd.
+- **Evidence:** a; b §2.
+
+### RR2.11 · N5 · Tuning detail at the right level, from the right point
+**Tier:** theory · **Status:** todo
+- **Outcome:** pure ratios and cents in the note panel are Advanced only. The ratio comes from the lattice
+  point clicked, not the pitch class: the D of ii reads 10/9, 182¢.
+- **Test:** no "¢" in a Beginner or Intermediate note panel; the two Ds of C major read 10/9 and 9/8.
+- **Evidence:** b §6.
+
+### RR2.12 · T1 · Tests that take the book as their authority
+**Tier:** theory · **Status:** todo
+- **Outcome:** each of the three blocks is derived from standard theory (show the derivation in the test's
+  comment), then renamed for what it asserts. Comments that say "the book's rule" go the same way.
+  Anything that does not hold is a new finding, not a silent change.
+- **Evidence:** b §14, §11 (S4).
+
+## RR3 · True on the neck
+
+A professional guitarist checks this first. Every shape is one a hand holds and a player would choose.
+
+### RR3.1 · G4 · Standard open chords are offered
+**Tier:** theory · **Status:** todo
+- **Outcome:** an open string between fretted notes is not treated as lying under a barre. These grips are
+  produced, and lead at the nut: x02020 (A7), 320002 (Gmaj7), xx0202 (D6), 022020 (Em6), 020200 (E7sus4),
+  x20202 (Bm7), xx0101 (D°7), 200232 (D/F♯).
+- **Test:** each of the eight is the first choice in a box at the nut; no chord type is left with "no shape
+  fits" at the nut where a standard open grip exists.
+- **Evidence:** b §7.
+
+### RR3.2 · G5 · No fingering a hand cannot hold
+**Tier:** theory · **Status:** todo
+- **Outcome:** a barre shape with fretted notes two or more frets past the barre on both the bass side and
+  the treble side is refused: 875557 for Cmaj7 (a barre at 5, with 8 and 7 below it and 7 above) and 431113
+  for A♭maj7. The top-string form is shown in its place.
+- **Test:** over every chord of every key (triads and 7ths) in each of the five boxes, and the 21 chord
+  types on 12 roots, no shape breaks that rule; requirement VOIC-1 gets this sweep.
+- **Evidence:** b §7.
+
+### RR3.3 · G6, G12 · A shape is named from where its roots lie
+**Tier:** theory · **Status:** todo
+- **The rule (CAGED):** the roots of each shape lie on fixed strings. E: 6, 4, 1. D: 4, 2. C: 5, 2. A: 5, 3.
+  G: 6, 3, 1. A partial grip takes the name of the full shape it is part of.
+- **Outcome:** xx3211 (F), xx5433 (G) and xx7555 (Am) are the E shape; xx0232 is the D shape. A box label
+  always names the shape drawn in it, whatever was picked before.
+- **Test:** those four by name; a ui-check walk (new): pick a chord's second shape, then another chord, then
+  "All boxes": every label equals the name of the shape drawn.
+- **Evidence:** b §7.
+
+### RR3.4 · G7, G14 · The Blues view's scales
+**Tier:** theory · **Status:** todo
+- **Outcome:** where the Blues view names a chord's own scale it is that chord's Mixolydian (A7: A
+  Mixolydian; D7: D Mixolydian; E7: E Mixolydian), the chord-scale convention, shown beside the pentatonic
+  and blues scales that players mostly use over all three chords. It is never derived from A minor. The major pentatonic is drawn in its own five boxes (those of the minor
+  pentatonic three frets below), two notes on every string.
+- **Test:** 12 blues keys × 3 chords: the scale named is the chord root's Mixolydian. In every blues key each
+  box of the major pentatonic holds two notes on each string.
+- **Evidence:** b §7.
+
+### RR3.5 · G8, G9, G10, G13 · The grips and fingerings players use
+**Tier:** theory · **Status:** todo
+- **Outcome:** a tension sits above the 3rd and 7th, never next to the bass: Cadd9 is x32030, Asus4 x02230,
+  Esus4 022200, C9 x3233x. At the nut the standard grip leads: B7 x21202, E6 022120, A6 x02222. The
+  half-diminished chord's first choice is x2323x. Fingerings: Dm7 xx0211 as 2 1 1; A6 x02222 with one
+  finger; Dsus4 xx0233 as 1 3 4; Bø7 7877xx as 1 2 1 1.
+- **Say less:** a grip not on a list of standard ones is still shown, with no claim that it is "the" shape.
+- **Test:** a table of chord → expected first grip and fingering, run against the voicing code.
+- **Evidence:** b §7.
+
+### RR3.6 · G11, G15, G16 · Shells, the ♭VII's scale, and where triads open
+**Tier:** theory · **Waits on:** decisions 8, 9, 10 · **Status:** todo
+- **Outcome:** as decisions 8, 9 and 10. Beginner's neck caption describes the neck it sits under (no
+  "Ionian", no "numbered" when no numbers show). D♭7 in C is called a tritone substitute, not "borrowed
+  from the parallel key".
+- **Test:** the four shell grips are offered from Intermediate; B♭ and B♭maj7 in C give Lydian, B♭7 Lydian
+  dominant; the triad control opens on strings 3–1.
+- **Evidence:** b §7.
+
+### RR3.7 · B11 · The Blues view's small untruths
+**Tier:** any · **Status:** todo
+- **Outcome:** "Bend up 2 frets", not "+2". The legend says "A, drawn on A minor's map": a blues in A is not in A minor. No "7th harmonic" tag at
+  Beginner. The line to the ♭7 is drawn as the legend says. The neck's footer clears with the move.
+- **Evidence:** b §8.
+
+## RR4 · Honest labels
+
+The app's own model called its own, one explanation called one explanation, standard terms first.
+
+### RR4.1 · S2 · Tonal distance is labeled as the app's own measure
+**Tier:** theory · **Waits on:** decision 6 · **Status:** todo
+- **Outcome:** the sentence of decision 6 wherever TD is introduced (its tooltip, today "how far the harmony
+  travels, by ear"; the legend; `td`;
+  `readingMap`; the panel's "Close by" line). One name for one number in one panel (TD or TD₁₂, not both).
+- The `td` article says where the measure comes from, each number computed in the test: for one interval TD
+  is log₂ of the **odd limit** (Harry Partch, *Genesis of a Music*, 1949): 3/2 → log₂3 = 1.58, 5/4 and 6/5 →
+  log₂5 = 2.32. Summing it over the voices of two chords, and averaging over the pure ratios near a fret
+  (TD₁₂), are the app's own. It is not voice-leading distance (that is VL), not a count of P, L, R steps, and
+  not a measure of what listeners report.
+- **Offered to Zahid on 2026-12-13, not yet answered** (use the agreed sentence of decision 6 unless he has
+  said yes): "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry
+  Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a
+  model, not a standard unit."
+- **Test:** `audit.json`'s never-shown list gains "by ear", "to the ear" and "what the ear hears"; requirement
+  MODEL-5 gets that audit check.
+- **Evidence:** b §11.
+
+### RR4.2 · S1, B9, KB-harmonic7, KB-bluesScale · The blues and the harmonic series
+**Tier:** theory · **Waits on:** decision 5 · **Status:** todo
+- **Outcome:** the wording of decision 5 in Blues basics, `fundamentals`, `harmonic7`, `bluesScale` and
+  `pentatonic`. A root's 7th harmonic and another root **share a fret, not a pitch**: measured from A, the
+  7th harmonic of E is 21/16 (471¢) and the root D is 4/3 (498¢). Of the Gs beside A: "16/9 and 9/5 are 27¢ and 49¢ above 7/4", not "every G".
+- **Test:** the numbers by the KB number check of RR1.6; "the true ♭7" asserted gone.
+- **Evidence:** b §9, §11.
+
+### RR4.3 · S3, KB-kingdoms · Standard terms, and one name for one thing
+**Tier:** theory · **Waits on:** decision 7 · **Status:** todo
+- **Outcome:** the renames of decision 7 across the app and the articles (the Blues legend's "the
+  fundamentals D A E" becomes "the three roots"). One name per concept: "home"
+  (with "tonic" given once from Intermediate); "half step" (never "semitone"; "fret" only for a place on the
+  neck or a bend); "outside C major" for a chord and for a note; "the C shape" for a chord's form and "the C
+  box" for the position; "rubs" (not "clashes", "grinds"); "a blues in A".
+- **Test:** the dropped terms join the never-shown list.
+- **Evidence:** b §11, §12 (U8).
+
+### RR4.4 · K33, R2, R3 · Private metaphors out, standard statements in
+**Tier:** theory · **Waits on:** decision 3 · **Status:** todo
+- **Outcome:** the "Key role" line and the note roles from the key-story notes are not shown. A chord shows
+  its function (tonic, subdominant, dominant). A note of the key shows its degree's name and tendency:
+
+  | Major key | | Minor key (natural) | |
+  |---|---|---|---|
+  | 1 tonic | home, at rest | 1 tonic | home, at rest |
+  | 2 supertonic | tends to 1 | 2 supertonic | tends to 1 |
+  | 3 mediant | stable; makes the key major | ♭3 mediant | stable; makes the key minor |
+  | 4 subdominant | tends down a half step to 3 | 4 subdominant | tends down to ♭3 |
+  | 5 dominant | stable | 5 dominant | stable |
+  | 6 submediant | tends down to 5 | ♭6 submediant | tends down a half step to 5 |
+  | 7 leading tone | a half step under the tonic; tends up to 1 | ♭7 subtonic | a whole step under the tonic; no leading-tone pull |
+
+  The raised 7th of a minor key (in V) is its leading tone. A note outside the key shows its interval from
+  the tonic and nothing more.
+- The wording is logged for Newton in `ERRATA.md`. Sending the round is Zahid's word.
+- **Test:** none of the metaphors' words in any panel in any key (never-shown list).
+- **Evidence:** b §4; a (R2, R3).
+
+## RR5 · Each level clean
+
+### RR5.1 · K35 · Beginner's chord panel in plain, true words
+**Tier:** theory · **Status:** todo
+- **Outcome (requirement LVL-3):** the chord type's line, the half-step rows and the outside-chord headings
+  are either in plain words that are still true, or not shown. A plain line that cannot be made true is left
+  out. No P, R, L letters with nothing to explain them.
+- **Test:** ui-check `sweep-beginner-words` passes: 0 of 768 Beginner panels carry a listed term (444 today).
+- **Evidence:** b §4.
+
+### RR5.2 · B8 · Beginner's Blues rows
+**Tier:** theory · **Status:** todo
+- **Outcome:** a plain line per move: "to the IV: the first change", "back home", "the turnaround".
+- **Test:** the Beginner-words sweep extended to the Blues view's rows.
+- **Evidence:** b §8.
+
+### RR5.3 · M3, M6 · Beginner's map
+**Tier:** theory · **Waits on:** decision 2 · **Status:** todo
+- **Outcome:** one name per chord and per note, in the key's own spelling (E♭, never "E♭ / D♯"). No caret
+  degrees. With the scale boundary on, the legend explains what it draws, or Beginner does not have the
+  control. The key's diminished chord can be clicked on the map like the other six.
+- **Test:** the Beginner-words sweep extended to the map's labels and legend; a ui-check click on vii°.
+- **Evidence:** b §5.
+
+### RR5.4 · H4, H5 · ⓘ popups and tips by level
+**Tier:** theory · **Status:** todo
+- **Outcome:** a Beginner popup uses none of the listed terms; a tip is shown only at a level that has the
+  control it points at.
+- **Test:** the Beginner-words sweep extended to every popup and tip; each tip's control exists at its level.
+- **Evidence:** b §10.
+
+## RR6 · The first minute, and the look
+
+Done with Zahid, by day: he converges by reacting to a running build.
+
+### RR6.1 · U1 · The map opens readable
+**Tier:** any · **Status:** todo
+- **Outcome (requirement LAYOUT-1):** at 1440 × 900 a fresh load shows chord names of 11px or more and note
+  names of 9px or more (`audit.json`, `readable`), with the panel open and the neck in view. The map refits
+  when the panel or the neck opens or folds. Only zoom and fit change: the geometry is locked.
+- **Test:** ui-check `map-readable` passes in both browsers.
+- **Evidence:** b §12.
+
+### RR6.2 · U2 · A first step, without a click
+**Tier:** with Zahid · **Status:** todo
+- **Outcome (requirement DO-4):** a line over the empty map ("The chords of C major. Click one.") and a
+  first-visit hint that covers no control. (The name and its subtitle are RR1.11.)
+- **Test:** ui-check `first-step` passes.
+- **Evidence:** b §12.
+
+### RR6.3 · U3 · The phone, at the minimum
+**Tier:** any · **Waits on:** decision 12 · **Status:** todo
+- **Outcome (requirement LAYOUT-2):** at 390 × 844 the page does not scroll sideways, a tapped chord's panel
+  is on screen at once, and names on the map are readable.
+- **Test:** ui-check `phone` passes.
+- **Evidence:** b §12, §14.
+
+### RR6.4 · — · A design language, chosen from three studies
+**Tier:** with Zahid · **Status:** todo
+- **Step 1:** three look studies of the same three screens (the Key view with a chord picked, the Blues
+  view, an article), each in light and dark, as real screenshots of the running app. He picks one.
+- **Step 2:** one set of design values (type, spacing, the colors of everything around the map), written
+  down as requirement ART-1's reference.
+- **Step 3:** applied everywhere, with a new audit check that no color or size is set outside that set.
+- **Held fixed:** the map's color code (locked); no font or file from another site (PLAT-5); the size budget
+  (PERF-6); readability beats ornament (GOALS §3); nothing moves unless the user acted (G10); the rules for
+  small controls (CLAUDE.md, global).
+- **Test:** the audit check of step 3; the design review with Zahid from screenshots (ART-2).
+
+### RR6.5 · — · Layout and small marks (U4, U6, U7 on the screens the reviewer meets)
+**Tier:** any · **Status:** todo
+- **Outcome:** the level switch stays in one place across the two views; the legend is not under the neck;
+  the zoom and Fit buttons and the home star are drawn icons, 14px or more; the knowledge base opens on a
+  start page; one close button, one size.
+- **Test:** ui-check `ui-rules` passes; `kb-articles` checks the start page.
+- **Evidence:** b §12. (The rest of U4, U6 and U7 stays open, after the review.)
+
+## RR7 · The gate
+
+### RR7.1 · — · A fresh review audit
+**Tier:** theory (the strongest model available, with nothing carried over from the fixing) · **Status:** todo
+- As [AUDIT.md](../AUDIT.md) §1: every statement on screen in every key and at every level, every article,
+  every shape, against *What counts as correct*. Independent passes, each given the rule and no conclusions.
+- Any High or correctness Medium it finds is fixed, with its test, and the pass is run again. The release
+  needs a pass that finds none.
+
+### RR7.2 · — · Every check green
+**Tier:** any · **Status:** todo
+- `bash bin/test`; `bash bin/ui-check --full` in both browsers with nothing failing, and a scenario still
+  "known" only for a finding left for after the review (the keyboard, U5); `bash bin/audit` with 0 High;
+  `bash bin/release-check` all met.
+
+### RR7.3 · — · Zahid's own look
+**Tier:** with Zahid · **Status:** todo
+- Safari on a Mac and on a phone (requirement PLAT-2); the design review from screenshots (ART-2).
+
+### RR7.4 · — · The reviewer's note
+**Tier:** with Zahid · **Status:** todo
+- One page for the guitarist: what the app is, ten minutes of things to try, what is known and not yet built
+  (decision 11), how to send notes back, and the questions where his practice decides: the numerals of a
+  minor key (III or ♭III), the box numbering and shape names, which grip he expects first for a chord, the
+  account of the blues, what each level should show.
+
+### RR7.5 · — · Deploy, and send the link
+**Tier:** with Zahid · **Status:** todo
+- `bash bin/deploy` on his word. His feedback comes back through `docs/FEEDBACK_INBOX.md`.
+
+## After the review
+
+Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that
+carries the whole state (DO-7), a compact Advanced view (U10, LVL-4), the keyboard (U5), articles in layers
+(KB-layers), a full phone and tablet layout, and the Low findings (K36, M7, N6, H9's rest, U9, KB-low, S4's
+code comments).

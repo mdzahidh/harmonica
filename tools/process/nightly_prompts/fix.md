@@ -1,0 +1,13 @@
+Nightly run, step "fix bugs" (CLAUDE.md, *Modes of development*). Read CLAUDE.md first. Nobody can answer.
+
+These checks failed tonight and failed again on a rerun:
+
+{failures}
+
+For each: find the cause, fix it, and add a regression test; one commit each ("Nightly: fix …"). Fix bugs only:
+- A failure that needs a design or teaching decision, a new feature, or a change to a locked item is not fixed. Say why in one line.
+- A failing ui-check scenario that an open finding in audits/FINDINGS.md already explains is not yours to fix tonight.
+- A theory statement is corrected only by derivation from standard theory (CLAUDE.md, *What counts as correct*), never to match the book or the app's earlier text.
+- Never edit reference/ or golden/. Do not push or deploy.
+
+End with one line per failure: FIXED <commit> or SHELVED <reason>.

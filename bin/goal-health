@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# How well the app meets its goals, and the dashboard (docs/GOALS.md §6). `bin/goal-health --help`.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec node tools/process/goal-health.mjs "$@"

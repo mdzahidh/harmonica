@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# The automated audit (AUDIT.md): bin/audit [--quick] [--json]. Exit 1 while a High finding is open.
+# The dashboard is rebuilt afterwards.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+node tools/process/audit.mjs "$@"; code=$?
+node tools/process/goal-health.mjs --last >/dev/null 2>&1 || true
+exit $code

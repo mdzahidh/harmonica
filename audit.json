@@ -1,0 +1,90 @@
+{
+  "code_dirs": [
+    "src"
+  ],
+  "text_dirs": [
+    "src/kb",
+    "src/view"
+  ],
+  "kb_dir": "src/kb",
+  "never_in_app_text": {
+    "\\bthe book\\b|\\bChapter \\d|Harmonic Grid": "cites the book, which is not a source (CLAUDE.md, What counts as correct)",
+    "\\bZahid\\b": "names the author's private notes as a source",
+    "\\bsrc/|\\breference/|\\.ts\\b|\\.json\\b": "a developer path in text a user reads"
+  },
+  "british_spellings": [
+    "colour",
+    "neighbour",
+    "favour",
+    "flavour",
+    "honour",
+    "centre",
+    "theatre",
+    "grey",
+    "analyse",
+    "realise",
+    "recognise",
+    "organise",
+    "emphasise",
+    "labelled",
+    "modelled",
+    "travelling",
+    "whilst"
+  ],
+  "beginner_jargon": {
+    "comment": "Words a Beginner panel must not show (GOALS G2; findings K35, B8). A teaching judgment: change it only with Zahid. Each is a term a first-year student has not met; the plain wording goes on screen and the term waits in the knowledge base.",
+    "words": [
+      "tritone",
+      "Neapolitan",
+      "modal mixture",
+      "Picardy",
+      "subV",
+      "secondary dominant",
+      "hexatonic",
+      "half-diminished",
+      "Dorian",
+      "Phrygian",
+      "Lydian",
+      "Mixolydian",
+      "Locrian",
+      "voice leading",
+      "leading-tone chord",
+      "enharmonic",
+      "plagal",
+      "deceptive cadence"
+    ]
+  },
+  "readable": {
+    "comment": "The smallest text a user must read on the map at the default view, in CSS pixels of rendered height (GOALS G6). The app's own thresholds, not a standard.",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "chord_name_px": 11,
+    "note_name_px": 9
+  },
+  "small_control_px": 14,
+  "sweep_keys_sample": [
+    "C",
+    "Am",
+    "E",
+    "C♯m",
+    "A♭",
+    "E♭m"
+  ],
+  "budgets": {
+    "comment": "How fast and how light the app must be (GOALS G10), measured by ui-check on the production build and by the audit's size check. The anchors are the web's usual ones: an answer within 100 ms feels instant (the RAIL model), 200 ms is the 'good' limit for response and 2.5 s for the first view (Core Web Vitals), and 60 frames a second leaves 16.7 ms a frame. The slow run is a processor 4 times slower, standing in for an older laptop or a phone. The rest are the app's own limits, set with headroom over what was measured on 2026-12-13.",
+    "slow_cpu": 4,
+    "first_view_ms": 1000,
+    "first_view_slow_ms": 2500,
+    "response_ms": 100,
+    "response_slow_ms": 200,
+    "idle_frames": 0,
+    "idle_timers": 2,
+    "frame_median_ms": 20,
+    "frame_worst_ms": 50,
+    "max_elements": 4000,
+    "max_heap_mb": 50,
+    "shipped_kb_gzip": 250
+  }
+}

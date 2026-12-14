@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Every code check: the type check, the unit tests, the locked numbers against golden/ and the physics port
+# against the reference. Arguments go to vitest (bin/test tests/theory.test.ts runs that file only, with the
+# type check; the two locked checks run when no argument is given).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+echo "== types";  npx tsc --noEmit
+echo "== unit tests"; npx vitest run "$@"
+if [ $# -eq 0 ]; then
+  echo "== golden (locked numbers)"; npm run -s check
+  echo "== story (physics port)";   npm run -s check:story
+fi

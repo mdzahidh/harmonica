@@ -37,3 +37,21 @@ This kit is the starting point for a standalone web app of the **"Key's neighbou
 > Stop after each step and show me the result before going on.
 
 After that, the UI and styling are yours to change. The core stays locked by the golden test.
+
+## Working on the app (since 2026-12-13)
+
+The app has outgrown the starter kit above. How it is designed, built and audited now:
+
+| Path | What it is |
+|---|---|
+| `AGENTS.md` | **Start here if you are an AI model**: the reading order, one task from start to finish, when to stop |
+| `ROADMAP.md`, `docs/TASKS.md` | The milestone in hand (the reviewer release), its decisions and its tasks. `bin/release-check` says how far it is |
+| `docs/GOALS.md` | **Read first.** Who the app is for, its ten goals, and how features flow down from them |
+| `docs/FEATURES.md`, `docs/REQUIREMENTS.md` | Each feature and the testable requirements behind it, linked to their tests |
+| `docs/ARCH.md` | How the app and its tooling are built |
+| `AUDIT.md`, `audits/` | The audit policy and log; the review reports; the register of open findings |
+| `docs/FEEDBACK_INBOX.md` | Where feedback goes: plain bullets. `docs/FEEDBACK_LOG.md` tracks each item |
+| `bin/` | `run` (the app), `test`, `ui-check` (walks the app in WebKit and Chromium), `audit`, `goal-health` (scores and the dashboard, `.goal-health/index.html`), `nightly`, `deploy` |
+
+First use on a new machine: `npm install`, then `npx playwright install webkit chromium` for `bin/ui-check`.
+

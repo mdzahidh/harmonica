@@ -10,11 +10,16 @@
     "test": "vitest run",
     "export-golden": "tsx scripts/export-golden.ts",
     "check": "npm run export-golden && node tests/check.mjs out",
-    "check:story": "esbuild src/core/physics.ts --format=esm --outfile=out/physics.mjs --log-level=warning && node reference/key-story/check.mjs out/physics.mjs"
+    "check:story": "esbuild src/core/physics.ts --format=esm --outfile=out/physics.mjs --log-level=warning && node reference/key-story/check.mjs out/physics.mjs",
+    "test:all": "bash bin/test",
+    "audit": "bash bin/audit",
+    "ui-check": "bash bin/ui-check",
+    "goal-health": "bash bin/goal-health"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
     "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",

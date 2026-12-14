@@ -1,0 +1,73 @@
+// bin/ui-check: walk the app's features in real browsers, like a user (scenarios.mjs).
+//
+//   bin/ui-check                 every scenario in every required browser (WebKit, which is Safari's engine, and Chromium)
+//   bin/ui-check --webkit        one browser only (or --chromium)
+//   bin/ui-check --only a,b      only these scenarios
+//   bin/ui-check --full          sweep all 24 keys (the default sweeps the sample in audit.json; the nightly run uses --full)
+//   bin/ui-check --dev           walk the dev server instead of the production build (quicker while working)
+//   bin/ui-check --list          the scenarios, in plain words
+//
+// It builds the app as a deploy would (into .ui-check/dist), serves that build on a free port, and stops the
+// server when done: what is walked, and timed, is what users get. Results are kept per browser in
+// .ui-check/results.json, and the dashboard reads them. Exit code 1 when a scenario fails that no open
+// finding already explains.
+import { spawn, spawnSync } from 'node:child_process';
+import { createServer } from 'node:net';
+import { FILES, OUT, ROOT, TARGETS, commit, loadMap, now, readJson, write } from '../lib.mjs';
+import { DESKTOP, SCENARIOS, sweep } from './scenarios.mjs';
+
+const args = process.argv.slice(2), has = a => args.includes(a), val = a => { const i = args.indexOf(a); return i >= 0 ? args[i + 1] : null; };
+if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--full] [--dev] [--list]'); process.exit(0); }
+if (has('--list')) { for (const s of SCENARIOS) console.log(`${s.name.padEnd(22)} ${s.does}${s.finding ? `  [${s.finding}]` : ''}`); process.exit(0); }
+const only = val('--only')?.split(','), full = has('--full');
+const targets = TARGETS.filter(t => (!has('--webkit') && !has('--chromium')) || has('--' + t));
+const list = SCENARIOS.filter(s => !only || only.includes(s.name));
+if (only) for (const n of only) if (!SCENARIOS.some(s => s.name === n)) { console.error(`no scenario "${n}" (bin/ui-check --list)`); process.exit(2); }
+
+const freePort = () => new Promise(res => { const s = createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); });
+const port = await freePort(), base = `http://127.0.0.1:${port}`;
+const DIST = '.ui-check/dist', where = ['--port', String(port), '--strictPort', '--host', '127.0.0.1'];
+if (!has('--dev')) { const b = spawnSync('npx', ['vite', 'build', '--outDir', DIST, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, encoding: 'utf8' });
+  if (b.status !== 0) { console.error('the build failed:\n' + b.stdout + b.stderr); process.exit(2); } }
+const server = spawn('npx', has('--dev') ? ['vite', ...where] : ['vite', 'preview', '--outDir', DIST, ...where], { cwd: ROOT, stdio: 'ignore', detached: true });
+const stop = () => { try { process.kill(-server.pid); } catch { /* already gone */ } };
+process.on('exit', stop); process.on('SIGINT', () => process.exit(130));
+for (let i = 0; ; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not up yet */ } if (i > 100) { console.error('the server did not start'); process.exit(2); } await new Promise(r => setTimeout(r, 150)); }
+
+const playwright = await import('playwright');
+const cfg = readJson(FILES.config), openIds = new Set(loadMap().findings.filter(f => f.open).map(f => f.id));
+const results = readJson(OUT.ui, { targets: {} }); let failed = 0;
+
+for (const target of targets) {
+  const browser = await playwright[target].launch(), started = Date.now();
+  const tr = results.targets[target] = { ...(results.targets[target] || {}), when: now(), commit: commit(), version: browser.version(), full, build: !has('--dev'), scenarios: only ? results.targets[target]?.scenarios || {} : {}, rules: only ? results.targets[target]?.rules || [] : [] };
+  let swept = null, offsite = 0;
+  console.log(`\n${target} ${browser.version()}`);
+  for (const s of list) {
+    const pages = [], errors = [], rules = [], t0 = Date.now();
+    const t = { cfg, full, target, rule: r => rules.push(r), sweep: () => swept ??= sweep(t),
+      // cpu: slow the processor down that many times (Chromium only; the caller checks t.target). init: a function run in the page before the app starts.
+      async open(path, { viewport = DESKTOP, mobile = false, cpu = 1, init = null } = {}) {
+        const ctx = await browser.newContext({ viewport, ...(mobile ? { hasTouch: true, ...(target === 'webkit' || target === 'chromium' ? { isMobile: true } : {}) } : {}) }), pg = await ctx.newPage();
+        pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); pg.on('pageerror', e => errors.push(String(e)));
+        pg.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) { offsite++; errors.push('loads ' + r.url()); } });
+        if (init) await pg.addInitScript(init);
+        if (target === 'chromium') { pg.cdp = await ctx.newCDPSession(pg); if (cpu > 1) await pg.cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu }); }
+        pg.setDefaultTimeout(8000); await pg.goto(base + path); await pg.waitForSelector('.mapwrap svg g.tri'); pages.push(ctx); return pg; } };
+    let ok = true, detail = '';
+    try { await s.run(t); if (errors.length) throw new Error(`the browser logged: ${errors.slice(0, 3).join(' | ')}`); }
+    catch (e) { ok = false; detail = String(e.message || e).split('\n')[0].slice(0, 600); }
+    for (const c of pages) if (!(swept && s.name.startsWith('sweep'))) await c.close().catch(() => {});
+    const known = !ok && !!s.finding && openIds.has(s.finding);
+    tr.scenarios[s.name] = { ok, known, finding: s.finding || '', ms: Date.now() - t0, detail };
+    if (s.name === 'ui-rules') tr.rules = rules;
+    if (!ok && !known) failed++;
+    console.log(`  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? '' : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, 220)}`}`);
+  }
+  const v = Object.values(tr.scenarios), n = f => v.filter(f).length;
+  console.log(`  ${n(x => x.ok)} passed · ${n(x => !x.ok && x.known)} known (an open finding) · ${n(x => !x.ok && !x.known)} failed · ${tr.rules.length} UI-rule finding(s) · ${offsite} request(s) to another site · ${Math.round((Date.now() - started) / 1000)}s`);
+  await browser.close();
+}
+write(OUT.ui, JSON.stringify(results, null, 1));
+stop();
+process.exit(failed ? 1 : 0);

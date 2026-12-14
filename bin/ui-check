@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Walk the app's features in real browsers, like a user (tools/process/uicheck/). `bin/ui-check --help`.
+# The dashboard is rebuilt afterwards.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+node tools/process/uicheck/run.mjs "$@"; code=$?
+case " $* " in *" --list "*|*" --help "*) ;; *) node tools/process/goal-health.mjs --last >/dev/null 2>&1 || true ;; esac
+exit $code

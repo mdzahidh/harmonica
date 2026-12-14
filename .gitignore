@@ -4,3 +4,10 @@ out/
 .DS_Store
 *.local
 .claude/settings.local.json
+
+# process tools: results, dashboard and reports (rebuilt by bin/audit, bin/ui-check, bin/goal-health, bin/nightly)
+.audit/
+.ui-check/
+.goal-health/
+.nightly/
+reports/

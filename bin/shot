@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Look at the app in WebKit and Chromium, light and dark: bin/shot [address] [--level …] [--phone] [--click selector]
+# The pictures go to .ui-check/shots/.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+node tools/process/shot.mjs "$@"

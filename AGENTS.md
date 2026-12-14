@@ -1,0 +1,176 @@
+# Start here (for any AI model working on Tonnetz)
+
+You have no memory of this project. This page gets you from nothing to a finished task. It is the same for
+every model, whoever made it. [CLAUDE.md](CLAUDE.md) is the rule book and binds you whatever your name is;
+where this page and CLAUDE.md differ, CLAUDE.md wins.
+
+## What this is
+
+Tonnetz is a web app for understanding harmony on the guitar: a key's neighborhood drawn as a map, with every
+chord, note, move and shape one click away. It is used by **professional music teachers** to teach with, and
+by **guitarists at every level** to understand, compose and experiment. They learn by doing.
+
+One thing matters more than everything else: **what the app says must be true.** It is better to say less than
+to be wrong, to mislead or to confuse. A wrong chord name, a shape no hand can hold or a made-up role costs
+the app the trust of the people it is for.
+
+The app was called Harmonica until 2026-12-13. The folder, the repository and the names of the browser's
+stored settings still say `harmonica`, and so does the screen until task RR1.11 is done.
+
+The owner, Zahid, is technical (maths, signal processing, graphics) and is not a music professional. He does
+not read or change code. He decides goals, requirements, teaching judgments and anything that leaves this
+machine. You own the code and its tests.
+
+## Read, in this order
+
+| # | File | Why |
+|---|---|---|
+| 1 | [CLAUDE.md](CLAUDE.md) | The rules: your role, what counts as correct, what is locked, the modes of work, who decides what. All of it. |
+| 2 | [docs/GOALS.md](docs/GOALS.md) | Who the app is for, the ten goals, and how each tension between them is settled. |
+| 3 | [ROADMAP.md](ROADMAP.md), top section | The milestone being worked on now. |
+| 4 | [docs/TASKS.md](docs/TASKS.md) | The work queue: the decisions, then the tasks. Your task is here. |
+| 5 | The finding your task names, in [audits/AUDIT-2026-12-13b.md](audits/AUDIT-2026-12-13b.md) | What was seen, the derivation, the proposed fix, the place in the code. |
+| 6 | [docs/ARCH.md](docs/ARCH.md) | Where things live. |
+| 7 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), the requirement your task names | What "done" must satisfy, and the tests linked to it. |
+
+Do not read `reference/harmonic-grid-book.html` for theory. It is not an authority (CLAUDE.md, *What counts
+as correct*).
+
+## Set up and run
+
+```
+npm install
+npx playwright install webkit chromium     # once, for the browser walk-through
+bash bin/run                               # the app, with hot reload
+bash bin/audit --quick                     # at the start of every session
+bash bin/release-check                     # how far the current release is: every line ✓ means it may go out
+bash bin/shot '/?chord=G7'                 # look at a screen: WebKit and Chromium, light and dark
+```
+
+Run the `bin/` scripts with `bash bin/<name>`. Setting up needs the network once (`npm install`, the
+browsers); the app itself never uses it.
+
+## Before you take a task
+
+- **Which mode.** If the nightly run started you, or you were told "batch mode", nobody can answer: follow
+  this page and shelve what needs an answer. Otherwise the session is interactive: Zahid is there, so ask him
+  instead of shelving, show him the result running, and commit when he says so.
+- **Which tier.** Tasks marked `theory` are for Claude Opus 5.5 or a stronger model, or another maker's top
+  model. If you are a smaller model (Sonnet, Haiku), or are not sure which you are, take `any` tasks only.
+  Tasks marked `with Zahid` are never taken in batch mode.
+- **A clean start.** `git status` should show nothing uncommitted. If it shows changes that are not yours
+  (the process itself is committed in task RR0.2), do not commit them and do not build on top of them: stop
+  and report.
+- **`bash bin/audit --quick` at the start.** The High findings it lists are the open register, which is
+  expected. A failure of the checks `locked`, `golden`, `story`, `types`, `tests`, `kb`, `offline` or `map`
+  is not: fix it first if your change caused it, otherwise stop and report.
+- **Nothing to take?** If every remaining task waits on a decision, is above your tier or is for Zahid, stop
+  and report which decisions are holding the work. Never mark a decision agreed yourself.
+
+## One task, start to finish
+
+1. **Pick** the first task in [docs/TASKS.md](docs/TASKS.md) whose Status is `todo`, whose tier you meet, and
+   which waits on no open decision. Take one task. Do not batch several into one change.
+2. **Read** the task, then its finding in the audit report, then the code it points at.
+3. **See it fail first.** Reproduce the fault, by calling the app's own functions from a test where the
+   module is pure, otherwise in the running app (`bash bin/shot`, below). Write the test the task asks for
+   and watch it fail. If you cannot reproduce the fault, stop and say so: do not
+   "fix" what you have not seen.
+4. **Fix it**, in the smallest change that makes the outcome true in every key and at every level.
+5. **Check:**
+   - `npx tsc --noEmit`, and the unit tests the change touches (`npx vitest run tests/<file>`);
+   - `npm run export-golden && npm run check` after any change under `src/core/` (must agree 100 %);
+   - `npm run check:story` after any change to `src/core/physics.ts`;
+   - the task's ui-check scenario: `bash bin/ui-check --only <name>` (both browsers; the full walk,
+     `--full`, takes about two minutes a browser and is for the end of a batch);
+   - for anything on screen, **look at it**: `bash bin/shot '/?chord=G7#9m' --level beginner` saves four
+     pictures (WebKit and Chromium, light and dark) under `.ui-check/shots/`. The address takes `#<root
+     0–11><m for minor>` for the key, `?chord=`, `?note=`, `?view=blues`, `?kb=`; `--phone` and
+     `--click <selector>` are there too. Open the pictures and read them.
+6. **Close the paperwork in the same change:**
+   - [audits/FINDINGS.md](audits/FINDINGS.md): move the finding's row to **Closed**, status
+     `fixed <date> <task id>` (the task id stands for the commit: its name begins with it, and the hash does
+     not exist yet);
+   - [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md): link the new test under "Verified by" (a new test file
+     needs a row in the alias table at the top). Set the status to ✅ only when no finding stays open
+     against that requirement; otherwise leave it 🟡;
+   - a ui-check scenario that was *known* because of the finding now has to pass: closing the row is what
+     makes its failure count, so run it;
+   - [docs/FEATURES.md](docs/FEATURES.md) and [docs/ARCH.md](docs/ARCH.md) if a feature or the structure
+     changed;
+   - [docs/TASKS.md](docs/TASKS.md): Status `done <date> <task id>`.
+7. **Commit** once, on the working branch, named for the task: `RR2.3 K39: a diminished 7th is read by where
+   its notes lead`. Stage only the files of your task (`git add <paths>`, never `git add -A`). In batch
+   mode you commit each task yourself; in an interactive session, when Zahid says so. Never commit to
+   `main`. Never push or deploy.
+8. **Report** in terms of what a user now sees and which requirement holds, with what you measured. Leave
+   file names and code out unless asked. In batch mode, add your lines to [docs/BATCH_LOG.md](docs/BATCH_LOG.md).
+
+A task is done when its test fails without the fix and passes with it, the checks in step 5 pass, and the
+paperwork in step 6 is closed. "It should work" is not done.
+
+## Music theory: how not to add a new mistake
+
+Most of the open findings are statements an earlier session wrote with confidence and got wrong. Assume the
+same can happen to you.
+
+- **Derive, do not recall.** Spell the chord, count the half steps, name the interval, and only then write
+  the sentence. Put the derivation in the test's comment or the commit message.
+- **Compute every number.** A ratio, a cents value, a fret, a TD or VL figure comes from running the app's
+  core, never from memory. 1200·log₂(p/q) for cents.
+- **Write only what the task gives you or what you derived.** If a fix needs a sentence the task does not
+  supply and you cannot derive, remove the false claim and stop there: say less.
+- **Absence is not a claim.** When the app has nothing true to say about a chord it shows the notes and
+  intervals. It does not say "no standard role": that is a statement too, and it has been false.
+- **A statement must hold wherever it is shown.** A line written for a major 7th is false of a 6 chord. Test
+  the sentence against every chord type, every key (24) and every level (3) it can appear in, by a sweep.
+- **Spell from the key.** D♯° in E major, not E♭°. C♯ over A7, not D♭. A chord from outside the key is
+  spelled from what it does (TASKS.md, RR2.8).
+- **The guitar is physical.** A shape is right when a hand holds it and a player would choose it: four
+  fingers, a three-fret span, a barre only where one is needed, the standard grip first.
+- **Convention is called convention.** Where schools differ (box numbering, III or ♭III in minor, fingerings)
+  give the commonest form and say it is one.
+- **The app's own model is called its own.** Tonal distance (TD) and its bands are this app's measure, locked
+  as definitions. They are not standard theory and are never described as what the ear hears.
+- **Plain words must still be true.** A Beginner line that simplifies into something false is left out.
+- **Standard terms first**, American English, in the app's text.
+
+## Never
+
+- Change anything under `reference/` or `golden/`, or the locked geometry, numbers and color defaults
+  (CLAUDE.md, *Locked*). If one looks wrong, write it down and stop.
+- Weaken, skip or delete a test or a check to make it pass. A false alarm is fixed in the check, with a test
+  showing the sound form stays quiet.
+- Commit to `main`, push, deploy, or send an errata round. Those are Zahid's word.
+- Add a network request, a server, a tracker or a file loaded from another site. The app is one static page
+  that works offline (ARCH §7), inside the speed and size budgets of `audit.json`.
+- Use Zahid's own files (videos, images, audio, documents, anywhere on this machine) as test material. Test
+  assets live only in the shared test-asset folder, or are made from scratch.
+- Put his name, email or project details in a request to an outside service.
+
+## Stop and shelve, do not guess
+
+Shelve the task (Status `shelved: <the question>`), say why in one line, and move to the next one when it needs:
+
+- a teaching judgment that is not written down (what a level shows, which convention to follow);
+- a decision in TASKS.md that does not yet read **agreed**;
+- a change to a locked item, to `reference/` or to `golden/`;
+- a new or changed goal, or declining something Zahid asked for (recommend it, with the derivation);
+- theory you are not sure of after trying to derive it;
+- a fault you could not reproduce, or a fix that would have to change something the core returns and
+  `golden/` holds.
+
+A shelved task with a clear question is a good result. A confident wrong statement is the worst one.
+
+## Words used here
+
+- **Finding:** something a review found wrong, a row in [audits/FINDINGS.md](audits/FINDINGS.md) (K27, G4 …),
+  with the requirement it breaks. High = a wrong statement on screen, an unplayable shape, something broken.
+- **Requirement:** one testable statement the app must meet (`SAY-1`), in docs/REQUIREMENTS.md.
+- **ui-check scenario:** a walk through a feature in a real browser, like a user
+  (`tools/process/uicheck/scenarios.mjs`). *Known* means it fails because of a finding that is still open.
+- **Level:** Beginner, Intermediate or Advanced, one switch for the whole app.
+- **Locked:** a definition of the app's own model that does not change. Locked means "do not change", not
+  "standard theory".
+- **Key view, Blues view, the neck, the panel, ⓘ, the knowledge base (KB):** the parts of the screen;
+  docs/ARCH.md §2 says which file draws each.

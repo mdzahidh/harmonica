@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run the app from this checkout (the working branch) with hot reload, and open it in the browser.
+#   bin/run          the dev server
+#   bin/run build    the production build, served locally: what a deploy would publish
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [ ! -d node_modules ] || [ package-lock.json -nt node_modules ]; then npm install; touch node_modules; fi
+case "${1:-dev}" in
+  dev)   exec npx vite --open ;;
+  build) npm run build && exec npx vite preview --open ;;
+  *)     echo "usage: $0 [dev|build]" >&2; exit 1 ;;
+esac

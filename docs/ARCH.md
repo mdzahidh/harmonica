@@ -1,0 +1,164 @@
+# Tonnetz: architecture
+
+The living description of how the app and its tooling are built. Any change to the structure, the modules,
+the data that is bundled, the address format or the process tools updates this file in the same change.
+What the app must *do* is in [REQUIREMENTS.md](REQUIREMENTS.md); the locked map is specified in
+[SPEC.md](../SPEC.md); the rules that bind every change are in [CLAUDE.md](../CLAUDE.md).
+
+## 1. Shape
+
+One static page: TypeScript, built by Vite, no server, no runtime dependency, no network use (decision D1, §7). Everything it
+shows is computed in the browser from the modules below and from data bundled at build time.
+
+```
+index.html → src/view/main.ts
+               ├── src/core/      the locked model: pure TypeScript, no DOM
+               ├── src/view/*.ts  theory read in a home key (pure), and the SVG UI
+               └── src/kb/*.md    the knowledge base, bundled as text
+reference/     source material, read-only, never read at run time (bundled where needed)
+golden/        the locked numbers, read-only
+```
+
+Three rules hold the structure together:
+1. **`src/core/` is locked** (CLAUDE.md, *Locked*). `npm run check` compares its output with `golden/` value
+   by value; `npm run check:story` runs the reference's own check on the physics port.
+2. **The view reads only what the core returns.** Theory that the core does not hold (numerals, functions,
+   resolutions, voicings) lives in pure view modules with no DOM, so it can be unit-tested and audited by
+   script.
+3. **Text is data.** A statement the app shows is either computed from the notes or written in one place
+   (a module's strings, an article), where the audit can read it.
+
+## 2. Modules
+
+**The locked model (`src/core/`)**
+
+| File | What it holds |
+|---|---|
+| `cd.ts` | Chord distance: the lattice (a, b) = 3ᵃ·5ᵇ, spelling, VL, TD, TD₁₂, neighborhoods. A port of `CD` in `reference/book_widgets.js` |
+| `map.ts` | The drawn map for a home chord (SPEC §6), without the DOM |
+| `colour.ts`, `palette.ts` | The color code (SPEC §7) and its locked defaults |
+| `physics.ts` | The key-story maths, a port of `reference/key-story/physics.mjs` |
+| `keyStory.ts` | The key-story data's shapes and helpers |
+
+**Theory read in a home key (pure, in `src/view/`)**
+
+| File | What it holds |
+|---|---|
+| `theory.ts` | Spelling by letter and interval; the one-step moves; the dominant 7th and its tritone substitute; keys that hold a triad; a chord's function |
+| `transitions.ts` | Moves out of and into a chord, named and ranked in the home key; numerals; the lines from the bundled key-story data |
+| `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first |
+| `halfSteps.ts` | Moves that change one note by a half step |
+| `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice |
+| `notes.ts` | A note on its own: the chords built on it, what it is in the key |
+| `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads |
+| `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings |
+| `bluesContext.ts`, `bluesMoves.ts` | A note or chord in the blues; the guide tones' moves |
+| `homeMap.ts` | A minor key drawn on its relative major's map |
+
+**The UI (`src/view/`)**
+
+| File | What it draws |
+|---|---|
+| `main.ts` | The shell: header (view, key, level), layers, the stage, settings kept in the browser, the address |
+| `mapView.ts`, `rings.ts`, `panzoom.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines |
+| `chordPanel.ts`, `panel.ts`, `chordShapes.ts`, `notePanel.ts` | The right panel for a chord or a note |
+| `bluesPanel.ts` | The Blues view's panel |
+| `neckDock.ts`, `neck.ts` | The fretboard under the map |
+| `info.ts`, `guide.ts` | The ⓘ popups; the help cards and tips |
+| `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge-base drawer, its articles, the live Key basics |
+| `svg.ts`, `style.css` | Shared SVG helpers and the one stylesheet |
+
+## 3. State and the address
+
+- **Level, view, layers, panel sizes** are kept in the browser's local storage. Nothing leaves the browser.
+- **The address** carries the key as `#<root 0–11><m for minor>` and accepts `?view=blues`, `?chord=G`,
+  `?note=C♯` and `?kb=<article>`. It does not yet carry the level (requirement DO-7).
+
+## 4. The knowledge base
+
+One Markdown file per article in `src/kb/`, with front matter: `title`, `summary` (one line, shown as the
+ⓘ's tooltip), `group`, and optionally `see`, `order`, `draft`. `[[id]]` links to another article. The app
+keeps its own text short and links here.
+
+## 5. The process tools (`tools/process/`, run through `bin/`)
+
+| Script | What it does | Reads | Writes |
+|---|---|---|---|
+| `bin/test` | Type check, unit tests, golden check, story check | | |
+| `bin/audit` | The automated audit (AUDIT.md) | `audit.json`, the docs, the last ui-check | `.audit/audit.json` |
+| `bin/ui-check` | Builds the app as a deploy would, serves that build, and walks its features in WebKit and Chromium like a user; times its speed and weight (`--dev` walks the dev server instead) | `tools/process/uicheck/scenarios.mjs`, `audit.json` | `.ui-check/results.json` |
+| `bin/goal-health` | Scores each goal and feature; builds the dashboard | `docs/`, `audits/FINDINGS.md`, the three results above | `.goal-health/index.html` |
+| `bin/release-check` | Says how far the current release is: its decisions, its tasks, the findings it must close, the last results | `docs/TASKS.md`, `audits/FINDINGS.md`, the results above | |
+| `bin/shot` | Opens an address of the app in WebKit and Chromium, light and dark, and saves the four pictures | | `.ui-check/shots/` |
+| `bin/nightly` | The night: inbox, night queue, full checks, fixes, docs review, report, tag | `docs/NIGHT_QUEUE.md`, `docs/FEEDBACK_INBOX.md` | `docs/NIGHTLY_LOG.md`, `reports/` |
+| `bin/deploy` | Checks everything, then fast-forwards `main` and pushes; GitHub Actions publishes `main` | | |
+| `bin/run` | The dev server, or the production build served locally | | |
+
+`tools/process/lib.mjs` defines the docs' table formats in one place: the audit, the health score and the
+unit test of the map (`tests/process.test.ts`) all read the docs through it. The result folders
+(`.audit/`, `.ui-check/`, `.goal-health/`, `.nightly/`, `reports/`) are rebuilt by the tools and not kept in
+git.
+
+**A ui-check scenario** is a few lines in `scenarios.mjs`: its name, what a user does and sees in plain
+words, the finding it is known to fail on (if any), and the walk itself. The sweep scenarios open every chord
+of every swept key at the three levels once and then read that one pass: all 24 keys with `--full`, the
+sample in `audit.json` otherwise.
+
+## 6. Branches and deploy
+
+Work happens on the working branch (`key-story` today). `main` is what is published:
+`.github/workflows/deploy.yml` runs the golden check, the tests and the build on every push to `main`, and
+publishes `dist/` to GitHub Pages. `bin/deploy` is the only way `main` moves.
+
+## 7. Decisions
+
+Each decision: what was decided, why, and what would reopen it.
+
+### D1. A pure browser app, with no backend server (2026-12-13, feedback F5)
+
+**Decided:** the app stays one static page. Everything is computed in the browser, nothing is fetched at run
+time, and no server stands behind it. GitHub Pages hosts it as it is.
+
+**Why:**
+- **It is what the goals ask for.** Every answer is computed on the spot with no network round trip (G10:
+  the slowest action takes about 50 ms today). It works offline once loaded, which a teacher in a classroom
+  with poor Wi-Fi needs (G2). Nothing a user does leaves their device.
+- **Nothing the app does needs a server.** The whole model is arithmetic on twelve pitch classes and a small
+  lattice; the slowest whole action measured, typing a chord (which reads it, ranks its moves, finds its
+  guitar voicings and draws the panel), takes about 50 ms.
+- **Nothing to run.** No hosting cost, no uptime to watch, no accounts or personal data to protect, no attack
+  surface. GitHub Pages serves static files only, so a backend would mean a second host, whatever else is
+  chosen.
+- **What comes next does not need one either:** sound (the browser's own audio engine, synthesized, or
+  samples loaded on demand), building and keeping a progression (kept in the browser, shared as a link,
+  exported as a file), a link that carries the whole state for a teacher, installing the app for offline use.
+
+**What a backend would add, and what it would cost:**
+
+| A backend would allow | It would cost |
+|---|---|
+| Accounts, and a user's progressions on every device they own | Sign-in, stored personal data and the duties that come with it |
+| A shared library: a teacher's lessons for their students | Hosting, uptime, backups, moderation |
+| A live classroom: the teacher's screen followed by the students' | A second host beside GitHub Pages, and a network round trip where it is used |
+| An AI tutor (its key must stay on a server) | A bill per use, and a path for a user's words to leave their device |
+| Knowing how the app is used | Tracking, and telling users about it |
+
+**What would reopen it:** a goal that needs one of the rows above. Then the backend is added for that feature
+alone, as a small service beside the static page, and the app must still work in full without it.
+
+**What keeps the door open at no cost today:** state stays serializable (a key, a view, a chord, a level and,
+later, a progression can be written as an address or a file), and the theory stays in pure modules with no
+DOM, which a server could run unchanged.
+
+**Held by:** requirement PLAT-5, the audit's `offline` check and ui-check's count of requests to other sites.
+
+### D2. Speed and weight are budgeted and measured on the production build (2026-12-13, feedback F6)
+
+**Decided:** the limits are numbers in `audit.json` (`budgets`), measured by ui-check on the same build a
+deploy publishes, in both browsers, and again on a processor four times slower. Measured that day: first view
+in under 0.2 s (0.25 s slowed), the slowest action 51 ms (117 ms slowed), nothing running at idle, 131 KB
+shipped compressed, about 5 MB of memory and 1,730 page elements, both steady over three walks of all keys.
+
+**Why budgets and not "as fast as possible":** a budget can fail a build. Each new feature (sound, a larger
+knowledge base, a progression editor) has to fit, or load on demand.
+

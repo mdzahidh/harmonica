@@ -1,0 +1,203 @@
+# Tonnetz: features (the map)
+
+How each capability is made of features, and which requirements specify each feature:
+
+**goal → capability → feature → requirement → test**
+
+- **Goals** and the capabilities that serve them are in [GOALS.md](GOALS.md).
+- **Requirements**, with their goals, priority, status and tests, are in [REQUIREMENTS.md](REQUIREMENTS.md).
+- **This file** says which features each capability has and which requirements belong to each feature. A
+  feature's status and tests come from its requirements, so they are not repeated here.
+
+`bin/goal-health --features` prints this map with each feature's score and test results per browser. It reads
+these tables, so keep the format exactly.
+
+**Rules:**
+- Every requirement belongs to at least one feature. A requirement can belong to more than one.
+- Every feature has at least one requirement. A feature with none is not specified: it gets requirements or
+  is removed.
+- Feature names are unique across the file: short, lower case, with hyphens.
+- The headings are the capabilities in REQUIREMENTS.md, by the same code.
+- "Where" names the code that carries the feature today ([ARCH.md](ARCH.md)).
+
+---
+
+### THEORY — What the app says about harmony holds
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| numerals | Every chord's numeral in the home key (`transitions.ts`, `chordPanel.ts`) | THEORY-1 |
+| function-and-role | A chord's function and its one-line job in the key (`theory.ts`, `chordPanel.ts`) | THEORY-2 |
+| resolutions | "Where it goes": cadences and resolutions, the commonest first (`resolutions.ts`) | THEORY-3 |
+| voice-moves | The line under each move: which notes stay, which move and how far (`transitions.ts`, `lineDiagram.ts`) | THEORY-4 |
+| chord-types | The chord types on a root: notes, intervals, a one-line description (`notes.ts`) | THEORY-5 |
+| one-step-moves | Parallel, relative and leading-tone moves, and the chromatic moves (`theory.ts`, `resolutions.ts`) | THEORY-6 |
+| keys-with-chord | "Keys with this chord", relative and parallel keys (`theory.ts`) | THEORY-7 |
+| chord-scale | A chord's scale in the key, its tensions, avoid notes and upper triads (`chordScale.ts`) | THEORY-8 |
+| note-facts | What a note is in the home key (`notes.ts`) | THEORY-9 |
+
+### SPELL — One spelling rule
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| spelling | Notes and chords spelled by letter and interval, and shown as typed or clicked (`theory.ts`, `chordText.ts`) | SPELL-1 |
+| players-spelling | Chord names as players write them, one name per chord (`transitions.ts`, `halfSteps.ts`) | SPELL-2 |
+
+### MODEL — The app's own model, locked and labeled
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| locked-map | The map's geometry, numbers and labels (`src/core/`, SPEC.md, `golden/`) | MODEL-1, MODEL-2 |
+| physics-port | The key-story physics (`src/core/physics.ts`) | MODEL-3 |
+| read-only-sources | `reference/` and `golden/`, bundled at build time and never edited | MODEL-4 |
+| own-model-labels | TD, TD₁₂, the bands and coined names said to be the app's own | MODEL-5 |
+
+### SAY — It says less rather than something wrong
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| unnamed-chords | Notes that spell no named chord: shown, and nothing claimed (`chordText.ts`, `chordPanel.ts`) | SAY-1 |
+| unreadable-input | Text that is not a chord: refused with the reason (`chordText.ts`) | SAY-2 |
+| statements-in-scope | Each line shown only for the chords it is true of (`chordPanel.ts`, `transitions.ts`) | SAY-3 |
+| convention-said | Conventions and competing explanations marked as such | SAY-4 |
+| clean-sources | No book, private notes or developer path in the app's text; quoted notes checked first | SAY-5 |
+
+### LVL — Three levels
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| level-switch | The Beginner / Intermediate / Advanced switch in the header (`main.ts`) | LVL-1, LVL-2, LVL-5 |
+| beginner-words | Beginner in plain words everywhere | LVL-3 |
+| advanced-terse | Advanced as the professional's compact view | LVL-4 |
+
+### DO — Learning by doing
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| click-to-ask | Click a chord or a note and read the answer in the home key (`mapView.ts`, `chordPanel.ts`, `notePanel.ts`) | DO-1 |
+| move-preview | A move drawn on the map and the neck (`panel.ts`, `lineDiagram.ts`, `neckDock.ts`) | DO-2 |
+| chord-box | The box that reads a typed chord symbol or note list (`chordText.ts`) | DO-3 |
+| first-step | What a first-time visitor sees to do | DO-4 |
+| sound | Hearing a chord, a move, a progression | DO-5 |
+| progression | A row of chords to build, hear and keep | DO-6 |
+| share-link | An address that opens exactly this state | DO-7 |
+
+### NECK — The neck and its boxes
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| neck-dock | The fretboard under the map: the scale, its modes, the chord (`neckDock.ts`, `neck.ts`) | NECK-1, NECK-3 |
+| box-shapes | The five boxes, each naming the shape of the chord in it (`voicings.ts`) | NECK-2 |
+
+### VOIC — Voicings a hand can play
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| chord-shapes | A chord's shapes in each box, the standard one first (`voicings.ts`, `chordShapes.ts`) | VOIC-1, VOIC-2 |
+| fingerings | Which finger goes where (`voicings.ts`) | VOIC-3 |
+| close-triads | A chord's triads on every string set (`voicings.ts`, `neckDock.ts`) | VOIC-4 |
+
+### BLUES — The blues
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| twelve-bar | The Blues view: 12 bars, three dominant 7ths, any root (`bluesPanel.ts`) | BLUES-1, BLUES-5 |
+| blues-notes | A note or chord clicked in the Blues view, counted from the root (`bluesContext.ts`) | BLUES-2 |
+| blues-licks | Bends, curls and slides over each chord (`theory.ts`) | BLUES-3 |
+| guide-tones | The guide tones' moves between the three chords (`bluesMoves.ts`) | BLUES-4 |
+
+### INFO — Quick answers where you are
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| info-popup | The ⓘ beside a term: answer, fact, "More" (`info.ts`) | INFO-1, INFO-2, INFO-3 |
+| help-cards | The help mark on the map and on the neck: articles and a tip (`guide.ts`) | INFO-4 |
+| tooltips | What a hover says before a click | INFO-5 |
+
+### KB — The knowledge base
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| kb-drawer | The knowledge base: a drawer over the app with search and groups (`kb.ts`, `kbData.ts`) | KB-1, KB-5 |
+| kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
+| learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
+
+### PANEL — The chord look-up
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| chord-panel | The panel for any chord: what it is, its job, where it goes, what leads here, smoothest moves, stands in for, color it, keys (`chordPanel.ts`) | PANEL-1, PANEL-2, PANEL-3 |
+| key-story-data | The moves' lines from the bundled key-story data (`transitions.ts`, `keyStory.ts`) | PANEL-4 |
+
+### NOTE — The note look-up
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| note-panel | The panel for a clicked note (`notePanel.ts`, `notes.ts`) | NOTE-1 |
+
+### MAP — The map and the circle
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| key-map | The key's map, shared with its relative minor (`mapView.ts`, `homeMap.ts`) | MAP-1, MAP-2 |
+| circle-of-fifths | The map folded into the circle of fifths (`rings.ts`) | MAP-2 |
+| zoom-pan | Zoom, pan and Back (`panzoom.ts`) | MAP-3 |
+| layers-legend | Layers to show or hide, and the legend of what is shown (`main.ts`) | MAP-4 |
+
+### LAYOUT — Layout and readability
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| desktop-layout | Map, panel and neck on one desktop screen, each readable (`main.ts`, `style.css`) | LAYOUT-1, LAYOUT-4 |
+| phone-layout | The same on a phone | LAYOUT-2 |
+| tablet-layout | The same on a tablet | LAYOUT-3 |
+| neck-readability | Chord, notes, strings, box, intervals and fingers readable together on the neck | LAYOUT-5 |
+
+### ART — The look
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| visual-language | One set of colors, type and spacing (`style.css`, `svg.ts`) | ART-1 |
+| design-review | The look reviewed from screenshots at each milestone | ART-2 |
+
+### DEEP — Depth in layers
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| layered-articles | Articles that go from the music down to the maths, a layer at a time | DEEP-1, DEEP-4 |
+| tuning-and-harmonics | Ratios, cents, harmonics and commas, in the articles and the Key basics (`keyBasics.ts`, `physics.ts`) | DEEP-2 |
+| people-and-history | Who found or played what, told truly | DEEP-3 |
+
+### UXC — Consistent
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| one-name | One name per concept | UXC-1 |
+| one-color | One color per meaning | UXC-2 |
+| one-control | One look and behavior per kind of control | UXC-3 |
+
+### FAM — Familiar
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| small-controls | Visible, hittable controls with the right cursor | FAM-1 |
+| keyboard | Tab, focus and Esc | FAM-2 |
+
+### PLAT — Every browser
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| browsers | Safari's and Chrome's engines, then Safari itself and a phone | PLAT-1, PLAT-2 |
+| us-spelling | American spelling in the app's text | PLAT-3 |
+| static-app | One static page, no server, nothing sent anywhere | PLAT-5 |
+| process-map | This map, kept sound by a test and an audit check | PLAT-4 |
+
+### PERF — Speed and weight
+
+| Feature | What you can use | Requirements |
+|---|---|---|
+| quick-start | The first view, drawn at once | PERF-1, PERF-6 |
+| instant-answers | Every action answered within a tenth of a second | PERF-2 |
+| quiet-idle | No work while the user is not acting | PERF-3 |
+| smooth-map | Smooth dragging and zooming | PERF-4 |
+| steady-memory | No growth with use | PERF-5 |

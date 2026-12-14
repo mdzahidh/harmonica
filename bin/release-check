@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# How far the reviewer release is (docs/TASKS.md): bin/release-check [--json]. Exit 1 until every line is met.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+node tools/process/release.mjs "$@"
