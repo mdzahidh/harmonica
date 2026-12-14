@@ -5,6 +5,30 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · RR3, True on the neck (batch, overnight, Claude Opus 5.5)
+
+**Done, one commit each, each with tests that fail on the old code and a ui-check scenario:**
+
+| Task | Commit | What a player now sees on the neck |
+|---|---|---|
+| RR3.1 G4 (High) | e275b47 | The standard open grips are offered and lead at the nut: A7 x02020, Gmaj7 320002, D6 xx0202, Em6 022020, E7sus4 020200, Bm7 x20202, D°7 xx0101, D/F♯ 200232. An open string may ring between fretted notes; never under a barre. In place of the old blanket rule: the fingers may not cross (x10331), nor arch over an open string and a higher note between two notes on the index's fret (F 10321x). |
+| RR3.2 G5 (High) | a71df05 | No barre with notes two frets past it on both sides: Cmaj7 875557 and A♭maj7 431113 are gone; C major's box at frets 4–8 gives xxx557. Swept over 21 chord types × 12 roots in every box. |
+| RR3.3 G6, G12 (High) | 540c6ba | A shape is named from the strings its roots lie on (CAGED: E 6 4 1, D 4 2, C 5 2, A 5 3, G 6 3 1): xx3211, xx5433 and xx7555 are the E shape. Each box label names the shape drawn in it; a pick no longer leaks to the next chord or to All boxes. |
+| RR3.4 G7, G14 (High) | ccede98 | In the Blues view the chord's own scale is its Mixolydian (A7: A Mixolydian), named beside the pentatonics and the blues scale, never one read from A minor. The major pentatonic has its own five boxes, two notes on every string. |
+| RR3.5 G8, G9, G10, G13 | c8914e1 | Voicing rules: an added note is not the note above the bass, a tension sits above the 3rd and 7th (Cadd9 x32030, C9 x3233x). A list of taught grips leads where it fits (B7 x21202 at the nut, E6 022120, A6 x02222, ø7 x2323x); any other shape is offered as one that fits, not as "the" shape. A barre counts as one finger: A6 one finger, Dm7 2 1 1, Bø7 1 2 1 1; Dsus4 1 3 4 as taught. |
+| RR3.6 G11, G15, G16 | 6937c63 | Decisions 8, 9, 10: B♭ and B♭maj7 in C are B♭ Lydian, B♭7 Lydian dominant; D♭7 in C is named a tritone substitute (Lydian dominant), not "borrowed". Shells (3x343x, 3x443x, 3x333x, 7x776x) from Intermediate. Triads open on strings 3–1. At Beginner the neck's caption reads "The C major scale". |
+| RR3.7 B11 | 3cd9b1a | Blues view: "home: A, drawn on A minor's map"; "bend up 2 frets"; no "7th harmonic" tag at Beginner; the ♭7 line's legend matches the line; a move's two chords clear from under the neck when a note is picked. |
+
+**Decisions taken on your behalf (theory, by derivation; please check):**
+- *What makes a fingering unplayable.* The old rule (no open string between two notes on the index's fret) refused A7 x02020. I replaced it with three narrower ones, each from a grip players use and one they don't: fingers may not cross (a finger two frets behind two higher fingers on lower strings: x10331, Gm7 310031); no open string *and* a higher note between two notes on the index's fret (F 10321x, Fmaj7 102210); four fingers on one fret only with no open string between (Gm7 shell 3x333x yes, F9 101011 no). Swept over every diatonic chord in every box: only the intended grips changed.
+- *The tritone substitute's scale.* RR3.6 asked only that D♭7 in C not be called "borrowed". I applied the standard jazz rule to every dominant 7th a half step above a root of the key and off the key (D♭7, E♭7, G♭7, A♭7 in C; B♭7 in A minor): Lydian dominant, "the scale players use over a tritone substitute (for G7, resolving a half step down to C)".
+- *G16's other items* (scale names for 7♭9 and 7♯5, avoid marks on V in minor, the 13 over ii, upper-triad charts over the bare root, box naming wording) were not in RR3.6's outcome; rather than close them unseen I re-filed them as **G18 (Low)**, after the review.
+- *Where the standard list leaves a box empty of standard grips* (e.g. G♯m at the nut, 42110x), the computed shape is still offered, with no claim that it is the standard one (RR3.5's "say less").
+
+**Noted, not changed:** Fmaj7 in a box at the nut now leads with xx3210 (open grip) where RR3.1's sweep had briefly shown 102210; before RR3 it was 132211.
+
+**End of RR3:** `bin/test` 395 unit tests, golden 38832/38832, story 657/657. `bin/ui-check --full`: 34 passed, 6 known, 0 failed in WebKit and in Chromium (seven new scenarios: neck-open-grips, neck-held, neck-box-names, blues-scales, neck-grips, neck-choices, blues-words). Audit: 5 High, all for RR4 (KB-harmonic7, KB-bluesScale) and RR5 (U1–U3). RR3: 7 of 7 tasks done.
+
 ## 2026-12-14 · RR2's six Medium tasks from the fresh read (batch, overnight, Claude Opus 5.5)
 
 **Done, one commit each, each with a test that fails on the old code:**
