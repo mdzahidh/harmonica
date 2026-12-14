@@ -298,7 +298,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §5.
 
 ### RR2.8 · K29, K30, M4, M5 · One spelling rule everywhere
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR2.8
 - **The rule:** a chord of the key takes its letters from the key's scale. A chord from outside is spelled
   from what it does: a secondary dominant from its target (V of vi in C is E, with G♯), a borrowed chord from
   its degree (♭VI), a tritone substitute a half step above its target. Where that root would be a double

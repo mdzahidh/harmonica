@@ -241,6 +241,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   const noteEls: { g: SVGElement; a: number; b: number; used: boolean }[] = [];
   // 5. notes: white circle (or colored), name (degree) per name, VL | TD from the home root
+  const home = m.notes.find(n => n.root);
   for (const n of m.notes) {
     const [x, y] = P([n.a, n.b]), on = n.used, g = S('g', { 'pointer-events': 'none', 'data-n': id([n.a, n.b]) });
     // a click on a note selects it (the Key view): the circle takes the click, its text does not
@@ -248,11 +249,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       g.setAttribute('class', n.used ? 'note' : 'note rep');   // rep: a faded repeat
       const hit = S('circle', { cx: x, cy: y, r: NR, fill: 'transparent', 'pointer-events': 'all' });
       // Advanced: the point's pure pitch, 3ᵃ·5ᵇ above C, against its fret (12-TET): the comma made audible
-      if (advanced) {
-        const c = ((1200 * (n.a * Math.log2(3) + n.b * Math.log2(5))) % 1200 + 1200) % 1200, f = fret([n.a, n.b]) * 100;
+      // measured from the key's tonic, as the note panel measures it (finding M5: it was measured from C in every key)
+      if (advanced && home) {
+        const da = n.a - home.a, db = n.b - home.b, hn = home.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+        const c = ((1200 * (da * Math.log2(3) + db * Math.log2(5))) % 1200 + 1200) % 1200, f = fret([da, db]) * 100;
         const dev = ((c - f + 1800) % 1200) - 600, nm = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
         const pw = (k: number, b: string) => (k === 0 ? '' : `${b}${k === 1 ? '' : String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d])}`);
-        hit.append(S('title', {}, `${nm}: pure ratio ${[pw(n.a, '3'), pw(n.b, '5')].filter(Boolean).join('·') || '1'} above C, ${c.toFixed(1)}¢; its fret is ${f}¢, ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ away`));
+        hit.append(S('title', {}, `${nm}: pure ratio ${[pw(da, '3'), pw(db, '5')].filter(Boolean).join('·') || '1'} above ${hn}, ${c.toFixed(1)}¢; its fret is ${f}¢, ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ away`));
       }
       hit.addEventListener('click', e => {
         e.stopPropagation();
@@ -285,13 +288,14 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // Beginner: one name, the fret's; a repeat, none (the order is the one the note panel takes its title from)
     const lines = beginner ? (n.used ? [ordered(n.names)[0]] : []) : ordered(n.names);
     lines.forEach((ln, i) => {
-      const lattice = dbl && i === 1 && !beginner, txt = drawn(n.used ? ln : ln.replace(/ \(.*\)$/, ''));
+      // a second name is the other spelling of the same fret: it carries no degree (finding M4)
+      const lattice = dbl && i === 1 && !beginner, txt = drawn(n.used && i === 0 ? ln : ln.replace(/ \(.*\)$/, ''));
       g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
         fill: lattice ? mute : ink, 'text-anchor': 'middle' }, txt));
     });
     if (dbl) {
       const plain = n.names[1].replace(/ \(.*\)$/, ''), spelled = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
-      g.querySelector('circle')?.append(S('title', {}, `${plain} on the guitar. On the lattice this point is ${spelled}: in pure tuning a comma away from ${plain}, which the lattice reaches by other steps of 5ths and 3rds`));
+      g.querySelector('circle')?.append(S('title', {}, `${plain} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${plain}`));
     }
     if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }

@@ -59,6 +59,15 @@ describe('dominant seventh and tritone substitute', () => {
     expect(d.resolves).toEqual([['G♯', 'A', 1], ['D', 'C', -2]]);
     expect(d.sub).toBe('B♭7');
   });
+  it('K30: a substitute whose letter takes a double flat or an F♭ root is named as players write it', () => {
+    // a half step above E♭ by letter is F♭, above A♭ it is B𝄫: players write E7 and A7, spelled from that root
+    const Eb = triadAt('up', -3, 0), Ab = triadAt('up', -4, 0);
+    expect(Eb.names[0]).toBe('E♭');
+    expect([dominantOf(Eb).sub, dominantOf(Eb).subNotes]).toEqual(['E7', ['E', 'G♯', 'B', 'D']]);
+    expect([dominantOf(Ab).sub, dominantOf(Ab).subNotes]).toEqual(['A7', ['A', 'C♯', 'E', 'G']]);
+    // the half step above holds: 1 fret above the target's root
+    for (const t of [Eb, Ab]) expect((pcOf(dominantOf(t).subNotes[0]) - pcOf(t.names[0]) + 12) % 12).toBe(1);
+  });
 });
 
 describe('keys that contain a triad', () => {

@@ -106,7 +106,9 @@ export interface Dominant {
 /** V7 of a triad (root R): R+P5 with its M3 (the leading tone) and m7 (4̂); the tritone 7̂–4̂ resolves by step */
 export function dominantOf(t: Triad): Dominant {
   const R = t.names[0], V = spellUp(R, 4, 7), lt = spellUp(R, 6, 11), four = spellUp(R, 3, 5);
-  const sub = spellUp(R, 1, 1), two = spellUp(R, 1, 2), third = t.names[1], minor = !!t.kind;
+  // the substitute: a half step above the target, by letter (D♭7 → C), named as players write it where that
+  // letter takes a double flat or an F♭ / C♭ root (E7 → E♭, not F♭7; A7 → A♭, not B𝄫7): its notes from that root
+  const s0 = spellUp(R, 1, 1), sub = plainName(s0), two = spellUp(R, 1, 2), third = t.names[1], minor = !!t.kind;
   return {
     v7: V + '7', notes: [V, lt, two, four], tritone: [lt, four],
     resolves: [[lt, R, 1], [four, third, minor ? -2 : -1]],
@@ -116,7 +118,7 @@ export function dominantOf(t: Triad): Dominant {
       { role: '5th', from: two, to: third, frets: minor ? 1 : 2, job: 'onto the 3rd, from below' },
       { role: '7th', from: four, to: third, frets: minor ? -2 : -1, job: 'onto the 3rd, from above' },
     ],
-    sub: sub + '7', subNotes: [sub, four, spellUp(R, 5, 8), spellUp(R, 0, 11)],
+    sub: sub + '7', subNotes: sub === s0 ? [sub, four, spellUp(R, 5, 8), spellUp(R, 0, 11)] : [sub, spellUp(sub, 2, 4), spellUp(sub, 4, 7), spellUp(sub, 6, 10)],
   };
 }
 

@@ -3,7 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { readChord, type TypedChord } from '../src/view/chordText';
 import { LEVELS, jobIn, readIn, saysLess, type ChordCtx } from '../src/view/chordRead';
-import { pcOf, spellUp } from '../src/view/theory';
+import { pcOf, plainName, spellUp } from '../src/view/theory';
+import { inKey } from '../src/view/transitions';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
 const ctx = (tonic: string, kind: '' | 'm'): ChordCtx => ({ key: { tonic, kind }, keyName: `${tonic} ${kind ? 'minor' : 'major'}`, homeName: tonic + kind, triad: null, row: null });
@@ -213,5 +214,44 @@ describe('K37, K34: a minor key’s dominants, treated one way (decision 4), in 
       expect(i, `${t} minor: i`).toContain(up(t, 5, 8));
       expect(VI, `${t} minor: VI`).toContain(t + 'm');
     }
+  });
+});
+
+describe('SPELL-2: one spelling rule in every section (K29, K30)', () => {
+  // all 24 keys; the key's triads and 7ths, then chords from outside it, typed as players write them
+  const TONICS: [string, '' | 'm'][] = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'].map(t => [t, ''] as [string, '']).concat(
+    ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'].map(t => [t, 'm'] as [string, 'm']));
+  const MAJ: [number, number, string][] = [[0, 0, ''], [1, 2, 'm'], [2, 4, 'm'], [3, 5, ''], [4, 7, '7'], [5, 9, 'm'], [6, 11, 'ø7'], [5, 8, ''], [6, 10, ''], [1, 1, ''], [2, 4, '7'], [5, 9, '7']];
+  const MIN: [number, number, string][] = [[0, 0, 'm'], [1, 2, 'ø7'], [2, 3, ''], [3, 5, 'm'], [4, 7, '7'], [5, 8, ''], [6, 10, ''], [1, 1, ''], [0, 0, '']];
+  const rows = (r: ReturnType<typeof readIn>) => Object.entries({ goes: r.goes, leads: r.leads, smooth: r.smooth, steps: r.steps, rare: r.rare, chroma: r.chroma, subs: r.subs });
+
+  it('no section lists one chord twice, and no row names a root players do not write', () => {
+    const dup: string[] = [], odd: string[] = [];
+    for (const [t, k] of TONICS) {
+      const key = ctx(t, k);
+      for (const [st, fr, sym] of k ? MIN : MAJ) {
+        const root = spellUp(t, st, fr), c = read((inKey(key.key, [root]) ? root : plainName(root)) + sym);
+        for (const lv of LEVELS) for (const [sec, l] of rows(readIn(c, key, lv))) {
+          const seen = new Set<string>();
+          for (const m of l) {
+            const id = `${pcOf(m.other.root)}|${m.other.name.slice(m.other.root.length)}`;
+            if (seen.has(id)) dup.push(`${c.name} in ${key.keyName} (${lv}), ${sec}: ${m.other.name}`); seen.add(id);
+            const r = m.other.root;
+            if (plainName(r) !== r && !inKey(key.key, [r])) odd.push(`${c.name} in ${key.keyName} (${lv}), ${sec}: ${m.other.name}`);
+            for (const v of m.moves) expect(m.other.notes, `${m.other.name}`).toContain(m.dir === 'out' ? v.to : v.from);
+          }
+        }
+      }
+    }
+    expect(dup.slice(0, 5)).toEqual([]);
+    expect(odd.slice(0, 5)).toEqual([]);
+  });
+
+  it('the audit’s cases: the tritone substitute of E♭7 in A♭ major is A7, of B♭7 in E♭ major E7', () => {
+    const sub = (s: string, t: string) => readIn(read(s), ctx(t, ''), 'advanced').subs.find(m => m.term === 'Tritone substitute');
+    expect(sub('Eb7', 'A♭')?.other.name).toBe('A7');
+    expect(sub('Eb7', 'A♭')?.nums).toBe('♭II7');
+    expect(sub('Bb7', 'E♭')?.other.name).toBe('E7');
+    expect(sub('G7', 'C')?.other.name).toBe('D♭7');
   });
 });

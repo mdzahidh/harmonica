@@ -9,7 +9,7 @@ import { mod, type Row } from '../core/cd';
 import { readChord, type TypedChord } from './chordText';
 import { halfSteps } from './halfSteps';
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
-import { functionOf, pcOf, spellUp, triadName, type Triad } from './theory';
+import { functionOf, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
 import { chordNotes, numeralFor, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
@@ -247,12 +247,12 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   if (ctx.triad) for (const o of movesOut(key, ctx.triad)) {
     const tg = o.move.target, oc = chordOf(triadName(tg));
     if (!oc) continue;
-    shown.add(oc.name);
+    shown.add(`${pcOf(oc.root)}|${oc.name.slice(oc.root.length)}`);
     const ri = interpretation(o);
     smooth.push({ dir: 'out', other: otherOf(oc), badge: o.move.key, ...(mid ? { nums: `${o.from} → ${o.to}`, why: o.about } : {}),
       term: o.move.name, story: ri?.fwd, ...voiceMoves(c.notes, oc.notes) });
   }
-  const steps = halfSteps(c).filter(m => !shown.has(m.chord.name));
+  const steps = halfSteps(c).filter(m => !shown.has(`${pcOf(m.chord.root)}|${m.chord.name.slice(m.chord.root.length)}`));   // by pitch: A♭m is G♯m
   const step = (m: (typeof steps)[number]): MoveData => ({ dir: 'out', other: otherOf(m.chord), badge: m.dir > 0 ? '↑' : '↓',
     ...(mid ? { nums: `${m.from} → ${m.to}` } : {}), term: m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind,
     why: m.use?.about, held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }] });
@@ -291,5 +291,25 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  return { job, goes, leads, smooth, steps: common, rare, chroma, subs, colors };
+  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key)));
+  return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
+}
+
+/** One spelling rule (SPELL-2). A chord from outside the key is spelled from what it does (V of vi in C is E, with
+ *  G♯; ♭VI is A♭; a tritone substitute sits a letter above its target), but where that puts a double flat or sharp,
+ *  or an F♭, C♭, E♯ or B♯ the key does not have, on its root, the root takes the name players write (A7, not B𝄫7)
+ *  and its notes are spelled from that root. Its numeral keeps the spelling it was read by (♭II7). */
+export function asPlayed(m: MoveData, key: ChordCtx['key']): MoveData {
+  const r = m.other.root, p = plainName(r);
+  if (p === r || inKey(key, [r])) return m;
+  const oc = chordOf(p + m.other.name.slice(r.length));
+  if (!oc) return m;
+  const to = (n: string) => oc.notes.find(x => pcOf(x) === pcOf(n)) ?? n;
+  // (its notes are where a move out lands, and where a move in starts)
+  return { ...m, other: otherOf(oc), moves: m.moves.map(v => m.dir === 'out' ? { ...v, to: to(v.to) } : { ...v, from: to(v.from) }) };
+}
+/** a chord listed once in a section: rows matched by pitch (its root's and the rest of its symbol), the first kept */
+function byPitch(l: MoveData[]) {
+  const seen = new Set<string>();
+  return l.filter(m => { const k = `${pcOf(m.other.root)}|${m.other.name.slice(m.other.root.length)}`; return !seen.has(k) && !!seen.add(k); });
 }

@@ -32,14 +32,10 @@ caught it.
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
 | K16 | Medium | ii° → V shows F → G♯, an augmented 2nd, as the voice move | THEORY-4 | a; b §2 | open (decision 1 agreed 2026-12-13: TASKS.md) |
-| K29 | Medium | "Smoothest moves" lists the parallel move twice, under two spellings (A♭m and G♯m) | SPELL-2 | b §4 | open |
-| K30 | Medium | Tritone substitutes are spelled with double flats and F♭ or C♭ roots in the Key view (B𝄫7, E𝄫7) | SPELL-2 | b §4 | open |
 | K32 | Medium | Borrowed ♭VI and ♭II have no "Where it goes" below Advanced | THEORY-3 | b §4 | open |
 | K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | open (decision 3 agreed 2026-12-13: TASKS.md) |
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
-| M4 | Medium | A second name on the map carries a degree no analysis uses | THEORY-1 | b §5 | open |
-| M5 | Medium | The Advanced hover measures every note from C, whatever the key | SPELL-2 | b §5 | open |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | open |
 | N5 | Medium | Tuning detail in the note panel is at the wrong level and tied to the wrong point | LVL-3, DEEP-2 | b §6 | open |
 | G8 | Medium | The voicing score puts tensions next to the bass (Cadd9 as x30010) | VOIC-2 | b §7 | open |
@@ -81,6 +77,10 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K29 | Medium | "Smoothest moves" lists the parallel move twice, under two spellings (A♭m and G♯m) | SPELL-2 | b §4 | fixed 2026-12-13 RR2.8 |
+| K30 | Medium | Tritone substitutes are spelled with double flats and F♭ or C♭ roots in the Key view (B𝄫7, E𝄫7) | SPELL-2 | b §4 | fixed 2026-12-13 RR2.8 |
+| M4 | Medium | A second name on the map carries a degree no analysis uses | THEORY-1 | b §5 | fixed 2026-12-13 RR2.8 |
+| M5 | Medium | The Advanced hover measures every note from C, whatever the key | SPELL-2 | b §5 | fixed 2026-12-13 RR2.8 |
 | M2 | High | On the circle of fifths one major chord per key cannot be picked by its name: clicking "G (V)" in C selects Em | MAP-2 | b §5 | fixed 2026-12-13 RR2.7 |
 | N3 | High | The note panel is titled by the lattice spelling, not by the name clicked: C♯ opens as D♭, G can open as F𝄪 | SPELL-1 | b §6 | fixed 2026-12-13 RR2.6 |
 | N4 | Medium | The note panel's heading degree and its description can disagree ("degree ♯2̂" above "♭3: the blue note") | THEORY-9 | b §6 | fixed 2026-12-13 RR2.6 |

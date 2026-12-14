@@ -24,6 +24,10 @@ const LETTERS = 'CDEFGAB', PC = [0, 2, 4, 5, 7, 9, 11], ACC = { '♯': 1, '♭':
 export const pcOf = n => ((PC[LETTERS.indexOf(n[0])] + [...n.slice(1)].reduce((s, c) => s + (ACC[c] ?? 0), 0)) % 12 + 12) % 12;
 const up = (n, steps, semis) => { const li = (LETTERS.indexOf(n[0]) + steps) % 7, acc = ((pcOf(n) + semis - PC[li] + 6) % 12 + 12) % 12 - 6;
   return LETTERS[li] + ({ 2: '𝄪', '-2': '𝄫' }[acc] ?? (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc))); };
+const NAT = { 0: 'C', 2: 'D', 4: 'E', 5: 'F', 7: 'G', 9: 'A', 11: 'B' };
+/** a root as players write it: no double sharp or flat, no E♯ B♯ F♭ C♭ */
+const played = n => !/[𝄪𝄫]/.test(n) && !['E♯', 'B♯', 'F♭', 'C♭'].includes(n) ? n
+  : NAT[pcOf(n)] ?? (/[♯𝄪]/.test(n) ? NAT[(pcOf(n) + 11) % 12] + '♯' : NAT[(pcOf(n) + 1) % 12] + '♭');
 /** a chord name → [root name, the rest of the symbol] */
 export const rootOf = name => { const m = name.match(/^([A-G][♯♭𝄪𝄫]*)(.*)$/); return m ? [m[1], m[2]] : null; };
 // [letter steps, half steps, symbol] from the tonic: the key's chords and 7ths, then the usual chords from outside
@@ -45,7 +49,8 @@ export async function sweep(t) {
     for (const lv of LEVELS) {
       await pg.click(`button[data-level=${lv}]`);
       for (const [i, [steps, semis, sym]] of (key.k === 'm' ? MIN : MAJ).entries()) {
-        const chord = up(tonic, steps, semis) + sym; await pg.fill('#chord-in', ''); await pg.fill('#chord-in', chord); await pg.waitForTimeout(15);
+        // the key's own chords spelled from its scale (F𝄪° in G♯ minor); one from outside as players write it (A, not B𝄫)
+        const own = i < (key.k === 'm' ? 16 : 14), chord = (own ? up(tonic, steps, semis) : played(up(tonic, steps, semis))) + sym; await pg.fill('#chord-in', ''); await pg.fill('#chord-in', chord); await pg.waitForTimeout(15);
         out.push({ key: key.label, lv, chord, tonic: i === 0, ...await pg.evaluate(() => { const p = document.querySelector('aside.panel');
           return { text: p.innerText, err: document.querySelector('.cerr')?.textContent || '', rows: [...p.querySelectorAll('section')].flatMap(s => {
             const sec = s.querySelector('h3')?.textContent.trim() || ''; return [...s.querySelectorAll('.mrow, .mchip')].map(r => ({ sec, name: (r.querySelector('.mhead b') || r).textContent.trim() })); }) }; }) });
@@ -161,9 +166,13 @@ export const SCENARIOS = [
           if (seen[k] && seen[k] !== r.name) bad.push(`${where(p)}: ${seen[k]} and ${r.name} under "${r.sec}"`); seen[k] ??= r.name; } }
       check(!bad.length, some(bad)); } },
 
-  { name: 'sweep-spelling', finding: 'K30', does: 'No panel names a chord on a double-flat root (B𝄫7, E𝄫7): players write A7 and D7.',
+  { name: 'sweep-spelling', finding: 'K30', does: 'No panel names a chord on a root players do not write: a double flat or sharp (B𝄫7, E𝄫7), or an F♭, C♭, E♯ or B♯ the key does not have (F♭7 in E♭). Players write A7, D7, E7.',
     async run(t) { const bad = [];
-      for (const p of await t.sweep()) for (const r of p.rows) if (/^[A-G]𝄫/.test(r.name)) bad.push(`${where(p)}: ${r.name}`);
+      const scale = p => { const minor = p.key.endsWith('m'), tonic = minor ? p.key.slice(0, -1) : p.key;
+        const s = (minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, i) => up(tonic, i, f));
+        return minor ? [...s, up(tonic, 6, 11)] : s; };
+      for (const p of await t.sweep()) { const own = scale(p);
+        for (const r of p.rows) { const c = rootOf(r.name); if (c && played(c[0]) !== c[0] && !own.includes(c[0])) bad.push(`${where(p)}: ${r.name}`); } }
       check(!bad.length, some([...new Set(bad)])); } },
 
   { name: 'sweep-beginner-words', finding: 'K35', does: 'A Beginner panel uses none of the listed theory terms (audit.json, beginner_jargon).',
@@ -253,6 +262,21 @@ export const SCENARIOS = [
         const ms = Math.round(await pg.evaluate(() => window.__p.drawn)), max = cpu > 1 ? b.first_view_slow_ms : b.first_view_ms;
         if (!(ms > 0 && ms <= max)) bad.push(`${ms}ms${cpu > 1 ? ` on a ${cpu}× slower processor` : ''} (budget ${max}ms)`); }
       check(!bad.length, 'the map is drawn after ' + bad.join(' and ')); } },
+
+  { name: 'map-note-names', finding: 'M4, M5', does: 'In every key: on the map a note\'s second name (C♯ under D♭) carries no degree, and at Advanced the hover over a note measures it from the key\'s tonic (E major: E is 1 above E, 0.0¢; G♯ is 5 above E, 386.3¢, −13.7¢ from its fret), and never says "a comma" of a gap that is not one.',
+    async run(t) { const bad = [];
+      for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {
+        const pg = await t.open(`/#${r}${k}`);
+        const names = await pg.$$eval('.mapwrap svg g.note', gs => gs.map(g => [...g.querySelectorAll('text[font-style]')].map(x => x.textContent)));
+        for (const l of names) if (l.slice(1).some(x => x.includes('('))) bad.push(`key ${r}${k}: "${l.join(' / ')}"`);
+        await pg.click('button[data-level=advanced]');
+        const tips = await pg.$$eval('.mapwrap svg g.note circle > title', e => e.map(x => x.textContent));
+        const tonic = await pg.evaluate(() => document.querySelector('.dock-bar')?.textContent.match(/· ([A-G][♯♭]?) (major|minor)/)?.[1] ?? '');
+        if (!tips.some(x => new RegExp(`^${tonic}: pure ratio 1 above ${tonic}, 0\\.0¢`).test(x))) bad.push(`key ${r}${k}: no hover reads ${tonic} as 1 above ${tonic}`);
+        if (tips.some(x => /above C,/.test(x)) && tonic !== 'C') bad.push(`key ${r}${k}: a hover measures from C`);
+        if (tips.some(x => /a comma/.test(x))) bad.push(`key ${r}${k}: a hover says "a comma"`);
+        if (r === 4 && !k && !tips.some(x => x.startsWith('G♯: pure ratio 5 above E, 386.3¢; its fret is 400¢, −13.7¢'))) bad.push('E major: G♯ is not read as 5/4 above E, −13.7¢'); }
+      check(!bad.length, some([...new Set(bad)], 4)); } },
 
   { name: 'circle-names', finding: 'M2', does: 'In every key, turn on the circle of fifths and click each chord name on it that is in view: the panel opens on that chord (in C, "G (V)" opens G, not Em).',
     async run(t) { const bad = []; let seen = 0;
