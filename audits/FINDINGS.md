@@ -32,7 +32,6 @@ caught it.
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
 | K16 | Medium | ii° → V shows F → G♯, an augmented 2nd, as the voice move | THEORY-4 | a; b §2 | open (decision 1 agreed 2026-12-13: TASKS.md) |
-| K32 | Medium | Borrowed ♭VI and ♭II have no "Where it goes" below Advanced | THEORY-3 | b §4 | open |
 | K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | open (decision 3 agreed 2026-12-13: TASKS.md) |
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
@@ -77,6 +76,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K32 | Medium | Borrowed ♭VI and ♭II have no "Where it goes" below Advanced | THEORY-3 | b §4 | fixed 2026-12-13 RR2.9 |
 | K29 | Medium | "Smoothest moves" lists the parallel move twice, under two spellings (A♭m and G♯m) | SPELL-2 | b §4 | fixed 2026-12-13 RR2.8 |
 | K30 | Medium | Tritone substitutes are spelled with double flats and F♭ or C♭ roots in the Key view (B𝄫7, E𝄫7) | SPELL-2 | b §4 | fixed 2026-12-13 RR2.8 |
 | M4 | Medium | A second name on the map carries a degree no analysis uses | THEORY-1 | b §5 | fixed 2026-12-13 RR2.8 |

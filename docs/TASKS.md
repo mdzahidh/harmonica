@@ -312,7 +312,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §4, §5.
 
 ### RR2.9 · K32 · Borrowed ♭VI and ♭II say where they go
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR2.9
 - **Outcome, from Intermediate:** ♭VI → V; ♭VI → ♭VII (→ I); ♭VI → I; ♭II → V.
 - **Test:** in every major key the panels of ♭VI and ♭II list these rows at Intermediate and Advanced.
 - **Evidence:** b §4.

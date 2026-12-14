@@ -278,6 +278,23 @@ export const SCENARIOS = [
         if (r === 4 && !k && !tips.some(x => x.startsWith('G♯: pure ratio 5 above E, 386.3¢; its fret is 400¢, −13.7¢'))) bad.push('E major: G♯ is not read as 5/4 above E, −13.7¢'); }
       check(!bad.length, some([...new Set(bad)], 4)); } },
 
+  { name: 'borrowed-goes', finding: 'K32', does: 'In every major key at Intermediate, type the borrowed ♭VI (A♭ in C, A in D♭) and ♭II (D♭ in C): "Where it goes" lists ♭VI → V, ♭VI → ♭VII and ♭VI → I, and ♭II → V, each to the right chord.',
+    async run(t) { const bad = [], pg = await t.open('/');
+      await pg.click('button[data-level=intermediate]');
+      const goes = async () => pg.$$eval('aside.panel section', ss => ss.filter(s => s.querySelector('h3')?.textContent.trim().startsWith('Where it goes'))
+        .flatMap(s => [...s.querySelectorAll('.mrow')].map(r => `${r.querySelector('.nums')?.textContent.trim()}|${r.querySelector('.mhead b')?.textContent.trim()}`)));
+      for (const r of [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5]) {
+        await pg.click(`header button[data-r="${r}"][data-k=""]`);
+        const tonic = (await pg.textContent(`header button[data-r="${r}"][data-k=""]`)).trim();
+        const V = played(up(tonic, 4, 7)), bVII = played(up(tonic, 6, 10)), bVI = played(up(tonic, 5, 8)), bII = played(up(tonic, 1, 1));
+        await pg.fill('#chord-in', ''); await pg.fill('#chord-in', bVI); await pg.waitForTimeout(30);
+        const g6 = await goes();
+        for (const [n, to] of [['♭VI → V', V], ['♭VI → ♭VII', bVII], ['♭VI → I', tonic]])
+          if (!g6.includes(`${n}|${to}`)) bad.push(`${bVI} in ${tonic}: no "${n}" to ${to}`);
+        await pg.fill('#chord-in', ''); await pg.fill('#chord-in', bII); await pg.waitForTimeout(30);
+        if (!(await goes()).includes(`♭II → V|${V}`)) bad.push(`${bII} in ${tonic}: no "♭II → V" to ${V}`); }
+      check(!bad.length, some(bad, 4)); } },
+
   { name: 'circle-names', finding: 'M2', does: 'In every key, turn on the circle of fifths and click each chord name on it that is in view: the panel opens on that chord (in C, "G (V)" opens G, not Em).',
     async run(t) { const bad = []; let seen = 0;
       for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {

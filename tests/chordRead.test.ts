@@ -255,3 +255,40 @@ describe('SPELL-2: one spelling rule in every section (K29, K30)', () => {
     expect(sub('G7', 'C')?.other.name).toBe('D♭7');
   });
 });
+
+describe('THEORY-3: borrowed ♭VI and ♭II say where they go (K32)', () => {
+  const MAJORS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
+  const named = (r: string, k: ChordCtx) => (inKey(k.key, [r]) ? r : plainName(r));
+  const goes = (s: string, k: ChordCtx, lv: (typeof LEVELS)[number]) => readIn(read(s), k, lv).goes.map(g => `${g.nums} ${pcOf(g.other.root)}${g.other.name.slice(g.other.root.length)}`);
+
+  it('in every major key, from Intermediate: ♭VI → V, ♭VI → ♭VII, ♭VI → I and ♭II → V, to the right chords', () => {
+    for (const t of MAJORS) {
+      const k = ctx(t, ''), V = pcOf(spellUp(t, 4, 7)), bVII = pcOf(spellUp(t, 6, 10)), I = pcOf(t);
+      const bVI = named(spellUp(t, 5, 8), k), bII = named(spellUp(t, 1, 1), k);
+      for (const lv of ['intermediate', 'advanced'] as const) {
+        const g6 = goes(bVI, k, lv), g2 = goes(bII, k, lv);
+        expect(g6, `${bVI} in ${t} (${lv})`).toEqual(expect.arrayContaining([`♭VI → V ${V}`, `♭VI → ♭VII ${bVII}`, `♭VI → I ${I}`]));
+        expect(g2, `${bII} in ${t} (${lv})`).toContain(`♭II → V ${V}`);
+      }
+      expect(goes(bVI, k, 'beginner').filter(x => x.startsWith('♭VI → V ')), `${bVI} in ${t} (beginner)`).toEqual([]);
+    }
+  });
+
+  it('a borrowed chord typed as players write it is numbered by its degree, and its rows use the key’s letters', () => {
+    const k = ctx('D♭', ''), num = (s: string) => readIn(read(s), k, 'intermediate').job?.num;
+    // A for B𝄫 (♭VI), D for E𝄫 (♭II), B for C♭ (♭VII), E for F♭ (♭III); a tritone above the tonic stays ♯IV, as spelled
+    expect(['A', 'D', 'B', 'E', 'G'].map(num)).toEqual(['♭VI', '♭II', '♭VII', '♭III', '♯IV']);
+    expect(readIn(read('F#'), ctx('C', ''), 'intermediate').job?.num).toBe('♯IV');
+    // B up a whole step in D♭ lands on D♭m, i of the parallel minor, not C♯m
+    expect(readIn(read('B'), k, 'intermediate').goes.map(g => `${g.nums} ${g.other.name}`)).toContain('♭VII → i D♭m');
+    expect(readIn(read('A'), k, 'intermediate').goes.map(g => `${g.nums} ${g.other.name}`)).toEqual(
+      expect.arrayContaining(['♭VI → V A♭', '♭VI → ♭VII B', '♭VI → I D♭']));
+  });
+
+  it('the voice leading the rows say: A♭ → G every voice down a half step; A♭ → C holds C, A♭ → G, E♭ → E', () => {
+    const r = readIn(read('Ab'), ctx('C', ''), 'intermediate').goes;
+    const toV = r.find(g => g.nums === '♭VI → V')!, home = r.find(g => g.nums === '♭VI → I')!;
+    expect(toV.moves.map(v => `${v.from}${v.to}${v.frets}`).sort()).toEqual(['A♭G-1', 'CB-1', 'E♭D-1']);
+    expect([home.held, home.moves.map(v => `${v.from}${v.to}${v.frets}`).sort()]).toEqual([['C'], ['A♭G-1', 'E♭E1']]);
+  });
+});

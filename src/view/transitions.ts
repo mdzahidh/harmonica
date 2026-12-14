@@ -14,7 +14,7 @@ import minorJson from '../../reference/key-story/data/minor.json';
 import transitionsJson from '../../reference/key-story/data/transitions.json';
 import { mod } from '../core/cd';
 import type { MajorData, MinorData } from '../core/keyStory';
-import { moves, pcOf, spellUp, tritoneLine, type Move, type MoveKey, type Triad } from './theory';
+import { moves, pcOf, plainName, spellUp, tritoneLine, type Move, type MoveKey, type Triad } from './theory';
 
 const MAJOR = majorJson as unknown as MajorData, MINOR = minorJson as unknown as MinorData;
 
@@ -31,7 +31,16 @@ export const chordNotes = (root: string, q: Quality) => [root, ...SHAPE[q].map((
 export const chordName = (root: string, q: Quality) => root + q;
 
 /** the Roman numeral of a chord in a key: degree by letter, accidental against the key's own scale */
-export function numeralOf(key: Key, root: string, q: Quality) {
+export function numeralOf(key: Key, root: string, q: Quality): string {
+  // a root that is the player's name for a flat degree whose letter would take a double flat or an F♭ / C♭ (A in
+  // D♭ major for B𝄫, the borrowed ♭VI; D for E𝄫, the Neapolitan) is numbered as that degree, not as a sharp one (♯V):
+  // the spelling rule (SPELL-2) names the chord A, and the numeral follows its function
+  const own = spelledNumeral(key, root, q), alt = spellUp(root, 1, 0);
+  // (only the degrees a major key borrows from its parallel minor, and the Neapolitan: ♯IV against ♭V is left as spelled)
+  if (/^♯[^♯]/.test(own) && plainName(alt) === root) { const n = spelledNumeral(key, alt, q); if (/^♭(II|III|VI|VII|ii|iii|vi|vii)(?![IVi])/i.test(n)) return n; }
+  return own;
+}
+function spelledNumeral(key: Key, root: string, q: Quality) {
   const deg = mod(LETTERS.indexOf(root[0]) - LETTERS.indexOf(key.tonic[0]), 7);
   let acc = mod(pcOf(root) - pcOf(key.tonic) - SCALE[key.kind][deg] + 6, 12) - 6;
   // minor's 7th degree: VII on the natural 7th (G in A minor), vii° on the raised one (G♯°); a diminished chord on

@@ -193,6 +193,21 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
         ...voiceMoves(c.notes, yc.notes), home: same(y, y.q, tonic, key.kind), rank: at >= 0 ? at : 20 + i.rank });
     }
   }
+  // a major key's ♭VI, borrowed from the parallel minor: its three standard destinations, from Intermediate
+  // (A♭ in C: to G, every voice down a half step; to B♭, the Aeolian cadence ♭VI–♭VII–I; home, C held)
+  if (mid && known && !key.kind && core === '♭VI' && cq === '' && fq !== '7') {
+    // (the key's own letters for the notes it lands on and the tonic it holds, whatever the spelling typed)
+    const [b6, , b3] = c.notes, t = key.tonic, [two, three, five, lt] = [[1, 2], [2, 4], [4, 7], [6, 11]].map(([l, f]) => spellUp(t, l, f));
+    const rows: [TypedChord | null, string, string, string][] = [
+      [chordOf(five), 'V', 'Borrowed ♭VI to the dominant',
+        `Every voice falls a half step: ${b6} to ${five}, ${t} to ${lt} (the leading tone), ${b3} to ${two}. A predominant borrowed from ${t} minor.`],
+      [chordOf(spellUp(key.tonic, 6, 10)), '♭VII', 'Aeolian cadence (♭VI–♭VII–I)',
+        `Both chords are borrowed from ${t} minor; ♭VII then steps up to I. The cadence of rock and film scores.`],
+      [chordOf(t), 'I', 'Borrowed ♭VI home (chromatic mediant)',
+        `Two major chords a major 3rd apart share one note, the tonic ${t}. ${b6} falls to ${five} and ${b3} rises to ${three}: the minor key’s colors turn back into the major’s.`]];
+    rows.forEach(([yc, to, term, why], i) => { if (yc) goes.push({ dir: 'out', other: otherOf(yc), nums: `${num} → ${to}`, term, why,
+      ...voiceMoves(c.notes, yc.notes), home: to === 'I', rank: i }); });
+  }
   // (the tritone sub's own resolution, down a half step to a chord outside the key, is for Advanced)
   for (const r of foreign ? [] : resolutions(c)) {
     // (G7 read as ♭II7 of F♯ is not where G7 goes in C: only a substitute that lands in the key, D♭7 → C)
@@ -217,7 +232,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // the two classical predominants with an altered note, where the chord is one: the Neapolitan (♭II) and the
   // German sixth (sounds as the dominant 7th on ♭6), both to V (Advanced)
   const V = chordOf(spellUp(key.tonic, 4, 7)), sharp4 = spellUp(key.tonic, 3, 6);
-  if (adv && V && num === '♭II') goes.push({ dir: 'out', other: otherOf(V), nums: `${num} → V`, term: 'Neapolitan to dominant',
+  if (mid && V && num === '♭II' && !goes.some(g => g.other.name === V.name)) goes.push({ dir: 'out', other: otherOf(V), nums: `${num} → V`, term: 'Neapolitan to dominant',
     why: `A predominant a half step above home, usually in first inversion: its ♭2 (${c.root}) falls to the leading tone (${V.notes[1]}) and its ♭6 to 5 (${V.root}). Dark and dramatic, mostly in minor keys.`,
     ...voiceMoves(c.notes, V.notes), rank: 40 });
   if (adv && V && c.type?.sym === '7' && (num === '♭VI7' || num === 'VI7')) {
@@ -295,18 +310,27 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
 }
 
-/** One spelling rule (SPELL-2). A chord from outside the key is spelled from what it does (V of vi in C is E, with
- *  G♯; ♭VI is A♭; a tritone substitute sits a letter above its target), but where that puts a double flat or sharp,
- *  or an F♭, C♭, E♯ or B♯ the key does not have, on its root, the root takes the name players write (A7, not B𝄫7)
- *  and its notes are spelled from that root. Its numeral keeps the spelling it was read by (♭II7). */
+/** One spelling rule (SPELL-2). A root on a pitch of the key's scale takes the scale's letter (in D♭, the chord a
+ *  whole step above B is D♭m, i of the parallel minor, not C♯m). A chord from outside the key is spelled from what
+ *  it does (V of vi in C is E, with G♯; ♭VI is A♭; a tritone substitute sits a letter above its target), but where
+ *  that puts a double flat or sharp, or an F♭, C♭, E♯ or B♯ the key does not have, on its root, the root takes the
+ *  name players write (A7, not B𝄫7). Its notes are spelled from the new root, and its numeral read again from it
+ *  (the reader numbers A in D♭ as ♭VI, as it numbers B𝄫). */
 export function asPlayed(m: MoveData, key: ChordCtx['key']): MoveData {
-  const r = m.other.root, p = plainName(r);
-  if (p === r || inKey(key, [r])) return m;
-  const oc = chordOf(p + m.other.name.slice(r.length));
-  if (!oc) return m;
+  const r = m.other.root, scale = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, d) => spellUp(key.tonic, d, f));
+  if (key.kind) scale.push(spellUp(key.tonic, 6, 11));
+  const p = scale.find(n => pcOf(n) === pcOf(r)) ?? plainName(r);
+  if (p === r) return m;
+  const was = chordOf(m.other.name), oc = chordOf(p + m.other.name.slice(r.length));
+  if (!oc || !was) return m;
   const to = (n: string) => oc.notes.find(x => pcOf(x) === pcOf(n)) ?? n;
+  // its numeral in the row: the end that is this chord, where it was read from the old spelling
+  const n0 = numeralFor(key, was), n1 = numeralFor(key, oc), parts = m.nums?.split(' → ');
+  const at = parts?.length === 1 ? 0 : m.dir === 'out' ? 1 : 0;   // (a chromatic or substitute row names only it)
+  if (parts && parts[at] === n0) parts[at] = n1;
   // (its notes are where a move out lands, and where a move in starts)
-  return { ...m, other: otherOf(oc), moves: m.moves.map(v => m.dir === 'out' ? { ...v, to: to(v.to) } : { ...v, from: to(v.from) }) };
+  return { ...m, other: otherOf(oc), ...(parts ? { nums: parts.join(' → ') } : {}),
+    moves: m.moves.map(v => m.dir === 'out' ? { ...v, to: to(v.to) } : { ...v, from: to(v.from) }) };
 }
 /** a chord listed once in a section: rows matched by pitch (its root's and the rest of its symbol), the first kept */
 function byPitch(l: MoveData[]) {
