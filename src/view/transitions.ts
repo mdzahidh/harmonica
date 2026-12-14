@@ -364,14 +364,15 @@ const simple = (n: string) => SIMPLE[n] ?? (/𝄪|𝄫|♯♯|♭♭/.test(n) ? 
 export function movesIn(key: Key, t: Triad): In[] {
   const X = t.names[0], q = qualityOf(t), num = numeralOf(key, X, q);
   // on the tonic's root, in either mode, its dominant and substitute are the key's own V7 and ♭II7
-  const isTonic = pcOf(X) === pcOf(key.tonic);
+  // a diminished or augmented triad has no perfect 5th and cannot sound like a home of its own: nothing tonicizes
+  // it, so no secondary dominant (or its substitute) leads to it, and on the tonic's root no cadence closes on it
+  // (V7 → i°7 is no authentic cadence: finding RA2)
+  const stable = q === '' || q === 'm';
+  const isTonic = pcOf(X) === pcOf(key.tonic) && stable;
   const rules = IN[`${key.kind}:${num}`] ?? (isTonic ? OTHER_MODE_TONIC : OUTSIDE);
   const out: In[] = [];
-  // a diminished or augmented triad has no perfect 5th and cannot sound like a home of its own: nothing tonicizes
-  // it, so no secondary dominant (or its substitute) leads to it
-  const stable = q === '' || q === 'm';
   for (const rule of rules) {
-    if ((rule.from === 'dom' || rule.from === 'sub') && !stable && !isTonic) continue;
+    if ((rule.from === 'dom' || rule.from === 'sub') && !stable) continue;
     let root: string, rq: Quality, numeral: string;
     if (rule.from === 'dom') { root = spellUp(X, 4, 7); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : `V7/${num}`; }
     else if (rule.from === 'sub') { root = simple(spellUp(X, 1, 1)); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : `subV7/${num}`; }

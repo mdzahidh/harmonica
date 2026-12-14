@@ -348,3 +348,21 @@ describe('THEORY-3: the German 6th only on ♭6, spelled from it (the fresh read
     expect(ger('A7', ctx('D♭', ''))?.why).toContain('Heard as A7, but spelled B𝄫 D♭ F♭ G: the augmented 6th B𝄫–G');
   });
 });
+
+describe('THEORY-3: no cadence closes on a diminished chord (the fresh read of RR2, RA2)', () => {
+  const T: [string, '' | 'm'][] = [...['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'].map((t): [string, '' | 'm'] => [t, '']),
+    ...['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'].map((t): [string, '' | 'm'] => [t, 'm'])];
+  it('a °, °7 or ø7 on the tonic’s root: no cadence and no dominant leads to it, at any level, in any key', () => {
+    const bad: string[] = [];
+    for (const [t, k] of T) for (const sym of ['°', '°7', 'ø7']) for (const lv of LEVELS) {
+      const c = read(t + sym);
+      for (const m of readIn(c, ctx(t, k), lv).leads) if (/cadence|Tritone substitute/i.test(m.term) || /^(V|subV|♭II)7? →/.test(m.nums ?? ''))
+        bad.push(`${c.name} in ${t}${k} (${lv}): ${m.nums} ${m.term}`);
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+  it('the tonic itself keeps them: V7 → I in C, V7 → i in A minor', () => {
+    expect(readIn(read('C'), ctx('C', ''), 'intermediate').leads.map(m => m.nums)).toContain('V7 → I');
+    expect(readIn(read('Am'), ctx('A', 'm'), 'intermediate').leads.map(m => m.nums)).toContain('V7 → i');
+  });
+});

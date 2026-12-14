@@ -354,7 +354,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
 - **Outcome:** no Ger+6 row on VI7 of a major key (A7 in C is V7/ii); on ♭VI7 the line spells the chord from ♭6.
 
 ### RR2.15 · RA2 · No cadence onto a diminished chord on the tonic
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.15
 
 ### RR2.16 · RA3 · A tritone substitute a letter above its target, in minor too
 **Tier:** theory · **Status:** todo
