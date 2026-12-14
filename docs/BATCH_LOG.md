@@ -5,6 +5,58 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · Milestone RR2, Says less where it should, and one spelling (batch, Claude Opus 5.5)
+
+**Done, in order, one commit each (all 12 tasks of RR2; none was `with Zahid`):**
+
+| Task | Commit | What a user now sees |
+|---|---|---|
+| RR2.1 K38 | a0491c4 | Notes that spell no chord the app can name (C D♭ D; the open strings E A D G B) get their notes and intervals only, at every level: no numeral, role, move or scale. 186 of the 220 three- and four-note sets on C are such. |
+| RR2.2 K40, K42 | 622aca4 | A role, a numeral or a key move is shown only where its premises hold: a chord type the panel knows, holding the triad it is read from; a slash chord over a note outside the chord (G7/C♯) gets no numeral. The "No standard role…" line is gone. |
+| RR2.3 K39 | 50adf80 | A diminished 7th is read by where its notes lead: the vii°7 of each chord a half step above one of its notes (G♯°7 in A minor: vii°7 → i, and the same notes as vii°7/III, /iv, /VI). |
+| RR2.4 K41 | 8fe5a92 | The spelling typed is the spelling shown (C♭ stays C♭, F𝄪°7 stays F𝄪°7); "Cmadd9" reads as minor add9; C2, C4 and C7+ get a hint about what they can mean. |
+| RR2.5 K37, K34 | 9e090f6 | A minor key's dominants, as decision 4: V with its raised 7th, the leading tone, a half step under the tonic; v and VII "no leading tone: a weak, modal pull home", VII also V of III; VI listed as a stand-in for i (why V → VI is deceptive); the neck calls E7 in A minor "the A harmonic minor scale from E". |
+| RR2.6 N3, N4, N2 | ea0c4d6 | A note is titled by the name clicked (C♯ in a blues in A, never D♭); one numbering against the major scale, no carets (decision 2), said once in the note panel. |
+| RR2.7 M2 | 0336cdd | On the circle of fifths every chord name picks its own chord. The cause was not the seam: WebKit hit-tests small scaled SVG text by a box larger than its letters, so a neighbor's name took the click (37 names over the 24 keys, Safari only). The names now take no clicks; the triangle under them does. |
+| RR2.8 K29, K30, M4, M5 | 4af61ca, 11f0e52 | One spelling rule: a chord from outside the key is spelled from what it does, and a root players do not write (B𝄫, F♭, a double sharp) takes the player's name (the tritone sub of E♭7 in A♭ is A7, numbered ♭II7). Each section lists a chord once, matched by pitch. On the map a second name has no degree, and the Advanced hover measures from the key's tonic (E major: G♯ is 5 above E, 386.3¢, −13.7¢ from its fret). |
+| RR2.9 K32 | 4984e49 | From Intermediate, a major key's ♭VI goes to V (every voice down a half step), to ♭VII (the Aeolian cadence ♭VI–♭VII–I) and home (a chromatic mediant, the tonic held); ♭II → V comes down from Advanced. |
+| RR2.10 K16 | 4bac503 | ii° → V in a minor key says, from Intermediate: "F → G♯ is an augmented 2nd. In part-writing F falls to E and the leading tone is reached from above." (decision 1). The motion itself is unchanged. |
+| RR2.11 N5 | 9c03322, 41a11c0 | Pure ratios and cents only at Advanced, from the lattice point clicked: the D of V 9/8, 203.9¢; the D of ii 10/9, 182.4¢. The pitch-class lines ("In just intonation…", "Its family tree…") are gone. |
+| RR2.12 T1 | 6989a30 | (No change on screen.) The three test blocks that cited the book now carry their derivation from standard theory and are named for what they assert; all held. Code comments that cited the book for a theory claim now give the standard reason. |
+| G17 (new) | 799bc55 | The neck no longer calls G°7 in C "borrowed from the parallel key" (its D♭ and F♭ are in neither key); "borrowed" is said only when the parallel key holds every note of the chord. |
+
+**Findings closed:** 19 planned (K38, K40, K42, K39, K41, K37, K34, N3, N4, N2, M2, K29, K30, M4, M5, K32, K16, N5, T1), and **G17**, new, found while building RR2.3: a wrong statement shown, so rated High and fixed at once, with a test that fails on the old code. Requirements now met: SAY-1, SAY-3, THEORY-2, THEORY-3, THEORY-4, UXC-2, SPELL-1, SPELL-2.
+
+**Decisions taken on your behalf, and why** (each is in its commit):
+- **RR2.5:** v and VII keep the dominant color on the map (their function is dominant, if weak); decision 4 named only V's. Two tests changed because decisions changed what they lock: E7 in A minor's scale is now "E Phrygian dominant, the A harmonic minor scale from E" (decision 4), and three degree tests now read ♭6, ♭7 and 1 (decision 2).
+- **RR2.7:** the audit guessed the ring's seam; the measured cause was WebKit's text hit-box. The fix makes every chord name on the map and the circle click-through to its triangle.
+- **RR2.8:** the ui-check sweep now types chords from outside the key as players write them (A in D♭, not B𝄫): since RR2.4 a typed B𝄫 keeps its spelling, so its own color chips (B𝄫6) were the sweep's input, not a fault. `sweep-spelling` was widened to the whole rule (F♭, C♭, E♯, B♯ outside a key that has them). On the map the second name drops its degree also for notes outside the key: F♯ under G♭ in C no longer reads ♯4 (the first name keeps ♭5). The double-spelling tooltip no longer says "a comma" (the gaps were 20¢ and 41¢).
+- **RR2.9:** the rule's player names needed their numerals: a chord typed A in D♭ was "♯V". It now reads ♭VI, as it functions, for the borrowed degrees only (♭II ♭III ♭VI ♭VII); G in D♭ stays ♯IV, as spelled (♯IV against ♭V is a convention I left alone). A row whose root sits on a pitch of the key's scale takes the scale's letter (in D♭, B up a whole step lands on D♭m, i, not C♯m, ♯vii). The three new rows' terms: "Borrowed ♭VI to the dominant", "Aeolian cadence (♭VI–♭VII–I)", "Borrowed ♭VI home (chromatic mediant)".
+- **RR2.10:** decision 1's line for ♭6 → raised 7; the reverse move gets "the leading tone rises to the tonic", and any other augmented 2nd only the fact. A test checks the line appears exactly where a voice moves by one, in all 24 keys.
+- **RR2.11:** "Its family tree" went with the ratio line: it is chosen by pitch class too, and Advanced's pure pitch already says which harmonic a point is.
+- **RR2.12:** V7 → I's table takes D → E where four-part textbooks prefer D → C (equal in frets). The table is not drawn anywhere in the app, so this is noted in the test, not a finding.
+
+**Shelved:** none. **Recommended for declining:** none.
+
+**For the reviewer or the next milestones (noticed, not changed):**
+- ♯IV or ♭V for the chord a tritone above the tonic (G in D♭) is one more numeral question for the reviewer's note (RR7.4).
+- `.ui-check/results.json` keeps each scenario's last result, so after a run with `--only` the summary counts can include stale entries (a "1 failed" that was a deliberate fail-without-fix check). A full run refreshes it; the audit read a full run here.
+- RR3.6's D♭7 in C no longer says "borrowed" (G17's fix); it still has to be named a tritone substitute.
+- New ui-check scenarios this milestone: circle-names, map-note-names, borrowed-goes, aug-second, note-pure-pitch, note-names, and the type-chord and typed-says-less extensions.
+
+**Tests (the end of the milestone):**
+- `bin/test`: types ✓; 277 unit tests pass (241 at the start); golden 38832/38832; story 657/657.
+- `bin/ui-check --full`: WebKit and Chromium each 27 passed, 6 known, 0 failed (18 / 9 / 0 at the start). The 6 known
+  are open findings of later milestones (U1, U2, U3, U5, U6, K35). 2 UI-rule findings (the Fit button's "⤢", U6).
+- `bin/audit` (full): locked, golden, story, types, tests, kb, never-shown, spelling, offline, ui, size, packages ✓.
+  High findings open: 9 (15 at the start), all planned for RR3–RR6 (G4–G7, KB-harmonic7, KB-bluesScale, U1–U3).
+  The map check lists 5 built Must requirements without an automated test (8 at the start). 29 Medium open.
+- `bin/release-check`: RR2 12 of 12 done; decisions all agreed; the plan has no problem. Not ready, as expected:
+  RR3–RR7 remain.
+
+**Next:** before RR3 starts, the milestone's fresh read: a new session with the strongest model reads every
+sentence, name and shape RR2 changed, by derivation, since tag `rr2-start` (fdf6060).
+
 ## 2026-12-13 · Milestone RR1, True statements (batch, Claude Opus 5.5)
 
 **Done, in order, one commit each (all 11 tasks of RR1; none was `with Zahid`):**
