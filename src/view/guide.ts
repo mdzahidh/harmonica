@@ -21,7 +21,7 @@ const MAP_TIPS: Tip[] = [
     { text: 'Color by TD or VL to paint every chord by its distance from home: dark blue is close, yellow is far.', kb: 'color' },
     { text: 'Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.', kb: 'scale' },
     { text: 'Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.', kb: 'circle' },
-    { text: 'A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps round like a ring, as the neck repeats every 12 frets.', kb: 'readingMap' },
+    { text: 'A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps around, as the neck repeats every 12 frets.', kb: 'readingMap' },
     { text: 'Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.', kb: 'readingMap' },
   ]),
   ...pool('key', 'lore', [

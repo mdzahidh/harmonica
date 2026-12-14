@@ -14,7 +14,7 @@ import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Previe
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
 import { H, warnIcon } from './svg';
 import { functionOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
-import { chordNotes, numeralFor, ofNumeral, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
+import { borrowsLine, chordNotes, numeralFor, ofNumeral, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
@@ -105,7 +105,7 @@ const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Line cliché/, 'One voice walks inside the chord', 'One voice walks inside the chord'],
   [/^Pachelbel step/, 'A step from Pachelbel’s Canon', 'A step from Pachelbel’s Canon'],
   [/^Within the predominant/, 'Same job, one more step before the tension chord', 'Same job, one more step before the tension chord'],
-  [/^Rock cadence/, 'The rock way back home', 'The rock way back home'],
+  [/^Rock cadence/, 'Down to IV, the rock way (V–IV–I)', 'Down to IV, the rock way (V–IV–I)'],
   [/^Natural-minor v/, 'Back home, gently', 'Back home, gently'],
   [/^Step up/, 'One step up', 'One step up'],
 ];
@@ -186,7 +186,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   } else {
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
       ...(beginner ? [H('span', { class: 'nums' }, `(${num})`)] : [` · ${num}`])));
-    if (beginner) job.append(H('p', { class: 'plain' }, why.length ? `${why[0].head}: it borrows a note from outside the key.` : 'It uses notes from outside the key.'));
+    if (beginner) job.append(H('p', { class: 'plain' }, why.length ? `${why[0].head}: ${borrowsLine(key, c.notes)}.` : 'It uses notes from outside the key.'));
     else if (why.length) job.append(H('ul', { class: 'outside' }, ...why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, lv === 'advanced')}`))));
     else job.append(H('p', { class: 'plain' }, `No standard role in ${ctx.keyName}: the moves below get here, but nothing in the key leads here naturally.`));
   }
@@ -287,9 +287,9 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 5b. chromatic moves: a triad's mediants (Intermediate), its slide and hexatonic pole (Advanced)
   const chroma = mid ? chromaticMoves(c).filter(m => m.level === 'intermediate' || adv) : [];
   if (chroma.length) box.append(section('Chromatic moves', 'chromatic',
-    H('p', { class: 'about' }, 'Color shifts outside the key, by one or no shared note: the sound of film scores.'),
+    H('p', { class: 'about' }, 'Color shifts by one or no shared note: the sound of film scores.'),
     H('div', { class: 'mrows' }, ...chroma.map(m => moveRow({ dir: 'out', other: otherOf(m.chord), nums: numeralFor(key, m.chord),
-      term: m.term, why: m.about, ...voiceMoves(c.notes, m.chord.notes) }, lv, ev)))));
+      term: m.term, why: m.about + (inKey(key, m.chord.notes) ? '' : ' It leaves the key behind.'), ...voiceMoves(c.notes, m.chord.notes) }, lv, ev)))));
 
   // ---- 6. stands in for: the key's chords with the same job and two notes in common; a dominant's tritone sub
   if (mid && inside && fn) {
@@ -337,6 +337,6 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   if (adv) {
     box.append(upperGroup(c, key, ctx.keyName, events.upper));
     const own = resolveSection(c, ev);
-    if (own) box.append(H('details', { class: 'own' }, H('summary', {}, `Read ${c.name} as its own home`), own));
+    if (own) box.append(H('details', { class: 'own' }, H('summary', {}, `${c.name} on its own, in any key`), own));
   }
 }

@@ -194,7 +194,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §8, §10.
 
 ### RR1.9 · K31 · Wording in the move tables
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR1.9
 - The tritone-substitute line compares the right notes: "the same tritone as F7's, A and E♭ (written D♯ in
   B7)". It quotes the chord at hand, never G7's as a fixed example.
 - Minor, V7 → VI: the leading tone rises to the tonic note as before; it is the bass that goes to ♭6.

@@ -3,7 +3,7 @@
 // G7 reads as V7, so G7 → C is V7 → I. Pure: no DOM.
 import { mod } from '../core/cd';
 import { readChord, type TypedChord } from './chordText';
-import { pcOf, spellUp } from './theory';
+import { pcOf, spellUp, tritoneLine } from './theory';
 
 export interface Resolution {
   /** the chord it resolves to */
@@ -23,7 +23,8 @@ const DOM: Rule[] = [
   [3, 5, 'm', 'V7 → i', 'Authentic cadence, minor', 'The same pull into a minor home: the ♭7 falls a whole step to the ♭3.'],
   [1, 2, 'm', 'V7 → vi', 'Deceptive cadence', 'The leading tone rises to home as the ear expects, but the bass steps up to vi: a surprise that keeps the song going.'],
   [1, 1, '', 'V7 → ♭VI', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.'],
-  [-1, -1, '', '♭II7 → I', 'Tritone substitute', 'Read as ♭II7, it stands in for the V7 a tritone away: the two share their tritone (G7’s B–F is D♭7’s C♭–F), so it resolves to the same I, its root sliding down a half step instead of falling a 5th.'],
+  // (its line names the chord at hand's own tritone: built in resolutions(), from tritoneLine)
+  [-1, -1, '', '♭II7 → I', 'Tritone substitute', 'Read as ♭II7, it stands in for the V7 a tritone away, and resolves to the same I, its root sliding down a half step instead of falling a 5th.'],
 ];
 const RULES: Record<Family, Rule[]> = {
   dom: DOM,
@@ -51,7 +52,7 @@ const RULES: Record<Family, Rule[]> = {
     [3, 5, '7', 'ii → V7', 'The ii–V', 'The root falls a 5th to the dominant: the first step of ii–V–I, the backbone of jazz and standards.'],
     [4, 7, '', 'iv → I', 'Minor plagal cadence', 'The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.'],
     [4, 7, 'm', 'iv → i', 'Plagal cadence, minor', 'In a minor key, iv falls back to i: the minor “Amen”.'],
-    [3, 5, 'm', 'vi → ii', 'Down a 5th', 'Minor to minor, the root a 5th lower: one step round the circle of 5ths.'],
+    [3, 5, 'm', 'vi → ii', 'Down a 5th', 'Minor to minor, the root a 5th lower: one step around the circle of 5ths.'],
   ],
   hdim: [
     [3, 5, '7', 'iiø7 → V7', 'Minor ii–V', 'The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone.'],
@@ -93,6 +94,9 @@ function family(c: TypedChord): Family | null {
 }
 const FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
 const SIMPLE: Record<string, string> = { 'F♭': 'E', 'C♭': 'B', 'E♯': 'F', 'B♯': 'C' };
+/** a dominant 7th's root as players write it: where its root is E♯, B♯, F♭ or C♭, or any of its notes would take a
+ *  double sharp or flat, the flat name (the V7 of A♯ is F7, not E♯7; of D♯, B♭7, not A♯7 with its C𝄪) */
+const plainDom = (v: string) => /𝄪|𝄫|♯♯|♭♭/.test([v, spellUp(v, 2, 4), spellUp(v, 4, 7), spellUp(v, 6, 10)].join()) || SIMPLE[v] ? FLAT[pcOf(v)] : v;
 
 /** the chord's resolutions, the commonest first */
 export function resolutions(c: TypedChord): Resolution[] {
@@ -110,7 +114,11 @@ export function resolutions(c: TypedChord): Resolution[] {
     const [n0, n1] = numerals.split(' → ').map(x => x.replace(/maj7|7/, ''));
     const nums = fam === 'majColor' ? `${n0}${c.name.slice(c.root.length)} → ${n1}${sym === 'maj7' ? 'maj7' : sym === 'm7' ? '7' : ''}`
       : sym === sym0 ? numerals : sym === '7' ? 'V7sus4 → V7' : numerals.replace('V7', 'V');
-    return r.ok ? [{ chord: r.chord, numerals: nums, term, about: fam === 'majColor' ? `${about} ${noteByNote(c, r.chord)}` : about }] : [];
+    if (!r.ok) return [];
+    // a resting major chord's notes, and a tritone substitute's tritone, are named from the chord at hand
+    const line = fam === 'majColor' ? `${about} ${noteByNote(c, r.chord)}`
+      : numerals === '♭II7 → I' ? `${about} ${tritoneLine(plainDom(spellUp(root, 4, 7)), c.root)}` : about;
+    return [{ chord: r.chord, numerals: nums, term, about: line }];
   });
 }
 
@@ -185,7 +193,7 @@ export function holdsInKey(r: Resolution, tonic: string, minor = false) {
   return to !== null && to === mod(pcOf(r.chord.root) - pcOf(tonic), 12);
 }
 const MOTION: Record<number, [string, string]> = {
-  5: ['Down a 5th', 'The root falls a 5th (up a 4th): the strongest root motion, one step round the circle of 5ths.'],
+  5: ['Down a 5th', 'The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.'],
   7: ['Up a 5th', 'The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.'],
   2: ['Up a whole step', 'The root rises a whole step: no note is shared, every voice moves.'],
   1: ['Up a half step', 'The root rises a half step.'],
@@ -216,8 +224,8 @@ export function asMotion(c: TypedChord, r: Resolution): { term: string; about: s
 export interface Chromatic { chord: TypedChord; term: string; about: string; level: 'intermediate' | 'advanced' }
 /** [letter steps, half steps, the target is minor, term, about, level]; from a major triad, then a minor one */
 type CRule = [number, number, boolean, string, string, 'intermediate' | 'advanced'];
-const MEDIANT_ABOUT = 'Same quality, the root a 3rd away, one note kept: a bright, cinematic shift that leaves the key behind.';
-const MEDIANT_ABOUT_M = 'Same quality, the root a 3rd away, one note kept: a dark, shadowy shift that leaves the key behind.';
+const MEDIANT_ABOUT = 'Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.';
+const MEDIANT_ABOUT_M = 'Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.';
 const CHROMATIC: Record<'' | 'm', CRule[]> = {
   '': [
     [2, 4, false, 'Chromatic mediant (major 3rd up)', MEDIANT_ABOUT, 'intermediate'],

@@ -14,7 +14,7 @@ import minorJson from '../../reference/key-story/data/minor.json';
 import transitionsJson from '../../reference/key-story/data/transitions.json';
 import { mod } from '../core/cd';
 import type { MajorData, MinorData } from '../core/keyStory';
-import { moves, pcOf, spellUp, type Move, type MoveKey, type Triad } from './theory';
+import { moves, pcOf, spellUp, tritoneLine, type Move, type MoveKey, type Triad } from './theory';
 
 const MAJOR = majorJson as unknown as MajorData, MINOR = minorJson as unknown as MinorData;
 
@@ -219,7 +219,7 @@ const IN: Record<string, Rule[]> = {
     r(0, 0, '', 'Departure', 'Home to the subdominant: the first move of I–IV–V–I.'),
     DOM,
     r(5, 9, 'm', 'Relative step', 'vi and IV share two notes: the turn in I–V–vi–IV.'),
-    r(4, 7, '', 'Rock cadence (V–IV–I)', 'V–IV runs against the classical flow and walks back home V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
+    r(4, 7, '', 'Rock cadence (V–IV–I)', 'V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
     r(2, 4, 'm', 'Pachelbel step', 'iii–IV: the bass rises a half step, as in …vi–iii–IV–I.'),
     SUB,
   ],
@@ -296,7 +296,7 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   'm:V': [
-    r(3, 5, 'm', 'Predominant to dominant', 'iv–V: the minor key’s main approach to its borrowed dominant.'),
+    r(3, 5, 'm', 'Predominant to dominant', 'iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.'),
     r(5, 8, '', 'Down a half step', 'VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.'),
     r(1, 2, '°', 'Predominant to dominant', 'ii°–V: the minor-key ii–V.'),
     r(0, 0, 'm', 'To the dominant', 'Home straight to the dominant; a phrase that stops on V is a half cadence.'),
@@ -304,7 +304,7 @@ const IN: Record<string, Rule[]> = {
   ],
   'm:VI': [
     r(0, 0, 'm', 'Leading-tone exchange', 'The 5th rises a half step and two notes stay.'),
-    r(4, 7, '7', 'Deceptive cadence', 'The leading tone still rises, but onto VI instead of i.'),
+    r(4, 7, '7', 'Deceptive cadence', 'The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: VI in place of i.'),
     r(6, 10, '', 'Down a whole step', 'VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.'),
     r(2, 3, '', 'Descending fifth', 'III–VI in the circle of fifths.'),
     DOM, SUB,
@@ -400,6 +400,11 @@ export interface AnyIn { kind: AnyKind; chord: string; root: string; quality: Qu
 // interval closes inward to the 3rd root–3rd. The 7th reaches the major 3rd by a half step, the minor 3rd by a
 // whole step: the same chord resolves into either mode. The tritone substitute holds the same two notes
 // (the tritone is half the octave, so a root a tritone away has them too) with their roles swapped.
+/** the notes of a chord outside the key (a minor key's raised 7th counts as in it): A♭ in C brings A♭ and E♭ */
+export const outsideNotes = (key: Key, names: string[]) => names.filter(n => !inKey(key, [n]));
+const COUNT = ['no notes', 'a note', 'two notes', 'three notes', 'four notes'];
+/** "it borrows two notes from outside the key", counted */
+export const borrowsLine = (key: Key, names: string[]) => `it borrows ${COUNT[outsideNotes(key, names).length] ?? 'notes'} from outside the key`;
 export function movesToAnyKey(t: Triad): AnyIn[] {
   const X = t.names[0], third = t.names[1], name = triadNameOf(t);
   const dom = spellUp(X, 4, 7), sub = simple(spellUp(X, 1, 1));
@@ -420,7 +425,7 @@ export function movesToAnyKey(t: Triad): AnyIn[] {
       tritone: { lt, sev, root: X, third, to3rd: t.kind ? 3 : 4 },
       ...voiceMoves(chordNotes(dom, '7'), t.names) },
     { kind: 'sub', chord: chordName(sub, '7'), root: sub, quality: '7', term: 'Tritone substitute (TT)',
-      why: `The same tritone as ${dom}7: ${subN[1]} and ${subN[3]} (${subN[3]} is ${lt} written from ${sub}), with the roles swapped, ${subN[1]} now the 3rd and ${subN[3]} the 7th. The two notes squeeze inward exactly as above. Only the bass is new: ${sub} slides down a half step to ${X} instead of falling a fifth.`,
+      why: `${tritoneLine(dom, sub)} The two notes squeeze inward exactly as above. Only the bass is new: ${sub} slides down a half step to ${X} instead of falling a fifth.`,
       also: { head: `Pulls to ${otherLong} as well`, text: `the same two notes resolve the same way, so ${sub}7 leads to ${name} and ${other} alike.` },
       ...voiceMoves(subN, t.names) },
   ];

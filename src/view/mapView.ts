@@ -336,7 +336,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const ax = x1 + sx * gap, ay = y1 + sy * gap, zx = x2 - ex * (gap + FS * 0.3), zy = y2 - ey * (gap + FS * 0.3);
     const ink = '#1d4ed8', w = FS * 0.2, h = FS * 0.75;
     gLink.append(
-      S('title', {}, kind === 'note' ? 'The same fret: the map wraps round, as the neck does every 12 frets' : 'The same chord on the same frets: the map wraps round, as the neck does every 12 frets'),
+      S('title', {}, kind === 'note' ? 'The same fret: the map wraps around, as the neck does every 12 frets' : 'The same chord on the same frets: the map wraps around, as the neck does every 12 frets'),
       S('circle', { cx: ax, cy: ay, r: w * 1.1, fill: ink }),
       S('path', { d: `M${ax} ${ay} Q${qx} ${qy} ${zx} ${zy}`, fill: 'none', stroke: ink, 'stroke-width': w, 'stroke-linecap': 'round', class: 'map-link', pathLength: 1 }),
       S('path', { d: `M${zx + ex * h} ${zy + ey * h} L${zx - ey * h * 0.55} ${zy + ex * h * 0.55} L${zx + ey * h * 0.55} ${zy - ex * h * 0.55} Z`, fill: ink, class: 'map-link-head' }));

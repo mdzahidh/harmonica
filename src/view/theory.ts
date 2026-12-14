@@ -212,6 +212,14 @@ export const intervalNote = (root: string, k: number) => {
 };
 const fretOf = (i: Interval) => INTERVALS.indexOf(i);
 
+/** the tritone a substitute shares with a dominant 7th, named from the dominant (its 3rd and 7th) and then as the
+ *  substitute writes it, where its spelling differs: F7 and B7 share A and E♭, written D♯ in B7; G7 and D♭7 share B
+ *  and F, B written C♭ in D♭7. The roles swap: the dominant's 7th is the substitute's 3rd, and its 3rd the 7th */
+export function tritoneLine(dom: string, sub: string) {
+  const lt = spellUp(dom, 2, 4), sev = spellUp(dom, 6, 10), s3 = spellUp(sub, 2, 4), s7 = spellUp(sub, 6, 10);
+  const as = [[sev, s3], [lt, s7]].filter(([a, b]) => a !== b).map(([a, b]) => `${a} written ${b}`);
+  return `The same tritone as ${dom}7’s, ${lt} and ${sev}${as.length ? ` (${as.join(', ')} in ${sub}7)` : ''}, with the roles swapped: ${sev}, ${dom}7’s 7th, is the 3rd of ${sub}7, and ${lt}, its 3rd, is the 7th.`;
+}
 // ---------------------------------------------------------------- an interval on the lattice, by its ratio
 /** a lattice step (a, b) = 3ᵃ·5ᵇ as a ratio folded into one octave, [1, 2): (−2, 1) is 5/9 → 10/9 */
 export function stepRatio([a, b]: Pt): [number, number] {

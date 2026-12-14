@@ -1,5 +1,5 @@
 // Moves shown from the right panel: a row that toggles its move on the map (previews), the chord's
-// resolutions read from its own root (resolveSection, the chord panel's Advanced "as its own home"), and the
+// resolutions read from its own root (resolveSection, the chord panel's Advanced "on its own, in any key"), and the
 // dominant 7th's tritone diagram. The chord panel itself is chordPanel.ts.
 import type { Pt } from '../core/cd';
 import { info } from './info';

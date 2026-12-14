@@ -41,7 +41,6 @@ caught it.
 | N2 | Medium | Degrees in a minor key: natural-minor carets (3̂) in the heading, major-based numbers (♭3) in the facts | THEORY-9 | a; b §2 | open (decision 2 agreed 2026-12-13: TASKS.md) |
 | K29 | Medium | "Smoothest moves" lists the parallel move twice, under two spellings (A♭m and G♯m) | SPELL-2 | b §4 | open |
 | K30 | Medium | Tritone substitutes are spelled with double flats and F♭ or C♭ roots in the Key view (B𝄫7, E𝄫7) | SPELL-2 | b §4 | open |
-| K31 | Medium | The tritone-substitute explanation garbles itself when the root was respelled ("A is A written from B") | THEORY-4 | b §4 | open |
 | K32 | Medium | Borrowed ♭VI and ♭II have no "Where it goes" below Advanced | THEORY-3 | b §4 | open |
 | K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | open (decision 3 agreed 2026-12-13: TASKS.md) |
 | K34 | Medium | In a minor key, VII is labeled "dominant" with no qualifier | THEORY-2 | b §4 | open (decision 4 agreed 2026-12-13: TASKS.md) |
@@ -94,6 +93,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K31 | Medium | The tritone-substitute explanation garbles itself when the root was respelled ("A is A written from B") | THEORY-4 | b §4 | fixed 2026-12-13 RR1.9 |
 | H9 | Low | Smaller errors in tips | INFO-4 | b §10 | fixed 2026-12-13 RR1.8 (its tooltips are H10) |
 | H7 | Medium | Tooltips that do not do their job | INFO-5 | b §10 | fixed 2026-12-13 RR1.8 |
 | H8 | Low | Smaller errors in ⓘ facts | INFO-2 | b §10 | fixed 2026-12-13 RR1.8 |

@@ -162,10 +162,72 @@ describe('the dominant 7th: its tritone', () => {
     expect(v7.also!.text).toMatch(/D falls a half step \(−1\) to C♯/);
     expect(v7.tritone).toEqual({ lt: 'G♯', sev: 'D', root: 'A', third: 'C', to3rd: 3 });
     expect(sub.also!.head).toBe('Pulls to A major as well');
-    expect(sub.why).toMatch(/D and A♭ \(A♭ is G♯ written from B♭\)/);
+    expect(sub.why).toMatch(/The same tritone as E7’s, G♯ and D \(G♯ written A♭ in B♭7\)/);
     const [g7] = movesToAnyKey(major(0));                     // C
     expect(g7.points![1]).toMatch(/^F → E \(−1\)/);
     expect(g7.also!.head).toBe('Pulls to C minor as well');
     expect(g7.also!.text).toMatch(/F falls a whole step \(−2\) to E♭/);
+  });
+});
+
+import { borrowsLine, outsideNotes } from '../src/view/transitions';
+import { resolutions } from '../src/view/resolutions';
+import { readChord } from '../src/view/chordText';
+import { pcOf, spellUp, tritoneLine } from '../src/view/theory';
+import { readFileSync } from 'node:fs';
+// RR1.9 (K31): the move tables' wording. A dominant 7th's tritone is its 3rd and 7th; the substitute a tritone away
+// holds the same two pitches with the roles swapped. F7 (F A C E♭) and B7 (B D♯ F♯ A) share A and E♭ (= D♯).
+describe('the move tables say what the chords do', () => {
+  const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const dom7 = (r: string) => [r, spellUp(r, 2, 4), spellUp(r, 4, 7), spellUp(r, 6, 10)];
+  it('the tritone line names the dominant’s own 3rd and 7th, the substitute’s 7th and 3rd by pitch, in every key', () => {
+    for (const X of ROOTS) for (const t of [major(pcOf(X)), minor(pcOf(X))]) {
+      const [v7, sub] = movesToAnyKey(t), d = dom7(v7.root), s = dom7(sub.root);
+      const m = sub.why.match(/^The same tritone as (\S+)7’s, (\S+) and (\S+?)[ ,]/)!;
+      expect(m[1], sub.why).toBe(v7.root);
+      expect([m[2], m[3]]).toEqual([d[1], d[3]]);                       // the dominant's 3rd and 7th
+      expect(pcOf(m[2])).toBe(pcOf(s[3]));                               // its 3rd is the substitute's 7th, by pitch
+      expect(pcOf(m[3])).toBe(pcOf(s[1]));
+      expect(sub.why).not.toMatch(/(\S+) is \1 written/);
+    }
+    expect(tritoneLine('F', 'B')).toMatch(/^The same tritone as F7’s, A and E♭ \(E♭ written D♯ in B7\)/);
+  });
+  it('the resolution table’s tritone substitute quotes the chord at hand, never G7 as a fixed example', () => {
+    for (const X of ROOTS) {
+      const r = readChord(X + '7'); if (!r.ok) throw new Error(X);
+      const sub = resolutions(r.chord).find(x => x.numerals === '♭II7 → I')!;
+      const m = sub.about.match(/The same tritone as (\S+)7’s, (\S+) and (\S+?)[ ,]/)!;
+      // the V7 a tritone away from the chord at hand: its 3rd and 7th are the chord's own 7th and 3rd, by pitch
+      expect((pcOf(m[1]) - pcOf(X) + 12) % 12).toBe(6);
+      expect(pcOf(m[2])).toBe(pcOf(r.chord.notes[3]));
+      expect(pcOf(m[3])).toBe(pcOf(r.chord.notes[1]));
+      if (X !== 'D♭') expect(sub.about).not.toMatch(/G7’s B–F is D♭7’s/);
+    }
+  });
+  it('A♭ in C borrows two notes (A♭ and E♭); D7 in C one (F♯)', () => {
+    const C = { tonic: 'C', kind: '' as const };
+    expect(outsideNotes(C, ['A♭', 'C', 'E♭'])).toEqual(['A♭', 'E♭']);
+    expect(borrowsLine(C, ['A♭', 'C', 'E♭'])).toBe('it borrows two notes from outside the key');
+    expect(borrowsLine(C, ['D', 'F♯', 'A', 'C'])).toBe('it borrows a note from outside the key');
+    expect(outsideNotes({ tonic: 'A', kind: 'm' }, ['E', 'G♯', 'B'])).toEqual([]);     // the raised 7th is minor's own
+  });
+  it('the wrong phrases are gone', () => {
+    const src = ['transitions', 'resolutions', 'chordPanel', 'guide', 'mapView'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    expect(src).not.toMatch(/onto VI instead of i|its borrowed dominant|The rock way back home|as its own home|\bround the circle|wraps round|written from \$\{sub\}/);
+    expect(src).toMatch(/The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6/);
+    expect(readFileSync('src/view/resolutions.ts', 'utf8')).not.toMatch(/that leaves the key behind/);
+  });
+});
+describe('the tritone substitute’s line in the resolution table uses players’ names', () => {
+  it('B7 read as ♭II7: the same tritone as F7’s, A and E♭ (E♭ written D♯ in B7); the dominant named has no double sharp, E♯ or C♭, from any root', () => {
+    const r = readChord('B7'); if (!r.ok) throw new Error();
+    expect(resolutions(r.chord).find(x => x.numerals === '♭II7 → I')!.about).toMatch(/The same tritone as F7’s, A and E♭ \(E♭ written D♯ in B7\)/);
+    for (const X of ['C', 'C♯', 'D♭', 'D', 'D♯', 'E♭', 'E', 'F', 'F♯', 'G♭', 'G', 'G♯', 'A♭', 'A', 'A♯', 'B♭', 'B']) {
+      const c = readChord(X + '7'); if (!c.ok) throw new Error(X);
+      // the dominant it names, and that dominant's 3rd and 7th, in players' names (the chord typed keeps its own)
+      const m = resolutions(c.chord).find(x => x.numerals === '♭II7 → I')!.about.match(/same tritone as (\S+)7’s, (\S+) and (\S+?)[ ,]/)!;
+      expect(m[1], X).not.toMatch(/𝄪|𝄫|E♯|B♯|F♭|C♭/);                 // its root: F7, not E♯7
+      expect(m.slice(2).join(' '), X).not.toMatch(/𝄪|𝄫/);              // its notes (G♯7's B♯ is its own leading tone)
+    }
   });
 });
