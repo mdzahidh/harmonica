@@ -306,7 +306,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key)));
+  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key))).map(m => mid ? augSecond(m, key) : m);
   return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
 }
 
@@ -331,6 +331,20 @@ export function asPlayed(m: MoveData, key: ChordCtx['key']): MoveData {
   // (its notes are where a move out lands, and where a move in starts)
   return { ...m, other: otherOf(oc), ...(parts ? { nums: parts.join(' → ') } : {}),
     moves: m.moves.map(v => m.dir === 'out' ? { ...v, to: to(v.to) } : { ...v, from: to(v.from) }) };
+}
+/** Decision 1 (K16). The shortest motion can take a voice by an augmented 2nd (ii° → V in A minor: F → G♯, three
+ *  frets written as a step), which part-writing avoids as a melodic line. The row keeps the motion (the VL measure is
+ *  the app's own and locked) and says so, from Intermediate. */
+export function augSecond(m: MoveData, key: ChordCtx['key']): MoveData {
+  const v = m.moves.find(x => Math.abs(x.frets) === 3 && [1, 6].includes(mod('CDEFGAB'.indexOf(x.to[0]) - 'CDEFGAB'.indexOf(x.from[0]), 7)));
+  if (!v) return m;
+  const at = (n: string) => mod(pcOf(n) - pcOf(key.tonic), 12);
+  const line = key.kind && at(v.from) === 8 && at(v.to) === 11
+    ? `${v.from} → ${v.to} is an augmented 2nd. In part-writing ${v.from} falls to ${spellUp(key.tonic, 4, 7)} and the leading tone is reached from above.`
+    : key.kind && at(v.from) === 11 && at(v.to) === 8
+      ? `${v.from} → ${v.to} is an augmented 2nd. In part-writing the leading tone rises to the tonic, ${key.tonic}.`
+      : `${v.from} → ${v.to} is an augmented 2nd: three frets, written as a step.`;
+  return { ...m, why: m.why ? `${m.why} ${line}` : line };
 }
 /** a chord listed once in a section: rows matched by pitch (its root's and the rest of its symbol), the first kept */
 function byPitch(l: MoveData[]) {

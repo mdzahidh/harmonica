@@ -318,7 +318,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §4.
 
 ### RR2.10 · K16 · The augmented 2nd in ii° → V
-**Tier:** theory · **Waits on:** decision 1 · **Status:** todo
+**Tier:** theory · **Waits on:** decision 1 · **Status:** done 2026-12-13 RR2.10
 - **Outcome:** as decision 1. **Test:** in every minor key the line appears on ii° → V and on no move
   without an augmented 2nd.
 - **Evidence:** a; b §2.

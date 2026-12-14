@@ -292,3 +292,41 @@ describe('THEORY-3: borrowed ♭VI and ♭II say where they go (K32)', () => {
     expect([home.held, home.moves.map(v => `${v.from}${v.to}${v.frets}`).sort()]).toEqual([['C'], ['A♭G-1', 'E♭E1']]);
   });
 });
+
+describe('THEORY-4: an augmented 2nd in a voice is said, from Intermediate (K16, decision 1)', () => {
+  const MINORS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  const LETTERS = 'CDEFGAB';
+  const isAug2 = (v: { from: string; to: string; frets: number }) => Math.abs(v.frets) === 3 && [1, 6].includes((LETTERS.indexOf(v.to[0]) - LETTERS.indexOf(v.from[0]) + 7) % 7);
+  const all = (r: ReturnType<typeof readIn>) => [...r.goes, ...r.leads, ...r.smooth, ...r.steps, ...r.rare, ...r.chroma, ...r.subs];
+
+  it('in every minor key, ii° → V says it, in the ii° panel and in V’s "What leads here"', () => {
+    for (const t of MINORS) {
+      const k = ctx(t, 'm'), ii = spellUp(t, 1, 2) + '°', V = spellUp(t, 4, 7), b6 = spellUp(t, 5, 8), lt = spellUp(t, 6, 11);
+      const line = `${b6} → ${lt} is an augmented 2nd. In part-writing ${b6} falls to ${V} and the leading tone is reached from above.`;
+      for (const lv of ['intermediate', 'advanced'] as const) {
+        const out = readIn(read(ii), k, lv).goes.find(g => g.nums === 'ii° → V');
+        expect(out?.why, `${ii} in ${t} minor (${lv})`).toContain(line);
+        const into = readIn(read(V), k, lv).leads.find(g => g.nums === 'ii° → V');
+        expect(into?.why, `${V} in ${t} minor (${lv})`).toContain(line);
+      }
+      expect(readIn(read(ii), k, 'beginner').goes.find(g => g.nums === 'ii° → V')?.why ?? '', `${ii} in ${t} minor (beginner)`).not.toContain('augmented 2nd');
+    }
+  });
+
+  it('no row without an augmented 2nd says it, and every row with one does (24 keys, the key’s chords)', () => {
+    const wrong: string[] = [];
+    for (const [t, kind] of [...['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'].map(x => [x, ''] as const), ...MINORS.map(x => [x, 'm'] as const)]) {
+      const k = ctx(t, kind);
+      const chords = kind ? [['', 'm', 0, 0], ['°', '', 1, 2], ['', '', 2, 3], ['m', '', 3, 5], ['', '', 4, 7], ['7', '', 4, 7], ['', '', 5, 8], ['', '', 6, 10]] as const
+        : [['', '', 0, 0], ['m', '', 1, 2], ['m', '', 2, 4], ['', '', 3, 5], ['7', '', 4, 7], ['m', '', 5, 9], ['°', '', 6, 11]] as const;
+      for (const [sym, , st, fr] of chords) {
+        const c = read(spellUp(t, st, fr) + sym);
+        for (const m of all(readIn(c, k, 'intermediate'))) {
+          const has = m.moves.some(isAug2), says = (m.why ?? '').includes('augmented 2nd');
+          if (has !== says) wrong.push(`${c.name} in ${t}${kind}: ${m.nums ?? ''} ${m.other.name} (${has ? 'has one, unsaid' : 'says one, has none'})`);
+        }
+      }
+    }
+    expect(wrong.slice(0, 5)).toEqual([]);
+  });
+});
