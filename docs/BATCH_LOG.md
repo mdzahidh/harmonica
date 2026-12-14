@@ -5,6 +5,28 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · RR4, Honest labels (batch, Claude Opus 5.5)
+
+**Done, one commit each, each with tests that fail on the old code and a ui-check scenario:**
+
+| Task | Commit | What a user now reads |
+|---|---|---|
+| RR4.1 S2 | 697c407 | Tonal distance is introduced, word for word, as decision 6 says: "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit." (tooltips, legend, the TD and Reading-the-map articles, the panel's Close-by line, which now names one number, TD). The TD article gives Partch's source and computes 3/2 → 1.58, 5/4 and 6/5 → 2.32, and says what TD is not. No text says what "the ear" hears. |
+| RR4.2 S1, B9, KB-harmonic7, KB-bluesScale (two High) | ec7cd0b | Decision 5's wording: the harmonic series is *one explanation* of the dominant 7th's settled sound; "The fretted ♭7 is 31¢ above harmonic 7. Singers, slides and bends can reach the lower pitch." "The true ♭7" is gone. A root's 7th harmonic and another root share a fret, not a pitch (21/16, 471¢, against 4/3, 498¢). Of the Gs beside A, 16/9 and 9/5 are 27¢ and 49¢ above 7/4 (no more "every grid G"). The blue areas between the frets fade at both ends and print no ratio; the blue third's article gives no edges. |
+| RR4.3 S3, KB-kingdoms, U8 | 3798d84 | Decision 7: "the three roots (I, IV, V)" for "the three fundamentals"; no parent and child; "a bend from the 6 toward the ♭7"; no kingdoms, cousins. One name each: "rubs" (not clashes, grinds), a note "Outside C major", a distance in half steps (a fret is a place on the neck or a bend), "a blues in A", and on the neck "the C box" for a place against "the C shape" for a chord's form: the box labels read "C (3) box", and "E (1) shape" once a chord is on the neck. |
+| RR4.4 K33, R2, R3 | fdd57fa | Decision 3: no "Key role" line and no note roles from the notes. A note of the key shows its degree name and tendency ("Subdominant: tends down a half step to 3."; in a minor key "Subtonic: a whole step under the tonic; no leading-tone pull."). The 50 of the notes' 104 move lines that use their metaphors (the engine, the parent, the sibling, the house, the shadow tonic) are hidden; the rest say half step, whole step, color. |
+
+**Decisions taken on your behalf (please check):**
+- *"Tonic" stays where it is the standard term:* the function names (tonic, subdominant, dominant) and the Advanced part-writing lines. The key's home is "home" everywhere else. Removing "tonic" from the function names would have made the app less standard, not more.
+- *The chord panel's "Smoothest moves" heading stays:* it lists half-step moves as well as P, R and L. The help card's link now uses the article's own title, "One-step moves: P, R and L".
+- *A box versus a shape:* a box with no chord is "the C box"; the same box with a chord on the neck names the chord's shape there. That follows decision 7 to the letter and is how CAGED is usually taught (the C-shape position, the E-shape barre).
+- *The notes' move lines:* rather than rewrite quoted lines myself, a line that uses one of the metaphors is not shown (the move keeps its standard name and explanation), and the plain ones are said in the app's words. They come back when Newton restates them.
+
+**Shelved, for you:** the **errata round** with the wording of RR4.4: logged as ERRATA **E19** (and R5's workaround updated), not sent. When you want it to go: "send the errata round", and I copy ERRATA.md to the shared folder as round 4. Still waiting from RR3: **decision 16** (RNB3, borrowed chords other than ♭VII), task RR3.10.
+
+**End checks:** `bin/test`: 415 unit tests, golden 38832/38832, story 657/657. `bin/ui-check --full`: 38 passed, 6 known, 0 failed in WebKit and in Chromium. `bin/audit`: 3 High (U1–U3, RR6's, with you), 2 Medium (13 open Medium findings; NECK-3, LAYOUT-4, LAYOUT-5 untested), 4 Low. `bin/release-check`: RR4 4 of 4.
+
+
 ## 2026-12-14 · The fresh read of RR3 (batch; review on Fable 5.2, fixes by Claude Opus 5.5)
 
 **The review.** Two independent passes on Fable 5.2, each given only CLAUDE.md's rule and the code RR3 changed:
