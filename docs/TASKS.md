@@ -361,7 +361,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
 - **Outcome:** subV7/III in A minor is A♭7; the raised 7th's letter is taken only by the leading-tone chords.
 
 ### RR2.17 · RA4 · "Harmonic minor" only for the harmonic minor scale
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.17
 
 ### RR2.18 · RA5 · No scale with two names on one pitch
 **Tier:** theory · **Status:** todo

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { mod } from '../src/core/cd';
 import { chordScale, triadsOver } from '../src/view/chordScale';
 import { readChord, type TypedChord } from '../src/view/chordText';
-import { pcOf } from '../src/view/theory';
+import { pcOf, spellUp } from '../src/view/theory';
 import type { Key } from '../src/view/transitions';
 import { boxes, boxVoicings, closeTriads, fretString, inBox, triadOver, handMove, homePosition, spread, TUNING, voicings } from '../src/view/voicings';
 
@@ -231,5 +231,31 @@ describe('THEORY-8: "borrowed from the parallel key" is said only of a chord the
   it('G°7 in C: the C minor scale with its D♭ and F♭, not "borrowed"; A♭ in C is borrowed', () => {
     expect(scaleOf('G°7', K('C')).how).not.toContain('borrowed');
     expect(scaleOf('Ab', K('C')).how).toContain('borrowed from the parallel key');
+  });
+});
+
+describe('THEORY-8: "harmonic minor" only for the harmonic minor scale (the fresh read of RR2, RA4)', () => {
+  const MINORS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const SYMS = ['', 'm', '7', 'maj7', 'm7', '°', '°7', 'ø7', '6', 'm6', 'mMaj7', '+', '7♭9'];
+  const HM = [0, 2, 3, 5, 7, 8, 11];
+  it('in every minor key, a scale called "harmonic minor" holds exactly that scale’s notes, spelled as it spells them', () => {
+    const bad: string[] = [];
+    for (const t of MINORS) {
+      const want = HM.map((f, i) => spellUp(t, i, f).replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫')).sort().join(' ');
+      for (const r of ROOTS) for (const sym of SYMS) {
+        const c = read(r + sym), sc = chordScale(c, K(t, 'm'));
+        if (!sc.how.includes('harmonic minor')) continue;
+        const got = sc.notes.map(n => n.name).map(x => x.replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫')).sort().join(' ');
+        if (got !== want || sc.outside) bad.push(`${c.name} in ${t} minor: ${sc.name}, ${got}${sc.outside ? ', outside' : ''}`);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+  it('B°7 in A minor (B D F A♭) is not "the A harmonic minor scale from B" and is outside; G♯°7 is the key’s own', () => {
+    expect(scaleOf('B°7', K('A', 'm')).how).not.toContain('harmonic minor');
+    expect(scaleOf('B°7', K('A', 'm')).outside).toBe(true);
+    expect(scaleOf('G#°7', K('A', 'm')).how.startsWith('the A harmonic minor scale from G♯;')).toBe(true);
+    expect(scaleOf('G#°7', K('A', 'm')).outside).toBe(false);
   });
 });

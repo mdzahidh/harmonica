@@ -64,7 +64,9 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
   }
   // in a minor key the raised 7th is the key's own (harmonic minor): V, V7, vii°7 and i(maj7) take the harmonic
   // minor scale from their root and are not "outside" (decision 4)
-  const lt = pcOf(spellUp(key.tonic, 6, 11)), harmonic = key.kind === 'm' && changed.length > 0 && changed.every(n => pcOf(n) === lt);
+  // (the raised 7th as spelled, G♯ in A minor: an A♭ is the same fret and another note, and B D F A♭ is no chord of A
+  // harmonic minor; finding RA4)
+  const lt = pretty(spellUp(key.tonic, 6, 11)), harmonic = key.kind === 'm' && changed.length > 0 && changed.every(n => pretty(n) === lt);
   const dominant = toneFrets.includes(4) && toneFrets.includes(10);
   const sus = !toneFrets.includes(3) && !toneFrets.includes(4) && (toneFrets.includes(5) || toneFrets.includes(2));
   const labelOf = (n: string) => c.formula[c.notes.findIndex(x => pcOf(x) === pcOf(n))];
