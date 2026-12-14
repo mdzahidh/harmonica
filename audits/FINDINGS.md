@@ -64,7 +64,6 @@ caught it.
 | RB10 | Low | Test comments that overstate (D → E "reaches every note", every bend "lands on a chord tone") | THEORY-4 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | G18 | Low | G16's items left after RR3.6: no scale name for G7♭9 in C (Mixolydian ♭9) or a 7♯5 (whole-tone); a major triad on V of a minor key marks ♭9 and ♭13 as avoid notes; the 13 over a ii m7 (one line at Advanced); upper-triad charts over the bare root ("Am over D" fingered as a chord with no 3rd); the box's names and wording ("the C box", "C shape box", "C (3) shape"); two neighboring "A (4) shape" labels at the nut in five keys | VOIC-4, THEORY-8, NECK-2 | b §7, re-filed from G16 by RR3.6 | open |
 | RNB3 | Medium | Borrowed chords are uneven: ♭VII takes the key's notes (decision 8) while E♭ in C takes E♭ Ionian and Gm in C G Phrygian, though the key's notes make E♭ Lydian and G Dorian; the article's "where the key's notes make no scale" is not what the code does | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | open |
-| RNA4 | Medium | Nothing on screen tells a taught grip from "a shape that fits" (58 % of first shapes are off the list); only a hover on the numbered buttons | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA9 | Low | x32333 and other ring-finger barres are listed but never offered (only the index barres) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA10 | Low | Gaps in the taught list let odd shapes lead (Fadd9 1030xx before xx3213) | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA11 | Low | Small fingering departures from charts (xxx557 1 2 3, the D-form 6 1 3 2 4, x2323x 1 2 1 3, Esus4 1 2 3, Dsus2 2 3) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
@@ -73,6 +72,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RNA4 | Medium | Nothing on screen tells a taught grip from "a shape that fits" (58 % of first shapes are off the list); only a hover on the numbered buttons | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.13 |
 | RNA5 | Medium | The G box leads with whole six-string G-form barres (C7 875556, C6 875555, Cadd9 87575x), which the app's own article says players leave for their parts | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.12 |
 | RNA6 | Medium | 3x333x is fingered 1 2 3 4 on one fret; methods give 2 x 3 3 3 x (a ring-finger barre) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.12 |
 | RNA7 | Medium | "Shell grips" names the wrong thing: 3x343x and its siblings are four-note drop-3 voicings (root, 7th, 3rd, 5th); a shell is root, 3rd and 7th (3x34xx) | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.12 |

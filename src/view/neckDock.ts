@@ -288,9 +288,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     }
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
+  let gripNow: Voicing | null = null;                     // the one shape drawn, said under the neck (RNA4)
   if (v === 'chord' && shapeOn) {
     // the first shape in the box (boxShapes' order); in all boxes, each box's own
     const inThis = shapesIn![all.indexOf(bx)], pickV = shownIn(all.indexOf(bx));
+    if (!allOn) gripNow = pickV;
     const shown: Voicing[] = allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
     for (const w of shown) {
       w.frets.forEach((f, s) => { if (f !== null) bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); });
@@ -529,12 +531,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     arrow.append(S('path', { d: 'M2 8h11M9 4l4 4-4 4', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     pairEl = H('span', { class: 'pair', role: 'group', 'aria-label': 'The move’s two chords on the neck' }, bs[0], arrow, bs[1]);
   }
+  // the grip drawn, and whether players are taught it or it is only a shape that fits (RNA4)
+  const grip = gripNow ? [' · ', H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}`)] : [];
   const sub = v === 'chord' && beginner
     // Beginner: the chord, its notes, and its place in the key in plain words
-    ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]), ` · ${c!.notes.map(pretty).join(' ')}`,
+    ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]), ...grip, ` · ${c!.notes.map(pretty).join(' ')}`,
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : [` · in ${keyName}`]))
     : v === 'chord'
-    ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]),
+    ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]), ...grip, ...(grip.length ? [' ·'] : []),
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
       ' ', H('span', { class: 'ds-how' }, ...(less ? [`numbered from ${pretty(one)}`]
         // (the major pentatonic's 3rd of the I rubs the IV's ♭7: over all three only the minor pentatonic and the

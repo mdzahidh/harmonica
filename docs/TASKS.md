@@ -509,7 +509,7 @@ once; the Mediums are the tasks below; the Lows wait for after the review.
 - **Test:** a table of grips and fingerings in voicings.test.
 
 ### RR3.13 · RNA4 · A taught grip is told from a shape that fits, on screen
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.13
 - **Outcome:** the line under the neck names the grip drawn and, where it is on the list, says it is a standard grip;
   a shape off the list is called a shape that fits.
 - **Test:** ui-check neck-grips reads it.
