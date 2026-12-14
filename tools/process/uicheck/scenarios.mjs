@@ -326,6 +326,25 @@ export const SCENARIOS = [
           if (per.some(k => k < 2 || k > 3) || per.filter(k => k === 3).length > 2 || (i > 0 && per.some(k => k !== 2))) bad.push(`major pentatonic, box ${i + 1} (${lab}): ${per.join('')} notes per string`); } }
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'blues-words', finding: 'B11', does: 'In the Blues view in A at Beginner: the legend reads "home: A, drawn on A minor\'s map" (a blues in A is not in A minor) and calls the ♭7\'s line a line, as Beginner draws it; with A7 picked, no move carries the tag "7th harmonic". At Intermediate, a note that rubs says "bend up 1 fret" or "2 frets", never "+2"; and after a move is shown, picking a note clears the move\'s two chords from under the neck.',
+    async run(t) { const bad = [], pg = await t.open('/?view=blues');
+      await pg.click('button.root[data-r="9"]').catch(() => {}); await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150);
+      const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
+      if (!leg.includes('home: A, drawn on A minor’s map') || /A minor, the blues/.test(leg)) bad.push(`legend: "${leg.slice(0, 90)}"`);
+      if (/dotted/.test(leg)) bad.push('Beginner legend calls the ♭7 line dotted');
+      await pg.locator('button.bar').first().click(); await pg.waitForTimeout(150);
+      if (/7th harmonic/.test(await panelText(pg))) bad.push('Beginner: a move carries "7th harmonic"');
+      await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
+      const mv = pg.locator('aside.panel button.move').first();
+      if (await mv.count()) { await mv.click(); await pg.waitForTimeout(150);
+        if (!(await pg.$('.dock-body .pair'))) bad.push('a move shows no pair under the neck'); }
+      const notes = pg.locator('.mapwrap svg g.note circle'), n = await notes.count(); let rub = '';
+      for (let i = 0; i < n && !rub; i++) { await notes.nth(i).click({ force: true }).catch(() => {}); await pg.waitForTimeout(60);
+        const txt = await panelText(pg); if (/rubs: bend/.test(txt)) rub = txt.match(/rubs: bend[^\n]*/)[0];
+        if (i === 0 && await pg.$('.dock-body .pair')) bad.push('after a note is picked the move’s two chords stay under the neck'); }
+      if (!rub) bad.push('no note that rubs found'); else if (!/bend up \d frets? to/.test(rub) || /\+\d/.test(rub)) bad.push(`"${rub}"`);
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');

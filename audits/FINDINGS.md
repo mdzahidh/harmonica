@@ -51,7 +51,6 @@ caught it.
 | K36 | Low | Smaller items in the chord panel ("I6" for C6; the typing of F♯♯ and E♭♭ was fixed in RR2.4) | THEORY-1, DO-3 | b §4 | open |
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
 | N6 | Low | "Plain minor" here is "natural minor" elsewhere (its first half, which scale the degrees count against, fixed in RR2.6) | THEORY-9, UXC-1 | b §6 | open |
-| B11 | Low | A "7th harmonic" tag remains at Beginner in the Blues view | LVL-3 | b §8 | open |
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
@@ -69,6 +68,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| B11 | Low | A "7th harmonic" tag remains at Beginner in the Blues view | LVL-3 | b §8 | fixed 2026-12-14 RR3.7 |
 | G11 | Medium | No grip may skip a string, so the common shell voicings (3x343x) are never offered | VOIC-2 | b §7 | fixed 2026-12-14 RR3.6 |
 | G15 | Medium | The scale of a borrowed ♭VII depends on its 7th: Mixolydian for B♭ and B♭7, Lydian for B♭maj7 | THEORY-8 | b §7 | fixed 2026-12-14 RR3.6 |
 | G16 | Low | Smaller items on the neck, and the default string set for triads | VOIC-4, LVL-3 | b §7 | fixed 2026-12-14 RR3.6 |

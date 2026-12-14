@@ -248,7 +248,7 @@ function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>, l
     H('h3', { class: 'sub3' }, 'Bends and slides, most played first', info('bends')),
     commonNote(c, b),
     H('ol', { class: 'moves-r' }, ...mv.slice(0, lv === 'beginner' ? 3 : undefined).map(m => H('li', { class: m.kind },
-      moveLine(m, root, c), H('small', {}, (lv === 'beginner' ? m.why.split(' | ')[0] : m.why.replace(' | ', '. ')) + '.'), ...(m.kind === 'hold' ? [] : [ruler(m, root)])))));
+      moveLine(m, root, c, lv), H('small', {}, (lv === 'beginner' ? m.why.split(' | ')[0] : m.why.replace(' | ', '. ')) + '.'), ...(m.kind === 'hold' ? [] : [ruler(m, root)])))));
 }
 
 /** what every move is about: the pentatonic lacks each chord's 3rd (its 5th harmonic), and the space
@@ -266,13 +266,14 @@ function commonNote(c: BluesChord, b: ReturnType<typeof blues>) {
 
 /** "1  curl  C → C♯  ♭3 → 3": the notes in this key, and the intervals that hold in any key; over IV7
  *  and V7 the intervals again from the chord's root, where the move often makes more sense */
-function moveLine(m: PracticeMove, root: string, c: BluesChord) {
+function moveLine(m: PracticeMove, root: string, c: BluesChord, lv: Lv = 'intermediate') {
   const seq = (a: string, via: string[], b: string) => m.kind === 'hold' ? a : [a, ...via, b].join(' → ');
   const notes = seq(m.from, m.via.map(v => v.name), m.to);
   const ints = seq(m.fromI, m.via.map(v => v.i), m.toI);
   return H('div', { class: 'mline' }, H('span', { class: 'rank' }, String(m.rank)), H('span', { class: `kind ${m.kind}` }, m.kind),
-    H('b', {}, notes), tag(m.reason),
-    ...(m.stop?.label === '7/4' ? [info('harmonic7')] : []),
+    // (no "7th harmonic" at Beginner, where the harmonics are not taught: B11)
+    H('b', {}, notes), ...(lv === 'beginner' && m.reason === '7th harmonic' ? [] : [tag(m.reason)]),
+    ...(m.stop?.label === '7/4' && lv !== 'beginner' ? [info('harmonic7')] : []),
     H('span', { class: 'ints' }, ...(m.chordI ? [`${ints} in ${root}`, H('span', { class: 'sep' }, '·'),
       H('span', { class: 'chord' }, `${seq(m.chordI.from, m.chordI.via, m.chordI.to)} of ${c.name}`)] : [ints])));
 }
@@ -334,7 +335,7 @@ export function renderBluesNote(box: HTMLElement, root: string, note: string, al
     ? H('span', { class: 'ok' }, lv === 'advanced' ? `fits, h${o.harmonic}` : 'fits')
     : o.mark === 'blue' ? H('span', { class: 'blue' }, `the blue note: rub it, or curl it to ${intervalNote(o.chord.root, 4)}`)
     : o.mark === 'color' ? H('span', { class: 'ok' }, 'fits: the 13th, a color tone')
-    : H('span', { class: 'rub' }, o.bend ? `rubs: bend +${o.bend.frets} to ${o.bend.to}` : 'rubs');
+    : H('span', { class: 'rub' }, o.bend ? `rubs: bend up ${o.bend.frets} fret${o.bend.frets === 1 ? '' : 's'} to ${o.bend.to}` : 'rubs');
   box.append(
     H('p', { class: 'pkey' }, `${n.interval} from ${root} · `, t ? term(t, n.name) : n.name),
     H('p', { class: 'prole' }, n.role),

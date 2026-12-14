@@ -554,10 +554,12 @@ function syncBluesBar() {
 }
 function showBluesLegend() {
   const r = bluesRoot(), b = blues(r), items: Node[] = [
-    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), `home: ${r} minor, the blues’ root`),
+    // (a blues in A is not in A minor: its home is A, drawn on A minor's map; B11)
+    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), `home: ${r}, drawn on ${r} minor’s map`),
+    // (the ♭7's line as the map draws it: dotted, the minor 3rd's mark, except at Beginner, where every line is solid)
     item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: '#fdf3e1', stroke: '#111827', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
-      S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: '#111827', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-dasharray': '0 4.5' })),
-      'a dominant 7th: its major triad, and the dotted minor 3rd out to the ♭7'),
+      S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: '#111827', 'stroke-width': 2.6, 'stroke-linecap': 'round', ...(settings.level === 'beginner' ? {} : { 'stroke-dasharray': '0 4.5' }) })),
+      settings.level === 'beginner' ? 'a dominant 7th: its major triad, and the line out to the ♭7' : 'a dominant 7th: its major triad, and the dotted minor 3rd out to the ♭7'),
   ];
   if (settings.penta) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#2563eb', 'stroke-opacity': 0.22, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 })),
@@ -596,11 +598,12 @@ let fromTyping = false;
 // a chord gone to from a move: drawn where the move showed it, until the box is typed in again
 let pinAt: Pt[] | null = null;
 const clearTyped = () => { if (!fromTyping) pinAt = null; if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
-function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
+// (in the blues a new pick also clears a move's two chords from under the neck; B11)
+function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 /** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
 const noteNames = (p: Pt) => shownNames(model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? names(p));
-function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
+function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 
 // ---------------------------------------------------------------- back and forth
 // Every chord (or note) gone to in the Key view is a stop on a trail: Back and Forward step along it, as a

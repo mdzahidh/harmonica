@@ -461,7 +461,7 @@ A professional guitarist checks this first. Every shape is one a hand holds and 
 - **Evidence:** b §7.
 
 ### RR3.7 · B11 · The Blues view's small untruths
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-14 RR3.7
 - **Outcome:** "Bend up 2 frets", not "+2". The legend says "A, drawn on A minor's map": a blues in A is not in A minor. No "7th harmonic" tag at
   Beginner. The line to the ♭7 is drawn as the legend says. The neck's footer clears with the move.
 - **Evidence:** b §8.
