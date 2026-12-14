@@ -73,6 +73,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| G17 | High | The neck called a chord "borrowed from the parallel key" when some of its notes are in neither key (G°7 in C: "the C minor scale with the chord’s D♭ and F♭ (borrowed from the parallel key)") | THEORY-8 | batch RR2 (seen while building RR2.3) | fixed 2026-12-14 RR2 end |
 | T1 | Medium | Three test blocks take the book as their authority ("matches the book (Chapter 8)", "the blues in A (Chapter 10)", "the bends the book names"): what they lock is unverified until derived from standard theory | SAY-5 | b §14 | fixed 2026-12-14 RR2.12 |
 | N5 | Medium | Tuning detail in the note panel is at the wrong level and tied to the wrong point | LVL-3, DEEP-2 | b §6 | fixed 2026-12-14 RR2.11 |
 | K16 | Medium | ii° → V shows F → G♯, an augmented 2nd, as the voice move | THEORY-4 | a; b §2 | fixed 2026-12-13 RR2.10 |

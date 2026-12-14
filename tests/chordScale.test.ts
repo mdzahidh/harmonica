@@ -209,3 +209,27 @@ describe('K37: a minor key’s V is the key’s own on the neck (decision 4)', (
     }
   });
 });
+
+describe('THEORY-8: "borrowed from the parallel key" is said only of a chord the parallel key holds (G17)', () => {
+  const TONICS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
+  const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const SYMS = ['', 'm', '7', 'maj7', 'm7', '°', '°7', 'ø7', '6', 'add9', 'sus4', '+'];
+  const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10, 11];
+
+  it('in all 24 keys, any chord the line calls borrowed has every note in the parallel key', () => {
+    const bad: string[] = [];
+    for (const t of TONICS) for (const kind of ['', 'm'] as const) {
+      const par = (kind ? MAJ : MIN).map(f => mod(pcOf(t) + f, 12));
+      for (const r of ROOTS) for (const sym of SYMS) {
+        const c = read(r + sym), how = chordScale(c, K(t, kind)).how;
+        if (how.includes('borrowed') && !c.notes.every(n => par.includes(pcOf(n)))) bad.push(`${c.name} in ${t}${kind}: ${how}`);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+
+  it('G°7 in C: the C minor scale with its D♭ and F♭, not "borrowed"; A♭ in C is borrowed', () => {
+    expect(scaleOf('G°7', K('C')).how).not.toContain('borrowed');
+    expect(scaleOf('Ab', K('C')).how).toContain('borrowed from the parallel key');
+  });
+});

@@ -104,7 +104,9 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
     const pn = build(pl), pm = modeOf(pn), parName = `${pretty(par.tonic)} ${par.kind ? 'minor' : 'major'}`;
     if (pm && suits(pm, toneFrets, pch.length) && ((!pch.length && !key.kind) || (!mode && pch.length < changed.length))) {
       notes = pn; mode = pm;
-      how = pch.length ? `the ${parName} scale with the chord’s ${pch.map(pretty).join(' and ')} (borrowed from the parallel key)`
+      // ("borrowed" only where the parallel key holds every note of the chord: G°7 in C keeps D♭ and F♭ from neither
+      // key, and is not borrowed. Finding G17)
+      how = pch.length ? `the ${parName} scale with the chord’s ${pch.map(pretty).join(' and ')}`
         : pcOf(root) === pcOf(par.tonic) ? `the ${parName} scale (borrowed from the parallel key)`
         : `the ${parName} scale from ${pretty(root)} (borrowed from the parallel key)`;
     }
