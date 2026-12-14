@@ -482,7 +482,7 @@ once; the Mediums are the tasks below; the Lows wait for after the review.
 - **Test:** chordScale RNB1, RNB2.
 
 ### RR3.9 · RNB4, RNB6, RNB7 · The Blues view's scale lines say only what holds
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.9
 - **Outcome:** under a blues chord: "its chord scale, D Mixolydian, the G major scale from D; over all three
   chords players mostly use the minor pentatonic and the blues scale, the major pentatonic over the I". The major
   pentatonic's caption names the 3rds it brings (the I's and the IV's). The article says the open box takes one

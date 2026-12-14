@@ -307,13 +307,14 @@ export const SCENARIOS = [
       if (all.join('') !== alone.join('')) bad.push(`F, all boxes: labelled ${all.join(' ')}, each box alone ${alone.join(' ')}`);
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'blues-scales', finding: 'G7, G14', does: 'In the Blues view in A, click the bars of A7, D7 and E7: the line under the neck names each chord\'s own scale as its Mixolydian (A, D, E Mixolydian), never a scale of A minor. Pick the major pentatonic and walk its five boxes: each holds two notes on every string (the box at the nut may carry one more, as the minor pentatonic\'s does).',
+  { name: 'blues-scales', finding: 'G7, G14', does: 'In the Blues view in A, click the bars of A7, D7 and E7: the line under the neck names each chord\'s own scale as its Mixolydian (A, D, E Mixolydian) and its parent major scale, never a scale of A minor, and offers over all three chords only the minor pentatonic and the blues scale. Pick the major pentatonic and walk its five boxes: each holds two notes on every string (the box at the nut may carry one more, as the minor pentatonic\'s does).',
     async run(t) { const bad = [], pg = await t.open('/?view=blues');
       await pg.click('button.root[data-r="9"]').catch(() => {}); await pg.waitForTimeout(150);
       for (const [bar, want] of [[0, 'A Mixolydian'], [4, 'D Mixolydian'], [8, 'E Mixolydian']]) {
         await pg.locator('button.bar').nth(bar).click(); await pg.waitForTimeout(150);
         const how = ((await pg.textContent('.dock-body .ds-what')) ?? '').replace(/\s+/g, ' ');
-        if (!how.includes(want) || /minor scale/.test(how)) bad.push(`bar ${bar + 1}: "${how.slice(0, 120)}"`); }
+        // (the Mixolydian's parent scale named, and the major pentatonic not offered over all three: RNB4)
+        if (!how.includes(want) || /minor scale|the pentatonics/.test(how) || !/the [A-G][♯♭]? major scale from/.test(how)) bad.push(`bar ${bar + 1}: "${how.slice(0, 160)}"`); }
       const chip = pg.locator('.dock-body .modes.blues button', { hasText: 'major pentatonic' });
       if (!(await chip.count())) bad.push('no major pentatonic to pick');
       else { await chip.first().click(); await pg.waitForTimeout(150);

@@ -112,7 +112,7 @@ export interface DockInput {
 const BLUES_SCALES: [string, number[], string, Parameters<typeof info>[0]][] = [
   ['minor pentatonic', [0, 3, 5, 7, 10], 'the three roots and their ♭7s', 'pentatonic'],
   ['blues scale', [0, 3, 5, 6, 7, 10], 'the minor pentatonic and the ♭5', 'bluesScale'],
-  ['major pentatonic', [0, 2, 4, 7, 9], 'the 3rds the minor lacks, no ♭7s', 'majorPentatonic'],
+  ['major pentatonic', [0, 2, 4, 7, 9], 'the 3rds of the I and the IV, no ♭7s', 'majorPentatonic'],
 ];
 const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both pentatonics and the ♭5
 let bluesPick = 0;
@@ -537,7 +537,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]),
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
       ' ', H('span', { class: 'ds-how' }, ...(less ? [`numbered from ${pretty(one)}`]
-        : blDom ? [`numbered from ${pretty(one)} · its chord scale, ${sc!.name.replace(/ \(.*\)$/, '')} (the major scale with a ♭7); over all three chords players mostly use the pentatonics and the blues scale`]
+        // (the major pentatonic's 3rd of the I rubs the IV's ♭7: over all three only the minor pentatonic and the
+        // blues scale, RNB4)
+        : blDom ? [`numbered from ${pretty(one)} · its chord scale, ${sc!.name.replace(/ \(.*\)$/, '')}, ${sc!.how}; over all three chords players mostly use the minor pentatonic and the blues scale, the major pentatonic over the I`]
         : [`numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`])))
     // (Beginner: the key's scale by its plain name, and no word of numbers the neck does not show there, G16)
     : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(beginner && !bl ? `the ${keyName} scale` : scaleName)),

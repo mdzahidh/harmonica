@@ -64,14 +64,14 @@ caught it.
 | RB10 | Low | Test comments that overstate (D → E "reaches every note", every bend "lands on a chord tone") | THEORY-4 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | G18 | Low | G16's items left after RR3.6: no scale name for G7♭9 in C (Mixolydian ♭9) or a 7♯5 (whole-tone); a major triad on V of a minor key marks ♭9 and ♭13 as avoid notes; the 13 over a ii m7 (one line at Advanced); upper-triad charts over the bare root ("Am over D" fingered as a chord with no 3rd); the box's names and wording ("the C box", "C shape box", "C (3) shape"); two neighboring "A (4) shape" labels at the nut in five keys | VOIC-4, THEORY-8, NECK-2 | b §7, re-filed from G16 by RR3.6 | open |
 | RNB3 | Medium | Borrowed chords are uneven: ♭VII takes the key's notes (decision 8) while E♭ in C takes E♭ Ionian and Gm in C G Phrygian, though the key's notes make E♭ Lydian and G Dorian; the article's "where the key's notes make no scale" is not what the code does | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | open |
-| RNB4 | Medium | The Blues chord line says "players mostly use the pentatonics" over all three chords (the major pentatonic's C♯ rubs D7's C) and "the major scale with a ♭7" names no major scale | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | open |
-| RNB6 | Low | The major pentatonic's caption "the 3rds the minor lacks" overstates: A major pentatonic has C♯ and F♯, not the V's G♯ | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | open |
-| RNB7 | Low | The article's "two notes on every string" is not true of the open box (A, B, C♯ on the A string in A) | NECK-1 | fresh read of RR3 (audits/review-rr3-b.md) | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RNB4 | Medium | The Blues chord line says "players mostly use the pentatonics" over all three chords (the major pentatonic's C♯ rubs D7's C) and "the major scale with a ♭7" names no major scale | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | fixed 2026-12-14 RR3.9 |
+| RNB6 | Low | The major pentatonic's caption "the 3rds the minor lacks" overstates: A major pentatonic has C♯ and F♯, not the V's G♯ | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | fixed 2026-12-14 RR3.9 |
+| RNB7 | Low | The article's "two notes on every string" is not true of the open box (A, B, C♯ on the A string in A) | NECK-1 | fresh read of RR3 (audits/review-rr3-b.md) | fixed 2026-12-14 RR3.9 |
 | RNB1 | High | An altered dominant on a tritone-substitute root kept the Lydian-dominant notes under the old line: D♭7♭9 in C read "the C major scale with the chord’s D♭ and A♭ and C♭ and E𝄫" with a B♭ in neither | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | fixed 2026-12-14 RR3.8 |
 | RNB2 | High | The tritone substitute was found only when spelled a letter above its target: B7 in B♭ is "♭II7 → I Tritone substitute" in the panel and "B Mixolydian" on the neck | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | fixed 2026-12-14 RR3.8 |
 | RNB5 | Medium | The tritone-substitute line states one reading as fact (E♭7 in C "for A7, resolving a half step down to D"; it is as often ♭III7) | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | fixed 2026-12-14 RR3.8 |

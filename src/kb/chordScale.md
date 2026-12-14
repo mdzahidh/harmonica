@@ -9,8 +9,8 @@ see: modes, avoidNote, closeTriads, upperTriads, voicings
 
 - Dm7 in C is D Dorian (C major from D); in B♭ it is D Phrygian. See [[modes]].
 - A chord from outside the key brings its own notes in. In A minor, E7's G♯ makes E Phrygian dominant. In C, A7's C♯ makes A Mixolydian ♭13, and the borrowed B♭ makes B♭ Lydian (B♭7: B♭ Lydian dominant).
-- A chord borrowed from the parallel minor where the key's notes make no scale for it takes the minor key's: A♭ in C is A♭ Lydian.
-- A tritone substitute (D♭7 in C, for G7, resolving a half step down to C) takes Lydian dominant, the scale players use over one.
+- Most chords borrowed from the parallel minor take the minor key's scale: A♭ in C is A♭ Lydian, E♭ is E♭ Ionian. The ♭VII is the exception above.
+- A dominant 7th off the key a half step above one of its roots takes Lydian dominant, the scale players use over a tritone substitute (D♭7 in C: as one, it stands for G7 and resolves a half step down to C).
 
 The chips show it: chord tones outlined, tensions plain, [[avoidNote|avoid notes]] dashed.
 
