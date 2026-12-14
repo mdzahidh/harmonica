@@ -485,3 +485,16 @@ describe('THEORY-1, THEORY-4: numerals, voice lines and words after a respelling
     expect(g?.moves.map(v => v.from)).toContain('C♯');
   });
 });
+
+describe('THEORY-2: a respelled leading-tone 7th says whose notes it holds (the fresh read of RR2, RA15)', () => {
+  it('in every minor key, the °7 on 2, 4 and ♭6 is the key’s vii°7 respelled: said, and its first row is home', () => {
+    for (const t of ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D']) {
+      const k = ctx(t, 'm'), lt = spellUp(t, 6, 11).replace(/♯♯/g, '𝄪');
+      for (const [st, fr] of [[1, 2], [3, 5], [5, 8]]) {
+        const r = spellUp(t, st, fr), s = (plainName(r) === r ? r : plainName(r)) + '°7', c = read(s);
+        expect(jobIn(c, k, 'intermediate')?.note, `${s} in ${t} minor`).toContain(`the key’s leading-tone 7th, ${lt}°7`);
+        expect(readIn(c, k, 'intermediate').goes[0]?.other.name, `${s} in ${t} minor`).toBe(`${t}m`);
+      }
+    }
+  });
+});

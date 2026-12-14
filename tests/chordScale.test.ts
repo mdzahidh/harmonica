@@ -278,3 +278,11 @@ describe('THEORY-8: no scale with two names on one fret (the fresh read of RR2, 
     expect([sc.name, sc.how]).toEqual(['C E♭ G♭ B𝄫', 'not a scale of C major: its notes alone (the diminished scale, whole–half, fits any °7)']);
   });
 });
+
+describe('THEORY-8: a dominant 7sus4 keeps the key’s Mixolydian (the fresh read of RR2, RA16)', () => {
+  it('C7sus4 in C is C Mixolydian, not "borrowed" C Aeolian; G7sus4 in C stays G Mixolydian', () => {
+    expect(scaleOf('C7sus4', K('C')).name).toBe('C Mixolydian');
+    expect(scaleOf('C7sus4', K('C')).how).not.toContain('borrowed');
+    expect(scaleOf('G7sus4', K('C')).name).toBe('G Mixolydian');
+  });
+});

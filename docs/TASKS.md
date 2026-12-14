@@ -387,7 +387,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
   where the spelling the user sees makes one; vii° → I's text matches its voice line.
 
 ### RR2.24 · RA15, RA16 · The key's own °7 on another root, and a 7sus4's scale
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.24
 
 ### RR2.25 · RB2, RB3, RB4 · The circle of fifths in minor keys
 **Tier:** theory · **Status:** todo

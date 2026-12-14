@@ -151,7 +151,12 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
       // finding RA8)
       .filter(w => !(dom7 && TRIAD_ONLY.test(w.head)) && !(has(c, '7') && /^(Neapolitan|The minor key’s dominant)/.test(w.head))) : [];
   const r = inside && atLeast(lv, 'intermediate') && known ? roleIn(key, core) : undefined;
-  const note = known ? minorDominant(c, key, core) : undefined;
+  // a °7 spelled outside the key that holds the notes of the key's leading-tone 7th (B°7 = G♯°7 in A minor): its
+  // spelling is outside, its sound is the key's own, and the panel says so (RA15)
+  const ltc = spellUp(key.tonic, 6, 11), ltn = chordNotes(ltc, '°7'), same7 = isDim7(c) && !inside && pcOf(c.root) !== pcOf(ltc)
+    && c.notes.every(n => ltn.some(x => pcOf(x) === pcOf(n)));
+  const note = same7 ? `Spelled from ${c.root}, these are the notes of the key’s leading-tone 7th, ${pretty(ltc)}°7 (${ltn.map(pretty).join(' ')})${key.kind ? '' : ', borrowed from the parallel minor'}: it leads home as that chord does.`
+    : known ? minorDominant(c, key, core) : undefined;
   return { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}), ...(note ? { note } : {}) };
 }
 
@@ -167,7 +172,10 @@ const isDim7 = (c: TypedChord) => has(c, '♭3') && has(c, '♭5') && (has(c, '�
 export function dim7Targets(c: TypedChord, key: Key): MoveData[] {
   const tonic = keyChords(key)[0], first = (pcOf(c.root) + 1) % 12;
   const ts = keyChords(key).filter(y => (y.q === '' || y.q === 'm') && c.notes.some(n => (pcOf(n) + 1) % 12 === pcOf(y.root)));
-  ts.sort((a, b) => +(pcOf(b.root) === first) - +(pcOf(a.root) === first));
+  // the key's home first where it is a target (B°7 in A minor is A minor's vii°7 respelled: to Am before C; RA15), then
+  // the typed root's own target
+  const isHome = (y: { root: string; q: string }) => pcOf(y.root) === pcOf(tonic.root) && y.q === tonic.q;
+  ts.sort((a, b) => +isHome(b) - +isHome(a) || +(pcOf(b.root) === first) - +(pcOf(a.root) === first));
   return ts.flatMap(y => {
     const yc = chordOf(y.root + y.q), as = chordOf(spellUp(y.root, 6, 11) + '°7');
     if (!yc || !as) return [];

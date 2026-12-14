@@ -104,7 +104,9 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
     const pch = c.notes.filter(n => pcOf(pl.get(steps(root, n))!) !== pcOf(n));
     for (const n of c.notes) pl.set(steps(root, n), n);
     const pn = build(pl), pm = modeOf(pn), parName = `${pretty(par.tonic)} ${par.kind ? 'minor' : 'major'}`;
-    if (pm && suits(pm, toneFrets, pch.length) && ((!pch.length && !key.kind) || (!mode && pch.length < changed.length))) {
+    // (a dominant 7sus4 keeps the key's scale where it makes one: C7sus4 in C is C Mixolydian, not C minor's Aeolian; RA16)
+    const sus7 = sus && toneFrets.includes(10);
+    if (pm && suits(pm, toneFrets, pch.length) && ((!pch.length && !key.kind && !(sus7 && mode)) || (!mode && pch.length < changed.length))) {
       notes = pn; mode = pm;
       // ("borrowed" only where the parallel key holds every note of the chord: G°7 in C keeps D♭ and F♭ from neither
       // key, and is not borrowed. Finding G17)
