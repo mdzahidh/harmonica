@@ -26,9 +26,10 @@ describe('the knowledge base', () => {
     expect(new Set(texts).size).toBe(texts.length);
   });
   it('every ⓘ and linked term in the app has its article', () => {
-    const src = ['info', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main', 'guide'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const src = ['info', 'infoFacts', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main', 'guide'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     const keys = new Set([...src.matchAll(/(?:info|term)\('(\w+)'/g), ...src.matchAll(/sec\(\s*(?:'[^']*'|`[^`]*`)\s*,\s*'(\w+)'/g)].map(m => m[1]));
-    const entries = [...readFileSync('src/view/info.ts', 'utf8').matchAll(/^ {2}(\w+): [{n]/gm)].map(m => m[1]);
+    const entries = [...readFileSync('src/view/infoFacts.ts', 'utf8').matchAll(/^ {2}(\w+): [{n]/gm)].map(m => m[1]);
+    expect(entries.length).toBeGreaterThan(30);           // the facts are read (they moved out of info.ts once)
     for (const k of [...keys, ...entries]) expect(ids, k).toContain(k);
   });
 });

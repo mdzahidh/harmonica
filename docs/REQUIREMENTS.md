@@ -32,6 +32,7 @@ Aliases (files in `tests/`):
 | home | tests/homeMap.test.ts | story | tests/keyStory.test.ts |
 | blues-ctx | tests/bluesContext.test.ts | blues-moves | tests/bluesMoves.test.ts |
 | kb | tests/kb.test.ts | process | tests/process.test.ts |
+| facts | tests/infoFacts.test.ts | | |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -144,7 +145,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | INFO-1 | Every term on screen has an ⓘ: a one-line answer, a fact drawn from what is on screen, and a way into its article. Esc closes it. | G4, G9 | M | ✅ | `ui-check: info-popups`, `kb: every ⓘ and linked term in the app has its article` |
-| INFO-2 | Every fact an ⓘ computes is true of the key and the chord on screen, in every key. | G1, G4 | M | 🟡 | manual: review audit |
+| INFO-2 | Every fact an ⓘ computes is true of the key and the chord on screen, in every key. | G1, G4 | M | 🟡 | `facts: ⓘ facts: the keys a chord links`, `facts: ⓘ facts: open bass strings in the blues`, `facts: ⓘ facts: the circle of fifths in a minor key`, manual: review audit |
 | INFO-3 | Each ⓘ opens the article about its own term. | G4 | M | 🟡 | `kb: every ⓘ and linked term in the app has its article` |
 | INFO-4 | Every tip is true, and points only at what the current level shows. | G4, G2 | S | 🟡 | `kb: every help card link and tip names an article, and no tip is said twice` |
 | INFO-5 | A tooltip says what the click will do, or what the mark means. | G4, G9 | S | 🟡 | manual: review audit |

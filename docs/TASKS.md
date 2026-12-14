@@ -103,7 +103,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §4.
 
 ### RR1.2 · H1, H2, H3 · Three ⓘ facts
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR1.2
 - **H1:** the two keys named are the chord's own key (where a major triad is I, a minor triad vi) and the
   next key clockwise on the circle of fifths. For Am: C and G (they differ by one note, F and F♯). For C: C
   and G. **Test:** for all 24 triads the two keys named differ by exactly one

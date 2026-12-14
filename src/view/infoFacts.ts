@@ -1,0 +1,215 @@
+// The ⓘ popups' facts: for each term, a sentence about what is on screen (the home key or the chord selected).
+// Pure: no DOM, so each fact can be tested in every key (info.ts draws the popup).
+import type { Row } from '../core/cd';
+import { mapRoot, tonicName } from './homeMap';
+import { blues, cycle, dominantOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
+import { interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
+
+export interface InfoContext {
+  home: [number, '' | 'm'];
+  homeName: string;          // "C" or "Am"
+  keyName: string;           // "C major"
+  rows: Row[];               // the home's whole neighborhood (all 24 triads and the key's diminished chord)
+  sel: Triad | null;         // the chord selected on the map
+  selRow: Row | null;
+}
+/** each term's article is in the knowledge base (src/kb/<key>.md); here only its fact: a sentence about what is on
+ *  screen, the home key or the chord selected */
+interface Entry { fact(c: InfoContext): string }
+
+const triads = (c: InfoContext) => c.rows.filter(r => r.kind !== '°' && !r.home);
+const list = (xs: string[]) => xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+
+// the open strings E A D G B E: in A the roots A D E are all open bass strings; in E, E and A are, and B is not
+// (B7, x21202, is the open chord players use for it)
+export const OPEN_ROOTS = 'In A, all three roots are open bass strings. In E, two are, and B7 is an easy open chord.';
+
+/** the two major keys that hold a triad and are neighbors on the circle of fifths: its own key (where a major triad
+ *  is I, a minor triad vi) and the next key clockwise (where it is IV, or ii). For Am: C and G (F and F♯ differ) */
+export function neighborKeys(t: Triad): [string, string] {
+  const k = keysOf(t).major, at = (n: string) => k.find(x => x.numeral === n)!.key;
+  return t.kind ? [at('vi'), at('ii')] : [at('I'), at('IV')];
+}
+
+const none = { fact: () => '' };
+export const INFO: Record<string, Entry> = {
+  intervals: none, modes: none, boxes: none, voicings: none, closeTriads: none, upperTriads: none,
+  vl: {
+    fact: c => {
+      const ts = triads(c), smooth = ts.filter(r => r.vl <= 2).sort((a, b) => a.vl - b.vl);
+      const outside = smooth.filter(r => r.order > 0), far = ts.filter(r => r.order === 0).sort((a, b) => b.vl - a.vl)[0];
+      return `From ${c.homeName}, ${smooth.length} chords are within 2 frets: ${list(smooth.map(r => r.chord))}.`
+        + (outside.length && far ? ` Some are outside the key (${list(outside.slice(0, 3).map(r => r.chord))}), while ${far.chord} (${far.key}), inside it, is ${far.vl} frets away. Close for the hand is not the same as close in the key.` : '');
+    },
+  },
+  td: {
+    fact: c => {
+      const ts = triads(c), near = [...ts].sort((a, b) => a.td12 - b.td12)[0];
+      const twist = ts.filter(r => r.vl <= 2).sort((a, b) => b.td12 - a.td12)[0];
+      return `The chord nearest ${c.homeName} by ear is ${near.chord}${near.key ? ` (${near.key})` : ''}, TD ${near.td12.toFixed(2)}.`
+        + (twist ? ` ${c.homeName} → ${twist.chord} moves only ${twist.vl} fret${twist.vl === 1 ? '' : 's'}, yet its TD is ${twist.td12.toFixed(2)}: easy for the hand, far for the ear.` : '');
+    },
+  },
+  scale: {
+    fact: c => {
+      const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
+      const up = spellUp(tonic, 4, 7), sharp = spellUp(tonic, 3, 6);
+      const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7), h = tonicName(r, k);
+      const tt = !k ? `The tritone here is ${lt}–${four}; put ${v} under it and you get ${v}7, the engine of ${v}7 → ${tonic}. `
+        : `${c.keyName} (natural minor) has its relative major’s tritone, ${lt}–${four}, in ii°; for a real pull home, minor keys raise the 7th: ${spellUp(h, 4, 7)}7 → ${c.homeName}. `;
+      return tt + `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${tonicName(r + 7, 'm')} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
+    },
+  },
+  circle: {
+    fact: c => {
+      const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
+      const arc = [spellUp(tonic, 3, 5), tonic, spellUp(tonic, 4, 7), spellUp(tonic, 1, 2), spellUp(tonic, 5, 9), spellUp(tonic, 2, 4), spellUp(tonic, 6, 11)];
+      // a minor key has its relative major's seven notes, counted from its own tonic (the 5th of the arc):
+      // A minor is F C G D A E B, four fifths below A to two above; its neighbors are the minor keys a 5th away
+      if (k) return `${c.keyName} is the arc ${arc.join(' ')}: four fifths below the tonic to two above. One step clockwise is ${tonicName(r + 7, 'm')} minor, one step back ${tonicName(r + 5, 'm')} minor: each keeps six of these notes.`;
+      return `${c.keyName} is the arc ${arc.join(' ')}: a fifth below the tonic to five above. One step clockwise, ${spellUp(tonic, 4, 7)} major, keeps six of them and sharpens ${arc[0]}.`;
+    },
+  },
+  color: {
+    fact: c => {
+      const ts = triads(c), near = ts.filter(r => r.td12 < 5.5), out = near.filter(r => r.order > 0);
+      return `${near.length} of the 23 other triads are near ${c.homeName} (TD < 5.5)${out.length ? `, and ${out.length} of those are outside the key: ${list(out.map(r => r.chord))}. These are the easiest outside chords to borrow.` : '.'}`;
+    },
+  },
+  moves: {
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Alternate L and R from C and you walk the line of fifths: C, Em, G, Bm, D… Alternate P and L and after six chords you are home again: C, Cm, A♭, A♭m, E, Em (the hexatonic cycle, a favorite of film composers).';
+      const hex = cycle(pcOf(t.names[0]), t.kind, ['P', 'L']);
+      return `Alternate P and L from ${triadName(t)} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This hexatonic cycle is a favorite of film composers.`;
+    },
+  },
+  v7: {
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Any major or minor chord can be approached from its own V7.';
+      const d = dominantOf(t), rn = c.selRow?.key;
+      return rn && rn !== 'I' && rn !== 'i'
+        ? `${triadName(t)} is ${rn} in ${c.keyName}, so ${d.v7} → ${triadName(t)} borrows a dominant from outside the key. Musicians call ${d.v7} a secondary dominant, written V7/${rn}.`
+        : `${d.v7} → ${triadName(t)} works from anywhere: whatever came before, ${d.v7} announces that ${triadName(t)} is coming.`;
+    },
+  },
+  toAny: {
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Click a chord to see the moves that lead to it in any key.';
+      const any = movesToAnyKey(t);
+      return `${any[0].chord} and ${any[1].chord} lead to ${triadName(t)} in every key, and ${any.slice(2).map(a => a.chord).join(', ')} lead back by one flip. Below them, the home key decides which of these matter most, and adds its own.`;
+    },
+  },
+  readings: {
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Click a chord to see which of its moves the key gives a meaning to.';
+      const key = { tonic: tonicName(...c.home), kind: c.home[1] }, os = movesOut(key, t), n = os.filter(o => interpretation(o)).length;
+      return `${n} of ${triadName(t)}’s three moves ${n === 1 ? 'reads' : 'read'} differently in ${c.keyName}.`;
+    },
+  },
+  into: {
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'Click a chord to see what leads into it in this key.';
+      const key = { tonic: tonicName(...c.home), kind: c.home[1] }, ins = movesIn(key, t);
+      return ins.length ? `In ${c.keyName}, the first move that pulls toward ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term.toLowerCase()}.` : '';
+    },
+  },
+  sub: {
+    fact: c => {
+      const t = c.sel;
+      if (!t) return 'ii–V–I in C is Dm7 → G7 → C. With the substitute it becomes Dm7 → D♭7 → C, and the bass walks down D, D♭, C.';
+      const d = dominantOf(t), two = spellUp(t.names[0], 1, 2);
+      return `ii–V–I into ${triadName(t)}: ${two}${t.kind ? 'ø7' : 'm7'} → ${d.v7} → ${triadName(t)}. With the substitute: ${two}${t.kind ? 'ø7' : 'm7'} → ${d.sub} → ${triadName(t)}, and the bass walks down by half steps, ${two}, ${d.subNotes[0]}, ${t.names[0]}.`;
+    },
+  },
+  keys: {
+    fact: c => {
+      const t = c.sel;
+      if (!t) return '';
+      const [own, next] = neighborKeys(t);
+      return `${triadName(t)} is in ${own} major and ${next} major, neighbors on the circle of fifths: they differ by one note, so ${triadName(t)} can be the pivot of a move from one key to the other.`;
+    },
+  },
+  function: {
+    fact: c => {
+      const ts = c.rows.filter(r => r.order === 0 && r.kind !== '°');
+      return `In ${c.keyName}: ${ts.map(r => `${r.chord} (${r.key})`).join(', ')}.`;
+    },
+  },
+  bluesScale: {
+    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in ${c.homeName.replace('m', '')} blues the ♭3 and ♭7 are the 7th harmonics of the IV and the I.`,
+  },
+  twelveBar: {
+    fact: () => OPEN_ROOTS,
+  },
+  fit: {
+    fact: () => 'Take C in a blues in A: over A7 it grinds against the chord’s C♯ (the "♯9" sound), over D7 it is a chord tone, over E7 it pulls. Same note, three meanings.',
+  },
+  bends: {
+    fact: () => 'The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the minor and the major pentatonic.',
+  },
+  blue3: {
+    fact: c => {
+      const b = blues(c.homeName.replace('m', ''));
+      return `In ${c.homeName.replace('m', '')} it lives between ${b.note('♭3').name} and ${b.note('3').name}: curl ${b.note('♭3').name} over ${b.chords[0].name}, and leave it alone over ${b.chords[1].name}, where ${b.note('♭3').name} is the chord’s own ♭7.`;
+    },
+  },
+  harmonic7: {
+    fact: () => 'Bend the 6th (F♯ over A7) up about two thirds of a fret, 69¢, and the beating against the chord stops: that is the Blues Bend, landing on the true 7/4.',
+  },
+  keyFundamentals: {
+    fact: c => {
+      const t = tonicName(mapRoot(...c.home), '');
+      return `In ${t} major: ${spellUp(t, 3, 5)} → ${t} → ${spellUp(t, 4, 7)}. Two of the three are the IV and V of every 12-bar blues in ${t}.`;
+    },
+  },
+  keyTriads: {
+    fact: c => {
+      const t = tonicName(mapRoot(...c.home), '');
+      return `${spellUp(t, 3, 5)} ${spellUp(t, 5, 9)} ${t}, ${t} ${spellUp(t, 2, 4)} ${spellUp(t, 4, 7)} and ${spellUp(t, 4, 7)} ${spellUp(t, 6, 11)} ${spellUp(t, 1, 2)}: every note of ${t} major, each once (only ${t} and ${spellUp(t, 4, 7)} twice).`;
+    },
+  },
+  keyScale: {
+    fact: () => 'The two whole-tone sizes differ by the syntonic comma, 81/80 (22¢): the reason no fixed tuning gets every chord of a key pure.',
+  },
+  keyChords: {
+    fact: c => {
+      const t = tonicName(mapRoot(...c.home), '');
+      return `In ${t} major, ii is ${spellUp(t, 1, 2)}m: on the map its ${spellUp(t, 1, 2)} is up and to the left of ${spellUp(t, 3, 5)}, not the ${spellUp(t, 1, 2)} to the right of ${spellUp(t, 4, 7)}.`;
+    },
+  },
+  keyNeck: {
+    fact: () => '',
+  },
+  keyRelative: {
+    fact: c => c.home[1] ? `${c.keyName} uses the notes of ${tonicName(mapRoot(...c.home), '')} major.` : `${c.keyName}’s relative minor is ${tonicName(c.home[0] + 9, 'm')} minor.`,
+  },
+  fundamentals: {
+    fact: c => {
+      const r = c.homeName.replace('m', ''), [I, IV, V] = blues(r).chords;
+      return `In ${r} the three roots are ${IV.root} ← ${I.root} → ${V.root}. ${OPEN_ROOTS}`;
+    },
+  },
+  majorPentatonic: {
+    fact: () => 'Between the two pentatonics lie the blues’ gap bends: ♭3 → 3, the blue third, and 6 → ♭7.',
+  },
+  chordText: {
+    fact: () => '',
+  },
+  chordScale: {
+    fact: () => '',
+  },
+  avoidNote: {
+    fact: () => '',
+  },
+  pentatonic: {
+    fact: c => {
+      const r = c.homeName.replace('m', '');
+      return `Drop the ${r} minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.`;
+    },
+  },
+};

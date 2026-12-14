@@ -43,9 +43,6 @@ caught it.
 | KB-readingMap | High | `readingMap.md`: "C → A♭ is VL 2 but TD 4.7" is given as far for the ear; by the app's numbers it is near | KB-2 | b §9 | open |
 | KB-bluesScale | High | `bluesScale.md`, `pentatonic.md`: a root's 7th harmonic is said to be another root's pitch; they share a fret, not a pitch (471¢ and 498¢) | DEEP-2 | b §9 | open |
 | KB-upperTriads | High | `upperTriads.md`: "Am over D gives Dm9". Am over a D bass has no F | KB-2 | b §9 | open |
-| H1 | High | The ⓘ on "Keys with this chord" states a wrong fact for every minor triad | INFO-2 | b §10 | open |
-| H2 | High | Two ⓘ facts say that in A or E "all three roots are open bass strings" | INFO-2 | b §10 | open |
-| H3 | High | The circle's ⓘ in a minor key describes the wrong arc and the wrong neighbor | INFO-2 | b §10 | open |
 | U1 | High | The map opens too small to read: chord names about 7px high and note names 4px at 1440×900 | LAYOUT-1 | b §12 | open |
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
@@ -122,5 +119,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| H1 | High | The ⓘ on "Keys with this chord" states a wrong fact for every minor triad | INFO-2 | b §10 | fixed 2026-12-13 RR1.2 |
+| H2 | High | Two ⓘ facts say that in A or E "all three roots are open bass strings" | INFO-2 | b §10 | fixed 2026-12-13 RR1.2 |
+| H3 | High | The circle's ⓘ in a minor key describes the wrong arc and the wrong neighbor | INFO-2 | b §10 | fixed 2026-12-13 RR1.2 |
 | K27 | High | A major 7th's "Relative minor" row states a wrong voice move ("the 7th becomes the new chord's 5th") | THEORY-4 | b §4 | fixed 2026-12-13 RR1.1 |
 | K28 | High | The three lines written for a major 7th are reused for 6, add9 and maj9 chords, where they are false | THEORY-5 | b §4 | fixed 2026-12-13 RR1.1 |

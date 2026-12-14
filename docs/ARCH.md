@@ -54,6 +54,7 @@ Three rules hold the structure together:
 | `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings |
 | `bluesContext.ts`, `bluesMoves.ts` | A note or chord in the blues; the guide tones' moves |
 | `homeMap.ts` | A minor key drawn on its relative major's map |
+| `infoFacts.ts` | The ⓘ popups' facts: a sentence about the key or the chord on screen, for each term |
 
 **The UI (`src/view/`)**
 
@@ -64,7 +65,7 @@ Three rules hold the structure together:
 | `chordPanel.ts`, `panel.ts`, `chordShapes.ts`, `notePanel.ts` | The right panel for a chord or a note |
 | `bluesPanel.ts` | The Blues view's panel |
 | `neckDock.ts`, `neck.ts` | The fretboard under the map |
-| `info.ts`, `guide.ts` | The ⓘ popups; the help cards and tips |
+| `info.ts`, `guide.ts` | The ⓘ popups (their facts are `infoFacts.ts`); the help cards and tips |
 | `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge-base drawer, its articles, the live Key basics |
 | `svg.ts`, `style.css` | Shared SVG helpers and the one stylesheet |
 
