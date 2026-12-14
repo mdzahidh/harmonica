@@ -258,7 +258,22 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       why: `Heard as ${c.name}, but spelled ${ger.join(' ')}: the augmented 6th ${ger[0]}–${ger[3]} spreads outward by half steps onto the octave ${V.root}, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.`,
       ...voiceMoves(c.notes, V.notes), rank: 40 });
   }
+  // ♭VII7 in a major key: the backdoor cadence, first (B♭7 → C: A♭ falls to G, F to E, B♭ rises to C; RA11)
+  const I = chordOf(key.tonic);
+  if (!key.kind && I && c.type?.sym === '7' && mod(pcOf(c.root) - pcOf(key.tonic), 12) === 10 && !foreign && known)
+    goes.push({ dir: 'out', other: otherOf(I), nums: `${num} → I`, term: 'Backdoor cadence',
+      why: `${c.name} comes from the parallel minor: its ${c.notes[3]} falls a half step to ${I.notes[2]} and its root rises a whole step to ${key.tonic}. Jazz's other way home besides V7 → I.`,
+      ...voiceMoves(c.notes, I.notes), home: true, rank: -2 });
+  // a minor key's Dorian IV returns to i, the i–IV vamp run backward (D → Am in A minor, A held; RA23)
+  const i = chordOf(key.tonic + 'm');
+  if (key.kind && i && mid && known && triadQ(c) === '' && c.notes.length === 3 && mod(pcOf(c.root) - pcOf(key.tonic), 12) === 5 && !foreign)
+    goes.push({ dir: 'out', other: otherOf(i), nums: `${num} → i`, term: 'Dorian IV back to i',
+      why: `The i–IV vamp of Dorian rock and soul, run back home: ${key.tonic} is held, and the raised 6th, ${c.notes[1]}, falls back to 5.`,
+      ...voiceMoves(c.notes, i.notes), home: true, rank: -1 });
   goes.sort((a, b) => a.rank - b.rank);
+  // the key's own tonic before its parallel-mode one (G♯° in A minor: Am, then A; RA18)
+  const hm = goes.findIndex(g => g.home), pm = goes.findIndex(g => !g.home && pcOf(g.other.root) === pcOf(key.tonic));
+  if (hm > pm && pm >= 0) goes.splice(pm, 0, ...goes.splice(hm, 1));
   // a diminished 7th: read by where its notes lead, in place of the rows above (which read it from its root alone)
   if (isDim7(c) && !foreign) goes.splice(0, goes.length, ...dim7Targets(c, key).map(m => ({ ...m, rank: 0 })));
 

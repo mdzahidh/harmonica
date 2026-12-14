@@ -432,3 +432,28 @@ describe('SAY-3: lines written for a triad only where the chord is that triad (t
     expect(readIn(read('Am7'), tri, 'intermediate').smooth.some(m => !!m.why)).toBe(false);
   });
 });
+
+describe('THEORY-3: where it goes, the backdoor and the home first (the fresh read of RR2, RR2.22)', () => {
+  const MAJORS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
+  const MINORS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  it('RA11: ♭VII7 in every major key goes first to I, the backdoor cadence, its ♭6 falling to 5', () => {
+    for (const t of MAJORS) {
+      const k = ctx(t, ''), b7 = spellUp(t, 6, 10), s = (inKey(k.key, [b7]) ? b7 : plainName(b7)) + '7';
+      const g = readIn(read(s), k, 'beginner').goes[0];
+      expect([g?.nums, g?.term, pcOf(g?.other.root ?? 'C') === pcOf(t)], `${s} in ${t}`).toEqual(['♭VII7 → I', 'Backdoor cadence', true]);
+      expect(g?.moves.some(v => v.frets === -1 && pcOf(v.from) === (pcOf(t) + 8) % 12), `${s} in ${t}: ♭6 falls a half step`).toBe(true);
+    }
+  });
+  it('RA18: in every minor key vii° goes to i before I', () => {
+    for (const t of MINORS) {
+      const s = plainName(spellUp(t, 6, 11)) + '°', g = readIn(read(s), ctx(t, 'm'), 'intermediate').goes;
+      expect(g[0]?.other.name, `${s} in ${t} minor`).toBe(`${t}m`);
+    }
+  });
+  it('RA23: the Dorian IV in a minor key goes back to i, the tonic held', () => {
+    for (const t of MINORS) {
+      const s = spellUp(t, 3, 5), g = readIn(read(s), ctx(t, 'm'), 'intermediate').goes.find(x => x.nums === 'IV → i');
+      expect(g?.held.map(pcOf), `${s} in ${t} minor`).toContain(pcOf(t));
+    }
+  });
+});
