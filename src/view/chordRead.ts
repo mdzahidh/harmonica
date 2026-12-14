@@ -135,6 +135,27 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
   return { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}) };
 }
 
+/** a diminished 7th (1 ♭3 ♭5 𝄫7) */
+const isDim7 = (c: TypedChord) => has(c, '♭3') && has(c, '♭5') && (has(c, '𝄫7') || has(c, '6')) && c.notes.length === 4;
+/** Where a diminished 7th leads. Its four notes lie a minor 3rd apart, so each can be a leading tone: it is vii°7 of
+ *  every chord whose root is a half step above one of its notes (C♯°7 = E°7 = G°7 = B♭°7 leads to D, F, A♭ and B).
+ *  Its targets are the key's major and minor triads (a minor key's V too) on those roots, in the key's order, the
+ *  typed root's own target first; each row names the spelling that leads there, from its leading tone. A diminished
+ *  triad is never a target, and the common-tone diminished is left out (say less). */
+export function dim7Targets(c: TypedChord, key: Key): MoveData[] {
+  const tonic = keyChords(key)[0], first = (pcOf(c.root) + 1) % 12;
+  const ts = keyChords(key).filter(y => (y.q === '' || y.q === 'm') && c.notes.some(n => (pcOf(n) + 1) % 12 === pcOf(y.root)));
+  ts.sort((a, b) => +(pcOf(b.root) === first) - +(pcOf(a.root) === first));
+  return ts.flatMap(y => {
+    const yc = chordOf(y.root + y.q), as = chordOf(spellUp(y.root, 6, 11) + '°7');
+    if (!yc || !as) return [];
+    const home = same(y, y.q, tonic, tonic.q), tn = numeralOf(key, y.root, y.q);
+    return [{ dir: 'out' as const, other: otherOf(yc), nums: home ? `vii°7 → ${tn}` : `vii°7/${tn} → ${tn}`, term: 'Leading-tone diminished 7th',
+      why: `As ${as.name} (${as.notes.join(' ')}): its ${as.root}, the leading tone, rises a half step to ${y.root}, and the other notes step onto ${yc.name}.`,
+      ...voiceMoves(c.notes, yc.notes), home }];
+  });
+}
+
 /** everything the chord panel claims about chord c in the home key, at level lv */
 export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   const job = jobIn(c, ctx, lv);
@@ -193,6 +214,8 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       ...voiceMoves(c.notes, V.notes), rank: 40 });
   }
   goes.sort((a, b) => a.rank - b.rank);
+  // a diminished 7th: read by where its notes lead, in place of the rows above (which read it from its root alone)
+  if (isDim7(c) && !foreign) goes.splice(0, goes.length, ...dim7Targets(c, key).map(m => ({ ...m, rank: 0 })));
 
   // ---- what leads here: the key's ranked moves into its core triad, to this chord's own notes
   const v7 = chordNotes(spellUp(c.root, 4, 7), '7'), tt: Tritone = { lt: v7[1], sev: v7[3], root: c.root, third: chordNotes(c.root, cq)[1], to3rd: cq === 'm' ? 3 : 4 };

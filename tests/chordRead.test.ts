@@ -123,3 +123,67 @@ describe('SAY-3: a role is shown only where its premises hold (K40, K42)', () =>
     for (const f of ['src/view/chordPanel.ts', 'src/view/chordRead.ts', 'src/view/transitions.ts']) expect(readFileSync(f, 'utf8'), f).not.toMatch(/no standard role|leads here naturally/i);
   });
 });
+
+describe('K39: a diminished 7th is read by where its notes lead', () => {
+  // A diminished 7th is four notes a minor 3rd apart, so each can be a leading tone: it is vii°7 of the chords whose
+  // roots lie a half step above its notes. There are three such chords, each with four names (C♯°7 = E°7 = G°7 = B♭°7,
+  // leading to D, F, A♭ and B). Its targets are the key's major and minor triads (a minor key's V too) on those roots.
+  const TONICS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
+  const MINOR = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  const ALL = [...TONICS.map(t => ctx(t, '')), ...MINOR.map(t => ctx(t, 'm'))];
+  const ROOTS = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'];
+  const targets = (name: string, k: ChordCtx) => readIn(read(name), k, 'advanced').goes.map(g => g.other.name);
+
+  it('the four names of one chord list the same targets, in every key', () => {
+    const bad: string[] = [];
+    for (const k of ALL) for (let cls = 0; cls < 3; cls++) {
+      const names = ROOTS.filter((_, i) => i % 3 === cls).map(r => r + '°7');
+      const sets = names.map(n => targets(n, k).slice().sort().join(' '));
+      if (new Set(sets).size > 1) bad.push(`${k.keyName}: ${names.map((n, i) => `${n} → ${sets[i] || '–'}`).join('; ')}`);
+    }
+    expect(bad.slice(0, 4)).toEqual([]);
+  });
+
+  it('every target is a major or minor triad of the key a half step above one of its notes, spelled from its leading tone', () => {
+    const bad: string[] = [];
+    for (const k of ALL) for (const r of ROOTS) {
+      const c = read(r + '°7');
+      for (const g of readIn(c, k, 'advanced').goes) {
+        const lt = c.notes.find(n => (pcOf(n) + 1) % 12 === pcOf(g.other.root));
+        const q = g.other.name.slice(g.other.root.length);
+        if (!lt || !(q === '' || q === 'm')) bad.push(`${k.keyName}: ${c.name} → ${g.other.name}`);
+        if (!/^vii°7/.test(g.nums ?? '')) bad.push(`${k.keyName}: ${c.name} → ${g.other.name} reads "${g.nums}"`);
+      }
+    }
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it('in C major, C♯°7 and G°7 lead to Dm (as C♯°7) and F (as E°7); B°7 is the key’s vii°7, first', () => {
+    for (const n of ['C♯°7', 'G°7']) {
+      const g = readIn(read(n), KEYS[0], 'intermediate').goes;
+      expect(g.map(x => [x.other.name, x.nums]), n).toEqual([['Dm', 'vii°7/ii → ii'], ['F', 'vii°7/IV → IV']]);
+      expect(g.map(x => x.why)).toEqual([expect.stringMatching(/^As C♯°7 \(C♯ E G B♭\)/), expect.stringMatching(/^As E°7 \(E G B♭ D♭\)/)]);
+    }
+    const b = readIn(read('B°7'), KEYS[0], 'intermediate').goes;
+    expect(b.map(x => [x.other.name, x.nums])).toEqual([['C', 'vii°7 → I'], ['Am', 'vii°7/vi → vi']]);
+    expect(b[0].home).toBe(true);
+    // the typed root's own target comes first: E°7 leads to F before Dm
+    expect(targets('E°7', KEYS[0])).toEqual(['F', 'Dm']);
+  });
+
+  it('in A minor, G♯°7 is the key’s own leading-tone 7th: vii°7 → i', () => {
+    const g = readIn(read('G♯°7'), KEYS[1], 'intermediate').goes;
+    expect(g[0].other.name).toBe('Am');
+    expect(g[0].nums).toBe('vii°7 → i');
+  });
+
+  it('every one reaches a chord of the key, in every key, and none is read as "Mixolydian v"', () => {
+    // in C major the three are C♯°7 (→ Dm, F), C°7 (→ Em, G) and B°7 (→ C, Am); in A minor C♯°7 (→ Dm, F), C°7 (→ E,
+    // Em, G) and B°7 (→ Am, C); every other key is one of these moved, so each has at least one target
+    for (const k of ALL) for (const r of ROOTS) {
+      const c = read(r + '°7'), rd = readIn(c, k, 'advanced');
+      expect(rd.goes.length, `${c.name} in ${k.keyName}`).toBeGreaterThan(0);
+      expect(rd.job?.why.map(w => w.head) ?? [], `${c.name} in ${k.keyName}`).not.toContain('Mixolydian v');
+    }
+  });
+});

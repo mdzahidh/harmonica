@@ -249,7 +249,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §14.
 
 ### RR2.3 · K39 · A diminished 7th is read by where its notes lead
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR2.3
 - **The theory:** a diminished 7th is four notes a minor 3rd apart, so each of them can be a leading tone:
   the chord is vii°7 of the four chords whose roots lie a half step above its notes. There are only three
   such chords, each with four names: C♯°7 = E°7 = G°7 = B♭°7 (C♯ E G B♭), leading to D, F, A♭ and B.
