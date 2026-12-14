@@ -457,3 +457,31 @@ describe('THEORY-3: where it goes, the backdoor and the home first (the fresh re
     }
   });
 });
+
+describe('THEORY-1, THEORY-4: numerals, voice lines and words after a respelling (the fresh read of RR2, RR2.23)', () => {
+  const sub = (s: string, k: ChordCtx) => readIn(read(s), k, 'advanced').subs.find(m => m.term === 'Tritone substitute')?.nums;
+  it('RA12: a tritone substitute is numbered by its target: subV7/III for VII7’s in a minor key, ♭II7 onto the tonic', () => {
+    for (const t of ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D']) {
+      const VII = spellUp(t, 6, 10), k = ctx(t, 'm');
+      expect(sub((inKey(k.key, [VII]) ? VII : plainName(VII)) + '7', k), `VII7 in ${t} minor`).toBe('subV7/III');
+    }
+    expect(sub('G7', ctx('C', ''))).toBe('♭II7');
+    expect(sub('E7', ctx('A', 'm'))).toBe('♭II7');
+  });
+  it('RA14: no augmented 2nd is named where the app respelled the chord (the Neapolitan in every major key)', () => {
+    for (const t of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) {
+      const k = ctx(t, ''), N = spellUp(t, 1, 1), s = inKey(k.key, [N]) || plainName(N) === N ? N : plainName(N), r = readIn(read(s), k, 'advanced');
+      expect([...r.goes, ...r.leads, ...r.subs].map(m => m.why ?? '').join(' '), `${s} in ${t}`).not.toContain('augmented 2nd');
+    }
+  });
+  it('RA17: the leading-tone chord’s line claims no voice motion its voice line does not show', () => {
+    const r = readIn(read('B°'), ctx('C', ''), 'advanced');
+    expect([...r.goes, ...r.leads].map(m => m.why ?? '').join(' ')).not.toMatch(/closes (in )?onto/);
+  });
+  it('RA20: the ♭VI rows name the chord’s notes as its voice line does, and "the parallel minor"', () => {
+    const g = readIn(read('A'), ctx('D♭', ''), 'intermediate').goes.find(m => m.nums === '♭VI → V');
+    expect(g?.why).toContain('C♯ to C (the leading tone)');
+    expect(g?.why).toContain('borrowed from the parallel minor');
+    expect(g?.moves.map(v => v.from)).toContain('C♯');
+  });
+});

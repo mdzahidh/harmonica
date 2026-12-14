@@ -64,7 +64,7 @@ const RULES: Record<Family, Rule[]> = {
     [0, 0, '', '°7 → I', 'Common-tone diminished', 'A neighbor chord: the root holds and the other notes step back onto the major chord on it.'],
   ],
   dim: [
-    [1, 1, '', 'vii° → I', 'Leading-tone triad', 'Its root, the leading tone, rises a half step; its tritone closes in onto the chord it leads to.'],
+    [1, 1, '', 'vii° → I', 'Leading-tone triad', 'Its root, the leading tone, rises a half step to the root of the chord it leads to.'],
     [1, 1, 'm', 'vii° → i', 'Leading-tone triad, minor', 'The same pull into a minor home.'],
     [3, 5, '', 'ii° → V', 'Minor ii–V', 'In a minor key ii° leads to V, as ii does in major.'],
   ],

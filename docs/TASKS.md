@@ -382,7 +382,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
 **Tier:** theory · **Status:** done 2026-12-14 RR2.22
 
 ### RR2.23 · RA12, RA14, RA17, RA20 · Numerals, voice lines and words after a respelling
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.23
 - **Outcome:** a respelled chord's numeral, voice line and text use one spelling; an augmented 2nd is named only
   where the spelling the user sees makes one; vii° → I's text matches its voice line.
 

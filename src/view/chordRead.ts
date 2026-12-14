@@ -206,14 +206,15 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // (the plain triad only: A♭+, A♭sus4 and A♭maj7 do not move this way, finding RA10)
   if (mid && known && !key.kind && core === '♭VI' && triadQ(c) === '' && c.notes.length === 3) {
     // (the key's own letters for the notes it lands on and the tonic it holds, whatever the spelling typed)
-    const [b6, , b3] = c.notes, t = key.tonic, [two, three, five, lt] = [[1, 2], [2, 4], [4, 7], [6, 11]].map(([l, f]) => spellUp(t, l, f));
+    // (the moving voices named as the chord spells them, as its voice line does: C♯ for D♭ in A typed in D♭, RA20)
+    const [b6, one, b3] = c.notes, t = key.tonic, [two, three, five, lt] = [[1, 2], [2, 4], [4, 7], [6, 11]].map(([l, f]) => spellUp(t, l, f));
     const rows: [TypedChord | null, string, string, string][] = [
       [chordOf(five), 'V', 'Borrowed ♭VI to the dominant',
-        `Every voice falls a half step: ${b6} to ${five}, ${t} to ${lt} (the leading tone), ${b3} to ${two}. A predominant borrowed from ${t} minor.`],
+        `Every voice falls a half step: ${b6} to ${five}, ${one} to ${lt} (the leading tone), ${b3} to ${two}. A predominant borrowed from the parallel minor.`],
       [chordOf(spellUp(key.tonic, 6, 10)), '♭VII', 'Aeolian cadence (♭VI–♭VII–I)',
-        `Both chords are borrowed from ${t} minor; ♭VII then steps up to I. The cadence of rock and film scores.`],
+        `Both chords are borrowed from the parallel minor; ♭VII then steps up to I. The cadence of rock and film scores.`],
       [chordOf(t), 'I', 'Borrowed ♭VI home (chromatic mediant)',
-        `Two major chords a major 3rd apart share one note, the tonic ${t}. ${b6} falls to ${five} and ${b3} rises to ${three}: the minor key’s colors turn back into the major’s.`]];
+        `Two major chords a major 3rd apart share one note, ${one}, the tonic. ${b6} falls to ${five} and ${b3} rises to ${three}: the minor key’s colors turn back into the major’s.`]];
     rows.forEach(([yc, to, term, why], i) => { if (yc) goes.push({ dir: 'out', other: otherOf(yc), nums: `${num} → ${to}`, term, why,
       ...voiceMoves(c.notes, yc.notes), home: to === 'I', rank: i }); });
   }
@@ -332,7 +333,11 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     }
     if (adv && fq === '7') {
       const sc = chordOf(spellUp(c.root, 4, 6) + '7');
-      if (sc) subs.push({ dir: 'out', other: otherOf(sc), nums: numeralFor(key, sc), term: 'Tritone substitute',
+      // numbered by the chord it resolves to, a 4th above this one (subV7/III for D♭7 in A minor, not ♭IV7); onto the
+      // tonic it is the key's ♭II7 (finding RA12)
+      const tg = spellUp(c.root, 3, 5), tq = (['', 'm'] as const).find(q => inKey(key, chordNotes(tg, q), true));
+      const subNum = !sc ? '' : pcOf(tg) === pcOf(key.tonic) || tq === undefined ? numeralFor(key, sc) : `subV7/${numeralOf(key, tg, tq)}`;
+      if (sc) subs.push({ dir: 'out', other: otherOf(sc), nums: subNum, term: 'Tritone substitute',
         why: `The same tritone (${c.notes[1]}–${c.notes[3]}) over a root a tritone away: it resolves to the same chord.`,
         ...voiceMoves(c.notes, sc.notes) });
     }
@@ -378,12 +383,13 @@ export function augSecond(m: MoveData, key: ChordCtx['key']): MoveData {
   const v = m.moves.find(x => Math.abs(x.frets) === 3 && [1, 6].includes(mod('CDEFGAB'.indexOf(x.to[0]) - 'CDEFGAB'.indexOf(x.from[0]), 7)));
   if (!v) return m;
   const at = (n: string) => mod(pcOf(n) - pcOf(key.tonic), 12);
+  // (only between a minor key's ♭6 and its raised 7th, decision 1's case: elsewhere the step came from the app's own
+  // respelling of a chord, D for E𝄫 in D♭, and as the chord is spelled it is a minor 3rd: finding RA14)
   const line = key.kind && at(v.from) === 8 && at(v.to) === 11
     ? `${v.from} → ${v.to} is an augmented 2nd. In part-writing ${v.from} falls to ${spellUp(key.tonic, 4, 7)} and the leading tone is reached from above.`
     : key.kind && at(v.from) === 11 && at(v.to) === 8
-      ? `${v.from} → ${v.to} is an augmented 2nd. In part-writing the leading tone rises to the tonic, ${key.tonic}.`
-      : `${v.from} → ${v.to} is an augmented 2nd: three frets, written as a step.`;
-  return { ...m, why: m.why ? `${m.why} ${line}` : line };
+      ? `${v.from} → ${v.to} is an augmented 2nd. In part-writing the leading tone rises to the tonic, ${key.tonic}.` : '';
+  return line ? { ...m, why: m.why ? `${m.why} ${line}` : line } : m;
 }
 /** a chord listed once in a section: rows matched by pitch (its root's and the rest of its symbol), the first kept */
 function byPitch(l: MoveData[]) {

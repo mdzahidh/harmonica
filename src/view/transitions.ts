@@ -209,7 +209,7 @@ const IN: Record<string, Rule[]> = {
     { from: 'dom', term: 'Authentic cadence', why: 'The strongest close: the leading tone rises to the root and the 7th falls to the 3rd.' },
     r(4, 7, '', 'Authentic cadence (V, no 7th)', 'The everyday close of folk, pop and hymns: the leading tone rises to the root and the bass falls a fifth. Without the 7th there is no tritone, so the pull is plainer than V7’s.'),
     r(3, 5, '', 'Plagal cadence', 'The “amen”: the root is held as a common tone. Softer than V–I.'),
-    r(6, 11, '°', 'Leading-tone chord', 'Dominant function without the dominant’s root: the tritone closes onto the root and 3rd.'),
+    r(6, 11, '°', 'Leading-tone chord', 'Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic.'),
     r(3, 5, 'm', 'Minor plagal cadence', 'The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.'),
     r(6, 10, '', 'Mixolydian cadence', 'From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.'),
     { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.' },
