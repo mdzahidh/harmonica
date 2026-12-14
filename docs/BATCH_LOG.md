@@ -5,6 +5,60 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · The fresh read of RR2 (batch, overnight; review on Fable 5.2, fixes by Claude Opus 5.5)
+
+**The review.** Two independent passes on Fable 5.2, as you asked, each given only CLAUDE.md's rule and the code
+RR2 changed (not the batch log, the register or the commit messages): `audits/review-rr2-a.md` (chord panel and
+neck: 7 High, 11 Medium, 7 Low) and `audits/review-rr2-b.md` (map, circle, note panel: 1 High, 5 Medium, 4 Low).
+They swept all 24 keys and three levels and took screenshots. I checked each High by derivation before fixing it;
+all eight held. Registered as RA1–RA25 and RB1–RB10; tasks RR2.13–RR2.26 in TASKS.md.
+
+**The eight Highs, fixed, one commit each, each with a test that fails on the old code:**
+
+| Task | Commit | What was wrong, and what a user now sees |
+|---|---|---|
+| RR2.13 RB1 | efd45c4 | D♯ minor's raised 7th was drawn "D (♭1)" and called off the scale (it is C𝄪, 15/8; "D" names 48/25); G♯ minor's F𝄪 and D♯ minor's Picardy F𝄪 the same. The key's own double sharp now leads; a plain name over a lattice detour carries no degree. |
+| RR2.14 RA1 | a782d42 | A7 in C (V7/ii) was called a German augmented 6th in every major key. Ger+6 now only on ♭6, spelled from it (D♭ major: "spelled B𝄫 D♭ F♭ G"). |
+| RR2.15 RA2 | cf71d05 | "V7 → i°7, Authentic cadence" onto a diminished chord on the tonic. No cadence closes on a diminished or augmented chord now. |
+| RR2.16 RA3 | 1544099 | My RR2.9 rule gave the raised 7th's letter to any root on its pitch: subV7/VII in A minor read G♯7 (it is A♭7), in 9 of 12 minor keys. Now only the leading-tone chords take it. |
+| RR2.17 RA4 | d3d0cd9 | My RR2.5 harmonic-minor reading compared by pitch: B°7 in A minor (with A♭) read "the A harmonic minor scale from B" and lost its Outside mark (93 cases). Now by spelling. |
+| RR2.18 RA5 | 2dcec14 | A "scale" with two names on one fret (C°7 in C: … A B𝄫). Now: "not a scale of C major: its notes alone (the diminished scale, whole–half, fits any °7)". |
+| RR2.19 RA6 | 334ceb1 | B°7 (with A♭) in A minor was "Home to the predominant". A °7 the key does not hold gets nothing from the key's table. |
+| RR2.20 RA7 | a506946 | "vii in natural and in harmonic minor" on the half/fully diminished rows (predates RR2): natural minor's vii is a major 7th chord. Now: ø7 is vii of major (ii of minor), °7 vii of harmonic minor. |
+
+Three of the eight were mine from RR2 (RB1's ordering made visible by RR2.6, RA3, RA4); the rest were older.
+
+**Left as tasks, todo (the Mediums, which the release must close):** RR2.21 (RA8, RA9, RA10, RA13, RA19: lines
+written for a triad shown on its 7th, sus or + forms), RR2.22 (RA11, RA18, RA23: the backdoor row, the order),
+RR2.23 (RA12, RA14, RA17, RA20: numerals, voice lines and words after a respelling), RR2.24 (RA15, RA16), RR2.25
+(RB2, RB3, RB4: the circle of fifths in minor keys, and no pure pitch on its 12-TET rings), RR2.26 (RB5, RB6: the
+Advanced hover; "the chords that hold" a point). All `theory` tier, no decision needed; they can go in the next batch.
+**After the review (Lows):** RA21, RA22, RA24, RA25, RB7–RB10, added to TASKS.md's list.
+
+**Convention questions the reviewers raised (not errors; yours, or the guitarist's in RR7.4):**
+- Gm7 in C gets G Phrygian (Dorian is the usual choice); A (V of ii) gets A Ionian where A7 gets Mixolydian ♭13.
+- B♭7 in C: Mixolydian today, Lydian dominant by decision 8 (already RR3.6).
+- VII in a minor key labelled "dominant" (many textbooks: subtonic). Applied chords also carry by-root numerals (II7).
+- Note degrees ♭3 ♭6 ♭7 beside chord numerals III VI VII (decision 2); the reviewer suggests also calling the
+  note numbering "a convention" in the panel, as the numerals sentence is.
+- A key's own chords carry a second name that is not a chord of the key (G♯m / A♭m (ii) in F♯ major).
+
+**Decisions taken on your behalf:** each fix took the narrowest change that makes the statement true (say less where a
+true statement was not at hand: RA5's scale line, RA6's empty "What leads here"). RA7 predates RR2 but is High, so it
+was fixed now rather than queued. The review findings were named RA/RB (by pass), not by area, to keep their source.
+
+**Housekeeping:** pass B ran one Playwright script from the scratchpad outside the sandbox to click on the circle
+(bin/shot takes one click); its files are in the scratchpad, not the repo. Both reports are committed in `audits/`.
+
+**Tests (the end of the round):**
+- `bin/test`: types ✓; 294 unit tests (277 before the round); golden 38832/38832; story 657/657.
+- `bin/ui-check --full`: WebKit and Chromium each 27 passed, 6 known (U1, U2, U3, U5, U6, K35), 0 failed.
+- `bin/audit`: every check ✓ but the findings: 9 High open, the same nine as before the round (G4–G7,
+  KB-harmonic7, KB-bluesScale, U1–U3, all planned for RR3–RR6); the review's 8 are closed. 45 Medium open (29 + 16).
+- `bin/release-check`: RR2 20 of 26 (the six Medium tasks); the plan has no problem. Not ready, as expected.
+
+**Next:** the six Medium tasks RR2.21–RR2.26 (a batch, no decisions needed), then RR3.
+
 ## 2026-12-14 · Milestone RR2, Says less where it should, and one spelling (batch, Claude Opus 5.5)
 
 **Done, in order, one commit each (all 12 tasks of RR2; none was `with Zahid`):**
