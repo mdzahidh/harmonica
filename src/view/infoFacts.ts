@@ -46,8 +46,8 @@ export const INFO: Record<string, Entry> = {
     fact: c => {
       const ts = triads(c), near = [...ts].sort((a, b) => a.td12 - b.td12)[0];
       const twist = ts.filter(r => r.vl <= 2).sort((a, b) => b.td12 - a.td12)[0];
-      return `The chord with the lowest TD from ${c.homeName} is ${near.chord}${near.key ? ` (${near.key})` : ''}, TD ${near.td12.toFixed(2)}.`
-        + (twist ? ` ${c.homeName} → ${twist.chord} moves only ${twist.vl} half step${twist.vl === 1 ? '' : 's'}, yet its TD is ${twist.td12.toFixed(2)}: near for the hand, far in TD.` : '');
+      return `The chord with the lowest TD₁₂ from ${c.homeName} is ${near.chord}${near.key ? ` (${near.key})` : ''}, at ${near.td12.toFixed(2)}.`
+        + (twist ? ` ${c.homeName} → ${twist.chord} moves only ${twist.vl} half step${twist.vl === 1 ? '' : 's'}, yet its TD₁₂ is ${twist.td12.toFixed(2)}: near for the hand, far in tonal distance.` : '');
     },
   },
   scale: {

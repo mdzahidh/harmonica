@@ -31,16 +31,16 @@ With **Scale boundary** on, the six triangles inside it are the key's chords (I 
 
 ## The map wraps around
 
-On pure ratios the grid is endless: no chain of 5ths and 3rds ever lands exactly on its start ([[comma|comma]]). A guitar ignores those small misses. A 5th is 7 half steps and a major 3rd 4, so the note at (a, b) is 7a + 4b half steps above home, counted modulo 12. Two moves come back to the same fret:
+On pure ratios the grid is endless: no chain of 5ths and 3rds ever lands exactly on its start ([[comma|comma]]). A guitar ignores those small misses. A 5th is 7 half steps and a major 3rd 4, so the note at (a, b) is 7a + 4b half steps above home, counted modulo 12. Two moves come back to the same note:
 
 - **4 fifths right, 1 third down**, (4, −1): 28 − 4 = 24 half steps, two octaves. In pure tuning, the syntonic comma (21.5¢).
 - **3 thirds up**, (0, 3): 12 half steps, one octave. In pure tuning, the lesser diesis 128/125 (41¢).
 
-Glue the grid along those two steps and it closes into a ring with a hole: a torus, with exactly 12 points (|4·3 − (−1)·0| = 12), one per fret. The map shows one window of the endless sheet. A faded chord or note at its edge is a point the torus has already drawn: click it, and an arrow goes to its copy, which is on the same frets.
+Glue the grid along those two steps and it closes into a ring with a hole: a torus, with exactly 12 points (|4·3 − (−1)·0| = 12), one per note. The map shows one window of the endless sheet. A faded chord or note at its edge is a point the torus has already drawn: click it, and an arrow goes to its copy, which is on the same frets.
 
 ## Two distances
 
 - **[[vl|Voice-leading distance]] (VL)** counts the half steps the notes move in all, each to its nearest note in the next chord.
-- **[[td|Tonal distance]] (TD).** TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.
+- **[[td|Tonal distance]] (TD₁₂ on screen)** is this app's own measure of how simple the ratios between the notes are: a model, not a standard unit.
 
 A move can be near for the hand and far in the model, or the reverse: C → Fm is VL 2 but TD₁₂ 8.07, while C → G is VL 3 and TD₁₂ 4.77.

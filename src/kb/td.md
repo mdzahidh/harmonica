@@ -1,16 +1,18 @@
 ---
-title: Tonal distance (TD)
-summary: Tonal distance (TD) is this app's own measure of how far apart two notes or chords are, from the simplicity of the ratios between them: a model, not a standard unit.
+title: Tonal distance (TD and TD₁₂)
+summary: Tonal distance is this app's own measure of how far apart two notes or chords are, from the simplicity of the ratios between them; the figure on screen is its version on the frets, TD₁₂.
 group: The map
 ---
 
-TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.
+TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, a notion from Harry Partch; for two chords it adds that up over the voices. It is a model, not a standard unit.
+
+**The figure on screen is TD₁₂**, the same measure on the frets. A fret cannot tell G♯ from A♭, so each move is priced by its fret step, not by one pure ratio. Mostly the two agree closely (C → G: 4.75 pure, 4.77 on the frets). Where a fret step can stand for a simpler ratio than the spelling says, they part: C → E is TD 6.97 but TD₁₂ 4.74, because G → G♯ is 25/16 as spelled (log₂25 = 4.64) while its fret step, 8 frets, is priced with the simpler 8/5 in view (2.37). In this article plain TD is the pure measure.
 
 **Between two notes:** how simple the ratio between them is. Notes that sit low in one harmonic series have a small TD: C and G (a 5th), C and E (a major 3rd). A half step or a tritone has a large TD, even though it is a short reach on the neck.
 
-**Between two chords:** pair each note of the first chord with a note of the second and add up the tonal distances of the moves. TD takes the pairing that costs least, which need not be the pairing [[vl|VL]] takes (the fewest frets).
+**Between two chords:** pair each note of the first chord with a note of the second and add up the tonal distances of the moves. TD takes the pairing that costs least, which need not be the pairing [[vl|VL]] takes (the fewest half steps).
 
-**Where it comes from.** The odd limit is Harry Partch's (*Genesis of a Music*, 1949). Summing it over the voices of two chords, and averaging it over the pure ratios near a fret (TD₁₂, below), are this app's own. TD is not voice-leading distance (that is [[vl|VL]]), not a count of P, L, R steps, and not a measure of what listeners report.
+**Where it comes from.** Harry Partch (*Genesis of a Music*, 1949) grouped ratios by the largest odd number in them (his limits) and held that smaller numbers make the simpler interval; the odd limit of a single interval, as a number, is later usage built on that. Taking its logarithm, summing it over the voices of two chords, and averaging it over the pure ratios near a fret (TD₁₂), are this app's own. TD is not voice-leading distance (that is [[vl|VL]]), not a count of P, L, R steps, and not a measure of what listeners report.
 
 ## The math
 
@@ -25,4 +27,4 @@ TD is this app's own measure. For two notes it is log₂ of the interval's odd l
 
 - C → G: the cheapest pairing holds G and moves C up a whole step to D (9/8: log₂9 = 3.17) and E up a 5th to B (1.58): 3.17 + 1.58 = 4.75. Moving all three voices up a 5th costs the same; the app keeps the pairing that holds a note. VL’s pairing, C → B and E → D, would cost log₂15 + log₂9 = 3.91 + 3.17 = 7.08.
 
-On the guitar (12-TET) each move is priced at the expected t of the ratios its fret step could stand for (σ = 15¢). That is why G♯ and A♭, one fret, cost the same. This is TD₁₂: for C → G it is 4.77, against 4.75 pure.
+**TD₁₂.** On the guitar (12-TET) each move is priced at the expected t of the ratios its fret step could stand for (σ = 15¢). That is why G♯ and A♭, one fret, cost the same. For C → G it is 4.77, against 4.75 pure.

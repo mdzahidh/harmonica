@@ -31,7 +31,10 @@ export function flatFive(root: string) {
 }
 /** core spellings use repeated ♯/♭; show doubles with their proper signs */
 /** Decision 6: how TD is introduced, word for word, wherever the app introduces it. */
-export const TD_IS = "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.";
+/** What the screen says of the figure it shows (decision 17): its name, that it is the app's own, and no more. The definition is the `td` article's. */
+export const TD_IS = "TD₁₂ is tonal distance on the frets: this app's own measure, a model and not a standard unit.";
+/** The definition, as the `td` article gives it (decision 6; the odd limit credited as a notion, RRA6). */
+export const TD_DEF = "TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, a notion from Harry Partch; for two chords it adds that up over the voices. It is a model, not a standard unit.";
 export const pretty = (n: string) => n.replace('♯♯', '𝄪').replace('♭♭', '𝄫');
 
 // ---------------------------------------------------------------- a triangle and its parts

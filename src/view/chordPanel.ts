@@ -132,7 +132,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     else if (j.why.length) job.append(H('ul', { class: 'outside' }, ...j.why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, adv)}`))));
   }
   if (mid && ctx.row && !ctx.row.home) job.append(H('p', { class: 'pdist' }, `From ${ctx.homeName}: `,
-    H('b', {}, `VL ${ctx.row.vl}`), info('vl'), ' · ', H('b', {}, `TD ${ctx.row.td12.toFixed(2)}`), info('td')));
+    H('b', {}, `VL ${ctx.row.vl}`), info('vl'), ' · ', H('b', {}, `TD₁₂ ${ctx.row.td12.toFixed(2)}`), info('td')));
   box.append(job);
 
   // ---- 3. where it goes

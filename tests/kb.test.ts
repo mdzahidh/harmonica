@@ -133,13 +133,26 @@ describe('every number in an article that the app can compute agrees with it', (
     expect(vl(C, G).moves.map(x => `${x.from}→${x.to}`).sort()).toEqual(['C→B', 'E→D']);
     expect(body).not.toMatch(/pair the voices as for VL/);
   });
-  it('RR4.1 (S2): TD is introduced as the app’s own measure, decision 6 word for word, with Partch’s odd limit computed', async () => {
-    const { TD_IS } = await import('../src/view/theory');
+  it('RR4.1, RR4.6 (S2, RRA1, RRA5, RRA6): the article defines TD as the app’s own, the screen names its figure TD₁₂, and the two are told apart with numbers', async () => {
+    const { TD_IS, TD_DEF } = await import('../src/view/theory');
     const body = ARTICLES.get('td')!.body, odd = (p: number, q: number) => { while (p % 2 === 0) p /= 2; while (q % 2 === 0) q /= 2; return Math.max(p, q); };
-    expect(TD_IS).toBe("TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, Harry Partch's measure of an interval's simplicity; for two chords it adds that up over the voices. It is a model, not a standard unit.");
-    expect(body).toContain(TD_IS);
-    expect(ARTICLES.get('readingMap')!.body).toContain(TD_IS);
-    expect(body).toMatch(/Partch's \(\*Genesis of a Music\*, 1949\)/);
+    expect(TD_DEF).toBe("TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, a notion from Harry Partch; for two chords it adds that up over the voices. It is a model, not a standard unit.");
+    expect(body.startsWith(TD_DEF)).toBe(true);
+    // decision 17: the screen's sentence names TD₁₂, calls it the app's own, and carries no log, odd limit or Partch
+    expect(TD_IS).toMatch(/^TD₁₂ is tonal distance on the frets: this app's own measure/);
+    expect(TD_IS).not.toMatch(/log|odd limit|Partch/);
+    expect(ARTICLES.get('readingMap')!.body).not.toMatch(/log₂ of the interval|Partch/);
+    // the example where the two part, from the core: C → E is 6.97 pure and 4.74 on the frets
+    const C = chord(0, ''), E = chord(4, '');
+    expect(body).toContain(`C → E is TD ${td(C, E).total.toFixed(2)} but TD₁₂ ${td12(C, E).total.toFixed(2)}`);
+    expect(body).toContain(`log₂25 = ${Math.log2(25).toFixed(2)}`);
+    expect(body).toContain(`(${(td12(C, E).total / 2).toFixed(2)})`);            // each of its two moves, 4 and 8 frets, costs the same
+    expect(body).toContain(`C → G: ${td(C, chord(7, '')).total.toFixed(2)} pure, ${td12(C, chord(7, '')).total.toFixed(2)} on the frets`);
+    // no view prints a figure under the bare name: `TD ${…}` and "TD is ${…}" are TD₁₂'s
+    for (const f of ['chordPanel', 'transitions', 'infoFacts', 'main', 'mapView', 'notePanel', 'bluesPanel'])
+      expect(readFileSync(`src/view/${f}.ts`, 'utf8'), f).not.toMatch(/\bTD(?!₁₂)[ a-z]{0,6}\$\{/);
+    expect(body).toMatch(/Harry Partch \(\*Genesis of a Music\*, 1949\)/);
+    expect(body).not.toMatch(/Partch's measure/);
     for (const [p, q] of [[3, 2], [5, 4], [6, 5], [16, 15]]) expect(body).toContain(`log₂${odd(p, q)} = ${Math.log2(odd(p, q)).toFixed(2)}`);
     expect(body).toMatch(/not voice-leading distance .*not a count of P, L, R steps, and not a measure of what listeners report/);
     for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/\bby ear\b|\bto the ear\b|\bfor the ear\b|what the ear hears|sounds like a gentle shift|another world/i);

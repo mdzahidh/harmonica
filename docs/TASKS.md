@@ -589,7 +589,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr4-b.md (RRB1).
 
 ### RR4.6 · RRA1, RRA5, RRA6, RRA11 · The figure shown is TD₁₂, and says so; the definition is one ⓘ away
-**Tier:** theory · **Waits on:** decision 17 · **Status:** todo
+**Tier:** theory · **Waits on:** decision 17 · **Status:** done 2026-12-14 RR4.6
 - **Outcome:** every tonal-distance figure on screen is labeled TD₁₂ (panel, Close-by line, ⓘ fact, color key,
   tooltips). The main screen's words: "TD₁₂: this app's own measure of tonal distance, on the frets." No log₂,
   odd limit or Partch outside the article. `td` leads with the two measures and the example where they part
