@@ -432,7 +432,7 @@ A professional guitarist checks this first. Every shape is one a hand holds and 
 - **Evidence:** b §7.
 
 ### RR3.4 · G7, G14 · The Blues view's scales
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.4
 - **Outcome:** where the Blues view names a chord's own scale it is that chord's Mixolydian (A7: A
   Mixolydian; D7: D Mixolydian; E7: E Mixolydian), the chord-scale convention, shown beside the pentatonic
   and blues scales that players mostly use over all three chords. It is never derived from A minor. The major pentatonic is drawn in its own five boxes (those of the minor

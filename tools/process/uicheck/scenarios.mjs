@@ -270,6 +270,25 @@ export const SCENARIOS = [
       if (all.join('') !== alone.join('')) bad.push(`F, all boxes: labelled ${all.join(' ')}, each box alone ${alone.join(' ')}`);
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'blues-scales', finding: 'G7, G14', does: 'In the Blues view in A, click the bars of A7, D7 and E7: the line under the neck names each chord\'s own scale as its Mixolydian (A, D, E Mixolydian), never a scale of A minor. Pick the major pentatonic and walk its five boxes: each holds two notes on every string (the box at the nut may carry one more, as the minor pentatonic\'s does).',
+    async run(t) { const bad = [], pg = await t.open('/?view=blues');
+      await pg.click('button.root[data-r="9"]').catch(() => {}); await pg.waitForTimeout(150);
+      for (const [bar, want] of [[0, 'A Mixolydian'], [4, 'D Mixolydian'], [8, 'E Mixolydian']]) {
+        await pg.locator('button.bar').nth(bar).click(); await pg.waitForTimeout(150);
+        const how = ((await pg.textContent('.dock-body .ds-what')) ?? '').replace(/\s+/g, ' ');
+        if (!how.includes(want) || /minor scale/.test(how)) bad.push(`bar ${bar + 1}: "${how.slice(0, 120)}"`); }
+      const chip = pg.locator('.dock-body .modes.blues button', { hasText: 'major pentatonic' });
+      if (!(await chip.count())) bad.push('no major pentatonic to pick');
+      else { await chip.first().click(); await pg.waitForTimeout(150);
+        const n = await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length);
+        for (let i = 0; i < n; i++) { await pg.locator('.dock-body g.boxlab:not(.all)').nth(i).click(); await pg.waitForTimeout(120);
+          const per = await pg.evaluate(() => { const c = [0, 0, 0, 0, 0, 0];
+            for (const t of document.querySelectorAll('.dock-body g.sc-note > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) c[6 - +m[1]]++; }
+            return c; });
+          const lab = ((await pg.textContent('.dock-body g.boxlab.on:not(.all) .l')) ?? '').trim();
+          if (per.some(k => k < 2 || k > 3) || per.filter(k => k === 3).length > 2 || (i > 0 && per.some(k => k !== 2))) bad.push(`major pentatonic, box ${i + 1} (${lab}): ${per.join('')} notes per string`); } }
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');

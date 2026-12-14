@@ -50,6 +50,14 @@ export interface ChordScale {
   outside: boolean;       // the chord has a note off the key's scale: it is not one of the key's own chords
 }
 
+/** a chord's own scale in the blues: a dominant 7th's Mixolydian, the chord-scale convention (A7: A Mixolydian, the
+ *  D major scale from A), never one read from a minor key, which the blues is not in; null for any other chord,
+ *  which gets no scale line there (G7) */
+export function bluesChordScale(c: TypedChord): ChordScale | null {
+  if (!(c.formula.includes('3') && c.formula.includes('♭7'))) return null;
+  return chordScale(c, { tonic: spellUp(c.root, 3, 5), kind: '' });
+}
+
 export function chordScale(c: TypedChord, key: Key): ChordScale {
   const root = c.root, ks = keyScale(key);
   const tonePcs = new Set(c.notes.map(pcOf)), toneFrets = [...tonePcs].map(p => mod(p - pcOf(root), 12));

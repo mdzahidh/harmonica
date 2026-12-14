@@ -22,7 +22,6 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| G7 | High | In the Blues view the chord's scale is named from A minor ("A Mixolydian ♭13 is the A minor scale with the chord's C♯") | THEORY-8 | b §7 | open |
 | KB-harmonic7 | High | `harmonic7.md`: "Every grid G is sharp of 7/4, by 27¢ or more": true of two of them only | DEEP-2 | b §9 | open |
 | KB-bluesScale | High | `bluesScale.md`, `pentatonic.md`: a root's 7th harmonic is said to be another root's pitch; they share a fret, not a pitch (471¢ and 498¢) | DEEP-2 | b §9 | open |
 | U1 | High | The map opens too small to read: chord names about 7px high and note names 4px at 1440×900 | LAYOUT-1 | b §12 | open |
@@ -37,7 +36,6 @@ caught it.
 | G10 | Medium | The half-diminished chord's standard grip, x2323x, shows in 4 of 40 boxes | VOIC-2 | b §7 | open |
 | G11 | Medium | No grip may skip a string, so the common shell voicings (3x343x) are never offered | VOIC-2 | b §7 | open (decision 9 agreed 2026-12-13: TASKS.md) |
 | G13 | Medium | Fingerings players do not use | VOIC-3 | b §7 | open |
-| G14 | Medium | The major pentatonic is drawn in the minor key's boxes and breaks in two of five | NECK-1 | b §7 | open |
 | G15 | Medium | The scale of a borrowed ♭VII depends on its 7th: Mixolydian for B♭ and B♭7, Lydian for B♭maj7 | THEORY-8 | b §7 | open (decision 8 agreed 2026-12-13: TASKS.md) |
 | B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | open |
 | B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | open (decision 5 agreed 2026-12-13: TASKS.md) |
@@ -77,6 +75,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| G7 | High | In the Blues view the chord's scale is named from A minor ("A Mixolydian ♭13 is the A minor scale with the chord's C♯") | THEORY-8 | b §7 | fixed 2026-12-14 RR3.4 |
+| G14 | Medium | The major pentatonic is drawn in the minor key's boxes and breaks in two of five | NECK-1 | b §7 | fixed 2026-12-14 RR3.4 |
 | G6 | High | A voicing whose lowest root is on the 4th string is always named "D shape" | NECK-2 | b §7 | fixed 2026-12-14 RR3.3 |
 | G12 | Medium | Box labels can be named from a stale choice of shape | NECK-2 | b §7 | fixed 2026-12-14 RR3.3 |
 | G5 | High | The six-string G-form major 7th has a fingering no hand holds | VOIC-1 | b §7 | fixed 2026-12-14 RR3.2 |

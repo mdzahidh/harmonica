@@ -7,7 +7,7 @@
 // table and its modes. The chord scale, avoid notes and upper triads are in the right panel (chordShapes.ts).
 import { saysLess } from './chordRead';
 import { mod } from '../core/cd';
-import { chordScale, triadsOver, type ChordScale } from './chordScale';
+import { bluesChordScale, chordScale, triadsOver, type ChordScale } from './chordScale';
 import { parts } from './chordShapes';
 import type { TypedChord } from './chordText';
 import { info } from './info';
@@ -142,9 +142,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const names = MAJ.map((f, i) => pretty(spellUp(T, i, f)));        // T major, from T: the key's seven notes
   const keyId = `${T}|${home.minor}`;
   if (modeFor !== keyId) { modeFor = keyId; modePick = home.minor ? 5 : 0; }
-  const sc = c ? chordScale(c, key) : null;
+  // in the blues a dominant 7th's own scale is its Mixolydian; another chord there gets no scale line (G7)
+  const blSc = o.blues && c ? bluesChordScale(c) : null, blDom = !!blSc;
+  const sc = c ? blSc ?? chordScale(c, key) : null;
   // notes the app cannot name (C D♭ D) have no chord scale and no avoid notes: their notes and numbers only (SAY-1)
-  const less = !!c && saysLess(c);
+  const less = !!c && (saysLess(c) || (!!o.blues && !blDom));
   // the chord's scale as one of the key's modes (Em in C: E Phrygian), or -1 (E7 in A minor: E Phrygian dominant).
   // The table beside the neck never follows the chord by itself: the reader turns it, from the chips or the caption
   // (the chord scale's name may carry a gloss, "C Ionian (major)": the mode is the name before it)
@@ -209,7 +211,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
 
   // ---- what is shown: the 1, each note's name and label, the notes drawn bold
-  const all = boxes(pcOf(home.name), home.minor), bx = all[boxIndex()];
+  // the major pentatonic in its own five boxes, those of the minor pentatonic three frets below (A major
+  // pentatonic: F♯ minor's, A major's), two notes on every string (G14)
+  const majPent = bl && v === 'scale' && BLUES_SCALES[bluesPick][0] === 'major pentatonic';
+  const all = boxes(pcOf(home.name), home.minor && !majPent), bx = all[boxIndex()];
   const one = v === 'chord' ? c!.root : modeRoot;
   const onePc = pcOf(one), homePc = pcOf(home.name);
   // a chord tone as the chord spells it; any other note of the key as the key does (F, not G♯ Dorian's E♯); the rest
@@ -249,7 +254,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return [noShape ? `no ${c!.name} shape with ${bass} in the bass fits` : '', noTri ? `no ${triT!.name} triad lies in` : '']
       .filter(Boolean).join(', and ').replace(/^n/, 'N') + ` the ${b.shape} box (frets ${b.lo}–${b.hi})`;
   }) : undefined;
-  const { svg, x, y } = neckFrame(bx, all, keyName, home.minor,
+  const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box`}`,
     FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
@@ -526,6 +531,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]),
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
       ' ', H('span', { class: 'ds-how' }, ...(less ? [`numbered from ${pretty(one)}`]
+        : blDom ? [`numbered from ${pretty(one)} · its chord scale, ${sc!.name.replace(/ \(.*\)$/, '')} (the major scale with a ♭7); over all three chords players mostly use the pentatonics and the blues scale`]
         : [`numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`])))
     : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(scaleName)),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));

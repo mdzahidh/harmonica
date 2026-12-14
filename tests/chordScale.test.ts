@@ -286,3 +286,37 @@ describe('THEORY-8: a dominant 7sus4 keeps the key’s Mixolydian (the fresh rea
     expect(scaleOf('G7sus4', K('C')).name).toBe('G Mixolydian');
   });
 });
+
+// RR3.4 (G7, G14): the Blues view's scales
+import { bluesChordScale } from '../src/view/chordScale';
+import { blues, pretty as pretty_ } from '../src/view/theory';
+const BLUES_ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+describe('G7, G14: the Blues view’s scales', () => {
+  it('12 blues keys × I7, IV7, V7: the chord’s own scale is its root’s Mixolydian, never one read from a minor key', () => {
+    const bad: string[] = [];
+    for (const r of BLUES_ROOTS) for (const ch of blues(r).chords) {
+      const rc = readChord(ch.name), sc = rc.ok ? bluesChordScale(rc.chord) : null;
+      if (!sc || sc.name !== `${pretty_(ch.root)} Mixolydian` || /minor/.test(sc.how)) bad.push(`${ch.name} in ${r}: ${sc?.name} (${sc?.how})`);
+    }
+    expect(bad).toEqual([]);
+  });
+  it('A7 in the blues: A Mixolydian, A B C♯ D E F♯ G; a chord other than a dominant 7th gets none', () => {
+    const rc = readChord('A7'), sc = rc.ok ? bluesChordScale(rc.chord) : null;
+    expect(sc?.notes.map(n => pretty_(n.name)).join(' ')).toBe('A B C♯ D E F♯ G');
+    const dm = readChord('Dm');
+    expect(dm.ok && bluesChordScale(dm.chord)).toBeNull();
+  });
+  it('in every blues key each box of the major pentatonic (the major key’s boxes) holds two notes on each string', () => {
+    const bad: string[] = [];
+    for (let r = 0; r < 12; r++) {
+      const pcs = [0, 2, 4, 7, 9].map(x => (r + x) % 12);
+      for (const b of boxes(r, false)) {
+        const per = TUNING.map(t => { let n = 0; for (let f = b.lo; f <= b.hi; f++) if (pcs.includes((t + f) % 12)) n++; return n; });
+        // (the box at the nut takes, on one string, the note the string below would have at fret −1, as the minor
+        // pentatonic's does)
+        if (b.lo > 0 ? per.some(n => n !== 2) : per.some(n => n < 2 || n > 3) || per.filter(n => n === 3).length > 2) bad.push(`${r} ${b.lo}-${b.hi}: ${per.join('')}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});
