@@ -62,7 +62,7 @@ const SAME: [string, string[][], string | [string, string]][] = [
     'The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.']],
   ['Altered 5th', [['7', '+7'], ['7', '7♭5']], 'The dominant’s 5th bends up or down a half step toward the next chord: jazz.'],
   ['Half-diminished ↔ minor 7th', [['ø7', 'm7']], 'The 5th moves: ii of a minor key and ii of a major key.'],
-  ['Half- ↔ fully diminished', [['ø7', '°7']], 'The 7th moves: vii in natural and in harmonic minor.'],
+  ['Half- ↔ fully diminished', [['ø7', '°7']], 'The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.'],
   ['Diminished ↔ minor', [['°', 'm']], ['The 5th rises a half step: a passing diminished chord settles to minor.',
     'The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.']],
 ];

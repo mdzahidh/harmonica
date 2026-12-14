@@ -370,7 +370,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
 **Tier:** theory · **Status:** done 2026-12-14 RR2.19
 
 ### RR2.20 · RA7 · Half- and fully diminished 7ths: the right keys
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.20
 
 ### RR2.21 · RA8, RA9, RA10, RA13, RA19 · A role, a line or a move only where its premises hold
 **Tier:** theory · **Status:** todo

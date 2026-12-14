@@ -55,3 +55,23 @@ describe('half-step moves', () => {
     expect(use('Csus4').C).toBe('Suspension');
   });
 });
+
+describe('THEORY-6: half- and fully diminished 7ths, in the right keys (the fresh read of RR2, RA7)', () => {
+  // the 7th chord on a degree: stack the scale's 3rds; its quality from the frets above its root
+  const seventh = (scale: number[], d: number) => {
+    const at = (k: number) => ((scale[(d + k) % 7] - scale[d]) % 12 + 12) % 12;
+    return [at(2), at(4), at(6)].join();
+  };
+  const MAJOR = [0, 2, 4, 5, 7, 9, 11], NATURAL = [0, 2, 3, 5, 7, 8, 10], HARMONIC = [0, 2, 3, 5, 7, 8, 11];
+  it('ø7 (3, 6, 10) is vii of major and ii of minor; °7 (3, 6, 9) is vii of harmonic minor; natural minor’s vii is a major 7th chord', () => {
+    expect(seventh(MAJOR, 6)).toBe('3,6,10');
+    expect(seventh(NATURAL, 1)).toBe('3,6,10');
+    expect(seventh(HARMONIC, 6)).toBe('3,6,9');
+    expect(seventh(NATURAL, 6)).toBe('4,7,10');      // G7 in A minor: no diminished chord there
+  });
+  it('the row says so, and not "natural minor"', () => {
+    const r = readChord('Bø7'); if (!r.ok) throw new Error(r.error);
+    const row = halfSteps(r.chord).find(m => m.use?.name === 'Half- ↔ fully diminished');
+    expect(row?.use?.about).toBe('The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.');
+  });
+});
