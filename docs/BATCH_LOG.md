@@ -5,6 +5,28 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · The fresh read of RR3 (batch; review on Fable 5.2, fixes by Claude Opus 5.5)
+
+**The review.** Two independent passes on Fable 5.2, each given only CLAUDE.md's rule and the code RR3 changed:
+`audits/review-rr3-a.md` (the neck: 60,283 shapes swept; 2 High, 6 Medium, 4 Low) and `audits/review-rr3-b.md`
+(chord scales and the Blues view; 2 High, 3 Medium, 2 Low). I checked each High by derivation; all four held, and
+three of them came from my own RR3 code. Registered as RNA1–RNA12 and RNB1–RNB7.
+
+| Task | Commit | Fixed |
+|---|---|---|
+| RR3.8 RNB1, RNB2, RNB5 (High) | c9a7e60 | D♭7♭9 in C no longer lists a B♭ "from C major" (its notes alone); the tritone substitute is found by pitch (B7 in B♭ now Lydian dominant, matching the panel); its line is one reading among others. |
+| RR3.9 RNB4, RNB6, RNB7 | e4d2363 | The Blues chord line names the Mixolydian's parent scale and offers only the minor pentatonic and the blues scale over all three chords; the major pentatonic's caption and the article corrected. |
+| RR3.11 RNA1, RNA2, RNA3 (High) | ccddba5 | Shape names decided by the hand's reach where roots fit two shapes (Em7 xx2433 D, B7 x24242 A, ø7 x2323x A); a badly voiced shape is offered only if it is a taught grip (C13 857556 gone). |
+| RR3.12 RNA5–RNA8, RNA12 | aa98c29 | The whole G-form barre comes after its parts; taught fingerings for movable grips (Gm7 3x333x 2 x 3 3 3; E-form 7♭9 1 3 1 2 1 4); "drop-3 voicings", not "shells"; articles in step. |
+| RR3.13 RNA4 | 32df956 | The line under the neck: "B7 · x21202, a standard grip", or "a shape that fits". |
+
+**Shelved, for you:** **decision 16** (RNB3): borrowed chords other than ♭VII. Since decision 8, ♭VII takes the chord's
+notes plus the key's (B♭ Lydian), but E♭ in C still takes C minor's (E♭ Ionian) and Gm in C G Phrygian. I recommend
+decision 8's derivation everywhere (E♭ Lydian, G Dorian; A♭ and Fm unchanged); both conventions are taught, so it is
+yours. Task RR3.10 waits on it; the article meanwhile says what the code does.
+
+**After the review (Lows):** RNA9 (ring-finger barres like x32333 listed but not offered), RNA10, RNA11.
+
 ## 2026-12-14 · RR3, True on the neck (batch, overnight, Claude Opus 5.5)
 
 **Done, one commit each, each with tests that fail on the old code and a ui-check scenario:**
