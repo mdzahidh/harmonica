@@ -404,7 +404,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
 A professional guitarist checks this first. Every shape is one a hand holds and a player would choose.
 
 ### RR3.1 · G4 · Standard open chords are offered
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.1
 - **Outcome:** an open string between fretted notes is not treated as lying under a barre. These grips are
   produced, and lead at the nut: x02020 (A7), 320002 (Gmaj7), xx0202 (D6), 022020 (Em6), 020200 (E7sus4),
   x20202 (Bm7), xx0101 (D°7), 200232 (D/F♯).

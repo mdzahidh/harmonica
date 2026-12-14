@@ -107,7 +107,7 @@ export const inBox = (frets: (number | null)[], b: Box) =>
 
 /** the chord's shapes inside a box (the rules of voicings(), the hand still within four frets): the fullest,
  *  easiest one for each string the bass can sit on, low E first */
-export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box): Voicing[] {
+export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, upper: number[] = []): Voicing[] {
   const pcs = [...new Set(tones.map(t => mod(t, 12)))], need = pcs.filter(p => !optional.includes(p));
   const opts = TUNING.map(t => {
     const o: number[] = [];
@@ -127,12 +127,23 @@ export function boxVoicings(tones: number[], bass: number, optional: number[], b
     const v: Voicing = { frets: fr, midi: played.map(([s, f]) => TUNING[s] + f), pos: fretted.length ? Math.min(...fretted) : 0, ...fg };
     // of equals, the narrower hand: B in E major's open box is x24442, not x21402 (a four-fret stretch round an open B)
     const span = fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0;
-    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100;
+    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100 - misvoiced(v, upper) * 100;
     const low = played[0][0], had = best.get(low);
     if (!had || score > had[0]) best.set(low, [score, v]);
   });
   return [...best.entries()].sort((x, y) => x[0] - y[0]).map(x => x[1][1]);
 }
+
+/** the chord's shapes in a box as the neck offers them: the fullest first (one note per string), then the fewest
+ *  fingers */
+export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, upper: number[] = []) =>
+  boxVoicings(tones, bass, optional, b, upper)
+    .sort((a, z) => misvoiced(a, upper) - misvoiced(z, upper) || z.midi.length - a.midi.length || a.fingers - z.fingers);
+
+/** how far a voicing breaks the rule of voicing: an added note (a 2, 4, 6, 9, 11 or 13; upper, as pitch classes) sits
+ *  higher up, never right above the bass, where it muddies the chord (Esus4 022200, not 002200; Em6 022020, not
+ *  042000; E7sus4 020200, not 000200) */
+export const misvoiced = (v: Voicing, upper: number[]) => (v.midi.length > 1 && upper.includes(mod(v.midi[1], 12)) ? 1 : 0);
 
 /** every block of adjacent strings from the options per string, its lowest note the bass */
 function blocks(opts: number[][], bass: number, consider: (fr: (number | null)[]) => void) {
@@ -156,7 +167,14 @@ function fingering(fr: (number | null)[]): { fingers: number; barre: number | nu
   const played = fr.flatMap((f, s) => (f === null ? [] : [[s, f]])), fretted = played.filter(([, f]) => f > 0);
   if (!fretted.length) return { fingers: 0, barre: null };
   const minF = Math.min(...fretted.map(x => x[1])), on = fretted.filter(x => x[1] === minF).map(x => x[0]);
-  if (played.some(([s, f]) => f === 0 && s > on[0] && s < on[on.length - 1])) return null;
+  // up to four fretted notes take a finger each, open strings ringing between them (A7 x02020, D°7 xx0101); only a
+  // barre, needed for more, would lie across an open string (G4). But between two notes on the lowest fret, an open
+  // string and a note further up cannot both lie: the hand arched over the one would deaden the other (F 10321x,
+  // Fmaj7 102210, B♭maj7 x10231 are no grips; D/F♯ 200232 is, the open strings and the 3 between other pairs)
+  for (let i = 1; i < on.length; i++) {
+    const inside = played.filter(([s]) => s > on[i - 1] && s < on[i]);
+    if (inside.some(([, f]) => f === 0) && inside.some(([, f]) => f > minF)) return null;
+  }
   if (fretted.length <= 4) return fingersFor(fr) ? { fingers: fretted.length, barre: null } : null;
   if (played.some(([s, f]) => s > on[0] && f < minF)) return null;              // an open string under the barre
   const fingers = 1 + fretted.filter(([, f]) => f > minF).length;
@@ -170,6 +188,11 @@ function fingering(fr: (number | null)[]): { fingers: number; barre: number | nu
  *    where the fingers run out (A-shape barre x35553: 2 3 4); of equals, the higher fingers (Em 022000: 2 3);
  *  - a higher finger never sits on a lower fret, and reaches at most one fret past its place;
  *  - on one fret, the lower string takes the lower finger (E 022100: 2 3 1; G 320003: 3 2 4);
+ *  - a finger past the index may lie beyond higher ones (on higher strings) a fret behind them (D xx0232: 1 3 2),
+ *    two frets behind only one of them, the next string over or along the slant (x-8-7-5-6-5: 4 3 1 2 1); never
+ *    crossed (x10331 has no fingering);
+ *  - at most three fingers side by side on one fret;
+ *  - open strings may ring between fretted notes (A7 x02020), never under a barre;
  *  - the index barres the lowest fret when the shape needs more than four fingers (F 133211: 1 3 4 2 1 1), and may
  *    lie across adjacent strings on that fret where it frees the fourth finger (xx3211: 3 2 1 1; A x02220 stays
  *    1 2 3), but never across an open string
@@ -183,10 +206,10 @@ export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
   if (!notes.length) return out;
   const minF = Math.min(...notes.map(n => n.f)), atMin = notes.filter(n => n.f === minF);
   const lo = atMin[0].s, hi = atMin[atMin.length - 1].s;
-  // a barre: every string between its ends played at or above its fret; laid only by need, or on adjacent strings
+  // a barre: every string between its ends played at or above its fret; laid only where it costs less (below)
   const canBarre = atMin.length > 1 && fr.slice(lo, hi + 1).every(f => f !== null && f >= minF);
-  const adjacent = fr.slice(lo, hi + 1).every(f => f === minF);
-  const options = [false, ...(canBarre && (notes.length > 4 || (adjacent && notes.length === 4)) ? [true] : [])];
+  // (also where the fingers alone cannot: D° xx0131 is the index across fret 1, the 3rd finger on the 2nd string)
+  const options = [false, ...(canBarre ? [true] : [])];
   // the index's fret: the first in the open position (the hand stays there, Cmaj7 x32000 is 3 2), else the lowest
   const base = fr.includes(0) ? 1 : minF;
   let best: [number, number[]] | null = null;
@@ -199,6 +222,15 @@ export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
     const walk = (i: number, used: Set<number>) => {
       if (i === rest.length) {
         const all = [...fixed, ...rest.map((n, j) => ({ ...n, g: g[j] }))];
+        // at most three fingers side by side on one fret (F9 101011 would need four, round open strings)
+        if (all.some(a => new Set(all.filter(n => n.f === a.f).map(n => n.g)).size > 3)) return;
+        // a finger past the index may lie beyond higher ones, on higher strings and behind them, as the hand slants
+        // (D xx0232: the 2 under the 3; E-shape barre: the 2 under the 3 and 4). Two frets behind, only one of them,
+        // on the next string or with a finger on a string between (Aadd9 x02420; C-shape barre x-8-7-5-6-5);
+        // else the fingers cross (x10331, Gm7 310031, Bm x20402)
+        const far = (a: typeof all[0]) => all.filter(b => b.g > a.g && b.s < a.s && b.f - a.f >= 2);
+        if (all.some(a => a.g > 1 && (far(a).length > 1 || far(a).some(b => b.s < a.s - 1 &&
+          !all.some(m => m !== a && m !== b && m.s > b.s && m.s < a.s && m.f >= a.f && m.f <= b.f))))) return;
         for (const a of all) for (const b of all) {
           if (a.g >= b.g) continue;
           if (a.f > b.f || b.f - a.f > b.g - a.g + 1) return;           // order up the neck, and the reach

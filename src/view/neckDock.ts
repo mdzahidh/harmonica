@@ -15,7 +15,7 @@ import { bandX, boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S, warnIcon } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
-import { boxes, boxVoicings, chordShapeIn, closeTriads, fingersFor, fretString, inBox, shapeOf, TUNING, type Voicing } from './voicings';
+import { boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, shapeOf, TUNING, type Voicing } from './voicings';
 
 /** the triads inside a chord, each rising from its root (G7: G B D and B D F); a triad that is no stack of the
  *  scale's 3rds (a sus chord) is its own */
@@ -226,7 +226,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // ---- what the chord has in each box: its shapes, its triads. A box with nothing to show is dimmed, its name
   // saying why; a string set with no triad in the box is dimmed in the row over the neck
   const p = v === 'chord' ? parts(c!) : null;
-  const fit = (b: typeof bx) => boxVoicings(p!.pcs, p!.bass, p!.optional, b).sort((a, z) => z.midi.length - a.midi.length || a.fingers - z.fingers);
+  const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.upper);
   const shapesIn = v === 'chord' && shapeOn ? all.map(b => fit(b)) : null;
   // the chord's triads (a chord of four notes or more offers the triads inside it, G7: G and B°); where the set
   // picked has none here, the first that has one is shown (the pick itself is kept for the next chord)

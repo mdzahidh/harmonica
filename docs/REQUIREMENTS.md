@@ -123,8 +123,8 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| VOIC-1 | Every diagram drawn is playable: every chord tone, the bass lowest, at most four fingers, a stretch a hand holds. | G3, G1 | M | 🟡 | `scale: every diagram the window draws is playable`, `scale: plays every chord tone, the bass lowest, with at most four fingers`, `voic: shapes no hand holds` |
-| VOIC-2 | Where a standard open or barre shape exists, it is offered, and first. | G3 | M | 🟡 | `scale: finds the open and barre shapes guitarists use`, `scale: the home position: open for C, G, E and A; the first fret for F and B♭`, `scale: the shapes in a box: the ones guitarists play there` |
+| VOIC-1 | Every diagram drawn is playable: every chord tone, the bass lowest, at most four fingers, a stretch a hand holds. | G3, G1 | M | 🟡 | `scale: every diagram the window draws is playable`, `scale: plays every chord tone, the bass lowest, with at most four fingers`, `voic: shapes no hand holds`, `voic: G4: the standard open grips lead at the nut` |
+| VOIC-2 | Where a standard open or barre shape exists, it is offered, and first. | G3 | M | 🟡 | `scale: finds the open and barre shapes guitarists use`, `scale: the home position: open for C, G, E and A; the first fret for F and B♭`, `scale: the shapes in a box: the ones guitarists play there`, `voic: G4: the standard open grips lead at the nut`, `ui-check: neck-open-grips` |
 | VOIC-3 | Fingerings are the ones players use. | G3 | S | 🟡 | `voic: fingers on a shape, as guitarists play it` |
 | VOIC-4 | A chord's close triads are shown in every inversion on every string set. | G3 | S | ✅ | `scale: the triads on the neck: every inversion on every string set, in close position` |
 

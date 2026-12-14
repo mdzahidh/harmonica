@@ -53,3 +53,34 @@ describe('shapes no hand holds', () => {
     expect(fretString(vs[0])).toBe('13-12-10-10-10-x');
   });
 });
+
+// RR3.1 (G4): the standard open grips, the eight the playability test refused and those that led before, at the nut.
+// [name, pitch classes, bass, may leave out, added notes, the grip]
+import { boxShapes, fretString as fs_ } from '../src/view/voicings';
+const OPEN: [string, number[], number, number[], number[], string][] = [
+  ['A7', [9, 1, 4, 7], 9, [4], [], 'x02020'], ['Gmaj7', [7, 11, 2, 6], 7, [2], [], '320002'], ['D6', [2, 6, 9, 11], 2, [], [11], 'xx0202'],
+  ['Em6', [4, 7, 11, 1], 4, [], [1], '022020'], ['E7sus4', [4, 9, 11, 2], 4, [11], [9], '020200'], ['Bm7', [11, 2, 6, 9], 11, [6], [], 'x20202'],
+  ['D°7', [2, 5, 8, 11], 2, [], [], 'xx0101'], ['D/F♯', [2, 6, 9], 6, [], [], '200232'],
+  ['C', [0, 4, 7], 0, [], [], 'x32010'], ['A', [9, 1, 4], 9, [], [], 'x02220'], ['G', [7, 11, 2], 7, [], [], '320003'], ['E', [4, 8, 11], 4, [], [], '022100'],
+  ['D', [2, 6, 9], 2, [], [], 'xx0232'], ['Am', [9, 0, 4], 9, [], [], 'x02210'], ['Em', [4, 7, 11], 4, [], [], '022000'], ['Dm', [2, 5, 9], 2, [], [], 'xx0231'],
+  ['C7', [0, 4, 7, 10], 0, [7], [], 'x32310'], ['G7', [7, 11, 2, 5], 7, [2], [], '320001'], ['E7', [4, 8, 11, 2], 4, [11], [], '020100'], ['D7', [2, 6, 9, 0], 2, [9], [], 'xx0212'],
+  ['Cmaj7', [0, 4, 7, 11], 0, [7], [], 'x32000'], ['Am7', [9, 0, 4, 7], 9, [4], [], 'x02010'], ['Em7', [4, 7, 11, 2], 4, [11], [], '020000'], ['Dm7', [2, 5, 9, 0], 2, [9], [], 'xx0211'],
+  ['Amaj7', [9, 1, 4, 8], 9, [4], [], 'x02120'], ['Dmaj7', [2, 6, 9, 1], 2, [9], [], 'xx0222'], ['Emaj7', [4, 8, 11, 3], 4, [11], [], '021100'],
+  ['C/E', [0, 4, 7], 4, [], [], '032010'], ['C/G', [0, 4, 7], 7, [], [], '332010'], ['G/B', [7, 11, 2], 11, [], [], 'x20003'],
+];
+describe('G4: the standard open grips lead at the nut', () => {
+  for (const [name, pcs, bass, opt, up, want] of OPEN) it(`${name} ${want}, in a box at the nut to fret 3 or 4`, () => {
+    for (const hi of [3, 4]) expect(fs_(boxShapes(pcs, bass, opt, { shape: '', lo: 0, hi }, up)[0])).toBe(want);
+  });
+  it('an open string rings between two fretted notes (A7 x02020: 2 and 3); never under a barre', () => {
+    expect(fingers('x02020')).toBe('--2-3-');
+    expect(fingers('xx0101')).toBe('---1-2');
+    expect(fingersFor(chart('131011'))).toBeNull();          // F7 with an open G under the index
+  });
+  it('the fingers never cross: x10331 (the 2 on the 1st string behind the 3 and the 4) and 310031 have no fingering', () => {
+    expect(fingersFor(chart('x10331'))).toBeNull();
+    expect(fingersFor(chart('310031'))).toBeNull();
+    expect(fingers('x02420')).not.toBe('');                  // Aadd9: the 2 on the next string, two frets behind the 3
+    expect(fingers('xx2453')).toBe('--1342');                // the D-form minor
+  });
+});

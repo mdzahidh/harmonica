@@ -224,6 +224,20 @@ export const SCENARIOS = [
       const other = pg.locator('.dock-body g.boxlab:not(.all):not(.on)').first(), label = await other.textContent(); await other.click(); await pg.waitForTimeout(100);
       check((await pg.textContent('.dock-body g.boxlab.on')) === label, 'the clicked box is not the picked one'); } },
 
+  { name: 'neck-open-grips', finding: 'G4', does: 'Type each of eight standard open chords in a key whose first box is at the nut, and pick that box: the neck draws the open grip players use, open strings ringing between fretted notes: A7 x02020, Gmaj7 320002, D6 xx0202, Em6 022020, E7sus4 020200, Bm7 x20202, D°7 xx0101, D/F♯ 200232.',
+    async run(t) { const bad = [];
+      for (const [key, typed, want] of [['2', 'A7', 'x02020'], ['7', 'Gmaj7', '320002'], ['2', 'D6', 'xx0202'], ['4m', 'Em6', '022020'], ['9', 'E7sus4', '020200'],
+        ['2', 'Bm7', 'x20202'], ['4m', 'Ddim7', 'xx0101'], ['2', 'D/F#', '200232']]) {
+        const pg = await t.open(`/#${key}`); await type(pg, typed); await pg.waitForTimeout(150);
+        if (!(await pg.locator('.dock-body g.boxlab:not(.all)').first().click({ timeout: 2000 }).then(() => true, () => false))) { bad.push(`${typed} in #${key}: its first box cannot be picked`); continue; }
+        await pg.waitForTimeout(150);
+        const got = await pg.evaluate(() => { const fr = [null, null, null, null, null, null];
+          for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
+          return fr.map(f => (f === null ? 'x' : String(f))).join(''); });
+        if (got !== want) bad.push(`${typed} in #${key}: ${got}, not ${want}`);
+      }
+      check(!bad.length, some(bad, 8)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');
