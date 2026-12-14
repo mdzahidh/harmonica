@@ -69,8 +69,13 @@ const strip7 = (n: string) => n.replace(/7$/, '');
 // ---------------------------------------------------------------- the notes' lines
 // One line per move, by degree and role (no note names), so it holds in every key: transitions.json,
 // written by Newton from the notes. `rank` is set where the notes reorder the app's ranking.
-interface NoteMove { key: 'major' | 'minor'; kind: 'in' | 'out'; from: string; to: string; line: string; rank?: number }
-const LINES = (transitionsJson as unknown as { moves: NoteMove[] }).moves;
+interface NoteMove { key: 'major' | 'minor'; kind: 'in' | 'out'; from: string; to: string; line?: string; rank?: number }
+/** the notes' private metaphors (decision 3, K33): a line that uses one is not shown until it is restated in standard
+ *  terms (ERRATA); the rest are said in the app's words: half step, whole step, American spelling (decision 7) */
+export const METAPHOR = /\b(parent|parent's|sibling|sibling's|engine|engines|house|furniture|shadow|world|tonic shade|deeper shade|dull|dimmer|tilts|departure|dissolved|doorknob|doorbell|dynasty|pedigree|caste|ancestor)\b/i;
+export const standardLine = (l?: string) => !l || METAPHOR.test(l) ? undefined
+  : l.replace(/\bsemitone\b/g, 'half step').replace(/\b(a )?whole tone\b/g, (_, a) => `${a ?? ''}whole step`).replace(/\ba tone\b/g, 'a whole step').replace(/colour/g, 'color');
+const LINES = (transitionsJson as unknown as { moves: NoteMove[] }).moves.map(m => ({ ...m, line: standardLine(m.line) }));
 const kindName = (k: '' | 'm') => (k ? 'minor' : 'major');
 const noteMove = (key: Key, kind: 'in' | 'out', from: string, to: string) =>
   LINES.find(m => m.key === kindName(key.kind) && m.kind === kind && m.from === from && m.to === to);

@@ -55,7 +55,7 @@ export const INFO: Record<string, Entry> = {
       const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
       const up = spellUp(tonic, 4, 7), sharp = spellUp(tonic, 3, 6);
       const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7), h = tonicName(r, k);
-      const tt = !k ? `The tritone here is ${lt}–${four}; put ${v} under it and you get ${v}7, the engine of ${v}7 → ${tonic}. `
+      const tt = !k ? `The tritone here is ${lt}–${four}; put ${v} under it and you get ${v}7, the dominant 7th that resolves to ${tonic}. `
         : `${c.keyName} (natural minor) has its relative major’s tritone, ${lt}–${four}, in ii°; for a real pull home, minor keys raise the 7th: ${spellUp(h, 4, 7)}7 → ${c.homeName}. `;
       return tt + `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${tonicName(r + 7, 'm')} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
     },

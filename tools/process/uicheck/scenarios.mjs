@@ -406,6 +406,21 @@ export const SCENARIOS = [
       for (const re of [/\bfundamentals\b/i, /the parent/i, /the Blues Bend/, /\bclash/i, /semitone/i]) if (re.test(all)) bad.push(`the Blues view says ${re}`);
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'key-roles', finding: 'K33', does: 'In C major at Intermediate, pick the note F: the panel names it "Subdominant: tends down a half step to 3." and has no "Key role" line. Pick B: "Leading tone". Type each of the key\'s chords (C, Dm, Em, F, G, Am, G7): no panel says "Key role", and no line uses the notes\' private words (the engine, the parent, the sibling, the house, the shadow tonic, the away world). In A minor, the note G is "Subtonic".',
+    async run(t) { const bad = [], pg = await t.open('/'); await pg.click('button[data-level=intermediate]').catch(() => {}); await pg.waitForTimeout(150);
+      const MET = /Key role|\bengine\b|\bparent\b|\bsibling\b|\bhouse\b|shadow tonic|away world|doorknob|doorbell|semitone/i;
+      const note = async (p, name, want) => { const n = p.locator('.mapwrap svg g.note', { hasText: new RegExp(`^${name}( \\(|$)`) }).first();
+        if (!(await n.count())) { bad.push(`no ${name} on the map`); return; }
+        await n.click({ force: true }); await p.waitForTimeout(150); const txt = await panelText(p);
+        if (!txt.includes(want)) bad.push(`${name}: no "${want}"`); if (MET.test(txt)) bad.push(`${name}: "${txt.match(MET)[0]}"`); };
+      await note(pg, 'F', 'Subdominant: tends down a half step to 3.');
+      await note(pg, 'B', 'Leading tone: a half step under the tonic; tends up to 1.');
+      for (const c of ['C', 'Dm', 'Em', 'F', 'G', 'Am', 'G7']) { await type(pg, c); await pg.waitForTimeout(150); const txt = await panelText(pg);
+        if (MET.test(txt)) bad.push(`${c}: "${txt.match(MET)[0]}"`); }
+      const am = await t.open('/'); await am.click('header button[data-r="9"][data-k="m"]'); await am.click('button[data-level=intermediate]').catch(() => {}); await am.waitForTimeout(150);
+      await note(am, 'G', 'Subtonic: a whole step under the tonic; no leading-tone pull.');
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');

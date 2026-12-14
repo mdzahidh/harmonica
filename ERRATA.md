@@ -7,7 +7,7 @@ Three sections:
 - **B. Visualization**: how the reference SVGs draw things, wording, or data that exists only to draw them. The theory is fine; the app has a workaround for each.
 - **C. Requests**: new material the app needs from the notes. Not errors.
 
-IDs are stable: errata E1, E2, …; requests R1, R2, …. New errata continue from E19, requests from R3.
+IDs are stable: errata E1, E2, …; requests R1, R2, …. New errata continue from E20, requests from R6.
 
 ## Rounds
 
@@ -77,6 +77,13 @@ IDs are stable: errata E1, E2, …; requests R1, R2, …. New errata continue fr
 - Why it looks wrong: the virtual root is A ÷ 10, i.e. 3 octaves plus a major third (3.32 octaves). `virtualRoot.note` in the same file already says so, so the caption contradicts its own data.
 - Suggested fix: "minor points three octaves and a third down (A ÷ 10) at a note it never plays".
 - What you did meanwhile: Step 1 shows the caption verbatim; the line above it gives the exact A ÷ 10 = 44 Hz, computed.
+
+### E19 · Private metaphors stand where standard terms belong: the roles of chords and notes, and many move lines  (status: open · urgency: MEDIUM · blocks the key view's role lines and quoted move lines, hidden meanwhile)
+- File and place: data/major.json · `notes[].role` ("rests; lives in I and IV (pivot stone)", "home-blooded but not at rest", "the doorknob: leading tone", "the shadow tonic"), `notes[].pedigree`, `chords[].role` and `caption` ("away world", "the parent's house — pulls you out", "return engine"); data/minor.json · `notes[].caste` and `pedigree` ("the missing doorbell", "the ancestor that contains you", "grandchild via E"), `worlds[].role`; data/transitions.json · `moves[].line`, 50 of 104 lines (e.g. "the plagal cadence: the parent hands you home", "the engine resolves: 7→1 and 2→1, and the tritone closes, 4→3", "two notes stay, 4 falls to 3: the parent's house becomes the shadow tonic's", "the sibling darkens: its 3rd falls a semitone").
+- What it says: chords and notes are given family and household roles: parent, child, sibling, the engine, the away world, the house and its furniture, the shadow tonic, the doorknob and doorbell, the dynasty, castes and pedigrees.
+- Why it looks wrong: these are not music-theory terms, and the app's users (teachers, and guitarists at every level) learn the standard ones. Each has a standard statement: IV is the subdominant (a predominant), V or V7 the dominant, vi the relative minor (a tonic substitute), degree 7 the leading tone, degree ♭7 of natural minor the subtonic. "Lives in I and IV" leaves out vi (1 is also the 3rd of vi), and 5 also lives in iii. A line such as "the engine resolves" adds a metaphor to a cadence the standard term already names (the authentic cadence).
+- Suggested fix: restate each role and each move line in standard terms, as a teacher would say it: the function (tonic, subdominant or predominant, dominant), the scale-degree name and tendency for a note (1 tonic, home; 2 supertonic, tends to 1; 3 mediant, stable; 4 subdominant, tends down a half step to 3; 5 dominant, stable; 6 submediant, tends down to 5; 7 leading tone, tends up to 1; in natural minor ♭3 mediant, 4 tends down to ♭3, ♭6 tends down a half step to 5, ♭7 subtonic, no leading-tone pull), and for a move the cadence or the voice motion. Write "half step" and "whole step", not "semitone" and "tone", and "color" in American spelling. Keep a line only where it says something beyond the voice move.
+- What you did meanwhile: the app hides the "Key role" line and the notes' note roles and pedigrees, and shows each note's degree name and tendency from the table above (`src/view/notes.ts`, `DEGREE`). A move line that uses one of the metaphors is not shown; the rest are shown with "half step", "whole step" and "color" (`src/view/transitions.ts`, `METAPHOR`, `standardLine`). Not sent yet: Zahid sends the round.
 
 ---
 
@@ -233,4 +240,4 @@ The ranking as the app shows it now (P = parallel, R = relative, L = leading-ton
 ### R5 · The notes' lines for each scale note, by degree  (status: open)
 - What is asked: the key view now has a panel for a clicked note. It quotes `major.json` `notes[].role` and `notes[].pedigree`, and `minor.json` `notes[].pedigree`, but these name notes of C major and A minor ("asserts F as its own root", "A's 3rd harmonic"), so they hold only in those keys. Please (1) restate `role` and `pedigree` by degree and role (as R1 did for the chords), and (2) give the minor notes a `role` line like the major ones (today only `caste`).
 - Format: new fields `roleByDegree` and `pedigreeByDegree` on each note in both files (keep the originals); `roleByDegree` for minor notes too.
-- What the app does meanwhile: replaces each note name with its degree in C major or A minor (F → 4, so "asserts 4 as its own root") (`src/view/notes.ts`, `byDegree`), and writes its own minor-key role lines by degree (`MINOR_ROLE`).
+- What the app does meanwhile: since 2026-12-14 (E19) it shows neither `role` nor `pedigree`: a note of the key shows its scale-degree name and tendency in standard terms (`src/view/notes.ts`, `DEGREE`). A restated line returns only once it is in standard terms and checked.

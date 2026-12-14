@@ -27,7 +27,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | numerals | Every chord's numeral in the home key (`transitions.ts`, `chordPanel.ts`) | THEORY-1 |
-| function-and-role | A chord's function and its one-line job in the key (`theory.ts`, `chordPanel.ts`) | THEORY-2 |
+| function-and-role | A chord's function in the key, and a note's scale-degree name and tendency (`chordPanel.ts`, `notes.ts`); the notes' private roles are not shown | THEORY-2 |
 | resolutions | "Where it goes": cadences and resolutions, the commonest first (`resolutions.ts`) | THEORY-3 |
 | voice-moves | The line under each move: which notes stay, which move and how far (`transitions.ts`, `lineDiagram.ts`) | THEORY-4 |
 | chord-types | The chord types on a root: notes, intervals, a one-line description (`notes.ts`) | THEORY-5 |

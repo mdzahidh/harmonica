@@ -79,7 +79,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not in the plain minor scale: raised a half step, it is the leading tone, used in the key’s V and V7.' : k.off ?? ''));
   else if (!k.onScale) keyBody.push(H('div', { class: 'outside' },
     H('p', {}, beginner ? 'It is not one of the key’s seven notes.' : k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
-  else if (k.role && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, 'Key role: '), k.role));
+  else if (k.name && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, k.name[0].toUpperCase() + k.name.slice(1)), `: ${k.tendency}.`));
   if (k.inChords.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
     ...k.inChords.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, beginner ? '' : `its ${c.part}`)))));
   if (k.onIt.length && !beginner) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },

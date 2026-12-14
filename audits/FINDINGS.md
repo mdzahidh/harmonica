@@ -25,7 +25,6 @@ caught it.
 | U1 | High | The map opens too small to read: chord names about 7px high and note names 4px at 1440×900 | LAYOUT-1 | b §12 | open |
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
-| K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | open (decision 3 agreed 2026-12-13: TASKS.md) |
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | open |
@@ -38,8 +37,6 @@ caught it.
 | U7 | Medium | The knowledge-base drawer: several rough edges | UXC-3 | b §12 | open |
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
-| R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
-| R3 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | K36 | Low | Smaller items in the chord panel ("I6" for C6; the typing of F♯♯ and E♭♭ was fixed in RR2.4) | THEORY-1, DO-3 | b §4 | open |
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
 | N6 | Low | "Plain minor" here is "natural minor" elsewhere (its first half, which scale the degrees count against, fixed in RR2.6) | THEORY-9, UXC-1 | b §6 | open |
@@ -64,6 +61,9 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | fixed 2026-12-14 RR4.4 |
+| R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | fixed 2026-12-14 RR4.4 |
+| R3 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | fixed 2026-12-14 RR4.4 |
 | U8 | Medium | One concept, several names | UXC-1 | b §12 | fixed 2026-12-14 RR4.3 |
 | S3 | Medium | Coined terms ("the three fundamentals", "kingdoms") are used as if they were theory terms | MODEL-5 | b §11 | fixed 2026-12-14 RR4.3 |
 | KB-kingdoms | Medium | `kingdoms.md` (draft): a coined term as its subject | MODEL-5 | b §9 | fixed 2026-12-14 RR4.3 |

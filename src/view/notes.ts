@@ -50,15 +50,9 @@ export function chordOn(root: string, c: ChordType) {
 }
 
 // ---------------------------------------------------------------- the note in the key
-interface MajorNote { deg: string; pc: number; ratio: [number, number]; family: string; role: string; pedigree: string; fifthsFromTonic: number }
-interface MinorNote { deg: string; pc: number; ratio: [number, number]; caste: string; owner: string; pedigree: string }
+interface MajorNote { deg: string; pc: number; ratio: [number, number] }
+interface MinorNote { deg: string; pc: number; ratio: [number, number] }
 const MAJ = (majorJson as unknown as { notes: MajorNote[] }).notes, MIN = (minorJson as unknown as { notes: MinorNote[] }).notes;
-// The notes' lines are written for C major and A minor and name notes ("asserts F as its own root"). Until
-// they are restated by degree (ERRATA R5), each note name is replaced by its degree in that key (F → 4),
-// which holds in every key. A capital A starting a sentence in the minor lines is an article, not a note.
-const NOTE_NAME = /(^|[\s(·—→,;])([A-G][♯♭]?)(?=$|[\s)·—→,:;'’])/g;
-const byDegree = (s: string | undefined, kind: '' | 'm') => s?.replace(NOTE_NAME, (all, pre: string, nm: string, at: number) =>
-  kind === 'm' && nm === 'A' && at === 0 && /^A [a-z]/.test(s) ? all : pre + degreeIn({ tonic: kind ? 'A' : 'C', kind }, nm));
 const cents = ([n, d]: [number, number]) => Math.round(1200 * Math.log2(n / d));
 
 /** what a note off the scale usually means, by half steps above the tonic: standard teaching. Each reading of the
@@ -88,16 +82,15 @@ function offLine(key: Key, s: number, degree: string) {
   // spelled another way (D♯ in C, ♯2): the same pitch as the reading that has a line, said so
   return (mine ? `${own[0]}: ${own[1]}.` : `${degree}, the same pitch as ${own[0]}: ${own[1]}.`) + others.map(([d, t]) => ` As ${d}, ${t}.`).join('');
 }
-/** a minor key's notes: the data names each note's caste (rest, homeward, away); its lines name notes,
- *  so these say the same by degree: standard teaching */
-const MINOR_ROLE: Record<number, string> = {
-  0: 'home, in i and iv',
-  2: 'a step above home: falls to 1 or rises to ♭3',
-  3: 'the note that makes the key minor, a minor 3rd above home',
-  5: 'the root of iv: leans down to ♭3',
-  7: 'the 5th, in i and v (and V)',
-  8: 'the minor key’s sigh: leans down to 5 (in iv and VI)',
-  10: 'a whole step below home, so it does not call you home (the missing doorbell)',
+/** a note of the key: its scale-degree name and its tendency, as harmony textbooks teach them (decision 3, RR4.4),
+ *  by half steps above the tonic. The notes' own roles are not shown: they are metaphors (K33) */
+const DEGREE: Record<'' | 'm', Record<number, [string, string]>> = {
+  '': { 0: ['tonic', 'home, at rest'], 2: ['supertonic', 'tends to 1'], 4: ['mediant', 'stable; makes the key major'],
+    5: ['subdominant', 'tends down a half step to 3'], 7: ['dominant', 'stable'], 9: ['submediant', 'tends down to 5'],
+    11: ['leading tone', 'a half step under the tonic; tends up to 1'] },
+  m: { 0: ['tonic', 'home, at rest'], 2: ['supertonic', 'tends to 1'], 3: ['mediant', 'stable; makes the key minor'],
+    5: ['subdominant', 'tends down to ♭3'], 7: ['dominant', 'stable'], 8: ['submediant', 'tends down a half step to 5'],
+    10: ['subtonic', 'a whole step under the tonic; no leading-tone pull'] },
 };
 /** the key's chords, most common first, as [half steps of the root above the tonic, quality] */
 const COMMON: Record<'' | 'm', [number, Quality][]> = {
@@ -112,7 +105,8 @@ const notesOf = (root: string, q: string) => [root, ...SHAPE7[q].map(([s, f]) =>
 
 export interface NoteInKey {
   degree: string; onScale: boolean; off?: string;
-  role?: string; family?: string; ratio?: [number, number]; cents?: number; pedigree?: string;
+  /** a note of the key: its scale-degree name and tendency (standard terms) */
+  name?: string; tendency?: string; ratio?: [number, number]; cents?: number;
   /** the key's chords that hold the note, most common first, and its part in each */
   inChords: { chord: string; numeral: string; root: string; quality: Quality; part: string }[];
   /** the key's own chords on the note (on the scale only): triad and 7th */
@@ -124,14 +118,11 @@ export function noteInKey(key: Key, note: string): NoteInKey {
   const onScale = inKey(key, [note], true);
   const out: NoteInKey = { degree, onScale, inChords: [], onIt: [], facts: [] };
   if (!onScale) out.off = offLine(key, s, degree);
-  // the notes' data, by half steps above the tonic (written for C major and A minor)
-  if (key.kind === '') {
-    const d = MAJ.find(n => n.pc === s);
-    if (d) Object.assign(out, { role: byDegree(d.role, ''), family: d.family, ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, '') });
-  } else {
-    const d = MIN.find(n => mod(n.pc - 9, 12) === s);
-    if (d) Object.assign(out, { role: [d.caste, MINOR_ROLE[s]].join(': '), ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, 'm') });
-  }
+  // its pure ratio, from the notes' data (written for C major and A minor), and its degree's name and tendency
+  const d = key.kind === '' ? MAJ.find(n => n.pc === s) : MIN.find(n => mod(n.pc - 9, 12) === s);
+  if (d) Object.assign(out, { ratio: d.ratio, cents: cents(d.ratio) });
+  const dn = onScale ? DEGREE[key.kind][s] : undefined;
+  if (dn) Object.assign(out, { name: dn[0], tendency: dn[1] });
   // the key's chords that hold it, as spelled: in A minor A♭ is no tone of E (V); G♯ is (RB6)
   for (const [h, q] of COMMON[key.kind]) {
     const root = spellUp(key.tonic, [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6][h], h);

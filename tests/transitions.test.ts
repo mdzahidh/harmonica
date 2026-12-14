@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { NAMES, POS } from '../src/core/cd';
 import { triadAt, type Triad } from '../src/view/theory';
-import { degreeIn, inKey, interpretation, movesIn, outsideReadings, movesOut, movesToAnyKey, numeralOf, sameAsAnyKey, voiceMoves, type Key } from '../src/view/transitions';
+import { METAPHOR, standardLine, degreeIn, inKey, interpretation, movesIn, outsideReadings, movesOut, movesToAnyKey, numeralOf, sameAsAnyKey, voiceMoves, type Key } from '../src/view/transitions';
 import notes from '../reference/key-story/data/transitions.json';
 
 /** a triad with its root on row 0 at the root's line-of-fifths place: a major chord is the up-triangle there;
@@ -51,8 +51,8 @@ describe('the key changes the story, not the moves', () => {
     expect(ins.map(i => i.chord)).toEqual(['E7', 'E', 'Dm', 'G', 'G♯°7', 'B♭7', 'Em']);
     expect(ins[2].story).toBe('soft, plagal: ♭6 falls to 5');
   });
-  it('out of Am in A minor: L is i → VI, "the parent revealed"', () =>
-    expect(movesOut(Am, minor(9)).find(o => o.move.key === 'L')).toMatchObject({ to: 'VI', story: 'the parent revealed: 5 rises to ♭6' }));
+  it('out of Am in A minor: L is i → VI; the notes\' line, a metaphor ("the parent revealed"), is not shown (K33)', () =>
+    expect(movesOut(Am, minor(9)).find(o => o.move.key === 'L')).toMatchObject({ to: 'VI', story: 'two notes stay, 5 rises to ♭6', storyNoted: false }));
   it('into F in C, in the order the notes give: I, V7/IV, vi, V, iii, subV7/IV', () =>
     expect(movesIn(C, major(5)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C I', 'C7 V7/IV', 'Am vi', 'G V', 'Em iii', 'G♭7 subV7/IV']));
   it('the tonic in the other mode keeps the key’s own V7, V and ♭II7 (A in A minor, Cm in C major)', () => {
@@ -135,10 +135,12 @@ describe('in the key: only what the key adds', () => {
   it('a transition is shown only when the notes give it a meaning there', () => {
     const outs = movesOut(Am, major(0));                    // C in A minor: III
     const shown = outs.filter(o => interpretation(o)).map(o => o.move.key);
-    expect(shown).toEqual(['P', 'R']);                      // L III ↔ v: "two notes stay, ♭3 falls to 2" both ways
-    const am = movesOut(C, minor(9)), L = interpretation(am.find(o => o.move.key === 'L')!)!;
-    expect(L.fwd).toBeUndefined();                          // "two notes stay, 3 rises to 4": nothing to add
-    expect(L.back).toMatch(/shadow tonic/);
+    expect(shown).toEqual(['R']);                           // L III ↔ v: "two notes stay, ♭3 falls to 2" both ways; P's line
+    // ("the sibling darkens: its 3rd falls a semitone") is a metaphor and is not shown (K33)
+    // C → Am, L: "two notes stay, 3 rises to 4" adds nothing; the way back's line ("the parent's house becomes the
+    // shadow tonic's") is a metaphor and is not shown (K33), so the move reads the same as in any key
+    const am = movesOut(C, minor(9));
+    expect(interpretation(am.find(o => o.move.key === 'L')!)).toBeNull();
   });
   it('an outside chord: why it may still matter, or nothing', () => {
     const heads = (k: Key, t: Triad) => outsideReadings(k, t, false, 0, '').map(r => r.head);
@@ -231,3 +233,23 @@ describe('the tritone substitute’s line in the resolution table uses players�
     }
   });
 });
+
+describe('RR4.4 (K33, decision 3): the notes\' metaphors are not shown, in any key', () => {
+  it('no move line out of or into any chord, in any of the 24 keys, uses one; the lines say half step and whole step', () => {
+    const bad: string[] = [];
+    for (const tonic of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) for (const kind of ['', 'm'] as const) {
+      const key = { tonic: kind ? spellUp(tonic, 5, 9) : tonic, kind } as Key;
+      for (let r = 0; r < 12; r++) for (const t of [major(r), minor(r)]) {
+        for (const o of movesOut(key, t)) for (const l of [o.story, o.backStory, o.about]) if (l && (METAPHOR.test(l) || /semitone|\btone\b(?<!leading tone)|colour/.test(l))) bad.push(`${key.tonic}${kind} ${o.from}→${o.to}: ${l}`);
+        for (const i of movesIn(key, t)) for (const l of [i.story, i.why]) if (l && (METAPHOR.test(l) || /semitone|colour/.test(l))) bad.push(`${key.tonic}${kind} into ${i.numeral}: ${l}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+  it('a plain line is kept, in the app\'s words', () => {
+    expect(standardLine('the Andalusian descent begins: home steps down a tone')).toBe('the Andalusian descent begins: home steps down a whole step');
+    expect(standardLine('the ♭3 rises a semitone: the same root, suddenly bright (the Picardy third)')).toBe('the ♭3 rises a half step: the same root, suddenly bright (the Picardy third)');
+    expect(standardLine('the engine resolves: 7→1 and 2→1, and the tritone closes, 4→3')).toBeUndefined();
+  });
+});
+

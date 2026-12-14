@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { fret } from '../src/core/cd';
 import { CHORD_TYPES, chordOn, noteInKey, purePitch } from '../src/view/notes';
-import { pcOf } from '../src/view/theory';
+import { pcOf, spellUp } from '../src/view/theory';
 import type { Key } from '../src/view/transitions';
 
 const C: Key = { tonic: 'C', kind: '' }, Am: Key = { tonic: 'A', kind: 'm' };
@@ -29,7 +29,7 @@ describe('a note in a key', () => {
   it('C in A minor: ♭3, on the scale, in Am, F and C, with C and Cmaj7 on it', () => {
     const k = noteInKey(Am, 'C');
     expect(k).toMatchObject({ degree: '♭3', onScale: true, ratio: [6, 5], cents: 316 });
-    expect(k.role).toMatch(/^away: the note that makes the key minor/);
+    expect(k).toMatchObject({ name: 'mediant', tendency: 'stable; makes the key minor' });
     expect(k.inChords.map(c => `${c.chord} ${c.numeral} ${c.part}`)).toEqual(['Am i 3rd', 'F VI 5th', 'C III root']);
     expect(k.onIt.map(c => `${c.chord} ${c.numeral}`)).toEqual(['C III', 'Cmaj7 IIImaj7']);
   });
@@ -41,8 +41,7 @@ describe('a note in a key', () => {
   });
   it('F in C major: 4, one end of the tritone, the 7th of G7, with F and Fmaj7 on it', () => {
     const k = noteInKey(C, 'F');
-    expect(k.role).toBe('leans down to 3 or asserts 4 as its own root');            // the notes' F, restated as its degree
-    expect(k.pedigree).toBe('NOT an overtone of 1; 1 is the 3rd harmonic of 4');
+    expect(k).toMatchObject({ name: 'subdominant', tendency: 'tends down a half step to 3' });
     expect(k.facts.some(f => /tritone \(7–4\)/.test(f))).toBe(true);
     expect(k.inChords.map(c => `${c.chord} ${c.part}`)).toEqual(['F root', 'G7 7th', 'Dm 3rd', 'B° 5th']);
     expect(k.onIt.map(c => `${c.chord} ${c.numeral}`)).toEqual(['F IV', 'Fmaj7 IVmaj7']);
@@ -85,3 +84,26 @@ describe('DEEP-2: pure pitch from the point clicked, at Advanced only (N5)', () 
     }
   });
 });
+
+describe('RR4.4 (K33, decision 3): a note of the key shows its degree name and tendency, in standard terms', () => {
+  const T = (tonic: string, kind: '' | 'm') => ({ tonic, kind });
+  it('every degree of every major and natural-minor key', () => {
+    const want: Record<'' | 'm', string[]> = {
+      '': ['tonic: home, at rest', 'supertonic: tends to 1', 'mediant: stable; makes the key major', 'subdominant: tends down a half step to 3',
+        'dominant: stable', 'submediant: tends down to 5', 'leading tone: a half step under the tonic; tends up to 1'],
+      m: ['tonic: home, at rest', 'supertonic: tends to 1', 'mediant: stable; makes the key minor', 'subdominant: tends down to ♭3',
+        'dominant: stable', 'submediant: tends down a half step to 5', 'subtonic: a whole step under the tonic; no leading-tone pull'],
+    };
+    const steps: Record<'' | 'm', [number, number][]> = { '': [[0, 0], [1, 2], [2, 4], [3, 5], [4, 7], [5, 9], [6, 11]], m: [[0, 0], [1, 2], [2, 3], [3, 5], [4, 7], [5, 8], [6, 10]] };
+    for (const kind of ['', 'm'] as const) for (const tonic of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C♯', 'G♯', 'D♯', 'B♭'])
+      steps[kind].forEach(([st, h], i) => {
+        const k = noteInKey(T(tonic, kind) as Key, spellUp(tonic, st, h));
+        expect(`${k.name}: ${k.tendency}`, `${tonic}${kind} degree ${i + 1}`).toBe(want[kind][i]);
+      });
+  });
+  it('a note outside the key gets no degree name; the raised 7th of a minor key is the leading tone', () => {
+    expect(noteInKey(C, 'F♯').name).toBeUndefined();
+    expect(noteInKey(Am, 'G♯').off).toMatch(/the leading tone/);
+  });
+});
+

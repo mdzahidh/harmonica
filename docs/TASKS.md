@@ -555,7 +555,7 @@ The app's own model called its own, one explanation called one explanation, stan
   is "the C box"; with a chord, its button names the chord's shape. A distance is in half steps.
 
 ### RR4.4 · K33, R2, R3 · Private metaphors out, standard statements in
-**Tier:** theory · **Waits on:** decision 3 · **Status:** todo
+**Tier:** theory · **Waits on:** decision 3 · **Status:** done 2026-12-14 RR4.4
 - **Outcome:** the "Key role" line and the note roles from the key-story notes are not shown. A chord shows
   its function (tonic, subdominant, dominant). A note of the key shows its degree's name and tendency:
 
@@ -572,6 +572,9 @@ The app's own model called its own, one explanation called one explanation, stan
   The raised 7th of a minor key (in V) is its leading tone. A note outside the key shows its interval from
   the tonic and nothing more.
 - The wording is logged for Newton in `ERRATA.md`. Sending the round is Zahid's word.
+- **Batch note (2026-12-14):** logged as ERRATA E19 (and R5's workaround updated); **not sent**: round 4 waits on
+  Zahid. The 50 of the 104 move lines that use a metaphor are hidden until restated; the rest are shown with "half
+  step", "whole step" and "color".
 - **Test:** none of the metaphors' words in any panel in any key (never-shown list).
 - **Evidence:** b §4; a (R2, R3).
 
