@@ -103,6 +103,8 @@ export interface Job {
   role?: { role: string; line: string };
   /** why a chord from outside is here */
   why: Reading[];
+  /** a minor key's dominants (decision 4): V's leading tone; v's and VII's lack of one */
+  note?: string;
 }
 export interface ChordReading {
   job: Job | null;
@@ -114,6 +116,18 @@ export interface ChordReading {
   colors: TypedChord[];
 }
 const NOTHING: ChordReading = { job: null, goes: [], leads: [], smooth: [], steps: [], rare: [], chroma: [], subs: [], colors: [] };
+
+/** A minor key's three dominants, one way on the map, in the panel and on the neck (decision 4). V takes the raised 7th,
+ *  the leading tone (harmonic minor), a half step under the tonic: the strong pull home. v and VII have none: a weak,
+ *  modal pull home; VII is also V of III. Each line only where the chord has (or lacks) the note it speaks of. */
+function minorDominant(c: TypedChord, key: Key, core: string) {
+  if (key.kind !== 'm') return undefined;
+  const lt = spellUp(key.tonic, 6, 11), hasLt = c.notes.some(n => pcOf(n) === pcOf(lt));
+  if (core === 'V' && hasLt) return `Uses the raised 7th, ${lt}: the leading tone, a half step under ${key.tonic}.`;
+  if ((core === 'v' || core === 'VII') && !hasLt) return 'No leading tone: a weak, modal pull home.'
+    + (core === 'VII' ? ` It is also V of III (${c.root} → ${spellUp(key.tonic, 2, 3)}).` : '');
+  return undefined;
+}
 
 /** the chord's job in the home key: its numeral, function, role, and why a chord from outside is there; null for notes
  *  the app cannot name */
@@ -132,7 +146,8 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
     ? outsideReadings(key, ctx.triad ?? bareTriad(c.root, tq), !!ctx.row?.group.includes('near'), ctx.row?.td12 ?? 99, ctx.homeName)
       .filter(w => !(w.head.startsWith('V of') && has(c, '7'))) : [];
   const r = inside && atLeast(lv, 'intermediate') && known ? roleIn(key, core) : undefined;
-  return { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}) };
+  const note = known ? minorDominant(c, key, core) : undefined;
+  return { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}), ...(note ? { note } : {}) };
 }
 
 /** a diminished 7th (1 ♭3 ♭5 𝄫7) */
@@ -257,8 +272,11 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       if (!yc || same(y, y.q, c, cq)) continue;
       const shared = yn.filter(n => c.notes.some(m => pcOf(m) === pcOf(n))).length;
       const yf = functionOf(numeralOf(key, y.root, y.q));
-      if (shared >= 2 && yf === fn) subs.push({ dir: 'out', other: otherOf(yc), nums: numeralOf(key, y.root, y.q),
-        term: `Also ${fn}, ${shared} notes shared`, ...voiceMoves(c.notes, yc.notes) });
+      // a minor key's VI stands in for i as well as being a subdominant: that is why V → VI is the deceptive cadence
+      const yn2 = numeralOf(key, y.root, y.q), iVI = key.kind === 'm' && [core, yn2].sort().join() === 'VI,i';
+      if (shared >= 2 && (yf === fn || iVI)) subs.push({ dir: 'out', other: otherOf(yc), nums: yn2,
+        term: iVI ? `VI stands in for i, ${shared} notes shared` : `Also ${fn}, ${shared} notes shared`,
+        ...(iVI ? { why: 'That is why V → VI is the deceptive cadence: the ear expects i and hears VI.' } : {}), ...voiceMoves(c.notes, yc.notes) });
     }
     if (adv && fq === '7') {
       const sc = chordOf(spellUp(c.root, 4, 6) + '7');

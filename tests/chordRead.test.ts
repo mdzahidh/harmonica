@@ -187,3 +187,31 @@ describe('K39: a diminished 7th is read by where its notes lead', () => {
     }
   });
 });
+
+describe('K37, K34: a minor key’s dominants, treated one way (decision 4), in all 12 minor keys', () => {
+  const MINOR = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  const up = (t: string, s: number, f: number) => spellUp(t, s, f);
+  it('V uses the raised 7th, the leading tone; v and VII have none, and VII is also V of III', () => {
+    for (const t of MINOR) {
+      const k = ctx(t, 'm'), lt = up(t, 6, 11);
+      for (const s of ['', '7']) {
+        const V = jobIn(read(up(t, 4, 7) + s), k, 'intermediate')!;
+        expect(V.num, `${t} minor`).toBe('V' + s);
+        expect(V.fn).toBe('dominant');
+        expect(V.note, `${t} minor V${s}`).toBe(`Uses the raised 7th, ${lt}: the leading tone, a half step under ${t}.`);
+      }
+      const v = jobIn(read(up(t, 4, 7) + 'm'), k, 'intermediate')!, VII = jobIn(read(up(t, 6, 10)), k, 'intermediate')!;
+      expect(v.note, `${t} minor v`).toMatch(/^No leading tone: a weak, modal pull home/);
+      expect(VII.note, `${t} minor VII`).toBe(`No leading tone: a weak, modal pull home. It is also V of III (${up(t, 6, 10)} → ${up(t, 2, 3)}).`);
+    }
+  });
+  it('VI stands in for i (two notes shared), which is why V → VI is the deceptive cadence', () => {
+    for (const t of MINOR) {
+      const k = ctx(t, 'm');
+      const i = readIn(read(t + 'm'), k, 'intermediate').subs.map(s => s.other.name);
+      const VI = readIn(read(up(t, 5, 8)), k, 'intermediate').subs.map(s => s.other.name);
+      expect(i, `${t} minor: i`).toContain(up(t, 5, 8));
+      expect(VI, `${t} minor: VI`).toContain(t + 'm');
+    }
+  });
+});

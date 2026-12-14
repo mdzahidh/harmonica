@@ -22,7 +22,6 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| K37 | High | The V chord of a minor key is treated three ways: "the tension chord" in the panel, "Outside A minor" on the neck, unnumbered and uncolored on the map | THEORY-2, UXC-2 | b §4 | open (decision 4 agreed 2026-12-13: TASKS.md) |
 | M2 | High | On the circle of fifths one major chord per key cannot be picked by its name: clicking "G (V)" in C selects Em | MAP-2 | b §5 | open |
 | N3 | High | The note panel is titled by the lattice spelling, not by the name clicked: C♯ opens as D♭, G can open as F𝄪 | SPELL-1 | b §6 | open |
 | G4 | High | The playability test rejects standard open chords: A7 is never x02020, and D°7 has no shape at the nut | VOIC-2 | b §7 | open |
@@ -40,7 +39,6 @@ caught it.
 | K30 | Medium | Tritone substitutes are spelled with double flats and F♭ or C♭ roots in the Key view (B𝄫7, E𝄫7) | SPELL-2 | b §4 | open |
 | K32 | Medium | Borrowed ♭VI and ♭II have no "Where it goes" below Advanced | THEORY-3 | b §4 | open |
 | K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | open (decision 3 agreed 2026-12-13: TASKS.md) |
-| K34 | Medium | In a minor key, VII is labeled "dominant" with no qualifier | THEORY-2 | b §4 | open (decision 4 agreed 2026-12-13: TASKS.md) |
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M4 | Medium | A second name on the map carries a degree no analysis uses | THEORY-1 | b §5 | open |
@@ -87,6 +85,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K37 | High | The V chord of a minor key is treated three ways: "the tension chord" in the panel, "Outside A minor" on the neck, unnumbered and uncolored on the map | THEORY-2, UXC-2 | b §4 | fixed 2026-12-13 RR2.5 |
+| K34 | Medium | In a minor key, VII is labeled "dominant" with no qualifier | THEORY-2 | b §4 | fixed 2026-12-13 RR2.5 |
 | K41 | Medium | C♭ typed opens as B: the spelling typed is changed without a word | SPELL-1 | b §14 | fixed 2026-12-13 RR2.4 |
 | K39 | High | A diminished 7th from outside the key is read from its root alone: G°7 in C major is "v°7 · Mixolydian v: the dominant without its leading tone", and C♯°7 (vii°7 of ii, the commonest passing diminished) has "No standard role" | SAY-3, THEORY-2 | b §14 | fixed 2026-12-13 RR2.3 |
 | K40 | High | An altered chord the panel has no type for (Cmaj7♯5♭9♯11) is called "V of IV: a secondary dominant", though it has a major 7th | SAY-3 | b §14 | fixed 2026-12-13 RR2.2 |

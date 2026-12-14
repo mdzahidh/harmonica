@@ -23,8 +23,9 @@ describe('the chord scale', () => {
     expect(scaleOf('Bm7b5', K('C')).name).toBe('B Locrian');
   });
   it('takes in the notes of a chord from outside the key', () => {
+    // (E7 in A minor is not outside: its G♯ is the key's raised 7th, decision 4; see K37 below)
     const e7 = scaleOf('E7', K('A', 'm'));
-    expect([e7.name, e7.how]).toEqual(['E Phrygian dominant', 'the A minor scale with the chord’s G♯']);
+    expect([e7.name, e7.how, e7.outside]).toEqual(['E Phrygian dominant', 'the A harmonic minor scale from E', false]);
     expect(scaleOf('A7', K('C')).name).toBe('A Mixolydian ♭13');     // V7/ii: 9 and ♭13 from the key
     expect(scaleOf('C7', K('C')).name).toBe('C Mixolydian');         // V7/IV
   });
@@ -187,6 +188,24 @@ describe('guitar voicings', () => {
         }
         expect(ms[ms.length - 1] - ms[0]).toBeGreaterThanOrEqual(24);   // two octaves at least
       }
+    }
+  });
+});
+
+describe('K37: a minor key’s V is the key’s own on the neck (decision 4)', () => {
+  const MINOR = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  it('V and V7 are never "outside"; their scale is Phrygian dominant, the 5th mode of harmonic minor; V7 has its avoid note', () => {
+    for (const t of MINOR) {
+      const k = K(t, 'm'), V = read(t + 'm').notes[2];   // the 5th of i is V's root
+      for (const s of ['', '7']) {
+        const sc = chordScale(read(V + s), k);
+        expect(sc.outside, `${V}${s} in ${t} minor`).toBe(false);
+        expect(sc.name, `${V}${s} in ${t} minor`).toMatch(/Phrygian dominant$/);
+        expect(sc.how).toBe(`the ${t} harmonic minor scale from ${V}`);
+      }
+      // the 4 is a half step above the 3rd (the leading tone): V7's avoid note
+      const av = chordScale(read(V + '7'), k).notes.filter(n => n.avoid).map(n => n.label);
+      expect(av, `${V}7 in ${t} minor`).toEqual(['11']);
     }
   });
 });

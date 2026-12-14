@@ -275,7 +275,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §14, b §4 (K36).
 
 ### RR2.5 · K37, K34 · A minor key's dominants, treated one way
-**Tier:** theory · **Waits on:** decision 4 · **Status:** todo
+**Tier:** theory · **Waits on:** decision 4 · **Status:** done 2026-12-13 RR2.5
 - **Outcome:** as decision 4, the same on the map, in the panel and on the neck. The avoid ring shows over
   V7. V's scale in a minor key is Phrygian dominant (the 5th mode of harmonic minor).
 - **Test:** in all 12 minor keys: V has its numeral and the dominant color on the map; the neck never says

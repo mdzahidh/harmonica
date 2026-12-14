@@ -123,6 +123,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
       ...(beginner && j.num ? [H('span', { class: 'nums' }, `(${j.num})`)] : []),
       ...(j.fn && !beginner ? [' · ', H('span', { class: 'fn' }, j.fn), info('function')] : [])));
     if (beginner) job.append(H('p', { class: 'plain' }, j.isHome ? 'Where the music rests.' : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, without the strong pull of V.' : PLAIN_FN[j.fn] ?? ''));
+    if (j.note && mid) job.append(H('p', { class: 'plain' }, j.note));
     if (j.role) job.append(H('p', { class: 'prole' }, H('b', {}, 'Key role: '), `${j.role.role} (${j.role.line})`));
   } else {
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),

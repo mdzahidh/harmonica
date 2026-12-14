@@ -49,7 +49,10 @@ export function homeMap(r0: number, k0: '' | 'm', below = 0): MapModel {
     neighbourhood: m.neighbourhood.map(r => rowOf.get(key(r))!),
     triangles: M.triangles.map(t => {
       const row = rowOf.get(key(t.row))!;
-      return { ...t, row, numeral: row.key, home: row.home, star: t.place.join() === star,
+      // the major triad on the 5th is the key's V (harmonic minor's raised 7th is its leading tone): core counts the
+      // natural minor and leaves it unnumbered; the map numbers it, as the panel and the neck do (decision 4)
+      const V = !row.key && row.kind === '' && row.root === mod(r0 + 7, 12);
+      return { ...t, row, numeral: V ? 'V' : row.key, home: row.home, star: t.place.join() === star,
         label: row.home ? 'home' : `${row.vl} | ${row.td12.toFixed(1)}` };
     }),
     notes: M.notes.map(n => {
