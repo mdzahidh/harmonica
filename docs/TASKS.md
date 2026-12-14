@@ -268,7 +268,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §14.
 
 ### RR2.4 · K41 · The spelling typed is the spelling shown
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-13 RR2.4
 - **Outcome:** C♭ stays C♭ (IV of G♭ major). Double sharps and flats can be typed as two signs ("F##dim7",
   "Ebb"). C2, C4 and C7+ are refused with a hint ("write Csus2 or Cadd9").
 - **Test:** unit tests on the chord reader; ui-check `type-chord` extended.

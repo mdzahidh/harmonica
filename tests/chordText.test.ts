@@ -81,3 +81,26 @@ describe('notes listed from the bottom', () => {
     expect([x.name, x.formula]).toEqual(['C D♭ E', ['1', '♭2', '3']]);
   });
 });
+
+describe('K41: the spelling typed is the spelling shown', () => {
+  it('keeps C♭, F♭, B♯ and E♯ as typed (C♭ is IV of G♭ major, VI of E♭ minor)', () => {
+    expect(read('Cb').name).toBe('C♭');
+    expect(read('Cb').notes).toEqual(['C♭', 'E♭', 'G♭']);
+    expect(read('Cbm').notes).toEqual(['C♭', 'E𝄫', 'G♭']);
+    expect(read('B#7').notes).toEqual(['B♯', 'D𝄪', 'F𝄪', 'A♯']);
+  });
+  it('reads a double sharp or flat written as two signs, in ASCII or as ♯♯ and ♭♭', () => {
+    for (const s of ['F##dim7', 'F♯♯dim7', 'F𝄪dim7']) { expect(read(s).name, s).toBe('F𝄪dim7'); expect(read(s).notes, s).toEqual(['F𝄪', 'A♯', 'C♯', 'E']); }
+    for (const s of ['Ebb', 'E♭♭', 'E𝄫']) expect(read(s).notes, s).toEqual(['E𝄫', 'G♭', 'B𝄫']);
+  });
+  it('reads the minor add9 (Cmadd9, Cm(add9)) and still reads "ma7" as maj7', () => {
+    for (const s of ['Cmadd9', 'Cm(add9)']) expect(read(s).formula, s).toEqual(['1', '♭3', '5', '9']);
+    expect(read('Cma7').formula).toEqual(['1', '3', '5', '7']);
+  });
+  it('refuses the symbols charts write two ways, and says how to write each', () => {
+    expect(bad('C2')).toMatch(/Csus2 .*Cadd9/);
+    expect(bad('C4')).toMatch(/Csus4 .*Cadd4/);
+    expect(bad('C7+')).toMatch(/C7♯5 .*Cmaj7/);
+    expect(bad('F#2')).toMatch(/F♯sus2/);
+  });
+});

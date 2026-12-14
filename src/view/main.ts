@@ -23,7 +23,7 @@ import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
-import { INTERVALS, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
+import { INTERVALS, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
@@ -655,9 +655,11 @@ function follow(mv: Move) {
     ?? same.sort((u, w) => Math.hypot(u.place[1] - ta, u.place[2] - tb) - Math.hypot(w.place[1] - ta, w.place[2] - tb))[0] ?? null);
 }
 /** the drawn copy of a chord nearest a lattice place (a chord can appear more than once), unfaded first */
-function nearest(name: string, kind: '' | 'm', a: number, b: number) {
-  const same = model.triangles.filter(t => t.row.root === pcOf(name) && t.row.kind === kind && !t.faded);
-  const all = same.length ? same : model.triangles.filter(t => t.row.root === pcOf(name) && t.row.kind === kind);
+function nearest(name: string, kind: '' | 'm', a: number, b: number, spelled = false) {
+  // spelled: only a copy whose root is written as the name is (a C♭ typed is not the map's B)
+  const ok = (t: (typeof model.triangles)[number]) => t.row.root === pcOf(name) && t.row.kind === kind && (!spelled || triadOf(t).names[0] === pretty(name));
+  const same = model.triangles.filter(t => ok(t) && !t.faded);
+  const all = same.length ? same : model.triangles.filter(ok);
   return all.sort((u, w) => Math.hypot(u.place[1] - a, u.place[2] - b) - Math.hypot(w.place[1] - a, w.place[2] - b))[0] ?? null;
 }
 /** a chord named in the panel (a move into the selection): select its nearest copy */
@@ -953,7 +955,7 @@ function readTyped() {
     const c = r.chord, f = c.formula.join(' ');
     if ((f === '1 3 5' || f === '1 ♭3 5') && (!c.bass || pcOf(c.bass) === pcOf(c.root))) {
       const [, a, b] = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0];
-      const t = nearest(c.root, f === '1 3 5' ? '' : 'm', a, b);
+      const t = nearest(c.root, f === '1 3 5' ? '' : 'm', a, b, true);
       if (t) { fromTyping = true; select(t); fromTyping = false; return; }
     }
     typed = c; selected = null; selNote = null; showSelection(); remember();

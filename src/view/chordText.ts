@@ -31,8 +31,8 @@ export function latticeOf(steps: number, frets: number): Pt {
 }
 
 const LETTERS = 'CDEFGAB';
-const ACC: Record<string, string> = { '': '', '#': '♯', '♯': '♯', b: '♭', '♭': '♭', '##': '♯♯', '𝄪': '♯♯', bb: '♭♭', '𝄫': '♭♭' };
-const NOTE = /^([A-Ga-g])(𝄪|𝄫|##|bb|#|b|♯|♭)?/;
+const ACC: Record<string, string> = { '': '', '#': '♯', '♯': '♯', b: '♭', '♭': '♭', '##': '♯♯', '♯♯': '♯♯', '𝄪': '♯♯', bb: '♭♭', '♭♭': '♭♭', '𝄫': '♭♭' };
+const NOTE = /^([A-Ga-g])(𝄪|𝄫|##|bb|♯♯|♭♭|#|b|♯|♭)?/;
 /** a note at the start of s, as [its name (C, B♭, F♯♯), the characters read] */
 function readNote(s: string): [string, number] | null {
   const m = s.match(NOTE);
@@ -135,7 +135,7 @@ function fromSymbol(s: string): ReadResult {
   if (eat(/^(ø|hdim)/)) { third = 'b3'; fifth = 'b5'; sev = 'b7'; eat(/^7/); plain = false; }
   else if (eat(/^(dim|°|o)/)) { third = 'b3'; fifth = 'b5'; dim = true; plain = false; }
   else if (eat(/^(aug|\+)/)) { fifth = '#5'; plain = false; }
-  else if (eat(/^(min|mi|m(?!a)|-)/)) { third = 'b3'; plain = false; }
+  else if (eat(/^(min|mi|m(?!aj|a(?!dd))|-)/)) { third = 'b3'; plain = false; }   // "ma7" is maj7; "madd9" is minor add9
   const mj = eat(/^(maj|Maj|MAJ|ma|MA|M|Δ|△)/);
   if (mj) maj = true;
   // the 6th, 7th or extension: 9, 11 and 13 bring the 7th and the extensions below them (13 leaves out the
@@ -152,6 +152,11 @@ function fromSymbol(s: string): ReadResult {
   };
   const num = eat(/^(13|11|9|7|69|6|5)/);
   if (num && !number(num[0])) return fail(`“5” alone is a power chord (C5): root and 5th.`);
+  // symbols that charts write two ways: refused, with the two spellings that say which is meant
+  const sofar = () => pretty(root) + norm.slice(0, norm.length - q.length);
+  if (!num && /^2$/.test(q)) return fail(`“${sofar()}2” is written two ways: ${sofar()}sus2 (no 3rd) or ${sofar()}add9 (with the 3rd).`);
+  if (!num && /^4$/.test(q)) return fail(`“${sofar()}4” is written two ways: ${sofar()}sus4 (no 3rd) or ${sofar()}add4 (with the 3rd).`);
+  if (num?.[0] === '7' && /^\+$/.test(q)) return fail(`“${sofar()}+” is written two ways: ${pretty(root)}7♯5 (augmented, with the ♭7) or ${pretty(root)}maj7.`);
   if (mj && !num) { if (/^[Δ△]$/.test(mj[0])) sev = '7'; }   // CΔ is Cmaj7; CM and Cmaj are the major triad
   // then suspensions, additions, alterations and omissions, in any order
   let m: RegExpMatchArray | null;

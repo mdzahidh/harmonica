@@ -42,7 +42,6 @@ caught it.
 | K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | open (decision 3 agreed 2026-12-13: TASKS.md) |
 | K34 | Medium | In a minor key, VII is labeled "dominant" with no qualifier | THEORY-2 | b §4 | open (decision 4 agreed 2026-12-13: TASKS.md) |
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
-| K41 | Medium | C♭ typed opens as B: the spelling typed is changed without a word | SPELL-1 | b §14 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M4 | Medium | A second name on the map carries a degree no analysis uses | THEORY-1 | b §5 | open |
 | M5 | Medium | The Advanced hover measures every note from C, whatever the key | SPELL-2 | b §5 | open |
@@ -75,7 +74,7 @@ caught it.
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
 | R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | R3 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
-| K36 | Low | Smaller items in the chord panel ("I6" for C6; F♯♯ and E♭♭ cannot be typed) | THEORY-1, DO-3 | b §4 | open |
+| K36 | Low | Smaller items in the chord panel ("I6" for C6; the typing of F♯♯ and E♭♭ was fixed in RR2.4) | THEORY-1, DO-3 | b §4 | open |
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
 | N6 | Low | "Degrees count from the tonic" does not say against which scale; "plain minor" here is "natural minor" elsewhere | THEORY-9, UXC-1 | b §6 | open |
 | G16 | Low | Smaller items on the neck, and the default string set for triads | VOIC-4, LVL-3 | b §7 | open (decision 10 agreed 2026-12-13: TASKS.md) |
@@ -88,6 +87,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K41 | Medium | C♭ typed opens as B: the spelling typed is changed without a word | SPELL-1 | b §14 | fixed 2026-12-13 RR2.4 |
 | K39 | High | A diminished 7th from outside the key is read from its root alone: G°7 in C major is "v°7 · Mixolydian v: the dominant without its leading tone", and C♯°7 (vii°7 of ii, the commonest passing diminished) has "No standard role" | SAY-3, THEORY-2 | b §14 | fixed 2026-12-13 RR2.3 |
 | K40 | High | An altered chord the panel has no type for (Cmaj7♯5♭9♯11) is called "V of IV: a secondary dominant", though it has a major 7th | SAY-3 | b §14 | fixed 2026-12-13 RR2.2 |
 | K42 | Medium | A bass note outside the chord is ignored in the role: G7/C♯ reads as plain V7 with an authentic cadence | SAY-3 | b §14 | fixed 2026-12-13 RR2.2 |
