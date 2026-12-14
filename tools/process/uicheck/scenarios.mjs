@@ -11,6 +11,15 @@ const some = (list, n = 4) => list.slice(0, n).join(' · ') + (list.length > n ?
 const panelText = pg => pg.evaluate(() => document.querySelector('aside.panel').innerText);
 /** the chord named in the panel's title, without the chord type written after it */
 const title = pg => pg.evaluate(() => document.querySelector('aside.panel h2')?.firstChild?.textContent.trim() ?? '');
+// the shape the neck draws for a chord typed in a key, in the box-th box from the nut ('x32010'; why not, if it cannot)
+const neckShape = async (t, key, typed, box) => {
+  const pg = await t.open(`/#${key}`); await type(pg, typed); await pg.waitForTimeout(150);
+  if (!(await pg.locator('.dock-body g.boxlab:not(.all)').nth(box).click({ timeout: 2000 }).then(() => true, () => false))) return 'its box cannot be picked';
+  await pg.waitForTimeout(150);
+  return pg.evaluate(() => { const fr = [null, null, null, null, null, null];
+    for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
+    return fr.map(f => (f === null ? 'x' : String(f))).join(fr.some(f => f > 9) ? '-' : ''); });
+};
 const type = async (pg, s) => { await pg.fill('#chord-in', ''); await pg.fill('#chord-in', s); await pg.waitForTimeout(40); };
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 /** runs in the page before the app starts: counts redraws and timers, and notes when the map is first drawn */
@@ -228,15 +237,11 @@ export const SCENARIOS = [
     async run(t) { const bad = [];
       for (const [key, typed, want] of [['2', 'A7', 'x02020'], ['7', 'Gmaj7', '320002'], ['2', 'D6', 'xx0202'], ['4m', 'Em6', '022020'], ['9', 'E7sus4', '020200'],
         ['2', 'Bm7', 'x20202'], ['4m', 'Ddim7', 'xx0101'], ['2', 'D/F#', '200232']]) {
-        const pg = await t.open(`/#${key}`); await type(pg, typed); await pg.waitForTimeout(150);
-        if (!(await pg.locator('.dock-body g.boxlab:not(.all)').first().click({ timeout: 2000 }).then(() => true, () => false))) { bad.push(`${typed} in #${key}: its first box cannot be picked`); continue; }
-        await pg.waitForTimeout(150);
-        const got = await pg.evaluate(() => { const fr = [null, null, null, null, null, null];
-          for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
-          return fr.map(f => (f === null ? 'x' : String(f))).join(''); });
-        if (got !== want) bad.push(`${typed} in #${key}: ${got}, not ${want}`);
-      }
+        const got = await neckShape(t, key, typed, 0); if (got !== want) bad.push(`${typed} in #${key}: ${got}, not ${want}`); }
       check(!bad.length, some(bad, 8)); } },
+
+  { name: 'neck-held', finding: 'G5', does: 'In C major type Cmaj7 and pick the third box (frets 4–8): the neck draws the top-string form, xxx557, not the six-string barre 875557, whose notes two frets past the barre on both sides no hand reaches.',
+    async run(t) { const got = await neckShape(t, '0', 'Cmaj7', 2); check(got === 'xxx557', `Cmaj7 in C's box at frets 4–8: ${got}`); } },
 
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';

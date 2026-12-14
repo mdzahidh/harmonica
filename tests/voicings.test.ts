@@ -84,3 +84,32 @@ describe('G4: the standard open grips lead at the nut', () => {
     expect(fingers('xx2453')).toBe('--1342');                // the D-form minor
   });
 });
+
+// RR3.2 (G5): no barre with notes two frets past it on both of its sides (Cmaj7 875557, A♭maj7 431113)
+import { CHORD_TYPES } from '../src/view/notes';
+describe('G5: no fingering a hand cannot hold', () => {
+  it('875557 and 431113 have no fingering; the dominant form 875556 has one (4 3 1 1 1 2)', () => {
+    expect(fingersFor(chart('875557'))).toBeNull();
+    expect(fingersFor(chart('431113'))).toBeNull();
+    expect(fingers('875556')).toBe('431112');
+  });
+  it('so Cmaj7 in C major’s G box (frets 4–8) leads with the top-string form, xxx557', () => {
+    const g = boxes(0, false).find(b => b.lo === 4)!;
+    expect(fs_(boxShapes([0, 4, 7, 11], 0, [7], g)[0])).toBe('xxx557');
+  });
+  it('over the 21 chord types on 12 roots, in every box of every key, no shape reaches past a barre on both sides', () => {
+    const wins = new Map<string, ReturnType<typeof boxes>[0]>();
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const b of boxes(k, m)) wins.set(`${b.lo}-${b.hi}`, b);
+    const bad: string[] = [];
+    for (const b of wins.values()) for (let r = 0; r < 12; r++) for (const t of CHORD_TYPES) {
+      const pcs = [...new Set(t.tones.map(x => (r + x[2]) % 12))], opt = pcs.length >= 4 && pcs.includes((r + 7) % 12) ? [(r + 7) % 12] : [];
+      for (const v of boxShapes(pcs, r, opt, b)) {
+        const g = fingersFor(v.frets)!, on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
+        if (on1.length < 2) continue;
+        const bf = v.frets[on1[0]]!, past = (s: number) => v.frets[s] !== null && v.frets[s]! - bf >= 2;
+        if ([0, 1, 2, 3, 4, 5].some(s => s < on1[0] && past(s)) && [0, 1, 2, 3, 4, 5].some(s => s > on1[on1.length - 1] && past(s))) bad.push(`${r}${t.sym} ${fs_(v)}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

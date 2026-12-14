@@ -22,7 +22,6 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| G5 | High | The six-string G-form major 7th has a fingering no hand holds | VOIC-1 | b §7 | open |
 | G6 | High | A voicing whose lowest root is on the 4th string is always named "D shape" | NECK-2 | b §7 | open |
 | G7 | High | In the Blues view the chord's scale is named from A minor ("A Mixolydian ♭13 is the A minor scale with the chord's C♯") | THEORY-8 | b §7 | open |
 | KB-harmonic7 | High | `harmonic7.md`: "Every grid G is sharp of 7/4, by 27¢ or more": true of two of them only | DEEP-2 | b §9 | open |
@@ -80,6 +79,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| G5 | High | The six-string G-form major 7th has a fingering no hand holds | VOIC-1 | b §7 | fixed 2026-12-14 RR3.2 |
 | G4 | High | The playability test rejects standard open chords: A7 is never x02020, and D°7 has no shape at the nut | VOIC-2 | b §7 | fixed 2026-12-14 RR3.1 |
 | RB5 | Medium | Advanced hover: an unfolded ratio beside folded cents ("pure ratio 3 above C, 702.0¢"); detour notes carry two titles | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-14 RR2.26 |
 | RB6 | Medium | "The key's chords that hold X" is by pitch class beside a pure pitch by point (A♭ (♭1) in A minor "held by E (V)") | THEORY-9 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-14 RR2.26 |

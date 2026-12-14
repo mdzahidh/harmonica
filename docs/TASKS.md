@@ -413,7 +413,7 @@ A professional guitarist checks this first. Every shape is one a hand holds and 
 - **Evidence:** b §7.
 
 ### RR3.2 · G5 · No fingering a hand cannot hold
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.2
 - **Outcome:** a barre shape with fretted notes two or more frets past the barre on both the bass side and
   the treble side is refused: 875557 for Cmaj7 (a barre at 5, with 8 and 7 below it and 7 above) and 431113
   for A♭maj7. The top-string form is shown in its place.

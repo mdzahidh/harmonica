@@ -198,7 +198,8 @@ function fingering(fr: (number | null)[]): { fingers: number; barre: number | nu
  *    1 2 3), but never across an open string
  *    or a muted one, which it would sound; it does not barre strings apart (D xx0232 is 1 3 2, not a barre).
  *  - with a barre, at most one note a full three frets past it: the whole G-shape barre (13-12-10-10-10-13 for F)
- *    is no shape players hold; they take its parts (xx-10-10-10-13, or 13-12-10-10-10-x).
+ *    is no shape players hold; they take its parts (xx-10-10-10-13, or 13-12-10-10-10-x); and not notes two frets
+ *    past it on both sides of it (Cmaj7 875557: they take xx5557).
  *  Of the fingerings these allow, the one nearest one finger per fret wins, a barre not needed counting one more */
 export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
   const notes = fr.flatMap((f, s) => (f === null || f === 0 ? [] : [{ s, f }]));
@@ -239,6 +240,9 @@ export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
         // with the index across the strings, one note at most a full three frets past it (the G-shape barre,
         // 3 2 1 1 1 4 with both outer strings at the far end, is a stretch players leave for its parts)
         if (barre && all.filter(n => n.f - minF >= 3).length > 1) return;
+        // nor notes two frets past it on both sides of it, below its lowest string and above its highest: the hand
+        // cannot reach round both ends (Cmaj7 875557, A♭maj7 431113; the dominant form 875556 reaches one fret, G5)
+        if (barre && all.some(n => n.s < lo && n.f - minF >= 2) && all.some(n => n.s > hi && n.f - minF >= 2)) return;
         // ties go to the higher fingers, which keep the index free (Em 022000: 2 3; Fm 133111: 1 3 4 1 1 1)
         const cost = all.reduce((c, n) => c + Math.abs(n.g - (n.f - base + 1)) - n.g / 1000, 0) + (barre && notes.length <= 4 ? 1 : 0);
         if (!best || cost < best[0]) best = [cost, all.map(n => n.s * 10 + n.g)];
