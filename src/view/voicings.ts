@@ -132,9 +132,13 @@ export function shapeOf(v: Voicing, root: number, minor = false): string | null 
 export const inBox = (frets: (number | null)[], b: Box) =>
   frets.every(f => f === null || (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
 
+/** the shell grips (decision 9): the root on the 6th string, the 5th string muted by the finger on it, then 7th, 3rd
+ *  and 5th (or the ♭5): G7 3x343x, Gmaj7 3x443x, Gm7 3x333x, Bø7 7x776x. Frets from the root's */
+const SHELLS: (number | null)[][] = [[0, null, 0, 1, 0, null], [0, null, 1, 1, 0, null], [0, null, 0, 0, 0, null], [0, null, 0, 0, -1, null]];
+
 /** the chord's shapes inside a box (the rules of voicings(), the hand still within four frets): the fullest,
- *  easiest one for each string the bass can sit on, low E first */
-export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN): Voicing[] {
+ *  easiest one for each string the bass can sit on, low E first; with shells, the shell grips that fit as well */
+export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false): Voicing[] {
   const pcs = [...new Set(tones.map(t => mod(t, 12)))], need = pcs.filter(p => !optional.includes(p));
   const opts = TUNING.map(t => {
     const o: number[] = [];
@@ -142,7 +146,7 @@ export function boxVoicings(tones: number[], bass: number, optional: number[], b
     return o;
   });
   const best = new Map<number, [number, Voicing]>();
-  blocks(opts, bass, fr => {
+  const consider = (fr: (number | null)[], shell = false) => {
     const played = fr.flatMap((f, s) => (f === null ? [] : [[s, f]]));
     if (played.length < 3) return;
     const got = new Set(played.map(([s, f]) => mod(TUNING[s] + f, 12)));
@@ -155,9 +159,14 @@ export function boxVoicings(tones: number[], bass: number, optional: number[], b
     // of equals, the narrower hand: B in E major's open box is x24442, not x21402 (a four-fret stretch round an open B)
     const span = fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0;
     const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100 - misvoiced(v, voice) * 100 + standardness(fr) * 40;
-    const low = played[0][0], had = best.get(low);
+    const low = played[0][0] + (shell ? 6 : 0), had = best.get(low);
     if (!had || score > had[0]) best.set(low, [score, v]);
-  });
+  };
+  blocks(opts, bass, fr => consider(fr));
+  if (shells) for (const t of SHELLS) for (let r = Math.max(1, b.lo); r <= b.hi; r++) {
+    const fr = t.map(o => (o === null ? null : r + o));
+    if (mod(TUNING[0] + r, 12) === mod(bass, 12) && inBox(fr, b) && fr.every((f, s) => f === null || pcs.includes(mod(TUNING[s] + f, 12)))) consider(fr, true);
+  }
   return [...best.entries()].sort((x, y) => x[0] - y[0]).map(x => x[1][1]);
 }
 
@@ -168,8 +177,8 @@ const PLAIN: Voice = { upper: [], tension: [], guide: [] };
 
 /** the chord's shapes in a box as the neck offers them: well voiced first, then a grip players are taught (an open
  *  chord, then the E, A and D forms), then the fullest (one note per string), then the fewest fingers */
-export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN) =>
-  boxVoicings(tones, bass, optional, b, voice).sort((a, z) => misvoiced(a, voice) - misvoiced(z, voice)
+export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false) =>
+  boxVoicings(tones, bass, optional, b, voice, shells).sort((a, z) => misvoiced(a, voice) - misvoiced(z, voice)
     || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers);
 
 /** how far a voicing breaks the rules of voicing (G8):
@@ -263,8 +272,10 @@ export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
     const walk = (i: number, used: Set<number>) => {
       if (i === rest.length) {
         const all = [...fixed, ...rest.map((n, j) => ({ ...n, g: g[j] }))];
-        // at most three fingers side by side on one fret (F9 101011 would need four, round open strings)
-        if (all.some(a => new Set(all.filter(n => n.f === a.f).map(n => n.g)).size > 3)) return;
+        // four fingers side by side on one fret only with no open string ringing between them (Gm7 3x333x, the 5th
+        // string muted, holds; F9 101011, round open strings, does not)
+        if (all.some(a => { const on = all.filter(n => n.f === a.f), lo = Math.min(...on.map(n => n.s)), hi = Math.max(...on.map(n => n.s));
+          return new Set(on.map(n => n.g)).size > 3 && fr.some((f, s) => f === 0 && s > lo && s < hi); })) return;
         // a finger past the index may lie beyond higher ones, on higher strings and behind them, as the hand slants
         // (D xx0232: the 2 under the 3; E-shape barre: the 2 under the 3 and 4). Two frets behind, only one of them,
         // on the next string or with a finger on a string between (Aadd9 x02420; C-shape barre x-8-7-5-6-5);

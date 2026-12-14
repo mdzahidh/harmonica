@@ -452,7 +452,7 @@ A professional guitarist checks this first. Every shape is one a hand holds and 
 - **Evidence:** b §7.
 
 ### RR3.6 · G11, G15, G16 · Shells, the ♭VII's scale, and where triads open
-**Tier:** theory · **Waits on:** decisions 8, 9, 10 · **Status:** todo
+**Tier:** theory · **Waits on:** decisions 8, 9, 10 · **Status:** done 2026-12-14 RR3.6
 - **Outcome:** as decisions 8, 9 and 10. Beginner's neck caption describes the neck it sits under (no
   "Ionian", no "numbered" when no numbers show). D♭7 in C is called a tritone substitute, not "borrowed
   from the parallel key".
@@ -635,4 +635,4 @@ Done with Zahid, by day: he converges by reacting to a running build.
 Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that
 carries the whole state (DO-7), a compact Advanced view (U10, LVL-4), the keyboard (U5), articles in layers
 (KB-layers), a full phone and tablet layout, and the Low findings (K36, M7, N6, H10 (H9's tooltips), U9, KB-low, S4's
-code comments, and the fresh read's RA21, RA22, RA24, RA25, RB7–RB10).
+code comments, the fresh read's RA21, RA22, RA24, RA25, RB7–RB10, and G18, G16's items RR3.6 left).

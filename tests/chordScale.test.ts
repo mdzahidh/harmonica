@@ -32,7 +32,7 @@ describe('the chord scale', () => {
   it('a chord borrowed from the parallel minor takes its scale', () => {
     expect(scaleOf('A♭', K('C')).name).toBe('A♭ Lydian');             // ♭VI, not "Lydian ♯2"
     expect(scaleOf('E♭', K('C')).name).toBe('E♭ Ionian (major)');     // ♭III
-    expect(scaleOf('B♭', K('C')).name).toBe('B♭ Mixolydian');         // ♭VII
+    // (♭VII is not: decision 8, below)
     expect(scaleOf('Fm', K('C')).how).toBe('the C minor scale from F (borrowed from the parallel key)');
   });
   it('far from the key: the usual scale for the chord, said so', () => {
@@ -318,5 +318,25 @@ describe('G7, G14: the Blues view’s scales', () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+});
+
+// RR3.6 (G15, decision 8; G16): the borrowed ♭VII and the tritone substitute
+describe('G15: a major key’s ♭VII takes the chord’s notes with the key’s (decision 8); a tritone substitute Lydian dominant', () => {
+  it('B♭ and B♭maj7 in C: B♭ Lydian; B♭7: B♭ Lydian dominant; none of them takes C minor’s E♭', () => {
+    for (const c of ['B♭', 'B♭maj7']) expect(scaleOf(c, K('C')).name).toBe('B♭ Lydian');
+    const b7 = scaleOf('B♭7', K('C'));
+    expect(b7.name).toBe('B♭ Lydian dominant');
+    expect(b7.notes.map(n => n.name).join(' ')).toBe('B♭ C D E F G A♭');
+    for (const c of ['B♭', 'B♭maj7', 'B♭7']) expect(scaleOf(c, K('C')).how).not.toMatch(/minor|borrowed/);
+  });
+  it('a minor key’s own VII stays its Mixolydian: G and G7 in A minor', () => {
+    for (const c of ['G', 'G7']) expect(scaleOf(c, K('A', 'm')).name).toBe('G Mixolydian');
+  });
+  it('D♭7 in C is a tritone substitute, D♭ Lydian dominant, not "borrowed from the parallel key"', () => {
+    const d = scaleOf('D♭7', K('C'));
+    expect([d.name, d.how]).toEqual(['D♭ Lydian dominant', 'the scale players use over a tritone substitute (for G7, resolving a half step down to C)']);
+    expect(d.notes.map(n => n.name).join(' ')).toBe('D♭ E♭ F G A♭ B♭ C♭');
+    expect(scaleOf('A♭7', K('C')).how).toMatch(/tritone substitute \(for D7/);
   });
 });

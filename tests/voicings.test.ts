@@ -152,3 +152,20 @@ describe('G8, G9, G10, G13: the grips and fingerings players use', () => {
   const FINGERS: [string, string][] = [['xx0211', '---211'], ['x02222', '--1111'], ['xx0233', '---134'], ['7877xx', '1211--'], ['x21202', '-213-4']];
   for (const [frets, want] of FINGERS) it(`${frets} is fingered ${want}`, () => expect(fingers(frets)).toBe(want));
 });
+
+// RR3.6 (G11, decision 9): the shell grips, the 5th string muted, from Intermediate
+describe('G11: the shell grips are offered from Intermediate', () => {
+  const offered = (name: string, lo: number, hi: number, shells: boolean) => {
+    const r = readChord(name); if (!r.ok) throw new Error(name);
+    const p = partsOf(r.chord);
+    return boxShapes(p.pcs, p.bass, p.optional, { shape: '', lo, hi }, p.voice, shells).map(fs_);
+  };
+  for (const [name, lo, hi, grip] of [['G7', 2, 6, '3x343x'], ['Gmaj7', 2, 6, '3x443x'], ['Gm7', 2, 6, '3x333x'], ['Bm7b5', 6, 10, '7x776x']] as [string, number, number, string][])
+    it(`${name}: ${grip} among the shapes in frets ${lo}–${hi} from Intermediate, not at Beginner`, () => {
+      expect(offered(name, lo, hi, true)).toContain(grip);
+      expect(offered(name, lo, hi, false)).not.toContain(grip);
+    });
+  it('a shell is a standard grip, its 5th string muted; its fingers: 1 on the root (muting the 5th string)', () => {
+    expect(fingersFor(chart('3x343x'))?.[0]).toBe(1);
+  });
+});

@@ -31,8 +31,6 @@ caught it.
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | open |
-| G11 | Medium | No grip may skip a string, so the common shell voicings (3x343x) are never offered | VOIC-2 | b §7 | open (decision 9 agreed 2026-12-13: TASKS.md) |
-| G15 | Medium | The scale of a borrowed ♭VII depends on its 7th: Mixolydian for B♭ and B♭7, Lydian for B♭maj7 | THEORY-8 | b §7 | open (decision 8 agreed 2026-12-13: TASKS.md) |
 | B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | open |
 | B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
@@ -53,7 +51,6 @@ caught it.
 | K36 | Low | Smaller items in the chord panel ("I6" for C6; the typing of F♯♯ and E♭♭ was fixed in RR2.4) | THEORY-1, DO-3 | b §4 | open |
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
 | N6 | Low | "Plain minor" here is "natural minor" elsewhere (its first half, which scale the degrees count against, fixed in RR2.6) | THEORY-9, UXC-1 | b §6 | open |
-| G16 | Low | Smaller items on the neck, and the default string set for triads | VOIC-4, LVL-3 | b §7 | open (decision 10 agreed 2026-12-13: TASKS.md) |
 | B11 | Low | A "7th harmonic" tag remains at Beginner in the Blues view | LVL-3 | b §8 | open |
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
@@ -66,11 +63,15 @@ caught it.
 | RB8 | Low | Faded repeats lead with the stranger spelling (F♭ over E in C major) | SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RB9 | Low | Pure-pitch wording: "1178.5¢ above C … fret 0¢" a comma from the tonic; "the 225th harmonic" | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RB10 | Low | Test comments that overstate (D → E "reaches every note", every bend "lands on a chord tone") | THEORY-4 | fresh read of RR2 (audits/review-rr2-b.md) | open |
+| G18 | Low | G16's items left after RR3.6: no scale name for G7♭9 in C (Mixolydian ♭9) or a 7♯5 (whole-tone); a major triad on V of a minor key marks ♭9 and ♭13 as avoid notes; the 13 over a ii m7 (one line at Advanced); upper-triad charts over the bare root ("Am over D" fingered as a chord with no 3rd); the box's names and wording ("the C box", "C shape box", "C (3) shape"); two neighboring "A (4) shape" labels at the nut in five keys | VOIC-4, THEORY-8, NECK-2 | b §7, re-filed from G16 by RR3.6 | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| G11 | Medium | No grip may skip a string, so the common shell voicings (3x343x) are never offered | VOIC-2 | b §7 | fixed 2026-12-14 RR3.6 |
+| G15 | Medium | The scale of a borrowed ♭VII depends on its 7th: Mixolydian for B♭ and B♭7, Lydian for B♭maj7 | THEORY-8 | b §7 | fixed 2026-12-14 RR3.6 |
+| G16 | Low | Smaller items on the neck, and the default string set for triads | VOIC-4, LVL-3 | b §7 | fixed 2026-12-14 RR3.6 |
 | G8 | Medium | The voicing score puts tensions next to the bass (Cadd9 as x30010) | VOIC-2 | b §7 | fixed 2026-12-14 RR3.5 |
 | G9 | Medium | Shapes players do not use at the nut | VOIC-2 | b §7 | fixed 2026-12-14 RR3.5 |
 | G10 | Medium | The half-diminished chord's standard grip, x2323x, shows in 4 of 40 boxes | VOIC-2 | b §7 | fixed 2026-12-14 RR3.5 |

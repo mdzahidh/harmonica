@@ -30,18 +30,19 @@ function triadsIn(c: TypedChord, sc: ChordScale) {
 // ---------------------------------------------------------------- what the dock remembers
 type View = 'scale' | 'chord';
 // a chord shows as its shape, its triads, or both laid over each other (never neither)
-// set: the triads' string set, 0 the three low strings (6–4) … 3 the three high (3–1), −1 all; kept as "strings",
-// so a choice made before the low strings became the default gives way to it
+// set: the triads' string set, 0 the three low strings (6–4) … 3 the three high (3–1), −1 all. It opens on the top
+// three, where triads are first taught and where players comp (decision 10); kept as "triadSet", so a choice made
+// before that gives way to it
 interface State { shape: boolean; triads: boolean; set: number; all: boolean; fingers: boolean }
 const STORE = 'harmonica-neck';
-const st: State = { shape: true, triads: false, set: 0, all: false, fingers: false };
+const st: State = { shape: true, triads: false, set: 3, all: false, fingers: false };
 try {
   const kept = JSON.parse(localStorage.getItem(STORE) ?? '{}');
-  kept.set = kept.strings;
+  kept.set = kept.triadSet;
   for (const k of Object.keys(st) as (keyof State)[]) if (typeof kept[k] === typeof st[k]) (st as unknown as Record<string, unknown>)[k] = kept[k];
   if (!st.shape && !st.triads) st.shape = true;
 } catch { /* none kept */ }
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...st, set: undefined, strings: st.set })); } catch { /* no storage */ } };
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...st, set: undefined, triadSet: st.set })); } catch { /* no storage */ } };
 let view: View = 'scale';
 /** what the neck shows: the scale, or the chord on display (a new chord shows itself) */
 export const showOnNeck = (v: View) => { view = v; };
@@ -235,7 +236,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // ---- what the chord has in each box: its shapes, its triads. A box with nothing to show is dimmed, its name
   // saying why; a string set with no triad in the box is dimmed in the row over the neck
   const p = v === 'chord' ? parts(c!) : null;
-  const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.voice);
+  const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.voice, !beginner);     // shells from Intermediate (decision 9)
   const shapesIn = v === 'chord' && shapeOn ? all.map(b => fit(b)) : null;
   // the chord's triads (a chord of four notes or more offers the triads inside it, G7: G and B°); where the set
   // picked has none here, the first that has one is shown (the pick itself is kept for the next chord)
@@ -538,8 +539,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       ' ', H('span', { class: 'ds-how' }, ...(less ? [`numbered from ${pretty(one)}`]
         : blDom ? [`numbered from ${pretty(one)} · its chord scale, ${sc!.name.replace(/ \(.*\)$/, '')} (the major scale with a ♭7); over all three chords players mostly use the pentatonics and the blues scale`]
         : [`numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`])))
-    : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(scaleName)),
-      ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));
+    // (Beginner: the key's scale by its plain name, and no word of numbers the neck does not show there, G16)
+    : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(beginner && !bl ? `the ${keyName} scale` : scaleName)),
+      ...(beginner ? [] : [' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`))]));
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   const legendEl = neckKey();
   const neck = H('div', { class: 'ds-neck' }, tools, svg,

@@ -103,10 +103,25 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
   // chord (A♭ in C: A♭ B C D E♭ F G, "Lydian ♯2", is no one's; G♯m in C: G♯ A B C D♯ E F, no scale at all)
   if (changed.length && !suits(mode, toneFrets, changed.length)) mode = undefined;
   // a chord borrowed from the parallel key takes that key's scale (A♭ in C: C minor's, A♭ Lydian; E♭, ♭III, E♭
-  // Ionian; B♭, ♭VII, B♭ Mixolydian: modal mixture borrows from the parallel minor into a major key, while a minor
+  // Ionian: modal mixture borrows from the parallel minor into a major key, while a minor
   // key's raised 6th and 7th are its own, so E7 in A minor stays its V7); a chord nearer the parallel key than the
   // key, where the key makes no scale
-  if (changed.length) {
+  // a major key's ♭VII (B♭, B♭maj7, B♭7 in C) takes the chord's notes with the key's, the standard chord-scale
+  // derivation: B♭ Lydian, or B♭ Lydian dominant for B♭7; borrowing C minor's would bring an E♭ that neither the
+  // chord nor the key has (decision 8). A minor key's own VII is its Mixolydian, the key's scale from it
+  const flatSeven = !key.kind && mod(pcOf(root) - pcOf(key.tonic), 12) === 10 && steps(key.tonic, root) === 6
+    && toneFrets.includes(4) && !!mode && suits(mode, toneFrets, changed.length);
+  // a dominant 7th a half step above a root of the key, off the key itself, is a tritone substitute (D♭7 in C: for
+  // G7, onto C): it takes Lydian dominant, the scale players use over one, not a scale "borrowed" from a key
+  const onto = ks.find(n => mod(pcOf(root) - pcOf(n), 12) === 1 && steps(n, root) === 1);
+  if (!flatSeven && dominant && onto && !ks.some(n => pcOf(n) === pcOf(root)) && !sus) {
+    const own = new Map<number, string>([0, 2, 4, 6, 7, 9, 10].map((f, i) => [i, spellUp(root, i, f)] as [number, string]));
+    for (const n of c.notes) own.set(steps(root, n), n);
+    notes = build(own); mode = modeOf(notes);
+    if (mode) return { name: `${pretty(root)} ${mode}`, notes, outside: true,
+      how: `the scale players use over a tritone substitute (for ${pretty(spellUp(root, 3, 6))}7, resolving a half step down to ${pretty(onto)})` };
+  }
+  if (changed.length && !flatSeven) {
     const par: Key = { tonic: key.tonic, kind: key.kind ? '' : 'm' }, pl = new Map<number, string>();
     for (const n of keyScale(par)) pl.set(steps(root, n), n);
     const pch = c.notes.filter(n => pcOf(pl.get(steps(root, n))!) !== pcOf(n));

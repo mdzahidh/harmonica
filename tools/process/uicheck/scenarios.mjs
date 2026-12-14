@@ -252,6 +252,31 @@ export const SCENARIOS = [
       if (f !== '134') bad.push(`Dsus4 xx0233 fingered ${f || 'not shown'}, not 1 3 4`);
       check(!bad.length, some(bad, 8)); } },
 
+  { name: 'neck-choices', finding: 'G11, G15, G16', does: 'In C major at Intermediate type G7 and pick the box at frets 2–6: the shell 3x343x is among its shapes; at Beginner it is not. Turn on Triads: they open on strings 3–1. B♭ on the neck is B♭ Lydian, B♭7 B♭ Lydian dominant, D♭7 a tritone substitute. At Beginner the neck\'s caption names the C major scale, with no mode and no word of numbers.',
+    async run(t) { const bad = [];
+      const shapesOf = async pg => pg.$$eval('.dock-body button[title^="Shape "]', e => e.map(b => b.title));
+      for (const lv of ['intermediate', 'beginner']) {
+        const pg = await t.open('/#0'); await pg.click(`button[data-level=${lv}]`); await type(pg, 'G7'); await pg.waitForTimeout(150);
+        await pg.locator('.dock-body g.boxlab:not(.all)').nth(1).click(); await pg.waitForTimeout(120);
+        const has = (await shapesOf(pg)).some(x => x.includes('3x343x'));
+        if (has !== (lv === 'intermediate')) bad.push(`${lv}: the shell 3x343x is ${has ? '' : 'not '}offered`);
+        if (lv === 'intermediate') {
+          await pg.locator('.dock-body button', { hasText: /^Triads$/ }).first().click(); await pg.waitForTimeout(120);
+          const on = await pg.$$eval('.dock-body [aria-label="Triads"] button[aria-pressed="true"]', e => e.map(b => b.textContent.trim()));
+          if (!on.includes('3–1')) bad.push(`triads open on ${on.join(', ') || 'nothing'}, not 3–1`);
+          for (const [c, want] of [['Bb', 'B♭ Lydian'], ['Bb7', 'B♭ Lydian dominant'], ['Db7', 'tritone substitute']]) { await type(pg, c); await pg.waitForTimeout(150);
+            const w = ((await pg.textContent('.dock-body .ds-what')) ?? '').replace(/\s+/g, ' ');
+            if (!w.includes(want) || /borrowed/.test(w)) bad.push(`${c}: "${w.slice(0, 110)}"`); }
+        } else {
+          await pg.fill('#chord-in', ''); await pg.waitForTimeout(100);
+          const toScale = pg.locator('.dock-body button', { hasText: /^Scale$/ });
+          if (await toScale.count()) { await toScale.first().click(); await pg.waitForTimeout(100); }
+          const w = ((await pg.textContent('.dock-body .ds-what')) ?? '').replace(/\s+/g, ' ');
+          if (/Ionian|numbered/.test(w)) bad.push(`Beginner caption: "${w.slice(0, 100)}"`);
+        }
+      }
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'neck-held', finding: 'G5', does: 'In C major type Cmaj7 and pick the third box (frets 4–8): the neck draws the top-string form, xxx557, not the six-string barre 875557, whose notes two frets past the barre on both sides no hand reaches.',
     async run(t) { const got = await neckShape(t, '0', 'Cmaj7', 2); check(got === 'xxx557', `Cmaj7 in C's box at frets 4–8: ${got}`); } },
 

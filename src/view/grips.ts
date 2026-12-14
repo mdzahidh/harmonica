@@ -29,6 +29,8 @@ const MOVABLE: Frets[] = [
   // D form: major, minor, 7, m7, maj7, 6, m6, sus4, sus2, 7sus4, ø7, °7
   [x, x, 0, 2, 3, 2], [x, x, 0, 2, 3, 1], [x, x, 0, 2, 1, 2], [x, x, 0, 2, 1, 1], [x, x, 0, 2, 2, 2], [x, x, 0, 2, 0, 2],
   [x, x, 0, 2, 0, 1], [x, x, 0, 2, 3, 3], [x, x, 0, 2, 3, 0], [x, x, 0, 2, 1, 3], [x, x, 0, 1, 1, 1], [x, x, 0, 1, 0, 1],
+  // the shells, the 5th string muted (decision 9): 7 (3x343x), maj7 (3x443x), m7 (3x333x), ø7 (7x776x)
+  [0, x, 0, 1, 0, x], [0, x, 1, 1, 0, x], [0, x, 0, 0, 0, x], [0, x, 0, 0, -1, x],
   // the E shape's top four strings: major (xx3211), minor (xx3111)
   [x, x, 0, -1, -2, -2], [x, x, 0, -2, -2, -2],
 ];

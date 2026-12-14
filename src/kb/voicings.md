@@ -11,7 +11,7 @@ For a chord in the box picked, the app lists the shapes you can actually play th
 
 - one note per string; strings not played are marked x
 - the bass (lowest note) is the chord's root, or the bass a slash chord names (C/G)
-- the strings played are adjacent
+- the strings played are adjacent; from Intermediate also the shell grips, the 5th string muted by the finger on the root: 3x343x (G7), 3x443x (Gmaj7), 3x333x (Gm7), 7x776x (Bø7)
 - the fretted notes span at most 3 frets, for at most 4 fingers; one finger can bar several strings at the same fret
 - open strings may ring between fretted notes (A7 x02020), but never under a barre
 - a chord with many notes may leave out its 5th (or the 9 of a 13th), as guitarists do
