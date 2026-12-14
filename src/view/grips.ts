@@ -14,7 +14,7 @@ const OPEN: [string, string?][] = [
   ['x02010'], ['020000'], ['022030'], ['xx0211'], ['x20202'],
   ['x02222'], ['022120'], ['xx0202'], ['320000'], ['x02212'], ['022020'],
   ['xx0233', '---134'], ['xx0230'], ['x02230'], ['x02200'], ['022200'], ['020200'], ['xx0213'],
-  ['x32030'], ['x30033'], ['xx0101'], ['032010'], ['332010'], ['x20003'], ['200232'],
+  ['x32030'], ['x30033'], ['xx0101'], ['320202', '31-2-4'], ['032010'], ['332010'], ['x20003'], ['200232'],
 ];
 /** the movable shapes, frets from the first string played (its root): E-form on the 6th string, A-form on the 5th,
  *  D-form on the 4th, and the top-string forms of the E shape */
@@ -29,7 +29,7 @@ const MOVABLE: Frets[] = [
   // D form: major, minor, 7, m7, maj7, 6, m6, sus4, sus2, 7sus4, ø7, °7
   [x, x, 0, 2, 3, 2], [x, x, 0, 2, 3, 1], [x, x, 0, 2, 1, 2], [x, x, 0, 2, 1, 1], [x, x, 0, 2, 2, 2], [x, x, 0, 2, 0, 2],
   [x, x, 0, 2, 0, 1], [x, x, 0, 2, 3, 3], [x, x, 0, 2, 3, 0], [x, x, 0, 2, 1, 3], [x, x, 0, 1, 1, 1], [x, x, 0, 1, 0, 1],
-  // the shells, the 5th string muted (decision 9): 7 (3x343x), maj7 (3x443x), m7 (3x333x), ø7 (7x776x)
+  // the drop-3 voicings, the 5th string muted (decision 9): 7 (3x343x), maj7 (3x443x), m7 (3x333x), ø7 (7x776x)
   [0, x, 0, 1, 0, x], [0, x, 1, 1, 0, x], [0, x, 0, 0, 0, x], [0, x, 0, 0, -1, x],
   // the E shape's top four strings: major (xx3211), minor (xx3111)
   [x, x, 0, -1, -2, -2], [x, x, 0, -2, -2, -2],
@@ -50,8 +50,19 @@ export function standardness(fr: Frets): 0 | 1 | 2 {
   return MOVABLE.some(t => t.every((o, s) => (o === null ? fr[s] === null : fr[s] === r + o && r + o > 0))) ? 1 : 0;
 }
 export const isStandard = (fr: Frets) => standardness(fr) > 0;
-/** the fingers taught for an open grip, where the list gives them ('---134'), else null */
+/** the fingers methods teach for movable grips where they differ from one finger per fret: a ring-finger barre (Gm7
+ *  3x333x: 2 x 3 3 3; C9 x32333: 2 1 3 3 3; RNA6, RNA9), the E-form 7♭9 with the little finger on top (1 3 1 2 1 4,
+ *  RNA8) */
+const MOVABLE_FINGERS: [Frets, string][] = [
+  [[0, x, 0, 0, 0, x], '2-333-'], [[x, 0, -1, 0, 0, 0], '-21333'], [[x, 0, -1, 0, 0, x], '-2133-'], [[0, 2, 0, 1, 0, 1], '131214'],
+];
+/** the fingers taught for a grip, where the list gives them ('---134'), else null */
 export function taught(fr: Frets): (number | null)[] | null {
+  const parse = (g: string) => [...g].map(c => (c === '-' ? null : Number(c)));
   const g = OPEN_SET.get(chartOf(fr));
-  return g ? [...g].map(c => (c === '-' ? null : Number(c))) : null;
+  if (g) return parse(g);
+  const first = fr.findIndex(f => f !== null);
+  if (first < 0) return null;
+  const r = fr[first]!, m = MOVABLE_FINGERS.find(([t]) => t.every((o, s) => (o === null ? fr[s] === null : fr[s] === r + o && r + o > 0)));
+  return m ? parse(m[1]) : null;
 }

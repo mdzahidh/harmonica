@@ -236,7 +236,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // ---- what the chord has in each box: its shapes, its triads. A box with nothing to show is dimmed, its name
   // saying why; a string set with no triad in the box is dimmed in the row over the neck
   const p = v === 'chord' ? parts(c!) : null;
-  const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.voice, !beginner);     // shells from Intermediate (decision 9)
+  const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.voice, !beginner);     // drop-3 voicings from Intermediate (decision 9)
   const shapesIn = v === 'chord' && shapeOn ? all.map(b => fit(b)) : null;
   // the chord's triads (a chord of four notes or more offers the triads inside it, G7: G and B°); where the set
   // picked has none here, the first that has one is shown (the pick itself is kept for the next chord)
@@ -289,7 +289,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
   if (v === 'chord' && shapeOn) {
-    // the fullest shape in the box (one note per string), the fewest fingers first; in all boxes, each box's own
+    // the first shape in the box (boxShapes' order); in all boxes, each box's own
     const inThis = shapesIn![all.indexOf(bx)], pickV = shownIn(all.indexOf(bx));
     const shown: Voicing[] = allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
     for (const w of shown) {

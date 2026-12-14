@@ -502,7 +502,7 @@ once; the Mediums are the tasks below; the Lows wait for after the review.
 - **Test:** voic G6 (the ties), RNA2/RNA3 (the sweep); ui-check neck-box-names (Em7 xx2433 is D).
 
 ### RR3.12 · RNA5, RNA6, RNA7, RNA8 · Grips and fingerings, as methods teach them
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.12
 - **Outcome:** the whole six-string G-form barre does not lead (its parts do); 3x333x is 2 x 3 3 3 x (a ring-finger
   barre); the four-note grips with the 5th string muted are called drop-3 voicings, not shells; the E-form 7♭9 is
   1 3 1 2 1 4 and Gmaj9 320202 a fingering methods give.

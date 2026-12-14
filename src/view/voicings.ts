@@ -143,12 +143,13 @@ export function shapeOf(v: Voicing, root: number, minor = false): string | null 
 export const inBox = (frets: (number | null)[], b: Box) =>
   frets.every(f => f === null || (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
 
-/** the shell grips (decision 9): the root on the 6th string, the 5th string muted by the finger on it, then 7th, 3rd
- *  and 5th (or the ♭5): G7 3x343x, Gmaj7 3x443x, Gm7 3x333x, Bø7 7x776x. Frets from the root's */
+/** the drop-3 voicings (decision 9): the root on the 6th string, the 5th string muted by the finger on it, then 7th,
+ *  3rd and 5th (or the ♭5): G7 3x343x, Gmaj7 3x443x, Gm7 3x333x, Bø7 7x776x. (A shell is root, 3rd and 7th alone,
+ *  3x34xx; RNA7.) Frets from the root's */
 const SHELLS: (number | null)[][] = [[0, null, 0, 1, 0, null], [0, null, 1, 1, 0, null], [0, null, 0, 0, 0, null], [0, null, 0, 0, -1, null]];
 
 /** the chord's shapes inside a box (the rules of voicings(), the hand still within four frets): the fullest,
- *  easiest one for each string the bass can sit on, low E first; with shells, the shell grips that fit as well */
+ *  easiest one for each string the bass can sit on, low E first; with shells, the drop-3 voicings that fit as well */
 export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false): Voicing[] {
   const pcs = [...new Set(tones.map(t => mod(t, 12)))], need = pcs.filter(p => !optional.includes(p));
   const opts = TUNING.map(t => {
@@ -169,7 +170,7 @@ export function boxVoicings(tones: number[], bass: number, optional: number[], b
     const v: Voicing = { frets: fr, midi: played.map(([s, f]) => TUNING[s] + f), pos: fretted.length ? Math.min(...fretted) : 0, ...fg };
     // of equals, the narrower hand: B in E major's open box is x24442, not x21402 (a four-fret stretch round an open B)
     const span = fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0;
-    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100 - misvoiced(v, voice) * 100 + standardness(fr) * 40;
+    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100 - misvoiced(v, voice) * 100 + standardness(fr) * 40 - (wholeG(v) ? 30 : 0);
     const low = played[0][0] + (shell ? 6 : 0), had = best.get(low);
     if (!had || score > had[0]) best.set(low, [score, v]);
   };
@@ -192,7 +193,16 @@ const PLAIN: Voice = { upper: [], tension: [], guide: [] };
 // C13 has only 857556, its 9 on the bass and its 13 under the 3rd and 7th, the box says no shape fits; RNA2, RNA3)
 export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false) =>
   boxVoicings(tones, bass, optional, b, voice, shells).filter(v => !misvoiced(v, voice) || standardness(v.frets) > 0).sort((a, z) => misvoiced(a, voice) - misvoiced(z, voice)
-    || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers);
+    || +wholeG(a) - +wholeG(z) || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers);
+
+/** the whole G-form barre, the 6th string three frets past the barre with the 1st string played too (C7 875556, C6
+ *  875555) or more notes past it (Cadd9 87575x): it plays, but players take its parts (8-7-5-5-5-x, x-x-5-5-5-8), so
+ *  it comes after them (RNA5) */
+export const wholeG = (v: Voicing) => {
+  const fretted = v.frets.filter((f): f is number => f !== null && f > 0), lo = Math.min(...fretted);
+  return v.frets[0] !== null && v.frets[0] - lo >= 3 && v.frets.filter(f => f === lo).length >= 2
+    && (v.frets[5] !== null || v.frets.filter((f, s) => s > 0 && f !== null && f > lo).length > 1);
+};
 
 /** how far a voicing breaks the rules of voicing (G8):
  *  - an added note sits higher up, never right above the bass, where it muddies the chord (Esus4 022200, not 002200;
