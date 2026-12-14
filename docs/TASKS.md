@@ -533,7 +533,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** b §11.
 
 ### RR4.2 · S1, B9, KB-harmonic7, KB-bluesScale · The blues and the harmonic series
-**Tier:** theory · **Waits on:** decision 5 · **Status:** todo
+**Tier:** theory · **Waits on:** decision 5 · **Status:** done 2026-12-14 RR4.2
 - **Outcome:** the wording of decision 5 in Blues basics, `fundamentals`, `harmonic7`, `bluesScale` and
   `pentatonic`. A root's 7th harmonic and another root **share a fret, not a pitch**: measured from A, the
   7th harmonic of E is 21/16 (471¢) and the root D is 4/3 (498¢). Of the Gs beside A: "16/9 and 9/5 are 27¢ and 49¢ above 7/4", not "every G".

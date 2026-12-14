@@ -8,7 +8,7 @@ The lead leans on the minor pentatonic, which has the ♭3, but the I chord has 
 
 ## The math
 
-Above the root, the area runs from about 267¢ to 386¢:
+The blue third is a pitch area, not a ratio: it has no fixed edges. Points of reference above the root:
 
 - 7/6 = 267¢, the ♭3 as the IV’s 7th harmonic: low, and left alone over the IV
 - 300¢, the ♭3 fret

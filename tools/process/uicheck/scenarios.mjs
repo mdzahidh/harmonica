@@ -378,6 +378,16 @@ export const SCENARIOS = [
       if (/by ear|to the ear|what the ear hears/i.test(pop)) bad.push('the page says what the ear hears');
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'blues-harmonics', finding: 'S1, B9, KB-harmonic7, KB-bluesScale', does: 'In the Blues view, the article Blues basics gives the harmonic series as one explanation ("One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root …", "The fretted ♭7 is 31¢ above harmonic 7", "Singers, slides and bends can reach the lower pitch") and never call the 7th harmonic "the true ♭7"; the picture of the blue areas between the frets prints no ratio (a blue note is an area, not a ratio).',
+    async run(t) { const bad = [], pg = await t.open('/?view=blues&kb=bluesBasics'); await pg.waitForTimeout(250);
+      const all = ((await pg.textContent('body')) ?? '').replace(/\s+/g, ' ');
+      for (const w of ['One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root', 'The fretted ♭7 is 31¢ above harmonic 7', 'Singers, slides and bends can reach the lower pitch'])
+        if (!all.includes(w)) bad.push(`missing: "${w}"`);
+      if (/the true ♭7/i.test(all)) bad.push('"the true ♭7" is shown');
+      const between = await pg.$$eval('svg.between text', ts => ts.map(t => t.textContent ?? ''));
+      if (!between.length) bad.push('no picture of the blue areas'); else if (between.some(x => /\d\/\d/.test(x))) bad.push(`a ratio in the blue areas: ${between.filter(x => /\d\/\d/.test(x)).join(', ')}`);
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');

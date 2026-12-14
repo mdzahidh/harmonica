@@ -146,7 +146,7 @@ export const INFO: Record<string, Entry> = {
     },
   },
   bluesScale: {
-    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in ${c.homeName.replace('m', '')} blues the ♭3 and ♭7 are the 7th harmonics of the IV and the I.`,
+    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in ${c.homeName.replace('m', '')} blues the ♭3 and ♭7 are on the frets of the 7th harmonics of the IV and the I (a fret, not the same pitch: 31¢ apart).`,
   },
   twelveBar: {
     fact: () => OPEN_ROOTS,

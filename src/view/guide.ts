@@ -40,7 +40,7 @@ const MAP_TIPS: Tip[] = [
     { text: 'Pick the blues’ root above the map: the whole map moves to that key.', kb: 'bluesBasics' },
   ]),
   ...pool('blues', 'lore', [
-    { text: 'The blues’ ♭7 lies near the 7th harmonic, about 31¢ flatter than its fret: one reason singers place it low.', kb: 'harmonic7' },
+    { text: 'The 7th harmonic lies about 31¢ below the ♭7 fret: one explanation of why singers often place the blues ♭7 low.', kb: 'harmonic7' },
     { text: 'The “quick change”: many blues go to IV in bar 2 and back to I in bar 3, before the usual four bars of I.', kb: 'twelveBar' },
     { text: 'The “Hendrix chord”, E7♯9, holds both G♯ (the 3rd) and G (the ♯9): the blue third’s two sides at once.', kb: 'blue3' },
     { text: 'Over the IV chord, four of the five pentatonic notes fit: the most relaxed stretch of the twelve bars.', kb: 'fit' },

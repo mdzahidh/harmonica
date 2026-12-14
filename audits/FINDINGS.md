@@ -22,8 +22,6 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| KB-harmonic7 | High | `harmonic7.md`: "Every grid G is sharp of 7/4, by 27¢ or more": true of two of them only | DEEP-2 | b §9 | open |
-| KB-bluesScale | High | `bluesScale.md`, `pentatonic.md`: a root's 7th harmonic is said to be another root's pitch; they share a fret, not a pitch (471¢ and 498¢) | DEEP-2 | b §9 | open |
 | U1 | High | The map opens too small to read: chord names about 7px high and note names 4px at 1440×900 | LAYOUT-1 | b §12 | open |
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
@@ -32,10 +30,8 @@ caught it.
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | open |
 | B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | open |
-| B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
 | H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | open |
-| S1 | Medium | The harmonic-series reading of the blues is stated as fact | SAY-4 | b §11 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | S3 | Medium | Coined terms ("the three fundamentals", "kingdoms") are used as if they were theory terms | MODEL-5 | b §11 | open (decision 7 agreed 2026-12-13: TASKS.md) |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
@@ -71,6 +67,10 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| S1 | Medium | The harmonic-series reading of the blues is stated as fact | SAY-4 | b §11 | fixed 2026-12-14 RR4.2 |
+| B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | fixed 2026-12-14 RR4.2 |
+| KB-harmonic7 | High | `harmonic7.md`: "Every grid G is sharp of 7/4, by 27¢ or more": true of two of them only | DEEP-2 | b §9 | fixed 2026-12-14 RR4.2 |
+| KB-bluesScale | High | `bluesScale.md`, `pentatonic.md`: a root's 7th harmonic is said to be another root's pitch; they share a fret, not a pitch (471¢ and 498¢) | DEEP-2 | b §9 | fixed 2026-12-14 RR4.2 |
 | S2 | Medium | Tonal distance (TD) is the app's own measure, and the app presents it as what the ear hears | MODEL-5 | b §11 | fixed 2026-12-14 RR4.1 |
 | RNA4 | Medium | Nothing on screen tells a taught grip from "a shape that fits" (58 % of first shapes are off the list); only a hover on the numbered buttons | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.13 |
 | RNA5 | Medium | The G box leads with whole six-string G-form barres (C7 875556, C6 875555, Cadd9 87575x), which the app's own article says players leave for their parts | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | fixed 2026-12-14 RR3.12 |

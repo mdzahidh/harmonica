@@ -144,6 +144,22 @@ describe('every number in an article that the app can compute agrees with it', (
     expect(body).toMatch(/not voice-leading distance .*not a count of P, L, R steps, and not a measure of what listeners report/);
     for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/\bby ear\b|\bto the ear\b|\bfor the ear\b|what the ear hears|sounds like a gentle shift|another world/i);
   });
+  it('RR4.2 (S1, B9, KB-harmonic7, KB-bluesScale): the harmonic-series account is one explanation, and a 7th harmonic shares a fret, not a pitch', () => {
+    const c = (r: number) => 1200 * Math.log2(r), h7 = c(7 / 4);
+    const D1 = 'One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled.';
+    const D2 = `The fretted ♭7 is ${(1000 - h7).toFixed(0)}¢ above harmonic 7.`, D3 = 'Singers, slides and bends can reach the lower pitch.';
+    for (const id of ['harmonic7', 'fundamentals']) for (const d of [D1, D2, D3]) expect(ARTICLES.get(id)!.body, id).toContain(d);
+    expect(ARTICLES.get('bluesScale')!.body).toContain(D1);
+    // of the Gs beside A on the map, 16/9 (two 4ths up) and 9/5 (a major 3rd and two minor 3rds up) are sharp of 7/4
+    expect(ARTICLES.get('harmonic7')!.body).toContain(`16/9 and 9/5 are ${(c(16 / 9) - h7).toFixed(0)}¢ and ${(c(9 / 5) - h7).toFixed(0)}¢ above 7/4`);
+    // E's 7th harmonic measured from A: 3/2 · 7/4 = 21/8, down an octave 21/16; the root D is 4/3
+    expect(ARTICLES.get('bluesScale')!.body).toContain(`the 7th harmonic of E is 21/16 (${c(21 / 16).toFixed(0)}¢) and the root D is 4/3 (${c(4 / 3).toFixed(0)}¢)`);
+    for (const id of ['bluesScale', 'pentatonic']) expect(ARTICLES.get(id)!.body, id).toMatch(/share a fret, not a pitch/);
+    for (const a of ARTICLES.values()) {
+      expect(a.body, a.id).not.toMatch(/the true ♭7|true 7\/4|exactly the three (fundamentals|bass notes)[^.]*7th harmonics|Every grid G/);
+      expect(a.body, a.id).not.toMatch(/area runs from about \d+¢ to \d+¢/);   // a blue note has no ratio for an edge
+    }
+  });
   it('the tritone band the map draws, and the Pythagorean comma', () => {
     const ch = homeMap(0, '').tritone.chain, band = stepInterval(ch[0], ch[ch.length - 1]);
     expect(ARTICLES.get('tritone')!.body).toContain(`${band.ratio.join('/')} (${band.cents.toFixed(0)}¢)`);

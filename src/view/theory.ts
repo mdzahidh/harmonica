@@ -281,7 +281,7 @@ const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
     ['bend', '♭7', '1', 'resolve', 'Lands on the root, the strongest arrival'],
     ['slide', '4', '5', 'blue 5th', 'The blues scale’s signature chromatic run, stepping on the ♭5; also played back down', { via: ['♭5'] }],
     ['slide', '♭7', '1', 'resolve', 'A position shift: slide up the string into the next box and land on the root'],
-    ['bend', '6', '♭7', '7th harmonic', 'Borrowed from the major pentatonic, B.B. King style | Usually to about the fret, a little short for the true 7/4', { stop: 'low7' }],
+    ['bend', '6', '♭7', '7th harmonic', 'Borrowed from the major pentatonic, B.B. King style | Usually to about the fret, or a little short of it, toward the 7th harmonic', { stop: 'low7' }],
     ['bend', '2', '3', 'blue 3rd', 'B.B. King’s box: a whole-step bend from the 9th to {c}’s 3rd, crossing the blue 3rd; the 2 is borrowed from the major pentatonic'],
     ['bend', '♭3', '4', 'tension', 'A whole-step bend onto a note that rubs, released back down; Albert King bent wider still'],
   ],
