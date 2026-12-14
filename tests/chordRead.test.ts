@@ -330,3 +330,21 @@ describe('THEORY-4: an augmented 2nd in a voice is said, from Intermediate (K16,
     expect(wrong.slice(0, 5)).toEqual([]);
   });
 });
+
+describe('THEORY-3: the German 6th only on ♭6, spelled from it (the fresh read of RR2, RA1)', () => {
+  const MAJORS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
+  const MINORS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  const ger = (s: string, k: ChordCtx) => readIn(read(s), k, 'advanced').goes.find(g => g.nums === 'Ger+6 → V');
+  it('VI7 of a major key (A7 in C, V7/ii: A–F♯ is a major 6th) has no German 6th row', () => {
+    for (const t of MAJORS) { const s = spellUp(t, 5, 9) + '7'; expect(ger(s, ctx(t, '')), `${s} in ${t}`).toBeUndefined(); }
+  });
+  it('♭VI7 of every major key and VI7 of every minor key has it, its augmented 6th spelled ♭6–♯4', () => {
+    for (const [t, k] of [...MAJORS.map(x => [x, ''] as const), ...MINORS.map(x => [x, 'm'] as const)]) {
+      const key = ctx(t, k), b6 = spellUp(t, 5, 8), s = (inKey(key.key, [b6]) ? b6 : plainName(b6)) + '7';
+      const g = ger(s, key), aug = `${b6}–${spellUp(t, 3, 6)}`.replace(/♭♭/g, '𝄫').replace(/♯♯/g, '𝄪');
+      expect(g?.why, `${s} in ${t}${k}`).toContain(`the augmented 6th ${aug}`);
+    }
+    // D♭ major: typed A7, spelled B𝄫 D♭ F♭ G
+    expect(ger('A7', ctx('D♭', ''))?.why).toContain('Heard as A7, but spelled B𝄫 D♭ F♭ G: the augmented 6th B𝄫–G');
+  });
+});

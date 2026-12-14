@@ -9,7 +9,7 @@ import { mod, type Row } from '../core/cd';
 import { readChord, type TypedChord } from './chordText';
 import { halfSteps } from './halfSteps';
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
-import { functionOf, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
+import { functionOf, pcOf, plainName, pretty, spellUp, triadName, type Triad } from './theory';
 import { chordNotes, numeralFor, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
@@ -235,12 +235,16 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   if (mid && V && num === '♭II' && !goes.some(g => g.other.name === V.name)) goes.push({ dir: 'out', other: otherOf(V), nums: `${num} → V`, term: 'Neapolitan to dominant',
     why: `A predominant a half step above home, usually in first inversion: its ♭2 (${c.root}) falls to the leading tone (${V.notes[1]}) and its ♭6 to 5 (${V.root}). Dark and dramatic, mostly in minor keys.`,
     ...voiceMoves(c.notes, V.notes), rank: 40 });
-  if (adv && V && c.type?.sym === '7' && (num === '♭VI7' || num === 'VI7')) {
+  // (on ♭6 only, 8 half steps above the tonic: ♭VI7 in a major key, VI7 in a minor one. A7 in C, VI7 of a major key, is
+  // V7/ii, and A–F♯ is a major 6th: finding RA1)
+  if (adv && V && c.type?.sym === '7' && mod(pcOf(c.root) - pcOf(key.tonic), 12) === 8) {
+    // spelled from ♭6 by letter (A♭ C E♭ F♯ in C; B𝄫 D♭ F♭ G in D♭, typed A7)
+    const b6 = spellUp(key.tonic, 5, 8), ger = [b6, spellUp(b6, 2, 4), spellUp(b6, 4, 7), sharp4].map(pretty);
     // the same sound as the tritone sub of V7/V, which the resolutions list already: one row, both names
     const k = goes.findIndex(g => g.other.name === V.name);
     if (k >= 0) goes.splice(k, 1);
     goes.push({ dir: 'out', other: otherOf(V), nums: `Ger+6 → V`, term: 'German augmented 6th (= subV7/V)',
-      why: `Heard as ${c.name}, but its ${c.notes[3]} is spelled ${sharp4}: the augmented 6th ${c.root}–${sharp4} spreads outward by half steps onto the octave ${V.root}, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.`,
+      why: `Heard as ${c.name}, but spelled ${ger.join(' ')}: the augmented 6th ${ger[0]}–${ger[3]} spreads outward by half steps onto the octave ${V.root}, the dominant. Classical harmony’s strongest approach to V; jazz hears the same chord as the tritone substitute of V7/V.`,
       ...voiceMoves(c.notes, V.notes), rank: 40 });
   }
   goes.sort((a, b) => a.rank - b.rank);
