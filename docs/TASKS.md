@@ -337,6 +337,68 @@ What the app derives. Each needs a sweep over every key and level as its test.
   Anything that does not hold is a new finding, not a silent change.
 - **Evidence:** b §14, §11 (S4).
 
+### The fresh read of RR2 (2026-12-14)
+
+Two independent passes (Fable 5.2, given the rule and the changed code only): `audits/review-rr2-a.md` (chord
+panel, neck) and `audits/review-rr2-b.md` (map, circle, note panel). Each High is fixed at once; the Mediums are
+the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after the review.
+
+### RR2.13 · RB1 · A minor key's own double sharp is its first name
+**Tier:** any · **Status:** todo
+- **Outcome:** C𝄪 (7), the raised 7th of D♯ minor, and F𝄪 (7) of G♯ minor lead, on the map and in the panel; D♯
+  minor's Picardy 3rd is F𝄪 (3). A plain name over a lattice detour carries no degree.
+- **Test:** homeMap SPELL-1 (the leading tone and the Picardy 3rd in all 12 minor keys); ui-check map-note-names.
+
+### RR2.14 · RA1 · The German 6th only on ♭VI7
+**Tier:** theory · **Status:** todo
+- **Outcome:** no Ger+6 row on VI7 of a major key (A7 in C is V7/ii); on ♭VI7 the line spells the chord from ♭6.
+
+### RR2.15 · RA2 · No cadence onto a diminished chord on the tonic
+**Tier:** theory · **Status:** todo
+
+### RR2.16 · RA3 · A tritone substitute a letter above its target, in minor too
+**Tier:** theory · **Status:** todo
+- **Outcome:** subV7/III in A minor is A♭7; the raised 7th's letter is taken only by the leading-tone chords.
+
+### RR2.17 · RA4 · "Harmonic minor" only for the harmonic minor scale
+**Tier:** theory · **Status:** todo
+
+### RR2.18 · RA5 · No scale with two names on one pitch
+**Tier:** theory · **Status:** todo
+
+### RR2.19 · RA6 · A borrowed °7 is not the key's predominant
+**Tier:** theory · **Status:** todo
+
+### RR2.20 · RA7 · Half- and fully diminished 7ths: the right keys
+**Tier:** theory · **Status:** todo
+
+### RR2.21 · RA8, RA9, RA10, RA13, RA19 · A role, a line or a move only where its premises hold
+**Tier:** theory · **Status:** todo
+- **Outcome:** lines written for a triad are not given to its 7th, sus or augmented forms (D♭7 in C is not a
+  Neapolitan; Csus4 is not home; the ♭VI rows only on a ♭VI triad); a major 7th chord is not a dominant.
+- **Test:** a chordRead sweep of every row's premises over the 24 keys and the panel's chord types.
+
+### RR2.22 · RA11, RA18, RA23 · Where it goes: the backdoor, and the order
+**Tier:** theory · **Status:** todo
+
+### RR2.23 · RA12, RA14, RA17, RA20 · Numerals, voice lines and words after a respelling
+**Tier:** theory · **Status:** todo
+- **Outcome:** a respelled chord's numeral, voice line and text use one spelling; an augmented 2nd is named only
+  where the spelling the user sees makes one; vii° → I's text matches its voice line.
+
+### RR2.24 · RA15, RA16 · The key's own °7 on another root, and a 7sus4's scale
+**Tier:** theory · **Status:** todo
+
+### RR2.25 · RB2, RB3, RB4 · The circle of fifths in minor keys
+**Tier:** theory · **Status:** todo
+- **Outcome:** the leading tone named as the 7th, the major dominant numbered V, and no pure pitch on the rings
+  (they close only in 12-TET), or one line that says so.
+
+### RR2.26 · RB5, RB6 · The Advanced hover and the chords that hold a point
+**Tier:** theory · **Status:** todo
+- **Outcome:** the hover reads like the panel (ratio folded into the octave); a chord holds the note only as
+  spelled at that point.
+
 ## RR3 · True on the neck
 
 A professional guitarist checks this first. Every shape is one a hand holds and a player would choose.
@@ -573,4 +635,4 @@ Done with Zahid, by day: he converges by reacting to a running build.
 Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that
 carries the whole state (DO-7), a compact Advanced view (U10, LVL-4), the keyboard (U5), articles in layers
 (KB-layers), a full phone and tablet layout, and the Low findings (K36, M7, N6, H10 (H9's tooltips), U9, KB-low, S4's
-code comments).
+code comments, and the fresh read's RA21, RA22, RA24, RA25, RB7–RB10).
