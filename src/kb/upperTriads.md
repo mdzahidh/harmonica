@@ -5,6 +5,6 @@ group: On the guitar
 see: chordScale, avoidNote, closeTriads
 ---
 
-Stack the key's triads in 3rds from the chord's root, on its 1, 3, 5, 7, 9, 11 and 13, and play each over the root in the bass. Each adds the tensions shown. In C, Am over D gives Dm9.
+Stack the key's triads in 3rds from the chord's root, on its 1, 3, 5, 7, 9, 11 and 13, and play each over the root in the bass. Each adds the tensions shown. In C, Am over Dm7 adds the 9th (Dm9); over a bare D bass it has no 3rd (Am/D).
 
 Use them to voice tensions, or to reharmonize. A triad that contains an [[avoidNote|avoid note]] is marked.

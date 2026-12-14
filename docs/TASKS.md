@@ -134,7 +134,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §5.
 
 ### RR1.5 · KB6, KB-bends, KB-upperTriads, KB-voicings, KB-boxes, KB-majorPentatonic, KB-blue3, KB-avoidNote · Guitar facts in the articles
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR1.5
 - `keyNeck`: in G major's C box (frets 7–10) Bm is 799777, the **E-shape** barre. The A-shape Bm, x24432, is
   in G major's E box. Fix the code comment that repeats the error.
 - `bends`: a full bend raises a note a whole step, to the pitch **two frets** up; a half bend, one fret.

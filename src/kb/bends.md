@@ -4,7 +4,7 @@ summary: A slow resolution: glide from a note that rubs onto a chord tone.
 group: The blues
 ---
 
-A bend pushes the string sideways to raise the pitch; it can only go up. Nearly every blues bend starts on a note that fits the chord badly and glides onto one that fits. The staples over the I chord are 4 → 5 (D up to E), ♭7 → 1 (G up to A) and the ♭3 curl (C toward C♯). A full bend aims at the fret above: the band’s chord is on the frets too, so that is the pitch it is sounding. A curl stops between frets on purpose.
+A bend pushes the string sideways to raise the pitch; it can only go up. Nearly every blues bend starts on a note that fits the chord badly and glides onto one that fits. The staples over the I chord are 4 → 5 (D up to E), ♭7 → 1 (G up to A) and the ♭3 curl (C toward C♯). A full bend raises the note a whole step, to the pitch two frets up; a half bend raises it one fret. Either aims at a fret’s pitch: the band’s chord is on the frets too, so that is the pitch it is sounding. A curl stops between frets on purpose.
 
 ## The math
 

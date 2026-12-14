@@ -155,7 +155,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | KB-1 | Every article has a title, a group and a one-line summary that stands alone (it is the ⓘ's tooltip), and every link in it resolves. | G4 | M | 🟡 | `kb: every article has a title, a one-line summary and a known group`, `kb: every [[link]] and "see" names an article`, `audit: kb`, `ui-check: kb-articles` |
-| KB-2 | Every statement in an article holds against standard theory and playing practice. | G1, G4 | M | 🟡 | manual: review audit |
+| KB-2 | Every statement in an article holds against standard theory and playing practice. | G1, G4 | M | 🟡 | manual: review audit, `kb: the guitar facts in the articles agree with the voicing code` |
 | KB-3 | Every number in an article that the app can compute (cents, ratios, frets, TD) is checked against the core. | G1, G8 | S | ⬜ | |
 | KB-4 | The help cards lead a learner only to finished articles: no draft is on a level's path. | G4, G2 | S | 🟡 | `audit: kb` |
 | KB-5 | Every article can be reached from the app, and leads on to another. | G4 | C | 🟡 | manual: review audit |

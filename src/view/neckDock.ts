@@ -246,7 +246,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box`}`,
     FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
-      // (named from the voicing drawn there, where one is: Bm in G major's C box is the A-shape barre x24432)
+      // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the E-shape barre 799777)
       chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => (shapesIn?.[i]?.length && shapeOf(shapesIn[i][Math.min(shapePick, shapesIn[i].length - 1)], onePc))
         || chordShapeIn(b, onePc, c!.formula.includes('♭3') && !c!.formula.includes('3'))) } : undefined,
       none: why });
