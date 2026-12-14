@@ -10,5 +10,19 @@
       "Bash(npm run check:story)",
       "Bash(npm run -s check:story)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/process/guard-bash.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }

@@ -78,6 +78,7 @@ Batch runs stall when a command asks for permission. Every command that stays in
 - Run `bin/ui-check`, `bin/shot`, `bin/audit` and `bin/nightly` alone, as `bash bin/<name> …`: never chained with `&&`, `;` or a pipe. Only then are they let out of the sandbox (WebKit needs it) without asking. If one fails with a sandbox error, it was chained: run it alone. Never retry a command with the sandbox off.
 - Never `rm` (it always asks). Temporary files go to `$TMPDIR` or the session scratchpad. A temporary test is `tests/zz-<name>.test.ts`, removed by name with `bash bin/tidy <file>`; never sweep every `zz-` file, since another agent may be using its own.
 - `chmod` is denied: call scripts with `bash`. A probe of the running app is a ui-check scenario (`--only`) or `bin/shot`, not a server started by hand.
+- A hook enforces the first three (`tools/process/guard-bash.mjs`, set in `.claude/settings.json`): such a command is refused at once with the reason. Rewrite it as the reason says; never work around the guard.
 
 ## Modes of development
 

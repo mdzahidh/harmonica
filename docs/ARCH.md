@@ -98,6 +98,8 @@ sits beside, it carries its own title and one line, and no "More" (`info.ts`, `I
 | `bin/nightly` | The night: inbox, night queue, full checks, fixes, docs review, report, tag | `docs/NIGHT_QUEUE.md`, `docs/FEEDBACK_INBOX.md` | `docs/NIGHTLY_LOG.md`, `reports/` |
 | `bin/deploy` | Checks everything, then fast-forwards `main` and pushes; GitHub Actions publishes `main` | | |
 | `bin/run` | The dev server, or the production build served locally | | |
+| `bin/tidy` | Removes the temporary files an agent names (`tests/zz-*`, `./zz-*`), in place of `rm`, which always asks for permission | | |
+| `guard-bash.mjs` | Not a `bin/` script: the PreToolUse hook on Bash (`.claude/settings.json`). It refuses, with the reason, a command that would stop a batch run to ask Zahid: the sandbox turned off, `rm`, a browser tool chained to another command (CLAUDE.md, *Running commands*). Tested in `tests/guard.test.ts` | | |
 
 `tools/process/lib.mjs` defines the docs' table formats in one place: the audit, the health score and the
 unit test of the map (`tests/process.test.ts`) all read the docs through it. The result folders
