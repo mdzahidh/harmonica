@@ -66,7 +66,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
     H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt && !beginner ? `note · also ${pretty(alt)}` : 'note'))),
     H('p', { class: 'pkey' }, ...(raised ? [beginner ? `The raised 7th of ${keyName}` : `The raised 7th of ${keyName} · degree ${mapDegree}`]
       : k.onScale ? [beginner ? `Note ${mapDegree} of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
-      : [H('span', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));
+      : [H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));
 
   // ---- the home key
   const chordRow = (name: string, numeral: string, root: string, sym: string, what: string) => {

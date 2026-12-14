@@ -4,7 +4,7 @@ summary: The scale boundary outlines the key's chords on the map, all in one pla
 group: The map
 ---
 
-Inside the outline are the key’s six major and minor chords: I ii iii IV V vi in a major key (C Dm Em F G Am in C), i III iv v VI VII in a natural minor key. Most songs in a key stay in here. A chord outside the outline is a borrowed or outside chord, and you hear it as color: with the boundary on, those step back a shade, and come forward again while you look at one (select it, or pick a move that uses it). The red band is the scale’s one tritone (B–F in C), two notes six frets apart that want to resolve, the lower up a half step and the upper down (B → C, F → E): the pull that makes V7 lead home.
+Inside the outline are the key’s six major and minor chords: I ii iii IV V vi in a major key (C Dm Em F G Am in C), i III iv v VI VII in a natural minor key. Most songs in a key stay in here. A chord outside the outline is a borrowed or outside chord, and you hear it as color: with the boundary on, those step back a shade, and come forward again while you look at one (select it, or pick a move that uses it). The red band is the scale’s one tritone (B–F in C), two notes six half steps apart that want to resolve, the lower up a half step and the upper down (B → C, F → E): the pull that makes V7 lead home.
 
 ## The math
 

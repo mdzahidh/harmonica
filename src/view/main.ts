@@ -563,7 +563,7 @@ function showBluesLegend() {
   ];
   if (settings.penta) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#2563eb', 'stroke-opacity': 0.22, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 })),
-    `the ${r} minor pentatonic: the fundamentals ${[1, 0, 2].map(i => b.chords[i].root).join(' ')} and their ♭7s ${[1, 0, 2].map(i => b.chords[i].tones[3]).join(' ')}`));
+    `the ${r} minor pentatonic: the three roots ${[1, 0, 2].map(i => b.chords[i].root).join(' ')} and their ♭7s ${[1, 0, 2].map(i => b.chords[i].tones[3]).join(' ')}`));
   if (bluesLead()) {
     const badge = (col: string, t: string) => swatch(S('circle', { cx: 14, cy: 8, r: 7, fill: col }),
       S('text', { x: 14, y: 11.5, 'font-size': 10, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, t));
@@ -1056,8 +1056,8 @@ function colorKey() {
   const dot = (lv: number) => H('i', { style: lv ? `background:radial-gradient(rgba(0,0,0,.55) 1.1px, transparent 1.5px) 0 0 / ${10 / Math.sqrt(lv)}px ${10 / Math.sqrt(lv)}px, #c9ced6` : 'background:#c9ced6' });
   const lvls = levelsShown(e);
   return H('div', { class: 'ckey' },
-    H('div', { class: 'cb' }, q === 'td' ? H('div', { class: 'k', title: TD_IS }, 'Color = tonal distance (TD), the app’s own measure') : H('div', { class: 'k' }, 'Color = voice-leading distance (VL, frets)'), bar, ticks),
-    H('div', { class: 'pats' }, H('div', { class: 'k' }, q === 'td' ? 'Dots = voice-leading distance in frets (none while smooth, ≤ 2)' : 'Dots = tonal distance band'),
+    H('div', { class: 'cb' }, q === 'td' ? H('div', { class: 'k', title: TD_IS }, 'Color = tonal distance (TD), the app’s own measure') : H('div', { class: 'k' }, 'Color = voice-leading distance (VL, half steps)'), bar, ticks),
+    H('div', { class: 'pats' }, H('div', { class: 'k' }, q === 'td' ? 'Dots = voice-leading distance in half steps (none while smooth, ≤ 2)' : 'Dots = tonal distance band'),
       H('div', {}, ...levelText(e).map((s, i) => H('span', { class: 'dot' }, dot(lvls[i]), s)))));
 }
 

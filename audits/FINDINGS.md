@@ -32,14 +32,11 @@ caught it.
 | B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | open |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
 | H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | open |
-| S3 | Medium | Coined terms ("the three fundamentals", "kingdoms") are used as if they were theory terms | MODEL-5 | b §11 | open (decision 7 agreed 2026-12-13: TASKS.md) |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
 | U6 | Medium | Small marks, against the rule for small controls | FAM-1 | b §12 | open |
 | U7 | Medium | The knowledge-base drawer: several rough edges | UXC-3 | b §12 | open |
-| U8 | Medium | One concept, several names | UXC-1 | b §12 | open |
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
-| KB-kingdoms | Medium | `kingdoms.md` (draft): a coined term as its subject | MODEL-5 | b §9 | open (decision 7 agreed 2026-12-13: TASKS.md) |
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
 | R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | R3 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
@@ -67,6 +64,9 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| U8 | Medium | One concept, several names | UXC-1 | b §12 | fixed 2026-12-14 RR4.3 |
+| S3 | Medium | Coined terms ("the three fundamentals", "kingdoms") are used as if they were theory terms | MODEL-5 | b §11 | fixed 2026-12-14 RR4.3 |
+| KB-kingdoms | Medium | `kingdoms.md` (draft): a coined term as its subject | MODEL-5 | b §9 | fixed 2026-12-14 RR4.3 |
 | S1 | Medium | The harmonic-series reading of the blues is stated as fact | SAY-4 | b §11 | fixed 2026-12-14 RR4.2 |
 | B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | fixed 2026-12-14 RR4.2 |
 | KB-harmonic7 | High | `harmonic7.md`: "Every grid G is sharp of 7/4, by 27¢ or more": true of two of them only | DEEP-2 | b §9 | fixed 2026-12-14 RR4.2 |

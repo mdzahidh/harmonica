@@ -70,10 +70,10 @@ describe('the guitar facts in the articles agree with the voicing code', () => {
   });
   it('the box frets `boxes` gives are the app’s: C major, A minor’s box 1, and which boxes span five frets', () => {
     const body = art('boxes').body, C = boxes(0, false);
-    const line = body.match(/In C major: (.*)\./)![1];       // "the C shape at frets 0–3, A shape 2–6, …"
-    for (const b of C) expect(line, b.shape).toContain(`${b.shape} shape ${b.shape === 'C' ? 'at frets ' : ''}${b.lo}–${b.hi}`);
+    const line = body.match(/In C major: (.*)\./)![1];       // "the C box at frets 0–3, the A box 2–6, G 4–8, …" (decision 7: a place is a box)
+    for (const b of C) expect(line, b.shape).toContain(b.shape === 'C' ? `C box at frets ${b.lo}–${b.hi}` : b.shape === 'A' ? `A box ${b.lo}–${b.hi}` : `${b.shape} ${b.lo}–${b.hi}`);
     const am1 = boxes(9, true).find(b => b.shape === 'E')!;
-    expect(body).toContain(`box 1 is the Am E shape at frets ${am1.lo}–${am1.hi}`);
+    expect(body).toContain(`box 1 is the E box, where Am takes its E shape, at frets ${am1.lo}–${am1.hi}`);
     const wide = C.filter(b => b.hi - b.lo === 4).map(b => b.shape).sort().join('');
     expect(wide).toBe('ADG');
     expect(body).toContain('The A, G and D boxes need a one-fret stretch');
@@ -213,9 +213,9 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
       'Where it goes': 'function', 'What leads here': 'into', 'Chromatic moves': 'chromatic', 'Stands in for': 'function',
       'Color it': 'tensions', 'Keys with this chord': 'keys', 'Chord scale': 'chordScale', 'The 12-bar form': 'twelveBar',
       'Out of ${c.name}': 'bluesMoves', 'Into ${c.name}': 'bluesMoves', 'Substitutes into ${c.name}': 'bluesSubs',
-      'Three fundamentals': 'fundamentals', 'Their 7th chords': 'harmonic7', 'The ${st.root} minor pentatonic': 'pentatonic',
+      'Three roots (I, IV, V)': 'fundamentals', 'Their 7th chords': 'harmonic7', 'The ${st.root} minor pentatonic': 'pentatonic',
       'The ${st.root} major pentatonic': 'majorPentatonic', 'The lead over ${c.name}': 'fit', 'Bends and slides, most played first': 'bends',
-      '${N} over the three chords': 'fit', 'Its notes in the lead': 'pentatonic', '1 · Three fundamentals': 'keyFundamentals',
+      '${N} over the three chords': 'fit', 'Its notes in the lead': 'pentatonic', '1 · Three roots (I, IV, V)': 'keyFundamentals',
       '2 · The scale': 'keyTriads', '3 · The seven notes': 'keyScale', '4 · The chords between': 'keyChords',
       'Upper triads over ${pretty(c.root)}': 'upperTriads',
     };

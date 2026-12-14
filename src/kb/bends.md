@@ -11,7 +11,7 @@ A bend pushes the string sideways to raise the pitch; it can only go up. Nearly 
 Only two stops between frets matter in practice:
 
 - the blue third, a quarter tone above the ♭3, between minor and major
-- the 7th harmonic (7/4), 31¢ under the ♭7 fret: reached from the 6th, a little short of a half step (the Blues Bend). Players mostly bend to about the fret. Singers, slides and bends can reach the lower pitch.
+- the 7th harmonic (7/4), 31¢ under the ♭7 fret: reached by a bend from the 6 toward the ♭7, a little short of a half step. Players mostly bend to about the fret. Singers, slides and bends can reach the lower pitch.
 
 The other harmonics sit close to their frets (the 3rd 14¢ under, the 5th 2¢ over), too close for anyone to bend for.
 

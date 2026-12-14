@@ -1,5 +1,5 @@
 ---
-title: Harmonics and chords: the fundamentals
+title: Harmonics and chords
 summary: Harmonics and chords: a major triad's notes are harmonics 4, 5 and 6 of one root, and the map is drawn from harmonics 3 and 5.
 group: The map
 see: harmonics, keyTriads, keyFundamentals, readingMap

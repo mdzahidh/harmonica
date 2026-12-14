@@ -439,7 +439,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       ...(rootSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 7, class: 'key-root' })),
         `the 1: ${pretty(one)}, the ${v === 'chord' ? 'chord’s root' : 'scale’s first note'}`)] : []),
       ...(avoidSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 6.5, class: 'key-avoid' })),
-        `avoid note: a half step above a chord tone, it clashes if held over ${c!.name}`)] : []),
+        `avoid note: a half step above a chord tone, it rubs if held over ${c!.name}`)] : []),
       ...(invTags.length ? [item(sw(S('text', { x: 14, y: 12.5, class: 'inv-tag', 'text-anchor': 'middle' }, 'R')),
         'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []),
     ];

@@ -1,5 +1,5 @@
 ---
-title: The major and minor kingdoms
+title: Major and minor keys: one set of notes, two homes
 summary: A major key and its relative minor share seven notes but differ in which chord is home and which chord pulls there.
 group: How a key is built
 see: keyBasics, keyRelative, keyTriads, v7, harmonics

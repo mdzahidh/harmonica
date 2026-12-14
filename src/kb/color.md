@@ -8,4 +8,4 @@ Major/minor tells the two triangles apart: major chords (▲) light red, minor c
 
 ## The math
 
-Parula color map. By tonal distance: TD₁₂ on [0, 12], with bands at 5.5 and 7.5 (near, far, remote); dots show VL in frets, none while smooth (≤ 2). By voice-leading distance: VL on [0, 6]; dots show the TD band.
+Parula color map. By tonal distance: TD₁₂ on [0, 12], with bands at 5.5 and 7.5 (near, far, remote); dots show VL in half steps, none while smooth (≤ 2). By voice-leading distance: VL on [0, 6]; dots show the TD band.

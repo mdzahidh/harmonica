@@ -130,7 +130,7 @@ export function noteInKey(key: Key, note: string): NoteInKey {
     if (d) Object.assign(out, { role: byDegree(d.role, ''), family: d.family, ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, '') });
   } else {
     const d = MIN.find(n => mod(n.pc - 9, 12) === s);
-    if (d) Object.assign(out, { role: `${d.caste}: ${MINOR_ROLE[s]}`, ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, 'm') });
+    if (d) Object.assign(out, { role: [d.caste, MINOR_ROLE[s]].join(': '), ratio: d.ratio, cents: cents(d.ratio), pedigree: byDegree(d.pedigree, 'm') });
   }
   // the key's chords that hold it, as spelled: in A minor A♭ is no tone of E (V); G♯ is (RB6)
   for (const [h, q] of COMMON[key.kind]) {

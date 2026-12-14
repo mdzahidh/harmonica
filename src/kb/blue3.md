@@ -4,7 +4,7 @@ summary: The blue third is not one note but a pitch area between the minor and t
 group: The blues
 ---
 
-The lead leans on the minor pentatonic, which has the ♭3, but the I chord has the major 3rd. Fretted, the ♭3 grinds a half step under the chord’s 3rd; bent all the way it fits but loses the bluesy color. So players curl the ♭3 up about a quarter tone and hold it in between, or slide and hammer from one to the other. Singers and harmonica players hover in the same area. That in-between, both minor and major at once, is the sound.
+The lead leans on the minor pentatonic, which has the ♭3, but the I chord has the major 3rd. Fretted, the ♭3 rubs, a half step under the chord’s 3rd; bent all the way it fits but loses the bluesy color. So players curl the ♭3 up about a quarter tone and hold it in between, or slide and hammer from one to the other. Singers and harmonica players hover in the same area. That in-between, both minor and major at once, is the sound.
 
 ## The math
 

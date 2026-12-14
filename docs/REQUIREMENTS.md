@@ -73,7 +73,7 @@ Aliases (files in `tests/`):
 | MODEL-2 | VL, TD, TD₁₂, the orders and the note and chord labels agree with `golden/` in every value. | G1 | M | ✅ | `core: test vectors (SPEC §9, home = C)`, `audit: golden` |
 | MODEL-3 | The physics port passes the reference check. | G1, G8 | M | ✅ | `audit: story`, `story: noteName: 44 Hz is F1 (the Am virtual root), 440 Hz is A4` |
 | MODEL-4 | `reference/` and `golden/` are never edited, and the app reads nothing at run time: what it needs is bundled at build time. | G1 | M | ✅ | `audit: locked`, `audit: offline` |
-| MODEL-5 | Where a measure or a term is the app's own (TD, TD₁₂, the map's bands, any coined name), the text says so and gives the standard term first. | G1, G8 | M | 🟡 | `audit: never-shown`, `ui-check: td-words`, manual: review audit |
+| MODEL-5 | Where a measure or a term is the app's own (TD, TD₁₂, the map's bands, any coined name), the text says so and gives the standard term first. | G1, G8 | M | 🟡 | `audit: never-shown`, `ui-check: td-words`, `ui-check: one-name`, manual: review audit |
 
 ### SAY — It says less rather than something wrong
 
@@ -224,7 +224,7 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| UXC-1 | One name for each concept, everywhere: on the map, in the panels, in the tooltips and in the knowledge base. | G9, G1 | M | 🟡 | manual: review audit |
+| UXC-1 | One name for each concept, everywhere: on the map, in the panels, in the tooltips and in the knowledge base. | G9, G1 | M | 🟡 | `ui-check: one-name`, `audit: never-shown`, manual: review audit |
 | UXC-2 | One color for each meaning, everywhere: home, each function, each kind of fit. | G9, G7 | M | ✅ | `home: the major triad on the 5th has the numeral V and the dominant color, in all 12 minor keys; v keeps its own`, manual: review audit |
 | UXC-3 | The same kind of control looks and behaves the same everywhere (every fold, every close, every picked row). | G9 | S | 🟡 | manual: review audit |
 

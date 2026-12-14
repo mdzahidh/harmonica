@@ -110,9 +110,9 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   // 1. three fundamentals, each the 3rd harmonic of the one before
   const node = (n: string, num: string, role: string) => H('div', { class: 'fn' }, H('b', {}, n), H('small', {}, num), H('span', {}, role));
   const arrow = () => H('div', { class: 'farrow' }, H('small', {}, '×3'), arrowSvg());
-  side.append(sec('1 · Three fundamentals', 'keyFundamentals',
+  side.append(sec('1 · Three roots (I, IV, V)', 'keyFundamentals',
     H('p', { class: 'ex' }, 'A major key rests on three notes, a stack of 5ths: each the ', term('harmonics', '3rd harmonic'), ' of the one before (×3: an octave and a fifth up):'),
-    H('div', { class: 'fund' }, node(F, 'IV', `the parent: ${C} is its 3rd harmonic`), arrow(), node(C, 'I', 'home'), arrow(), node(G, 'V', `${C}’s 3rd harmonic`)),
+    H('div', { class: 'fund' }, node(F, 'IV', `${C} is its 3rd harmonic`), arrow(), node(C, 'I', 'home'), arrow(), node(G, 'V', `${C}’s 3rd harmonic`)),
     miniLattice(T, { notes: [[-1, 0], [0, 0], [1, 0]], fresh: [[-1, 0], [0, 0], [1, 0]], home: home.minor ? undefined : [0, 0] })));
 
   // 2. each with its 3rd and 5th harmonics: a major triad, 4 : 5 : 6
@@ -120,7 +120,7 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   const rows: [string, string, Pt][] = [['IV', F, [-1, 0]], ['I', C, [0, 0]], ['V', G, [1, 0]]];
   const c5 = cents(5, 4) - 400, c3 = cents(3, 2) - 700;
   side.append(sec('2 · The scale', 'keyTriads',
-    H('p', { class: 'ex' }, 'On each fundamental, a stack of 3rds: its ', term('harmonics', '5th harmonic'), ' (the major 3rd, ×5) and its 3rd harmonic (the 5th). Harmonics 4 : 5 : 6, which is effectively harmonics 1, 5, 3 (4 is 1 two octaves up, 6 is 3 an octave up): a major triad.'),
+    H('p', { class: 'ex' }, 'On each root, a stack of 3rds: its ', term('harmonics', '5th harmonic'), ' (the major 3rd, ×5) and its 3rd harmonic (the 5th). Harmonics 4 : 5 : 6, which is effectively harmonics 1, 5, 3 (4 is 1 two octaves up, 6 is 3 an octave up): a major triad.'),
     H('p', { class: 'twist ex' }, H('b', {}, 'Brain twister: the numbers swap. '),
       'Harmonic 3 (×3) is the scale’s 5th, and harmonic 5 (×5) is its major 3rd. A harmonic counts multiples of the frequency; a degree counts steps up the scale.'),
     miniLattice(T, { notes: [...NOTES.map(n => n.at)], fresh: [[2, 0], [-1, 1], [0, 1], [1, 1]], up: [[-1, 0], [0, 0], [1, 0]], home: home.minor ? undefined : [0, 0] }),
@@ -135,7 +135,7 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   // 3. the seven notes, in just intonation, against the frets
   side.append(sec('3 · The seven notes', 'keyScale',
     H('p', {}, H('b', {}, NOTES.map(n => nm(n.at)).sort((a, b) => order(T, a) - order(T, b)).join(' ')),
-      H('span', { class: 'ex' }, ': three fundamentals, their 5ths and their 3rds, put in order. Above the line, the step to the next note; below, each note against its fret.')),
+      H('span', { class: 'ex' }, ': three roots, their 5ths and their 3rds, put in order. Above the line, the step to the next note; below, each note against its fret.')),
     scaleLine(T),
     H('p', { class: 'psub ex' }, 'Three sizes of step: the major whole tone 9/8 (204¢), the minor whole tone 10/9 (182¢), and the half step 16/15 (112¢, amber), twice. ', term('tuning', '12-TET'), ' makes every whole tone 200¢ and every half step 100¢.')));
 

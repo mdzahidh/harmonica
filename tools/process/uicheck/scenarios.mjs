@@ -388,6 +388,24 @@ export const SCENARIOS = [
       if (!between.length) bad.push('no picture of the blue areas'); else if (between.some(x => /\d\/\d/.test(x))) bad.push(`a ratio in the blue areas: ${between.filter(x => /\d\/\d/.test(x)).join(', ')}`);
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'one-name', finding: 'S3, KB-kingdoms', does: 'In C major the neck names its five places "boxes" ("C (3) box"); type G and they name the shape G takes in each ("D (2) shape"). Pick the note F♯: it is "Outside C major". The legend\'s distance is in half steps, not frets. In the Blues view the legend and the blues basics call A, D and E "the three roots", never "the fundamentals" or a parent and a child, and nothing on screen says "the Blues Bend", "clashes" or "semitone".',
+    async run(t) { const bad = [], pg = await t.open('/#C'); await pg.waitForTimeout(150);
+      const words = async () => pg.$$eval('.dock-body g.boxlab:not(.all) .w', e => [...new Set(e.map(x => x.textContent.trim()))]);
+      const w0 = await words(); if (w0.join() !== 'box') bad.push(`with no chord the boxes are called: ${w0.join(', ')}`);
+      await type(pg, 'G'); await pg.waitForTimeout(150);
+      const w1 = await words(); if (w1.join() !== 'shape') bad.push(`with G on the neck the labels say: ${w1.join(', ')}`);
+      const fs = pg.locator('.mapwrap svg g.note', { hasText: /^F♯/ }).first();
+      if (await fs.count()) { await fs.click({ force: true }); await pg.waitForTimeout(150);
+        const txt = await panelText(pg); if (!/Outside C major/.test(txt) || /Off the/.test(txt)) bad.push(`F♯: "${txt.slice(0, 80)}"`); } else bad.push('no F♯ on the map');
+      await pg.click('button[data-c=vl]').catch(() => {}); await pg.waitForTimeout(120);
+      const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
+      if (!/voice-leading distance \(VL, half steps\)/.test(leg) || /in frets|VL, frets/.test(leg)) bad.push(`VL legend: "${leg.slice(0, 120)}"`);
+      const b = await t.open('/?view=blues&kb=bluesBasics'); await b.waitForTimeout(250);
+      const all = ((await b.textContent('body')) ?? '').replace(/\s+/g, ' ');
+      if (!/the three roots/.test(all)) bad.push('the Blues view never says "the three roots"');
+      for (const re of [/\bfundamentals\b/i, /the parent/i, /the Blues Bend/, /\bclash/i, /semitone/i]) if (re.test(all)) bad.push(`the Blues view says ${re}`);
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');

@@ -108,9 +108,9 @@ export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root'
   const order = [IV, I, V];
   const node = (c: BluesChord, role: string) => H('div', { class: 'fn' }, H('b', {}, c.root), H('small', {}, c.numeral.replace('7', '')), H('span', {}, role));
   const arrow = () => H('div', { class: 'farrow' }, H('small', {}, '×3'), arrowSvg());
-  side.append(sec('Three fundamentals', 'fundamentals',
+  side.append(sec('Three roots (I, IV, V)', 'fundamentals',
     H('p', { class: 'ex' }, 'The blues is built on three notes, each the ', term('harmonics', '3rd harmonic'), ' of the one before (×3: an octave and a fifth up):'),
-    H('div', { class: 'fund' }, node(IV, `the parent: ${I.root} is its 3rd harmonic`), arrow(), node(I, 'home'), arrow(), node(V, `${I.root}’s 3rd harmonic`))));
+    H('div', { class: 'fund' }, node(IV, `${I.root} is its 3rd harmonic`), arrow(), node(I, 'home'), arrow(), node(V, `${I.root}’s 3rd harmonic`))));
 
   side.append(sec('Their 7th chords', 'harmonic7',
     H('p', { class: 'ex' }, 'Each root with its harmonics 5, 3 and 7: a dominant 7th. One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled.'),
@@ -139,7 +139,7 @@ export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root'
       H('li', {}, H('b', {}, `3 (${n(4)})`), ` ${I.name}’s own 3rd, reached by the ♭3 → 3 hammer-on, slide or curl, or played outright (Chuck Berry’s double stops).`),
       H('li', {}, H('b', {}, `6 (${n(9)})`), ' the sweet note, and the 6 → ♭7 bend toward the 7th harmonic (B.B. King).'),
       H('li', {}, H('b', {}, `2 (${n(2)})`), ` the 9th; B.B. King’s box bends it a whole step to the 3 (${n(2)} → ${n(4)}).`)),
-    H('p', { class: 'psub ex' }, `Over ${IV.name} its ${n(4)} clashes, a half step over the chord’s ♭7, so players switch back to the minor; its ${n(9)} is ${IV.name}’s 3rd.`)));
+    H('p', { class: 'psub ex' }, `Over ${IV.name} its ${n(4)} rubs, a half step over the chord’s ♭7, so players switch back to the minor; its ${n(9)} is ${IV.name}’s 3rd.`)));
 }
 
 const FIT = '#15803d', BEND = '#b45309', PENT = '#2563eb', MAJ = '#db2777';
@@ -366,7 +366,7 @@ export function renderBluesTriad(box: HTMLElement, root: string, name: string, q
   const share = (xs: typeof c.tones, s: string) => H('p', {}, `In the ${root} ${s} pentatonic: `,
     xs.length ? H('b', {}, xs.map(x => x.name).join(' ')) : 'none', xs.length === 3 ? ' (all three)' : xs.length ? ` (${xs.length} of 3)` : '');
   box.append(
-    H('p', { class: 'pkey' }, `${c.numeral} in the ${root} blues `, info('bluesChords')),
+    H('p', { class: 'pkey' }, `${c.numeral} in a blues in ${root} `, info('bluesChords')),
     H('p', { class: 'pnotes' }, ...c.tones.flatMap((x, i) => [...(i ? [' · '] : []), H('b', {}, x.name), ` ${x.interval}`])),
     H('p', { class: 'prole' }, c.role),
     sec('Its notes in the lead', 'pentatonic', share(inMinor, 'minor'), share(inMajor, 'major')));

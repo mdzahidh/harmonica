@@ -290,7 +290,7 @@ const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
     ['hold', '♭3', '♭3', '7th harmonic', '{c}’s own ♭7: land on it and leave it; don’t carry over the curl from the I | At the fret it is 31¢ sharp of its 7th harmonic: close enough, and what the band plays'],
     ['bend', '4', '5', 'resolve', 'Lands on {c}’s 9th: fine, but softer'],
     ['slide', '♭6', '6', 'blue 3rd', '{c}’s own blue-third move, slid all the way: it says the chord changed. The start is in neither of the key’s pentatonics: a grace note, slid off at once, not held'],
-    ['bend', '2', '♭3', '7th harmonic', 'The Blues Bend moved to the IV: {c}’s 6th up toward its ♭7 | Usually to about the fret, toward the 7th harmonic', { stop: 'low7' }],
+    ['bend', '2', '♭3', '7th harmonic', 'The bend from the 6 toward the ♭7, moved to the IV: {c}’s 6th up toward its ♭7 | Usually to about the fret, toward the 7th harmonic', { stop: 'low7' }],
   ],
   V7: [
     ['curl', '♭7', '7', 'blue 3rd', '{c}’s own blue 3rd: the ♭3 curl of the I, moved to the V', { stop: 'blue3' }],

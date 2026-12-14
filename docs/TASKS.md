@@ -540,8 +540,8 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Test:** the numbers by the KB number check of RR1.6; "the true ♭7" asserted gone.
 - **Evidence:** b §9, §11.
 
-### RR4.3 · S3, KB-kingdoms · Standard terms, and one name for one thing
-**Tier:** theory · **Waits on:** decision 7 · **Status:** todo
+### RR4.3 · S3, KB-kingdoms, U8 · Standard terms, and one name for one thing
+**Tier:** theory · **Waits on:** decision 7 · **Status:** done 2026-12-14 RR4.3
 - **Outcome:** the renames of decision 7 across the app and the articles (the Blues legend's "the
   fundamentals D A E" becomes "the three roots"). One name per concept: "home"
   (with "tonic" given once from Intermediate); "half step" (never "semitone"; "fret" only for a place on the
@@ -549,6 +549,10 @@ The app's own model called its own, one explanation called one explanation, stan
   box" for the position; "rubs" (not "clashes", "grinds"); "a blues in A".
 - **Test:** the dropped terms join the never-shown list.
 - **Evidence:** b §11, §12 (U8).
+- **Batch note (2026-12-14):** "tonic" stays where it is the standard term for a function (tonic,
+  subdominant, dominant) and in Advanced part-writing lines; the key's home is "home" everywhere else. The
+  chord panel's "Smoothest moves" stays: it lists half-step moves as well as P, R and L. A box with no chord
+  is "the C box"; with a chord, its button names the chord's shape. A distance is in half steps.
 
 ### RR4.4 · K33, R2, R3 · Private metaphors out, standard statements in
 **Tier:** theory · **Waits on:** decision 3 · **Status:** todo

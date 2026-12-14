@@ -20,7 +20,7 @@ const NOTE_ROLE: Record<Interval, [string, string]> = {
   '♭6': ['a chromatic note', 'In neither pentatonic: a passing note that falls to the 5.'],
   '6': ['the 6th', 'The major pentatonic’s sweet note; bent a half step to the ♭7.'],
   '♭7': ['the blue seventh', 'In the minor pentatonic and I7’s own 7th; bent up to the root.'],
-  '7': ['the major 7th', 'It clashes with I7’s ♭7: only a leading tone into the root, in passing.'],
+  '7': ['the major 7th', 'It rubs against I7’s ♭7: only a leading tone into the root, in passing.'],
 };
 
 export interface Over { chord: BluesChord; interval: Interval; harmonic: number | null; mark: Mark;

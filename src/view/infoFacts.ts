@@ -38,8 +38,8 @@ export const INFO: Record<string, Entry> = {
     fact: c => {
       const ts = triads(c), smooth = ts.filter(r => r.vl <= 2).sort((a, b) => a.vl - b.vl);
       const outside = smooth.filter(r => r.order > 0), far = ts.filter(r => r.order === 0).sort((a, b) => b.vl - a.vl)[0];
-      return `From ${c.homeName}, ${smooth.length} chords are within 2 frets: ${list(smooth.map(r => r.chord))}.`
-        + (outside.length && far ? ` Some are outside the key (${list(outside.slice(0, 3).map(r => r.chord))}), while ${far.chord} (${far.key}), inside it, is ${far.vl} frets away. Close for the hand is not the same as close in the key.` : '');
+      return `From ${c.homeName}, ${smooth.length} chords are within 2 half steps: ${list(smooth.map(r => r.chord))}.`
+        + (outside.length && far ? ` Some are outside the key (${list(outside.slice(0, 3).map(r => r.chord))}), while ${far.chord} (${far.key}), inside it, is ${far.vl} half steps away. Close for the hand is not the same as close in the key.` : '');
     },
   },
   td: {
@@ -47,7 +47,7 @@ export const INFO: Record<string, Entry> = {
       const ts = triads(c), near = [...ts].sort((a, b) => a.td12 - b.td12)[0];
       const twist = ts.filter(r => r.vl <= 2).sort((a, b) => b.td12 - a.td12)[0];
       return `The chord with the lowest TD from ${c.homeName} is ${near.chord}${near.key ? ` (${near.key})` : ''}, TD ${near.td12.toFixed(2)}.`
-        + (twist ? ` ${c.homeName} → ${twist.chord} moves only ${twist.vl} fret${twist.vl === 1 ? '' : 's'}, yet its TD is ${twist.td12.toFixed(2)}: near for the hand, far in TD.` : '');
+        + (twist ? ` ${c.homeName} → ${twist.chord} moves only ${twist.vl} half step${twist.vl === 1 ? '' : 's'}, yet its TD is ${twist.td12.toFixed(2)}: near for the hand, far in TD.` : '');
     },
   },
   scale: {
@@ -146,7 +146,7 @@ export const INFO: Record<string, Entry> = {
     },
   },
   bluesScale: {
-    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in ${c.homeName.replace('m', '')} blues the ♭3 and ♭7 are on the frets of the 7th harmonics of the IV and the I (a fret, not the same pitch: 31¢ apart).`,
+    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in ${c.homeName.replace('m', '')}, the ♭3 and ♭7 are on the frets of the 7th harmonics of the IV and the I (a fret, not the same pitch: 31¢ apart).`,
   },
   twelveBar: {
     fact: () => OPEN_ROOTS,

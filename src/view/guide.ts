@@ -96,9 +96,9 @@ const MAP: Spec = {
   name: 'The map', label: 'Help with the map', store: 'harmonica-tip',
   // (the drafts, harmonicsChords, kingdoms, bluesLeads and bluesGreats, return here once written; decision 13)
   links: [['readingMap', 'How to read this map', 'key'],
-    ['moves', 'The smoothest moves: P, R, L', 'key'],
+    ['moves', 'One-step moves: P, R and L', 'key'],
     ['vl', 'Voice-leading distance (VL)', 'key', 'intermediate'], ['td', 'Tonal distance (TD)', 'key', 'intermediate'],
-    ['bluesBasics', 'Blues fundamentals: how it is built', 'blues'], ['bends', 'Bends, curls and slides', 'blues'],
+    ['bluesBasics', 'Blues basics: how the blues is built', 'blues'], ['bends', 'Bends, curls and slides', 'blues'],
     ['bluesMoves', 'Moves between the blues’ chords', 'blues', 'intermediate']],
   tips: MAP_TIPS,
 };
