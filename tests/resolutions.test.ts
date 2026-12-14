@@ -61,3 +61,61 @@ describe('resolutions read in a home key', () => {
     expect(holdsInKey(r, 'A', false)).toBe(true);
   });
 });
+
+import { CHORD_TYPES } from '../src/view/notes';
+import { memberName } from '../src/view/resolutions';
+import { pcOf } from '../src/view/theory';
+// RR1.1 (K27, K28): a resting major chord's lines (I → IV, IV → I, I → vi) are built from the two chords' notes.
+// Cmaj7 = C E G B, Am7 = A C E G: C, E, G stay; B falls a whole step to A, Am7's root (not its 5th, which is E).
+// C6 = C E G A has no 7th, Cadd9 = C E G D no 6th: no line may name a member the chord lacks.
+describe('a resting major chord: its lines name only what the two chords hold', () => {
+  const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const SYMS = [...CHORD_TYPES.map(t => t.sym), '6/9', 'maj13', 'maj7♯11'];
+  const members = (formula: string[]) => new Map(formula.map(f => [memberName(f), f]));
+  it('Cmaj7 → Am7: three notes stay; the 7th steps down to the new root', () => {
+    const r = readChord('Cmaj7'); if (!r.ok) throw new Error();
+    const am = resolutions(r.chord).find(x => x.chord.name === 'Am7')!;
+    expect(am.about).toContain('Note by note: three notes stay; the 7th steps down to the new root.');
+    expect(am.about).not.toMatch(/new chord’s 5th/);
+  });
+  it('on 12 roots, every chord type: each member named is in its chord, and “stay” only of notes both hold', () => {
+    let lines = 0;
+    for (const root of ROOTS) for (const sym of SYMS) {
+      const r = readChord(root + sym); if (!r.ok) throw new Error(root + sym);
+      const a = r.chord;
+      for (const res of resolutions(a)) {
+        const m = res.about.match(/Note by note: (.*)\.$/);
+        if (!m) { expect(res.about).not.toMatch(/its 7th, the key|the 7th becomes|other two step/); continue; }
+        lines++;
+        const b = res.chord, src = members(a.formula), dst = members(b.formula);
+        const both = a.notes.filter(n => b.notes.some(x => pcOf(x) === pcOf(n)));
+        const [first, ...rest] = m[1].split('; ');
+        const hasStay = /\bstays?\b/.test(first), movePart = hasStay ? rest.join('; ') : m[1];
+        if (hasStay) {
+          const count = first.match(/^(\w+) notes stay$/);
+          if (count) expect(['three', 'four', 'five', 'six'].indexOf(count[1]) + 3).toBe(both.length);
+          else {
+            const [, from, to] = first.match(/^the (.+?) stays?, as the new (.+)$/)!;
+            const fs = from.split(/, | and /), ts = to.split(/, | and /);
+            expect(fs.length).toBe(both.length);
+            fs.forEach((f, i) => {
+              expect(src.has(f), `${a.name} → ${b.name}: ${f}`).toBe(true);
+              expect(dst.has(ts[i]), `${a.name} → ${b.name}: new ${ts[i]}`).toBe(true);
+              const note = a.notes[a.formula.indexOf(src.get(f)!)];
+              expect(b.notes.some(x => pcOf(x) === pcOf(note)), `${a.name} → ${b.name}: ${f} stays`).toBe(true);
+            });
+          }
+        } else expect(both.length).toBe(0);
+        for (const mv of movePart.split(/, | and (?=the )/).filter(Boolean)) {
+          const [, from, to] = mv.match(/^the (.+?) (?:steps|moves) (?:up|down) to the new (.+)$/)!;
+          expect(src.has(from), `${a.name} → ${b.name}: ${from}`).toBe(true);
+          expect(dst.has(to), `${a.name} → ${b.name}: new ${to}`).toBe(true);
+          // a note said to move is not one both chords hold
+          const note = a.notes[a.formula.indexOf(src.get(from)!)];
+          expect(b.notes.some(x => pcOf(x) === pcOf(note)), `${a.name} → ${b.name}: ${from} moves`).toBe(false);
+        }
+      }
+    }
+    expect(lines).toBe(12 * 7 * 3);   // maj7, 6, add9, maj9, 6/9, maj13, maj7♯11: three lines each
+  });
+});

@@ -92,7 +92,7 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 Text on screen and in the articles that is false today. Mostly wording; the right statement is given.
 
 ### RR1.1 · K27, K28 · A chord's resolution lines name only what the chord has
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR1.1
 - **Wrong today:** "Imaj7 → vi7 … the 7th becomes the new chord's 5th"; the three lines written for a major
   7th are shown for 6, add9 and maj9 chords ("its 7th … is held" of a chord with no 7th).
 - **Outcome:** each line is built from the two chords' notes. Cmaj7 → Am7 reads "three notes stay; the 7th

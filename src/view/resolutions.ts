@@ -39,11 +39,13 @@ const RULES: Record<Family, Rule[]> = {
     [1, 1, '', 'V → ♭VI', 'Deceptive cadence to ♭VI', 'Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → VI).'],
     [1, 2, '', '♭VII → I', 'Mixolydian cadence', 'The rock close: up a whole step to home, as in ♭VI → ♭VII → I.'],
   ],
-  // a major chord with a 7th, 6th or 9th and no ♭7 is a resting chord, I or IV, never a V: Cmaj7's B is ♯4 of F
+  // a major chord with a 7th, 6th or 9th and no ♭7 is a resting chord, I or IV, never a V: Cmaj7's B is ♯4 of F.
+  // These chords differ in their notes (C6 has no 7th, Cadd9 no 6th), so the line on how the notes move is built
+  // from the two chords' notes (noteByNote), after the lead given here.
   majColor: [
-    [3, 5, 'maj7', 'Imaj7 → IVmaj7', 'Up a 4th', 'Home to the subdominant: the root and 3rd stay, as the new 5th and 7th, and the other two step down onto its root and 3rd.'],
-    [4, 7, '', 'IVmaj7 → I', 'Plagal cadence', 'The “Amen” close in a jazz color: the root rises a 5th to home, and its 7th, the key’s 3rd, is held.'],
-    [5, 9, 'm7', 'Imaj7 → vi7', 'Relative minor', 'Home to its relative minor: three notes stay, the 7th becomes the new chord’s 5th: a quiet change of mood.'],
+    [3, 5, 'maj7', 'Imaj7 → IVmaj7', 'Up a 4th', 'Home to the subdominant, the root up a 4th.'],
+    [4, 7, '', 'IVmaj7 → I', 'Plagal cadence', 'The “Amen” close in a jazz color: the root rises a 5th to home.'],
+    [5, 9, 'm7', 'Imaj7 → vi7', 'Relative minor', 'To its relative minor, a quiet change of mood.'],
   ],
   min: [
     [3, 5, '7', 'ii → V7', 'The ii–V', 'The root falls a 5th to the dominant: the first step of ii–V–I, the backbone of jazz and standards.'],
@@ -108,8 +110,55 @@ export function resolutions(c: TypedChord): Resolution[] {
     const [n0, n1] = numerals.split(' → ').map(x => x.replace(/maj7|7/, ''));
     const nums = fam === 'majColor' ? `${n0}${c.name.slice(c.root.length)} → ${n1}${sym === 'maj7' ? 'maj7' : sym === 'm7' ? '7' : ''}`
       : sym === sym0 ? numerals : sym === '7' ? 'V7sus4 → V7' : numerals.replace('V7', 'V');
-    return r.ok ? [{ chord: r.chord, numerals: nums, term, about }] : [];
+    return r.ok ? [{ chord: r.chord, numerals: nums, term, about: fam === 'majColor' ? `${about} ${noteByNote(c, r.chord)}` : about }] : [];
   });
+}
+
+// ---------------------------------------------------------------- how the notes move, from the two chords' notes
+/** a chord member's name from its formula label: "1" → "root", "♭3" → "3rd", "9" → "9th", "♯11" → "♯11" */
+export function memberName(label: string) {
+  if (label === '1') return 'root';
+  const m = label.match(/^([♯♭𝄫]?)(\d+)$/);
+  if (!m) return label;
+  const n = +m[2], th = n === 2 ? 'nd' : n === 3 ? 'rd' : 'th';
+  // a 3rd, 5th or 7th is named so whatever its quality (Am's C is its 3rd); an altered tension keeps its sign
+  return [3, 5, 7].includes(n) || !m[1] ? `${n}${th}` : `${m[1]}${n}`;
+}
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+export interface NoteMove { from: string; to: string; by: number }
+/** the move from one chord to another, note by note: the notes both hold stay; each other note goes to a note of
+ *  the new chord by the shortest way, every note of the new chord reached where there are enough notes to do it.
+ *  `held` and `moves` name members by their formula labels, `by` in signed half steps */
+export function noteMoves(a: TypedChord, b: TypedChord): { held: [string, string][]; moves: NoteMove[] } {
+  const pa = a.notes.map(pcOf), pb = b.notes.map(pcOf);
+  const held: [string, string][] = [], moving: number[] = [];
+  pa.forEach((p, i) => { const j = pb.indexOf(p); if (j >= 0) held.push([a.formula[i], b.formula[j]]); else moving.push(i); });
+  const open = pb.map((p, j) => j).filter(j => !pa.includes(pb[j]));
+  const dist = (x: number, y: number) => { const d = mod(y - x, 12); return d > 6 ? d - 12 : d; };
+  // every assignment of the moving notes to the new chord's notes (at most a few of each): fewest of the new
+  // chord's notes left unreached, then the least motion, then the first found
+  let best: number[] = [], bestCost = Infinity;
+  const go = (k: number, pick: number[]) => {
+    if (k === moving.length) {
+      const cost = 100 * open.filter(j => !pick.includes(j)).length + pick.reduce((s, j, i) => s + Math.abs(dist(pa[moving[i]], pb[j])), 0);
+      if (cost < bestCost) { bestCost = cost; best = [...pick]; }
+      return;
+    }
+    for (let j = 0; j < pb.length; j++) go(k + 1, [...pick, j]);
+  };
+  go(0, []);
+  const moves = moving.map((i, k) => ({ from: a.formula[i], to: b.formula[best[k]], by: dist(pa[i], pb[best[k]]) }));
+  return { held, moves };
+}
+/** "Note by note: the root and 3rd stay, as the new 5th and 7th; the 5th steps down to the new root …" */
+export function noteByNote(a: TypedChord, b: TypedChord) {
+  const { held, moves } = noteMoves(a, b);
+  const stay = held.length === 0 ? '' : held.length >= 3 ? `${WORDS[held.length]} notes stay`
+    : `the ${list(held.map(h => memberName(h[0])))} ${held.length === 1 ? 'stays' : 'stay'}, as the new ${list(held.map(h => memberName(h[1])))}`;
+  const go = moves.map(m => `the ${memberName(m.from)} ${Math.abs(m.by) <= 2 ? 'steps' : 'moves'} ${m.by > 0 ? 'up' : 'down'} to the new ${memberName(m.to)}`);
+  const parts = [stay, list(go)].filter(Boolean).join('; ');
+  return `Note by note: ${parts}.`;
 }
 
 // ---------------------------------------------------------------- read in a home key

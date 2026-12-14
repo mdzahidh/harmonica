@@ -22,8 +22,6 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| K27 | High | A major 7th's "Relative minor" row states a wrong voice move ("the 7th becomes the new chord's 5th") | THEORY-4 | b §4 | open |
-| K28 | High | The three lines written for a major 7th are reused for 6, add9 and maj9 chords, where they are false | THEORY-5 | b §4 | open |
 | K37 | High | The V chord of a minor key is treated three ways: "the tension chord" in the panel, "Outside A minor" on the neck, unnumbered and uncolored on the map | THEORY-2, UXC-2 | b §4 | open (decision 4 agreed 2026-12-13: TASKS.md) |
 | K38 | High | Notes typed that spell no named chord (C D♭ D; the open strings E A D G B) get a numeral, a role and resolutions read from the first note alone ("V of IV … its 3rd, E", of a chord with no E) | SAY-1 | b §14 | open |
 | K39 | High | A diminished 7th from outside the key is read from its root alone: G°7 in C major is "v°7 · Mixolydian v: the dominant without its leading tone", and C♯°7 (vii°7 of ii, the commonest passing diminished) has "No standard role" | SAY-3, THEORY-2 | b §14 | open |
@@ -124,3 +122,5 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| K27 | High | A major 7th's "Relative minor" row states a wrong voice move ("the 7th becomes the new chord's 5th") | THEORY-4 | b §4 | fixed 2026-12-13 RR1.1 |
+| K28 | High | The three lines written for a major 7th are reused for 6, add9 and maj9 chords, where they are false | THEORY-5 | b §4 | fixed 2026-12-13 RR1.1 |

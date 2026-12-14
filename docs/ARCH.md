@@ -46,7 +46,7 @@ Three rules hold the structure together:
 |---|---|
 | `theory.ts` | Spelling by letter and interval; the one-step moves; the dominant 7th and its tritone substitute; keys that hold a triad; a chord's function |
 | `transitions.ts` | Moves out of and into a chord, named and ranked in the home key; numerals; the lines from the bundled key-story data |
-| `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first |
+| `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first; how the notes of two chords move, note by note |
 | `halfSteps.ts` | Moves that change one note by a half step |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice |
 | `notes.ts` | A note on its own: the chords built on it, what it is in the key |
