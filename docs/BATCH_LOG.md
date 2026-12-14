@@ -5,6 +5,26 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · RR2's six Medium tasks from the fresh read (batch, overnight, Claude Opus 5.5)
+
+**Done, one commit each, each with a test that fails on the old code:**
+
+| Task | Commit | What a user now sees |
+|---|---|---|
+| RR2.21 RA8, RA9, RA10, RA13, RA19 | 4d5f3ff | Lines written for a triad (Neapolitan, Picardy, borrowed ♭III/♭VI, the minor key's dominant, "home") no longer appear on that chord's 7th, sus or augmented form; the ♭VI rows use the chord's own notes; a smooth move explains its common tones only for a triad. |
+| RR2.22 RA11, RA18, RA23 | eacd7e1 | ♭VII7 → I in a major key is named the backdoor cadence; the key's home comes first, before a parallel-mode tonic; a minor key's IV gets "Dorian IV back to i". |
+| RR2.23 RA12, RA14, RA17, RA20 | 1c16fdf | After a respelling: the tritone substitute is numbered by its target (subV7/x, a letter above it); the voice lines and words follow the chord as spelled; a suspension's resolution comes first. |
+| RR2.24 RA15, RA16 | 285daf9 | A respelled leading-tone 7th says it is the key's own vii°7 (spelled from the leading tone) and leads home as that chord does; a dominant 7sus4 takes Mixolydian. |
+| RR2.25 RB2, RB3, RB4 | 94f34e1 | The circle of fifths in minor keys: its triangles carry the flat map's numerals, its notes the key's own spellings; no pure pitch (cents) on its rings, which close only in equal temperament. |
+| RR2.26 RB5, RB6 | 06faa81 | The map's Advanced hover reads like the note panel: the ratio folded into the octave (G♯ in E: 5/4, 386.3¢, −13.7¢ from its fret), one tooltip per note. "The key's chords that hold" a note is by spelling: A♭ in A minor is no tone of E (V); G♯ is. |
+
+**Decisions taken:** none needed beyond the derivations in the reports (each Medium was a plain error).
+
+**End of RR2:** `bin/test` 311 unit tests, golden 38832/38832, story 657/657. `bin/ui-check --full`: 27 passed, 6
+known, 0 failed in WebKit and in Chromium. Audit: 9 High, all for later milestones (G4–G7 in RR3, the two KB
+articles in RR4, U1–U3 in RR5). RR2: 26 of 26 tasks done. The fresh read's Lows (RA21, RA22, RA24, RA25, RB7–RB10)
+stay for after the review, as TASKS.md lists them.
+
 ## 2026-12-14 · The fresh read of RR2 (batch, overnight; review on Fable 5.2, fixes by Claude Opus 5.5)
 
 **The review.** Two independent passes on Fable 5.2, as you asked, each given only CLAUDE.md's rule and the code
