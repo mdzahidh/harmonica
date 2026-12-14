@@ -166,8 +166,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       : L.color === 'fn' ? FN_FILL[t.numeral ? functionOf(t.numeral) : ''] ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill, class: 'fill' }));
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
-    const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle' };
-    if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME }, '★'));
+    // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box
+    // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)
+    const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle', 'pointer-events': 'none' };
+    if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME, 'pointer-events': 'none' }, '★'));
     // (a root spelled with a double sharp or flat comes second, after the fret's plain name, as the notes' do)
     const cn = (t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats

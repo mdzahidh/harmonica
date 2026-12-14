@@ -182,7 +182,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | MAP-1 | A key and its relative minor share one map; only the stars and the numbers measured from home move. | G5, G8 | M | ✅ | `home: a key and its relative minor share one map` |
-| MAP-2 | Every chord and note drawn can be picked by clicking its name, on the map and on the circle of fifths. | G5, G9 | M | 🟡 | `ui-check: pick-chord`, `ui-check: circle` |
+| MAP-2 | Every chord and note drawn can be picked by clicking its name, on the map and on the circle of fifths. | G5, G9 | M | 🟡 | `ui-check: pick-chord`, `ui-check: circle`, `ui-check: circle-names` |
 | MAP-3 | Zoom, pan and Back work with the mouse, the trackpad and touch, and a drag never picks a chord. | G5, G9 | S | ✅ | manual: zoom, pan, then Back |
 | MAP-4 | Each mark on the map is a layer the user shows or hides, and the legend lists only what is shown. | G5, G6 | S | ✅ | manual: toggle each layer |
 

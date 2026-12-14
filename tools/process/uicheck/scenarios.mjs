@@ -254,6 +254,26 @@ export const SCENARIOS = [
         if (!(ms > 0 && ms <= max)) bad.push(`${ms}ms${cpu > 1 ? ` on a ${cpu}× slower processor` : ''} (budget ${max}ms)`); }
       check(!bad.length, 'the map is drawn after ' + bad.join(' and ')); } },
 
+  { name: 'circle-names', finding: 'M2', does: 'In every key, turn on the circle of fifths and click each chord name on it that is in view: the panel opens on that chord (in C, "G (V)" opens G, not Em).',
+    async run(t) { const bad = []; let seen = 0;
+      for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {
+        const pg = await t.open(`/#${r}${k}`); await pg.emulateMedia({ reducedMotion: 'reduce' }); await pg.click('button.toggle[data-circle]'); await pg.waitForTimeout(300);
+        // each name the pointer can reach at its middle (not under the legend or the neck), measured afresh before
+        // each click (a pick may pan the map), and clicked as a user would
+        const where = i => pg.$$eval('.mapwrap svg g.tri', (gs, i) => { const g = gs[i], tx = g?.querySelector('text[font-weight="700"]');
+          if (!tx || g.querySelector('polygon[fill-opacity="0.8"]')) return null;
+          const b = tx.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+          return b.width && document.elementFromPoint(x, y)?.closest('.mapwrap svg') ? { name: tx.textContent, x, y } : null; }, i);
+        const count = await pg.$$eval('.mapwrap svg g.tri', gs => gs.length);
+        for (let i = 0; i < count; i++) {
+          const n = await where(i); if (!n) continue;
+          await pg.mouse.click(n.x, n.y); await pg.waitForTimeout(30); seen++;
+          const want = n.name.replace(/ \(.*\)$/, '').split(' / '), got = await title(pg);
+          if (!want.includes(got)) bad.push(`key ${r}${k}: a click on "${n.name}" opens ${got || 'nothing'}`);
+          await pg.keyboard.press('Escape'); } }
+      check(seen > 24 * 10, `only ${seen} names in view`);
+      check(!bad.length, some([...new Set(bad)], 4)); } },
+
   { name: 'speed-response', does: 'Pick a key, type a chord, switch level, pick a move, turn the circle on, open an ⓘ and the knowledge base: each answers on screen within the budget, also on a processor four times slower.',
     async run(t) { const b = t.cfg.budgets, bad = [];
       for (const cpu of t.target === 'chromium' ? [1, b.slow_cpu] : [1]) { const pg = await t.open('/', { cpu }), max = cpu > 1 ? b.response_slow_ms : b.response_ms, slow = [];

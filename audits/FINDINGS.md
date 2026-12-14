@@ -22,7 +22,6 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| M2 | High | On the circle of fifths one major chord per key cannot be picked by its name: clicking "G (V)" in C selects Em | MAP-2 | b §5 | open |
 | G4 | High | The playability test rejects standard open chords: A7 is never x02020, and D°7 has no shape at the nut | VOIC-2 | b §7 | open |
 | G5 | High | The six-string G-form major 7th has a fingering no hand holds | VOIC-1 | b §7 | open |
 | G6 | High | A voicing whose lowest root is on the 4th string is always named "D shape" | NECK-2 | b §7 | open |
@@ -82,6 +81,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| M2 | High | On the circle of fifths one major chord per key cannot be picked by its name: clicking "G (V)" in C selects Em | MAP-2 | b §5 | fixed 2026-12-13 RR2.7 |
 | N3 | High | The note panel is titled by the lattice spelling, not by the name clicked: C♯ opens as D♭, G can open as F𝄪 | SPELL-1 | b §6 | fixed 2026-12-13 RR2.6 |
 | N4 | Medium | The note panel's heading degree and its description can disagree ("degree ♯2̂" above "♭3: the blue note") | THEORY-9 | b §6 | fixed 2026-12-13 RR2.6 |
 | N2 | Medium | Degrees in a minor key: natural-minor carets (3̂) in the heading, major-based numbers (♭3) in the facts | THEORY-9 | a; b §2 | fixed 2026-12-13 RR2.6 |

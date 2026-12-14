@@ -292,7 +292,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §6.
 
 ### RR2.7 · M2 · On the circle of fifths every name picks its own chord
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-13 RR2.7
 - **Test (ui-check, new):** in every key, a click on each chord name of the circle opens the panel of that
   chord. Today "G (V)" in C opens Em.
 - **Evidence:** b §5.
