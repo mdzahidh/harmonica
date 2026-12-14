@@ -366,3 +366,21 @@ describe('THEORY-3: no cadence closes on a diminished chord (the fresh read of R
     expect(readIn(read('Am'), ctx('A', 'm'), 'intermediate').leads.map(m => m.nums)).toContain('V7 → i');
   });
 });
+
+describe('SPELL-2: a minor key’s raised 7th names only its leading-tone chords (the fresh read of RR2, RA3)', () => {
+  const MINORS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  it('in every minor key subV7/VII, leading into VII, sits a letter above it (A♭7 → G in A minor), as players write it', () => {
+    for (const t of MINORS) {
+      const k = ctx(t, 'm'), VII = spellUp(t, 6, 10), want = plainName(spellUp(VII, 1, 1));
+      const sub = readIn(read(VII), k, 'intermediate').leads.find(m => m.nums?.startsWith('subV7/'));
+      expect(sub?.other.root, `subV7/VII in ${t} minor`).toBe(want);
+    }
+  });
+  it('F in A minor: its chromatic mediant a major 3rd down is D♭, up is A♭, never G♯', () => {
+    const r = readIn(read('F'), ctx('A', 'm'), 'advanced').chroma.map(m => m.other.name);
+    expect(r.some(n => n.startsWith('G♯'))).toBe(false);
+  });
+  it('the leading-tone chords keep the raised 7th’s letter: G♯°7 in A minor goes to Am', () => {
+    expect(readIn(read('G#°7'), ctx('A', 'm'), 'intermediate').goes.map(g => g.other.name)).toContain('Am');
+  });
+});

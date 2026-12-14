@@ -322,7 +322,9 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
  *  (the reader numbers A in D♭ as ♭VI, as it numbers B𝄫). */
 export function asPlayed(m: MoveData, key: ChordCtx['key']): MoveData {
   const r = m.other.root, scale = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, d) => spellUp(key.tonic, d, f));
-  if (key.kind) scale.push(spellUp(key.tonic, 6, 11));
+  // (a minor key's raised 7th is a root's letter only for the leading-tone chords, vii°, vii°7, viiø7: A♭7, the
+  // tritone substitute of V7/III in A minor, is not G♯7, nor F's mediant G♯: finding RA3)
+  if (key.kind && /^[°ø]/.test(m.other.name.slice(r.length))) scale.push(spellUp(key.tonic, 6, 11));
   const p = scale.find(n => pcOf(n) === pcOf(r)) ?? plainName(r);
   if (p === r) return m;
   const was = chordOf(m.other.name), oc = chordOf(p + m.other.name.slice(r.length));

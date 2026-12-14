@@ -68,7 +68,6 @@ caught it.
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
-| RA3 | High | The tritone substitute of VII is misspelled in 9 minor keys (G♯7 for A♭7 in A minor), and chromatic rows the same way (F's mediant shown as G♯) | SPELL-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA4 | High | The neck says "the A harmonic minor scale" for scales that are not it (B°7 in A minor drawn with A♭, G natural) and drops the Outside mark | THEORY-8 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA5 | High | The neck lists a "scale" with two names on one pitch (C°7 in C: C D E♭ F G♭ A B𝄫) | THEORY-8 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA6 | High | B°7 (with A♭) in A minor is called a predominant: "i → ii°7, Home to the predominant" | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
@@ -105,6 +104,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RA3 | High | The tritone substitute of VII is misspelled in 9 minor keys (G♯7 for A♭7 in A minor), and chromatic rows the same way (F's mediant shown as G♯) | SPELL-2 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.16 |
 | RA2 | High | "Authentic cadence" onto a diminished chord on the tonic (V7 → i°7), with the voice line showing the 7th rising | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.15 |
 | RA1 | High | A7 in a major key is called a German augmented 6th (A–F♯ is a major 6th; A7 is V7/ii); the real ♭VI7 line reads "its G is spelled G" in D♭, E♭, A♭ | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.14 |
 | RB1 | High | D♯ and G♯ minor: the leading tone is drawn "D (♭1)" / "G (♭1)" and the panel calls it off the scale; D♯ minor's Picardy 3rd is "G (♭4)" | THEORY-9, SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-14 RR2.13 |
