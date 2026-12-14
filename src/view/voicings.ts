@@ -6,6 +6,9 @@
 // fingers, where one finger can barre the lowest fret across the strings above it. Each position up the neck
 // keeps its fullest, easiest voicing.
 import { mod } from '../core/cd';
+import { standardness, taught } from './grips';
+import type { TypedChord } from './chordText';
+import { pcOf } from './theory';
 
 export const TUNING = [40, 45, 50, 55, 59, 64];       // E2 A2 D3 G3 B3 E4 (MIDI), low string first
 export interface Voicing {
@@ -59,6 +62,20 @@ export function voicings(tones: number[], bass: number, optional: number[] = [])
     walk(0, false, false);
   }
   return [...best.values()].sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+
+/** the chord's pitch classes, its bass, what a guitarist may leave out (the 5th of a four-note chord, the 9 of a 13th),
+ *  and its added notes */
+export function partsOf(c: TypedChord): { pcs: number[]; bass: number; optional: number[]; voice: Voice } {
+  const r = pcOf(c.root), pcs = [...new Set(c.notes.map(pcOf))], rel = pcs.map(p => mod(p - r, 12));
+  const optional = pcs.length >= 4 && rel.includes(7) ? [mod(r + 7, 12)] : [];
+  if (rel.includes(9) && rel.includes(10) && rel.includes(2) && pcs.length >= 6) optional.push(mod(r + 2, 12));
+  // the added notes (2, 4, 6, 9, 11, 13), which a good voicing keeps off the note above the bass
+  // the added notes (2, 4, 6, 9, 11, 13), the tensions among them (9, 11, 13) and the guide tones (3rd, 7th): what a
+  // good voicing keeps off the note above the bass, and above the 3rd and 7th
+  const by = (re: RegExp) => [...new Set(c.notes.filter((_, i) => re.test(c.formula[i])).map(pcOf))];
+  const voice = { upper: by(/^[♭♯]?(2|4|6|9|11|13)$/), tension: by(/^[♭♯]?(9|11|13)$/), guide: by(/^(♭?3|[♭𝄫]?7)$/) };
+  return { pcs, bass: c.bass ? pcOf(c.bass) : r, optional, voice };
 }
 
 // ---------------------------------------------------------------- the key's five boxes (CAGED)
@@ -117,7 +134,7 @@ export const inBox = (frets: (number | null)[], b: Box) =>
 
 /** the chord's shapes inside a box (the rules of voicings(), the hand still within four frets): the fullest,
  *  easiest one for each string the bass can sit on, low E first */
-export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, upper: number[] = []): Voicing[] {
+export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN): Voicing[] {
   const pcs = [...new Set(tones.map(t => mod(t, 12)))], need = pcs.filter(p => !optional.includes(p));
   const opts = TUNING.map(t => {
     const o: number[] = [];
@@ -137,23 +154,34 @@ export function boxVoicings(tones: number[], bass: number, optional: number[], b
     const v: Voicing = { frets: fr, midi: played.map(([s, f]) => TUNING[s] + f), pos: fretted.length ? Math.min(...fretted) : 0, ...fg };
     // of equals, the narrower hand: B in E major's open box is x24442, not x21402 (a four-fret stretch round an open B)
     const span = fretted.length ? Math.max(...fretted) - Math.min(...fretted) : 0;
-    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100 - misvoiced(v, upper) * 100;
+    const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100 - misvoiced(v, voice) * 100 + standardness(fr) * 40;
     const low = played[0][0], had = best.get(low);
     if (!had || score > had[0]) best.set(low, [score, v]);
   });
   return [...best.entries()].sort((x, y) => x[0] - y[0]).map(x => x[1][1]);
 }
 
-/** the chord's shapes in a box as the neck offers them: the fullest first (one note per string), then the fewest
- *  fingers */
-export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, upper: number[] = []) =>
-  boxVoicings(tones, bass, optional, b, upper)
-    .sort((a, z) => misvoiced(a, upper) - misvoiced(z, upper) || z.midi.length - a.midi.length || a.fingers - z.fingers);
+/** what a voicing must know of the chord's notes, as pitch classes: its added notes (2, 4, 6, 9, 11, 13), of those its
+ *  tensions (9, 11, 13 and their altered forms), and its guide tones (3rd and 7th) */
+export interface Voice { upper: number[]; tension: number[]; guide: number[] }
+const PLAIN: Voice = { upper: [], tension: [], guide: [] };
 
-/** how far a voicing breaks the rule of voicing: an added note (a 2, 4, 6, 9, 11 or 13; upper, as pitch classes) sits
- *  higher up, never right above the bass, where it muddies the chord (Esus4 022200, not 002200; Em6 022020, not
- *  042000; E7sus4 020200, not 000200) */
-export const misvoiced = (v: Voicing, upper: number[]) => (v.midi.length > 1 && upper.includes(mod(v.midi[1], 12)) ? 1 : 0);
+/** the chord's shapes in a box as the neck offers them: well voiced first, then a grip players are taught (an open
+ *  chord, then the E, A and D forms), then the fullest (one note per string), then the fewest fingers */
+export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN) =>
+  boxVoicings(tones, bass, optional, b, voice).sort((a, z) => misvoiced(a, voice) - misvoiced(z, voice)
+    || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers);
+
+/** how far a voicing breaks the rules of voicing (G8):
+ *  - an added note sits higher up, never right above the bass, where it muddies the chord (Esus4 022200, not 002200;
+ *    Em6 022020, not 042000; Cadd9 x32030, not x30010);
+ *  - a tension sits above the 3rd and the 7th, the chord's guide tones (C9 x3233x, its D over E and B♭; not
+ *    x30310; A13 with its F♯ over the G, not x04020) */
+export const misvoiced = (v: Voicing, voice: Voice) => {
+  const low = (pcs: number[]) => Math.min(...v.midi.filter(m => pcs.includes(mod(m, 12))));
+  const above = voice.tension.every(t => !v.midi.some(m => mod(m, 12) === t) || voice.guide.every(g => !(low([g]) < Infinity) || low([t]) > low([g])));
+  return (v.midi.length > 1 && voice.upper.includes(mod(v.midi[1], 12)) ? 1 : 0) + (above ? 0 : 1);
+};
 
 /** every block of adjacent strings from the options per string, its lowest note the bass */
 function blocks(opts: number[][], bass: number, consider: (fr: (number | null)[]) => void) {
@@ -212,6 +240,8 @@ function fingering(fr: (number | null)[]): { fingers: number; barre: number | nu
  *    past it on both sides of it (Cmaj7 875557: they take xx5557).
  *  Of the fingerings these allow, the one nearest one finger per fret wins, a barre not needed counting one more */
 export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
+  const t = taught(fr);
+  if (t) return t;
   const notes = fr.flatMap((f, s) => (f === null || f === 0 ? [] : [{ s, f }]));
   const out: (number | null)[] = fr.map(() => null);
   if (!notes.length) return out;
@@ -254,7 +284,10 @@ export function fingersFor(fr: (number | null)[]): (number | null)[] | null {
         // cannot reach round both ends (Cmaj7 875557, A♭maj7 431113; the dominant form 875556 reaches one fret, G5)
         if (barre && all.some(n => n.s < lo && n.f - minF >= 2) && all.some(n => n.s > hi && n.f - minF >= 2)) return;
         // ties go to the higher fingers, which keep the index free (Em 022000: 2 3; Fm 133111: 1 3 4 1 1 1)
-        const cost = all.reduce((c, n) => c + Math.abs(n.g - (n.f - base + 1)) - n.g / 1000, 0) + (barre && notes.length <= 4 ? 1 : 0);
+        // (a barre is one finger: its cost counted once, plus a little where the notes could take a finger each;
+        // so A6 x02222 is one finger across, Dm7 xx0211 2 1 1, but A x02220 stays 1 2 3)
+        const cost = (barre ? Math.abs(1 - (minF - base + 1)) + (notes.length <= 4 ? 1.5 : 0) : 0)
+          + all.filter(n => !barre || n.f !== minF).reduce((c, n) => c + Math.abs(n.g - (n.f - base + 1)) - n.g / 1000, 0);
         if (!best || cost < best[0]) best = [cost, all.map(n => n.s * 10 + n.g)];
         return;
       }

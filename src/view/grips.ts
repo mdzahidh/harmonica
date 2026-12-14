@@ -1,0 +1,55 @@
+// The grips guitar methods teach: the open chords, and the movable shapes (the E, A and D forms and their 7th, 6th,
+// sus and diminished kinds). A grip on this list is offered first in a box where it fits; any other playable shape
+// is still shown, with no claim that it is "the" shape (VOIC-2, RR3.5). Pure: no DOM.
+
+type Frets = (number | null)[];
+const x = null;
+
+/** the open grips, exactly as charts write them, with the fingers taught for them where those differ from the
+ *  rule of one finger per fret (Dsus4: the D chord held, the 4th finger added) */
+const OPEN: [string, string?][] = [
+  ['x32010'], ['x02220'], ['320003'], ['320033'], ['022100'], ['xx0232'], ['x02210'], ['022000'], ['xx0231'],
+  ['x32310'], ['320001'], ['x21202'], ['020100'], ['xx0212'], ['x02020'],
+  ['x32000'], ['xx3210'], ['320002'], ['x02120'], ['xx0222'], ['021100'],
+  ['x02010'], ['020000'], ['022030'], ['xx0211'], ['x20202'],
+  ['x02222'], ['022120'], ['xx0202'], ['320000'], ['x02212'], ['022020'],
+  ['xx0233', '---134'], ['xx0230'], ['x02230'], ['x02200'], ['022200'], ['020200'], ['xx0213'],
+  ['x32030'], ['xx0101'], ['032010'], ['332010'], ['x20003'], ['200232'],
+];
+/** the movable shapes, frets from the first string played (its root): E-form on the 6th string, A-form on the 5th,
+ *  D-form on the 4th, and the top-string forms of the E shape */
+const MOVABLE: Frets[] = [
+  // E form: major, minor, 7, m7, maj7, 6, m6, sus4, 7sus4; and its upper four strings (Bø7 7877xx)
+  [0, 2, 2, 1, 0, 0], [0, 2, 2, 0, 0, 0], [0, 2, 0, 1, 0, 0], [0, 2, 0, 0, 0, 0], [0, 2, 1, 1, 0, 0], [0, 2, 2, 1, 2, 0],
+  [0, 2, 2, 0, 2, 0], [0, 2, 2, 2, 0, 0], [0, 2, 0, 2, 0, 0], [0, 1, 0, 0, x, x],
+  // A form: major, minor, 7, m7, maj7, 6, m6, sus4, sus2, 7sus4, ø7, °7, 9 (x3233x, x32333)
+  [x, 0, 2, 2, 2, 0], [x, 0, 2, 2, 1, 0], [x, 0, 2, 0, 2, 0], [x, 0, 2, 0, 1, 0], [x, 0, 2, 1, 2, 0], [x, 0, 2, 2, 2, 2],
+  [x, 0, 2, 2, 1, 2], [x, 0, 2, 2, 3, 0], [x, 0, 2, 2, 0, 0], [x, 0, 2, 0, 3, 0], [x, 0, 1, 0, 1, x], [x, 0, 1, -1, 1, x],
+  [x, 0, -1, 0, 0, x], [x, 0, -1, 0, 0, 0],
+  // D form: major, minor, 7, m7, maj7, 6, m6, sus4, sus2, 7sus4, ø7, °7
+  [x, x, 0, 2, 3, 2], [x, x, 0, 2, 3, 1], [x, x, 0, 2, 1, 2], [x, x, 0, 2, 1, 1], [x, x, 0, 2, 2, 2], [x, x, 0, 2, 0, 2],
+  [x, x, 0, 2, 0, 1], [x, x, 0, 2, 3, 3], [x, x, 0, 2, 3, 0], [x, x, 0, 2, 1, 3], [x, x, 0, 1, 1, 1], [x, x, 0, 1, 0, 1],
+  // the E shape's top four strings: major (xx3211), minor (xx3111)
+  [x, x, 0, -1, -2, -2], [x, x, 0, -2, -2, -2],
+];
+const chartOf = (fr: Frets) => {
+  const xs = fr.map(f => (f === null ? 'x' : String(f)));
+  return xs.some(c => c.length > 1) ? xs.join('-') : xs.join('');
+};
+const OPEN_SET = new Map(OPEN.map(([c, g]) => [c, g]));
+
+/** how standard a grip is: 2 an open chord as charts write it (B7 x21202 at the nut, before the A-form barre
+ *  x24242), 1 a movable shape anywhere up the neck (fretted, its first string's fret above the nut), 0 neither */
+export function standardness(fr: Frets): 0 | 1 | 2 {
+  if (OPEN_SET.has(chartOf(fr))) return 2;
+  const first = fr.findIndex(f => f !== null);
+  if (first < 0) return 0;
+  const r = fr[first]!;
+  return MOVABLE.some(t => t.every((o, s) => (o === null ? fr[s] === null : fr[s] === r + o && r + o > 0))) ? 1 : 0;
+}
+export const isStandard = (fr: Frets) => standardness(fr) > 0;
+/** the fingers taught for an open grip, where the list gives them ('---134'), else null */
+export function taught(fr: Frets): (number | null)[] | null {
+  const g = OPEN_SET.get(chartOf(fr));
+  return g ? [...g].map(c => (c === '-' ? null : Number(c))) : null;
+}

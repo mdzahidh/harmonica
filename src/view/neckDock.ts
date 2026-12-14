@@ -7,6 +7,7 @@
 // table and its modes. The chord scale, avoid notes and upper triads are in the right panel (chordShapes.ts).
 import { saysLess } from './chordRead';
 import { mod } from '../core/cd';
+import { isStandard } from './grips';
 import { bluesChordScale, chordScale, triadsOver, type ChordScale } from './chordScale';
 import { parts } from './chordShapes';
 import type { TypedChord } from './chordText';
@@ -131,6 +132,9 @@ const starPath = (cx: number, cy: number, r: number) => Array.from({ length: 10 
   return `${i ? 'L' : 'M'}${(cx + k * Math.cos(a)).toFixed(2)} ${(cy + k * Math.sin(a)).toFixed(2)}`;
 }).join('') + 'Z';
 
+/** a chart as written ('x32010', 'x-10-12-12-12-10') back to frets */
+const chartFrets = (c: string) => (c.includes('-') ? c.split('-') : [...c]).map(x => (x === 'x' ? null : Number(x)));
+
 export function renderDock(el: HTMLElement, o: DockInput) {
   const { T, home, key, keyName, chord: c } = o;
   const beginner = o.level === 'beginner', advanced = o.level === 'advanced';
@@ -231,7 +235,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // ---- what the chord has in each box: its shapes, its triads. A box with nothing to show is dimmed, its name
   // saying why; a string set with no triad in the box is dimmed in the row over the neck
   const p = v === 'chord' ? parts(c!) : null;
-  const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.upper);
+  const fit = (b: typeof bx) => boxShapes(p!.pcs, p!.bass, p!.optional, b, p!.voice);
   const shapesIn = v === 'chord' && shapeOn ? all.map(b => fit(b)) : null;
   // the chord's triads (a chord of four notes or more offers the triads inside it, G7: G and B°); where the set
   // picked has none here, the first that has one is shown (the pick itself is kept for the next chord)
@@ -477,8 +481,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (v === 'chord') {
     const g = (label: string, ...bs: HTMLElement[]) => H('div', { class: 'seg small', role: 'group', 'aria-label': label }, ...bs);
     groups = [
-      g('Chord shape', pressed('Chord Shape', st.shape, 'The chord’s fullest shape in the box', either('shape')),
-        ...alts.map(([fr, on, go], i) => pressed(String(i + 1), on, `Shape ${i + 1} of ${alts.length} in this box: ${fr}`, go))),
+      // a grip players are taught is named as one; any other shape only as a shape that fits (RR3.5: say less)
+      g('Chord shape', pressed('Chord Shape', st.shape, 'A shape of the chord in the box: a standard grip first, where one fits', either('shape')),
+        ...alts.map(([fr, on, go], i) => pressed(String(i + 1), on, `Shape ${i + 1} of ${alts.length} in this box: ${fr}${isStandard(chartFrets(fr)) ? ', a standard grip' : ''}`, go))),
       g('Triads', pressed('Triads', st.triads, 'Its triads in close position, every inversion, linked (over the shape: blue rings)', either('triads')),
         ...[0, 1, 2, 3, -1].map(k => {
           const none = !!triT && (k < 0 ? !here.length : !hasSet[k]);

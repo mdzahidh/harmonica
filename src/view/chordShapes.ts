@@ -16,16 +16,7 @@ export type Shape = { name: string; root: number; shape: Pt[] };
 export interface ShapeEvents { chord(c: Shape | null): void }
 
 
-/** the chord's pitch classes, its bass, what a guitarist may leave out (the 5th of a four-note chord, the 9 of a 13th),
- *  and its added notes */
-export function parts(c: TypedChord) {
-  const r = pcOf(c.root), pcs = [...new Set(c.notes.map(pcOf))], rel = pcs.map(p => mod(p - r, 12));
-  const optional = pcs.length >= 4 && rel.includes(7) ? [mod(r + 7, 12)] : [];
-  if (rel.includes(9) && rel.includes(10) && rel.includes(2) && pcs.length >= 6) optional.push(mod(r + 2, 12));
-  // the added notes (2, 4, 6, 9, 11, 13), which a good voicing keeps off the note above the bass
-  const upper = [...new Set(c.notes.filter((_, i) => /^[♭♯]?(2|4|6|9|11|13)$/.test(c.formula[i])).map(pcOf))];
-  return { pcs, bass: c.bass ? pcOf(c.bass) : r, optional, upper };
-}
+export { partsOf as parts } from './voicings';
 
 // ---------------------------------------------------------------- a chord diagram
 /** a small window of the neck, drawn as the neck under the map is: strings across, high E on top, frets left to

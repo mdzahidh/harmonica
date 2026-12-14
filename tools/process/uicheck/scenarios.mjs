@@ -240,6 +240,18 @@ export const SCENARIOS = [
         const got = await neckShape(t, key, typed, 0); if (got !== want) bad.push(`${typed} in #${key}: ${got}, not ${want}`); }
       check(!bad.length, some(bad, 8)); } },
 
+  { name: 'neck-grips', finding: 'G8, G9, G10, G13', does: 'In the first box of a key, type chords whose taught grips the neck must lead with: B7 in E major is x21202, C9 in C x3233x, Bm7♭5 in C x2323x, Cadd9 in C x32030 (the 9 above the 3rd), E6 in A 022120, A6 in D x02222. Turn on Fingers for Dsus4 in D: 1 3 4, the D chord held and the little finger added.',
+    async run(t) { const bad = [];
+      for (const [key, typed, want] of [['4', 'B7', 'x21202'], ['0', 'C9', 'x3233x'], ['0', 'Bm7b5', 'x2323x'], ['0', 'Cadd9', 'x32030'], ['9', 'E6', '022120'], ['2', 'A6', 'x02222']]) {
+        const got = await neckShape(t, key, typed, 0); if (got !== want) bad.push(`${typed} in #${key}: ${got}, not ${want}`); }
+      const pg = await t.open('/#2'); await type(pg, 'Dsus4'); await pg.waitForTimeout(150);
+      await pg.locator('.dock-body g.boxlab:not(.all)').first().click(); await pg.waitForTimeout(120);
+      const fb = pg.locator('.dock-body button', { hasText: /^Fingers$/ });
+      if (await fb.count() && (await fb.first().getAttribute('aria-pressed')) !== 'true') { await fb.first().click(); await pg.waitForTimeout(120); }
+      const f = await pg.evaluate(() => [...document.querySelectorAll('.dock-body g.sc-note > title')].map(t => t.textContent.match(/\(string (\d), fret (\d+)\); finger (\d)/)).filter(Boolean).sort((a, b) => b[1] - a[1]).map(m => m[3]).join(''));
+      if (f !== '134') bad.push(`Dsus4 xx0233 fingered ${f || 'not shown'}, not 1 3 4`);
+      check(!bad.length, some(bad, 8)); } },
+
   { name: 'neck-held', finding: 'G5', does: 'In C major type Cmaj7 and pick the third box (frets 4–8): the neck draws the top-string form, xxx557, not the six-string barre 875557, whose notes two frets past the barre on both sides no hand reaches.',
     async run(t) { const got = await neckShape(t, '0', 'Cmaj7', 2); check(got === 'xxx557', `Cmaj7 in C's box at frets 4–8: ${got}`); } },
 

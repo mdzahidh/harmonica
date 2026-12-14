@@ -31,11 +31,7 @@ caught it.
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | open |
-| G8 | Medium | The voicing score puts tensions next to the bass (Cadd9 as x30010) | VOIC-2 | b §7 | open |
-| G9 | Medium | Shapes players do not use at the nut | VOIC-2 | b §7 | open |
-| G10 | Medium | The half-diminished chord's standard grip, x2323x, shows in 4 of 40 boxes | VOIC-2 | b §7 | open |
 | G11 | Medium | No grip may skip a string, so the common shell voicings (3x343x) are never offered | VOIC-2 | b §7 | open (decision 9 agreed 2026-12-13: TASKS.md) |
-| G13 | Medium | Fingerings players do not use | VOIC-3 | b §7 | open |
 | G15 | Medium | The scale of a borrowed ♭VII depends on its 7th: Mixolydian for B♭ and B♭7, Lydian for B♭maj7 | THEORY-8 | b §7 | open (decision 8 agreed 2026-12-13: TASKS.md) |
 | B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | open |
 | B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | open (decision 5 agreed 2026-12-13: TASKS.md) |
@@ -75,6 +71,10 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| G8 | Medium | The voicing score puts tensions next to the bass (Cadd9 as x30010) | VOIC-2 | b §7 | fixed 2026-12-14 RR3.5 |
+| G9 | Medium | Shapes players do not use at the nut | VOIC-2 | b §7 | fixed 2026-12-14 RR3.5 |
+| G10 | Medium | The half-diminished chord's standard grip, x2323x, shows in 4 of 40 boxes | VOIC-2 | b §7 | fixed 2026-12-14 RR3.5 |
+| G13 | Medium | Fingerings players do not use | VOIC-3 | b §7 | fixed 2026-12-14 RR3.5 |
 | G7 | High | In the Blues view the chord's scale is named from A minor ("A Mixolydian ♭13 is the A minor scale with the chord's C♯") | THEORY-8 | b §7 | fixed 2026-12-14 RR3.4 |
 | G14 | Medium | The major pentatonic is drawn in the minor key's boxes and breaks in two of five | NECK-1 | b §7 | fixed 2026-12-14 RR3.4 |
 | G6 | High | A voicing whose lowest root is on the 4th string is always named "D shape" | NECK-2 | b §7 | fixed 2026-12-14 RR3.3 |

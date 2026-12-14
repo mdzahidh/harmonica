@@ -70,7 +70,7 @@ const OPEN: [string, number[], number, number[], number[], string][] = [
 ];
 describe('G4: the standard open grips lead at the nut', () => {
   for (const [name, pcs, bass, opt, up, want] of OPEN) it(`${name} ${want}, in a box at the nut to fret 3 or 4`, () => {
-    for (const hi of [3, 4]) expect(fs_(boxShapes(pcs, bass, opt, { shape: '', lo: 0, hi }, up)[0])).toBe(want);
+    for (const hi of [3, 4]) expect(fs_(boxShapes(pcs, bass, opt, { shape: '', lo: 0, hi }, { upper: up, tension: [], guide: [] })[0])).toBe(want);
   });
   it('an open string rings between two fretted notes (A7 x02020: 2 and 3); never under a barre', () => {
     expect(fingers('x02020')).toBe('--2-3-');
@@ -129,4 +129,26 @@ describe('G6: a shape is named from where its roots lie', () => {
     ['C, G shape without the top', '8-7-5-5-5-x', 0, false, 'G'], ['Dm', 'xx0231', 2, true, 'D'], ['Em', '022000', 4, true, 'E'], ['Am', 'x02210', 9, true, 'A'],
   ];
   for (const [name, s, r, m, want] of cases) it(`${name} ${s}: the ${want} shape`, () => expect(shapeOfChart(s, r, m)).toBe(want));
+});
+
+// RR3.5 (G8, G9, G10, G13): the grips and fingerings players use, from chords as typed
+import { partsOf } from '../src/view/voicings';
+import { readChord } from '../src/view/chordText';
+const firstIn = (name: string, lo: number, hi: number) => {
+  const r = readChord(name); if (!r.ok) throw new Error(name);
+  const p = partsOf(r.chord), v = boxShapes(p.pcs, p.bass, p.optional, { shape: '', lo, hi }, p.voice)[0];
+  return v ? fs_(v) : 'none';
+};
+describe('G8, G9, G10, G13: the grips and fingerings players use', () => {
+  const GRIPS: [string, number, number, string][] = [
+    ['Cadd9', 0, 3, 'x32030'], ['Asus4', 0, 4, 'x02230'], ['Esus4', 0, 4, '022200'], ['C9', 0, 3, 'x3233x'], ['A13', 0, 4, 'x02022'],
+    ['B7', 0, 4, 'x21202'], ['E6', 0, 4, '022120'], ['A6', 0, 4, 'x02222'], ['Fmaj7', 0, 3, 'xx3210'],
+    ['Bm7b5', 1, 4, 'x2323x'], ['Bm7b5', 2, 5, 'x2323x'], ['Cm7b5', 2, 6, 'x3434x'], ['Bm7b5', 6, 10, '7877xx'],
+  ];
+  for (const [name, lo, hi, want] of GRIPS) it(`${name} in frets ${lo}–${hi}: ${want} first`, () => expect(firstIn(name, lo, hi)).toBe(want));
+  it('a tension sits above the 3rd and 7th and an added note is not next to the bass: no x30310 (C9), x04020 (A13), x30010 (Cadd9)', () => {
+    for (const [name, bad] of [['C9', 'x30310'], ['A13', 'x04020'], ['Cadd9', 'x30010']]) expect(firstIn(name, 0, 4)).not.toBe(bad);
+  });
+  const FINGERS: [string, string][] = [['xx0211', '---211'], ['x02222', '--1111'], ['xx0233', '---134'], ['7877xx', '1211--'], ['x21202', '-213-4']];
+  for (const [frets, want] of FINGERS) it(`${frets} is fingered ${want}`, () => expect(fingers(frets)).toBe(want));
 });

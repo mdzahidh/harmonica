@@ -442,7 +442,7 @@ A professional guitarist checks this first. Every shape is one a hand holds and 
 - **Evidence:** b §7.
 
 ### RR3.5 · G8, G9, G10, G13 · The grips and fingerings players use
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.5
 - **Outcome:** a tension sits above the 3rd and 7th, never next to the bass: Cadd9 is x32030, Asus4 x02230,
   Esus4 022200, C9 x3233x. At the nut the standard grip leads: B7 x21202, E6 022120, A6 x02222. The
   half-diminished chord's first choice is x2323x. Fingerings: Dm7 xx0211 as 2 1 1; A6 x02222 with one
