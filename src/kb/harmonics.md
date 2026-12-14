@@ -5,7 +5,7 @@ group: Terms
 see: cents, tuning, keyTriads, harmonic7, readingMap
 ---
 
-A string vibrates along its whole length and, at the same time, in halves, thirds, quarters and so on. So one plucked note sounds the frequencies f, 2f, 3f, 4f …, the **harmonics** (or overtones; harmonic 1 is the fundamental). The ear fuses them into one tone, and their mix is its timbre.
+A string vibrates along its whole length and, at the same time, in halves, thirds, quarters and so on. So one plucked note sounds the frequencies f, 2f, 3f, 4f …, the **harmonics**. Harmonic 1 is the fundamental; the harmonics above it are its overtones, so the first overtone is harmonic 2. The ear fuses them into one tone, and their mix is its timbre.
 
 Over a low C, folded down into one octave:
 

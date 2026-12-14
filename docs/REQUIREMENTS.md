@@ -155,8 +155,8 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | KB-1 | Every article has a title, a group and a one-line summary that stands alone (it is the ⓘ's tooltip), and every link in it resolves. | G4 | M | 🟡 | `kb: every article has a title, a one-line summary and a known group`, `kb: every [[link]] and "see" names an article`, `audit: kb`, `ui-check: kb-articles` |
-| KB-2 | Every statement in an article holds against standard theory and playing practice. | G1, G4 | M | 🟡 | manual: review audit, `kb: the guitar facts in the articles agree with the voicing code` |
-| KB-3 | Every number in an article that the app can compute (cents, ratios, frets, TD) is checked against the core. | G1, G8 | S | ⬜ | |
+| KB-2 | Every statement in an article holds against standard theory and playing practice. | G1, G4 | M | 🟡 | `kb: the guitar facts in the articles agree with the voicing code`, `kb: every number in an article that the app can compute agrees with it`, manual: review audit |
+| KB-3 | Every number in an article that the app can compute (cents, ratios, frets, TD) is checked against the core. | G1, G8 | S | ✅ | `kb: every number in an article that the app can compute agrees with it` |
 | KB-4 | The help cards lead a learner only to finished articles: no draft is on a level's path. | G4, G2 | S | 🟡 | `audit: kb` |
 | KB-5 | Every article can be reached from the app, and leads on to another. | G4 | C | 🟡 | manual: review audit |
 
@@ -214,7 +214,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | DEEP-1 | An article is written in layers: first what the idea means in music, then how it works, then the maths and physics beneath. A reader can stop after any layer and has been told nothing false. | G8, G4 | S | ⬜ | manual: review audit |
-| DEEP-2 | The maths and physics are right: every ratio, cent value, harmonic and comma, in the articles and in the app. | G1, G8 | M | 🟡 | `audit: story`, `story: one lattice, one spelling with the Tonnetz view`, `theory: an interval on the lattice: its name agrees with its ratio` |
+| DEEP-2 | The maths and physics are right: every ratio, cent value, harmonic and comma, in the articles and in the app. | G1, G8 | M | 🟡 | `audit: story`, `story: one lattice, one spelling with the Tonnetz view`, `theory: an interval on the lattice: its name agrees with its ratio`, `kb: every number in an article that the app can compute agrees with it` |
 | DEEP-3 | People and history are true: an idea is credited to who found it, a player is quoted only for what they played or said, and a legend is told as a legend. | G1, G8 | S | ⬜ | manual: review audit |
 | DEEP-4 | The plain statement comes first. A poetic line may follow it and never replaces it. | G8, G1 | C | ⬜ | manual: review audit |
 

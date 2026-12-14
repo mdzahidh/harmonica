@@ -151,7 +151,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §9.
 
 ### RR1.6 · KB7, KB-tritone, KB-td, KB-tdNumber, KB-readingMap, KB-circle, KB-harmonics, KB-fit · Numbers and the model in the articles
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR1.6
 - Every number is **computed from the app's own core** before it is written. Nothing is typed from memory.
 - `fit`: the rule the app applies is harmonics 1, 3, 5, 7 and 9 of the chord's root (its root, 5th, 3rd, ♭7
   and 9th). State that rule. Describe the three marks the screen has (✓, ~, X), and say that harmonic 3 is the

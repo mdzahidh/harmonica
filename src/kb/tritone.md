@@ -11,4 +11,4 @@ The **tritone** spans three whole steps, 600¢ on the frets: an augmented 4th (C
 
 **A shared pair.** Because it halves the octave, the same two notes are the 3rd and 7th of two dominant 7ths a tritone apart: G7 has B and F, D♭7 has F and C♭ (= B). So D♭7 can stand in for G7: the tritone substitution ([[sub]]).
 
-**Just ratios.** The 5-limit map gives two: 45/32 (590¢, B reached from F by two 5ths and a major 3rd) and 64/45 (610¢). The map draws the scale's tritone as a red band with Scale boundary on.
+**Just ratios.** In 5-limit tuning the usual two are 45/32 (590¢, B reached from F by two 5ths and a major 3rd) and its inversion 64/45 (610¢). The red band the map draws with Scale boundary on is a third size: it joins B to the F two minor 3rds above it (B–D–F, the diminished chord), 36/25 (631¢).

@@ -6,7 +6,7 @@ group: The map
 
 **Between two notes:** how simply they are related. Notes that sit low in one harmonic series sound close: C and G (a 5th), C and E (a major 3rd). A half step or a tritone is far, even though it is a short reach on the neck.
 
-**Between two chords:** pair the voices as for VL and price each moving note by its tonal distance instead of its frets. A low TD sounds like a gentle shift; a high TD sounds like stepping into another world.
+**Between two chords:** pair each note of the first chord with a note of the second and add up the tonal distances of the moves. TD takes the pairing that costs least, which need not be the pairing [[vl|VL]] takes (the fewest frets). A low TD sounds like a gentle shift; a high TD sounds like stepping into another world.
 
 ## The math
 
@@ -19,6 +19,6 @@ group: The map
 
 **Chords.** Each triad is a rigid triangle on the lattice. TD(X, Y) = the smallest Σᵢ t(xᵢ, yσ(i)) over the pairings σ (and over the copies of Y that differ by a comma, so the notes spell themselves).
 
-- C → G: every voice moves up a 5th, 3 × 1.58 = 4.75.
+- C → G: the cheapest pairing holds G and moves C up a whole step to D (9/8: log₂9 = 3.17) and E up a 5th to B (1.58): 3.17 + 1.58 = 4.75. Moving all three voices up a 5th costs the same; the app keeps the pairing that holds a note. VL’s pairing, C → B and E → D, would cost log₂15 + log₂9 = 3.91 + 3.17 = 7.08.
 
-On the guitar (12-TET) each move is priced at the expected t of the ratios its fret step could stand for (σ = 15¢). That is why G♯ and A♭, one fret, cost the same.
+On the guitar (12-TET) each move is priced at the expected t of the ratios its fret step could stand for (σ = 15¢). That is why G♯ and A♭, one fret, cost the same. This is TD₁₂: for C → G it is 4.77, against 4.75 pure.

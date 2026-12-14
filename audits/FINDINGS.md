@@ -32,11 +32,7 @@ caught it.
 | G5 | High | The six-string G-form major 7th has a fingering no hand holds | VOIC-1 | b §7 | open |
 | G6 | High | A voicing whose lowest root is on the 4th string is always named "D shape" | NECK-2 | b §7 | open |
 | G7 | High | In the Blues view the chord's scale is named from A minor ("A Mixolydian ♭13 is the A minor scale with the chord's C♯") | THEORY-8 | b §7 | open |
-| KB7 | High | `fit.md`: the rule for which notes are harmonics is stated wrongly, and does not match what the app applies | DEEP-2 | b §9 | open |
 | KB-harmonic7 | High | `harmonic7.md`: "Every grid G is sharp of 7/4, by 27¢ or more": true of two of them only | DEEP-2 | b §9 | open |
-| KB-tritone | High | `tritone.md`: "The 5-limit map gives two" tritones; the band the map draws is a third size, 36/25 | DEEP-2 | b §9 | open |
-| KB-td | High | `td.md`: "pair the voices as for VL". TD takes its own smallest pairing (C → G: 4.75, not 7.08) | DEEP-2 | b §9 | open |
-| KB-readingMap | High | `readingMap.md`: "C → A♭ is VL 2 but TD 4.7" is given as far for the ear; by the app's numbers it is near | KB-2 | b §9 | open |
 | KB-bluesScale | High | `bluesScale.md`, `pentatonic.md`: a root's 7th harmonic is said to be another root's pitch; they share a fret, not a pitch (471¢ and 498¢) | DEEP-2 | b §9 | open |
 | U1 | High | The map opens too small to read: chord names about 7px high and note names 4px at 1440×900 | LAYOUT-1 | b §12 | open |
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
@@ -82,15 +78,11 @@ caught it.
 | U7 | Medium | The knowledge-base drawer: several rough edges | UXC-3 | b §12 | open |
 | U8 | Medium | One concept, several names | UXC-1 | b §12 | open |
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
-| KB-circle | Medium | `circle.md`: twelve fifths "come back … less the Pythagorean comma" (they overshoot by it); "22¢" for 21.5¢ | DEEP-2 | b §9 | open |
-| KB-harmonics | Medium | `harmonics.md`: "harmonics (or overtones)". The first overtone is harmonic 2 | DEEP-2 | b §9 | open |
 | KB-readings | Medium | `readings.md`: "the shadow tonic", and a developer path in the text | KB-2, SAY-5 | b §9 | open |
 | KB-kingdoms | Medium | `kingdoms.md` (draft): a coined term as its subject | MODEL-5 | b §9 | open (decision 7 agreed 2026-12-13: TASKS.md) |
 | KB-summaries | Medium | Several article summaries, shown as ⓘ tooltips, do not stand alone ("The chords between") | KB-1 | b §9 | open |
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
-| KB-fit | Medium | `fit.md` does not match the screen: no blue "~", and no warning that badge 3 is the chord's 5th | KB-2 | b §9 | open |
 | KB-drafts | Medium | Five draft articles sit on the learner's path (four of the eleven Beginner links in the help cards) | KB-4 | b §9 | open |
-| KB-tdNumber | Medium | `td.md`: "3 × 1.58 = 4.75", while the screen shows 4.77 (the 12-TET value), which the article never gives | DEEP-2 | b §9 | open |
 | R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | R3 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | K36 | Low | Smaller items in the chord panel ("I6" for C6; F♯♯ and E♭♭ cannot be typed) | THEORY-1, DO-3 | b §4 | open |
@@ -109,6 +101,14 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| KB7 | High | `fit.md`: the rule for which notes are harmonics is stated wrongly, and does not match what the app applies | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
+| KB-tritone | High | `tritone.md`: "The 5-limit map gives two" tritones; the band the map draws is a third size, 36/25 | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
+| KB-td | High | `td.md`: "pair the voices as for VL". TD takes its own smallest pairing (C → G: 4.75, not 7.08) | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
+| KB-tdNumber | Medium | `td.md`: "3 × 1.58 = 4.75", while the screen shows 4.77 (the 12-TET value), which the article never gives | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
+| KB-readingMap | High | `readingMap.md`: "C → A♭ is VL 2 but TD 4.7" is given as far for the ear; by the app's numbers it is near | KB-2 | b §9 | fixed 2026-12-13 RR1.6 |
+| KB-circle | Medium | `circle.md`: twelve fifths "come back … less the Pythagorean comma" (they overshoot by it); "22¢" for 21.5¢ | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
+| KB-harmonics | Medium | `harmonics.md`: "harmonics (or overtones)". The first overtone is harmonic 2 | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
+| KB-fit | Medium | `fit.md` does not match the screen: no blue "~", and no warning that badge 3 is the chord's 5th | KB-2 | b §9 | fixed 2026-12-13 RR1.6 |
 | KB6 | High | `keyNeck.md`: "in G major's C box, Bm is the A-shape barre" | KB-2 | b §9 | fixed 2026-12-13 RR1.5 |
 | KB-bends | High | `bends.md`: "A full bend aims at the fret above". A full bend is two frets | KB-2 | b §9 | fixed 2026-12-13 RR1.5 |
 | KB-upperTriads | High | `upperTriads.md`: "Am over D gives Dm9". Am over a D bass has no F | KB-2 | b §9 | fixed 2026-12-13 RR1.5 |

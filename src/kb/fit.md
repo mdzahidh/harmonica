@@ -1,11 +1,15 @@
 ---
 title: Fit: which lead notes belong to the chord
-summary: A note fits when it is one of the chord root’s own harmonics.
+summary: A lead note fits a chord when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root.
 group: The blues
 ---
 
-The melody stays put while the bass moves, so each chord change re-scores every lead note. A green badge shows the note’s harmonic number in the current root’s series (1, 3, 5, 7, 9); an orange X means it rubs. Count the fits: 3 of 5 on I, 4 of 5 on IV (the smoothest), 2 of 5 on V (the most tense), then back. That count is the 12-bar’s tension and release.
+The melody stays put while the bass moves, so each chord change re-scores every lead note. Over each chord the lead notes carry one of three marks: a green ✓ fits (at Advanced the badge shows which harmonic of the chord’s root it is: 1, 3, 5, 7 or 9); a blue ~ is the blue note, the chord’s ♭3 against its 3; an orange X rubs. Count the fits: 3 of 5 on I, 4 of 5 on IV (the smoothest), 2 of 5 on V (the most tense), then back. That count is the 12-bar’s tension and release.
 
 ## The math
 
-A note at ratio p/q above the fundamental is in its harmonic series when q is a power of 2. Over D: A = 3/2, E = 9/8, C = 7/4, D = 1/1, so four fit; G = 4/3 does not. Here fit is judged by the fret (12-TET pitch class): the fret nearest a harmonic counts as that harmonic.
+The rule the app applies: a note fits when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root, which are the chord’s root, 5th, 3rd, ♭7 and 9th. Over D7: D = 1 (1/1), A = 3 (3/2), F♯ = 5 (5/4), C = 7 (7/4), E = 9 (9/8). The A minor pentatonic holds D, A, C and E of those, so four fit; G (4/3, the 11th) does not.
+
+**Watch the numbers:** badge 3 is the chord’s 5th, and badge 5 its 3rd. A harmonic counts multiples of the root’s frequency; a chord member counts steps up the scale.
+
+Fit is judged by the fret (12-TET pitch class): the ♭7 fret is 31¢ above 7/4, and still counts as harmonic 7. The rule stops at 9 on purpose: every fret lies near some higher harmonic (19/16 is 2.5¢ from the ♭3 fret), so a rule with no limit would let every note fit.

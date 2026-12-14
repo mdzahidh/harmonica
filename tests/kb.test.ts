@@ -92,3 +92,61 @@ describe('the guitar facts in the articles agree with the voicing code', () => {
     expect(art('avoidNote').body).toMatch(/Its avoid note is the 11/);
   });
 });
+
+import { chord, td, td12, vl } from '../src/core/cd';
+import { homeMap } from '../src/view/homeMap';
+import { pcOf, stepInterval } from '../src/view/theory';
+// RR1.6 (requirement KB-3): every number an article prints that the app can compute agrees with it, to the precision
+// printed. Nothing is typed from memory: the ratios by 1200·log₂(p/q), the TD and VL figures by the core.
+describe('every number in an article that the app can compute agrees with it', () => {
+  const close = (printed: string, value: number) => Math.abs(value - Number(printed)) <= 0.5 * 10 ** -((printed.split('.')[1] ?? '').length) + 1e-9;
+  const all = [...ARTICLES.values()].map(a => ({ id: a.id, text: `${a.summary}\n${a.body}` }));
+  it('a ratio written with its size in cents (7/6 = 267¢, 45/32 (590¢, 81/80, 21.5¢) is that size', () => {
+    let n = 0;
+    for (const { id, text } of all) for (const m of text.matchAll(/(\d+)\/(\d+)\s*(?:=\s*|\(|,\s*)(\d+(?:\.\d+)?)¢(?!\s*(?:under|over|above|below|sharp|flat))/g)) {
+      n++;
+      expect(close(m[3], 1200 * Math.log2(+m[1] / +m[2])), `${id}: ${m[0]}`).toBe(true);
+    }
+    expect(n).toBeGreaterThan(20);
+  });
+  it('a log₂ written out is that log', () => {
+    for (const { id, text } of all) for (const m of text.matchAll(/(?<!\+ )log₂(\d+) = (\d+\.\d+)(?! \+)/g))
+      expect(close(m[2], Math.log2(+m[1])), `${id}: ${m[0]}`).toBe(true);
+  });
+  const triad = (s: string) => chord(pcOf(s.replace(/m$/, '')), s.endsWith('m') ? 'm' : '');
+  it('a move quoted with its VL and TD has the core’s numbers (TD₁₂ the 12-TET value, TD the pure one)', () => {
+    let n = 0;
+    for (const { id, text } of all) for (const m of text.matchAll(/([A-G][♯♭]?m?) → ([A-G][♯♭]?m?) is VL (\d+)(?: but| and) TD(₁₂)? (\d+\.\d+)/g)) {
+      n++;
+      const X = triad(m[1]), Y = triad(m[2]);
+      expect(vl(X, Y).total, `${id}: ${m[0]}`).toBe(+m[3]);
+      expect(close(m[5], m[4] ? td12(X, Y).total : td(X, Y).total), `${id}: ${m[0]}`).toBe(true);
+    }
+    expect(n).toBeGreaterThanOrEqual(2);
+  });
+  it('the TD article’s worked example: C → G is 4.75 pure, 4.77 in 12-TET, and 7.08 on VL’s pairing', () => {
+    const body = ARTICLES.get('td')!.body, C = chord(0, ''), G = chord(7, '');
+    expect(body).toContain(`= ${td(C, G).total.toFixed(2)}.`);
+    expect(body).toContain(`it is ${td12(C, G).total.toFixed(2)}, against ${td(C, G).total.toFixed(2)} pure`);
+    expect(td(C, G).held).toBe(1);                                    // the pairing the app keeps holds G
+    expect(body).toContain(`= ${(Math.log2(15) + Math.log2(9)).toFixed(2)}.`);
+    expect(vl(C, G).moves.map(x => `${x.from}→${x.to}`).sort()).toEqual(['C→B', 'E→D']);
+    expect(body).not.toMatch(/pair the voices as for VL/);
+  });
+  it('the tritone band the map draws, and the Pythagorean comma', () => {
+    const ch = homeMap(0, '').tritone.chain, band = stepInterval(ch[0], ch[ch.length - 1]);
+    expect(ARTICLES.get('tritone')!.body).toContain(`${band.ratio.join('/')} (${band.cents.toFixed(0)}¢)`);
+    expect(ARTICLES.get('circle')!.body).toContain(`(3¹²/2¹⁹, ${(1200 * Math.log2(3 ** 12 / 2 ** 19)).toFixed(1)}¢)`);
+    expect(ARTICLES.get('circle')!.body).toMatch(/overshoot seven octaves/);
+  });
+  it('the wrong statements are gone (fit’s rule, the torus, the first overtone)', () => {
+    expect(ARTICLES.get('fit')!.body).not.toMatch(/when q is a power of 2/);
+    expect(ARTICLES.get('fit')!.body).toMatch(/harmonic 1, 3, 5, 7 or 9 of the chord’s root/);
+    expect(ARTICLES.get('fit')!.body).toMatch(/✓[\s\S]*~[\s\S]*X/);
+    expect(ARTICLES.get('readingMap')!.body).not.toMatch(/fretboard's own shape|far for the ear|frets your fingers move/);
+    expect(ARTICLES.get('harmonics')!.body).not.toMatch(/\(or overtones/);
+    expect(ARTICLES.get('harmonics')!.body).toMatch(/first overtone is harmonic 2/);
+    // the syntonic comma is 21.5¢ wherever it is given (1200·log₂(81/80) = 21.51), never 22¢
+    for (const { id, text } of all) expect(text, id).not.toMatch(/\b22¢/);
+  });
+});
