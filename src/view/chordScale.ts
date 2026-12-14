@@ -125,6 +125,13 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
     }
   }
   const dim7 = c.formula.includes('𝄫7') ? '; the diminished scale (whole–half) fits any °7 too' : '';
+  // a "scale" with two names on one fret (C°7 in C: C D E♭ F G♭ A B𝄫, A and B𝄫) is no scale: say less, the chord's
+  // notes alone, and the symmetric scale players use where there is one (finding RA5)
+  if (new Set(notes.map(n => pcOf(n.name))).size < notes.length) {
+    const sym = c.formula.includes('𝄫7') ? ' (the diminished scale, whole–half, fits any °7)' : c.formula.includes('♯5') && c.formula.includes('3') ? ' (the whole-tone scale fits an augmented chord)' : '';
+    const only = build(new Map(c.notes.map(n => [steps(root, n), n] as [number, string])));
+    return { name: only.map(n => pretty(n.name)).join(' '), how: `not a scale of ${keyName}: its notes alone${sym}`, notes: only, outside: changed.length > 0 };
+  }
   return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how: how + dim7, notes, outside: changed.length > 0 };
 }
 

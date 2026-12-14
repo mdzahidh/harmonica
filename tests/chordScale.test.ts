@@ -259,3 +259,22 @@ describe('THEORY-8: "harmonic minor" only for the harmonic minor scale (the fres
     expect(scaleOf('G#°7', K('A', 'm')).outside).toBe(false);
   });
 });
+
+describe('THEORY-8: no scale with two names on one fret (the fresh read of RR2, RA5)', () => {
+  const T: [string, '' | 'm'][] = [...['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'].map((t): [string, '' | 'm'] => [t, '']),
+    ...['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'].map((t): [string, '' | 'm'] => [t, 'm'])];
+  const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const SYMS = ['', 'm', '7', 'maj7', 'm7', '°', '°7', 'ø7', '6', 'add9', 'sus4', '+', '7♭9', '7♯9', 'mMaj7'];
+  it('in all 24 keys, every chord scale holds each fret once', () => {
+    const bad: string[] = [];
+    for (const [t, k] of T) for (const r of ROOTS) for (const sym of SYMS) {
+      const c = read(r + sym), sc = chordScale(c, K(t, k)), pcs = sc.notes.map(n => pcOf(n.name));
+      if (new Set(pcs).size < pcs.length) bad.push(`${c.name} in ${t}${k}: ${sc.name}`);
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+  it('C°7 in C: its notes alone, and the diminished scale named as what fits', () => {
+    const sc = scaleOf('C°7', K('C'));
+    expect([sc.name, sc.how]).toEqual(['C E♭ G♭ B𝄫', 'not a scale of C major: its notes alone (the diminished scale, whole–half, fits any °7)']);
+  });
+});
