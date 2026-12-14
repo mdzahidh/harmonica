@@ -57,8 +57,8 @@ machine. You own the code and its tests.
 | 6 | [docs/ARCH.md](docs/ARCH.md) | Where things live. |
 | 7 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), the requirement your task names | What "done" must satisfy, and the tests linked to it. |
 
-Do not read `reference/harmonic-grid-book.html` for theory. It is not an authority (CLAUDE.md, *What counts
-as correct*).
+The Harmonic Grid book was removed on 2026-12-14 (Zahid's decision): do not restore or consult it. The errata
+loop with Newton is paused: log nothing in `ERRATA.md`.
 
 ## Set up and run
 
@@ -73,6 +73,10 @@ bash bin/shot '/?chord=G7'                 # look at a screen: WebKit and Chromi
 
 Run the `bin/` scripts with `bash bin/<name>`. Setting up needs the network once (`npm install`, the
 browsers); the app itself never uses it.
+
+So that nothing stops to ask for permission (CLAUDE.md, *Running commands*): run commands bare from the repo
+root (no `cd … &&`); run `bin/ui-check`, `bin/shot` and `bin/audit` alone, never chained; never use `rm`:
+remove a temporary `tests/zz-*` file by name with `bash bin/tidy <file>`; never turn the sandbox off.
 
 ## Before you take a task
 

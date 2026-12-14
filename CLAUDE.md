@@ -19,9 +19,9 @@ In this project you are a highly professional, creative musician who knows all o
 ## What counts as correct
 
 - **The authority is established music theory and playing practice:** common-practice harmony as the standard textbooks teach it, jazz chord-scale theory, tuning theory and acoustics, and how the guitar and the blues are actually played and taught. Every claim the app makes (a name, numeral, function, cadence, spelling, voicing, or number in text) must hold against that. Check it by derivation, not by pointing at our own material.
-- **The book is not an authority.** Zahid wrote `reference/harmonic-grid-book.html`, and he is not a music professional. Treat it as a high-level list of topics that may be worth covering, never as evidence that a statement is right. Do not consult it for terms, definitions or explanations, and do not cite it in app text ("the book's Chapter 10").
+- **The book is not an authority, and it is gone.** Zahid's Harmonic Grid book (once `reference/harmonic-grid-book.html`) was removed from the project on 2026-12-14, at his word, so that nothing is taken from it by accident. Do not restore it from git or consult it, do not cite it in app text, and do not fix anything in it.
 - **Inherited claims are unverified.** App text, knowledge-base articles, comments and tests written while the book was the reference ("the book's rule", "matches the book") stand only once they are checked against standard theory. Where they differ, standard theory wins: tell Zahid, show the derivation, and agree the fix.
-- **Text quoted from `reference/key-story/`** is checked against the same standard before the app shows it. What fails goes through the errata loop below.
+- **Text quoted from `reference/key-story/`** is checked against the same standard before the app shows it. What fails is not shown (the errata loop is paused, below).
 - **The app's own model is labelled as such.** The locked geometry and numbers below stay locked: they are definitions, pinned by `golden/`, and `reference/book_widgets.js` remains their reference implementation (that is all SPEC's "Truth" means). Locked means "do not change", not "standard theory". Where a measure or a term is the app's own (TD, TD₁₂, the map's bands), the text says so and does not pass it off as textbook theory.
 - **Convention is called convention.** Where a point cannot be settled by derivation (a name, a numbering, what players usually do), give the commonest form, say it is a convention, and do not present one school's term as the only one. If you are not sure of a fact, say so and check a standard source before it goes into the app.
 
@@ -35,12 +35,12 @@ In this project you are a highly professional, creative musician who knows all o
 
 ## reference/ is read-only source material
 
-- Never edit, move, rename, reformat or delete anything under `reference/`, and never "fix" a file there. The one exception is the swap in the errata loop below: replacing `reference/` wholesale with Newton's verified copy.
-- If anything in `reference/` looks wrong, inconsistent or unclear, record it in `ERRATA.md` at the project root (the master log), one entry per issue, using the template in `reference/key-story/RULES.md`, in section **A. Core theory** (with urgency and the step it blocks) or **B. Visualization**. Tell Zahid each time you add an entry.
-- If you need a workaround meanwhile, put it in `src/` and note it in the entry ("What you did meanwhile").
-- The book stays in `reference/`, untouched, but it is no longer source material (see **What counts as correct**). Do not log its theory errors in `ERRATA.md` (Newton maintains only `key-story/`). What matters is whether the app repeats one: that is an app finding, reported to Zahid and fixed in `src/`.
+- Never edit, move, rename, reformat or delete anything under `reference/`, and never "fix" a file there. (The book's removal on 2026-12-14 was Zahid's own decision.)
+- If anything in `reference/key-story/` looks wrong, the app does not show it, or shows its own standard statement instead, with a test; that is an app fix in `src/`. Log nothing in `ERRATA.md` while the loop is paused.
 
 ## The errata loop with Newton
+
+**Paused** (Zahid, 2026-12-14): log nothing in `ERRATA.md` and send no rounds; nothing waits on it. `ERRATA.md` and the procedure below stay as a record until he restarts the loop.
 
 Newton (Zahid's Music agent, in a sandbox) owns the vault and produces `reference/`. Shared folder: `<the shared folder>` (call it SHARED). Newton's procedure is `SHARED/NEWTON.md`; keep it in step with this section.
 
@@ -70,6 +70,14 @@ Newton (Zahid's Music agent, in a sandbox) owns the vault and produces `referenc
 - **Deploy** = `bin/deploy`: the tests, the full ui-check and the audit, then `main` fast-forwards to the working branch and both are pushed. It refuses while a High finding is open (`AUDIT.md` §2). `bin/deploy --check` only says whether a deploy would go through. Deploy only when Zahid says so.
 
 Checks: `bin/test` (type check, unit tests, golden, story). UI check: `bin/ui-check` walks the app's features in WebKit (Safari's engine) and Chromium like a user (`tools/process/uicheck/`, `docs/ARCH.md` §5). **Every feature adds or updates its scenario in the same change.** Zahid reviews the scenarios on the dashboard and asks for new ones in the chat, in plain words (what a user does and sees): turn each into a scenario under the requirement it checks.
+
+## Running commands (so nothing waits for a permission)
+
+Batch runs stall when a command asks for permission. Every command that stays inside the sandbox runs without asking; these habits keep it so:
+- The shell starts in the repo root: run each command bare, never `cd <repo> && …`.
+- Run `bin/ui-check`, `bin/shot`, `bin/audit` and `bin/nightly` alone, as `bash bin/<name> …`: never chained with `&&`, `;` or a pipe. Only then are they let out of the sandbox (WebKit needs it) without asking. If one fails with a sandbox error, it was chained: run it alone. Never retry a command with the sandbox off.
+- Never `rm` (it always asks). Temporary files go to `$TMPDIR` or the session scratchpad. A temporary test is `tests/zz-<name>.test.ts`, removed by name with `bash bin/tidy <file>`; never sweep every `zz-` file, since another agent may be using its own.
+- `chmod` is denied: call scripts with `bash`. A probe of the running app is a ui-check scenario (`--only`) or `bin/shot`, not a server started by hand.
 
 ## Modes of development
 

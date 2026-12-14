@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Remove temporary files an agent made: bash bin/tidy tests/zz-probe.test.ts zz-terms.mjs
+# Use it instead of rm, which asks for permission every time. It takes file names only (never a sweep: another
+# agent may be using its own zz- file), and removes a file only if it is a temporary one: tests/zz-* or ./zz-*.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+[ $# -gt 0 ] || { echo "bin/tidy: name the files to remove (tests/zz-… or zz-…)" >&2; exit 2; }
+for f in "$@"; do
+  f="${f#./}"
+  case "$f" in
+    *..*|*/*/*) echo "bin/tidy: left alone: $f" >&2; continue ;;
+    tests/zz-*|zz-*) ;;
+    *) echo "bin/tidy: not a temporary file, left alone: $f" >&2; continue ;;
+  esac
+  [ -e "$f" ] || continue
+  rm -rf -- "$f" && echo "removed $f"
+done
