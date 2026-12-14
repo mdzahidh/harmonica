@@ -116,7 +116,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | NECK-1 | The neck shows the key's five boxes (CAGED), each an unbroken run of the scale, in every key. | G3 | M | 🟡 | `scale: the key’s five boxes (CAGED), up the neck`, `scale: every box holds an unbroken run of the scale, in every key`, `ui-check: neck-boxes` |
-| NECK-2 | Each box names the shape of the chord drawn in it, as guitarists name it. | G3, G1 | M | 🟡 | `voic: the shape a chord takes in a box` |
+| NECK-2 | Each box names the shape of the chord drawn in it, as guitarists name it. | G3, G1 | M | 🟡 | `voic: the shape a chord takes in a box`, `voic: G6: a shape is named from where its roots lie`, `ui-check: neck-box-names` |
 | NECK-3 | Degrees on the neck count from the root as guitarists count them (1 ♭3 4 5 ♭7), with home in one red everywhere. | G3, G9 | M | ✅ | manual: the neck's labels in a major and a minor key |
 
 ### VOIC — Voicings a hand can play

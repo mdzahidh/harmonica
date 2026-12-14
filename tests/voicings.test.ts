@@ -113,3 +113,20 @@ describe('G5: no fingering a hand cannot hold', () => {
     expect(bad).toEqual([]);
   });
 });
+
+// RR3.3 (G6): a shape is named from where its roots lie (CAGED: E 6 4 1, D 4 2, C 5 2, A 5 3, G 6 3 1)
+import { shapeOf } from '../src/view/voicings';
+const shapeOfChart = (s: string, root: number, minor = false) => {
+  const fr = chart(s), midi = fr.flatMap((f, i) => (f === null ? [] : [[40, 45, 50, 55, 59, 64][i] + f]));
+  return shapeOf({ frets: fr, midi, pos: 0, fingers: 0, barre: null }, root, minor);
+};
+describe('G6: a shape is named from where its roots lie', () => {
+  const cases: [string, string, number, boolean, string][] = [
+    ['F, the top of the E shape', 'xx3211', 5, false, 'E'], ['G, the top of the E shape', 'xx5433', 7, false, 'E'], ['Am, the top of the E shape', 'xx7555', 9, true, 'E'],
+    ['D', 'xx0232', 2, false, 'D'], ['G in its D shape', 'xx5787', 7, false, 'D'], ['F, E-shape barre', '133211', 5, false, 'E'], ['Bm, A-shape barre', 'x24432', 11, true, 'A'],
+    ['G', '320003', 7, false, 'G'], ['C', 'x32010', 0, false, 'C'], ['G in its C shape', 'x-10-9-7-8-7', 7, false, 'C'], ['G in its A shape', 'x-10-12-12-12-10', 7, false, 'A'],
+    ['C/E', '032010', 0, false, 'C'], ['C/G', '332010', 0, false, 'C'], ['G/B', 'x20003', 7, false, 'G'], ['Bm in its E shape', '799777', 11, true, 'E'],
+    ['C, G shape without the top', '8-7-5-5-5-x', 0, false, 'G'], ['Dm', 'xx0231', 2, true, 'D'], ['Em', '022000', 4, true, 'E'], ['Am', 'x02210', 9, true, 'A'],
+  ];
+  for (const [name, s, r, m, want] of cases) it(`${name} ${s}: the ${want} shape`, () => expect(shapeOfChart(s, r, m)).toBe(want));
+});

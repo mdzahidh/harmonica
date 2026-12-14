@@ -237,6 +237,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const here = triAll.filter(tr => allOn || inBox(tr.frets, bx));
   const hasSet = SETS.map((_, k) => here.some(tr => tr.set === k));
   const setNow = st.set < 0 ? (here.length ? -1 : null) : hasSet[st.set] ? st.set : (k => k >= 0 ? k : null)(hasSet.indexOf(true));
+  // the shape picked belongs to this chord in this box: a new chord or box starts from its first
+  if (v === 'chord' && shapeOn) { const sel = `${c!.name}|${bx.lo}`; if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; } }
+  const minorChord = v === 'chord' && c!.formula.includes('♭3') && !c!.formula.includes('3');
+  const shownIn = (i: number) => { const q = shapesIn?.[i]; return q?.length ? q[allOn || all[i] !== bx ? 0 : Math.min(shapePick, q.length - 1)] : null; };
   const why = v === 'chord' ? all.map((b, i) => {
     const shapeOn = !!shapesIn, triOn = triadsOn && !!triT;
     const noShape = shapeOn && !shapesIn![i].length, noTri = triOn && !triAll.some(tr => inBox(tr.frets, b));
@@ -250,8 +254,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
       // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the E-shape barre 799777)
-      chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => (shapesIn?.[i]?.length && shapeOf(shapesIn[i][Math.min(shapePick, shapesIn[i].length - 1)], onePc))
-        || chordShapeIn(b, onePc, c!.formula.includes('♭3') && !c!.formula.includes('3'))) } : undefined,
+      // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
+      // with all boxes on, never a pick left from another chord or box, G12)
+      chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => (shapesIn?.[i]?.length && shapeOf(shownIn(i)!, onePc, minorChord))
+        || chordShapeIn(b, onePc, minorChord)) } : undefined,
       none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
   const bold = new Map<string, number>();       // "string,fret" → pitch class
@@ -274,10 +280,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
   if (v === 'chord' && shapeOn) {
     // the fullest shape in the box (one note per string), the fewest fingers first; in all boxes, each box's own
-    const sel = `${c!.name}|${bx.lo}`;
-    if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; }
-    const inThis = shapesIn![all.indexOf(bx)], pickV = inThis[Math.min(shapePick, inThis.length - 1)] ?? null;
-    const shown: Voicing[] = allOn ? shapesIn!.map(q => q[0]).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
+    const inThis = shapesIn![all.indexOf(bx)], pickV = shownIn(all.indexOf(bx));
+    const shown: Voicing[] = allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
     for (const w of shown) {
       w.frets.forEach((f, s) => { if (f !== null) bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); });
       // the hand on it: a barre where the index lies across strings (F 133211, and xx3211's two top strings)

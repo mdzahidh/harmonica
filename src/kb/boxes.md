@@ -19,7 +19,7 @@ This is one common numbering, and the usual one for the minor pentatonic's five 
 
 **Minor keys** name and number the boxes by their minor chord's shapes, which makes the numbers equal the minor pentatonic box numbers. In A minor, box 1 is the Am E shape at frets 4–8.
 
-**A chord in a box** takes its own shape there, which is the box's name only for the tonic chord. With a chord on the neck, each box is named by the chord's shape: in C major, G sits in the G box (frets 4–8) as its D shape, and in the E box (7–10) as its C shape.
+**A chord in a box** takes its own shape there, which is the box's name only for the tonic chord. With a chord on the neck, each box is named by the chord's shape: in C major, G sits in the G box (frets 4–8) as its D shape, and in the E box (7–10) as its C shape. The shape is read from where the chord's roots lie, as the CAGED system places them: E on the 6th, 4th and 1st strings; D on the 4th and 2nd; C on the 5th and 2nd; A on the 5th and 3rd; G on the 6th, 3rd and 1st. A partial grip keeps the name of the full shape it comes from: xx3211 for F is the top of the E shape.
 
 **Written with the word:** a shape is always "the E shape", never a bare E, so it is not read as the note E or the E chord.
 

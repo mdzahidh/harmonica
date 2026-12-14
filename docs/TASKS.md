@@ -422,7 +422,7 @@ A professional guitarist checks this first. Every shape is one a hand holds and 
 - **Evidence:** b §7.
 
 ### RR3.3 · G6, G12 · A shape is named from where its roots lie
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR3.3
 - **The rule (CAGED):** the roots of each shape lie on fixed strings. E: 6, 4, 1. D: 4, 2. C: 5, 2. A: 5, 3.
   G: 6, 3, 1. A partial grip takes the name of the full shape it is part of.
 - **Outcome:** xx3211 (F), xx5433 (G) and xx7555 (Am) are the E shape; xx0232 is the D shape. A box label

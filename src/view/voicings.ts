@@ -90,16 +90,26 @@ export function chordShapeIn(b: Box, root: number, minor: boolean): string {
   const own = boxes(root, minor);
   return own.reduce((p, q) => (gap(mid(q) - mid(b)) < gap(mid(p) - mid(b)) ? q : p)).shape;
 }
-/** the CAGED shape a voicing is, read from where its lowest root lies and which way the hand reaches from it: root
- *  on the 6th string, the rest at or above its fret, E (022100, F♯m 244222); at or below, G (320003); on the 5th,
- *  A (x02220, Bm x24432) or C (x32010); on the 4th, D (xx0232). Null when no root is on the three low strings */
-export function shapeOf(v: Voicing, root: number): string | null {
-  const s = v.frets.findIndex((f, i) => f !== null && i < 3 && mod(TUNING[i] + f, 12) === mod(root, 12));
-  if (s < 0) return null;
-  if (s === 2) return 'D';
-  const r = v.frets[s]!, rest = v.frets.filter((f, i): f is number => f !== null && i > s);
-  const up = rest.filter(f => f > r).length, down = rest.filter(f => f < r).length;
-  return s === 0 ? (down > up ? 'G' : 'E') : (down > up ? 'C' : 'A');
+/** where each CAGED shape has its roots: string (0 the low E … 5 the high E) → frets from the root on its lowest
+ *  string. E: 6, 4, 1 (022100); D: 4, 2 (xx0232); C: 5, 2 (x32010); A: 5, 3 (x02220); G: 6, 3, 1 (320003). Minor
+ *  shapes keep their roots where the major ones have them (Em 022000, Am x02210, Dm xx0231) */
+const ROOTS: Record<string, Record<number, number>> = {
+  E: { 0: 0, 2: 2, 5: 0 }, D: { 2: 0, 4: 3 }, C: { 1: 0, 4: -2 }, A: { 1: 0, 3: 2 }, G: { 0: 0, 3: -3, 5: 0 },
+};
+/** the CAGED shape a voicing is, read from where its roots lie: every root on a string where that shape has one, at
+ *  its fret (xx3211, F, is the top of the E shape: roots on the 4th and 1st strings; xx0232 the D shape: 4th and
+ *  2nd). A partial grip takes the name of the full shape it is part of. Where its roots fit two shapes (a root on
+ *  the 4th string alone: E or D), or none (no root, or the bass of a slash chord alone), the one whose window, among
+ *  the chord's own five, holds most of its notes. Null when no root is played */
+export function shapeOf(v: Voicing, root: number, minor = false): string | null {
+  const rs = v.frets.flatMap((f, s) => (f !== null && mod(TUNING[s] + f, 12) === mod(root, 12) ? [[s, f]] : []));
+  if (!rs.length) return null;
+  const fits = Object.keys(ROOTS).filter(n => rs.every(([s]) => s in ROOTS[n]) &&
+    new Set(rs.map(([s, f]) => mod(f - ROOTS[n][s], 12))).size === 1);
+  if (fits.length === 1) return fits[0];
+  const own = boxes(root, minor), within = (f: number, b: Box) => (f === 0 ? b.lo === 0 : [0, 12, -12].some(d => f + d >= b.lo && f + d <= b.hi));
+  const score = (n: string) => { const b = own.find(x => x.shape === n); return b ? v.frets.filter(f => f !== null && within(f, b)).length : -1; };
+  return (fits.length ? fits : Object.keys(ROOTS)).reduce((p, q) => (score(q) > score(p) ? q : p));
 }
 /** a shape lies in the box: its fretted notes inside it, open strings only in a box at the nut */
 export const inBox = (frets: (number | null)[], b: Box) =>

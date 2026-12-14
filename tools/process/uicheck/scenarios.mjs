@@ -243,6 +243,33 @@ export const SCENARIOS = [
   { name: 'neck-held', finding: 'G5', does: 'In C major type Cmaj7 and pick the third box (frets 4–8): the neck draws the top-string form, xxx557, not the six-string barre 875557, whose notes two frets past the barre on both sides no hand reaches.',
     async run(t) { const got = await neckShape(t, '0', 'Cmaj7', 2); check(got === 'xxx557', `Cmaj7 in C's box at frets 4–8: ${got}`); } },
 
+  { name: 'neck-box-names', finding: 'G6, G12', does: 'In C major type G and walk its five boxes: each box\'s label names the CAGED shape drawn in it, read from the strings its roots lie on (E 6 4 1, D 4 2, C 5 2, A 5 3, G 6 3 1). Pick a box\'s second shape: the label follows it. Then type F: on its first draw, and with All boxes on, every label names the shape drawn in that box, not a shape picked before.',
+    async run(t) { const bad = [], pg = await t.open('/#0');
+      const ROOTS = { E: { 0: 0, 2: 2, 5: 0 }, D: { 2: 0, 4: 3 }, C: { 1: 0, 4: -2 }, A: { 1: 0, 3: 2 }, G: { 0: 0, 3: -3, 5: 0 } }, TUN = [40, 45, 50, 55, 59, 64];
+      const nameOf = (fr, root) => { const rs = fr.flatMap((f, s) => (f !== null && (TUN[s] + f) % 12 === root ? [[s, f]] : []));
+        const fits = Object.keys(ROOTS).filter(n => rs.length && rs.every(([s]) => s in ROOTS[n]) && new Set(rs.map(([s, f]) => ((f - ROOTS[n][s]) % 12 + 12) % 12)).size === 1);
+        return fits.length === 1 ? fits[0] : '?'; };
+      const drawn = () => pg.evaluate(() => { const fr = [null, null, null, null, null, null];
+        for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
+        return fr; });
+      const label = async () => ((await pg.textContent('.dock-body g.boxlab.on:not(.all) .l')) ?? '').trim();
+      const boxesN = async () => pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length);
+      const pick = async i => { await pg.locator('.dock-body g.boxlab:not(.all)').nth(i).click(); await pg.waitForTimeout(120); };
+      const agree = async (what, root) => { const fr = await drawn(), n = nameOf(fr, root), l = await label();
+        if (n !== '?' && n !== l) bad.push(`${what}: labelled ${l}, drawn ${fr.map(f => f ?? 'x').join('')} (${n})`); };
+      await type(pg, 'G'); await pg.waitForTimeout(150);
+      let second = -1;
+      for (let i = 0; i < await boxesN(); i++) { await pick(i); await agree(`G, box ${i + 1}`, 7); if (second < 0 && await pg.$('button[title^="Shape 2 of"]')) second = i; }
+      if (second < 0) bad.push('no box of G offers a second shape');
+      else { await pick(second); await pg.click('button[title^="Shape 2 of"]'); await pg.waitForTimeout(120); await agree(`G, box ${second + 1}, its second shape`, 7);
+        await type(pg, 'F'); await pg.waitForTimeout(150); await agree('F, its first draw after G’s second shape', 5); }
+      const alone = [];
+      for (let i = 0; i < await boxesN(); i++) { await pick(i); alone.push(await label()); }
+      await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
+      const all = await pg.$$eval('.dock-body g.boxlab:not(.all) .l', e => e.map(x => x.textContent.trim()));
+      if (all.join('') !== alone.join('')) bad.push(`F, all boxes: labelled ${all.join(' ')}, each box alone ${alone.join(' ')}`);
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
       await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');
