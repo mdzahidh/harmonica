@@ -581,7 +581,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** b §4; a (R2, R3).
 
 ### RR4.5 · RRB1 · The harmonic numbers in the bends article
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR4.5
 - **Outcome:** "The other chord tones sit close to their frets (the 3rd, harmonic 5, 14¢ under; the 5th,
   harmonic 3, 2¢ over)". Derivation: harmonic 3 = 3/2 = 701.96¢, 2¢ over 700; harmonic 5 = 5/4 = 386.31¢,
   13.7¢ under 400.

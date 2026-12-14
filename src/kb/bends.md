@@ -13,6 +13,6 @@ Only two stops between frets matter in practice:
 - the blue third, a quarter tone above the ♭3, between minor and major
 - the 7th harmonic (7/4), 31¢ under the ♭7 fret: reached by a bend from the 6 toward the ♭7, a little short of a half step. Players mostly bend to about the fret. Singers, slides and bends can reach the lower pitch.
 
-The other harmonics sit close to their frets (the 3rd 14¢ under, the 5th 2¢ over), too close for anyone to bend for.
+The other chord tones sit close to their frets (the 3rd, harmonic 5, 14¢ under; the 5th, harmonic 3, 2¢ over), too close for anyone to bend for.
 
 The list is ranked by how common or important each move is over the chord, by the consensus of blues guitar lessons; nobody has counted. Each move is named by its notes in this key and by its intervals from the blues’ root, the same in every key; over the IV and V also from the chord’s root, where a move often makes more sense (F → F♯ is ♭6 → 6 in A but ♭3 → 3 of D7, the IV’s own blue third). A slide runs along the string through each fret; a bend arcs. Blue start: a blues-scale note; hollow: from outside it. Green target: it fits the chord; orange: it rubs.

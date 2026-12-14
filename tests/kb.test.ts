@@ -160,6 +160,21 @@ describe('every number in an article that the app can compute agrees with it', (
       expect(a.body, a.id).not.toMatch(/area runs from about \d+¢ to \d+¢/);   // a blue note has no ratio for an edge
     }
   });
+  it('RR4.5 (RRB1): a harmonic given with its distance from the fret is on that side, by that much, in every article', () => {
+    // "harmonic 5, 14¢ under": 1200·log₂5 = 386.3¢ above an octave of the root, 13.7¢ under the 400¢ fret
+    const re = /harmonic (\d+),? (\d+)¢ (under|over|above|below)/g;
+    let seen = 0;
+    for (const a of ARTICLES.values()) for (const m of a.body.matchAll(re)) {
+      const cents = (1200 * Math.log2(Number(m[1]))) % 1200, off = cents - 100 * Math.round(cents / 100);
+      expect(Math.round(Math.abs(off)), `${a.id}: ${m[0]}`).toBe(Number(m[2]));
+      expect(off > 0 ? ['over', 'above'] : ['under', 'below'], `${a.id}: ${m[0]}`).toContain(m[3]);
+      seen++;
+    }
+    expect(seen).toBeGreaterThanOrEqual(2);
+    // the chord's 3rd is harmonic 5 and its 5th harmonic 3: a sentence about "harmonics" never says "the 3rd 14¢"
+    for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/harmonics[^.]*\((the )?3rd \d+¢/);
+    expect(ARTICLES.get('bends')!.body).toContain('the 3rd, harmonic 5, 14¢ under; the 5th, harmonic 3, 2¢ over');
+  });
   it('the tritone band the map draws, and the Pythagorean comma', () => {
     const ch = homeMap(0, '').tritone.chain, band = stepInterval(ch[0], ch[ch.length - 1]);
     expect(ARTICLES.get('tritone')!.body).toContain(`${band.ratio.join('/')} (${band.cents.toFixed(0)}¢)`);

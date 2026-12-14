@@ -56,7 +56,6 @@ caught it.
 | RNA9 | Low | x32333 and other ring-finger barres are listed but never offered (only the index barres) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA10 | Low | Gaps in the taught list let odd shapes lead (Fadd9 1030xx before xx3213) | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA11 | Low | Small fingering departures from charts (xxx557 1 2 3, the D-form 6 1 3 2 4, x2323x 1 2 1 3, Esus4 1 2 3, Dsus2 2 3) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
-| RRB1 | High | bends.md: "The other harmonics … (the 3rd 14¢ under, the 5th 2¢ over)" crosses the harmonic numbers: harmonic 3 is 2¢ over its fret, harmonic 5 is 14¢ under | DEEP-2, KB-2 | fresh read of RR4 (audits/review-rr4-b.md) | open |
 | RRA1 | Medium | Every "TD" number on screen is TD₁₂ while the definition printed beside it is pure TD (C → E: 4.74 shown, 6.97 by the sentence); they differ by more than 0.5 for 10 of 23 triads | MODEL-5 | fresh read of RR4 (audits/review-rr4-a.md) | open |
 | RRA2 | Medium | With a chord on the neck, a box label carries the chord shape’s number, which is another box’s number ("G (5) shape" on box 3) | UXC-1, NECK-1 | fresh read of RR4 (audits/review-rr4-a.md) | open |
 | RRA3 | Medium | In a minor key, "Three roots (I, IV, V)" lists the relative major’s F, C, G with C as "home" (all 12 minor keys) | THEORY-1 | fresh read of RR4 (audits/review-rr4-a.md) | open |
@@ -85,6 +84,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RRB1 | High | bends.md: "The other harmonics … (the 3rd 14¢ under, the 5th 2¢ over)" crosses the harmonic numbers: harmonic 3 is 2¢ over its fret, harmonic 5 is 14¢ under | DEEP-2, KB-2 | fresh read of RR4 (audits/review-rr4-b.md) | fixed 2026-12-14 RR4.5 |
 | RRB6 | Medium | *Blues basics* is offered at Beginner and is the harmonic account throughout | LVL-3 | fresh read of RR4 (audits/review-rr4-b.md) | declined 2026-12-14: Zahid’s decision 18 (feedback F13): Beginner keeps the harmonic account, as the spark for curiosity; the plain statement first and the hedges are RR4.7 |
 | K33 | Medium | The "Key role" line and the note panel's roles are private metaphors from the notes, not theory terms | SAY-5 | b §4 | fixed 2026-12-14 RR4.4 |
 | R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | fixed 2026-12-14 RR4.4 |
