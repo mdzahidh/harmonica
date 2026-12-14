@@ -335,8 +335,26 @@ describe('G15: a major key’s ♭VII takes the chord’s notes with the key’s
   });
   it('D♭7 in C is a tritone substitute, D♭ Lydian dominant, not "borrowed from the parallel key"', () => {
     const d = scaleOf('D♭7', K('C'));
-    expect([d.name, d.how]).toEqual(['D♭ Lydian dominant', 'the scale players use over a tritone substitute (for G7, resolving a half step down to C)']);
+    expect([d.name, d.how]).toEqual(['D♭ Lydian dominant', 'the usual scale over a dominant 7th off the key, such as a tritone substitute (as one, it stands for G7 and resolves a half step down to C)']);
     expect(d.notes.map(n => n.name).join(' ')).toBe('D♭ E♭ F G A♭ B♭ C♭');
-    expect(scaleOf('A♭7', K('C')).how).toMatch(/tritone substitute \(for D7/);
+    expect(scaleOf('A♭7', K('C')).how).toMatch(/it stands for D7 and resolves a half step down to G/);
+  });
+});
+
+describe('the fresh read of RR3: the tritone substitute’s scale (RNB1, RNB2)', () => {
+  it('RNB1: an altered dominant on that root shows no scale its own line contradicts (D♭7♭9 in C: no B♭ "from C major")', () => {
+    for (const c of ['D♭7♭9', 'D♭7♯9']) {
+      const sc = scaleOf(c, K('C'));
+      const named = sc.how.match(/C major scale with the chord’s (.*)$/);
+      // every note the line lists is the key's or the chord's
+      const keyPcs = new Set([0, 2, 4, 5, 7, 9, 11]), tones = new Set(read(c).notes.map(pcOf));
+      expect(sc.notes.every(n => keyPcs.has(pcOf(n.name)) || tones.has(pcOf(n.name))) || !named).toBe(true);
+      expect(sc.notes.map(n => n.name)).not.toContain('B♭');
+    }
+  });
+  it('RNB2: the substitute is found by pitch, however spelled: B7 in B♭ and E7 in E♭ are Lydian dominant', () => {
+    expect(scaleOf('B7', K('B♭')).name).toBe('B Lydian dominant');
+    expect(scaleOf('B7', K('B♭')).how).toMatch(/it stands for F7 and resolves a half step down to B♭/);
+    expect(scaleOf('E7', K('E♭')).name).toBe('E Lydian dominant');
   });
 });

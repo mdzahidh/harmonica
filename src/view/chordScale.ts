@@ -111,15 +111,17 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
   // chord nor the key has (decision 8). A minor key's own VII is its Mixolydian, the key's scale from it
   const flatSeven = !key.kind && mod(pcOf(root) - pcOf(key.tonic), 12) === 10 && steps(key.tonic, root) === 6
     && toneFrets.includes(4) && !!mode && suits(mode, toneFrets, changed.length);
-  // a dominant 7th a half step above a root of the key, off the key itself, is a tritone substitute (D♭7 in C: for
-  // G7, onto C): it takes Lydian dominant, the scale players use over one, not a scale "borrowed" from a key
-  const onto = ks.find(n => mod(pcOf(root) - pcOf(n), 12) === 1 && steps(n, root) === 1);
+  // a dominant 7th a half step above a root of the key, off the key itself, can be a tritone substitute (D♭7 in C,
+  // for G7, resolving a half step down to C; B7 in B♭ too, however it is spelled, RNB2): the scale players use over it
+  // is Lydian dominant, not one "borrowed" from a key. Only where that scale holds the chord (no ♭9, ♯9: RNB1), and
+  // said as one reading among others (E♭7 in C is as often ♭III7, RNB5)
+  const onto = ks.find(n => mod(pcOf(root) - pcOf(n), 12) === 1);
   if (!flatSeven && dominant && onto && !ks.some(n => pcOf(n) === pcOf(root)) && !sus) {
     const own = new Map<number, string>([0, 2, 4, 6, 7, 9, 10].map((f, i) => [i, spellUp(root, i, f)] as [number, string]));
     for (const n of c.notes) own.set(steps(root, n), n);
-    notes = build(own); mode = modeOf(notes);
-    if (mode) return { name: `${pretty(root)} ${mode}`, notes, outside: true,
-      how: `the scale players use over a tritone substitute (for ${pretty(spellUp(root, 3, 6))}7, resolving a half step down to ${pretty(onto)})` };
+    const ln = build(own), lm = modeOf(ln);
+    if (lm) return { name: `${pretty(root)} ${lm}`, notes: ln, outside: true,
+      how: `the usual scale over a dominant 7th off the key, such as a tritone substitute (as one, it stands for ${pretty(spellUp(onto, 4, 7))}7 and resolves a half step down to ${pretty(onto)})` };
   }
   if (changed.length && !flatSeven) {
     const par: Key = { tonic: key.tonic, kind: key.kind ? '' : 'm' }, pl = new Map<number, string>();

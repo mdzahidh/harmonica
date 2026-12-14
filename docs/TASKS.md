@@ -73,6 +73,7 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 13 | Draft articles (five today). | Hidden until finished: not listed, not linked. Say less. | agreed 2026-12-13 |
 | 14 | The name. "Harmonica" is another instrument, and a guitarist sent the link may expect a harmonica app. | **Tonnetz** (Zahid, 2026-12-13, feedback F9): the map's own name, German for "tone network"; Euler drew the first in 1739. With the subtitle "a map of harmony for guitar" wherever the name shows, since most guitarists will not know the word. | agreed 2026-12-13 |
 | 15 | The gate for sending the link. | Zero High findings open; zero Medium findings open against a correctness requirement (THEORY, SPELL, MODEL, SAY, NECK, VOIC, BLUES, and INFO-2, KB-2, DEEP-2); every task below done; a fresh review audit that finds none; Zahid's own look in Safari and on a phone. `bin/deploy` keeps refusing while a High is open. | agreed 2026-12-13 |
+| 16 | RNB3: borrowed chords other than ♭VII (the fresh read of RR3). | Proposed, not agreed: the derivation decision 8 uses for ♭VII, everywhere: the chord's tones plus the key's own notes where they make a scale players use. E♭ and E♭maj7 in C: E♭ Lydian (E♭ F G A B♭ C D), not E♭ Ionian, whose A♭ neither the chord nor the key has; Gm and Gm7 in C: G Dorian (the key's E), not G Phrygian. A♭ (♭VI) and Fm (iv) stay as now: the key's notes make no scale players use there. The other convention takes the source key's notes (C minor: E♭ Ionian, G Phrygian); both are taught, and one should hold throughout. | proposed 2026-12-14 (batch: Zahid's) |
 
 ## RR0 · Ground
 
@@ -465,6 +466,33 @@ A professional guitarist checks this first. Every shape is one a hand holds and 
 - **Outcome:** "Bend up 2 frets", not "+2". The legend says "A, drawn on A minor's map": a blues in A is not in A minor. No "7th harmonic" tag at
   Beginner. The line to the ♭7 is drawn as the legend says. The neck's footer clears with the move.
 - **Evidence:** b §8.
+
+### The fresh read of RR3 (2026-12-14)
+
+Two independent passes (Fable 5.2, given the rule and the changed code only): `audits/review-rr3-a.md` (the neck:
+shapes, fingerings, box names) and `audits/review-rr3-b.md` (chord scales, the Blues view). Each High is fixed at
+once; the Mediums are the tasks below; the Lows wait for after the review.
+
+### RR3.8 · RNB1, RNB2, RNB5 · The tritone substitute's scale, by pitch, said as one reading
+**Tier:** theory · **Status:** done 2026-12-14 RR3.8
+- **Outcome:** a dominant 7th a half step above a root of the key, off the key, however spelled (B7 in B♭), takes
+  Lydian dominant only where that scale holds the chord (no ♭9 or ♯9: D♭7♭9 in C shows its notes alone), and the
+  line says it as one reading: "the usual scale over a dominant 7th off the key, such as a tritone substitute (as
+  one, it stands for G7 and resolves a half step down to C)".
+- **Test:** chordScale RNB1, RNB2.
+
+### RR3.9 · RNB4, RNB6, RNB7 · The Blues view's scale lines say only what holds
+**Tier:** theory · **Status:** todo
+- **Outcome:** under a blues chord: "its chord scale, D Mixolydian, the G major scale from D; over all three
+  chords players mostly use the minor pentatonic and the blues scale, the major pentatonic over the I". The major
+  pentatonic's caption names the 3rds it brings (the I's and the IV's). The article says the open box takes one
+  note more on one string.
+- **Test:** ui-check blues-scales (the line names the Mixolydian's parent scale and does not say "the pentatonics").
+
+### RR3.10 · RNB3 · One derivation for borrowed chords
+**Tier:** theory · **Waits on:** decision 16 · **Status:** shelved: decision 16 (which convention for ♭III and v in a major key)
+- **Outcome:** as decision 16; the article's line on borrowed chords says what the code does.
+- **Test:** chordScale: E♭, E♭maj7, Gm, Gm7 in C by the convention agreed.
 
 ## RR4 · Honest labels
 
