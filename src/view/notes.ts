@@ -5,7 +5,7 @@
 import majorJson from '../../reference/key-story/data/major.json';
 import minorJson from '../../reference/key-story/data/minor.json';
 import { mod, type Pt } from '../core/cd';
-import { pcOf, pretty, spellUp } from './theory';
+import { pcOf, pretty, spellUp, stepRatio } from './theory';
 import { degreeIn, inKey, numeralOf, type Key, type Quality } from './transitions';
 
 // ---------------------------------------------------------------- chords on a root, common to advanced
@@ -170,9 +170,7 @@ export function noteInKey(key: Key, note: string): NoteInKey {
 export function purePitch(da: number, db: number, home: string, nm: string): string[] {
   const sup = (k: number) => String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
   const lattice = [da ? `3${da === 1 ? '' : sup(da)}` : '', db ? `5${db === 1 ? '' : sup(db)}` : ''].filter(Boolean).join('·') || '1';
-  let num = 3 ** Math.max(da, 0) * 5 ** Math.max(db, 0), den = 3 ** Math.max(-da, 0) * 5 ** Math.max(-db, 0);
-  while (num >= 2 * den) den *= 2;
-  while (num < den) num *= 2;
+  const [num, den] = stepRatio([da, db]);
   const c = 1200 * Math.log2(num / den), et = mod(7 * da + 4 * db, 12) * 100, dev = ((c - et + 1800) % 1200) - 600;
   const n = 3 ** Math.abs(da) * 5 ** Math.abs(db);
   const ord = (k: number) => `${k}${k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th'}`;
