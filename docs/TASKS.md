@@ -180,7 +180,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §9, §10, §11.
 
 ### RR1.8 · H7, H8, H9, B10 · Tooltips, facts and tips
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR1.8
 - P, R, L say what they are: "P: parallel (C → Cm)", "R: relative (C → Am)", "L: leading-tone exchange
   (C → Em)".
 - VL: "how many half steps the notes move in all". Not "how far the fingers move". (TD's tooltip is RR4.1.)
@@ -572,5 +572,5 @@ Done with Zahid, by day: he converges by reacting to a running build.
 
 Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that
 carries the whole state (DO-7), a compact Advanced view (U10, LVL-4), the keyboard (U5), articles in layers
-(KB-layers), a full phone and tablet layout, and the Low findings (K36, M7, N6, H9's rest, U9, KB-low, S4's
+(KB-layers), a full phone and tablet layout, and the Low findings (K36, M7, N6, H10 (H9's tooltips), U9, KB-low, S4's
 code comments).

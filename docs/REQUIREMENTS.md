@@ -134,7 +134,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | BLUES-1 | The 12-bar form and its three dominant 7ths, in all 12 roots. | G3, G2 | M | ✅ | `theory: the blues in A (Chapter 10)`, `ui-check: blues` |
 | BLUES-2 | A note in the blues is counted from the root (1 ♭3 4 5 ♭7), with how it fits over each of the three chords. | G3, G1 | M | ✅ | `blues-ctx: a note in the blues`, `blues-ctx: a chord in the blues` |
-| BLUES-3 | The bends, curls and slides are the ones players use over each chord, the commonest first. | G3 | M | ✅ | `theory: moves as played, ranked (Chapter 10 and blues lessons)`, `theory: practiceMoves: intervals from the chord`, `theory: practiceMoves: the main reason for each move` |
+| BLUES-3 | The bends, curls and slides are the ones players use over each chord, the commonest first. | G3 | M | ✅ | `theory: moves as played, ranked (Chapter 10 and blues lessons)`, `theory: practiceMoves: intervals from the chord`, `theory: practiceMoves: the main reason for each move`, `facts: ⓘ facts and tips: the small errors are gone` |
 | BLUES-4 | The guide tones' moves between the three chords are shown: by half steps, or V → IV by whole steps. | G3, G1 | S | ✅ | `blues-moves: the blues moves` |
 | BLUES-5 | The Blues view shows blues content only, and repeats nothing from the Key view's panel. | G5, G9 | S | ✅ | manual: compare the two panels |
 
@@ -145,10 +145,10 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | INFO-1 | Every term on screen has an ⓘ: a one-line answer, a fact drawn from what is on screen, and a way into its article. Esc closes it. | G4, G9 | M | ✅ | `ui-check: info-popups`, `kb: every ⓘ and linked term in the app has its article` |
-| INFO-2 | Every fact an ⓘ computes is true of the key and the chord on screen, in every key. | G1, G4 | M | 🟡 | `facts: ⓘ facts: the keys a chord links`, `facts: ⓘ facts: open bass strings in the blues`, `facts: ⓘ facts: the circle of fifths in a minor key`, manual: review audit |
+| INFO-2 | Every fact an ⓘ computes is true of the key and the chord on screen, in every key. | G1, G4 | M | ✅ | `facts: ⓘ facts: the keys a chord links`, `facts: ⓘ facts: open bass strings in the blues`, `facts: ⓘ facts: the circle of fifths in a minor key`, `facts: ⓘ facts and tips: the small errors are gone`, manual: review audit |
 | INFO-3 | Each ⓘ opens the article about its own term. | G4 | M | ✅ | `kb: every ⓘ and linked term in the app has its article`, `kb: summaries name their subject, and each ⓘ opens its own article` |
-| INFO-4 | Every tip is true, and points only at what the current level shows. | G4, G2 | S | 🟡 | `kb: every help card link and tip names an article, and no tip is said twice` |
-| INFO-5 | A tooltip says what the click will do, or what the mark means. | G4, G9 | S | 🟡 | manual: review audit |
+| INFO-4 | Every tip is true, and points only at what the current level shows. | G4, G2 | S | 🟡 | `kb: every help card link and tip names an article, and no tip is said twice`, `facts: ⓘ facts and tips: the small errors are gone` |
+| INFO-5 | A tooltip says what the click will do, or what the mark means. | G4, G9 | S | 🟡 | `facts: the P, R and L badges say what each move is, from the move itself`, manual: review audit |
 
 ### KB — The knowledge base
 

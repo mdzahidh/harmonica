@@ -55,6 +55,10 @@ const MOVE_NAME: Record<MoveKey, [string, string]> = {          // [from a major
   R: ['Relative minor', 'Relative major'],
   L: ['Leading-tone exchange', 'Leading-tone exchange'],
 };
+/** a move's badge says what it is, from the move itself: "P: parallel (C → Cm)", "R: relative (C → Am)",
+ *  "L: leading-tone exchange (C → Em)" */
+export const moveTip = (t: Triad, m: Move) =>
+  `${m.key}: ${m.name.replace(/ (major|minor)$/, '').toLowerCase()} (${triadName(t)} → ${triadName(m.target)})`;
 /** reflect the triangle across one edge: the new note is e1 + e2 − (the note left behind) */
 export function moves(t: Triad): Move[] {
   // P keeps the perfect fifth. R keeps the major third shared by a chord and its relative (C–E in C

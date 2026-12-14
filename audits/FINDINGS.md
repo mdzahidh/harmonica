@@ -66,7 +66,6 @@ caught it.
 | B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
 | H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | open |
-| H7 | Medium | Tooltips that do not do their job | INFO-5 | b §10 | open |
 | S1 | Medium | The harmonic-series reading of the blues is stated as fact | SAY-4 | b §11 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | S2 | Medium | Tonal distance (TD) is the app's own measure, and the app presents it as what the ear hears | MODEL-5 | b §11 | open (decision 6 agreed 2026-12-13: TASKS.md) |
 | S3 | Medium | Coined terms ("the three fundamentals", "kingdoms") are used as if they were theory terms | MODEL-5 | b §11 | open (decision 7 agreed 2026-12-13: TASKS.md) |
@@ -86,10 +85,8 @@ caught it.
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
 | N6 | Low | "Degrees count from the tonic" does not say against which scale; "plain minor" here is "natural minor" elsewhere | THEORY-9, UXC-1 | b §6 | open |
 | G16 | Low | Smaller items on the neck, and the default string set for triads | VOIC-4, LVL-3 | b §7 | open (decision 10 agreed 2026-12-13: TASKS.md) |
-| B10 | Low | Text left behind by the first audit's fix for the blue note | BLUES-3 | b §8 | open |
 | B11 | Low | A "7th harmonic" tag remains at Beginner in the Blues view | LVL-3 | b §8 | open |
-| H8 | Low | Smaller errors in ⓘ facts | INFO-2 | b §10 | open |
-| H9 | Low | Smaller errors in tips | INFO-4 | b §10 | open |
+| H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
 
@@ -97,6 +94,10 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| H9 | Low | Smaller errors in tips | INFO-4 | b §10 | fixed 2026-12-13 RR1.8 (its tooltips are H10) |
+| H7 | Medium | Tooltips that do not do their job | INFO-5 | b §10 | fixed 2026-12-13 RR1.8 |
+| H8 | Low | Smaller errors in ⓘ facts | INFO-2 | b §10 | fixed 2026-12-13 RR1.8 |
+| B10 | Low | Text left behind by the first audit's fix for the blue note | BLUES-3 | b §8 | fixed 2026-12-13 RR1.8 |
 | KB-summaries | Medium | Several article summaries, shown as ⓘ tooltips, do not stand alone ("The chords between") | KB-1 | b §9 | fixed 2026-12-13 RR1.7 |
 | KB-readings | Medium | `readings.md`: "the shadow tonic", and a developer path in the text | KB-2, SAY-5 | b §9 | fixed 2026-12-13 RR1.7 |
 | S4 | Low | The book and the notes are cited in text a user reads | SAY-5 | b §11 | fixed 2026-12-13 RR1.7 |

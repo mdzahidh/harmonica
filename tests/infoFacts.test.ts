@@ -75,3 +75,60 @@ describe('ⓘ facts: the circle of fifths in a minor key', () => {
     }
   });
 });
+
+import { readFileSync } from 'node:fs';
+import { markOver, moves, moveTip } from '../src/view/theory';
+import type { Row } from '../src/core/cd';
+// RR1.8 (H7, H8, H9, B10): tooltips, facts and tips
+describe('the P, R and L badges say what each move is, from the move itself', () => {
+  // P keeps the root and swaps major and minor; R goes to the relative (C → Am, Am → C); L to the chord a major 3rd
+  // up from a major one (C → Em), a major 3rd down from a minor one (Em → C)
+  const STEP: Record<string, [number, number]> = { P: [0, 0], R: [9, 3], L: [4, 8] };
+  it('for the 24 triads, each badge names its move and the two chords, and the move does what it says', () => {
+    for (const t of TRIADS) for (const m of moves(t)) {
+      const tip = moveTip(t, m), word = { P: 'parallel', R: 'relative', L: 'leading-tone exchange' }[m.key];
+      expect(tip).toBe(`${m.key}: ${word} (${triadName(t)} → ${triadName(m.target)})`);
+      expect(m.target.kind).not.toBe(t.kind);
+      expect((pcOf(m.target.names[0]) - pcOf(t.names[0]) + 12) % 12, tip).toBe(STEP[m.key][t.kind ? 1 : 0]);
+    }
+    expect(moves(triadAt('up', 0, 0)).map(m => moveTip(triadAt('up', 0, 0), m)).sort())
+      .toEqual(['L: leading-tone exchange (C → Em)', 'P: parallel (C → Cm)', 'R: relative (C → Am)']);
+  });
+});
+
+describe('ⓘ facts and tips: the small errors are gone', () => {
+  it('G7 → C in A minor is not "from outside the key": G7 (G B D F) is in A natural minor', () => {
+    const C = triadAt('up', 0, 0), row = { key: 'III' } as Row;
+    const f = INFO.v7.fact({ ...ctx([9, 'm'], C), selRow: row });
+    expect(f).not.toMatch(/outside the key/);
+    expect(f).toMatch(/G7 is the key’s own chord/);
+    // in C major, A7 → Dm still brings C♯ from outside
+    expect(INFO.v7.fact({ ...ctx([0, ''], triadAt('dn', -2, 0)), selRow: { key: 'ii' } as Row })).toMatch(/A7 → Dm borrows a dominant from outside the key/);
+  });
+  it('the blue note’s fact names the three marks the panel draws, in every blues key', () => {
+    for (let r = 0; r < 12; r++) {
+      const f = INFO.fit.fact(ctx([r, 'm'])), b = blues(tonicName(r, 'm')), n = b.note('♭3');
+      expect(b.chords.map(ch => markOver(n, ch))).toEqual(['blue', 'fit', 'rub']);
+      expect(f).toMatch(/is the blue note \(~\).*fits \(✓\).*rubs \(X\)/);
+      expect(f).not.toMatch(/grinds/);
+    }
+  });
+  it('the 7th harmonic: 69¢ above the 6th’s fret, 31¢ under the ♭7’s; no "Blues Bend", no beating that stops', () => {
+    const h7 = 1200 * Math.log2(7 / 4), f = INFO.harmonic7.fact(ctx([9, 'm']));
+    expect(f).toContain(`${Math.round(h7 - 900)}¢`);
+    expect(f).toContain(`${Math.round(1000 - h7)}¢`);
+    expect(f).not.toMatch(/Blues Bend|beating|true 7\/4/);
+  });
+  it('with a typed chord on show, "What leads here" gives no instruction to click', () => {
+    expect(INFO.into.fact(ctx([0, '']))).toBe('');
+  });
+  it('the comma is 21.5¢ in every fact and tip; the doubtful tips are fixed; VL is half steps, not fingers', () => {
+    const src = ['infoFacts', 'guide', 'main'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    expect(src).not.toMatch(/\b22¢/);
+    expect(src).not.toMatch(/Simpsons|Every movable chord shape|green fits the chord|where players look first|how far the fingers move/);
+    expect(src).toContain('Every movable major chord shape');
+    expect(src).toContain('usually heard as D Mixolydian');
+    expect(src).toContain('✓ fits the chord, ~ is the blue note, X rubs');
+    expect(src).toContain('Voice-leading distance (VL): how many half steps the notes move in all');
+  });
+});

@@ -53,7 +53,7 @@ function patternDefs(svg: SVGSVGElement, unit: number) {
 export interface Selection {
   place: [TriKind, number, number];
   /** each edge's move: a click shows it (as its row in the panel does), a double click goes there */
-  edges: { edge: [Pt, Pt]; label: string; show?(): void; go(): void }[];
+  edges: { edge: [Pt, Pt]; label: string; tip?: string; show?(): void; go(): void }[];
   /** notes the selected chord adds to its triangle (a dominant 7th's ♭7), for the voices of a transition */
   extra?: Pt[];
 }
@@ -354,10 +354,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const centroid = (q: Pt[]): [number, number] => { const ps = q.map(P); return [ps.reduce((a, p) => a + p[0], 0) / ps.length, ps.reduce((a, p) => a + p[1], 0) / ps.length]; };
   // a move's badge: a click shows the move (the other chord, the voices' arrows, the card); a double click goes
   // there. (Without a show, a click goes.) A double click's first click shows it on the way
-  function badgeActs(b: SVGElement, show: (() => void) | undefined, go: () => void, label?: string) {
+  function badgeActs(b: SVGElement, show: (() => void) | undefined, go: () => void, label?: string) {   // label: what the badge is
     b.addEventListener('click', e => { e.stopPropagation(); (show ?? go)(); });
     b.addEventListener('dblclick', e => { e.stopPropagation(); if (show) go(); });
-    if (show && !b.querySelector('title')) b.append(S('title', {}, `${label ? label + ': ' : ''}click to show the move, double-click to go there`));
+    if (show && !b.querySelector('title')) b.append(S('title', {}, `${label ? label + '. Click' : 'Click'} to show the move, double-click to go there`));
   }
   function selectNote(p: Pt | null) {
     gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null);
@@ -383,10 +383,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
         ...(dot ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
     }
     // a badge on each edge: the move that flips the chord across it
-    for (const { edge, label, show, go } of sel.edges) {
+    for (const { edge, label, tip, show, go } of sel.edges) {
       const [[x1, y1], [x2, y2]] = edge.map(P), cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, r = FS * 0.95;
       const b = S('g', { class: 'badge' });
-      badgeActs(b, show, go, label);
+      badgeActs(b, show, go, tip ?? label);
       gBadge.append(b);
       b.append(S('circle', { cx, cy, r, fill: '#111827', stroke: '#fff', 'stroke-width': FS * 0.12 }),
         S('text', { x: cx, y: cy + FS * 0.36, 'font-size': FS * 1.05, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle', 'pointer-events': 'none' }, label));

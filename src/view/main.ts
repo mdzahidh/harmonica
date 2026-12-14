@@ -22,7 +22,7 @@ import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
-import { INTERVALS, spellUp, blues, fitOver, intervalNote, markOver, moves, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
+import { INTERVALS, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
@@ -805,7 +805,7 @@ function paintSelection() {
     const tr = triadOf(selected);
     handle.select({
       place: selected.place,
-      edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
+      edges: moves(tr).map(m => ({ edge: m.edge, label: m.key, tip: moveTip(tr, m), show: () => { if (!showRow(`out|${triadName(m.target)}`)) follow(m); }, go: () => follow(m) })),
     });
   } else handle.select(null);
   if (shownPv) paintMove(shownPv);
@@ -910,7 +910,7 @@ function syncPicker() {
 const toggles: ['scale' | 'vl' | 'td', string][] = [
   ['scale', 'Scale boundary'], ['vl', 'VL'], ['td', 'TD']];
 // the distances by their short names, as the panel and the knowledge base write them; ⓘ and the tooltip in full
-const FULL: Partial<Record<keyof Layers, string>> = { vl: 'Voice-leading distance (VL): how far the fingers move', td: 'Tonal distance (TD): how far the harmony travels, by ear' };
+const FULL: Partial<Record<keyof Layers, string>> = { vl: 'Voice-leading distance (VL): how many half steps the notes move in all', td: 'Tonal distance (TD): how far the harmony travels, by ear' };
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
 ([['fn', 'function'], ['mm', 'major/minor'], ['td', 'TD'], ['vl', 'VL']] as const).forEach(([v, l]) => {
   const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue'

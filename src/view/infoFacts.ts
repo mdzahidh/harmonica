@@ -2,7 +2,7 @@
 // Pure: no DOM, so each fact can be tested in every key (info.ts draws the popup).
 import type { Row } from '../core/cd';
 import { mapRoot, tonicName } from './homeMap';
-import { blues, cycle, dominantOf, keysOf, pcOf, spellUp, triadName, type Triad } from './theory';
+import { blues, cycle, dominantOf, keysOf, markOver, pcOf, spellUp, triadName, type Triad } from './theory';
 import { interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
 
 export interface InfoContext {
@@ -89,8 +89,13 @@ export const INFO: Record<string, Entry> = {
       const t = c.sel;
       if (!t) return 'Any major or minor chord can be approached from its own V7.';
       const d = dominantOf(t), rn = c.selRow?.key;
+      // the V7's notes against the key's own (natural minor in a minor key): G7 (G B D F) is in A minor, as its VII7
+      const r5 = spellUp(t.names[0], 4, 7), v7pcs = [r5, spellUp(r5, 2, 4), spellUp(r5, 4, 7), spellUp(r5, 6, 10)].map(pcOf);
+      const scale = (c.home[1] ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(s => (c.home[0] + s) % 12);
+      const own = v7pcs.every(p => scale.includes(p));
       return rn && rn !== 'I' && rn !== 'i'
-        ? `${triadName(t)} is ${rn} in ${c.keyName}, so ${d.v7} → ${triadName(t)} borrows a dominant from outside the key. Musicians call ${d.v7} a secondary dominant, written V7/${rn}.`
+        ? own ? `${triadName(t)} is ${rn} in ${c.keyName}, and ${d.v7} is the key’s own chord: ${d.v7} → ${triadName(t)} makes ${triadName(t)} sound like home for a moment. Musicians call ${d.v7} the dominant of ${rn}, written V7/${rn}.`
+          : `${triadName(t)} is ${rn} in ${c.keyName}, so ${d.v7} → ${triadName(t)} borrows a dominant from outside the key. Musicians call ${d.v7} a secondary dominant, written V7/${rn}.`
         : `${d.v7} → ${triadName(t)} works from anywhere: whatever came before, ${d.v7} announces that ${triadName(t)} is coming.`;
     },
   },
@@ -113,7 +118,7 @@ export const INFO: Record<string, Entry> = {
   into: {
     fact: c => {
       const t = c.sel;
-      if (!t) return 'Click a chord to see what leads into it in this key.';
+      if (!t) return '';                    // a typed chord is on show, not one picked on the map: nothing to add
       const key = { tonic: tonicName(...c.home), kind: c.home[1] }, ins = movesIn(key, t);
       return ins.length ? `In ${c.keyName}, the first move that pulls toward ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term.toLowerCase()}.` : '';
     },
@@ -147,7 +152,12 @@ export const INFO: Record<string, Entry> = {
     fact: () => OPEN_ROOTS,
   },
   fit: {
-    fact: () => 'Take C in a blues in A: over A7 it grinds against the chord’s C♯ (the "♯9" sound), over D7 it is a chord tone, over E7 it pulls. Same note, three meanings.',
+    // the root's ♭3 over the three chords: the I's ♭3 (the blue note), the IV's ♭7 (harmonic 7), the V's ♭6 (rubs)
+    fact: c => {
+      const b = blues(c.homeName.replace('m', '')), n = b.note('♭3'), [I, IV, V] = b.chords;
+      const mark = (ch: typeof I) => ({ fit: 'fits (✓)', blue: 'is the blue note (~)', color: 'fits (✓)', rub: 'rubs (X)' })[markOver(n, ch)];
+      return `Take ${n.name} in a blues in ${I.root}: over ${I.name} it ${mark(I)}, the chord’s ♭3 against its 3; over ${IV.name} it ${mark(IV)}, the chord’s ♭7; over ${V.name} it ${mark(V)}. Same note, three marks.`;
+    },
   },
   bends: {
     fact: () => 'The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the minor and the major pentatonic.',
@@ -159,7 +169,8 @@ export const INFO: Record<string, Entry> = {
     },
   },
   harmonic7: {
-    fact: () => 'Bend the 6th (F♯ over A7) up about two thirds of a fret, 69¢, and the beating against the chord stops: that is the Blues Bend, landing on the true 7/4.',
+    // F♯ is 900¢ above A; 7/4 is 968.8¢: 69¢ up, and 31¢ under the fretted ♭7 (G, 1000¢)
+    fact: () => 'Bend the 6th (F♯ over A7) up about 69¢, two thirds of a fret, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).',
   },
   keyFundamentals: {
     fact: c => {
@@ -174,7 +185,7 @@ export const INFO: Record<string, Entry> = {
     },
   },
   keyScale: {
-    fact: () => 'The two whole-tone sizes differ by the syntonic comma, 81/80 (22¢): the reason no fixed tuning gets every chord of a key pure.',
+    fact: () => 'The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.',
   },
   keyChords: {
     fact: c => {
