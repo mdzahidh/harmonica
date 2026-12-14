@@ -1,6 +1,6 @@
 ---
 title: A key’s three fundamentals
-summary: The major scale grows from three low notes, a 3rd harmonic apart.
+summary: A key's three roots, IV, I and V, lie a 5th apart, and the major scale is their three major triads.
 group: How a key is built
 ---
 

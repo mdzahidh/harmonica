@@ -1,6 +1,6 @@
 ---
 title: Avoid note
-summary: An avoid note is a scale note a half step above a chord tone; held with the chord, it rubs.
+summary: An avoid note is a scale note a half step above a chord tone that rubs when held with the chord (on a dominant 7th, only the 11).
 group: On the guitar
 see: chordScale, upperTriads
 ---

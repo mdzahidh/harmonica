@@ -1,6 +1,6 @@
 ---
 title: Color code
-summary: Paints each chord by its quality, or by its distance from home.
+summary: The color code paints each chord by its function, its quality (major or minor), or its distance from home (TD or VL).
 group: The map
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Pull to this chord, in any key
-summary: What leads here by the chord’s own nature, whatever the key.
+summary: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
 group: Moving between chords
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Modes
-summary: The same seven notes with home on another one.
+summary: A mode is the same seven notes with home on another one of them.
 group: Scales and modes
 see: intervals, chordScale, keyRelative
 ---

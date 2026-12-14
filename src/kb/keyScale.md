@@ -1,6 +1,6 @@
 ---
 title: The seven notes in just intonation
-summary: The scale those chords make, and how far each note is from its fret.
+summary: The seven notes of a major key in just intonation, and how far each is from its fret.
 group: How a key is built
 ---
 

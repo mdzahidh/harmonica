@@ -1,6 +1,6 @@
 ---
 title: The three fundamentals
-summary: Each blues chord is one low note’s harmonic series, brought out.
+summary: The three roots of a blues, I, IV and V, lie a 5th apart, IV ← I → V (D ← A → E in A).
 group: The blues
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Chord shapes in a box
-summary: How the app picks a playable shape for a chord in the box: one note per string, the fullest first.
+summary: Chord shapes in a box: how the app picks a playable shape for a chord in the box, one note per string, the fullest first.
 group: On the guitar
 see: boxes, closeTriads
 ---

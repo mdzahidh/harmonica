@@ -1,6 +1,6 @@
 ---
 title: Tritone substitution
-summary: A different chord with the same tritone.
+summary: Tritone substitution replaces a dominant 7th with the one a tritone away, which shares its tritone.
 group: Moving between chords
 ---
 

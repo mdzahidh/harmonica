@@ -1,6 +1,6 @@
 ---
 title: How a scale is built
-summary: The major scale, note by note: the three major chords of a key, laid side by side.
+summary: How a scale is built: the major scale, note by note, from the three major chords of a key laid side by side.
 group: How a key is built
 see: keyTriads, keyScale, intervals, keyBasics
 draft: true

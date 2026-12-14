@@ -1,6 +1,6 @@
 ---
 title: Function in the key
-summary: The chord’s job: home, away, or pulling back home.
+summary: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).
 group: Moving between chords
 ---
 

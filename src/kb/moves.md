@@ -1,6 +1,6 @@
 ---
 title: One-step moves: P, R and L
-summary: Flip the triangle over one of its edges: two notes stay, one moves.
+summary: The P, R and L moves flip a triad's triangle over one of its edges: two notes stay, one moves.
 group: Moving between chords
 ---
 

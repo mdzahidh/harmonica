@@ -1,6 +1,6 @@
 ---
 title: Moves that pull toward this chord, in this key
-summary: The chords that lead here, strongest or most common first.
+summary: Moves that lead into a chord in the home key: the chords that lead here, the strongest or most common first.
 group: Moving between chords
 ---
 

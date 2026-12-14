@@ -146,14 +146,15 @@ export const SCENARIOS = [
       for (const p of panels) { const found = words.filter(w => new RegExp(`\\b${w}`, 'i').test(p.text)); if (found.length) n++; for (const w of found) hits[w] = (hits[w] || 0) + 1; }
       check(!n, `${n} of ${panels.length} Beginner panels: ` + Object.entries(hits).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} ×${c}`).join(', ')); } },
 
-  { name: 'info-popups', does: 'Click every ⓘ on screen (G open in C major): each opens a popup with a one-line answer and a way into the knowledge base, and Esc closes it. "More" opens the article.',
+  { name: 'info-popups', does: 'Click every ⓘ on screen (G open in C major): each opens a popup with a one-line answer and, where an article fits, a way into the knowledge base, and Esc closes it. "More" opens the article.',
     async run(t) { const pg = await t.open('/?chord=G'), n = await pg.$$eval('button.info', e => e.filter(x => x.getClientRects().length).length);
       check(n >= 10, `only ${n} ⓘ marks on screen`);
       for (let i = 0; i < n; i++) { const b = pg.locator('button.info:visible').nth(i), label = await b.getAttribute('aria-label') || await b.textContent();
         await b.scrollIntoViewIfNeeded(); await b.click();
         check(!(await pg.evaluate(() => document.querySelector('.info-pop').hidden)), `${label}: no popup`);
         check((await pg.textContent('.info-pop .info-lead')).trim().length > 8, `${label}: the popup has no answer`);
-        check(await pg.$('.info-pop .info-more'), `${label}: no way into the knowledge base`);
+        const kb = await b.getAttribute('data-kb');      // an ⓘ with an article has "More"; one where no article fits has none
+        check(!!(await pg.$('.info-pop .info-more')) === !!kb, `${label}: ${kb ? 'no way into the knowledge base' : '"More" with no article behind it'}`);
         await pg.keyboard.press('Escape'); check(await pg.evaluate(() => document.querySelector('.info-pop').hidden), `${label}: Esc does not close it`); }
       await pg.locator('button.info:visible').first().click(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(150);
       check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },

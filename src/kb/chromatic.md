@@ -1,6 +1,6 @@
 ---
 title: Chromatic moves
-summary: Color shifts outside the key, by one shared note or none: chromatic mediants, the slide and the hexatonic pole.
+summary: Chromatic moves are color shifts between chords that no one major scale holds, sharing one note or none: chromatic mediants, the slide and the hexatonic pole.
 group: Moving between chords
 see: moves, comma, td
 ---

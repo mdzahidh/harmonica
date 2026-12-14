@@ -1,6 +1,6 @@
 ---
 title: Comma
-summary: A tiny interval left over when two chains of just intervals should meet but miss: 81/80 (21.5¢) between 5ths and 3rds.
+summary: A comma is a tiny interval left over when two chains of pure intervals should meet but miss: 81/80 (21.5¢) between 5ths and 3rds.
 group: Terms
 see: tuning, cents, keyChords, readingMap
 ---

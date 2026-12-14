@@ -169,7 +169,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §9.
 
 ### RR1.7 · KB-summaries, KB-readings, S4, H6 · Nothing unsourced or misdirected
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR1.7
 - No text a user reads cites the book, the private notes or a developer path; the page's description is
   rewritten. `bin/audit`'s `never-shown` check passes with no finding.
 - Every article summary (it is the ⓘ's tooltip) is one sentence that names its subject and is true on its

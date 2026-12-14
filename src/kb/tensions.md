@@ -1,6 +1,6 @@
 ---
 title: Tensions
-summary: Notes added above a chord's 1 3 5 7, named 9, 11 and 13 (the 2nd, 4th and 6th an octave up); some altered, some avoided.
+summary: Tensions are notes added above a chord's 1 3 5 7, named 9, 11 and 13 (the 2nd, 4th and 6th an octave up); some altered, some avoided.
 group: Terms
 see: chordScale, avoidNote, upperTriads, keyNeck
 ---

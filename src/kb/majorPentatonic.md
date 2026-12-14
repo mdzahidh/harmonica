@@ -1,6 +1,6 @@
 ---
 title: The major pentatonic
-summary: The other five-note scale: the chord’s 3rd and 6th, no ♭7.
+summary: The major pentatonic is 1 2 3 5 6: the major scale without its 4 and 7.
 group: The blues
 ---
 

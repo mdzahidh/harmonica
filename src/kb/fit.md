@@ -1,6 +1,6 @@
 ---
 title: Fit: which lead notes belong to the chord
-summary: A lead note fits a chord when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root.
+summary: In this app a lead note fits a chord when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root (its root, 5th, 3rd, ♭7 or 9th).
 group: The blues
 ---
 

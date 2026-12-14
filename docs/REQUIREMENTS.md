@@ -146,7 +146,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | INFO-1 | Every term on screen has an ⓘ: a one-line answer, a fact drawn from what is on screen, and a way into its article. Esc closes it. | G4, G9 | M | ✅ | `ui-check: info-popups`, `kb: every ⓘ and linked term in the app has its article` |
 | INFO-2 | Every fact an ⓘ computes is true of the key and the chord on screen, in every key. | G1, G4 | M | 🟡 | `facts: ⓘ facts: the keys a chord links`, `facts: ⓘ facts: open bass strings in the blues`, `facts: ⓘ facts: the circle of fifths in a minor key`, manual: review audit |
-| INFO-3 | Each ⓘ opens the article about its own term. | G4 | M | 🟡 | `kb: every ⓘ and linked term in the app has its article` |
+| INFO-3 | Each ⓘ opens the article about its own term. | G4 | M | ✅ | `kb: every ⓘ and linked term in the app has its article`, `kb: summaries name their subject, and each ⓘ opens its own article` |
 | INFO-4 | Every tip is true, and points only at what the current level shows. | G4, G2 | S | 🟡 | `kb: every help card link and tip names an article, and no tip is said twice` |
 | INFO-5 | A tooltip says what the click will do, or what the mark means. | G4, G9 | S | 🟡 | manual: review audit |
 
@@ -154,7 +154,7 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| KB-1 | Every article has a title, a group and a one-line summary that stands alone (it is the ⓘ's tooltip), and every link in it resolves. | G4 | M | 🟡 | `kb: every article has a title, a one-line summary and a known group`, `kb: every [[link]] and "see" names an article`, `audit: kb`, `ui-check: kb-articles` |
+| KB-1 | Every article has a title, a group and a one-line summary that stands alone (it is the ⓘ's tooltip), and every link in it resolves. | G4 | M | ✅ | `kb: every article has a title, a one-line summary and a known group`, `kb: every [[link]] and "see" names an article`, `audit: kb`, `ui-check: kb-articles`, `kb: summaries name their subject, and each ⓘ opens its own article` |
 | KB-2 | Every statement in an article holds against standard theory and playing practice. | G1, G4 | M | 🟡 | `kb: the guitar facts in the articles agree with the voicing code`, `kb: every number in an article that the app can compute agrees with it`, manual: review audit |
 | KB-3 | Every number in an article that the app can compute (cents, ratios, frets, TD) is checked against the core. | G1, G8 | S | ✅ | `kb: every number in an article that the app can compute agrees with it` |
 | KB-4 | The help cards lead a learner only to finished articles: no draft is on a level's path. | G4, G2 | S | 🟡 | `audit: kb` |

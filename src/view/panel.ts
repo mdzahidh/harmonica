@@ -41,6 +41,9 @@ export function previews(b: HTMLElement, p: Preview, ev: PanelEvents) {
   return b;
 }
 
+// no article explains a chord's resolutions read from its own root (toAny is the other direction, what leads into a
+// chord), so this ⓘ has its answer and no "More"
+const RESOLVES = { title: 'Resolves to', summary: 'Where a chord goes when it resolves, read from its own root: G7 is read as V7, so G7 → C is V7 → I.' };
 /** where the chord goes when it resolves (V7 → I, ii → V7 …), the commonest first: rows that show the move */
 export function resolveSection(c: TypedChord, ev: PanelEvents, here?: Preview['here'], home?: [number, '' | 'm']) {
   // the one that lands on the key's home chord comes first, marked
@@ -55,7 +58,7 @@ export function resolveSection(c: TypedChord, ev: PanelEvents, here?: Preview['h
     return previews(b, { name: r.chord.name, root: r.chord.root, quality: triad ? sym as Quality : '', ...(triad ? {} : { shape: r.chord.shape }),
       dir: 'out', held, moves, ...(here ? { here } : {}) }, ev);
   });
-  return H('section', { class: 'psec steps' }, H('h3', {}, 'Resolves to', info('toAny')),
+  return H('section', { class: 'psec steps' }, H('h3', {}, 'Resolves to', info(RESOLVES)),
     H('p', { class: 'about' }, `Where ${c.name} goes when it resolves, read from its own root; the commonest first.`),
     H('div', { class: 'srows' }, ...rows));
 }

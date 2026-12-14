@@ -1,6 +1,6 @@
 ---
 title: On the neck
-summary: One fretboard for the key: its notes as a backdrop, and on top the scale, a mode, or the chord on display, in one box or all five.
+summary: The neck under the map shows the key on one fretboard: its notes as a backdrop, and on top the scale, a mode, or the chord on display, in one box or all five.
 group: On the guitar
 see: intervals, modes, boxes, voicings, closeTriads, upperTriads
 ---

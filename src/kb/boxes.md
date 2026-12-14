@@ -1,6 +1,6 @@
 ---
 title: The five boxes (CAGED)
-summary: Five overlapping places on the neck where the key's scale lies under the hand, numbered from the E shape.
+summary: The five boxes (CAGED) are five overlapping places on the neck where the key's scale lies under the hand, numbered here from the E shape.
 group: On the guitar
 see: keyNeck, voicings
 ---

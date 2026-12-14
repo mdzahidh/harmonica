@@ -32,11 +32,15 @@ function closeIcon() {
   return s;
 }
 
+/** an ⓘ with no article: its title and one-line answer, and no "More" (where no article fits what it sits beside) */
+export interface InlineInfo { title: string; summary: string }
+
 /** an ⓘ button for a term: its summary on hover, the popup on click */
-export function info(key: keyof typeof INFO) {
-  const a = article(key);
+export function info(key: keyof typeof INFO | InlineInfo) {
+  const a = typeof key === 'string' ? article(key) : key;
   if (!a) throw new Error(`no knowledge-base article for ${key}`);
-  const b = H('button', { type: 'button', class: 'info', 'aria-label': `About: ${a.title}`, 'aria-expanded': 'false', title: a.summary });
+  const b = H('button', { type: 'button', class: 'info', 'aria-label': `About: ${a.title}`, 'aria-expanded': 'false', title: a.summary,
+    ...(typeof key === 'string' ? { 'data-kb': key } : {}) });
   b.append(icon());
   b.addEventListener('click', ev => {
     ev.stopPropagation(); ev.preventDefault();
@@ -50,18 +54,18 @@ export function info(key: keyof typeof INFO) {
 const factOf = (key: string) => { try { return (ctx as unknown) && INFO[key] ? INFO[key].fact(ctx()) : ''; } catch { return ''; } };
 setFacts(factOf);
 
-function show(key: string, b: HTMLElement) {
-  const a = article(key)!, fact = factOf(key);
+function show(key: string | InlineInfo, b: HTMLElement) {
+  const kb = typeof key === 'string' ? key : null, a = kb ? article(kb)! : key as InlineInfo, fact = kb ? factOf(kb) : '';
   const x = H('button', { type: 'button', class: 'info-close', 'aria-label': 'Close' });
   x.append(closeIcon());
   x.addEventListener('click', close);
   const more = H('button', { type: 'button', class: 'info-more' }, 'More in the knowledge base', arrow());
-  more.addEventListener('click', () => { close(); openKB(key); });
+  more.addEventListener('click', () => { close(); if (kb) openKB(kb); });
   pop.replaceChildren(
     H('div', { class: 'info-head' }, H('h3', {}, a.title), x),
     H('p', { class: 'info-lead' }, a.summary),
     ...(fact ? [H('div', { class: 'info-fact' }, H('b', {}, 'Here: '), fact)] : []),
-    more);
+    ...(kb ? [more] : []));
   pop.hidden = false;
   anchor?.setAttribute('aria-expanded', 'false');
   anchor = b; b.setAttribute('aria-expanded', 'true');

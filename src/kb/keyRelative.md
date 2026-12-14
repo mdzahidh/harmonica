@@ -1,6 +1,6 @@
 ---
 title: The relative minor
-summary: The same seven notes, home on vi.
+summary: The relative minor has the same seven notes as its major key, with home on vi.
 group: How a key is built
 ---
 

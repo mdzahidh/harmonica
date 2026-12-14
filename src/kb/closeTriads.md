@@ -1,6 +1,6 @@
 ---
 title: Triads on the neck
-summary: A triad's three notes on three adjacent strings, in root position and both inversions.
+summary: Triads on the neck: a triad's three notes on three adjacent strings, in root position and both inversions.
 group: On the guitar
 see: boxes, upperTriads
 ---

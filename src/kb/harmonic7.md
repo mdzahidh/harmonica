@@ -1,6 +1,6 @@
 ---
 title: What the map cannot show here
-summary: The 7th harmonic is off this grid.
+summary: The 7th harmonic (7/4) is not on this map, which is built from harmonics 3 and 5 alone.
 group: The blues
 ---
 
@@ -15,4 +15,4 @@ The lattice is 3ᵃ·5ᵇ; the 7th harmonic needs a third axis, a factor of 7. A
 - 16/9 = 996.1¢, two 4ths up (the G on the key’s row)
 - 9/5 = 1017.6¢, a major 3rd and two minor 3rds up: where the dotted line lands
 
-Every grid G is sharp of 7/4, by 27¢ or more. The book’s Chapter 11 lists this among what the grid cannot show.
+Every grid G is sharp of 7/4, by 27¢ or more.

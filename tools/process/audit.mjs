@@ -22,6 +22,9 @@ const tail = (s, n = 3) => s.trim().split('\n').slice(-n).join(' / ').slice(0, 3
 /** The app's own text: each knowledge-base article, and the string literals of the view code (comments dropped). */
 export function appText(cfg) {
   const out = [];
+  // the page's own title and description, which a search result or a shared link shows
+  const page = read('index.html'), meta = [page.match(/<title>([^<]*)</)?.[1], page.match(/name="description" content="([^"]*)"/)?.[1]];
+  out.push({ file: 'index.html', text: meta.filter(Boolean).join(' · ') });
   for (const dir of cfg.text_dirs) for (const f of readdirSync(join(ROOT, dir)).sort()) {
     const p = `${dir}/${f}`;
     if (f.endsWith('.md')) out.push({ file: p, text: read(p).replace(/^---\n[\s\S]*?\n---\n/, m => m.replace(/^(?!title:|summary:).*$/gm, '')) });

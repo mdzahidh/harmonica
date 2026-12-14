@@ -1,6 +1,6 @@
 ---
 title: Tritone
-summary: Three whole steps, half an octave: the one restless interval in a major scale (F–B in C), the pull inside V7.
+summary: A tritone is three whole steps, half an octave; a major scale has one (F–B in C), and it is the pull inside V7.
 group: Terms
 see: v7, sub, keyChords, readingMap
 ---

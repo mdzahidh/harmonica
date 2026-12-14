@@ -1,6 +1,6 @@
 ---
 title: Reading the map
-summary: Fifths go right, major 3rds up the slant, minor 3rds down it; triangles are chords; every edge is drawn at its true tonal distance.
+summary: Reading the map: fifths go right, major 3rds up the slant, minor 3rds down it, and triangles are chords.
 group: The map
 see: intervals, harmonics, tuning, vl, td, color
 ---

@@ -1,6 +1,6 @@
 ---
 title: The minor pentatonic
-summary: The three fundamentals plus their 7th harmonics: five notes, one chain of fifths.
+summary: The minor pentatonic is 1 ♭3 4 5 ♭7: five notes of the minor scale.
 group: The blues
 ---
 

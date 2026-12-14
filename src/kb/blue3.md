@@ -1,6 +1,6 @@
 ---
 title: The blue third
-summary: Not one note: the pitch area between the minor and the major 3rd.
+summary: The blue third is not one note but a pitch area between the minor and the major 3rd.
 group: The blues
 ---
 
@@ -8,7 +8,7 @@ The lead leans on the minor pentatonic, which has the ♭3, but the I chord has 
 
 ## The math
 
-Above the root, the area runs from about 267¢ to 386¢ (the book’s Chapter 10):
+Above the root, the area runs from about 267¢ to 386¢:
 
 - 7/6 = 267¢, the ♭3 as the IV’s 7th harmonic: low, and left alone over the IV
 - 300¢, the ♭3 fret

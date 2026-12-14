@@ -308,7 +308,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
         why: `The same tritone (${c.notes[1]}–${c.notes[3]}) over a root a tritone away: it resolves to the same chord.`,
         ...voiceMoves(c.notes, sc.notes) });
     }
-    if (subs.length) box.append(section('Stands in for', 'sub',
+    if (subs.length) box.append(section('Stands in for', 'function',
       H('p', { class: 'about' }, 'Chords that can do the same job: swap one in for variety.'),
       H('div', { class: 'mrows' }, ...subs.map(s => moveRow(s, lv, ev)))));
   }

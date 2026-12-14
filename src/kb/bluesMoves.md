@@ -1,6 +1,6 @@
 ---
 title: Moves between the blues' chords
-summary: The 12-bar form changes chord five ways; in each, the two guide tones (3 and ♭7) move by half steps, or (V → IV) by whole steps together.
+summary: The moves between the blues' chords: the 12-bar form changes chord five ways, and in each the two guide tones (3 and ♭7) move by half steps, or (V → IV) by whole steps together.
 group: The blues
 see: twelveBar, v7, tritone, bluesSubs
 ---

@@ -1,6 +1,6 @@
 ---
 title: Substitutes in the blues
-summary: Chords players slip into the 12-bar form, each still a pull into I7, IV7 or V7.
+summary: Substitutes in the blues are chords players slip into the 12-bar form, each still a pull into I7, IV7 or V7.
 group: The blues
 see: bluesMoves, sub, v7
 ---

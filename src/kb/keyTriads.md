@@ -1,6 +1,6 @@
 ---
 title: Three major chords from three harmonic series
-summary: Harmonics 4, 5 and 6 of a low note are a major triad.
+summary: Harmonics 4, 5 and 6 of a low note are a major triad, so each of a key's three roots carries its own major chord.
 group: How a key is built
 ---
 

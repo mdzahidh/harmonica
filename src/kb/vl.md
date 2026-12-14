@@ -1,6 +1,6 @@
 ---
 title: Voice-leading distance (VL)
-summary: How far your fingers move.
+summary: Voice-leading distance (VL) counts the half steps the notes move in all, each to its nearest note in the next chord.
 group: The map
 ---
 

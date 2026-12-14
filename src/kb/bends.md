@@ -1,6 +1,6 @@
 ---
 title: Bends, curls and slides
-summary: A slow resolution: glide from a note that rubs onto a chord tone.
+summary: Bends, curls and slides glide from one pitch to another; most blues bends start on a note that rubs and land on one that fits.
 group: The blues
 ---
 
@@ -15,4 +15,4 @@ Only two stops between frets matter in practice:
 
 The other harmonics sit close to their frets (the 3rd 14¢ under, the 5th 2¢ over), too close for anyone to bend for.
 
-The list is ranked by how common or important each move is over the chord, from the book’s Chapter 10 and the consensus of blues guitar lessons; nobody has counted. Each move is named by its notes in this key and by its intervals from the blues’ root, the same in every key; over the IV and V also from the chord’s root, where a move often makes more sense (F → F♯ is ♭6 → 6 in A but ♭3 → 3 of D7, the IV’s own blue third). A slide runs along the string through each fret; a bend arcs. Blue start: a blues-scale note; hollow: from outside it. Green target: it fits the chord; orange: it rubs.
+The list is ranked by how common or important each move is over the chord, by the consensus of blues guitar lessons; nobody has counted. Each move is named by its notes in this key and by its intervals from the blues’ root, the same in every key; over the IV and V also from the chord’s root, where a move often makes more sense (F → F♯ is ♭6 → 6 in A but ♭3 → 3 of D7, the IV’s own blue third). A slide runs along the string through each fret; a bend arcs. Blue start: a blues-scale note; hollow: from outside it. Green target: it fits the chord; orange: it rubs.

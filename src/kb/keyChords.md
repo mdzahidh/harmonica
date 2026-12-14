@@ -1,6 +1,6 @@
 ---
 title: The chords between
-summary: The key’s minor chords, the comma in ii, and the tritone.
+summary: The chords between: a key's three minor chords (ii, iii, vi) lie between its three major ones on the map, with the comma in ii and the tritone.
 group: How a key is built
 ---
 

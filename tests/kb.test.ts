@@ -150,3 +150,52 @@ describe('every number in an article that the app can compute agrees with it', (
     for (const { id, text } of all) expect(text, id).not.toMatch(/\b22¢/);
   });
 });
+
+// RR1.7 (KB-summaries, H6): an article's summary is the tooltip of its ⓘ, read on its own: one sentence that names its
+// subject. Each ⓘ opens the article about the thing it sits beside; where none fits, it has no article (no "More").
+describe('summaries name their subject, and each ⓘ opens its own article', () => {
+  const SUBJECT: Record<string, RegExp> = {
+    avoidNote: /avoid note/, bends: /bends/, blue3: /blue third/, bluesBasics: /blues basics/, bluesChords: /chords in the blues/,
+    bluesGreats: /greats/, bluesLeads: /blues leads/, bluesMoves: /moves between the blues/, bluesScale: /blues scale/,
+    bluesSubs: /substitutes in the blues/, boxes: /five boxes/, cents: /cents/, chordScale: /chord's scale/, chordText: /writing a chord/,
+    chromatic: /chromatic moves/, circle: /circle of fifths/, closeTriads: /triads on the neck/, color: /color code/, comma: /comma/,
+    fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/,
+    harmonics: /harmonics/, harmonicsChords: /harmonics and chords/, intervals: /degrees and intervals/, into: /lead into a chord/,
+    inversion: /inversion/, keyBasics: /key basics/, keyChords: /chords between/, keyFundamentals: /three roots/, keyNeck: /neck/,
+    keyRelative: /relative minor/, keyScale: /seven notes of a major key/, keyTriads: /major triad/, keys: /keys that contain a chord/,
+    kingdoms: /relative minor/, majorPentatonic: /major pentatonic/, modes: /mode/, moves: /p, r and l/, pentatonic: /minor pentatonic/,
+    readingMap: /reading the map/, readings: /readings/, scale: /scale boundary/, scaleBuilt: /how a scale is built/,
+    sub: /tritone substitution/, td: /tonal distance/, tensions: /tensions/, toAny: /lead to a chord whatever the home key/,
+    tritone: /tritone/, tuning: /just intonation/, twelveBar: /12-bar blues/, upperTriads: /upper triads/, v7: /dominant 7th/,
+    vl: /voice-leading distance/, voicings: /chord shapes/,
+  };
+  it('every summary is one sentence that names its subject', () => {
+    for (const a of ARTICLES.values()) {
+      expect(SUBJECT[a.id], `${a.id}: no subject listed for this article`).toBeDefined();
+      expect(a.summary.toLowerCase(), a.id).toMatch(SUBJECT[a.id]);
+      expect(a.summary, a.id).toMatch(/\.$/);
+      expect(a.summary.replace(/B\.B\. /g, '').slice(0, -1), `${a.id}: more than one sentence`).not.toMatch(/[.!?]\s+[A-Z]/);
+    }
+    expect(ARTICLES.get('pentatonic')!.summary).toBe('The minor pentatonic is 1 ♭3 4 5 ♭7: five notes of the minor scale.');
+  });
+  it('each section’s ⓘ opens the article about that section', () => {
+    const src = ['chordPanel', 'panel', 'bluesPanel', 'keyBasics', 'chordShapes'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const pairs = new Map([...src.matchAll(/(?:section|sec)\(\s*(['`])([^'`]*)\1\s*,\s*'(\w+)'|H\('h3', \{[^}]*\}, (['`])([^'`]*)\4, info\('(\w+)'\)/g)]
+      .map(m => [m[2] ?? m[5], m[3] ?? m[6]]));
+    const EXPECT: Record<string, string> = {
+      'Where it goes': 'function', 'What leads here': 'into', 'Chromatic moves': 'chromatic', 'Stands in for': 'function',
+      'Color it': 'tensions', 'Keys with this chord': 'keys', 'Chord scale': 'chordScale', 'The 12-bar form': 'twelveBar',
+      'Out of ${c.name}': 'bluesMoves', 'Into ${c.name}': 'bluesMoves', 'Substitutes into ${c.name}': 'bluesSubs',
+      'Three fundamentals': 'fundamentals', 'Their 7th chords': 'harmonic7', 'The ${st.root} minor pentatonic': 'pentatonic',
+      'The ${st.root} major pentatonic': 'majorPentatonic', 'The lead over ${c.name}': 'fit', 'Bends and slides, most played first': 'bends',
+      '${N} over the three chords': 'fit', 'Its notes in the lead': 'pentatonic', '1 · Three fundamentals': 'keyFundamentals',
+      '2 · The scale': 'keyTriads', '3 · The seven notes': 'keyScale', '4 · The chords between': 'keyChords',
+      'Upper triads over ${pretty(c.root)}': 'upperTriads',
+    };
+    for (const [heading, id] of pairs) expect(id, heading).toBe(EXPECT[heading]);
+    expect(pairs.size).toBeGreaterThanOrEqual(Object.keys(EXPECT).length);
+    // "Resolves to" (where a chord goes, read from its root) has no article: toAny is the other direction
+    expect(src).toMatch(/H\('h3', \{\}, 'Resolves to', info\(RESOLVES\)\)/);
+    expect(src).not.toMatch(/'Resolves to', info\('/);
+  });
+});

@@ -1,6 +1,6 @@
 ---
 title: How the greats play
-summary: What B.B. King, Albert King, Freddie King, Stevie Ray Vaughan and others do that the scales alone do not tell you.
+summary: How the greats play: what B.B. King, Albert King, Freddie King, Stevie Ray Vaughan and others do beyond the scales.
 group: The blues
 see: bends, blue3, bluesScale, twelveBar
 draft: true

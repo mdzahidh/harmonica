@@ -79,7 +79,8 @@ Three rules hold the structure together:
 
 One Markdown file per article in `src/kb/`, with front matter: `title`, `summary` (one line, shown as the
 ⓘ's tooltip), `group`, and optionally `see`, `order`, `draft`. `[[id]]` links to another article. The app
-keeps its own text short and links here.
+keeps its own text short and links here. An ⓘ opens its article's summary and "More"; where no article fits what it
+sits beside, it carries its own title and one line, and no "More" (`info.ts`, `InlineInfo`).
 
 ## 5. The process tools (`tools/process/`, run through `bin/`)
 

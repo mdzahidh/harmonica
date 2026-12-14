@@ -1,6 +1,6 @@
 ---
 title: Just intonation and 12-TET
-summary: Just intervals are small whole-number ratios of harmonics; 12-TET makes all twelve half steps equal so every key works on one set of frets.
+summary: Just intonation tunes intervals as small whole-number ratios; 12-TET makes all twelve half steps equal, so every key works on one set of frets.
 group: Terms
 see: cents, harmonics, comma
 ---

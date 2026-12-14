@@ -1,6 +1,6 @@
 ---
 title: Tonal distance (TD)
-summary: How far the harmony travels, by ear.
+summary: Tonal distance (TD) is this app's own measure of how far apart two notes or chords are, from the simplicity of the ratios between them: a model, not a standard unit.
 group: The map
 ---
 

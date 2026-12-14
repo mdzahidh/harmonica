@@ -1,6 +1,6 @@
 ---
 title: Half-step moves
-summary: Move one note of a chord a half step and keep the rest: the smoothest change any chord has, and the 7th-chord cousins of P and L.
+summary: Half-step moves change one note of a chord by a half step and keep the rest: the smoothest change a chord has.
 group: Moving between chords
 see: moves, vl, v7, tritone
 ---

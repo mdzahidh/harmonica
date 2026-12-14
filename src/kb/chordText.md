@@ -1,6 +1,6 @@
 ---
 title: Writing a chord
-summary: Type a chord symbol, or its notes: the map draws it, and the neck under the map shows its shapes and triads in the key.
+summary: Writing a chord: type a chord symbol or its notes, and the map draws it and the neck shows its shapes and triads in the key.
 group: Chord names
 ---
 

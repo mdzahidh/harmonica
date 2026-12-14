@@ -1,6 +1,6 @@
 ---
 title: Harmonics
-summary: A plucked string sounds its whole-number multiples at once (f, 2f, 3f, 4f …); the 3rd and 5th give the map its two axes.
+summary: A plucked string sounds its harmonics, the whole-number multiples of its frequency (f, 2f, 3f …), at once; harmonics 3 and 5 give the map its two axes.
 group: Terms
 see: cents, tuning, keyTriads, harmonic7, readingMap
 ---

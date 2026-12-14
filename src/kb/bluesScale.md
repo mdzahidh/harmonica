@@ -1,6 +1,6 @@
 ---
 title: The blues scale
-summary: Three low notes and their 7th harmonics: the lead never has to change scale.
+summary: The blues scale is the minor pentatonic with the ♭5 added: 1 ♭3 4 ♭5 5 ♭7.
 group: The blues
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Keys that contain this chord
-summary: Where else this chord lives.
+summary: The keys that contain a chord, and the degree it has in each.
 group: Moving between chords
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Inversion
-summary: Of a chord, which of its notes is lowest; of an interval, the interval flipped by an octave (a 3rd becomes a 6th).
+summary: A chord's inversion is which of its notes is lowest; an interval's inversion is the interval flipped by an octave (a 3rd becomes a 6th).
 group: Terms
 see: closeTriads, intervals, voicings
 ---

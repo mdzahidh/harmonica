@@ -66,7 +66,6 @@ caught it.
 | B9 | Medium | One account of the blue notes (the harmonic series) is shown as settled fact | SAY-4 | b §8 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
 | H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | open |
-| H6 | Medium | Two ⓘ marks open the wrong article | INFO-3 | b §10 | open |
 | H7 | Medium | Tooltips that do not do their job | INFO-5 | b §10 | open |
 | S1 | Medium | The harmonic-series reading of the blues is stated as fact | SAY-4 | b §11 | open (decision 5 agreed 2026-12-13: TASKS.md) |
 | S2 | Medium | Tonal distance (TD) is the app's own measure, and the app presents it as what the ear hears | MODEL-5 | b §11 | open (decision 6 agreed 2026-12-13: TASKS.md) |
@@ -78,9 +77,7 @@ caught it.
 | U7 | Medium | The knowledge-base drawer: several rough edges | UXC-3 | b §12 | open |
 | U8 | Medium | One concept, several names | UXC-1 | b §12 | open |
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
-| KB-readings | Medium | `readings.md`: "the shadow tonic", and a developer path in the text | KB-2, SAY-5 | b §9 | open |
 | KB-kingdoms | Medium | `kingdoms.md` (draft): a coined term as its subject | MODEL-5 | b §9 | open (decision 7 agreed 2026-12-13: TASKS.md) |
-| KB-summaries | Medium | Several article summaries, shown as ⓘ tooltips, do not stand alone ("The chords between") | KB-1 | b §9 | open |
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
 | KB-drafts | Medium | Five draft articles sit on the learner's path (four of the eleven Beginner links in the help cards) | KB-4 | b §9 | open |
 | R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
@@ -93,7 +90,6 @@ caught it.
 | B11 | Low | A "7th harmonic" tag remains at Beginner in the Blues view | LVL-3 | b §8 | open |
 | H8 | Low | Smaller errors in ⓘ facts | INFO-2 | b §10 | open |
 | H9 | Low | Smaller errors in tips | INFO-4 | b §10 | open |
-| S4 | Low | The book and the notes are cited in text a user reads | SAY-5 | b §11 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
 
@@ -101,6 +97,10 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| KB-summaries | Medium | Several article summaries, shown as ⓘ tooltips, do not stand alone ("The chords between") | KB-1 | b §9 | fixed 2026-12-13 RR1.7 |
+| KB-readings | Medium | `readings.md`: "the shadow tonic", and a developer path in the text | KB-2, SAY-5 | b §9 | fixed 2026-12-13 RR1.7 |
+| S4 | Low | The book and the notes are cited in text a user reads | SAY-5 | b §11 | fixed 2026-12-13 RR1.7 |
+| H6 | Medium | Two ⓘ marks open the wrong article | INFO-3 | b §10 | fixed 2026-12-13 RR1.7 |
 | KB7 | High | `fit.md`: the rule for which notes are harmonics is stated wrongly, and does not match what the app applies | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
 | KB-tritone | High | `tritone.md`: "The 5-limit map gives two" tritones; the band the map draws is a third size, 36/25 | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |
 | KB-td | High | `td.md`: "pair the voices as for VL". TD takes its own smallest pairing (C → G: 4.75, not 7.08) | DEEP-2 | b §9 | fixed 2026-12-13 RR1.6 |

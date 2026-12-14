@@ -1,6 +1,6 @@
 ---
 title: Other chords in the blues
-summary: Beyond I7, IV7 and V7: the chords blues, blues-rock and jazz blues add, each by its numeral from the root.
+summary: Other chords in the blues: beyond I7, IV7 and V7, the chords blues, blues-rock and jazz blues add, each by its numeral from the root.
 group: The blues
 see: bluesSubs, bluesMoves, pentatonic
 ---

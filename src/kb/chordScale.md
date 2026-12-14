@@ -1,6 +1,6 @@
 ---
 title: A chord in the key
-summary: The key decides which notes sound good over a chord: its chord scale.
+summary: A chord's scale in the key is its chord tones filled in with the key's other notes; it shows which notes are tensions over the chord and which to avoid.
 group: On the guitar
 see: modes, avoidNote, closeTriads, upperTriads, voicings
 ---

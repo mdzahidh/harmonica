@@ -1,6 +1,6 @@
 ---
 title: Scale boundary
-summary: The chords of the key, all in one place, and its one tritone.
+summary: The scale boundary outlines the key's chords on the map, all in one place, and marks its one tritone.
 group: The map
 ---
 

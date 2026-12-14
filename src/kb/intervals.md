@@ -1,6 +1,6 @@
 ---
 title: Degrees and intervals
-summary: Two ways to name a note against home: its place in the scale (3) and its distance above home (M3).
+summary: Degrees and intervals are two ways to name a note against home: its place in the scale (3) and its distance above home (M3).
 group: Scales and modes
 see: modes, keyScale
 ---

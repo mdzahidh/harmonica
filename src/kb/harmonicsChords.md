@@ -1,6 +1,6 @@
 ---
 title: Harmonics and chords: the fundamentals
-summary: Why a major chord sounds settled: its notes are the low harmonics of one root, and the map is drawn from them.
+summary: Harmonics and chords: a major triad's notes are harmonics 4, 5 and 6 of one root, and the map is drawn from harmonics 3 and 5.
 group: The map
 see: harmonics, keyTriads, keyFundamentals, readingMap
 draft: true

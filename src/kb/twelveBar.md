@@ -1,6 +1,6 @@
 ---
 title: The 12-bar blues
-summary: Twelve bars, three chords, one loop.
+summary: The 12-bar blues: twelve bars, three chords, one loop.
 group: The blues
 ---
 

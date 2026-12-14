@@ -1,6 +1,6 @@
 ---
 title: Cents
-summary: The unit for small pitch differences: 100 to an equal-tempered half step, 1200 to the octave.
+summary: Cents measure small pitch differences: 100 to an equal-tempered half step, 1200 to the octave.
 group: Terms
 see: tuning, comma, harmonics
 ---

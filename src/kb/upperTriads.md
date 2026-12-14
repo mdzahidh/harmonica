@@ -1,6 +1,6 @@
 ---
 title: Upper triads
-summary: The key's triads played over a chord's root in the bass, and the chord each one makes.
+summary: Upper triads: the key's triads played over a chord's root in the bass, and the chord each one makes.
 group: On the guitar
 see: chordScale, avoidNote, closeTriads
 ---
