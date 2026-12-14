@@ -1,6 +1,7 @@
 // The process map (docs/GOALS.md §6): goals → capabilities → features → requirements → tests, and the register
 // of review findings. A problem in the map (a requirement in no feature, a link to a test that does not exist,
 // a finding that names no requirement) fails here, so the docs cannot drift from the tests.
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JavaScript modules, shared with bin/audit and bin/goal-health
 import { loadMap, loadPlan, mapProblems, planProblems } from '../tools/process/lib.mjs';
@@ -8,6 +9,23 @@ import { loadMap, loadPlan, mapProblems, planProblems } from '../tools/process/l
 import { CHECK_IDS } from '../tools/process/audit.mjs';
 // @ts-expect-error
 import { SCENARIOS } from '../tools/process/uicheck/scenarios.mjs';
+
+// The role (a professional musician, guitarist and teacher who weighs every request) is the foundation of the
+// project's correctness. Every model must meet it first, whichever file its tool loads.
+describe('the role every model inherits', () => {
+  const section = (file: string) => { const s = readFileSync(file, 'utf8'), i = s.indexOf('## Your role'); return s.slice(i, s.indexOf('\n## ', i + 1)).trim(); };
+  it('is the same text in CLAUDE.md and AGENTS.md', () => {
+    expect(section('CLAUDE.md')).toContain('highly professional, creative musician');
+    expect(section('AGENTS.md')).toBe(section('CLAUDE.md'));
+  });
+  it('comes before anything else in AGENTS.md', () => {
+    const s = readFileSync('AGENTS.md', 'utf8');
+    expect(s.indexOf('## Your role')).toBeLessThan(s.indexOf('## What this is'));
+  });
+  it('opens every prompt the nightly run gives a model', () => {
+    for (const f of readdirSync('tools/process/nightly_prompts')) expect(readFileSync(`tools/process/nightly_prompts/${f}`, 'utf8').startsWith('Your role, before anything else'), f).toBe(true);
+  });
+});
 
 describe('the map from goals to tests', () => {
   const map = loadMap();

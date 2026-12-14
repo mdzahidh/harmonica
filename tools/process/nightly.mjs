@@ -11,7 +11,7 @@
 // Order (each step only when it has something to do):
 //   0. Preflight (code): on mains power, not on main, a clean tree, not already run tonight. Nothing changed
 //      since the last nightly tag (no commit, nothing in the inbox or the night queue) → stop, no tokens.
-//   1. Inbox (Haiku): bullets in docs/FEEDBACK_INBOX.md logged as F-items, each with a musician's assessment.
+//   1. Inbox (Opus: the assessment is a musician's judgment): bullets in docs/FEEDBACK_INBOX.md logged as F-items, each with a musician's assessment.
 //      Logged only: an item is built when it is in the night queue.
 //   2. Dev (Sonnet; Opus once for a task Sonnet could not finish): each task in docs/NIGHT_QUEUE.md, in order.
 //   3. CI (code): bin/audit, bin/test, bin/ui-check --full in WebKit and in Chromium, bin/goal-health. A
@@ -33,8 +33,8 @@ import { FILES, OUT, ROOT, git, loadPlan, now, read, readJson, write } from './l
 
 const LABEL = 'com.tonnetz.nightly', AT = [3, 30], WINDOW = [0, 6];
 const NIGHT_CAP_USD = 25;
-const CAP = { inbox: 0.5, dev: 6, 'dev-opus': 10, fix: 5, 'fix-opus': 8, docs: 4 };
-const MODEL = { inbox: 'haiku', dev: 'sonnet', 'dev-opus': 'opus', fix: 'sonnet', 'fix-opus': 'opus', docs: 'sonnet' };
+const CAP = { inbox: 3, dev: 6, 'dev-opus': 10, fix: 5, 'fix-opus': 8, docs: 4 };
+const MODEL = { inbox: 'opus', dev: 'sonnet', 'dev-opus': 'opus', fix: 'sonnet', 'fix-opus': 'opus', docs: 'sonnet' };
 // what an AI step may do without asking: read and edit this checkout, run the project's own checks, commit
 const ALLOWED = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(bin/test:*)', 'Bash(bin/audit:*)', 'Bash(bin/goal-health:*)', 'Bash(bin/ui-check:*)',
   'Bash(npx tsc --noEmit)', 'Bash(npx vitest run:*)', 'Bash(npm run check)', 'Bash(npm run -s check)', 'Bash(npm run check:story)', 'Bash(npm run export-golden)',
@@ -103,7 +103,7 @@ function route(q) {
   return { step: /theory/i.test(t.tier) ? 'dev-opus' : 'dev' };
 }
 const plan = [
-  inbox.length && (ai ? `inbox: log ${inbox.length} feedback item(s) (Haiku)` : `inbox: ${inbox.length} item(s) wait (no AI step tonight)`),
+  inbox.length && (ai ? `inbox: log ${inbox.length} feedback item(s), each weighed as the musician (Opus)` : `inbox: ${inbox.length} item(s) wait (no AI step tonight)`),
   ...queue.map(q => { const r = route(q); return r.skip ? `dev: not tonight: ${r.skip}` : ai ? `dev: ${q.slice(0, 90)} (${r.step === 'dev' ? 'Sonnet' : 'Opus'})` : `dev: waits (no AI step tonight): ${q.slice(0, 70)}`; }),
   'ci: bin/audit · bin/test · bin/ui-check --full (webkit, chromium) · bin/goal-health',
   ai ? 'fix: what stays failed (Sonnet, then Opus once)' : null,

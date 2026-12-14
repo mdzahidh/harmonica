@@ -45,6 +45,7 @@ The app has outgrown the starter kit above. How it is designed, built and audite
 | Path | What it is |
 |---|---|
 | `AGENTS.md` | **Start here if you are an AI model**: the reading order, one task from start to finish, when to stop |
+| `docs/ROLE_CHECK.md` | For Zahid: five requests to give a new model, with the key, to see that it acts as the musician and teacher before it is trusted with theory |
 | `ROADMAP.md`, `docs/TASKS.md` | The milestone in hand (the reviewer release), its decisions and its tasks. `bin/release-check` says how far it is |
 | `docs/GOALS.md` | **Read first.** Who the app is for, its ten goals, and how features flow down from them |
 | `docs/FEATURES.md`, `docs/REQUIREMENTS.md` | Each feature and the testable requirements behind it, linked to their tests |
