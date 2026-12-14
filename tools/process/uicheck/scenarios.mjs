@@ -308,6 +308,20 @@ export const SCENARIOS = [
           else if (lv === 'beginner' && x.includes('augmented')) bad.push(`${ii} (beginner): the row speaks of an augmented 2nd`); } }
       check(!bad.length, bad.join(' · ')); } },
 
+  { name: 'note-pure-pitch', finding: 'N5', does: 'In C major, click every note on the map at each level: at Beginner and Intermediate no note panel gives cents; at Advanced the two Ds read their own ratios, 9/8 (203.9¢, the D of V) and 10/9 (182.4¢, the D of ii).',
+    async run(t) { const bad = [], pg = await t.open('/'), ds = new Set();
+      for (const lv of ['beginner', 'intermediate', 'advanced']) {
+        await pg.click(`button[data-level=${lv}]`);
+        const n = await pg.$$eval('svg.map g.note:not(.rep)', gs => gs.length);
+        for (let i = 0; i < n; i++) {
+          await pg.$$eval('svg.map g.note:not(.rep)', (gs, i) => gs[i].querySelector('circle[pointer-events=all]').dispatchEvent(new MouseEvent('click', { bubbles: true })), i);
+          await pg.waitForTimeout(20);
+          const h = await title(pg), text = await panelText(pg);
+          if (lv !== 'advanced' && /¢/.test(text)) bad.push(`${lv}: the panel of ${h} gives cents`);
+          if (lv === 'advanced' && h === 'D') ds.add(text.match(/From C: (\d+\/\d+)[^,]*, ([\d.]+)¢/)?.slice(1).join(' ') ?? 'none'); } }
+      check(ds.has('9/8 203.9') && ds.has('10/9 182.4'), `the Ds at Advanced read ${[...ds].join(', ') || 'nothing'}`);
+      check(!bad.length, some([...new Set(bad)], 4)); } },
+
   { name: 'circle-names', finding: 'M2', does: 'In every key, turn on the circle of fifths and click each chord name on it that is in view: the panel opens on that chord (in C, "G (V)" opens G, not Em).',
     async run(t) { const bad = []; let seen = 0;
       for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {

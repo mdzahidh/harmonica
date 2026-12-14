@@ -1,7 +1,7 @@
 // A note on its own: chords built on it, and what it is in a key (src/view/notes.ts).
 import { describe, expect, it } from 'vitest';
 import { fret } from '../src/core/cd';
-import { CHORD_TYPES, chordOn, noteInKey } from '../src/view/notes';
+import { CHORD_TYPES, chordOn, noteInKey, purePitch } from '../src/view/notes';
 import { pcOf } from '../src/view/theory';
 import type { Key } from '../src/view/transitions';
 
@@ -52,5 +52,31 @@ describe('a note in a key', () => {
     expect(k).toMatchObject({ degree: '♭7', onScale: false });
     expect(k.off).toMatch(/Mixolydian/);
     expect(k.onIt).toEqual([]);
+  });
+});
+
+describe('DEEP-2: pure pitch from the point clicked, at Advanced only (N5)', () => {
+  it('the key’s two Ds: the D of V (3²) is 9/8, 203.9¢; the D of ii (5·3⁻²) is 10/9, 182.4¢', () => {
+    // 3² = 9 → 9/8 (one octave down), 1200·log₂(9/8) = 203.9¢; 5/3² = 5/9 → 10/9, 1200·log₂(10/9) = 182.4¢
+    expect(purePitch(2, 0, 'C', 'D')[0]).toBe('From C: 9/8 (3² on the lattice), 203.9¢ above C, octaves folded.');
+    expect(purePitch(-2, 1, 'C', 'D')[0]).toBe('From C: 10/9 (3⁻²·5 on the lattice), 182.4¢ above C, octaves folded.');
+    // the fret is 200¢: the D of V is 3.9¢ above it, the D of ii 17.6¢ below
+    expect(purePitch(2, 0, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure interval is +3.9¢ from it.');
+    expect(purePitch(-2, 1, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure interval is −17.6¢ from it.');
+  });
+  it('the simple intervals: 3/2 702.0¢, 5/4 386.3¢, 4/3 498.0¢, 6/5 315.6¢, and the harmonics named', () => {
+    expect(purePitch(1, 0, 'C', 'G')[0]).toContain('3/2 (3 on the lattice), 702.0¢');
+    expect(purePitch(0, 1, 'C', 'E')).toContain('E is the 5th harmonic of C, folded into the octave.');
+    expect(purePitch(0, 1, 'C', 'E')[0]).toContain('5/4 (5 on the lattice), 386.3¢');
+    expect(purePitch(-1, 0, 'C', 'F')[0]).toContain('4/3 (3⁻¹ on the lattice), 498.0¢');
+    expect(purePitch(-1, 0, 'C', 'F')).toContain('C is the 3rd harmonic of F: F lies under home.');
+    expect(purePitch(1, -1, 'C', 'E♭')[0]).toContain('6/5 (3·5⁻¹ on the lattice), 315.6¢');
+  });
+  it('no line in the note panel’s key facts gives a ratio or cents, in any key (they are by pitch class)', () => {
+    const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+    for (const tonic of NAMES) for (const kind of ['', 'm'] as const) for (const n of NAMES) {
+      const f = noteInKey({ tonic, kind } as Key, n).facts.join(' ');
+      expect(f, `${n} in ${tonic}${kind}`).not.toMatch(/¢|just intonation|family tree/);
+    }
   });
 });

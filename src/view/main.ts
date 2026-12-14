@@ -16,6 +16,7 @@ import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level }
 import { saysLess } from './chordRead';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
+import { purePitch } from './notes';
 import { onBox } from './neck';
 import { type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
@@ -775,22 +776,10 @@ function draggable(card: HTMLElement) {
 const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
   ({ key: keyOf(), keyName: keyName(), homeName: homeName(), triad, row });
 const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) }, go: p => goTo(p) };
-/** a note's pure pitch, for the Advanced note panel: its interval to home as 3ᵃ·5ᵇ (a harmonic of home, or home one
- *  of its harmonics, where the steps all go one way), and that interval pure against its frets (12-TET) */
+/** a note's pure pitch, for the Advanced note panel, from the lattice point clicked (notes.ts, `purePitch`) */
 function pureLines(p: Pt, nm: string): string[] {
   const root = model.notes.find(n => n.root);
-  if (!root) return [];
-  const da = p[0] - root.a, db = p[1] - root.b, h = tonicName(...home);
-  const sup = (k: number) => String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
-  const ratio = [da ? `3${da === 1 ? '' : sup(da)}` : '', db ? `5${db === 1 ? '' : sup(db)}` : ''].filter(Boolean).join('·') || '1';
-  const cents = ((1200 * (da * Math.log2(3) + db * Math.log2(5))) % 1200 + 1200) % 1200, et = mod(7 * da + 4 * db, 12) * 100;
-  const dev = ((cents - et + 1800) % 1200) - 600, n = 3 ** Math.abs(da) * 5 ** Math.abs(db);
-  const ord = (k: number) => `${k}${k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th'}`;
-  const out = [`From ${h}: ${ratio} on the lattice, ${cents.toFixed(1)}¢ above ${h} (octaves folded).`];
-  if (da >= 0 && db >= 0 && n > 1) out.push(`${nm} is the ${ord(n)} harmonic of ${h}, folded into the octave.`);
-  else if (da <= 0 && db <= 0 && n > 1) out.push(`${h} is the ${ord(n)} harmonic of ${nm}: ${nm} lies under home.`);
-  out.push(`Its fret is ${et}¢ above ${h}: the pure interval is ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ from it.`);
-  return out;
+  return root ? purePitch(p[0] - root.a, p[1] - root.b, tonicName(...home), nm) : [];
 }
 /** the selection on the map (and the move shown, or the note's chord): on its own after a redraw of the map alone */
 function paintSelection() {

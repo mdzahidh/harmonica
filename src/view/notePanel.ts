@@ -85,8 +85,8 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   if (k.onIt.length && !beginner) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },
     ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, c.quality === '7' && key.kind === 'm' ? 'with the raised 7th (harmonic minor)' : '')))));
   if (k.facts.length && !beginner) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
-  // (where the notes already give its pure pitch, in cents, they say it)
-  if (adv && pure?.length && !k.facts.some(f => f.includes('¢'))) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));
+  // its pure pitch: Advanced only, from the lattice point clicked (N5)
+  if (adv && pure?.length) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));
   // one numbering for notes, said once (decision 2); a minor key's chord numerals are the classical convention
   const counts = `Degrees count from the tonic, ${pretty(key.tonic)}, against the major scale.`
     + (key.kind && !beginner ? ` Chord numerals follow the key’s own scale (i, ii°, III, iv, v, VI, VII, and V for the major dominant): a convention.` : '');

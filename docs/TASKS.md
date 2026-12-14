@@ -324,7 +324,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** a; b §2.
 
 ### RR2.11 · N5 · Tuning detail at the right level, from the right point
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.11
 - **Outcome:** pure ratios and cents in the note panel are Advanced only. The ratio comes from the lattice
   point clicked, not the pitch class: the D of ii reads 10/9, 182¢.
 - **Test:** no "¢" in a Beginner or Intermediate note panel; the two Ds of C major read 10/9 and 9/8.

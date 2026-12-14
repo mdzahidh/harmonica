@@ -158,7 +158,27 @@ export function noteInKey(key: Key, note: string): NoteInKey {
     : `One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.`);
   if (!key.kind && s === 11) out.facts.push(`The leading tone: a half step below home, it rises to it.`);
   if (key.kind && s === 10) out.facts.push(`Natural minor’s ♭7 is a whole step below home, so it does not pull there; raised a half step it becomes the leading tone.`);
-  if (out.pedigree && out.pedigree !== 'the root') out.facts.push(`Its family tree: ${out.pedigree}.`);
-  if (out.ratio) out.facts.push(`In just intonation it sits ${out.ratio[0]}/${out.ratio[1]} above the tonic, ${out.cents}¢ (12-TET: ${s * 100}¢).`);
+  // (its pure pitch is not said here: the notes' ratio is chosen by pitch class, and a key holds two Ds, 9/8 and 10/9.
+  // The Advanced panel reads it from the lattice point clicked: purePitch. Finding N5)
+  return out;
+}
+
+/** A note's pure pitch, for the Advanced note panel (N5): read from the lattice point clicked, (da, db) steps of a
+ *  fifth and a major 3rd from home, so the key's two Ds differ (the D of V, 3², is 9/8, 203.9¢; the D of ii, 5·3⁻²,
+ *  is 10/9, 182.4¢). The ratio folded into the octave, its cents, the harmonic it is where the steps all go one way,
+ *  and how far its fret (12-TET) lies from it. */
+export function purePitch(da: number, db: number, home: string, nm: string): string[] {
+  const sup = (k: number) => String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
+  const lattice = [da ? `3${da === 1 ? '' : sup(da)}` : '', db ? `5${db === 1 ? '' : sup(db)}` : ''].filter(Boolean).join('·') || '1';
+  let num = 3 ** Math.max(da, 0) * 5 ** Math.max(db, 0), den = 3 ** Math.max(-da, 0) * 5 ** Math.max(-db, 0);
+  while (num >= 2 * den) den *= 2;
+  while (num < den) num *= 2;
+  const c = 1200 * Math.log2(num / den), et = mod(7 * da + 4 * db, 12) * 100, dev = ((c - et + 1800) % 1200) - 600;
+  const n = 3 ** Math.abs(da) * 5 ** Math.abs(db);
+  const ord = (k: number) => `${k}${k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th'}`;
+  const out = [`From ${home}: ${num}/${den} (${lattice} on the lattice), ${c.toFixed(1)}¢ above ${home}, octaves folded.`];
+  if (da >= 0 && db >= 0 && n > 1) out.push(`${nm} is the ${ord(n)} harmonic of ${home}, folded into the octave.`);
+  else if (da <= 0 && db <= 0 && n > 1) out.push(`${home} is the ${ord(n)} harmonic of ${nm}: ${nm} lies under home.`);
+  out.push(`Its fret is ${et}¢ above ${home}: the pure interval is ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ from it.`);
   return out;
 }
