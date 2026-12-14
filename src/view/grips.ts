@@ -14,7 +14,7 @@ const OPEN: [string, string?][] = [
   ['x02010'], ['020000'], ['022030'], ['xx0211'], ['x20202'],
   ['x02222'], ['022120'], ['xx0202'], ['320000'], ['x02212'], ['022020'],
   ['xx0233', '---134'], ['xx0230'], ['x02230'], ['x02200'], ['022200'], ['020200'], ['xx0213'],
-  ['x32030'], ['xx0101'], ['032010'], ['332010'], ['x20003'], ['200232'],
+  ['x32030'], ['x30033'], ['xx0101'], ['032010'], ['332010'], ['x20003'], ['200232'],
 ];
 /** the movable shapes, frets from the first string played (its root): E-form on the 6th string, A-form on the 5th,
  *  D-form on the 4th, and the top-string forms of the E shape */

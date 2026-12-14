@@ -494,6 +494,26 @@ once; the Mediums are the tasks below; the Lows wait for after the review.
 - **Outcome:** as decision 16; the article's line on borrowed chords says what the code does.
 - **Test:** chordScale: E♭, E♭maj7, Gm, Gm7 in C by the convention agreed.
 
+### RR3.11 · RNA1, RNA2, RNA3 · Shape names by the hand's reach; no badly voiced shape offered
+**Tier:** theory · **Status:** done 2026-12-14 RR3.11
+- **Outcome:** where a grip's roots fit two shapes, the way the hand reaches from its lowest root decides (Em7
+  xx2433 the D shape, B7 x24242 and ø7 x2323x the A shape). A shape that breaks the rules of voicing is offered only
+  if it is a taught grip; else the box says no shape fits (C13 857556).
+- **Test:** voic G6 (the ties), RNA2/RNA3 (the sweep); ui-check neck-box-names (Em7 xx2433 is D).
+
+### RR3.12 · RNA5, RNA6, RNA7, RNA8 · Grips and fingerings, as methods teach them
+**Tier:** theory · **Status:** todo
+- **Outcome:** the whole six-string G-form barre does not lead (its parts do); 3x333x is 2 x 3 3 3 x (a ring-finger
+  barre); the four-note grips with the 5th string muted are called drop-3 voicings, not shells; the E-form 7♭9 is
+  1 3 1 2 1 4 and Gmaj9 320202 a fingering methods give.
+- **Test:** a table of grips and fingerings in voicings.test.
+
+### RR3.13 · RNA4 · A taught grip is told from a shape that fits, on screen
+**Tier:** theory · **Status:** todo
+- **Outcome:** the line under the neck names the grip drawn and, where it is on the list, says it is a standard grip;
+  a shape off the list is called a shape that fits.
+- **Test:** ui-check neck-grips reads it.
+
 ## RR4 · Honest labels
 
 The app's own model called its own, one explanation called one explanation, standard terms first.
@@ -663,4 +683,4 @@ Done with Zahid, by day: he converges by reacting to a running build.
 Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that
 carries the whole state (DO-7), a compact Advanced view (U10, LVL-4), the keyboard (U5), articles in layers
 (KB-layers), a full phone and tablet layout, and the Low findings (K36, M7, N6, H10 (H9's tooltips), U9, KB-low, S4's
-code comments, the fresh read's RA21, RA22, RA24, RA25, RB7–RB10, and G18, G16's items RR3.6 left).
+code comments, the fresh read's RA21, RA22, RA24, RA25, RB7–RB10, G18 (G16's items RR3.6 left), and RNA9–RNA12).

@@ -124,6 +124,17 @@ export function shapeOf(v: Voicing, root: number, minor = false): string | null 
   const fits = Object.keys(ROOTS).filter(n => rs.every(([s]) => s in ROOTS[n]) &&
     new Set(rs.map(([s, f]) => mod(f - ROOTS[n][s], 12))).size === 1);
   if (fits.length === 1) return fits[0];
+  // two shapes share the roots played: the hand decides, which way it reaches from the lowest root (RNA1). From a
+  // root on the 6th string, up the neck is E (022100), down G (320003); on the 5th, up A (x02220, x24242), down C
+  // (x32010); on the 4th, up D (xx0232, xx2433), down E's top (xx3211); on the 3rd, up G, down A; on the 2nd, up C,
+  // down D; on the 1st, up E, down G
+  if (fits.length === 2) {
+    const [s0, f0] = rs[0], rest = v.frets.filter((f, s): f is number => f !== null && f > 0 && s !== s0);
+    const up = rest.filter(f => f > f0).length, down = rest.filter(f => f < f0).length;
+    const WAY: Record<number, [string, string]> = { 0: ['E', 'G'], 1: ['A', 'C'], 2: ['D', 'E'], 3: ['G', 'A'], 4: ['C', 'D'], 5: ['E', 'G'] };
+    const [u, d] = WAY[s0];
+    if (up !== down && fits.includes(u) && fits.includes(d)) return up > down ? u : d;
+  }
   const own = boxes(root, minor), within = (f: number, b: Box) => (f === 0 ? b.lo === 0 : [0, 12, -12].some(d => f + d >= b.lo && f + d <= b.hi));
   const score = (n: string) => { const b = own.find(x => x.shape === n); return b ? v.frets.filter(f => f !== null && within(f, b)).length : -1; };
   return (fits.length ? fits : Object.keys(ROOTS)).reduce((p, q) => (score(q) > score(p) ? q : p));
@@ -177,8 +188,10 @@ const PLAIN: Voice = { upper: [], tension: [], guide: [] };
 
 /** the chord's shapes in a box as the neck offers them: well voiced first, then a grip players are taught (an open
  *  chord, then the E, A and D forms), then the fullest (one note per string), then the fewest fingers */
+// (a shape that breaks the rules of voicing is not offered at all unless players are taught it: in the box where
+// C13 has only 857556, its 9 on the bass and its 13 under the 3rd and 7th, the box says no shape fits; RNA2, RNA3)
 export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false) =>
-  boxVoicings(tones, bass, optional, b, voice, shells).sort((a, z) => misvoiced(a, voice) - misvoiced(z, voice)
+  boxVoicings(tones, bass, optional, b, voice, shells).filter(v => !misvoiced(v, voice) || standardness(v.frets) > 0).sort((a, z) => misvoiced(a, voice) - misvoiced(z, voice)
     || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers);
 
 /** how far a voicing breaks the rules of voicing (G8):

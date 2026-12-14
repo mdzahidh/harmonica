@@ -127,6 +127,9 @@ describe('G6: a shape is named from where its roots lie', () => {
     ['G', '320003', 7, false, 'G'], ['C', 'x32010', 0, false, 'C'], ['G in its C shape', 'x-10-9-7-8-7', 7, false, 'C'], ['G in its A shape', 'x-10-12-12-12-10', 7, false, 'A'],
     ['C/E', '032010', 0, false, 'C'], ['C/G', '332010', 0, false, 'C'], ['G/B', 'x20003', 7, false, 'G'], ['Bm in its E shape', '799777', 11, true, 'E'],
     ['C, G shape without the top', '8-7-5-5-5-x', 0, false, 'G'], ['Dm', 'xx0231', 2, true, 'D'], ['Em', '022000', 4, true, 'E'], ['Am', 'x02210', 9, true, 'A'],
+    // a tie between two shapes is decided by which way the hand reaches from the root (the fresh read of RR3, RNA1)
+    ['Em7, the D form', 'xx2433', 4, true, 'D'], ['B7, the A form', 'x24242', 11, false, 'A'], ['Bø7, the A form', 'x2323x', 11, true, 'A'],
+    ['C7, the A form', 'x35353', 0, false, 'A'], ['Fm, the top of the E shape', 'xx3111', 5, true, 'E'],
   ];
   for (const [name, s, r, m, want] of cases) it(`${name} ${s}: the ${want} shape`, () => expect(shapeOfChart(s, r, m)).toBe(want));
 });
@@ -167,5 +170,27 @@ describe('G11: the shell grips are offered from Intermediate', () => {
     });
   it('a shell is a standard grip, its 5th string muted; its fingers: 1 on the root (muting the 5th string)', () => {
     expect(fingersFor(chart('3x343x'))?.[0]).toBe(1);
+  });
+});
+
+// the fresh read of RR3 (RNA2, RNA3): a shape that breaks the rules of voicing is offered only if players are taught it
+import { misvoiced as mis_ } from '../src/view/voicings';
+import { standardness } from '../src/view/grips';
+describe('RNA2, RNA3: no badly voiced shape is offered unless it is a taught grip', () => {
+  it('C13 in C major’s box at frets 4–8: 857556 (its 9 on the bass, its 13 under the 3rd and 7th) is not offered', () => {
+    const r = readChord('C13'); if (!r.ok) throw new Error('C13');
+    const p = partsOf(r.chord), g = boxes(0, false).find(b => b.lo === 4)!;
+    expect(boxShapes(p.pcs, p.bass, p.optional, g, p.voice, true).map(fs_)).not.toContain('857556');
+  });
+  it('over the 21 chord types on 12 roots in every box of every key, every shape offered is well voiced or taught', () => {
+    const wins = new Map<string, ReturnType<typeof boxes>[0]>();
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const b of boxes(k, m)) wins.set(`${b.lo}-${b.hi}`, b);
+    const bad: string[] = [], ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+    for (const b of wins.values()) for (const root of ROOTS) for (const t of CHORD_TYPES) {
+      const r = readChord(root + t.sym); if (!r.ok) continue;
+      const p = partsOf(r.chord);
+      for (const v of boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true)) if (mis_(v, p.voice) && !standardness(v.frets)) bad.push(`${root}${t.sym} ${fs_(v)}`);
+    }
+    expect(bad).toEqual([]);
   });
 });

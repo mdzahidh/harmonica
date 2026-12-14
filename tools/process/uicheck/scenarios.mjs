@@ -280,7 +280,7 @@ export const SCENARIOS = [
   { name: 'neck-held', finding: 'G5', does: 'In C major type Cmaj7 and pick the third box (frets 4–8): the neck draws the top-string form, xxx557, not the six-string barre 875557, whose notes two frets past the barre on both sides no hand reaches.',
     async run(t) { const got = await neckShape(t, '0', 'Cmaj7', 2); check(got === 'xxx557', `Cmaj7 in C's box at frets 4–8: ${got}`); } },
 
-  { name: 'neck-box-names', finding: 'G6, G12', does: 'In C major type G and walk its five boxes: each box\'s label names the CAGED shape drawn in it, read from the strings its roots lie on (E 6 4 1, D 4 2, C 5 2, A 5 3, G 6 3 1). Pick a box\'s second shape: the label follows it. Then type F: on its first draw, and with All boxes on, every label names the shape drawn in that box, not a shape picked before.',
+  { name: 'neck-box-names', finding: 'G6, G12', does: 'In C major type G and walk its five boxes: each box\'s label names the CAGED shape drawn in it, read from the strings its roots lie on (E 6 4 1, D 4 2, C 5 2, A 5 3, G 6 3 1). Pick a box\'s second shape: the label follows it. Then type F: on its first draw, and with All boxes on, every label names the shape drawn in that box, not a shape picked before. Em7 drawn as xx2433 is the D shape, not E.',
     async run(t) { const bad = [], pg = await t.open('/#0');
       const ROOTS = { E: { 0: 0, 2: 2, 5: 0 }, D: { 2: 0, 4: 3 }, C: { 1: 0, 4: -2 }, A: { 1: 0, 3: 2 }, G: { 0: 0, 3: -3, 5: 0 } }, TUN = [40, 45, 50, 55, 59, 64];
       const nameOf = (fr, root) => { const rs = fr.flatMap((f, s) => (f !== null && (TUN[s] + f) % 12 === root ? [[s, f]] : []));
@@ -305,6 +305,11 @@ export const SCENARIOS = [
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
       const all = await pg.$$eval('.dock-body g.boxlab:not(.all) .l', e => e.map(x => x.textContent.trim()));
       if (all.join('') !== alone.join('')) bad.push(`F, all boxes: labelled ${all.join(' ')}, each box alone ${alone.join(' ')}`);
+      // a D-form grip is named the D shape, not E (RNA1): Em7 in C's box at frets 2–6 is xx2433
+      await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(100);
+      await type(pg, 'Em7'); await pg.waitForTimeout(150); await pick(1);
+      const em = (await drawn()).map(f => f ?? 'x').join(''), lem = await label();
+      if (em === 'xx2433' && lem !== 'D') bad.push(`Em7 xx2433 labelled ${lem}, not D`);
       check(!bad.length, some(bad, 6)); } },
 
   { name: 'blues-scales', finding: 'G7, G14', does: 'In the Blues view in A, click the bars of A7, D7 and E7: the line under the neck names each chord\'s own scale as its Mixolydian (A, D, E Mixolydian) and its parent major scale, never a scale of A minor, and offers over all three chords only the minor pentatonic and the blues scale. Pick the major pentatonic and walk its five boxes: each holds two notes on every string (the box at the nut may carry one more, as the minor pentatonic\'s does).',
