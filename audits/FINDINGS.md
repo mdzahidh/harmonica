@@ -23,7 +23,6 @@ caught it.
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
 | M2 | High | On the circle of fifths one major chord per key cannot be picked by its name: clicking "G (V)" in C selects Em | MAP-2 | b §5 | open |
-| N3 | High | The note panel is titled by the lattice spelling, not by the name clicked: C♯ opens as D♭, G can open as F𝄪 | SPELL-1 | b §6 | open |
 | G4 | High | The playability test rejects standard open chords: A7 is never x02020, and D°7 has no shape at the nut | VOIC-2 | b §7 | open |
 | G5 | High | The six-string G-form major 7th has a fingering no hand holds | VOIC-1 | b §7 | open |
 | G6 | High | A voicing whose lowest root is on the 4th string is always named "D shape" | NECK-2 | b §7 | open |
@@ -34,7 +33,6 @@ caught it.
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
 | K16 | Medium | ii° → V shows F → G♯, an augmented 2nd, as the voice move | THEORY-4 | a; b §2 | open (decision 1 agreed 2026-12-13: TASKS.md) |
-| N2 | Medium | Degrees in a minor key: natural-minor carets (3̂) in the heading, major-based numbers (♭3) in the facts | THEORY-9 | a; b §2 | open (decision 2 agreed 2026-12-13: TASKS.md) |
 | K29 | Medium | "Smoothest moves" lists the parallel move twice, under two spellings (A♭m and G♯m) | SPELL-2 | b §4 | open |
 | K30 | Medium | Tritone substitutes are spelled with double flats and F♭ or C♭ roots in the Key view (B𝄫7, E𝄫7) | SPELL-2 | b §4 | open |
 | K32 | Medium | Borrowed ♭VI and ♭II have no "Where it goes" below Advanced | THEORY-3 | b §4 | open |
@@ -44,7 +42,6 @@ caught it.
 | M4 | Medium | A second name on the map carries a degree no analysis uses | THEORY-1 | b §5 | open |
 | M5 | Medium | The Advanced hover measures every note from C, whatever the key | SPELL-2 | b §5 | open |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | open |
-| N4 | Medium | The note panel's heading degree and its description can disagree ("degree ♯2̂" above "♭3: the blue note") | THEORY-9 | b §6 | open |
 | N5 | Medium | Tuning detail in the note panel is at the wrong level and tied to the wrong point | LVL-3, DEEP-2 | b §6 | open |
 | G8 | Medium | The voicing score puts tensions next to the bass (Cadd9 as x30010) | VOIC-2 | b §7 | open |
 | G9 | Medium | Shapes players do not use at the nut | VOIC-2 | b §7 | open |
@@ -74,7 +71,7 @@ caught it.
 | R3 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | K36 | Low | Smaller items in the chord panel ("I6" for C6; the typing of F♯♯ and E♭♭ was fixed in RR2.4) | THEORY-1, DO-3 | b §4 | open |
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
-| N6 | Low | "Degrees count from the tonic" does not say against which scale; "plain minor" here is "natural minor" elsewhere | THEORY-9, UXC-1 | b §6 | open |
+| N6 | Low | "Plain minor" here is "natural minor" elsewhere (its first half, which scale the degrees count against, fixed in RR2.6) | THEORY-9, UXC-1 | b §6 | open |
 | G16 | Low | Smaller items on the neck, and the default string set for triads | VOIC-4, LVL-3 | b §7 | open (decision 10 agreed 2026-12-13: TASKS.md) |
 | B11 | Low | A "7th harmonic" tag remains at Beginner in the Blues view | LVL-3 | b §8 | open |
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
@@ -85,6 +82,9 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| N3 | High | The note panel is titled by the lattice spelling, not by the name clicked: C♯ opens as D♭, G can open as F𝄪 | SPELL-1 | b §6 | fixed 2026-12-13 RR2.6 |
+| N4 | Medium | The note panel's heading degree and its description can disagree ("degree ♯2̂" above "♭3: the blue note") | THEORY-9 | b §6 | fixed 2026-12-13 RR2.6 |
+| N2 | Medium | Degrees in a minor key: natural-minor carets (3̂) in the heading, major-based numbers (♭3) in the facts | THEORY-9 | a; b §2 | fixed 2026-12-13 RR2.6 |
 | K37 | High | The V chord of a minor key is treated three ways: "the tension chord" in the panel, "Outside A minor" on the neck, unnumbered and uncolored on the map | THEORY-2, UXC-2 | b §4 | fixed 2026-12-13 RR2.5 |
 | K34 | Medium | In a minor key, VII is labeled "dominant" with no qualifier | THEORY-2 | b §4 | fixed 2026-12-13 RR2.5 |
 | K41 | Medium | C♭ typed opens as B: the spelling typed is changed without a word | SPELL-1 | b §14 | fixed 2026-12-13 RR2.4 |

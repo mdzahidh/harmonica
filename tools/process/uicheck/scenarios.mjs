@@ -118,6 +118,24 @@ export const SCENARIOS = [
           if (/its scale/.test(r.neck)) bad.push(`${lv}, ${typed}: the neck says "${r.neck.slice(0, 90)}"`); } }
       check(!bad.length, some(bad, 3)); } },
 
+  { name: 'note-names', finding: 'N3', does: 'Click every note drawn on the map in C, E and D♭ major, in A and D♯ minor, and in each of the 12 blues: the note panel is titled by the name the map shows there (C♯ in a blues in A, never D♭; G in E major, never F𝄪), and no degree carries a caret.',
+    async run(t) { const bad = [];
+      const clickAll = async (pg, where) => {
+        const n = await pg.$$eval('svg.map g.note:not(.rep)', gs => gs.length);
+        for (let i = 0; i < n; i++) {
+          const label = await pg.$$eval('svg.map g.note:not(.rep)', (gs, i) => gs[i].querySelector('text:not(:empty)')?.textContent.replace(/ \(.*\)$/, '').trim() ?? '', i);
+          if (!label || label === '★') continue;
+          await pg.$$eval('svg.map g.note:not(.rep)', (gs, i) => gs[i].querySelector('circle[pointer-events=all]').dispatchEvent(new MouseEvent('click', { bubbles: true })), i);
+          await pg.waitForTimeout(30);
+          const h = await title(pg), text = await panelText(pg);
+          if (h !== label) bad.push(`${where}: clicked ${label}, the panel says ${h}`);
+          if (/\u0302/.test(text)) bad.push(`${where} ${label}: a degree with a caret`);
+        } };
+      for (const path of ['/', '/#4', '/#1', '/#9m', '/#3m']) { const pg = await t.open(path); await clickAll(pg, path); }
+      const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
+      for (const r of roots) { await pg.click(`button.root[data-r="${r}"]`); await clickAll(pg, `blues ${(await pg.textContent(`button.root[data-r="${r}"]`)).trim()}`); }
+      check(!bad.length, some([...new Set(bad)], 4)); } },
+
   { name: 'levels', does: 'Switch between Beginner, Intermediate and Advanced with G7 open in C major: the panel changes, and Beginner reads shortest.',
     async run(t) { const pg = await t.open('/?chord=G'); await type(pg, 'G7'); const len = {};
       for (const lv of LEVELS) { await pg.click(`button[data-level=${lv}]`); check(await pg.evaluate(() => document.body.dataset.level) === lv, `${lv}: not applied`); len[lv] = (await panelText(pg)).length; }

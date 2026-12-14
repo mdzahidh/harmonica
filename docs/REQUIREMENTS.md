@@ -56,13 +56,13 @@ Aliases (files in `tests/`):
 | THEORY-6 | The one-step moves (parallel, relative, leading-tone exchange), the chromatic mediants, the slide and the hexatonic pole are those of neo-Riemannian theory, each its own inverse. | G1, G8 | M | ✅ | `theory: P, R, L are reflections across the three edges`, `res: chromatic moves` |
 | THEORY-7 | The keys that contain a chord, a key's relative and its parallel are right in all 24 keys, and a theoretical key is shown as the key players write. | G1 | M | ✅ | `theory: keys that contain a triad`, `theory: key tonics as the map spells them` |
 | THEORY-8 | A chord's scale, tensions and avoid notes follow chord-scale theory: the key's scale from the chord's root where the chord is in the key, the usual scale for it elsewhere, and said so. | G1, G3 | M | 🟡 | `scale: the chord scale`, `scale: avoid notes: a half step above a chord tone`, `scale: triads over the root` |
-| THEORY-9 | A note's degree, its place on or off the scale and the key's chords that hold it are right, and the heading and the description agree. | G1 | M | 🟡 | `notes: a note in a key` |
+| THEORY-9 | A note's degree, its place on or off the scale and the key's chords that hold it are right, and the heading and the description agree. | G1 | M | 🟡 | `notes: a note in a key`, `home: in all 24 keys, every note drawn: the panel’s name is the map’s first line, and its heading and description give one degree`, `home: a minor key’s notes are numbered against the major scale: A minor is 1 2 ♭3 4 5 ♭6 ♭7, its raised 7th 7` |
 
 ### SPELL — One spelling rule
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| SPELL-1 | Notes and chords are spelled by letter and interval, never by fret, and the name a user typed or clicked is the name shown. | G1, G9 | M | 🟡 | `theory: spelling by interval`, `chord-text: keeps the spelling typed, so G♯ and A♭ are different places`, `story: one lattice, one spelling with the Tonnetz view`, `home: the key’s diminished chord, spelled from the key`, `chord-text: keeps C♭, F♭, B♯ and E♯ as typed (C♭ is IV of G♭ major, VI of E♭ minor)`, `ui-check: type-chord` |
+| SPELL-1 | Notes and chords are spelled by letter and interval, never by fret, and the name a user typed or clicked is the name shown. | G1, G9 | M | ✅ | `theory: spelling by interval`, `chord-text: keeps the spelling typed, so G♯ and A♭ are different places`, `story: one lattice, one spelling with the Tonnetz view`, `home: the key’s diminished chord, spelled from the key`, `chord-text: keeps C♭, F♭, B♯ and E♯ as typed (C♭ is IV of G♭ major, VI of E♭ minor)`, `ui-check: type-chord`, `ui-check: note-names` |
 | SPELL-2 | Chords are spelled as players write them: no chord on a double-flat root, and no chord listed twice under two spellings. | G1, G5 | M | 🟡 | `ui-check: sweep-spelling`, `ui-check: sweep-duplicates`, `trans: a chord outside the key gets its secondary dominant and substitute, spelled as players write them` |
 
 ### MODEL — The app's own model, locked and labeled

@@ -7,6 +7,7 @@ import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S, HOME } from './svg';
+import { drawn, ordered } from './homeMap';
 import { functionOf, type Mark } from './theory';
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
@@ -279,10 +280,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // 5ths and 3rds) comes second, in italics, under the fret's plain name (G): the guitar's name first, the
     // lattice's kept. Single sharps and flats keep the lattice's order (C♯ / D♭)
     const dbl = n.names.length === 2 && /♯♯|♭♭/.test(n.names[0]);
-    // Beginner: one name, the fret's; a repeat, none
-    const lines = beginner ? (n.used ? [dbl ? n.names[1] : n.names[0]] : []) : dbl ? [n.names[1], n.names[0]] : n.names;
+    // Beginner: one name, the fret's; a repeat, none (the order is the one the note panel takes its title from)
+    const lines = beginner ? (n.used ? [ordered(n.names)[0]] : []) : ordered(n.names);
     lines.forEach((ln, i) => {
-      const lattice = dbl && i === 1 && !beginner, txt = (n.used ? ln : ln.replace(/ \(.*\)$/, '')).replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+      const lattice = dbl && i === 1 && !beginner, txt = drawn(n.used ? ln : ln.replace(/ \(.*\)$/, ''));
       g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
         fill: lattice ? mute : ink, 'text-anchor': 'middle' }, txt));
     });

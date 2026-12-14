@@ -52,8 +52,6 @@ const sec = (title: string, ...body: Node[]) => H('section', { class: 'psec' }, 
 const group = (title: string, note: string, ...body: Node[]) =>
   H('div', { class: 'pgroup' }, H('h2', { class: 'gtitle' }, title), ...(note ? [H('p', { class: 'gnote' }, note)] : []), ...body);
 
-/** a degree as a Beginner reads it: "the 4th note", "the ♭6th note" (the map's degree, 1 … 7 with any accidental) */
-const nth = (d0: string) => { const d = d0.replace(/\u0302/g, ''), m = d.match(/(\d)$/); if (!m) return d; const k = +m[1]; return `${d.slice(0, -1)}${k}${k === 1 ? 'st' : k === 2 ? 'nd' : k === 3 ? 'rd' : 'th'}`; };
 
 /** the note panel, by level (as the chord panel): the home key first, then the chords built on the note.
  *  Beginner: its place in the key and the key's chords that hold it; Intermediate adds its role, the key's chords on
@@ -67,7 +65,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   box.append(
     H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt && !beginner ? `note · also ${pretty(alt)}` : 'note'))),
     H('p', { class: 'pkey' }, ...(raised ? [beginner ? `The raised 7th of ${keyName}` : `The raised 7th of ${keyName} · degree ${mapDegree}`]
-      : k.onScale ? [beginner ? `The ${nth(mapDegree)} note of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
+      : k.onScale ? [beginner ? `Note ${mapDegree} of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
       : [H('span', { class: 'warn' }, warnIcon(), `Off the ${keyName} scale`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));
 
   // ---- the home key
@@ -89,7 +87,10 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   if (k.facts.length && !beginner) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
   // (where the notes already give its pure pitch, in cents, they say it)
   if (adv && pure?.length && !k.facts.some(f => f.includes('¢'))) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));
-  box.append(group(beginner ? `${n} in ${keyName}` : `Note ${n}: in the context of the key of ${keyName}`, beginner ? '' : `Degrees count from the tonic, ${pretty(key.tonic)}.`, ...keyBody));
+  // one numbering for notes, said once (decision 2); a minor key's chord numerals are the classical convention
+  const counts = `Degrees count from the tonic, ${pretty(key.tonic)}, against the major scale.`
+    + (key.kind && !beginner ? ` Chord numerals follow the key’s own scale (i, ii°, III, iv, v, VI, VII, and V for the major dominant): a convention.` : '');
+  box.append(group(beginner ? `${n} in ${keyName}` : `Note ${n}: in the context of the key of ${keyName}`, counts, ...keyBody));
 
   // ---- chords built on it, in any key (Beginner: the major and minor chords only)
   const groups = [...new Set(CHORD_TYPES.map(c => c.group))].filter(g => !beginner || g === 'Triads');

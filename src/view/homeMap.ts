@@ -19,13 +19,24 @@ export const mapRoot = (r: number, k: '' | 'm') => k === '' ? r : mod(r + 3, 12)
 const MAJOR = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const MINOR = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'];
 export const tonicName = (r: number, k: '' | 'm') => (k === '' ? MAJOR : MINOR)[mod(r, 12)];
-const STEPS = { '': [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
-/** a note's scale degree (♭3̂, ♯4̂ …) in the key on root r, counted by letter from the tonic as tonicName spells it
- *  (core's degreeOf spells the root its own way, E♭ for D♯ minor, and gives C♯ there as ♯♯6̂) */
+const MAJOR_STEPS = [0, 2, 4, 5, 7, 9, 11];
+/** a note's degree (♭3, ♯4 …) in the key on root r, counted by letter from the tonic as tonicName spells it and
+ *  numbered against the major scale in either mode, with no caret: A minor's own notes are 1 2 ♭3 4 5 ♭6 ♭7, the
+ *  guitar and jazz convention (decision 2). (Core's degreeOf spells the root its own way, E♭ for D♯ minor.) */
 export function keyDegree(nm: string, f: number, r: number, k: '' | 'm') {
   const L = (x: string) => 'CDEFGAB'.indexOf(x[0]);
-  const d = mod(L(nm) - L(tonicName(r, k)), 7), diff = mod(f - (r + STEPS[k][d]) + 6, 12) - 6;
-  return (diff > 0 ? '♯'.repeat(diff) : '♭'.repeat(-diff)) + (d + 1) + '̂';
+  const d = mod(L(nm) - L(tonicName(r, k)), 7), diff = mod(f - (r + MAJOR_STEPS[d]) + 6, 12) - 6;
+  return drawn((diff > 0 ? '♯'.repeat(diff) : '♭'.repeat(-diff)) + (d + 1));
+}
+/** a label as drawn: its degree without core's caret (2̂ → 2), and 𝄪 𝄫 for ♯♯ ♭♭ (decision 2: no carets; core's
+ *  labels are locked and stay as they are, only what is drawn changes) */
+export const drawn = (s: string) => s.replace(/\u0302/g, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+/** a note's names in the order the map draws them, and as the note panel takes them: the name shown first (a fret's plain name before a spelling with a double
+ *  sharp or flat, which the lattice reaches a comma off), then the other one; without the degree */
+export const ordered = (names: string[]) => names.length === 2 && /♯♯|♭♭|𝄪|𝄫/.test(names[0]) ? [names[1], names[0]] : names;
+export function shownNames(names: string[]): { name: string; alt?: string } {
+  const [a, b] = ordered(names).map(n => drawn(n.replace(/ \(.*\)$/, '')));
+  return b === undefined ? { name: a } : { name: a, alt: b };
 }
 
 /** below: rows of notes under the neighbourhood. The Key view adds one: it repeats the pitches three rows

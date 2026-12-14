@@ -283,7 +283,7 @@ What the app derives. Each needs a sweep over every key and level as its test.
 - **Evidence:** b §4.
 
 ### RR2.6 · N3, N4, N2 · A note is named as it was clicked, and numbered one way
-**Tier:** theory · **Waits on:** decision 2 for the numbering · **Status:** todo
+**Tier:** theory · **Waits on:** decision 2 for the numbering · **Status:** done 2026-12-13 RR2.6
 - **Outcome:** the note panel's title and chord list use the name shown where the user clicked (C♯ in a
   blues in A, never D♭). The other spelling is the "also" line from Intermediate. The heading's degree and
   the description's degree are the same number.

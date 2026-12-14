@@ -4,7 +4,7 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { homeMap, keyDegree, mapRoot, tonicName } from './homeMap';
+import { homeMap, keyDegree, mapRoot, shownNames, tonicName } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
@@ -517,7 +517,7 @@ function showBluesSelection() {
   const root = bluesRoot();
   lineSlot.replaceChildren();
   if (selNote) {
-    const [nm, alt] = names(selNote);
+    const { name: nm, alt } = noteNames(selNote);
     renderBluesNote(panel, root, nm, alt, () => selectNote(null), settings.level);
     handle.selectNote(selNote);
     showCard(null);
@@ -596,6 +596,9 @@ let fromTyping = false;
 let pinAt: Pt[] | null = null;
 const clearTyped = () => { if (!fromTyping) pinAt = null; if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
 function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
+/** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
+ *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
+const noteNames = (p: Pt) => shownNames(model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? names(p));
 function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; draw(); } else { showSelection(); remember(); } }
 
 // ---------------------------------------------------------------- back and forth
@@ -610,7 +613,7 @@ function current(): Stop {
   const h = home.join();
   if (typed) return { home: h, kind: 'typed', text: typed.name, at: pinAt };
   if (selected) { const tr = triadOf(selected); return { home: h, kind: 'tri', place: selected.place.join(), name: triadName(tr) }; }
-  if (selNote) return { home: h, kind: 'note', p: selNote, name: names(selNote)[0] };
+  if (selNote) return { home: h, kind: 'note', p: selNote, name: noteNames(selNote).name };
   return { home: h, kind: 'none' };
 }
 function remember() {
@@ -828,7 +831,7 @@ function showSelection() {
     return;
   }
   if (selNote) {   // a note: its own panel; a chord row draws the chord on the map from it
-    const [nm, alt] = names(selNote);
+    const { name: nm, alt } = noteNames(selNote);
     renderNotePanel(panel, nm, alt, keyDegree(nm, fret(selNote), home[0], home[1]), keyOf(), keyName(),
       { chord: c => { noteChord = c; handle.chord(c); showCard(c?.name ?? null); }, close: () => selectNote(null) }, settings.level, pureLines(selNote, nm));
     paintSelection();

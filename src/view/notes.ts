@@ -61,23 +61,33 @@ const byDegree = (s: string | undefined, kind: '' | 'm') => s?.replace(NOTE_NAME
   kind === 'm' && nm === 'A' && at === 0 && /^A [a-z]/.test(s) ? all : pre + degreeIn({ tonic: kind ? 'A' : 'C', kind }, nm));
 const cents = ([n, d]: [number, number]) => Math.round(1200 * Math.log2(n / d));
 
-/** what a note off the scale usually means, by half steps above the tonic: standard teaching */
-const OFF: Record<'' | 'm', Record<number, string>> = {
+/** what a note off the scale usually means, by half steps above the tonic: standard teaching. Each reading of the
+ *  pitch (♭2 or ♯1) has its own line, and the note's line says first what it is as spelled, by the degree its
+ *  heading gives (numbered against the major scale in either mode, decision 2) */
+const OFF: Record<'' | 'm', Record<number, [string, string][]>> = {
   '': {
-    1: '♭2 (or ♯1): the Neapolitan’s root and the Phrygian color; as ♯1 it leads up to 2, the 3rd of V7/ii.',
-    3: '♭3: the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI).',
-    6: '♯4 (or ♭5): the Lydian 4th, and the leading tone of V, the 3rd of V7/V; as ♭5, the blues’ passing note.',
-    8: '♭6 (or ♯5): borrowed from the parallel minor (iv, ♭VI); as ♯5 it leads up to 6, the 3rd of V7/vi.',
-    10: '♭7: the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, the Mixolydian cadence), and the 7th of I7 (V7/IV).',
+    1: [['♭2', 'the Neapolitan’s root and the Phrygian color'], ['♯1', 'it leads up to 2: the 3rd of V7/ii']],
+    3: [['♭3', 'the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI)']],
+    6: [['♯4', 'the Lydian 4th, and the leading tone of V: the 3rd of V7/V'], ['♭5', 'the blues’ passing note']],
+    8: [['♭6', 'borrowed from the parallel minor (iv, ♭VI)'], ['♯5', 'it leads up to 6: the 3rd of V7/vi']],
+    10: [['♭7', 'the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, the Mixolydian cadence), and the 7th of I7 (V7/IV)']],
   },
   m: {
-    1: '♭2: the Neapolitan’s root (♭II) and the Phrygian color.',
-    4: 'The major 3rd: the Picardy third, and the parallel major’s 3rd.',
-    6: '♭5 (or ♯4): the blue note; as ♯4 it leads up to 5, the 3rd of V7/V.',
-    9: 'The raised 6th of melodic minor and Dorian: it makes iv major (IV).',
-    11: 'The raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home.',
+    1: [['♭2', 'the Neapolitan’s root (♭II) and the Phrygian color']],
+    4: [['3', 'the Picardy third: the parallel major’s 3rd']],
+    6: [['♭5', 'the blue note'], ['♯4', 'it leads up to 5: the 3rd of V7/V']],
+    9: [['6', 'the raised 6th of melodic minor and Dorian: it makes iv major (IV)']],
+    11: [['7', 'the raised 7th of harmonic minor: the leading tone, a half step below home. It makes V and V7, the real pull home']],
   },
 };
+/** a note off the scale, said as spelled: its own reading first, then the other */
+function offLine(key: Key, s: number, degree: string) {
+  const rs = OFF[key.kind][s];
+  if (!rs) return undefined;
+  const mine = rs.find(([d]) => d === degree), own = mine ?? rs[0], others = rs.filter(r => r !== own);
+  // spelled another way (D♯ in C, ♯2): the same pitch as the reading that has a line, said so
+  return (mine ? `${own[0]}: ${own[1]}.` : `${degree}, the same pitch as ${own[0]}: ${own[1]}.`) + others.map(([d, t]) => ` As ${d}, ${t}.`).join('');
+}
 /** a minor key's notes: the data names each note's caste (rest, homeward, away); its lines name notes,
  *  so these say the same by degree: standard teaching */
 const MINOR_ROLE: Record<number, string> = {
@@ -110,10 +120,10 @@ export interface NoteInKey {
   facts: string[];
 }
 export function noteInKey(key: Key, note: string): NoteInKey {
-  const s = mod(pcOf(note) - pcOf(key.tonic), 12), degree = degreeIn(key, note);
+  const s = mod(pcOf(note) - pcOf(key.tonic), 12), degree = pretty(degreeIn(key, note));   // 𝄫7, as the map writes it
   const onScale = inKey(key, [note], true);
   const out: NoteInKey = { degree, onScale, inChords: [], onIt: [], facts: [] };
-  if (!onScale) out.off = OFF[key.kind][s];
+  if (!onScale) out.off = offLine(key, s, degree);
   // the notes' data, by half steps above the tonic (written for C major and A minor)
   if (key.kind === '') {
     const d = MAJ.find(n => n.pc === s);

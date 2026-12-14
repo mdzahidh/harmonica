@@ -140,8 +140,9 @@ describe('key tonics as the map spells them', () => {
   it('D♭ major, D♯ minor, G♯ minor', async () => {
     const { tonicName, keyDegree } = await import('../src/view/homeMap');
     expect([tonicName(1, ''), tonicName(3, 'm'), tonicName(8, 'm'), tonicName(10, 'm'), tonicName(6, '')]).toEqual(['D♭', 'D♯', 'G♯', 'B♭', 'F♯']);
-    expect(keyDegree('B', 11, 3, 'm')).toBe('6̂'); expect(keyDegree('C♯', 1, 3, 'm')).toBe('7̂');   // not ♯♯5̂, ♯♯6̂
-    expect(keyDegree('D♭', 1, 1, '')).toBe('1̂');
+    // numbered against the major scale (decision 2): in D♯ minor B is ♭6 and C♯ ♭7 (D♯ major has B♯ and C𝄪), not ♯♯5, ♯♯6
+    expect(keyDegree('B', 11, 3, 'm')).toBe('♭6'); expect(keyDegree('C♯', 1, 3, 'm')).toBe('♭7');
+    expect(keyDegree('D♭', 1, 1, '')).toBe('1');
   });
 });
 

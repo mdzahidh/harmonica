@@ -59,3 +59,36 @@ describe('K37: a minor key’s V on the map (decision 4)', () => {
     }
   });
 });
+
+describe('N3, N4, N2: a note is named as it was clicked, and numbered one way (decision 2)', () => {
+  it('in all 24 keys, every note drawn: the panel’s name is the map’s first line, and its heading and description give one degree', async () => {
+    const { shownNames, ordered, keyDegree, tonicName, drawn } = await import('../src/view/homeMap');
+    const { noteInKey } = await import('../src/view/notes');
+    const bad: string[] = [];
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const key = { tonic: tonicName(r, k), kind: k }, m = homeMap(r, k);
+      for (const n of m.notes.filter(x => x.used)) {
+        const shown = shownNames(n.names), first = drawn(ordered(n.names)[0]).replace(/ \(.*\)$/, '');
+        if (shown.name !== first) bad.push(`${key.tonic}${k}: the map shows ${first}, the panel ${shown.name}`);
+        const d = keyDegree(shown.name, fret([n.a, n.b]), r, k), nk = noteInKey(key, shown.name);
+        if (/̂/.test(d) || nk.degree !== d) bad.push(`${key.tonic}${k} ${shown.name}: heading ${d}, panel ${nk.degree}`);
+        if (nk.off && !nk.off.startsWith(`${d}:`) && !nk.off.startsWith(`${d}, the same pitch as `)) bad.push(`${key.tonic}${k} ${shown.name} (${d}): "${nk.off.slice(0, 40)}"`);
+        // the label drawn carries the same degree, with no caret
+        const lab = drawn(ordered(n.names)[0]).match(/\((.*)\)$/)?.[1];
+        if (lab && lab !== d) bad.push(`${key.tonic}${k} ${shown.name}: the map says (${lab}), the panel ${d}`);
+      }
+    }
+    expect([...new Set(bad)].slice(0, 10)).toEqual([]);
+  });
+  it('the lattice’s spelling is the "also" line, not the title: G in E major (not F𝄪), C♯ / D♭ as drawn', async () => {
+    const { shownNames } = await import('../src/view/homeMap');
+    expect(shownNames(['F♯♯ (♯♯2̂)', 'G (♭3̂)'])).toEqual({ name: 'G', alt: 'F𝄪' });
+    expect(shownNames(['C♯ (♯1̂)', 'D♭ (♭2̂)'])).toEqual({ name: 'C♯', alt: 'D♭' });
+    expect(shownNames(['C♯ (3)'])).toEqual({ name: 'C♯' });
+  });
+  it('a minor key’s notes are numbered against the major scale: A minor is 1 2 ♭3 4 5 ♭6 ♭7, its raised 7th 7', async () => {
+    const { keyDegree } = await import('../src/view/homeMap');
+    expect(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'G♯'].map(n => keyDegree(n, ({ A: 9, B: 11, C: 0, D: 2, E: 4, F: 5, G: 7, 'G♯': 8 } as Record<string, number>)[n], 9, 'm')))
+      .toEqual(['1', '2', '♭3', '4', '5', '♭6', '♭7', '7']);
+  });
+});

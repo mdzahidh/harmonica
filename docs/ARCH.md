@@ -50,11 +50,11 @@ Three rules hold the structure together:
 | `halfSteps.ts` | Moves that change one note by a half step |
 | `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed`, a slash bass that is not a chord tone `foreignBass` |
 | `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale. A role needs its premises (`jobIn`): the chord is a kind the panel knows (`knownKind`) and holds the triad the role is read from (`triadQ`); a bass outside the chord (`foreignBass`, G7/C♯) gets no numeral, role or key move |
-| `notes.ts` | A note on its own: the chords built on it, what it is in the key |
+| `notes.ts` | A note on its own: the chords built on it, what it is in the key; a note off the scale is described by its own reading first (♯1 or ♭2), as its heading numbers it |
 | `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads; in a minor key a chord whose only note off natural minor is the raised 7th (V, V7, vii°7) takes harmonic minor's scale and is the key's own |
 | `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings |
 | `bluesContext.ts`, `bluesMoves.ts` | A note or chord in the blues; the guide tones' moves |
-| `homeMap.ts` | A minor key drawn on its relative major's map; its major V, which core (natural minor) leaves unnumbered, numbered V there (decision 4) |
+| `homeMap.ts` | A minor key drawn on its relative major's map; its major V, which core (natural minor) leaves unnumbered, numbered V there (decision 4). A note's degree (`keyDegree`), numbered against the major scale in either mode with no caret (decision 2); a label as drawn (`drawn`: core's locked labels lose their caret only on screen) and a note's names in the order the map draws them (`shownNames`), which titles the note panel |
 | `infoFacts.ts` | The ⓘ popups' facts: a sentence about the key or the chord on screen, for each term |
 
 **The UI (`src/view/`)**
