@@ -48,7 +48,8 @@ Three rules hold the structure together:
 | `transitions.ts` | Moves out of and into a chord, named and ranked in the home key; numerals; the lines from the bundled key-story data |
 | `resolutions.ts` | Where a chord goes: cadences and resolutions, the commonest first; how the notes of two chords move, note by note |
 | `halfSteps.ts` | Moves that change one note by a half step |
-| `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice |
+| `chordText.ts` | A typed chord symbol or note list, read and placed on the lattice; notes that spell no named chord are marked `unnamed` |
+| `chordRead.ts` | Everything the chord panel claims about a chord in the home key, as data: its job (numeral, function, role, why it is outside), where it goes, what leads here, its smoothest and chromatic moves, what it stands in for, its colors. Swept by the unit tests; `chordPanel.ts` only draws it. Notes the app cannot name get nothing (`saysLess`), and the neck gives them no scale |
 | `notes.ts` | A note on its own: the chords built on it, what it is in the key |
 | `chordScale.ts` | A chord's scale, tensions, avoid notes and upper triads |
 | `voicings.ts` | Guitar voicings in standard tuning: the boxes, the shapes, the fingerings |
@@ -92,7 +93,7 @@ sits beside, it carries its own title and one line, and no "More" (`info.ts`, `I
 | `bin/ui-check` | Builds the app as a deploy would, serves that build, and walks its features in WebKit and Chromium like a user; times its speed and weight (`--dev` walks the dev server instead) | `tools/process/uicheck/scenarios.mjs`, `audit.json` | `.ui-check/results.json` |
 | `bin/goal-health` | Scores each goal and feature; builds the dashboard | `docs/`, `audits/FINDINGS.md`, the three results above | `.goal-health/index.html` |
 | `bin/release-check` | Says how far the current release is: its decisions, its tasks, the findings it must close, the last results | `docs/TASKS.md`, `audits/FINDINGS.md`, the results above | |
-| `bin/shot` | Opens an address of the app in WebKit and Chromium, light and dark, and saves the four pictures | | `.ui-check/shots/` |
+| `bin/shot` | Opens an address of the app in WebKit and Chromium, light and dark (`--type` types a chord in the Chord box first), and saves the four pictures | | `.ui-check/shots/` |
 | `bin/nightly` | The night: inbox, night queue, full checks, fixes, docs review, report, tag | `docs/NIGHT_QUEUE.md`, `docs/FEEDBACK_INBOX.md` | `docs/NIGHTLY_LOG.md`, `reports/` |
 | `bin/deploy` | Checks everything, then fast-forwards `main` and pushes; GitHub Actions publishes `main` | | |
 | `bin/run` | The dev server, or the production build served locally | | |

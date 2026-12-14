@@ -32,7 +32,7 @@ Aliases (files in `tests/`):
 | home | tests/homeMap.test.ts | story | tests/keyStory.test.ts |
 | blues-ctx | tests/bluesContext.test.ts | blues-moves | tests/bluesMoves.test.ts |
 | kb | tests/kb.test.ts | process | tests/process.test.ts |
-| facts | tests/infoFacts.test.ts | | |
+| facts | tests/infoFacts.test.ts | read | tests/chordRead.test.ts |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -79,7 +79,7 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| SAY-1 | Notes that spell no named chord are shown as their notes and intervals only. The app claims no numeral, role or resolution for them. | G1, G2 | M | 🟡 | `ui-check: typed-says-less`, `chord-text: takes the first as the root when they spell no named chord` |
+| SAY-1 | Notes that spell no named chord are shown as their notes and intervals only. The app claims no numeral, role or resolution for them. | G1, G2 | M | ✅ | `ui-check: typed-says-less`, `chord-text: takes the first as the root when they spell no named chord`, `read: every 3- and 4-note set on C with no named type, in any inversion, claims no numeral, role or move` |
 | SAY-2 | Text that cannot be read as a chord is refused with the reason, and the panel does not guess. | G1, G9 | M | ✅ | `chord-text: explains what it cannot read`, `ui-check: type-chord` |
 | SAY-3 | A statement appears only where it holds: a role, line or resolution written for one kind of chord is never shown for a chord it is false of. | G1 | M | 🟡 | manual: review audit |
 | SAY-4 | Where a point is a convention, or one explanation among several, the text says so. | G1, G8 | S | 🟡 | manual: review audit |

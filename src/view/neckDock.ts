@@ -5,6 +5,7 @@
 // own root (D Dorian counts from D: 1 2 ♭3 4 5 6 ♭7) or the chord's root (G7: 1 3 5 ♭7, the other notes as
 // tensions 9 11 13). The key's home is marked by a red star at each of its dots. Beside the neck, the scale's
 // table and its modes. The chord scale, avoid notes and upper triads are in the right panel (chordShapes.ts).
+import { saysLess } from './chordRead';
 import { mod } from '../core/cd';
 import { chordScale, triadsOver, type ChordScale } from './chordScale';
 import { parts } from './chordShapes';
@@ -142,6 +143,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const keyId = `${T}|${home.minor}`;
   if (modeFor !== keyId) { modeFor = keyId; modePick = home.minor ? 5 : 0; }
   const sc = c ? chordScale(c, key) : null;
+  // notes the app cannot name (C D♭ D) have no chord scale and no avoid notes: their notes and numbers only (SAY-1)
+  const less = !!c && saysLess(c);
   // the chord's scale as one of the key's modes (Em in C: E Phrygian), or -1 (E7 in A minor: E Phrygian dominant).
   // The table beside the neck never follows the chord by itself: the reader turns it, from the chips or the caption
   // (the chord scale's name may carry a gloss, "C Ionian (major)": the mode is the name before it)
@@ -325,7 +328,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // the blues, where the 4 over I7 is a staple
     // (only for a chord of the key, whose scale is one of the key's modes: an outside chord has no context to clash
     // with; and only where the chord is shown, its box, as its shape)
-    const av = advanced && v === 'chord' && !bl && sc && !sc.outside && (allOn || inside(f)) ? sc.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
+    const av = advanced && v === 'chord' && !bl && sc && !less && !sc.outside && (allOn || inside(f)) ? sc.notes.find(n => n.avoid && pcOf(n.name) === pc) : undefined;
     const cls = (pc === homePc ? ' home' : '') + (av ? ' avoid' : '');
     const dot = S('circle', { cx: x(f), cy: y(s), r: 7, class: 'sc-dot dim' + cls });
     if (av) { dot.append(S('title', {}, `${pretty(av.name)}, the ${av.label}: an avoid note over ${c!.name}`)); avoidSeen = true; }
@@ -518,7 +521,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     : v === 'chord'
     ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]),
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
-      ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`))
+      ' ', H('span', { class: 'ds-how' }, ...(less ? [`numbered from ${pretty(one)}`]
+        : [`numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`])))
     : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(scaleName)),
       ' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`)));
   const tools = H('div', { class: 'ds-tools' }, ...groups);

@@ -60,6 +60,7 @@ export interface TypedChord {
   shape: Pt[];           // each tone's lattice step from the root, the root first
   bass?: string;         // the note after a slash, or the lowest note listed
   type?: ChordType;      // the panel's chord type with the same tones, if any
+  unnamed?: true;        // notes typed that spell no chord the app can name, in any inversion (C D♭ D)
 }
 export type ReadResult = { ok: true; chord: TypedChord } | { ok: false; error: string };
 
@@ -106,7 +107,7 @@ function fromNotes(ns: string[]): ReadResult {
   }
   const root = uniq[0];
   const tones = uniq.map(n => { const [s, f] = interval(root, n); return [DEGREE[`${s},${f}`] ?? '?', s, f] as [string, number, number]; });
-  return { ok: true, chord: build(uniq.map(pretty).join(' '), root, tones) };
+  return { ok: true, chord: { ...build(uniq.map(pretty).join(' '), root, tones), unnamed: true } };
 }
 
 function fromSymbol(s: string): ReadResult {

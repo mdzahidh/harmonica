@@ -230,7 +230,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 What the app derives. Each needs a sweep over every key and level as its test.
 
 ### RR2.1 · K38 · Notes that spell no named chord get their notes and intervals only
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-13 RR2.1
 - **Outcome (requirement SAY-1):** no numeral, no role, no "where it goes" for a set of notes the app cannot
   name. C D♭ D and E A D G B show their notes and intervals and stop.
 - **Test:** ui-check `typed-says-less` passes (it fails today on this finding). A unit sweep: every 3- and

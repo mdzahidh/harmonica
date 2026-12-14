@@ -13,6 +13,7 @@ import { bookIcon, open as openKB, setWidget, term } from './kb';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
+import { saysLess } from './chordRead';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { onBox } from './neck';
@@ -795,7 +796,8 @@ function paintSelection() {
     const stepPv = (m: HalfStep): Preview => ({ name: m.chord.name, root: m.chord.root, quality: '', shape: m.chord.shape, dir: 'out',
       held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }], here: { name: c.name, root: c.root, quality: '' } });
     handle.select(null);
-    const badged = settings.level === 'beginner' ? [] : steps.filter(m => m.use || settings.level === 'advanced');
+    // (notes the app cannot name get no moves, here as in the panel)
+    const badged = settings.level === 'beginner' || saysLess(c) ? [] : steps.filter(m => m.use || settings.level === 'advanced');
     handle.chord(typedShape(c), 'pick', badged.map(m => ({ pc: pcOf(m.from), dir: m.dir, title: `${m.from} → ${m.to}: ${m.chord.name}`,
       show: () => { if (!showRow(`out|${m.chord.name}`)) showMove(stepPv(m)); }, go: () => go(m.chord.name) })), pinAt);
   } else if (selNote) {

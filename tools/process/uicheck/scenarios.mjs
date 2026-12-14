@@ -106,11 +106,14 @@ export const SCENARIOS = [
       await type(pg, 'H7'); check((await pg.textContent('.cerr')).trim().length > 10, 'H7: no reason given');
       check(!(await pg.$('aside.panel h2')), 'H7: the panel shows a chord all the same'); } },
 
-  { name: 'typed-says-less', finding: 'K38', does: 'Type notes that spell no named chord (C Db D; the open strings E A D G B): the panel shows the notes and their intervals, and claims no numeral, role or resolution.',
+  { name: 'typed-says-less', finding: 'K38', does: 'Type notes that spell no named chord (C Db D; the open strings E A D G B) at each level: the panel shows the notes and their intervals and claims no numeral, role or resolution; the neck gives them no scale.',
     async run(t) { const pg = await t.open('/'), bad = [];
-      for (const typed of ['C Db D', 'E A D G B', 'C F# B F']) { await type(pg, typed);
-        const r = await pg.evaluate(() => ({ rows: document.querySelectorAll('aside.panel .mrow').length, text: document.querySelector('aside.panel').innerText }));
-        if (r.rows || /secondary dominant|\btonic\b|subdominant|\bV of\b/i.test(r.text)) bad.push(`${typed}: ${r.rows} moves, and "${(r.text.match(/[^\n]*(secondary dominant|tonic|V of)[^\n]*/i) || [''])[0].slice(0, 90)}"`); }
+      for (const lv of LEVELS) { await pg.click(`button[data-level=${lv}]`);
+        for (const typed of ['C Db D', 'E A D G B', 'C F# B F']) { await type(pg, typed);
+          const r = await pg.evaluate(() => ({ rows: document.querySelectorAll('aside.panel .mrow, aside.panel .mchip').length, text: document.querySelector('aside.panel').innerText,
+            neck: document.querySelector('.ds-what')?.textContent ?? '' }));
+          if (r.rows || /secondary dominant|\btonic\b|subdominant|\bV of\b|\bin [A-G]\S* (major|minor)\b/i.test(r.text)) bad.push(`${lv}, ${typed}: ${r.rows} moves, and "${(r.text.match(/[^\n]*(secondary dominant|tonic|V of| in [A-G])[^\n]*/i) || [''])[0].slice(0, 90)}"`);
+          if (/its scale/.test(r.neck)) bad.push(`${lv}, ${typed}: the neck says "${r.neck.slice(0, 90)}"`); } }
       check(!bad.length, some(bad, 3)); } },
 
   { name: 'levels', does: 'Switch between Beginner, Intermediate and Advanced with G7 open in C major: the panel changes, and Beginner reads shortest.',
