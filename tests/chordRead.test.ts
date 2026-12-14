@@ -219,8 +219,8 @@ describe('K37, K34: a minor key’s dominants, treated one way (decision 4), in 
 
 describe('SPELL-2: one spelling rule in every section (K29, K30)', () => {
   // all 24 keys; the key's triads and 7ths, then chords from outside it, typed as players write them
-  const TONICS: [string, '' | 'm'][] = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'].map(t => [t, ''] as [string, '']).concat(
-    ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'].map(t => [t, 'm'] as [string, 'm']));
+  const TONICS: [string, '' | 'm'][] = [...['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'].map((t): [string, '' | 'm'] => [t, '']),
+    ...['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'].map((t): [string, '' | 'm'] => [t, 'm'])];
   const MAJ: [number, number, string][] = [[0, 0, ''], [1, 2, 'm'], [2, 4, 'm'], [3, 5, ''], [4, 7, '7'], [5, 9, 'm'], [6, 11, 'ø7'], [5, 8, ''], [6, 10, ''], [1, 1, ''], [2, 4, '7'], [5, 9, '7']];
   const MIN: [number, number, string][] = [[0, 0, 'm'], [1, 2, 'ø7'], [2, 3, ''], [3, 5, 'm'], [4, 7, '7'], [5, 8, ''], [6, 10, ''], [1, 1, ''], [0, 0, '']];
   const rows = (r: ReturnType<typeof readIn>) => Object.entries({ goes: r.goes, leads: r.leads, smooth: r.smooth, steps: r.steps, rare: r.rare, chroma: r.chroma, subs: r.subs });
