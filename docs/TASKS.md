@@ -74,6 +74,8 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 14 | The name. "Harmonica" is another instrument, and a guitarist sent the link may expect a harmonica app. | **Tonnetz** (Zahid, 2026-12-13, feedback F9): the map's own name, German for "tone network"; Euler drew the first in 1739. With the subtitle "a map of harmony for guitar" wherever the name shows, since most guitarists will not know the word. | agreed 2026-12-13 |
 | 15 | The gate for sending the link. | Zero High findings open; zero Medium findings open against a correctness requirement (THEORY, SPELL, MODEL, SAY, NECK, VOIC, BLUES, and INFO-2, KB-2, DEEP-2); every task below done; a fresh review audit that finds none; Zahid's own look in Safari and on a phone. `bin/deploy` keeps refusing while a High is open. | agreed 2026-12-13 |
 | 16 | RNB3: borrowed chords other than ♭VII (the fresh read of RR3). | Proposed, not agreed: the derivation decision 8 uses for ♭VII, everywhere: the chord's tones plus the key's own notes where they make a scale players use. E♭ and E♭maj7 in C: E♭ Lydian (E♭ F G A B♭ C D), not E♭ Ionian, whose A♭ neither the chord nor the key has; Gm and Gm7 in C: G Dorian (the key's E), not G Phrygian. A♭ (♭VI) and Fm (iv) stay as now: the key's notes make no scale players use there. The other convention takes the source key's notes (C minor: E♭ Ionian, G Phrygian); both are taught, and one should hold throughout. | proposed 2026-12-14 (batch: Zahid's) |
+| 17 | RRA1: the figure on screen is TD₁₂, the sentence beside it defines pure TD (C → E: 4.74 shown, 6.97 by the sentence). | Every figure shown is labeled **TD₁₂**; plain "TD" means the pure measure only. The main screen says no more than that it is the app's own measure, on the frets; the definition and the difference (the fret cannot tell G♯ from A♭) are one ⓘ away, in the `td` article. This replaces decision 6's "the sentence wherever TD is introduced": the sentence stays in the article. | agreed 2026-12-14 (Zahid, feedback F12) |
+| 18 | RRB6: *Blues basics*, a harmonics account, is offered at Beginner. | Keep it at Beginner (Zahid: the harmonic series is what lifted him out of the beginner phase; it can spark the curiosity that carries a learner on). The finding is declined. The plain statement still comes first (GOALS, principles of G1), and each statement is hedged as RR4.2 and RR4.7 word it. | agreed 2026-12-14 (Zahid, feedback F13) |
 
 ## RR0 · Ground
 
@@ -577,6 +579,56 @@ The app's own model called its own, one explanation called one explanation, stan
   step", "whole step" and "color".
 - **Test:** none of the metaphors' words in any panel in any key (never-shown list).
 - **Evidence:** b §4; a (R2, R3).
+
+### RR4.5 · RRB1 · The harmonic numbers in the bends article
+**Tier:** theory · **Status:** todo
+- **Outcome:** "The other chord tones sit close to their frets (the 3rd, harmonic 5, 14¢ under; the 5th,
+  harmonic 3, 2¢ over)". Derivation: harmonic 3 = 3/2 = 701.96¢, 2¢ over 700; harmonic 5 = 5/4 = 386.31¢,
+  13.7¢ under 400.
+- **Test:** the KB number check reads "harmonic N … M¢ under/over" in every article and computes it.
+- **Evidence:** audits/review-rr4-b.md (RRB1).
+
+### RR4.6 · RRA1, RRA5, RRA6, RRA11 · The figure shown is TD₁₂, and says so; the definition is one ⓘ away
+**Tier:** theory · **Waits on:** decision 17 · **Status:** todo
+- **Outcome:** every tonal-distance figure on screen is labeled TD₁₂ (panel, Close-by line, ⓘ fact, color key,
+  tooltips). The main screen's words: "TD₁₂: this app's own measure of tonal distance, on the frets." No log₂,
+  odd limit or Partch outside the article. `td` leads with the two measures and the example where they part
+  (C → E: 6.97 pure, 4.74 on the frets, the fret reading G♯ as A♭, 8/5); the odd limit is "a notion from
+  Harry Partch", the logarithm and the sums the app's own. The guide tip's edge lengths are called pure TD.
+- **Test:** unit: no shown string has "TD " followed by a figure; ui-check `td-words` updated.
+- **Evidence:** audits/review-rr4-a.md (RRA1, RRA5, RRA6, RRA11).
+
+### RR4.7 · RRB2, RRB3, RRB4, RRB5, RRB7, RRB8, RRB9, RRB10, RRB11, RRA13 · The blue 7th, and the harmonic account kept as one explanation
+**Tier:** theory · **Status:** todo
+- **Outcome:** the third blue area and the moves' reason tag read "blue 7th" (the ring stays the one mark for
+  7/4, with its hedge); "hold ♭3" over IV carries no between-frets tag. "Each root with its 3rd, 5th and ♭7: a
+  dominant 7th", the harmonics following as the one explanation; at Advanced "3 of 5 pentatonic notes fit A7".
+  The picture's legend says "blue areas"; the blue 5th is "the ♭5 fret and the pitches around it"; the third
+  band fades past the ♭7 fret. `harmonic7` points at the right G (16/9: on the row of the three roots; 9/5: the
+  ringed G, where the dotted line lands). The Low wording items of the same articles with them.
+- **Test:** unit tests on the tags and the strings in all 12 roots; ui-check `blues-harmonics` updated.
+- **Evidence:** audits/review-rr4-b.md.
+
+### RR4.8 · RRA2 · A number belongs to a box, never to a shape
+**Tier:** any · **Status:** todo
+- **Outcome:** with a chord on the neck a label reads "G shape" with no number; with no chord, "C (3) box".
+- **Test:** unit, every chord of C major and A minor; ui-check `one-name`.
+- **Evidence:** audits/review-rr4-a.md (RRA2).
+
+### RR4.9 · RRA3 · The three roots in a minor key
+**Tier:** theory · **Status:** todo
+- **Outcome:** in a minor key the step is headed "Three roots of C major (I, IV, V)" and C is labeled
+  "I of C major", not "home"; home stays A minor.
+- **Test:** unit, all 12 minor keys.
+- **Evidence:** audits/review-rr4-a.md (RRA3).
+
+### RR4.10 · RRA4, RRA10 · Five more move lines hidden; "Departure" renamed
+**Tier:** theory · **Status:** todo
+- **Outcome:** lines with "backdoor" on the plain triad, "half cadence" for iv → V, "the passing step",
+  "widens", "the chain", "hands over" are not shown (the app's own label and reason cover each move). The app's
+  own label "Departure" becomes what the move is ("Tonic to subdominant", "Tonic to predominant").
+- **Test:** the sweep over all 24 keys.
+- **Evidence:** audits/review-rr4-a.md (RRA4, RRA10).
 
 ## RR5 · Each level clean
 
