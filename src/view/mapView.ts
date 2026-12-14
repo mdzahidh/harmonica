@@ -4,6 +4,7 @@
 import { fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
+import { dimLabel } from './homeMap';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S, HOME } from './svg';
 import { functionOf, type Mark } from './theory';
@@ -230,7 +231,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   gTt.append(S('polyline', { points: cp.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.32,
     'stroke-width': FS * 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   const [lx, ly] = geo ? [cp[0][0] + 0.55, cp[0][1] - 0.35] : [cp[2][0] + 0.48, cp[2][1] + 0.5];   // rings: by the outer end
-  ([[m.tritone.chord, 0, FS, 700, '#111827'], [`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, 1, FS * 0.72, 700, '#c53030'],
+  ([[dimLabel(m.tritone), 0, FS, 700, '#111827'], [`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, 1, FS * 0.72, 700, '#c53030'],
     [distText(v7.vl, v7.td12, L), 2, FS * 0.68, 500, '#111827']] as const).forEach(([txt, i, f, w, col]) =>
     txt && gTt.append(S('text', { x: lx, y: ly + FS * (i * 0.95 - 0.2), 'font-size': f, 'font-weight': w, fill: col }, txt)));
   }

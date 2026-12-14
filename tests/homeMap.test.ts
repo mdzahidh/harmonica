@@ -24,3 +24,24 @@ describe('a key and its relative minor share one map', () => {
     });
   }
 });
+
+import { dimLabel, tonicName } from '../src/view/homeMap';
+// RR1.4 (M1): the key's diminished chord is built on the key's own scale note: vii° of E major is D♯ F♯ A (D♯°;
+// E♭° would be E♭ G♭ B𝄫), ii° of C♯ minor is D♯ F♯ A. The label's root is the tritone's first note, spelled from
+// the key, the 7th letter of a major key and the 2nd of a minor one.
+describe('the key’s diminished chord, spelled from the key', () => {
+  it('in all 24 keys the label drawn has the tritone label’s first note as its root, a letter of the key', () => {
+    for (const k of ['', 'm'] as const) for (let r = 0; r < 12; r++) {
+      const t = homeMap(r, k).tritone, label = dimLabel(t), tonic = tonicName(r, k);
+      expect(label.startsWith(`${t.ends[0]}° (`), `${tonic}${k}: ${label}`).toBe(true);
+      const letters = ('CDEFGAB'.indexOf(t.ends[0][0]) - 'CDEFGAB'.indexOf(tonic[0]) + 7) % 7;
+      expect(letters, `${tonic}${k}: ${label}`).toBe(k ? 1 : 6);
+      expect(label).toMatch(k ? /\(ii°\)$/ : /\(vii°\)$/);
+    }
+  });
+  it('E major: D♯° (vii°); F♯ major: E♯°; C♯ minor: D♯° (ii°)', () => {
+    expect(dimLabel(homeMap(4, '').tritone)).toBe('D♯° (vii°)');
+    expect(dimLabel(homeMap(6, '').tritone)).toBe('E♯° (vii°)');
+    expect(dimLabel(homeMap(1, 'm').tritone)).toBe('D♯° (ii°)');
+  });
+});

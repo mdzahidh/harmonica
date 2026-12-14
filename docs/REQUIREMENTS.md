@@ -62,7 +62,7 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| SPELL-1 | Notes and chords are spelled by letter and interval, never by fret, and the name a user typed or clicked is the name shown. | G1, G9 | M | 🟡 | `theory: spelling by interval`, `chord-text: keeps the spelling typed, so G♯ and A♭ are different places`, `story: one lattice, one spelling with the Tonnetz view` |
+| SPELL-1 | Notes and chords are spelled by letter and interval, never by fret, and the name a user typed or clicked is the name shown. | G1, G9 | M | 🟡 | `theory: spelling by interval`, `chord-text: keeps the spelling typed, so G♯ and A♭ are different places`, `story: one lattice, one spelling with the Tonnetz view`, `home: the key’s diminished chord, spelled from the key` |
 | SPELL-2 | Chords are spelled as players write them: no chord on a double-flat root, and no chord listed twice under two spellings. | G1, G5 | M | 🟡 | `ui-check: sweep-spelling`, `ui-check: sweep-duplicates`, `trans: a chord outside the key gets its secondary dominant and substitute, spelled as players write them` |
 
 ### MODEL — The app's own model, locked and labeled

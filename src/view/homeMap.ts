@@ -60,3 +60,8 @@ export function homeMap(r0: number, k0: '' | 'm', below = 0): MapModel {
     tritone: { ...M.tritone, chord: `${M.tritone.row.chord} (${rowOf.get(key(M.tritone.row))!.key})`, row: rowOf.get(key(M.tritone.row))! },
   };
 }
+
+/** the label the map draws for the key's diminished chord: its root is the tritone's first note, which core spells
+ *  from the key (E major: D♯ of D♯–A), with core's numeral. Core's own chord name (E♭° there) is locked by golden/
+ *  and stays as it is; only the label drawn changes */
+export const dimLabel = (t: MapModel['tritone']) => `${t.ends[0]}°${t.chord.slice(t.chord.indexOf('°') + 1)}`;

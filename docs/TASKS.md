@@ -122,7 +122,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §9.
 
 ### RR1.4 · M1 · The key's diminished chord, spelled from the key
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-13 RR1.4
 - **Outcome:** the label's root is the key's own scale note (the 7th of a major key, the 2nd of a minor
   key), which is the first note of the tritone label beside it. E major: D♯°. F♯ major: E♯°.
 - **Locked:** the chord name the core returns for this label is compared with `golden/`. Leave it as it is.
