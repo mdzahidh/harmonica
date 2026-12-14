@@ -115,7 +115,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §10.
 
 ### RR1.3 · KB5 · Key basics: where ii's D comes from
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-13 RR1.3
 - **Outcome:** "ii, Dm, needs its D a 5th under A: 10/9" (5/3 ÷ 3/2 = 10/9, 182¢), a comma (81/80) under
   the 9/8 D that V needs. The interval's name is computed from the two ratios, not typed.
 - **Test:** the widget's interval name agrees with its ratio in every key.

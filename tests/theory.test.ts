@@ -144,3 +144,39 @@ describe('key tonics as the map spells them', () => {
     expect(keyDegree('D♭', 1, 1, '')).toBe('1̂');
   });
 });
+
+import { readFileSync } from 'node:fs';
+import { pcOf, stepInterval, stepRatio } from '../src/view/theory';
+// RR1.3 (KB5): ii's root in a major key is a 5th under vi's root: 5/3 ÷ 3/2 = 10/9 (182¢), a syntonic comma
+// (9/8 ÷ 10/9 = 81/80, 21.5¢) under the 9/8 that V needs. (A major 3rd under A would be 5/3 ÷ 5/4 = 4/3, F.)
+describe('an interval on the lattice: its name agrees with its ratio', () => {
+  const SEMIS: Record<string, number> = { unison: 0, 'minor 2nd': 1, 'major 2nd': 2, 'minor 3rd': 3, 'major 3rd': 4, 'perfect 4th': 5,
+    'augmented 4th': 6, 'diminished 5th': 6, 'perfect 5th': 7, 'minor 6th': 8, 'major 6th': 9, 'minor 7th': 10, 'major 7th': 11 };
+  it('the D of ii lies a perfect 5th under A: 10/9, 182¢, a comma of 81/80 (21.5¢) under 9/8 (204¢)', () => {
+    expect(stepInterval([-2, 1], [-1, 1])).toMatchObject({ ratio: [3, 2], name: 'perfect 5th' });
+    expect(stepRatio([-2, 1])).toEqual([10, 9]);
+    expect(stepRatio([2, 0])).toEqual([9, 8]);
+    const comma = stepInterval([-2, 1], [2, 0]);
+    expect(comma.ratio).toEqual([81, 80]);
+    expect(comma.cents.toFixed(1)).toBe('21.5');
+    expect((1200 * Math.log2(10 / 9)).toFixed(0)).toBe('182');
+  });
+  it('every named step in the lattice has the size its name says, to the nearest half step', () => {
+    let named = 0;
+    for (let a = -4; a <= 4; a++) for (let b = -2; b <= 2; b++) {
+      const iv = stepInterval([0, 0], [a, b]);
+      if (!iv.name) continue;
+      named++;
+      expect(Math.round(iv.cents / 100) % 12, `${iv.ratio.join('/')} ${iv.name}`).toBe(SEMIS[iv.name]);
+    }
+    expect(named).toBeGreaterThan(14);
+  });
+  it('in every key ii’s root and vi’s root are spelled a 5th apart, as the widget names them', () => {
+    for (const T of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) {
+      const D = spellUp(T, 1, 2), A = spellUp(T, 5, 9);
+      expect(('CDEFGAB'.indexOf(A[0]) - 'CDEFGAB'.indexOf(D[0]) + 7) % 7, T).toBe(4);
+      expect((pcOf(A) - pcOf(D) + 12) % 12, T).toBe(7);
+    }
+    expect(readFileSync('src/view/keyBasics.ts', 'utf8')).not.toMatch(/a major 3rd under/);
+  });
+});

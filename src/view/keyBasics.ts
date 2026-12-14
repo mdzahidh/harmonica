@@ -8,7 +8,7 @@ import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
 import { term } from './kb';
 import { H, S, HOME } from './svg';
-import { spellUp } from './theory';
+import { spellUp, stepInterval, stepRatio } from './theory';
 
 const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
   H('section', { class: 'psec' }, H('h3', {}, title, info(key)), ...body);
@@ -29,8 +29,8 @@ const NOTES: N[] = [
   { deg: '5', at: [1, 0], ratio: [3, 2], semis: 7, steps: 4 }, { deg: '6', at: [-1, 1], ratio: [5, 3], semis: 9, steps: 5 },
   { deg: '7', at: [1, 1], ratio: [15, 8], semis: 11, steps: 6 },
 ];
-const D_LOW: Pt = [-2, 1];
-const F_HIGH: Pt = [3, -1];         // 27/20: the F of vii° (B D F, two minor 3rds up from B), a comma above IV's 4/3          // 10/9: the D of ii (D F A), a syntonic comma (81/80, 22¢) under 9/8
+const D_LOW: Pt = [-2, 1];          // 10/9: the D of ii (D F A), a syntonic comma (81/80, 21.5¢) under 9/8
+const F_HIGH: Pt = [3, -1];         // 27/20: the F of vii° (B D F, two minor 3rds up from B), a comma above IV's 4/3
 
 /** a piece of the map: the given notes (the step's new ones drawn bold), its ▲ / ▼ triangles, home's star */
 function miniLattice(T: string, o: { notes: Pt[]; fresh?: Pt[]; up?: Pt[]; dn?: Pt[]; home?: Pt; dim?: { at: Pt[]; label: string } }) {
@@ -145,7 +145,7 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
     H('p', { class: 'ex' }, `Between the three major triads, two minor ones (▼) share their edges: ${nm([-1, 1])}m (vi) and ${nm([0, 1])}m (iii).`),
     miniLattice(T, { notes: [...NOTES.map(n => n.at), D_LOW, F_HIGH], up: [[-1, 0], [0, 0], [1, 0]], dn: [[-1, 0], [0, 0], [-2, 0]], fresh: [D_LOW, F_HIGH],
       home: home.minor ? [-1, 1] : [0, 0], dim: { at: [[1, 1], [2, 0], F_HIGH], label: `${nm([1, 1])}° (vii°)` } }),
-    H('p', { class: 'ex' }, `ii, ${Dlow}m, needs its ${Dlow} a major 3rd under ${nm([-1, 1])}: 10/9, a `, term('comma', 'comma'), ` (81/80, 22¢) under ${G}’s 5th, 9/8. The map draws ${Dlow} twice, one for V and one for ii; on a fretboard they are the same fret.`),
+    H('p', { class: 'ex' }, ...iiLine(nm, Dlow)),
     H('p', { class: 'psub ex' }, `${nm([1, 1])}–${nm([2, 0])}–${F}, two minor 3rds (the bold dotted line), is vii°, ${nm([1, 1])}°: its ends ${nm([1, 1])}–${F} are the scale’s one `, term('tritone', 'tritone'), `, the pull inside V7 (the red band on the map, with Scale boundary on). Reached by minor 3rds, its ${F} sits a comma above IV’s (27/20 against 4/3), so the map draws ${F} twice too.`)));
 
   // (the scale on the neck, in the key's boxes, and its modes: the dock under the map, renderScale)
@@ -155,6 +155,14 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   side.append(sec(`5 · ${home.minor ? `Home on ${A}` : `The relative minor, ${A}m`}`, 'keyRelative',
     H('p', { class: 'ex' }, `The same seven notes with home on ${A}, the root of vi, make ${A} minor (natural minor): ${[A, ...['7', '1', '2', '3', '4', '5'].map(d => nm(NOTES.find(n => n.deg === d)!.at))].join(' ')}. Its i, iv and v are the three minor triads ${A}m, ${Dlow}m and ${nm([0, 1])}m; its III, VI and VII the three major ones.`),
     H('p', { class: 'psub ex' }, `Its 7th, ${G}, is a whole step under home and does not pull there; raised to ${spellUp(A, 6, 11)} it becomes a leading tone, which is why minor keys borrow V (${nm([0, 1])}) and V7.`)));
+}
+/** ii's root: a 5th under vi's root (10/9 = 5/3 ÷ 3/2), a comma (81/80) under the 9/8 that V needs (its 5th). Every
+ *  interval named and every number is computed from the lattice points, never typed */
+function iiLine(nm: (p: Pt) => string, D: string): (string | Node)[] {
+  const A: Pt = [-1, 1], D_HIGH: Pt = [2, 0], under = stepInterval(D_LOW, A), comma = stepInterval(D_LOW, D_HIGH);
+  const r = (p: Pt) => stepRatio(p).join('/'), c = (p: Pt) => cents(...stepRatio(p)).toFixed(0);
+  return [`ii, ${D}m, needs its ${D} a ${under.name} under ${nm(A)}: ${r(D_LOW)}, ${c(D_LOW)}¢, a `, term('comma', 'comma'),
+    ` (${comma.ratio.join('/')}, ${comma.cents.toFixed(1)}¢) under the ${r(D_HIGH)} ${D} that V needs (${c(D_HIGH)}¢). The map draws ${D} twice, one for V and one for ii; on a fretboard they are the same fret.`];
 }
 /** a note's place in the scale from the tonic, for sorting */
 const order = (T: string, n: string) => ('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(T[0]) + 7) % 7;

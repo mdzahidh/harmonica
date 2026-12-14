@@ -33,7 +33,6 @@ caught it.
 | G5 | High | The six-string G-form major 7th has a fingering no hand holds | VOIC-1 | b §7 | open |
 | G6 | High | A voicing whose lowest root is on the 4th string is always named "D shape" | NECK-2 | b §7 | open |
 | G7 | High | In the Blues view the chord's scale is named from A minor ("A Mixolydian ♭13 is the A minor scale with the chord's C♯") | THEORY-8 | b §7 | open |
-| KB5 | High | The Key basics widget: "ii, Dm, needs its D a major 3rd under A: 10/9" (it is a 5th under A) | DEEP-2 | b §9 | open |
 | KB6 | High | `keyNeck.md`: "in G major's C box, Bm is the A-shape barre" | KB-2 | b §9 | open |
 | KB7 | High | `fit.md`: the rule for which notes are harmonics is stated wrongly, and does not match what the app applies | DEEP-2 | b §9 | open |
 | KB-bends | High | `bends.md`: "A full bend aims at the fret above". A full bend is two frets | KB-2 | b §9 | open |
@@ -119,6 +118,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| KB5 | High | The Key basics widget: "ii, Dm, needs its D a major 3rd under A: 10/9" (it is a 5th under A) | DEEP-2 | b §9 | fixed 2026-12-13 RR1.3 |
 | H1 | High | The ⓘ on "Keys with this chord" states a wrong fact for every minor triad | INFO-2 | b §10 | fixed 2026-12-13 RR1.2 |
 | H2 | High | Two ⓘ facts say that in A or E "all three roots are open bass strings" | INFO-2 | b §10 | fixed 2026-12-13 RR1.2 |
 | H3 | High | The circle's ⓘ in a minor key describes the wrong arc and the wrong neighbor | INFO-2 | b §10 | fixed 2026-12-13 RR1.2 |

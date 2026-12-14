@@ -214,7 +214,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | DEEP-1 | An article is written in layers: first what the idea means in music, then how it works, then the maths and physics beneath. A reader can stop after any layer and has been told nothing false. | G8, G4 | S | ⬜ | manual: review audit |
-| DEEP-2 | The maths and physics are right: every ratio, cent value, harmonic and comma, in the articles and in the app. | G1, G8 | M | 🟡 | `audit: story`, `story: one lattice, one spelling with the Tonnetz view` |
+| DEEP-2 | The maths and physics are right: every ratio, cent value, harmonic and comma, in the articles and in the app. | G1, G8 | M | 🟡 | `audit: story`, `story: one lattice, one spelling with the Tonnetz view`, `theory: an interval on the lattice: its name agrees with its ratio` |
 | DEEP-3 | People and history are true: an idea is credited to who found it, a player is quoted only for what they played or said, and a legend is told as a legend. | G1, G8 | S | ⬜ | manual: review audit |
 | DEEP-4 | The plain statement comes first. A poetic line may follow it and never replaces it. | G8, G1 | C | ⬜ | manual: review audit |
 

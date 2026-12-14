@@ -208,6 +208,27 @@ export const intervalNote = (root: string, k: number) => {
 };
 const fretOf = (i: Interval) => INTERVALS.indexOf(i);
 
+// ---------------------------------------------------------------- an interval on the lattice, by its ratio
+/** a lattice step (a, b) = 3ᵃ·5ᵇ as a ratio folded into one octave, [1, 2): (−2, 1) is 5/9 → 10/9 */
+export function stepRatio([a, b]: Pt): [number, number] {
+  let n = 3 ** Math.max(a, 0) * 5 ** Math.max(b, 0), d = 3 ** Math.max(-a, 0) * 5 ** Math.max(-b, 0);
+  while (n >= 2 * d) d *= 2;
+  while (n < d) n *= 2;
+  return [n, d];                       // n and d are a power of 2 times an odd number, and never share a factor
+}
+/** the standard names of the 5-limit intervals a major key's notes make, by ratio (both whole tones are a major
+ *  2nd, both minor 7ths a minor 7th); any other ratio has no name here */
+const RATIO_NAME: Record<string, string> = {
+  '1/1': 'unison', '16/15': 'minor 2nd', '9/8': 'major 2nd', '10/9': 'major 2nd', '6/5': 'minor 3rd', '5/4': 'major 3rd',
+  '4/3': 'perfect 4th', '45/32': 'augmented 4th', '64/45': 'diminished 5th', '3/2': 'perfect 5th', '8/5': 'minor 6th',
+  '5/3': 'major 6th', '16/9': 'minor 7th', '9/5': 'minor 7th', '15/8': 'major 7th',
+};
+/** the interval from one lattice point up to another (within an octave): its ratio, its size in cents, its name */
+export function stepInterval(from: Pt, to: Pt) {
+  const ratio = stepRatio([to[0] - from[0], to[1] - from[1]]);
+  return { ratio, cents: 1200 * Math.log2(ratio[0] / ratio[1]), name: RATIO_NAME[ratio.join('/')] ?? null };
+}
+
 /** a move players use over one chord, ranked by how common or important it is. Full bends and slides
  *  aim at the fret (the band's chord is on the frets, and nobody bends to fix 14¢); only the blue third
  *  and the low 7/4 stop between frets. Ranking: the book's Chapter 10 "In practice" and the consensus
