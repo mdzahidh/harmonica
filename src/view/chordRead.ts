@@ -138,18 +138,25 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
   // whether its notes lie in the key, and the moves of its own notes, only
   if (c.foreignBass) return { inside, isHome: false, num: '', core: '', fn: '', why: [] };
   const fq = familyQ(c), cq = coreQ(c), num = numeralFor(key, c), core = numeralOf(key, c.root, cq);
-  const isHome = same(c, fq, { root: key.tonic }, key.kind) && !c.bass, fn = inside ? functionOf(core) : '';
-  const known = knownKind(c), tq = triadQ(c);
+  const known = knownKind(c), tq = triadQ(c), dom7 = has(c, '3') && has(c, '♭7');
+  // home is the tonic triad, with or without color: not a sus, an augmented chord or a dominant 7th on its root (finding RA9)
+  const isHome = same(c, fq, { root: key.tonic }, key.kind) && !c.bass && tq !== null && !dom7, fn = inside && tq !== null ? functionOf(core) : '';
   // a role only where its premises hold (requirement SAY-3): the chord is a kind the panel knows and holds the triad
   // the role is read from, and a secondary dominant has no major 7th
   const why: Reading[] = known && tq !== null && (!inside || (ctx.row && !ctx.row.home && !ctx.row.key))
     ? outsideReadings(key, ctx.triad ?? bareTriad(c.root, tq), !!ctx.row?.group.includes('near'), ctx.row?.td12 ?? 99, ctx.homeName)
-      .filter(w => !(w.head.startsWith('V of') && has(c, '7'))) : [];
+      .filter(w => !(w.head.startsWith('V of') && has(c, '7')))
+      // (a dominant 7th is not a Neapolitan, a Picardy third, a borrowed ♭III or ♭VI, or a minor key's v: D♭7 in C is a
+      // tritone substitute, A7 in A minor V7/iv, A♭7 in C holds G♭, which C minor lacks; a major 7th is no dominant:
+      // finding RA8)
+      .filter(w => !(dom7 && TRIAD_ONLY.test(w.head)) && !(has(c, '7') && /^(Neapolitan|The minor key’s dominant)/.test(w.head))) : [];
   const r = inside && atLeast(lv, 'intermediate') && known ? roleIn(key, core) : undefined;
   const note = known ? minorDominant(c, key, core) : undefined;
   return { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}), ...(note ? { note } : {}) };
 }
 
+/** the readings written for a triad alone (RA8) */
+const TRIAD_ONLY = /^(Neapolitan|Picardy third|Borrowed ♭III|Borrowed ♭VI|The minor key’s dominant|Parallel minor|Mixolydian v)$/;
 /** a diminished 7th (1 ♭3 ♭5 𝄫7) */
 const isDim7 = (c: TypedChord) => has(c, '♭3') && has(c, '♭5') && (has(c, '𝄫7') || has(c, '6')) && c.notes.length === 4;
 /** Where a diminished 7th leads. Its four notes lie a minor 3rd apart, so each can be a leading tone: it is vii°7 of
@@ -183,7 +190,8 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // ---- where it goes: the key's own moves out of it (the move tables read backward), then the chord's
   // resolutions, the one onto home first
   const goes: (MoveData & { rank: number })[] = [];
-  if (known) for (const y of keyChords(key)) {
+  // (a sus or augmented chord is not its triad: the key's moves out of the triad are not its moves, RA9)
+  if (known && triadQ(c) !== null) for (const y of keyChords(key)) {
     const yt = bareTriad(y.root, y.q);
     for (const i of movesIn(key, yt)) if (same(i, i.quality, c, fq)) {
       const yc = chordOf(y.root + y.q);
@@ -195,7 +203,8 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   }
   // a major key's ♭VI, borrowed from the parallel minor: its three standard destinations, from Intermediate
   // (A♭ in C: to G, every voice down a half step; to B♭, the Aeolian cadence ♭VI–♭VII–I; home, C held)
-  if (mid && known && !key.kind && core === '♭VI' && cq === '' && fq !== '7') {
+  // (the plain triad only: A♭+, A♭sus4 and A♭maj7 do not move this way, finding RA10)
+  if (mid && known && !key.kind && core === '♭VI' && triadQ(c) === '' && c.notes.length === 3) {
     // (the key's own letters for the notes it lands on and the tonic it holds, whatever the spelling typed)
     const [b6, , b3] = c.notes, t = key.tonic, [two, three, five, lt] = [[1, 2], [2, 4], [4, 7], [6, 11]].map(([l, f]) => spellUp(t, l, f));
     const rows: [TypedChord | null, string, string, string][] = [
@@ -227,7 +236,9 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       ? { term: key.kind === 'm' ? r.term.replace(' to ♭VI', '') : r.term, about: r.about } : asMotion(c, r);
     const at = GOES[key.kind][core]?.indexOf(to.replace(/7$/, '')) ?? -1;
     goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${to}`, term: named.term, why: named.about,
-      ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind), rank: (at >= 0 && inKey(key, r.chord.notes) ? at : 50 + goes.length) + (leaves ? 100 : 0) });
+      ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind),
+      // (a suspension's first row is its own resolution, Csus4 → C: RA9)
+      rank: named.term === 'Suspension' ? -1 : (at >= 0 && inKey(key, r.chord.notes) ? at : 50 + goes.length) + (leaves ? 100 : 0) });
   }
   // the two classical predominants with an altered note, where the chord is one: the Neapolitan (♭II) and the
   // German sixth (sounds as the dominant 7th on ♭6), both to V (Advanced)
@@ -255,7 +266,11 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   const v7 = chordNotes(spellUp(c.root, 4, 7), '7'), tt: Tritone = { lt: v7[1], sev: v7[3], root: c.root, third: chordNotes(c.root, cq)[1], to3rd: cq === 'm' ? 3 : 4 };
   // (a diminished 7th the key does not hold, B°7 with A♭ in A minor, is not its triad's job, ii°, the predominant: it is
   // read by where its notes lead, and nothing is read into it: finding RA6)
-  const leads: MoveData[] = !known || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq)).filter(i => !same(i, i.quality, c, fq)).flatMap(i => {
+  // (a sus or augmented chord is not its triad, and no cadence closes on a dominant 7th: V7 → I7 is no authentic
+  // cadence, RA9)
+  const dom7 = has(c, '3') && has(c, '♭7');
+  const leads: MoveData[] = !known || triadQ(c) === null || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
+    .filter(i => !same(i, i.quality, c, fq) && !(dom7 && /cadence/i.test(i.term))).flatMap(i => {
     const vm = voiceMoves(chordNotes(i.root, i.quality), c.notes), oc = chordOf(i.chord);
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);
     return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm, landsHome: isHome,
@@ -270,7 +285,8 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     if (!oc) continue;
     shown.add(`${pcOf(oc.root)}|${oc.name.slice(oc.root.length)}`);
     const ri = interpretation(o);
-    smooth.push({ dir: 'out', other: otherOf(oc), badge: o.move.key, ...(mid ? { nums: `${o.from} → ${o.to}`, why: o.about } : {}),
+    // (its line is written for the triad: said only of a plain triad, RA19)
+    smooth.push({ dir: 'out', other: otherOf(oc), badge: o.move.key, ...(mid ? { nums: `${o.from} → ${o.to}`, ...(c.notes.length === 3 ? { why: o.about } : {}) } : {}),
       term: o.move.name, story: ri?.fwd, ...voiceMoves(c.notes, oc.notes) });
   }
   const steps = halfSteps(c).filter(m => !shown.has(`${pcOf(m.chord.root)}|${m.chord.name.slice(m.chord.root.length)}`));   // by pitch: A♭m is G♯m

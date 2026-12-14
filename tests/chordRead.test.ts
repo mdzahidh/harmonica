@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { readChord, type TypedChord } from '../src/view/chordText';
 import { LEVELS, jobIn, readIn, saysLess, type ChordCtx } from '../src/view/chordRead';
-import { pcOf, plainName, spellUp } from '../src/view/theory';
+import { pcOf, plainName, spellUp, triadAt } from '../src/view/theory';
 import { inKey } from '../src/view/transitions';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
@@ -395,5 +395,40 @@ describe('THEORY-2: a diminished 7th the key does not hold is not its triad’s 
   });
   it('the key’s own vii°7 keeps what leads to it (G♯°7 in A minor)', () => {
     expect(readIn(read('G#°7'), ctx('A', 'm'), 'intermediate').goes.map(g => g.nums)).toContain('vii°7 → i');
+  });
+});
+
+describe('SAY-3: lines written for a triad only where the chord is that triad (the fresh read of RR2, RR2.21)', () => {
+  const C = ctx('C', ''), Am = ctx('A', 'm');
+  const heads = (s: string, k: ChordCtx) => jobIn(read(s), k, 'intermediate')?.why.map(w => w.head) ?? [];
+  it('RA8: no Neapolitan, Picardy, borrowed ♭III/♭VI or minor-key dominant reading on a 7th chord that is not one', () => {
+    expect(heads('Db7', C)).not.toContain('Neapolitan');
+    expect(heads('Db', C)).toContain('Neapolitan');
+    expect(heads('A7', Am)).not.toContain('Picardy third');
+    expect(heads('A', Am)).toContain('Picardy third');
+    expect(heads('Emaj7', Am).join()).not.toMatch(/dominant/);
+    for (const s of ['Ab7', 'Eb7']) expect(heads(s, C).join(), s).not.toMatch(/^Borrowed|,Borrowed/);
+    expect(heads('Ab', C)).toContain('Borrowed ♭VI');
+    expect(heads('Bb7', C)).toContain('Borrowed ♭VII');        // ♭VII7 → I, the backdoor, holds with the 7th
+  });
+  it('RA9: a sus, augmented or dominant 7th on the tonic is not home; a suspension’s first row is its resolution', () => {
+    for (const s of ['Csus4', 'Csus2', 'C+', 'C7']) expect(jobIn(read(s), C, 'beginner')?.isHome, s).toBe(false);
+    expect(jobIn(read('C'), C, 'beginner')?.isHome).toBe(true);
+    expect(jobIn(read('Cmaj7'), C, 'beginner')?.isHome).toBe(true);
+    for (const s of ['Csus4', 'Csus2']) expect(readIn(read(s), C, 'beginner').goes[0]?.term, s).toBe('Suspension');
+    expect(readIn(read('C7'), C, 'advanced').leads.map(m => m.term).join()).not.toMatch(/cadence/i);
+    expect(readIn(read('C+'), C, 'advanced').goes.map(m => m.term).join()).not.toMatch(/Departure|Passing chord/);
+  });
+  it('RA10: the borrowed ♭VI rows only on the ♭VI triad', () => {
+    for (const s of ['Ab+', 'Absus4', 'Abmaj7']) expect(readIn(read(s), C, 'intermediate').goes.map(g => g.term).join(), s).not.toMatch(/Borrowed ♭VI|Aeolian cadence/);
+    expect(readIn(read('Ab'), C, 'intermediate').goes.map(g => g.nums)).toContain('♭VI → V');
+  });
+  it('RA13: a maj7♯5 is no secondary dominant', () => {
+    expect(readIn(read('Cmaj7#5'), C, 'advanced').goes.map(g => g.term).join()).not.toMatch(/Secondary dominant/);
+  });
+  it('RA19: the P, R, L lines are said of the triad, not of its 7th chord', () => {
+    const tri = { ...Am, triad: triadAt('dn', -1, 0) };
+    expect(readIn(read('Am'), tri, 'intermediate').smooth.every(m => !!m.why)).toBe(true);
+    expect(readIn(read('Am7'), tri, 'intermediate').smooth.some(m => !!m.why)).toBe(false);
   });
 });

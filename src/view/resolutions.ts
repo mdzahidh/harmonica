@@ -86,7 +86,7 @@ function family(c: TypedChord): Family | null {
   if (h('4') && !h('3') && !h('♭3')) return 'sus';
   if (h('2') && !h('3') && !h('♭3')) return 'sus2';
   if (h('♭3') && h('♭5')) return h('♭7') ? 'hdim' : h('𝄫7') || h('6') ? 'dim7' : 'dim';
-  if (h('3') && h('♯5')) return 'aug';
+  if (h('3') && h('♯5')) return h('7') ? null : 'aug';        // a maj7♯5 is no dominant: no resolution of its own (RA13)
   if (h('3') && (h('7') || h('6') || h('9'))) return 'majColor';
   if (h('3')) return 'maj';
   if (h('♭3')) return 'min';

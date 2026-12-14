@@ -68,12 +68,8 @@ caught it.
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
-| RA8 | Medium | Triad roles given to 7th chords: D♭7 in C a "Neapolitan", A7 in A minor a "Picardy third", Emaj7 "the minor key's dominant", A♭7 and E♭7 in C "borrowed from the parallel minor" | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
-| RA9 | Medium | Sus and augmented chords on the tonic read as home (Csus4 "Where the music rests"; V7 → Isus4 "the 7th falls to the 3rd"; V7 → I7 "the strongest close") | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
-| RA10 | Medium | The borrowed ♭VI rows are shown on ♭VI+, ♭VIsus4 and ♭VImaj7, where their voice lines are false | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA11 | Medium | B♭7 in C has no backdoor row (♭VII7 → I) though its role line names it | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA12 | Medium | VII7's tritone substitute is numbered ♭IV7 or ♯III7 in minor keys (subV7/III) | THEORY-1 | fresh read of RR2 (audits/review-rr2-a.md) | open |
-| RA13 | Medium | Cmaj7♯5 → F is called a secondary dominant | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA14 | Medium | An "augmented 2nd" made by the app's own respelling (D♭ major, ♭II → V: "F♯ → E♭", really G♭ → E♭, a minor 3rd) | THEORY-4 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA15 | Medium | A °7 that is the key's own vii°7 on another root (B°7, D°7, F°7 in A minor) is marked Outside | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA16 | Medium | C7sus4 in C gets C Aeolian, "borrowed from the parallel key"; a 7sus4 takes Mixolydian | THEORY-8 | fresh read of RR2 (audits/review-rr2-a.md) | open |
@@ -84,7 +80,6 @@ caught it.
 | RB4 | Medium | Circle of fifths, Advanced: a Pure pitch for a ring position, which closes only in 12-TET (C reads 160/81) | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RB5 | Medium | Advanced hover: an unfolded ratio beside folded cents ("pure ratio 3 above C, 702.0¢"); detour notes carry two titles | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RB6 | Medium | "The key's chords that hold X" is by pitch class beside a pure pitch by point (A♭ (♭1) in A minor "held by E (V)") | THEORY-9 | fresh read of RR2 (audits/review-rr2-b.md) | open |
-| RA19 | Low | Triad sentences on 7th chords ("The 5th rises a half step" beside "keeps A–C–E") | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA20 | Low | Mixed spelling in flat-key ♭VI rows (text "D♭ to C", voice line "C♯ → C") | SPELL-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA21 | Low | v and VII contradict themselves ("weak, modal pull home" beside "does not pull home") | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA22 | Low | Major-key wording in minor-key rows ("♭VI" where the numeral says VI) | THEORY-1 | fresh read of RR2 (audits/review-rr2-a.md) | open |
@@ -100,6 +95,11 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RA8 | Medium | Triad roles given to 7th chords: D♭7 in C a "Neapolitan", A7 in A minor a "Picardy third", Emaj7 "the minor key's dominant", A♭7 and E♭7 in C "borrowed from the parallel minor" | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.21 |
+| RA9 | Medium | Sus and augmented chords on the tonic read as home (Csus4 "Where the music rests"; V7 → Isus4 "the 7th falls to the 3rd"; V7 → I7 "the strongest close") | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.21 |
+| RA10 | Medium | The borrowed ♭VI rows are shown on ♭VI+, ♭VIsus4 and ♭VImaj7, where their voice lines are false | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.21 |
+| RA13 | Medium | Cmaj7♯5 → F is called a secondary dominant | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.21 |
+| RA19 | Low | Triad sentences on 7th chords ("The 5th rises a half step" beside "keeps A–C–E") | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.21 |
 | RA7 | High | Half- ↔ fully diminished rows say "vii in natural and in harmonic minor": natural minor's VII is major | THEORY-6 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.20 |
 | RA6 | High | B°7 (with A♭) in A minor is called a predominant: "i → ii°7, Home to the predominant" | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.19 |
 | RA5 | High | The neck lists a "scale" with two names on one pitch (C°7 in C: C D E♭ F G♭ A B𝄫) | THEORY-8 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-14 RR2.18 |

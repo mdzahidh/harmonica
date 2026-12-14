@@ -373,7 +373,7 @@ the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after th
 **Tier:** theory · **Status:** done 2026-12-14 RR2.20
 
 ### RR2.21 · RA8, RA9, RA10, RA13, RA19 · A role, a line or a move only where its premises hold
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR2.21
 - **Outcome:** lines written for a triad are not given to its 7th, sus or augmented forms (D♭7 in C is not a
   Neapolitan; Csus4 is not home; the ♭VI rows only on a ♭VI triad); a major 7th chord is not a dominant.
 - **Test:** a chordRead sweep of every row's premises over the 24 keys and the panel's chord types.
