@@ -159,7 +159,7 @@ export const SCENARIOS = [
       await pg.locator('button.info:visible').first().click(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(150);
       check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },
 
-  { name: 'kb-articles', does: 'Open the knowledge base and every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer.',
+  { name: 'kb-articles', does: 'Open the knowledge base and every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
     async run(t) { const pg = await t.open('/'); await pg.click('button.kb-open');
       const n = await pg.$$eval('.kb-item', e => e.length); check(n >= 50, `only ${n} articles listed`);
       for (let i = 0; i < n; i++) { const it = pg.locator('.kb-item').nth(i), name = (await it.textContent()).trim(); await it.click();
@@ -169,7 +169,10 @@ export const SCENARIOS = [
       const found = await pg.$$eval('.kb-item', e => e.filter(x => x.getClientRects().length).length);
       check(found >= 1 && found < n, `searching "tritone" lists ${found} of ${n}`);
       await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
-      check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), 'Esc does not close the drawer'); } },
+      check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), 'Esc does not close the drawer');
+      // a draft is not opened by its address (decision 13): the drawer shows a finished article instead
+      const d = await t.open('/?kb=kingdoms'); await d.waitForTimeout(150);
+      check(!/kingdoms/i.test(await d.textContent('.kb-page h2').catch(() => '')), 'the draft "kingdoms" opens by its address'); } },
 
   { name: 'blues', does: 'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
     async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));

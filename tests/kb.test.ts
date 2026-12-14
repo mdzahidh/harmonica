@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { ARTICLES, GROUPS } from '../src/view/kbData';
+import { ARTICLES, DRAFTS, GROUPS } from '../src/view/kbData';
 
 const ids = new Set(ARTICLES.keys());
 describe('the knowledge base', () => {
@@ -197,5 +197,24 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
     // "Resolves to" (where a chord goes, read from its root) has no article: toAny is the other direction
     expect(src).toMatch(/H\('h3', \{\}, 'Resolves to', info\(RESOLVES\)\)/);
     expect(src).not.toMatch(/'Resolves to', info\('/);
+  });
+});
+
+// RR1.10 (KB-drafts, decision 13): a draft is not listed, not linked from a help card, a tip, an ⓘ or another article
+// at any level, and not opened by its address: the app's article map holds the finished ones only.
+describe('draft articles are hidden', () => {
+  it('no draft is in the article map, so none is listed, searched or opened by its address', () => {
+    expect(DRAFTS.sort()).toEqual(['bluesGreats', 'bluesLeads', 'harmonicsChords', 'kingdoms', 'scaleBuilt']);
+    for (const d of DRAFTS) expect(ARTICLES.has(d), d).toBe(false);
+    expect([...ARTICLES.values()].some(a => a.draft)).toBe(false);
+  });
+  it('no help card, tip, ⓘ, see-also or [[link]] names a draft', () => {
+    const src = ['guide', 'info', 'infoFacts', 'panel', 'chordPanel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main']
+      .map(f => readFileSync(`src/view/${f}.ts`, 'utf8').replace(/\/\/.*$/gm, '')).join('\n');
+    for (const d of DRAFTS) expect(src, d).not.toMatch(new RegExp(`'${d}'`));
+    for (const a of ARTICLES.values()) for (const d of DRAFTS) {
+      expect(a.see, `${a.id} see ${d}`).not.toContain(d);
+      expect(a.body, `${a.id} links ${d}`).not.toMatch(new RegExp(`\\[\\[${d}\\b`));
+    }
   });
 });

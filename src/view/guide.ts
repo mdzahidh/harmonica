@@ -6,7 +6,7 @@ import { H, S } from './svg';
 
 /** a tip: one sentence, the article that says more, the view it belongs to, and its kind: how to use the app
  *  ('app'), or a fact about music or its players ('lore'). The cards show one at a time, the kinds in turn */
-interface Tip { text: string; kb: string; view: 'key' | 'blues'; kind: 'app' | 'lore' }
+interface Tip { text: string; kb?: string; view: 'key' | 'blues'; kind: 'app' | 'lore' }     // kb: its article, where one fits
 type Pool = Omit<Tip, 'view' | 'kind'>[];
 const pool = (view: Tip['view'], kind: Tip['kind'], ts: Pool): Tip[] => ts.map(t => ({ ...t, view, kind }));
 
@@ -73,8 +73,8 @@ const NECK_TIPS: Tip[] = [
   ...pool('blues', 'lore', [
     { text: 'B.B. King said he could never play slide, so he shook his finger on the string to sound like one: his famous vibrato.', kb: 'bends' },
     { text: 'Albert King played a right-handed guitar flipped over, left-handed, so he bent strings by pulling them down, and bent them farther than almost anyone.', kb: 'bends' },
-    { text: 'Stevie Ray Vaughan and Jimi Hendrix often tuned down a half step, to E♭: heavier strings, easier bends, a darker tone.', kb: 'bluesGreats' },
-    { text: 'B.B. King named his guitars Lucille, after the woman two men fought over the night he ran back into a burning dance hall to save his guitar.', kb: 'bluesGreats' },
+    { text: 'Stevie Ray Vaughan and Jimi Hendrix often tuned down a half step, to E♭: heavier strings, easier bends, a darker tone.', kb: 'bends' },
+    { text: 'B.B. King named his guitars Lucille, after the woman two men fought over the night he ran back into a burning dance hall to save his guitar.' },
     { text: 'The first box of the minor pentatonic is likely the most played shape in rock and blues: the blues scale adds just one note to it, the ♭5.', kb: 'bluesScale' },
   ]),
 ];
@@ -91,20 +91,21 @@ const guides: (() => void)[] = [];
 export function setGuideLevel(lv: Lv) { level = lv; guides.forEach(f => f()); }
 /** articles a Beginner's tips should not lead to yet */
 const LATER = new Set(['vl', 'td', 'color', 'comma', 'tuning']);
-const tipFits = (t: Tip) => level !== 'beginner' || (t.kind === 'app' && !LATER.has(t.kb));
+const tipFits = (t: Tip) => level !== 'beginner' || (t.kind === 'app' && !LATER.has(t.kb ?? ''));
 const MAP: Spec = {
   name: 'The map', label: 'Help with the map', store: 'harmonica-tip',
-  links: [['readingMap', 'How to read this map', 'key'], ['harmonicsChords', 'Harmonics and chords: the fundamentals', 'key'],
-    ['moves', 'The smoothest moves: P, R, L', 'key'], ['kingdoms', 'The major and minor kingdoms', 'key'],
+  // (the drafts, harmonicsChords, kingdoms, bluesLeads and bluesGreats, return here once written; decision 13)
+  links: [['readingMap', 'How to read this map', 'key'],
+    ['moves', 'The smoothest moves: P, R, L', 'key'],
     ['vl', 'Voice-leading distance (VL)', 'key', 'intermediate'], ['td', 'Tonal distance (TD)', 'key', 'intermediate'],
     ['bluesBasics', 'Blues fundamentals: how it is built', 'blues'], ['bends', 'Bends, curls and slides', 'blues'],
-    ['bluesLeads', 'Playing leads over the chords', 'blues', 'intermediate'], ['bluesMoves', 'Moves between the blues’ chords', 'blues', 'intermediate'],
-    ['bluesGreats', 'How the greats play', 'blues']],
+    ['bluesMoves', 'Moves between the blues’ chords', 'blues', 'intermediate']],
   tips: MAP_TIPS,
 };
 const NECK: Spec = {
   name: 'On the neck', label: 'Help with the neck', store: 'harmonica-tip-neck',
-  links: [['scaleBuilt', 'How a scale is built', 'key'], ['boxes', 'The five boxes (CAGED)', 'key'], ['closeTriads', 'Triads on the neck', 'key', 'intermediate'],
+  // (the draft scaleBuilt returns here once written)
+  links: [['boxes', 'The five boxes (CAGED)', 'key'], ['closeTriads', 'Triads on the neck', 'key', 'intermediate'],
     ['modes', 'Modes and chord scales', 'key', 'intermediate'],
     ['pentatonic', 'The minor pentatonic', 'blues'], ['bluesScale', 'The blues scale', 'blues', 'intermediate'], ['majorPentatonic', 'The major pentatonic', 'blues', 'intermediate'],
     ['blue3', 'The blue third', 'blues']],
@@ -135,9 +136,8 @@ function help(spec: Spec, inBar = false): Guide {
   let blues = false, open = false;
   // the head: a help mark (a ? in a ring, in the text's color); open, the card drops over the legend
   const head = H('button', { type: 'button', class: 'gd-head', 'aria-expanded': String(open), 'aria-label': spec.label, title: `${spec.label}: articles, and a tip` }, helpIcon());
-  // an article still to be written says so, beside its link
-  const linkEls = spec.links.map(([id, t, v, min]) => [ARTICLES.get(id)?.draft
-    ? H('span', { class: 'gd-draft' }, term(id, t), H('span', { class: 'gd-soon', title: 'Still being written: a short note and links for now' }, 'soon')) : term(id, t), v, min ?? 'beginner'] as const);
+  // only finished articles: a draft is not on a learner's path (decision 13)
+  const linkEls = spec.links.filter(([id]) => ARTICLES.has(id)).map(([id, t, v, min]) => [term(id, t), v, min ?? 'beginner'] as const);
   const links = H('div', { class: 'gd-links' }, ...linkEls.map(([b]) => b));
   const text = H('p', { class: 'gd-text' });
   const more = H('button', { type: 'button', class: 'gd-more' }, 'More');
@@ -162,7 +162,7 @@ function help(spec: Spec, inBar = false): Guide {
     text.textContent = t.text;
     label.textContent = t.kind === 'app' ? 'Tip' : 'Did you know?';
     label.classList.toggle('lore', t.kind === 'lore');
-    more.title = `Read more in the knowledge base`;
+    more.title = `Read more in the knowledge base`; more.hidden = !t.kb || !ARTICLES.has(t.kb);
     try { localStorage.setItem(TIP_STORE, String(i)); } catch { /* private mode */ }
   };
   const lastOf: Record<Tip['kind'], number> = { app: -1, lore: -1 };
@@ -173,7 +173,7 @@ function help(spec: Spec, inBar = false): Guide {
     const i = list[(k + 1) % list.length][1];
     lastOf[kind] = i; show(i);
   };
-  more.addEventListener('click', () => openKB(TIPS[at].kb));
+  more.addEventListener('click', () => { const kb = TIPS[at].kb; if (kb) openKB(kb); });
   next.addEventListener('click', step);
   {
     const p = pool(), last = Number(localStorage.getItem(TIP_STORE));

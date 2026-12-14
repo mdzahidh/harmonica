@@ -777,11 +777,8 @@ table.harm.over .rub { color: #c2410c; }
 .gd-head { color: #92400e; background: #fef3c7; border-color: #f6c768; }
 .gd-head:hover, .gd-head[aria-expanded="true"] { color: #78350f; background: #fde68a; border-color: #e0a526; }
 
-/* an article still to be written: its link, and a small "soon" beside it */
-.gd-draft { display: inline-flex; align-items: baseline; gap: 6px; }
-.gd-draft[hidden], .gd-links .kb-term[hidden] { display: none; }
+.gd-links .kb-term[hidden] { display: none; }
 .gd-links .kb-term { text-align: left; }
-.gd-soon { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 
 /* a picked chord's half-step moves, listed: the arrow, the note that moves, the chord it makes */
 .steps .srows { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }

@@ -78,7 +78,8 @@ Three rules hold the structure together:
 ## 4. The knowledge base
 
 One Markdown file per article in `src/kb/`, with front matter: `title`, `summary` (one line, shown as the
-ⓘ's tooltip), `group`, and optionally `see`, `order`, `draft`. `[[id]]` links to another article. The app
+ⓘ's tooltip), `group`, and optionally `see`, `order`, `draft`. A draft is left out of the app's article map
+(`kbData.ts`), so nothing lists, links or opens it until it is finished. `[[id]]` links to another article. The app
 keeps its own text short and links here. An ⓘ opens its article's summary and "More"; where no article fits what it
 sits beside, it carries its own title and one line, and no "More" (`info.ts`, `InlineInfo`).
 

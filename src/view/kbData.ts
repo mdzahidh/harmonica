@@ -16,9 +16,10 @@ export function parseArticle(id: string, text: string): Article {
     see: meta.see ? meta.see.split(',').map(s => s.trim()).filter(Boolean) : [], body: (m ? m[2] : text).trim(),
     order: meta.order ? +meta.order : 99, draft: meta.draft === 'true' };   // `order: 0` lists an article first in its group
 }
-export const ARTICLES = new Map(Object.entries(FILES).map(([path, text]) => {
-  const id = path.replace(/^.*\/|\.md$/g, '');
-  return [id, parseArticle(id, text)] as const;
-}));
+const ALL = Object.entries(FILES).map(([path, text]) => { const id = path.replace(/^.*\/|\.md$/g, ''); return parseArticle(id, text); });
+/** the finished articles: a draft is not listed, linked, searched or opened by its address (decision 13) */
+export const ARTICLES = new Map(ALL.filter(a => !a.draft).map(a => [a.id, a] as const));
+/** the drafts' ids, still to be written (the audit lists them) */
+export const DRAFTS = ALL.filter(a => a.draft).map(a => a.id);
 export const article = (id: string) => ARTICLES.get(id);
 

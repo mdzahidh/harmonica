@@ -77,7 +77,6 @@ caught it.
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
 | KB-kingdoms | Medium | `kingdoms.md` (draft): a coined term as its subject | MODEL-5 | b §9 | open (decision 7 agreed 2026-12-13: TASKS.md) |
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
-| KB-drafts | Medium | Five draft articles sit on the learner's path (four of the eleven Beginner links in the help cards) | KB-4 | b §9 | open |
 | R2 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | R3 | Medium | Key-story wording for Newton's next errata round (first audit) | SAY-5 | a | open |
 | K36 | Low | Smaller items in the chord panel ("I6" for C6; F♯♯ and E♭♭ cannot be typed) | THEORY-1, DO-3 | b §4 | open |
@@ -93,6 +92,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| KB-drafts | Medium | Five draft articles sit on the learner's path (four of the eleven Beginner links in the help cards) | KB-4 | b §9 | fixed 2026-12-13 RR1.10 |
 | K31 | Medium | The tritone-substitute explanation garbles itself when the root was respelled ("A is A written from B") | THEORY-4 | b §4 | fixed 2026-12-13 RR1.9 |
 | H9 | Low | Smaller errors in tips | INFO-4 | b §10 | fixed 2026-12-13 RR1.8 (its tooltips are H10) |
 | H7 | Medium | Tooltips that do not do their job | INFO-5 | b §10 | fixed 2026-12-13 RR1.8 |

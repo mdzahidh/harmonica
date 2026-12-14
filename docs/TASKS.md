@@ -208,7 +208,7 @@ Text on screen and in the articles that is false today. Mostly wording; the righ
 - **Evidence:** b §4 (K31, and "Wording in the move tables" under K36).
 
 ### RR1.10 · KB-drafts · Draft articles are hidden
-**Tier:** any · **Waits on:** decision 13 · **Status:** todo
+**Tier:** any · **Waits on:** decision 13 · **Status:** done 2026-12-13 RR1.10
 - **Outcome (requirement KB-4):** a draft is not listed, not linked from a help card or an ⓘ at any level,
   and not opened by its address.
 - **Test:** no draft's id in any list or link the app builds.
