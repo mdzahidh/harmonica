@@ -31,9 +31,13 @@ export function keyDegree(nm: string, f: number, r: number, k: '' | 'm') {
 /** a label as drawn: its degree without core's caret (2̂ → 2), and 𝄪 𝄫 for ♯♯ ♭♭ (decision 2: no carets; core's
  *  labels are locked and stay as they are, only what is drawn changes) */
 export const drawn = (s: string) => s.replace(/\u0302/g, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
-/** a note's names in the order the map draws them, and as the note panel takes them: the name shown first (a fret's plain name before a spelling with a double
- *  sharp or flat, which the lattice reaches a comma off), then the other one; without the degree */
-export const ordered = (names: string[]) => names.length === 2 && /♯♯|♭♭|𝄪|𝄫/.test(names[0]) ? [names[1], names[0]] : names;
+/** a name the key spells this way: its degree carries no accidental (C𝄪 (7), the raised 7th of D♯ minor; F𝄪 (3), D♯
+ *  minor's Picardy 3rd), so a double sharp is the key's own spelling, not a lattice detour */
+export const keyOwn = (n: string) => /\(\d\u0302?\)$/.test(n);
+/** a note's names in the order the map draws them, and as the note panel takes them: the name shown first (a fret's plain
+ *  name before a spelling with a double sharp or flat, which the lattice reaches by a detour, unless that spelling is the
+ *  key's own: finding RB1), then the other one */
+export const ordered = (names: string[]) => names.length === 2 && /♯♯|♭♭|𝄪|𝄫/.test(names[0]) && !keyOwn(names[0]) ? [names[1], names[0]] : names;
 export function shownNames(names: string[]): { name: string; alt?: string } {
   const [a, b] = ordered(names).map(n => drawn(n.replace(/ \(.*\)$/, '')));
   return b === undefined ? { name: a } : { name: a, alt: b };

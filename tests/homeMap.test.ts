@@ -92,3 +92,22 @@ describe('N3, N4, N2: a note is named as it was clicked, and numbered one way (d
       .toEqual(['1', '2', '♭3', '4', '5', '♭6', '♭7', '7']);
   });
 });
+
+import { keyDegree as kd, shownNames as sn } from '../src/view/homeMap';
+describe('SPELL-1: a double sharp the key spells is its first name (the fresh read of RR2, RB1)', () => {
+  // the leading tone is 15/8 above the tonic (3·5: one fifth and one major 3rd up), the Picardy 3rd 5/4 (one major 3rd up).
+  // D♯ minor's are C𝄪 (A♯ major, its V, is A♯ C𝄪 E♯) and F𝄪; "D (♭1)" would name 48/25 and "G (♭4)" 32/25
+  const at = (r: number, da: number, db: number) => {
+    const m = homeMap(r, 'm', 1), t = m.notes.find(n => n.root)!, n = m.notes.find(x => x.a === t.a + da && x.b === t.b + db)!;
+    const s = sn(n.names); return `${s.name} ${kd(s.name, fret([n.a, n.b]), r, 'm')}`;
+  };
+  it('D♯ minor and G♯ minor: the leading tone is C𝄪 and F𝄪, degree 7; D♯ minor’s Picardy 3rd is F𝄪, degree 3', () => {
+    expect([at(3, 1, 1), at(3, 0, 1), at(8, 1, 1)]).toEqual(['C𝄪 7', 'F𝄪 3', 'F𝄪 7']);
+  });
+  it('in every minor key the leading tone is named as the 7th and the Picardy 3rd as the 3rd', () => {
+    for (let r = 0; r < 12; r++) {
+      expect(at(r, 1, 1).split(' ')[1], `key ${r}m`).toBe('7');
+      expect(at(r, 0, 1).split(' ')[1], `key ${r}m`).toBe('3');
+    }
+  });
+});

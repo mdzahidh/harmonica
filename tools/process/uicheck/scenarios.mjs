@@ -263,12 +263,15 @@ export const SCENARIOS = [
         if (!(ms > 0 && ms <= max)) bad.push(`${ms}ms${cpu > 1 ? ` on a ${cpu}× slower processor` : ''} (budget ${max}ms)`); }
       check(!bad.length, 'the map is drawn after ' + bad.join(' and ')); } },
 
-  { name: 'map-note-names', finding: 'M4, M5', does: 'In every key: on the map a note\'s second name (C♯ under D♭) carries no degree, and at Advanced the hover over a note measures it from the key\'s tonic (E major: E is 1 above E, 0.0¢; G♯ is 5 above E, 386.3¢, −13.7¢ from its fret), and never says "a comma" of a gap that is not one.',
+  { name: 'map-note-names', finding: 'M4, M5', does: 'In every key: on the map a note\'s second name (C♯ under D♭) carries no degree, the key\'s own double sharp leads (C𝄪 (7), the raised 7th of D♯ minor), and at Advanced the hover over a note measures it from the key\'s tonic (E major: E is 1 above E, 0.0¢; G♯ is 5 above E, 386.3¢, −13.7¢ from its fret), and never says "a comma" of a gap that is not one.',
     async run(t) { const bad = [];
       for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {
         const pg = await t.open(`/#${r}${k}`);
         const names = await pg.$$eval('.mapwrap svg g.note', gs => gs.map(g => [...g.querySelectorAll('text[font-style]')].map(x => x.textContent)));
         for (const l of names) if (l.slice(1).some(x => x.includes('('))) bad.push(`key ${r}${k}: "${l.join(' / ')}"`);
+        // the key's own double sharp leads (RB1): D♯ minor's raised 7th is C𝄪 (7), G♯ minor's F𝄪 (7), never "D (♭1)"
+        const lt = { 3: 'C𝄪 (7)', 8: 'F𝄪 (7)' }[k ? r : -1];
+        if (lt && !names.some(l => l[0] === lt)) bad.push(`key ${r}${k}: no note drawn as ${lt}`);
         await pg.click('button[data-level=advanced]');
         const tips = await pg.$$eval('.mapwrap svg g.note circle > title', e => e.map(x => x.textContent));
         const tonic = await pg.evaluate(() => document.querySelector('.dock-bar')?.textContent.match(/· ([A-G][♯♭]?) (major|minor)/)?.[1] ?? '');

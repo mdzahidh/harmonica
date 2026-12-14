@@ -68,7 +68,6 @@ caught it.
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
-| RB1 | High | D♯ and G♯ minor: the leading tone is drawn "D (♭1)" / "G (♭1)" and the panel calls it off the scale; D♯ minor's Picardy 3rd is "G (♭4)" | THEORY-9, SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RA1 | High | A7 in a major key is called a German augmented 6th (A–F♯ is a major 6th; A7 is V7/ii); the real ♭VI7 line reads "its G is spelled G" in D♭, E♭, A♭ | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA2 | High | "Authentic cadence" onto a diminished chord on the tonic (V7 → i°7), with the voice line showing the 7th rising | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
 | RA3 | High | The tritone substitute of VII is misspelled in 9 minor keys (G♯7 for A♭7 in A minor), and chromatic rows the same way (F's mediant shown as G♯) | SPELL-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
@@ -108,6 +107,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RB1 | High | D♯ and G♯ minor: the leading tone is drawn "D (♭1)" / "G (♭1)" and the panel calls it off the scale; D♯ minor's Picardy 3rd is "G (♭4)" | THEORY-9, SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-14 RR2.13 |
 | G17 | High | The neck called a chord "borrowed from the parallel key" when some of its notes are in neither key (G°7 in C: "the C minor scale with the chord’s D♭ and F♭ (borrowed from the parallel key)") | THEORY-8 | batch RR2 (seen while building RR2.3) | fixed 2026-12-14 RR2 end |
 | T1 | Medium | Three test blocks take the book as their authority ("matches the book (Chapter 8)", "the blues in A (Chapter 10)", "the bends the book names"): what they lock is unverified until derived from standard theory | SAY-5 | b §14 | fixed 2026-12-14 RR2.12 |
 | N5 | Medium | Tuning detail in the note panel is at the wrong level and tied to the wrong point | LVL-3, DEEP-2 | b §6 | fixed 2026-12-14 RR2.11 |

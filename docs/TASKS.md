@@ -344,7 +344,7 @@ panel, neck) and `audits/review-rr2-b.md` (map, circle, note panel). Each High i
 the tasks below; the Lows (RA21, RA22, RA24, RA25, RB7–RB10) wait for after the review.
 
 ### RR2.13 · RB1 · A minor key's own double sharp is its first name
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-14 RR2.13
 - **Outcome:** C𝄪 (7), the raised 7th of D♯ minor, and F𝄪 (7) of G♯ minor lead, on the map and in the panel; D♯
   minor's Picardy 3rd is F𝄪 (3). A plain name over a lattice detour carries no degree.
 - **Test:** homeMap SPELL-1 (the leading tone and the Picardy 3rd in all 12 minor keys); ui-check map-note-names.

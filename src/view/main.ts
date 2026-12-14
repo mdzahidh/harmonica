@@ -4,7 +4,7 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { homeMap, keyDegree, mapRoot, shownNames, tonicName } from './homeMap';
+import { drawn, homeMap, keyDegree, keyOwn, mapRoot, shownNames, tonicName } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
@@ -778,8 +778,12 @@ const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
 const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) }, go: p => goTo(p) };
 /** a note's pure pitch, for the Advanced note panel, from the lattice point clicked (notes.ts, `purePitch`) */
 function pureLines(p: Pt, nm: string): string[] {
-  const root = model.notes.find(n => n.root);
-  return root ? purePitch(p[0] - root.a, p[1] - root.b, tonicName(...home), nm) : [];
+  const root = model.notes.find(n => n.root), ns = model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? [];
+  if (!root) return [];
+  // the fret's plain name over a lattice detour (D over C𝄪 in F♯ major): say which point this is, as its ratio is that one's
+  const via = ns.length === 2 && /♯♯|♭♭/.test(ns[0]) && !keyOwn(ns[0]) ? drawn(ns[0]) : null;
+  return [...(via ? [`On the lattice this point is ${via}: the same fret as ${nm}, reached by another chain of 5ths and 3rds, so its pure pitch is ${via.replace(/ \(.*\)$/, '')}'s.`] : []),
+    ...purePitch(p[0] - root.a, p[1] - root.b, tonicName(...home), nm)];
 }
 /** the selection on the map (and the move shown, or the note's chord): on its own after a redraw of the map alone */
 function paintSelection() {
