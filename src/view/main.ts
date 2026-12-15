@@ -478,7 +478,7 @@ function drawBlues() {
   const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => oneChordName(ns, home[0], 'm') }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => oneChordName(ns, home[0], 'm', bluesRoot()) }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
@@ -590,9 +590,12 @@ function setHome(h: Home) {
 }
 
 // ---------------------------------------------------------------- the selected chord
-const keyName = () => `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`;
-const keyOf = () => ({ tonic: tonicName(...home), kind: home[1] });
-const homeName = () => tonicName(...home) + home[1];
+// the home's name as the view names it: the Blues view picks its root from its own row (E♭, A♭), where the minor-key
+// row says D♯ and G♯; everything on a blues screen is spelled from the blues' root (findings RSB1, RSA3)
+const homeTonic = () => settings.mode === 'blues' ? NAMES[home[0]] : tonicName(...home);
+const keyName = () => `${homeTonic()} ${home[1] ? 'minor' : 'major'}`;
+const keyOf = () => ({ tonic: homeTonic(), kind: home[1] });
+const homeName = () => homeTonic() + home[1];
 const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
 // in the blues a chord or a note replaces the one of the three picked out, and the whole view redraws
 // a pick on the map (or in the panel) empties the chord box: it would name another chord. Typing a plain triad

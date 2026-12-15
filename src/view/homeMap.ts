@@ -41,8 +41,9 @@ export const ordered = (names: string[]) => names.length === 2 && /♯♯|♭♭
 /** the one name Beginner's map gives a chord (finding M3): the key's own spelling where the chord's root is a note of
  *  the key (E♭ in E♭ major, never "E♭ / D♯"), else the name players write (a plain name before E♯, C♭ or a double
  *  sharp or flat). The home key's notes are spelled by letter from its tonic */
-export function oneChordName(chordNames: string[], r0: number, k0: '' | 'm'): string {
-  const tonic = tonicName(r0, k0), LET = 'CDEFGAB', PC = [0, 2, 4, 5, 7, 9, 11];
+export function oneChordName(chordNames: string[], r0: number, k0: '' | 'm', as?: string): string {
+  // (as: the tonic's name where the view names it itself: a blues in E♭, whose minor key the key row calls D♯)
+  const tonic = as ?? tonicName(r0, k0), LET = 'CDEFGAB', PC = [0, 2, 4, 5, 7, 9, 11];
   const t0 = LET.indexOf(tonic[0]), acc = (s: string) => [...s.slice(1)].reduce((n, ch) => n + (ch === '♯' ? 1 : ch === '♭' ? -1 : ch === '𝄪' ? 2 : ch === '𝄫' ? -2 : 0), 0);
   const tpc = mod(PC[t0] + acc(tonic), 12), steps = k0 ? [0, 2, 3, 5, 7, 8, 10] : MAJOR_STEPS;
   const spell = (i: number, semis: number) => { const l = (t0 + i) % 7, d = mod(tpc + semis - PC[l] + 6, 12) - 6; return LET[l] + (d > 0 ? '♯'.repeat(d) : '♭'.repeat(-d)); };

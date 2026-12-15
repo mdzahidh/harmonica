@@ -673,7 +673,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** b §10.
 
 ### RR5.5 · RSB1, RSA3 · A blues in E♭ or A♭ is spelled in flats everywhere
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.5
 - **Outcome:** in the Blues view every chord name on the map and every note and chord a popup names is spelled
   from the blues' root as the view names it (E♭, A♭): no D♯m, no "E♯" for F, no "the D♯ minor scale, E♯ and B".
 - **Test:** unit, all 12 roots: each name a blues popup gives is one the panel gives; no Beginner map name in a

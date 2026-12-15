@@ -52,7 +52,6 @@ caught it.
 | RNA11 | Low | Small fingering departures from charts (xxx557 1 2 3, the D-form 6 1 3 2 4, x2323x 1 2 1 3, Esus4 1 2 3, Dsus2 2 3) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RRA7 | Low | The ⓘ fact for TD picks i → V as its "far" example in every minor key, and the VL fact calls V "outside the key" there | INFO-2 | fresh read of RR4 (audits/review-rr4-a.md) | open |
 | RRA12 | Low | The ⓘ fact for VL shows raw double accidentals (B♭♭, F♯♯m, E♯m, B♯m) where the map shows A, Gm, Fm, Cm first | SPELL-1 | fresh read of RR4 (audits/review-rr4-a.md) | open |
-| RSB1 | High | A blues in E♭ or A♭ is spelled in D♯ and G♯ on Beginner’s map (D♯m, G♯m, a major chord named "E♯") and in five popups ("a blues in D♯", "D♯7", "F𝄪", "the D♯ minor scale, E♯ and B"), while the rest of the screen says E♭ | SPELL-1, INFO-2 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSB2 | High | The "What leads here" popup gives Beginner the untranslated term ("secondary dominant", "deceptive cadence", "modal mixture", "V7/♭V": 372 of 576 selections) and in 60 of 576 names the chord by a spelling Beginner’s map does not show (B𝄫, F♭7); "the first move that pulls toward Am is G7" misstates a deceptive cadence at every level | LVL-3, SPELL-1, THEORY-3 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSB3 | Medium | The "Smoothest moves" popup names the loop’s chords from a fixed table: in D♭ major the home chord’s loop starts "from C♯" (100 of 576 selections) | SPELL-1, INFO-2 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSB4 | Medium | The ⓘ beside "Out of / Into" in the Blues panel still says "the two guide tones (3 and ♭7)" at Beginner, and leads to an article the help card withholds from Beginner | LVL-3 | fresh read of RR5 (audits/review-rr5-b.md) | open |
@@ -66,7 +65,6 @@ caught it.
 | RSB12 | Low | P, R and L at Beginner: the map’s badges, a tip, a help-card link and a popup use the letters; the panel’s rows drop them, so a badge cannot be matched to its row (a teaching choice for Zahid) | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | decision 20 |
 | RSA1 | High | "The run-up to the tension chord" is shown on moves that land on IV, on a minor key’s III, VI and VII, and on home itself (G° → C in C major, tagged "home"): 66 rows, 11 onto home | THEORY-3, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA2 | High | A major 7th or major 9th chord on the 5th degree is read as the key’s V at every level: Gmaj7 → C is "Home: the strongest ending" (an authentic cadence), Gmaj7 "the tension chord"; it has no tritone and its F♯ is outside the key | THEORY-2, THEORY-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
-| RSA3 | High | Beginner’s Blues map in E♭ and A♭ names every chord from D♯ minor and G♯ minor (the same fault as RSB1) | SPELL-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA4 | High | The one name on Beginner’s map is not the name in the panel: click "G" in D♭ major and the panel reads "A𝄫 · A𝄫 C♭ E𝄫", with the row "Gm: Same root, other mood" (60 triangles in 20 keys; 100 more rows name a chord differently from the map) | SPELL-1, UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA5 | Medium | "A held note settles" is shown for the move into a sus chord (C7 → C7sus4), where the 3rd leaves and nothing settles: 288 rows | THEORY-4, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA6 | Medium | "Steps up into home / the next chord" is shown for a diminished 7th whose root falls or leaps (D°7 → C, F°7 → C): 468 of 868 rows | THEORY-4, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
@@ -88,6 +86,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RSB1 | High | A blues in E♭ or A♭ is spelled in D♯ and G♯ on Beginner’s map (D♯m, G♯m, a major chord named "E♯") and in five popups ("a blues in D♯", "D♯7", "F𝄪", "the D♯ minor scale, E♯ and B"), while the rest of the screen says E♭ | SPELL-1, INFO-2 | fresh read of RR5 (audits/review-rr5-b.md) | fixed 2026-12-14 RR5.5 |
+| RSA3 | High | Beginner’s Blues map in E♭ and A♭ names every chord from D♯ minor and G♯ minor (the same fault as RSB1) | SPELL-1 | fresh read of RR5 (audits/review-rr5-a.md) | fixed 2026-12-14 RR5.5 |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | fixed 2026-12-14 RR5.4 |
 | H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | fixed 2026-12-14 RR5.4 |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | fixed 2026-12-14 RR5.3 |

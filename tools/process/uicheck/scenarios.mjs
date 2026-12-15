@@ -459,6 +459,14 @@ export const SCENARIOS = [
       await type(k, 'Ab'); await k.waitForTimeout(150); await sweep(k, 'Key, A♭');
       const b = await t.open('/?view=blues'); await b.click('button.root[data-r="9"]').catch(() => {}); await b.click('button[data-level=beginner]'); await b.waitForTimeout(150); await sweep(b, 'Blues');
       await b.locator('button.bar').first().click(); await b.waitForTimeout(150); await sweep(b, 'Blues, A7');
+      // a blues in E♭ is spelled in flats everywhere: the map's chords and every popup (RSB1, RSA3)
+      await b.click('button.root[data-r="3"]'); await b.waitForTimeout(200); const before = bad.size; await sweep(b, 'Blues in E♭');
+      const mapNames = await b.$$eval('.mapwrap svg g.tri text', e => e.map(x => x.textContent ?? '')), sharp = mapNames.filter(x => /^(D♯|G♯|A♯|E♯)/.test(x));
+      if (sharp.length) bad.add(`Blues in E♭: the map names ${sharp.slice(0, 4).join(', ')}`);
+      { const n = await b.$$eval('button.info', e => e.filter(x => x.getClientRects().length).length);
+        for (let i = 0; i < n; i++) { const x = b.locator('button.info:visible').nth(i); if (!(await x.count())) break; await x.click({ force: true }).catch(() => {}); await b.waitForTimeout(40);
+          const txt = (await b.innerText('.info-pop').catch(() => '')) ?? ''; if (/D♯|G♯7|A♯7|E♯|𝄪/.test(txt)) bad.add(`Blues in E♭: a popup spells in sharps: "${txt.replace(/\s+/g, ' ').slice(0, 90)}"`);
+          await b.keyboard.press('Escape'); } }
       check(seen >= 15, `only ${seen} popups opened`); check(!bad.size, some([...bad], 8)); } },
 
   { name: 'beginner-tips', finding: 'H5', does: 'At Beginner the controls a tip may not point at are indeed not offered: no VL or TD layer, no Triads and no modes on the neck, and in the Blues view no "Lead over the chord" and no scale choice beside the neck; the ones Beginner\'s tips do point at are there (Scale boundary, Circle of 5ths, the Chord box, Chord Shape, Fingers, the box names, the 12 bars). The tip each help card shows points at none of the missing ones.',

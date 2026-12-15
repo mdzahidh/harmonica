@@ -168,3 +168,20 @@ describe('LVL-3: one name per chord on Beginner’s map (M3)', () => {
     expect(oneChordName(['F♯♯m', 'Gm'], 6, '')).toBe('Gm');        // F♯ major
   });
 });
+
+// RR5.5 (RSB1, RSA3): the Blues view names its root itself (E♭, A♭); its Beginner map is spelled from that name
+describe('SPELL-1: Beginner’s Blues map is spelled from the blues’ root, in all 12 roots', () => {
+  it('the i chord is named from the root as the view names it, and a flat blues has no sharp chord name', () => {
+    for (let r = 0; r < 12; r++) {
+      const root = NAMES[r], names = homeMap(r, 'm').triangles.map(t => ({ t, n: oneChordName(t.names, r, 'm', root) }));
+      const i = names.find(x => x.t.numeral === 'i' && !x.t.faded)!;
+      expect(i.n, root).toBe(`${root}m`);
+      if (root.includes('♭')) for (const x of names) if (x.t.numeral) expect(x.n, `${root}: ${x.t.names.join(' / ')}`).not.toMatch(/♯/);
+      for (const x of names) expect(x.n, root).not.toMatch(/^(E♯|B♯|F♭)|♯♯|♭♭/);
+    }
+    // E♭: the chord the panel calls G♭ major is G♭ on the map, not F♯; F major is F, not "E♯"
+    const eb = homeMap(3, 'm').triangles.map(t => oneChordName(t.names, 3, 'm', 'E♭'));
+    expect(eb).toEqual(expect.arrayContaining(['E♭m', 'A♭m', 'B♭m', 'G♭', 'D♭', 'F']));
+    expect(eb.filter(n => /^(D♯|G♯|A♯|E♯)/.test(n))).toEqual([]);
+  });
+});
