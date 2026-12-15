@@ -828,7 +828,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
-### RR6.10 · R7D15, R7C5, R7C6, R7C13, R7D8, R7D9, R7E9, R7E10, R7E1, R7C7, R7C8 · Borrowed, outside and the chord's scale
+### RR6.10 · R7D15, R7C5, R7C6, R7C13, R7D8, R7D9, R7E9, R7E10, R7C7, R7C8 · Borrowed, outside and the chord's scale
 **Tier:** theory · **Status:** todo
 - **Outcome:** borrowed is said only of a chord of the parallel key; a home chord with a color note is not "outside"; the same borrowed chord gets the same scale in every key; V of ii and V7 of ii agree; the note panel's VII7 in minor; the facts' outside counts.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
@@ -846,7 +846,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
-### RR6.13 · R7C11, R7E11, R7D17, R7C14, R7D18, R7B14, R7E7 · Conventions said as conventions
+### RR6.13 · R7E11, R7D17, R7C14, R7D18, R7B14, R7E7 · Conventions said as conventions
 **Tier:** with Zahid · **Status:** todo
 - **Outcome:** the minor key's function colors, function labels for iii and the minor key's chords, and the app's own measure as a reason, each said as one school's or the app's; the map's two-name labels (locked) decided.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.

@@ -25,7 +25,6 @@ caught it.
 | R7C3 | High | A slash chord whose bass is not a chord note is named as another chord type: F/G "added 9th", C/A "major 6th: a sweet major chord" (it is Am7), Cm/A and Am/F♯ "minor 6th" | THEORY-5 | rr7-c | open |
 | R7D4 | High | A chord typed under the other name of a key note is numbered by its letter and called outside: C♯ in D♭ major is "Outside D♭ major · **♯VII**", with rows "♯VII → IV: Home to the subdominant"; G♭ in F♯ is "♭♭II"; Fdim in F♯ is "♭i°". | SPELL-1 | rr7-d | open |
 | R7D5 | High | A slash chord whose bass sits on a chord tone's letter (C7/C♯, Am/C♯) gets a chord scale that lacks one of the chord's own notes (for C7/C♯: no C), and its bass is labeled "?" (also C/A♯). | THEORY-8 | rr7-d | open |
-| R7E1 | High | Note panel, minor keys (Intermediate, Advanced): the key's VII7 (G7 in A minor) is labeled "with the raised 7th (harmonic minor)". It has no raised 7th. All 12 minor keys. | THEORY-9 | rr7-e | open |
 | R7E3 | High | ⓘ "Keys with this chord" fact names a chord with one spelling and its keys with the other: "A♯ is in B♭ major and F major", "C♯ is in C♯ major and A♭ major, neighbors on the circle of fifths". 104 of 576 key × chord cases, including the V of four minor keys and iii and V of F♯ major. | THEORY-7 | rr7-e | open |
 | R7E4 | High | ⓘ "Smoothest moves" fact (the P–L loop) names the home key's own chord by its enharmonic: in A major "A → Am → F → Fm → D♭ → D♭m → A" (D♭m is the key's iii, C♯m); in C minor "… G♯m → G♯ → Cm" (G♯ is the key's VI, A♭). 126 of 576 key × chord cases at Intermediate and at Advanced; with the home chord picked, 10 of 24 keys. At Beginner the parallel move changes the root's name instead ("A♭ → G♯m"): 216 of 576. | SPELL-1 | rr7-e | open |
 | R7E5 | High | Beginner map: a chord's one name and the one name on each of its three corner notes disagree. "E" sits on F♭ A♭ C♭; "G" on G C♭ D; "Am" on A B♯ E. 92 of 576 chords; in 51 the corners are not even a stack of 3rds by letter. | SPELL-1 | rr7-e | open |
@@ -33,7 +32,6 @@ caught it.
 | R7F2 | High | Under the neck: "C°7 holds no triad." A °7 chord holds four diminished triads. Shown for any chord whose scale in the key is not seven notes: 885 chord × key combinations of the 6,144 tried (°7, 7♭9, 7♯9, 7♯5, maj7♯5). | SAY-3 | rr7-f | open |
 | R7F3 | High | The box at the nut in five keys (B major, B minor, C♯ minor, F♯ minor, G♯ minor) says "frets 0–4, where its home chord takes the C shape" (D, G, A): the home chord cannot take that shape there, and the neck itself draws it in another. | NECK-2 | rr7-f | open |
 | R7C10 | Medium | A row names a chord in one spelling and its notes in the other: B → E♭m "keeps D♯–F♯ · B → B♭"; D♭7 → C♯7sus4 "F → F♯" | SPELL-1 | rr7-c | open |
-| R7C11 | Medium | In a minor key the plain degree and the numeral beside it count from different scales: G is "the chord on the ♭7 (VII)" and G♭ is "(♭VII)" | THEORY-1 | rr7-c | open |
 | R7C5 | Medium | The tonic chord with a color note from outside (Am6 in A minor) is headed "Outside A minor", while its rows call it home | SAY-3 | rr7-c | open |
 | R7C6 | Medium | "Borrowed from A major" said of D7 in A minor, "Borrowed from C minor" of B♭maj7 and Gm6 in C: the chord is not a chord of that scale | SAY-3 | rr7-c | open |
 | R7C7 | Medium | The ♭II chord of a minor key: "the most natural first" lists ♭II → VI and ♭II → III and leaves out ♭II → V, which Intermediate ranks first | THEORY-3 | rr7-c | open |
@@ -102,6 +100,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| R7E1 | High | Note panel, minor keys (Intermediate, Advanced): the key's VII7 (G7 in A minor) is labeled "with the raised 7th (harmonic minor)". It has no raised 7th. All 12 minor keys. | THEORY-9 | rr7-e | fixed 2026-12-14 b0d1375 |
+| R7C11 | Medium | In a minor key the plain degree and the numeral beside it count from different scales: G is "the chord on the ♭7 (VII)" and G♭ is "(♭VII)" | THEORY-1 | rr7-c | fixed 2026-12-14 b0d1375 |
 | R7C1 | High | In C, D, F, G and B♭ minor the chord a major 6th above the tonic (A in C minor) is numbered ♭VII / ♭vii; rows read "♭VII → VII: Up a half step" | THEORY-1 | rr7-c | fixed 2026-12-14 RR6.7 |
 | R7D2 | High | In C, D, F, G and B♭ minor a chord on the raised 6th (A, Am, A7 in C minor) is numbered **♭VII / ♭vii**; in the other minor keys the same chord is ♯VI / ♯vi. ♭VII in C minor reads as B♭. Shown on map-picked chords and in rows ("V7 → ♭vii"). (same cause as R7C1) | THEORY-1 | rr7-d | fixed 2026-12-14 RR6.7 |
 | R7D3 | High | Rows of a minor key's own V and I carry senseless numerals where the target is respelled for the player: **"V → ♭i"**, **"V → ♭iv"**, "I → ♭iv" (C♯, D♯, F♯, G♯ minor). | THEORY-1 | rr7-d | fixed 2026-12-14 RR6.7 |
