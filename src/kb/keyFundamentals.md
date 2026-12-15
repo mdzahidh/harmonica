@@ -4,7 +4,7 @@ summary: A key's three roots, IV, I and V, lie a 5th apart, and the major scale 
 group: How a key is built
 ---
 
-In C major the three chords that carry most songs, F, C and G (IV, I, V), have roots that are a chain of 3rd harmonics: C is F’s 3rd harmonic (×3, an octave and a fifth up) and G is C’s. So IV and V lie one step each way from home along the map’s row of fifths. The blues is built on the same three roots.
+In C major the three chords that carry most songs, F, C and G (IV, I, V: the key’s primary triads, its subdominant, tonic and dominant), have roots that are a chain of 3rd harmonics: C is F’s 3rd harmonic (×3, an octave and a fifth up) and G is C’s. So IV and V lie one step each way from home along the map’s row of fifths. The blues is built on the same three roots.
 
 ## The math
 

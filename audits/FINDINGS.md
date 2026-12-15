@@ -57,15 +57,15 @@ caught it.
 | RNA10 | Low | Gaps in the taught list let odd shapes lead (Fadd9 1030xx before xx3213) | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA11 | Low | Small fingering departures from charts (xxx557 1 2 3, the D-form 6 1 3 2 4, x2323x 1 2 1 3, Esus4 1 2 3, Dsus2 2 3) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RRA7 | Low | The ⓘ fact for TD picks i → V as its "far" example in every minor key, and the VL fact calls V "outside the key" there | INFO-2 | fresh read of RR4 (audits/review-rr4-a.md) | open |
-| RRA8 | Low | The note panel says the same thing twice for the 7th degree (the degree line and "Worth knowing") | UXC-1 | fresh read of RR4 (audits/review-rr4-a.md) | open |
-| RRA9 | Low | vl.md: "one finger slides a fret or two and the rest stay put" is false for 4 of the 7 chords within VL 2 of C | KB-2 | fresh read of RR4 (audits/review-rr4-a.md) | open |
 | RRA12 | Low | The ⓘ fact for VL shows raw double accidentals (B♭♭, F♯♯m, E♯m, B♯m) where the map shows A, Gm, Fm, Cm first | SPELL-1 | fresh read of RR4 (audits/review-rr4-a.md) | open |
-| RRA14 | Low | The textbook name for I, IV, V (the primary triads) is never given | MODEL-5 | fresh read of RR4 (audits/review-rr4-a.md) | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RRA8 | Low | The note panel says the same thing twice for the 7th degree (the degree line and "Worth knowing") | UXC-1 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.11 |
+| RRA9 | Low | vl.md: "one finger slides a fret or two and the rest stay put" is false for 4 of the 7 chords within VL 2 of C | KB-2 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.11 |
+| RRA14 | Low | The textbook name for I, IV, V (the primary triads) is never given | MODEL-5 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.11 |
 | RRA4 | Medium | Five move lines still shown use a private or non-standard term ("the backdoor" for the ♭VII triad, "the minor half cadence", "the passing step", "the predominant widens", "one link along the chain") | SAY-5, THEORY-3 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.10 |
 | RRA10 | Low | "Departure" is filtered from the quoted lines as a private metaphor and used as the app’s own label for I → IV, i → iv, i → v, i → ii° | UXC-1, THEORY-3 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.10 |
 | RRA3 | Medium | In a minor key, "Three roots (I, IV, V)" lists the relative major’s F, C, G with C as "home" (all 12 minor keys) | THEORY-1 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.9 |

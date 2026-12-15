@@ -180,6 +180,14 @@ describe('every number in an article that the app can compute agrees with it', (
       expect(a.body, a.id).not.toMatch(/area runs from about \d+¢ to \d+¢/);   // a blue note has no ratio for an edge
     }
   });
+  it('RR4.11 (RRA9, RRA14): a smooth move is "one or two notes", as the core counts it; the primary triads are named', () => {
+    // from C, of the triads within VL 2, some move two voices a half step each (Fm: E → F, G → A♭): not "one finger"
+    const C = chord(0, ''), near = [...Array(12).keys()].flatMap(r => [chord(r, ''), chord(r, 'm')]).filter(Y => { const v = vl(C, Y).total; return v > 0 && v <= 2; });
+    expect(near.some(Y => vl(C, Y).moves.filter(m => m.from !== m.to).length === 2)).toBe(true);
+    expect(ARTICLES.get('vl')!.body).toContain('one or two notes move, a half step or a whole step in all, and the rest are held');
+    expect(ARTICLES.get('vl')!.body).not.toMatch(/one finger slides/);
+    expect(ARTICLES.get('keyFundamentals')!.body).toMatch(/primary triads, its subdominant, tonic and dominant/);
+  });
   it('RR4.5 (RRB1): a harmonic given with its distance from the fret is on that side, by that much, in every article', () => {
     // "harmonic 5, 14¢ under": 1200·log₂5 = 386.3¢ above an octave of the root, 13.7¢ under the 400¢ fret
     const re = /harmonic (\d+),? (\d+)¢ (under|over|above|below)/g;

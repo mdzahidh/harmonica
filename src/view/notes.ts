@@ -147,8 +147,7 @@ export function noteInKey(key: Key, note: string): NoteInKey {
   if (tt.includes(s)) out.facts.push(key.kind
     ? `One end of the natural minor’s tritone (2–♭6), the one in ii° and iiø7: ♭6 falls to 5, so it leads to the dominant. V7’s own tritone takes the raised 7th: 7–4.`
     : `One end of the scale’s tritone (7–4): the restless interval in V7 and vii° that pulls home.`);
-  if (!key.kind && s === 11) out.facts.push(`The leading tone: a half step below home, it rises to it.`);
-  if (key.kind && s === 10) out.facts.push(`Natural minor’s ♭7 is a whole step below home, so it does not pull there; raised a half step it becomes the leading tone.`);
+  if (key.kind && s === 10) out.facts.push(`Raised a half step it becomes the leading tone (as in the minor key’s V).`);
   // (its pure pitch is not said here: the notes' ratio is chosen by pitch class, and a key holds two Ds, 9/8 and 10/9.
   // The Advanced panel reads it from the lattice point clicked: purePitch. Finding N5)
   return out;

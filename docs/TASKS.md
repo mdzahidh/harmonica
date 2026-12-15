@@ -631,6 +631,14 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Test:** the sweep over all 24 keys.
 - **Evidence:** audits/review-rr4-a.md (RRA4, RRA10).
 
+### RR4.11 · RRA8, RRA9, RRA14 · Three small wordings
+**Tier:** any · **Status:** done 2026-12-14 RR4.11
+- **Outcome:** `vl`: "one or two notes move, a half step or a whole step in all, and the rest are held" (from C, 4 of
+  the 7 chords within VL 2 move two voices). `keyFundamentals` names the primary triads. The note panel says the
+  7th degree's tendency once.
+- **Test:** unit (the count from the core; the strings).
+- **Evidence:** audits/review-rr4-a.md.
+
 ## RR5 · Each level clean
 
 ### RR5.1 · K35 · Beginner's chord panel in plain, true words

@@ -6,7 +6,7 @@ group: The map
 
 **Between two notes:** the number of half steps between them (one half step is one fret), the short way round. C → B is 1 half step, not 11, and an octave counts as nothing.
 
-**Between two chords:** send each note of the first chord to a note of the second and add up the half steps, choosing the pairing that makes the total smallest. A held note costs 0. A total of 0–2 is smooth: one finger slides a fret or two and the rest stay put. A large VL means the whole hand jumps.
+**Between two chords:** send each note of the first chord to a note of the second and add up the half steps, choosing the pairing that makes the total smallest. A held note costs 0. A total of 0–2 is smooth: one or two notes move, a half step or a whole step in all, and the rest are held. A large VL means the whole hand jumps.
 
 ## The math
 
