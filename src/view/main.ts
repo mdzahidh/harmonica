@@ -29,7 +29,7 @@ import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
-import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
+import { carriedFrom, mapBox, ringGeometry, ringModel, stripGeometry, stripModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
 import './style.css';
 import './themes.css';
@@ -406,7 +406,7 @@ const pz = panZoom(svg, () => wide.matches
   ? { left: mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 + stepRoom() }
   : { left: 0, bottom: stepRoom() });
 const stepRoom = () => firstStep.hidden ? 0 : firstStep.offsetHeight + (wide.matches ? 8 : 0);
-let lastHome = '';
+let lastHome = '', lastFocus: [number, number, number, number] | null = null;
 // the help floats just left of the map's top-left corner and goes with it as the map moves, kept inside the
 // map's free space: right of the legend, left of the zoom buttons, above the dock
 function placeHelp() {
@@ -439,30 +439,69 @@ function draw() {
   showSelection();
   fitOnce(box);
   showLegend(m.tritone.ends);
-  if (settings.circle && !ringMode) handle.circle(3, false);    // redrawn while still folding: the plain circle
+  if (settings.circle && !ringMode) handle.circle(1, false);    // redrawn while still sliding: the strip
 }
 // ---------------------------------------------------------------- the circle of fifths
 // The flat map, or the three rings: the same model and renderer on another geometry (src/view/rings.ts), so a
-// chord, a note, a badge, a move from the panel all work there as on the map. Getting there: the flat map folds
-// its top three rows into the circle of fifths (mapView's circle()), then the rings grow out of it, redrawn live.
-let ringMode = settings.circle, ringGrow = 1, ringGeo: RingGeo | null = null, growRaf = 0;
-const smooth = (t: number) => t * t * (3 - 2 * t);
-/** the Key view's map (a minor home is drawn on its relative major's map; one row more below), flat or on the rings */
+// chord, a note, a badge, a move from the panel all work there as on the map. Getting there (F23), one step at a
+// time: the map clears; the row above the key's slides onto its right end, then the row below, with the faded row
+// under it, onto its left (mapView's circle()); the straight strip's faded row fills in under the 24 triads; and the
+// strip rolls up into the two rings, its ends meeting at the bottom. The view eases out once and then holds.
+// ringT: 0 … 1 the strip's faded row filling in, 1 … 2 the strip rolling up, 2 the rings in place
+let ringMode = settings.circle, ringT = 2, ringGeo: RingGeo | null = null, growRaf = 0;
+const FILL_S = 0.8, BEND_S = 1.8;                   // seconds: the faded row filling in, the strip rolling up
+const smooth = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+/** the Key view's map (a minor home is drawn on its relative major's map; one row more below), flat, the strip
+ *  filling in and rolling up, or the rings */
+// (built once per key: the way to the circle redraws every frame, and must not stutter)
+let keyMaps: { at: string; flat: MapModel; box: [number, number, number, number]; tk: number; carried: Set<string>; strip: MapModel } | null = null;
+function keyMap() {
+  const at = home.join();
+  if (keyMaps?.at !== at) {
+    const flat = homeMap(home[0], home[1], 1), tk = tonicK(flat);
+    keyMaps = { at, flat, box: mapBox(flat), tk, carried: carriedFrom(flat), strip: stripModel(flat, home[0], home[1], tk) };
+  }
+  return keyMaps;
+}
 function drawKeyMap() {
-  const flat = homeMap(home[0], home[1], 1);
-  ringGeo = ringMode ? ringGeometry(mapBox(flat), tonicK(flat), smooth(ringGrow)) : null;
-  model = ringGeo ? ringModel(flat, home[0], home[1], ringGeo) : flat;
+  const { flat, box, tk, carried, strip } = keyMap();
+  if (!ringMode) { ringGeo = null; model = flat; }
+  else if (ringT < 2) { ringGeo = stripGeometry(box, tk, smooth(ringT - 1), smooth(ringT), carried); model = strip; }
+  else { ringGeo = ringGeometry(box, tk, 1); model = ringModel(flat, home[0], home[1], ringGeo); }
   handle = renderMap(svg, model, enc(), layersNow(), t => select(t), p => selectNote(p), ringGeo ?? undefined);
   return model;
 }
+/** the view on the way (F23): one frame that holds the whole flat map, the strip and the circle. Switching the circle
+ *  either way, the view eases out to it once, by the clock, and stays there when the way ends: no zoom changes at the
+ *  end (Zahid). Refits wait meanwhile (the line under the map comes and goes as the circle is switched) */
+function wayView(): [number, number, number, number] {
+  const flat = homeMap(home[0], home[1], 1), map = mapBox(flat), tk = tonicK(flat), g = stripGeometry(map, tk, 0, 1), r = ringGeometry(map, tk);
+  const ps = [...stripModel(flat, home[0], home[1], tk).notes.map(n => g.P([n.a, n.b])),
+    [r.ccx - r.Ro, r.ccy - r.Ro], [r.ccx + r.Ro, r.ccy + r.Ro], [map[0], map[1]], [map[0] + map[2], map[1] + map[3]]] as [number, number][], pad = 0.6;
+  const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]), x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+  return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0];
+}
+const CAM_S = 0.7;
+let camRaf = 0;
+function cameraOut() {
+  cancelAnimationFrame(camRaf);
+  const box = wayView(), t0 = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - t0) / 1000 / CAM_S);
+    pz.tween(box, smooth(t));
+    if (t < 1) camRaf = requestAnimationFrame(step);
+  };
+  camRaf = requestAnimationFrame(step);
+}
 function growTo(to: number, done: () => void) {
   cancelAnimationFrame(growRaf);
-  const t0 = performance.now(), g0 = ringGrow;
+  let last = performance.now();
   const step = (now: number) => {
-    const dt = (now - t0) / 1000;
-    ringGrow = to > g0 ? Math.min(to, g0 + dt) : Math.max(to, g0 - dt * 1.5);
+    const dt = (now - last) / 1000; last = now;
+    const filling = to > ringT ? ringT < 1 : ringT <= 1, rate = (filling ? 1 / FILL_S : 1 / BEND_S) * (to > ringT ? 1 : 1.5);
+    ringT = to > ringT ? Math.min(to, ringT + dt * rate) : Math.max(to, ringT - dt * rate);
     drawKeyMap();
-    if (ringGrow !== to) growRaf = requestAnimationFrame(step); else done();
+    if (ringT !== to) growRaf = requestAnimationFrame(step); else done();
   };
   growRaf = requestAnimationFrame(step);
 }
@@ -474,8 +513,12 @@ function fitOnce(box: [number, number, number, number], focus: [number, number, 
   const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
   if (key !== lastHome) {
     // the map opens on the key's own region (the Key view: its seven notes and chords; the Blues: its chords and
-    // leads), each note whole, as large as fits (U1, F16); ⤢ comes back here, and zooming out reaches the whole map
-    pz.fit(box, focus); lastHome = key;
+    // leads), each note whole, as large as fits (U1, F16); ⤢ comes back here, and zooming out reaches the whole map.
+    // Another key in the same view, once the user has zoomed or panned, keeps that zoom: the view moves by as much as
+    // the key's region did, so the new key sits where the old one was (Zahid, F24)
+    const same = lastFocus && lastHome.startsWith(settings.mode) && pz.moved();
+    if (same) pz.shift(focus[0] - lastFocus![0], focus[1] - lastFocus![1]); else pz.fit(box, focus);
+    lastHome = key; lastFocus = focus;
   }
 }
 
@@ -625,7 +668,9 @@ const keyName = () => `${homeTonic()} ${home[1] ? 'minor' : 'major'}`;
  *  Only the key's chords carry a numeral on the map, so the marks are what the eye can find; two of them, as
  *  the map draws them at this level, stand for the rest. Shown or gone, the map is fitted again around it */
 function syncFirstStep() {
-  const on = settings.mode !== 'blues' && !ringMode && !selected && !selNote && !typed && !(panelOpen && wide.matches) && !!handle?.keyMarks[1];
+  // (with the circle switched on, not drawn: it goes, or comes back, as the way to the circle starts, while the view
+  // eases anyway, so nothing shifts the map when the way ends: F23)
+  const on = settings.mode !== 'blues' && !settings.circle && !selected && !selNote && !typed && !(panelOpen && wide.matches) && !!handle?.keyMarks[1];
   if (on) firstStep.replaceChildren('Chords marked like ', H('b', {}, handle.keyMarks[0]), ' and ', H('b', {}, handle.keyMarks[1]),
     ` are in ${keyName()}. Click one.`);
   if (firstStep.hidden === !on) return;
@@ -982,17 +1027,19 @@ toggles.forEach(([k, label]) => {
   b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; restyled(); });
   layerBar.append(H('span', { class: 'tg' }, b, info(k)));
 });
-// the circle of fifths: the map's top three rows morph into it (and back), then the rings grow out of it
+// the circle of fifths: the map's rows slide into one strip, which rolls up into the rings (and back): F23
 const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
 circleBtn.addEventListener('click', () => {
   settings.circle = !settings.circle; save(); syncLayers(); select(null);
   cancelAnimationFrame(growRaf);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringGrow = 1; draw(); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); if (!ringMode) pz.fit(handle.box, handle.keyBox); else pz.fit(handle.box); return; }
+  pz.hold(true); syncFirstStep(); cameraOut();
+  const again = () => { draw(); pz.hold(false); };
   if (settings.circle) {
-    if (ringMode) growTo(1, draw);                     // turned back while the rings were folding away
-    else { pz.fit(handle.box); handle.circle(3, true, () => { ringMode = true; ringGrow = 0; growTo(1, draw); }); }
-  } else if (ringMode) growTo(0, () => { ringMode = false; drawKeyMap(); handle.circle(3, false); handle.circle(0, true, draw); });
-  else handle.circle(0, true, draw);
+    if (ringMode) growTo(2, again);                       // turned back while the rings were unrolling
+    else handle.circle(1, true, () => { ringMode = true; ringT = 0; growTo(2, again); });
+  } else if (ringMode) growTo(0, () => { ringMode = false; drawKeyMap(); handle.circle(1, false); handle.circle(0, true, again); });
+  else handle.circle(0, true, again);
 });
 layerBar.append(H('span', { class: 'tg' }, circleBtn, info('circle')));
 // a chord typed in: read as you type and shown at once; the map and panel keep the last chord read while the
@@ -1053,7 +1100,7 @@ function restyled() {
   drawKeyMap();
   paintSelection();
   showLegend(model.tritone.ends);
-  if (settings.circle && !ringMode) handle.circle(3, false);
+  if (settings.circle && !ringMode) handle.circle(1, false);
 }
 
 // ---------------------------------------------------------------- the legend: only what is drawn

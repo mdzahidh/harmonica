@@ -554,12 +554,36 @@ export const SCENARIOS = [
       await note(am, 'G', 'Subtonic: a whole step under the tonic; no leading-tone pull.');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
-    async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
-      await pg.click(btn); check(await pg.waitForSelector('.mapwrap svg.circling', { timeout: 2000 }).then(() => true, () => false), 'no rings drawn');
-      check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, 'the rings hold fewer than 20 chords');
-      await pg.click(btn);   // (the rings fold away in an animation: wait for it, up to 2s, as a user does, not a fixed time)
-      check(await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling'), null, { timeout: 2000 }).then(() => true, () => false), 'the rings stay after turning it off'); } },
+  { name: 'circle', finding: 'F23', does: 'Turn on the circle of fifths: on the way, one at a time, the row above the key\'s slides onto its right end, then the row below, with the faded row under it, onto its left, making one strip of the 24 major and minor chords, each once (in C: G♭ … B and B♭m … D♯m, C (I) among them), with their repeats under it; the strip rolls up, ending on the rings (48 triangles: the 24 chords outside, their repeats inside). The view eases out once at the start, to hold the whole map and the whole circle, and then holds still, with no jolt and no zoom at the end. Turn it off: the same way back, ending on the flat map, the view again easing out once and then holding.',
+    async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
+      const tris = () => pg.$$eval('.mapwrap svg g.tri', e => e.length);
+      // the view, frame by frame: it eases out once at the start, then holds; no jolt when the way ends (F23)
+      const film = () => pg.evaluate(() => { const f = window.__vb = []; const s = document.querySelector('.mapwrap svg');
+        const tick = () => { f.push([performance.now(), (s.getAttribute('viewBox') ?? '').split(' ').map(Number)]); if (f.length < 2000) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+      const jolts = (from) => pg.evaluate(from => { const f = window.__vb, t0 = f[0][0]; let worst = 0;
+        for (let i = 1; i < f.length; i++) if (f[i][0] - t0 > from) { const [a, b] = [f[i - 1][1], f[i][1]]; worst = Math.max(worst, ...a.map((v, k) => Math.abs(b[k] - v) / a[2])); }
+        return worst; }, from);
+      await film(); await pg.click(btn);
+      // the strip: the 24 chords in one row (their repeats under them), straight, then rolling up
+      const strip = await pg.waitForFunction(() => document.querySelector('.mapwrap svg[data-way=strip]'), null, { timeout: 7000, polling: 30 }).then(() => true, () => false);
+      if (!strip) bad.push('no strip of 24 chords on the way to the circle');
+      else { const names = await pg.$$eval('.mapwrap svg g.tri:not(.rep) text', e => e.map(x => x.textContent.trim()).filter(x => x && x !== '★'));
+        const roots = new Set(names.map(n => n.split(' ')[0]));
+        if (roots.size !== 24) bad.push(`the strip holds ${roots.size} different chords, not 24: ${[...roots].join(', ')}`);
+        if (!names.some(n => n.startsWith('C (I)'))) bad.push('the strip has no C (I)'); }
+      if (!(await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling'), null, { timeout: 6000 }).then(() => true, () => false))) bad.push('the rings never settle');
+      else if (await tris() !== 48) bad.push(`the rings hold ${await tris()} triangles, not 48`);
+      await pg.waitForTimeout(500);
+      { const j = await jolts(1000); if (j > 0.001) bad.push(`the view moves after the start of the way to the circle (a step of ${(j * 100).toFixed(1)}% of its width)`);
+        const k = await jolts(0); if (k > 0.05) bad.push(`the view jumps on the way to the circle (a step of ${(k * 100).toFixed(1)}% of its width in one frame)`); }
+      await film(); await pg.click(btn);
+      const back = await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && /^Neighborhood map/.test(document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? ''), null, { timeout: 9000 }).then(() => true, () => false);
+      if (!back) bad.push('the flat map is not back after turning it off');
+      else if (await tris() <= 24) bad.push('the flat map is not whole after turning it off');
+      await pg.waitForTimeout(500);
+      { const j = await jolts(0); if (j > 0.05) bad.push(`the view jumps on the way back (a step of ${(j * 100).toFixed(1)}% of its width in one frame)`);
+        const k = await jolts(1000); if (k > 0.001) bad.push(`the view moves after the start of the way back (a step of ${(k * 100).toFixed(1)}% of its width): it should ease out once and stay`); }
+      check(!bad.length, bad.join(' · ')); } },
 
   { name: 'phone', finding: 'U3', does: 'On a phone (390 × 844): the page does not scroll sideways, and after picking a chord its panel is on screen.',
     async run(t) { const pg = await t.open('/?chord=G', { viewport: PHONE, mobile: true }); await pg.waitForTimeout(300);
@@ -761,6 +785,21 @@ export const SCENARIOS = [
           if (m.cut > 1) bad.push(`${k}: with ${c} the lines under the neck run ${m.cut}px past the dock`); }
         await pg.close().catch(() => {}); }
       check(!bad.length, some(bad, 6)); } },
+  { name: 'key-keeps-zoom', finding: 'F24', does: 'In C major, zoom in twice with +, then pick G major and then A minor: the map keeps the zoom (the view is as wide as before), and G\'s home chord, G (I), sits where C (I) was (A minor shares C\'s map, so nothing moves).',
+    async run(t) { const pg = await t.open('/'), bad = [];
+      const w = () => pg.evaluate(() => +(document.querySelector('.mapwrap svg').getAttribute('viewBox') ?? '0 0 0').split(' ')[2]);
+      const at = (name) => pg.evaluate(name => { const g = [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(name));
+        const r = g?.getBoundingClientRect(); return r ? [r.left, r.top] : null; }, name);
+      const plus = pg.locator('.zoom button[data-z="1.4"]').first();
+      await plus.click(); await pg.waitForTimeout(350); await plus.click(); await pg.waitForTimeout(350);
+      const w0 = await w(), c = await at('C (I)');
+      await pg.click('header button[data-r="7"][data-k=""]'); await pg.waitForTimeout(300);
+      if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`G major: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
+      const g = await at('G (I)');
+      if (!c || !g || Math.hypot(g[0] - c[0], g[1] - c[1]) > 3) bad.push(`G (I) is at ${g?.map(Math.round)}, C (I) was at ${c?.map(Math.round)}`);
+      await pg.click('header button[data-r="9"][data-k="m"]'); await pg.waitForTimeout(300);
+      if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`A minor: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
+      check(!bad.length, bad.join(' · ')); } },
   { name: 'opening-fit', finding: 'F16, F17', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck. Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
     async run(t) { const bad = [];
       const key = await t.open('/'); await key.waitForTimeout(400);

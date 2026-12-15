@@ -63,7 +63,7 @@ Three rules hold the structure together:
 | File | What it draws |
 |---|---|
 | `main.ts` | The shell: header (view, key, level), layers, the stage, settings kept in the browser, the address |
-| `mapView.ts`, `rings.ts`, `panzoom.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines |
+| `mapView.ts`, `rings.ts`, `panzoom.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines. The way to the circle (F23): mapView slides the rows on the flat map; then the same renderer draws `rings.ts`'s strip (stripModel, stripGeometry: straight, filling, rolling) and lastly the rings; panzoom's hold and tween keep the view still while it runs |
 | `tips.ts` | The help cards' tips, no DOM: each with its article, the lowest level that has the control it points at (`min`), and a Beginner wording where the standard one uses a term Beginner has not got (`plain`). `tipFits` and `tipText` decide what a level is offered; `guide.ts` only draws the cards. A Beginner's ⓘ popup takes its answer the same way, from `plain` in `infoFacts.ts` |
 | `plainWords.ts` | The chord panel's Beginner wording, no DOM: a chord type, a chord's job, a move's name and an outside chord's heading in words a first-year student has, each still true. Swept over every chord type, root and key by `tests/plainWords.test.ts` against `audit.json`'s `beginner_jargon` |
 | `chordPanel.ts`, `panel.ts`, `chordShapes.ts`, `notePanel.ts` | The right panel for a chord or a note |

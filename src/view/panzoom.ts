@@ -10,6 +10,14 @@ export interface PanZoom {
   /** f > 0: zoom by f, as the +/- buttons do (eased, about focus, in map units, which glides to the middle of the
    *  map's visible part; with none, about that middle); 0: fit again, eased */
   zoom(f: number, focus?: [number, number] | null): void;
+  /** a camera move of the app's own (the way to the circle of fifths, F23): held, no refit moves the view; tween runs
+   *  from the view as it is to `box`'s fit, t 0 … 1, and land() ends it there as a fit */
+  hold(on: boolean): void;
+  /** whether the user has zoomed or panned since the last fit */
+  moved(): boolean;
+  /** move the view by (dx, dy) map units, at the same zoom: the last fit moves with it */
+  shift(dx: number, dy: number): void;
+  tween(box: [number, number, number, number], t: number, focus?: [number, number, number, number]): void;
 }
 
 /** inset(): the screen pixels at the map's left and bottom that something lies over (the legend, the dock): a fit
@@ -17,6 +25,7 @@ export interface PanZoom {
 export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1], last: [number, number, number, number] = [0, 0, 1, 1];
   let wholeW = 1, touched = false;     // touched: the user zoomed or panned since the last fit
+  let held = false, from: number[] | null = null;   // a camera move of the app's own: refits wait; where it set out
   // --upx: map units per screen pixel, so CSS can draw lines a fixed number of screen pixels wide
   // and each hairline (line.hair) 1.3 screen px wide, set as its attribute: WebKit does not repaint a line whose
   // width comes from a calc() on --upx when only the variable changes (edges went missing in Safari after a zoom)
@@ -133,7 +142,19 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     return [box[0] - L * s - (w * s - box[2]) / 2, box[1] - (h * s - box[3]) / 2, r.width * s, r.height * s];
   };
   return {
-    refit() { if (touched || raf) return; vb = fitted(last); home = [...vb]; set(); },
+    refit() { if (touched || raf || held) return; vb = fitted(last); home = [...vb]; set(); },
+    hold(on) { held = on; from = null; },
+    moved: () => touched,
+    shift(dx, dy) {
+      stop(); vb = [vb[0] + dx, vb[1] + dy, vb[2], vb[3]]; home = [home[0] + dx, home[1] + dy, home[2], home[3]];
+      last = [last[0] + dx, last[1] + dy, last[2], last[3]]; set();
+    },
+    tween(box, t, focus) {
+      stop(); from ??= [...vb];
+      const to = fitted(focus ?? box);
+      if (t >= 1) { last = focus ?? box; touched = false; wholeW = fitted(box)[2]; vb = to; home = [...vb]; set(); from = null; return; }
+      vb = from.map((v, k) => k < 2 ? v + (to[k] - v) * t : v * Math.pow(to[k] / v, t)); set();
+    },
     fit(box, focus) { last = focus ?? box; touched = false; stop(); wholeW = fitted(box)[2]; vb = fitted(last); home = [...vb]; set(); },
     zoom(f, focus) {
       touched = f !== 0;

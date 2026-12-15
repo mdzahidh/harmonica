@@ -189,6 +189,8 @@ Aliases (files in `tests/`):
 | MAP-2 | Every chord and note drawn can be picked by clicking its name, on the map and on the circle of fifths. | G5, G9 | M | 🟡 | `ui-check: pick-chord`, `ui-check: circle`, `ui-check: circle-names`, `ui-check: beginner-map` |
 | MAP-3 | Zoom, pan and Back work with the mouse, the trackpad and touch, and a drag never picks a chord. | G5, G9 | S | ✅ | manual: zoom, pan, then Back |
 | MAP-4 | Each mark on the map is a layer the user shows or hides, and the legend lists only what is shown. | G5, G6 | S | ✅ | manual: toggle each layer |
+| MAP-5 | Turning on the circle of fifths shows how it comes from the map: the key's row of chords stays, the rows above and below slide one major third (four fifths: the same notes) onto its ends, making one strip of the 24 major and minor triads along the line of fifths, which rolls into the ring; turning it off runs the same way back. One step at a time; the view eases out once to hold the whole map and the whole circle, then stays still to the end, with no jolt; it runs smoothly (F23). | G8, G7 | S | ✅ | `ui-check: circle` |
+| MAP-6 | Picking another key keeps the zoom the user has set: the view moves so that the new key's region sits where the old one's was (F24). | G5, G9 | S | ✅ | `ui-check: key-keeps-zoom` |
 
 ## G6: Every screen used well
 
