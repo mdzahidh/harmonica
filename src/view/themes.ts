@@ -1,10 +1,10 @@
-// The themes (F15): each a set of values for the design tokens in style.css (the candidates in themes.css). Studio is the default; the others are
-// candidates, offered by a small switcher in the development build (or with ?themes in the address) until one is
+// The themes (F15): each a set of values for the design tokens in style.css (the others in themes.css). Nouveau is the
+// default, Zahid's choice (F22, 2026-12-15); the others are offered by a small switcher in the development build (or with ?themes in the address) until one is
 // chosen, when the rest and the switcher go. A theme dresses the app; the colors that carry meaning are not its.
 import { H, forgetTokens } from './svg';
 
 export const THEMES = [
-  { id: 'studio', name: 'Studio', about: 'The default: cool white, navy ink, one blue' },
+  { id: 'studio', name: 'Studio', about: 'Cool white, navy ink, one blue: the base the other themes override' },
   { id: 'score', name: 'Score', about: 'An engraved score: ivory, sepia, Palatino titles, small capitals' },
   { id: 'lamer', name: 'La Mer', about: 'Hokusai’s wave, on Debussy’s La Mer: washi paper, Prussian blue, Mincho titles' },
   { id: 'bauhaus', name: 'Bauhaus', about: 'Kandinsky, who painted music: white, black, cobalt, Futura, square corners' },
@@ -13,6 +13,8 @@ export const THEMES = [
 ] as const;
 export type ThemeId = (typeof THEMES)[number]['id'];
 const KEY = 'tonnetz-theme';
+/** the theme the app opens on (F22) */
+export const DEFAULT_THEME: ThemeId = 'nouveau';
 
 /** whether the switcher is offered: in development, or when the address asks for it */
 export const themesOn = (dev: boolean, search: string) => { const q = new URLSearchParams(search); return dev || q.has('themes') || q.has('theme'); };
@@ -21,7 +23,7 @@ export const themesOn = (dev: boolean, search: string) => { const q = new URLSea
  *  before; else the default */
 export function startTheme(on: boolean, stored: string | null, asked: string | null = null): ThemeId {
   const ok = (x: string | null) => THEMES.some(t => t.id === x);
-  return !on ? 'studio' : ok(asked) ? (asked as ThemeId) : ok(stored) ? (stored as ThemeId) : 'studio';
+  return !on ? DEFAULT_THEME : ok(asked) ? (asked as ThemeId) : ok(stored) ? (stored as ThemeId) : DEFAULT_THEME;
 }
 
 /** show a theme: its tokens take over, and onChange redraws what was drawn with the last theme's values */

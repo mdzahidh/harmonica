@@ -41,9 +41,9 @@ describe('ART-3: themes are token sets, and the colors with meaning are no theme
     expect(themesOn(true, '')).toBe(true);
     expect(themesOn(false, '?themes')).toBe(true);
     expect(themesOn(false, '?chord=G')).toBe(false);
-    expect(startTheme(false, 'score')).toBe('studio');
+    expect(startTheme(false, 'score')).toBe('nouveau');   // F22: Nouveau is the default
     expect(startTheme(true, 'score')).toBe('score');
-    expect(startTheme(true, 'nonsense')).toBe('studio');
+    expect(startTheme(true, 'nonsense')).toBe('nouveau');
     // (?theme=bauhaus opens on that theme, over the one picked before)
     expect(themesOn(false, '?theme=bauhaus')).toBe(true);
     expect(startTheme(true, 'score', 'bauhaus')).toBe('bauhaus');

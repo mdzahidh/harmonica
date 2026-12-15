@@ -716,9 +716,10 @@ export const SCENARIOS = [
       if (z.nodes > b.max_elements) bad.push(`${z.nodes} elements on the page (budget ${b.max_elements})`);
       if (z.heap !== null && (z.heap > a.heap * 1.2 + 1 || z.heap > b.max_heap_mb)) bad.push(`memory ${a.heap.toFixed(1)}MB after one walk, ${z.heap.toFixed(1)}MB after three (budget ${b.max_heap_mb}MB, and no growth past a fifth)`);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'themes', finding: 'F15', does: 'With ?themes in the address the theme switcher shows (and without it, it does not). Pick each theme in turn: the page takes its surfaces, the map\'s major and minor triangles keep their colors, and the map, the panel and the neck keep their sizes.',
+  { name: 'themes', finding: 'F15', does: 'The app opens on Nouveau, the chosen theme. With ?themes in the address the theme switcher shows (and without it, it does not). Pick each theme in turn: the page takes its surfaces, the map\'s major and minor triangles keep their colors, and the map, the panel and the neck keep their sizes.',
     async run(t) { const bad = [];
       const plain = await t.open('/'); if (await plain.locator('.theme-switch').count()) bad.push('the switcher shows without ?themes');
+      if (await plain.evaluate(() => document.documentElement.dataset.theme) !== 'nouveau') bad.push('the app does not open on Nouveau, the default (F22)');
       // (a theme named in the address, or remembered, opens with the whole app drawn: it once stopped the page at start)
       const named = await t.open('/?theme=nouveau');
       if (await named.evaluate(() => document.documentElement.dataset.theme) !== 'nouveau' || (await named.$$eval('svg.map g.tri', e => e.length)) < 20
