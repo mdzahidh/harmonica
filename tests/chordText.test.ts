@@ -73,8 +73,33 @@ describe('notes listed from the bottom', () => {
     expect(read('C E G A').name).toBe('C6');
   });
   it('keeps the spelling typed, so G♯ and A♭ are different places', () => {
-    expect(read('C E G#').shape[2]).toEqual([0, 2]);     // 25/16
-    expect(read('C E Ab').shape[2]).toEqual([0, -1]);    // 8/5
+    // (C E G♯ D and C E A♭ D spell no named chord: the first note is the root, each tone placed by its spelling)
+    expect(read('C E G# D').shape[2]).toEqual([0, 2]);     // 25/16
+    expect(read('C E Ab D').shape[2]).toEqual([0, -1]);    // 8/5
+  });
+  it('RR2A2: a °7 or + is named from the note its letters stack in 3rds from, so name and formula agree', () => {
+    // (each sounds the same from any of its notes; the spelling picks the root: D F A♭ B is B°7 over D, not D°7 with a 6)
+    expect([read('D F Ab B').name, read('D F Ab B').formula.join(' ')]).toEqual(['B°7/D', '1 ♭3 ♭5 𝄫7']);
+    expect([read('C Eb Gb A').name, read('C Eb Gb A').formula.join(' ')]).toEqual(['A°7/C', '1 ♭3 ♭5 𝄫7']);
+    expect([read('E G# C').name, read('E G# C').formula.join(' ')]).toEqual(['C+/E', '1 3 ♯5']);
+    expect([read('C E Ab').name, read('C E Ab').formula.join(' ')]).toEqual(['A♭+/C', '1 3 ♯5']);
+    expect(read('B D F Ab').name).toBe('B°7');
+    expect(read('C E G#').name).toBe('C+');
+    // every °7 and + typed from the bottom in any inversion, on every spelling of every root: no 6 beside °7, no ♭6 beside +
+    const bad: string[] = [];
+    for (const r of ['C', 'C#', 'Db', 'D', 'D#', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'G#', 'Ab', 'A', 'A#', 'Bb', 'B']) for (const sym of ['dim7', 'aug']) {
+      const c = read(r + sym), ns = c.notes.map(n => n.replace('♯', '#').replace('♭', 'b').replace('𝄪', '##').replace('𝄫', 'bb'));
+      for (let i = 0; i < ns.length; i++) {
+        const x = read([...ns.slice(i), ...ns.slice(0, i)].join(' '));
+        if (x.formula.includes('6') || x.formula.includes('♭6') || x.root !== c.root) bad.push(`${ns.join(' ')} from ${ns[i]}: ${x.name} ${x.formula.join(' ')}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+  it('RR2D12: Csus2sus4 keeps both suspensions, C D F G, and names no type it is not', () => {
+    const c = read('Csus2sus4');
+    expect(c.notes).toEqual(['C', 'D', 'F', 'G']);
+    expect(c.type).toBeUndefined();
   });
   it('takes the first as the root when they spell no named chord', () => {
     const x = read('C Db E');
