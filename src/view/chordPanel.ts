@@ -12,7 +12,7 @@ import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
 import { keysOf } from './theory';
-import { PLAIN_NAME, PLAIN_USE, plainJob, plainMove } from './plainWords';
+import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
 import { ofNumeral, voiceMoves, type VoiceMove } from './transitions';
 
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
@@ -21,15 +21,6 @@ const CAP: Record<Level, number> = { beginner: 3, intermediate: 6, advanced: Inf
 export interface ChordEvents extends PanelEvents { upper: ShapeEvents }
 
 // ---------------------------------------------------------------- plain words for Beginner
-const ORD = ['1', '2', '3', '4', '5', '6', '7'];
-/** "the 4 chord", "the ♭6 chord": the numeral's degree as a number */
-function plainDegree(num: string) {
-  const m = num.match(/^([♭♯]*)(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)/);
-  if (!m) return num;
-  const deg = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(m[2].toUpperCase());
-  // "the 7 chord" would read as a 7th chord: the 7th degree is named in words
-  return deg === 6 ? `the chord on the ${m[1]}7th degree` : `the ${m[1]}${ORD[deg]} chord`;
-}
 // ---------------------------------------------------------------- one move: a row
 const voiceText = (held: string[], mv: VoiceMove[]) =>
   [...(held.length ? [`keeps ${held.join('–')}`] : []), ...(mv.length ? [mv.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
@@ -91,7 +82,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 2. its job in the key
   const job = H('div', { class: 'cjob' });
   if (j.inside) {
-    job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num)}` : `${j.num} in ${ctx.keyName}`,
+    job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num, c.root, ctx.key)}` : `${j.num} in ${ctx.keyName}`,
       ...(beginner && j.num ? [H('span', { class: 'nums' }, `(${j.num})`)] : []),
       ...(j.fn && !beginner ? [' · ', H('span', { class: 'fn' }, j.fn), info('function')] : [])));
     const line = beginner ? plainJob(j, c, ctx.key) : '';

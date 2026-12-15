@@ -76,8 +76,8 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 16 | RNB3: borrowed chords other than ♭VII (the fresh read of RR3). | Proposed, not agreed: the derivation decision 8 uses for ♭VII, everywhere: the chord's tones plus the key's own notes where they make a scale players use. E♭ and E♭maj7 in C: E♭ Lydian (E♭ F G A B♭ C D), not E♭ Ionian, whose A♭ neither the chord nor the key has; Gm and Gm7 in C: G Dorian (the key's E), not G Phrygian. A♭ (♭VI) and Fm (iv) stay as now: the key's notes make no scale players use there. The other convention takes the source key's notes (C minor: E♭ Ionian, G Phrygian); both are taught, and one should hold throughout. | proposed 2026-12-14 (batch: Zahid's) |
 | 17 | RRA1: the figure on screen is TD₁₂, the sentence beside it defines pure TD (C → E: 4.74 shown, 6.97 by the sentence). | Every figure shown is labeled **TD₁₂**; plain "TD" means the pure measure only. The main screen says no more than that it is the app's own measure, on the frets; the definition and the difference (the fret cannot tell G♯ from A♭) are one ⓘ away, in the `td` article. This replaces decision 6's "the sentence wherever TD is introduced": the sentence stays in the article. | agreed 2026-12-14 (Zahid, feedback F12) |
 | 18 | RRB6: *Blues basics*, a harmonics account, is offered at Beginner. | Keep it at Beginner (Zahid: the harmonic series is what lifted him out of the beginner phase; it can spark the curiosity that carries a learner on). The finding is declined. The plain statement still comes first (GOALS, principles of G1), and each statement is hedged as RR4.2 and RR4.7 word it. | agreed 2026-12-14 (Zahid, feedback F13) |
-| 19 | RSA11: in a minor key Beginner reads "the 3 chord (III)" for a chord whose root the map labels ♭3. | Proposed, not agreed: say "the ♭3 chord (III)", "the ♭6 chord (VI)", "the chord on the ♭7 (VII)" and "the chord on the raised 7th (vii°)", so the words match the map's note numbers (decision 2) and the classical numeral stays in brackets. The other choice keeps the words by the numeral. | proposed 2026-12-14 (batch: Zahid's) |
-| 20 | RSB12: at Beginner the map shows P, R and L badges, and the panel's rows no longer carry the letters. | Proposed, not agreed: the row shows its letter at Beginner too, beside the plain words ("P · Same root, other mood"): one convention everywhere, and the words explain the letter. The other choice takes the badges off Beginner's map and rewords the tip and the popup. | proposed 2026-12-14 (batch: Zahid's) |
+| 19 | RSA11: in a minor key Beginner reads "the 3 chord (III)" for a chord whose root the map labels ♭3. | Say "the ♭3 chord (III)", "the ♭6 chord (VI)", "the chord on the ♭7 (VII)" and "the chord on the raised 7th (vii°)", so the words match the map's note numbers (decision 2) and the classical numeral stays in brackets. The other choice keeps the words by the numeral. | agreed 2026-12-14 (Zahid: "go with the proposed wording") |
+| 20 | RSB12: at Beginner the map shows P, R and L badges, and the panel's rows no longer carry the letters. | The row shows its letter at Beginner too, beside the plain words ("P · Same root, other mood"): one convention everywhere, and the words explain the letter. The other choice takes the badges off Beginner's map and rewords the tip and the popup. | agreed 2026-12-14 (Zahid) |
 
 ## RR0 · Ground
 
@@ -733,6 +733,20 @@ The app's own model called its own, one explanation called one explanation, stan
   of Am".
 - **Test:** unit sweep over 24 keys and every chord type, each name checked by the notes.
 - **Evidence:** audits/review-rr5-a.md.
+
+### RR5.12 · RSA11 · Beginner's degree words count as the map does
+**Tier:** theory · **Status:** done 2026-12-14 RR5.12
+- **Outcome:** as decision 19: in a minor key Beginner reads "the ♭3 chord (III)", "the ♭6 chord (VI)", "the chord
+  on the ♭7 (VII)", "the chord on the raised 7th (vii°)"; the words name the root as the map numbers it.
+- **Test:** unit, 24 keys × the key's chords: the number in the words is the map's number for the root.
+- **Evidence:** audits/review-rr5-a.md.
+
+### RR5.13 · RSB12 · P, R and L on Beginner's rows
+**Tier:** theory · **Status:** todo
+- **Outcome:** as decision 20: a "Smoothest moves" row shows its letter at Beginner too ("P · Same root, other
+  mood"), so the map's badge, the tip and the popup match a row on screen.
+- **Test:** ui-check: at Beginner each of a picked triad's three rows carries P, R or L, matching the map's badges.
+- **Evidence:** audits/review-rr5-b.md.
 
 ## RR6 · The first minute, and the look
 

@@ -282,3 +282,32 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
     expect(plainMove('Secondary dominant', false, e('C7', 'F'))).toBe('C7 is F’s own pull chord');
   });
 });
+
+// Decision 19 (RSA11): Beginner's degree words count the root as the map counts its notes, against the major scale
+import { plainDegree } from '../src/view/plainWords';
+import { keyDegree } from '../src/view/homeMap';
+import { chordNotes, numeralOf } from '../src/view/transitions';
+describe('Beginner’s degree words match the map’s note numbers (decision 19, RSA11)', () => {
+  it('in all 24 keys, for each of the key’s chords: the number in the words is the map’s number for its root', () => {
+    for (const k of KEYS) {
+      const t = k.key.tonic, r = pcOf(t);
+      const chords: [string, '' | 'm' | '°'][] = k.key.kind
+        ? [[t, 'm'], [spellUp(t, 1, 2), '°'], [spellUp(t, 2, 3), ''], [spellUp(t, 3, 5), 'm'], [spellUp(t, 4, 7), 'm'], [spellUp(t, 4, 7), ''], [spellUp(t, 5, 8), ''], [spellUp(t, 6, 10), ''], [spellUp(t, 6, 11), '°']]
+        : [[t, ''], [spellUp(t, 1, 2), 'm'], [spellUp(t, 2, 4), 'm'], [spellUp(t, 3, 5), ''], [spellUp(t, 4, 7), ''], [spellUp(t, 5, 9), 'm'], [spellUp(t, 6, 11), '°'], [spellUp(t, 6, 10), '']];
+      for (const [root, q] of chords) {
+        const num = numeralOf(k.key, root, q), w = plainDegree(num, root, k.key), map = keyDegree(root, pcOf(root), r, k.key.kind);
+        const said = w.match(/^the (\S+) chord$/)?.[1] ?? w.match(/^the chord on the (\S+)$/)?.[1];
+        if (map === '7') expect(w, `${k.keyName} ${root}${q}`).toBe(k.key.kind ? 'the chord on the raised 7th' : 'the chord on the 7th degree');
+        else expect(said, `${k.keyName} ${root}${q} (${num}): "${w}", the map says ${map}`).toBe(map);
+        expect(chordNotes(root, q === '°' ? '°' : q).length).toBe(3);
+      }
+    }
+  });
+  it('A minor and C major, as the review read them', () => {
+    const A = { tonic: 'A', kind: 'm' as const }, C = { tonic: 'C', kind: '' as const };
+    expect(['C', 'F', 'G', 'G♯', 'D'].map((x, i) => plainDegree(['III', 'VI', 'VII', 'vii°', 'iv'][i], x, A)))
+      .toEqual(['the ♭3 chord', 'the ♭6 chord', 'the chord on the ♭7', 'the chord on the raised 7th', 'the 4 chord']);
+    expect(['F', 'B', 'B♭', 'A♭', 'D♭'].map((x, i) => plainDegree(['IV', 'vii°', '♭VII', '♭VI', '♭II'][i], x, C)))
+      .toEqual(['the 4 chord', 'the chord on the 7th degree', 'the chord on the ♭7', 'the ♭6 chord', 'the ♭2 chord']);
+  });
+});

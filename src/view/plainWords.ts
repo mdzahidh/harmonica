@@ -137,3 +137,16 @@ export function plainJob(j: Job, c: TypedChord, key: Key): string {
   const tgt = w0.startsWith('V of') ? beginnerChordName(spellUp(c.root, 3, 5) + (/^[♭♯]?[iv]/.test(w0.slice(5)) ? 'm' : ''), key) : undefined;
   return `${plainHead(w0, key.tonic, tgt)}: ${bl}.`;
 }
+
+/** a chord's degree in a beginner's words, numbered as the map numbers its notes: against the major scale from the
+ *  tonic (decision 2), so in A minor C is "the ♭3 chord" over the note the map marks ♭3, and the classical numeral
+ *  follows in brackets (decision 19, finding RSA11). "The 7 chord" would read as a 7th chord: the 7th degree is
+ *  said in words, and a minor key's leading-tone chord is "on the raised 7th" */
+export function plainDegree(num: string, root: string, key: Key): string {
+  if (!/^[♭♯]*(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)/.test(num)) return num;
+  const L = 'CDEFGAB', deg = (L.indexOf(root[0]) - L.indexOf(key.tonic[0]) + 7) % 7;
+  const acc = ((pcOf(root) - pcOf(key.tonic) - [0, 2, 4, 5, 7, 9, 11][deg]) % 12 + 18) % 12 - 6;
+  const n = (acc < 0 ? '♭'.repeat(-acc) : '♯'.repeat(acc)) + (deg + 1);
+  if (deg < 6) return `the ${n} chord`;
+  return n !== '7' ? `the chord on the ${n}` : key.kind ? 'the chord on the raised 7th' : 'the chord on the 7th degree';
+}
