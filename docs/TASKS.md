@@ -783,7 +783,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** b §12, §14.
 
 ### RR6.4 · — · A design language, chosen from three studies
-**Tier:** with Zahid · **Status:** todo (step 1 done: five studies, Nouveau chosen, F15, F22; steps 2–3 and retiring the others left)
+**Tier:** with Zahid · **Status:** done 2026-12-15 RR6.4 (Nouveau chosen from five studies, F15, F22; its values are the one token set, the others retired; the colors held by the theme test; sizes stay as written, and the design review is RR7.3)
 - **Step 1:** three look studies of the same three screens (the Key view with a chord picked, the Blues
   view, an article), each in light and dark, as real screenshots of the running app. He picks one.
 - **Step 2:** one set of design values (type, spacing, the colors of everything around the map), written

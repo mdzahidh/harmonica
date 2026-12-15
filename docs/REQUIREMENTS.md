@@ -215,9 +215,9 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| ART-1 | One visual language: color, type and spacing come from a single set of design values, in light and in dark. | G7, G9 | S | 🟡 | manual: design review |
+| ART-1 | One visual language: color, type and spacing come from a single set of design values, Nouveau's (F22); light only in this version (F15). | G7, G9 | S | 🟡 | `themes: ART-1, ART-3: one set of design tokens, and the colors with meaning are not tokens`, `ui-check: themes`, manual: design review |
 | ART-2 | The whole reads as made for people who love music: reviewed with Zahid from screenshots at each milestone. | G7 | S | ⬜ | manual: design review |
-| ART-3 | Themes are sets of values for the design tokens, and no theme changes a color that carries meaning (the colour code, the major/minor and function fills, home's red, the warnings). Candidates are switchable in development only, and the checks run the default theme (F15). | G7, G9 | S | 🟡 | `themes: ART-3: themes are token sets, and the colors with meaning are no theme’s`, `ui-check: themes` |
+| ART-3 | The design values are one set of tokens, and the colors that carry meaning (the colour code, the major/minor and function fills, home's red, the warnings) are not among them: no neutral is written out anywhere else (F15; the other theme candidates and the switcher retired 2026-12-15). | G7, G9 | S | ✅ | `themes: ART-1, ART-3: one set of design tokens, and the colors with meaning are not tokens`, `ui-check: themes` |
 
 ## G8: The maths and physics of music, told truly and well
 

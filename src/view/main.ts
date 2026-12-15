@@ -18,7 +18,6 @@ import { saysLess } from './chordRead';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
-import { initThemes } from './themes';
 import { onBox } from './neck';
 import { type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
@@ -32,10 +31,7 @@ import { panZoom, type Limit } from './panzoom';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, stripGeometry, stripModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
-import './themes.css';
 
-// the theme, set before anything is drawn (F15); its switcher redraws through draw(), defined below
-const themeSwitch = initThemes(import.meta.env.DEV, () => draw());
 
 type Home = [number, '' | 'm'];
 /** the Blues view's region to fit: its chords and leads (F16) */
@@ -336,8 +332,6 @@ app.append(
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
     H('div', { class: 'hd-tools' }, levelSeg, kbButton(), levelHint)),
   stage);
-// the theme candidates' switcher, in development only (F15)
-if (themeSwitch) document.body.append(themeSwitch);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual

@@ -784,25 +784,14 @@ export const SCENARIOS = [
       if (z.nodes > b.max_elements) bad.push(`${z.nodes} elements on the page (budget ${b.max_elements})`);
       if (z.heap !== null && (z.heap > a.heap * 1.2 + 1 || z.heap > b.max_heap_mb)) bad.push(`memory ${a.heap.toFixed(1)}MB after one walk, ${z.heap.toFixed(1)}MB after three (budget ${b.max_heap_mb}MB, and no growth past a fifth)`);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'themes', finding: 'F15', does: 'The app opens on Nouveau, the chosen theme. With ?themes in the address the theme switcher shows (and without it, it does not). Pick each theme in turn: the page takes its surfaces, the map\'s major and minor triangles keep their colors, and the map, the panel and the neck keep their sizes.',
+  { name: 'themes', finding: 'F15, F22', does: 'The app opens on its one look, Nouveau (cream paper, sage, Cochin italic titles): no theme switcher shows, not even with ?themes in the address, and ?theme=bauhaus changes nothing.',
     async run(t) { const bad = [];
-      const plain = await t.open('/'); if (await plain.locator('.theme-switch').count()) bad.push('the switcher shows without ?themes');
-      if (await plain.evaluate(() => document.documentElement.dataset.theme) !== 'nouveau') bad.push('the app does not open on Nouveau, the default (F22)');
-      // (a theme named in the address, or remembered, opens with the whole app drawn: it once stopped the page at start)
-      const named = await t.open('/?theme=nouveau');
-      if (await named.evaluate(() => document.documentElement.dataset.theme) !== 'nouveau' || (await named.$$eval('svg.map g.tri', e => e.length)) < 20
-        || !(await named.locator('header .tabs button').count())) bad.push('?theme=nouveau does not open a drawn app');
-      const pg = await t.open('/?themes&chord=G'); await pg.waitForSelector('.theme-switch');
-      const look = () => pg.evaluate(() => { const box = s => { const r = document.querySelector(s)?.getBoundingClientRect(); return r ? [r.width, r.height].map(Math.round).join('×') : ''; };
-        return { bg: getComputedStyle(document.body).backgroundColor, sizes: [box('svg.map'), box('aside.panel'), box('.dock-body')].join(' '),
-          fills: [...document.querySelectorAll('svg.map g.tri polygon.fill:not(.bare)')].slice(0, 60).map(p => getComputedStyle(p).fill).join() }; });
-      const ids = await pg.$$eval('[data-theme-id]', e => e.map(x => x.dataset.themeId));
-      await pg.click('[data-theme-id=studio]'); await pg.waitForTimeout(60); const a = await look();
-      for (const id of ids.filter(x => x !== 'studio')) { await pg.click(`[data-theme-id=${id}]`); await pg.waitForTimeout(60); const b = await look();
-        if (await pg.evaluate(() => document.documentElement.dataset.theme) !== id) bad.push(`${id}: not applied`);
-        if (b.bg === a.bg) bad.push(`${id}: the page keeps Studio's background`);
-        if (b.fills !== a.fills) bad.push(`${id}: the map's major/minor colors changed`);
-        if (b.sizes !== a.sizes) bad.push(`${id}: sizes ${a.sizes} became ${b.sizes}`); }
+      for (const path of ['/', '/?themes', '/?theme=bauhaus&chord=G']) { const pg = await t.open(path);
+        if (await pg.locator('.theme-switch, [data-theme-id]').count()) bad.push(`${path}: a theme switcher shows`);
+        const look = await pg.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, h1: getComputedStyle(document.querySelector('h1')).fontStyle,
+          drawn: document.querySelectorAll('svg.map g.tri').length }));
+        if (look.bg !== 'rgb(245, 240, 228)' || look.h1 !== 'italic') bad.push(`${path}: the page is ${look.bg} with ${look.h1} titles, not Nouveau's cream and italics`);
+        if (look.drawn < 20) bad.push(`${path}: the map is not drawn`); }
       check(!bad.length, bad.join(' · ')); } },
   { name: 'neck-steady', finding: 'F20', does: 'In C major and in E♭ major, at Intermediate, type one chord after another (C, Dm, G7, E7, A♭, F♯m7♭5, B♭, Cmaj7): the neck keeps its size and its place on screen, to the pixel, whatever the lines under it say, and those lines stay whole in the dock (none hidden under its edge); after the first pick (which opens the chord panel and so narrows the map once) the map does not move or zoom.',
     async run(t) { const bad = [];

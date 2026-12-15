@@ -1,18 +1,19 @@
-/* ---- design tokens (F15). Every neutral color, the accent, the type and the shapes come from here; a theme is a set
-   of values for them. Colors that carry meaning (the colour code, major/minor and function fills, home's red, the
-   warnings) are not tokens a theme may change. Studio, here, is the default; the candidates are in themes.css,
-   picked with the switcher in development (or ?themes), until one is chosen. The text's font (--font-ui) is the same
-   in every theme: the map fits its names to the triangles by their width, so a theme changes no size. */
-:root, [data-theme="studio"] {
-  --bg: #fbfbfc; --card: #ffffff; --soft: #f6f7f9; --line: #e3e7ee; --line-strong: #c4ccd8;
-  --ink: #111827; --ink-2: #3b4556; --mute: #5b6472; --faint: #9aa4b2; --on-ink: #ffffff;
-  --accent: #1d4ed8; --accent-strong: #1e40af; --accent-soft: #eef3fe; --accent-line: #dbe6fb;
-  --map-bg: #ffffff; --map-ink: #111827; --map-line: #52514e; --map-note: #ffffff; --map-bare: #f1f3f6;
-  --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: var(--font-ui);
-  --display-weight: 700; --display-track: -0.01em;
-  --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
-  --display-style: normal; --display-case: none;
-  --selected: var(--ink); --head-case: uppercase; --head-caps: normal; --head-font: var(--font-ui); --head-track: .04em; --card-border: var(--line); --head-size: 13px;
+/* ---- design tokens (F15, F22, ART-1). Every neutral color, the accent, the type and the shapes come from here: the
+   app's one look, Nouveau (Mucha's posters, the Paris of Debussy and Satie: cream, deep sage, gold hairlines, Cochin
+   italics), chosen by Zahid on 2026-12-15 from five studies. Colors that carry meaning (the colour code, major/minor
+   and function fills, home's red, the warnings) are not tokens. Fonts are those already on Macs and Windows: the app
+   loads nothing from elsewhere. */
+:root {
+  --bg: #f5f0e4; --card: #fdfaf2; --soft: #f1ebdc; --line: #e2d6b8; --line-strong: #c4ad7a;
+  --ink: #2a2a22; --ink-2: #44443a; --mute: #6b6a5a; --faint: #a7a38d; --on-ink: #fdfaf2;
+  --accent: #3d6457; --accent-strong: #2c4b41; --accent-soft: #edf1ea; --accent-line: #d2ddd2;
+  --map-bg: #fdfaf2; --map-ink: #2a2a22; --map-line: #5b5a48; --map-note: #fdfaf2; --map-bare: #f0ebde;
+  --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Cochin, Didot, "Bodoni 72", "Bodoni MT", Georgia, serif;
+  --display-weight: 500; --display-track: .01em; --display-style: italic; --display-case: none;
+  --radius: 14px; --radius-sm: 10px; --shadow: 0 1px 3px rgba(90, 70, 20, 0.10);
+  --selected: #3d6457; --head-case: none; --head-caps: all-small-caps; --head-font: var(--font-display); --head-track: .1em; --card-border: var(--line);
+  --head-size: 15px;
 }
 :root {
   --gold: #d69e2e; --home: #c53030;
@@ -23,7 +24,7 @@
 body { background: var(--bg); }
 h1, .phead h2, .gtitle, .kb-page h2, .kb-page h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track);
   font-style: var(--display-style); line-height: 1.15; }
-/* (a theme's capitals only on the brand: a heading with a chord name keeps its case, Gm is not GM) */
+/* (display capitals, where set, only on the brand: a heading with a chord name keeps its case, Gm is not GM) */
 h1 { text-transform: var(--display-case); }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -919,10 +920,3 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* a move's row or chip: a double click goes there, so its text is not selected on the way */
 .mrow, .mchip { user-select: none; -webkit-user-select: none; }
 
-/* the theme switcher (F15), in development only: small, out of the way, in the theme's own colors */
-.theme-switch { position: fixed; right: 14px; bottom: 14px; z-index: 50; display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 10px;
-  background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: 0 4px 14px rgba(17, 24, 39, .12); font-size: 13px; }
-.theme-switch .k { margin-right: 6px; }
-.theme-switch button { border: 0; background: transparent; color: var(--ink); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
-.theme-switch button:hover { background: var(--soft); }
-.theme-switch button[aria-pressed="true"] { background: var(--selected); color: var(--on-ink); }

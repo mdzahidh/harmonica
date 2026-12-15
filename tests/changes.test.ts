@@ -11,9 +11,6 @@ describe('the check picker', () => {
     const w = uiPlan(['src/view/main.ts'], cfg);
     expect(w.scenarios).toEqual(cfg.ui_smoke.scenarios); expect(w.browsers).toEqual(['chromium']);
     expect(uiPlan(['src/view/style.css'], cfg).browsers).toEqual(['webkit', 'chromium']);
-    // (a theme candidate: the themes scenario alone, in both browsers: F15)
-    expect(uiPlan(['src/view/themes.css'], cfg)).toMatchObject({ scenarios: ['themes'], browsers: ['webkit', 'chromium'] });
-    expect(uiPlan(['src/view/themes.css', 'src/view/themes.ts'], cfg).scenarios).toEqual(['themes']);
     expect(uiPlan(['src/view/mapView.ts'], cfg).browsers).toEqual(['webkit', 'chromium']);
     expect(uiPlan(['src/kb/td.md'], cfg).scenarios).toEqual(['kb-articles']);
   });

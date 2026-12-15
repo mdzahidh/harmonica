@@ -3,8 +3,7 @@ export const NS = 'http://www.w3.org/2000/svg';
 export const HOME = '#c53030';
 type Attrs = Record<string, string | number>;
 
-/** a design token's value in the theme shown ('var(--map-ink)' → '#111827'), read once and kept until the theme
- *  changes (forgetTokens) */
+/** a design token's value ('var(--map-ink)' → '#2a2a22'), read once and kept */
 const tokens = new Map<string, string>();
 export function token(v: string): string {
   let t = tokens.get(v);
@@ -15,7 +14,6 @@ export function token(v: string): string {
   }
   return t;
 }
-export const forgetTokens = () => tokens.clear();
 
 export function S<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs = {}, text?: string): SVGElementTagNameMap[K] {
   const e = document.createElementNS(NS, tag);
