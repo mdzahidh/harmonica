@@ -5,6 +5,42 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · The fresh read of RR4 (review on Fable 5.2; fixes by Claude Fable 5.2)
+
+Two independent passes read RR4's changes without seeing our logs: 25 findings, **1 High, 10 Medium, 14 Low**
+([review-rr4-a.md](../audits/review-rr4-a.md), [review-rr4-b.md](../audits/review-rr4-b.md)). 22 are fixed, 1 is
+declined by your decision, 2 Lows stay open.
+
+| Task | Commit | What a user now reads |
+|---|---|---|
+| RR4.5 RRB1 (**High**) | 964d446 | The bends article had the harmonic numbers crossed. Now: "the 3rd, harmonic 5, 14¢ under; the 5th, harmonic 3, 2¢ over" (5/4 = 386.3¢, 3/2 = 702.0¢). A test recomputes every "harmonic N, M¢ under/over" in every article. |
+| RR4.6 RRA1, RRA5, RRA6, RRA11 (your decision 17, F12) | 9a6c418 | Every tonal-distance figure on screen is labeled **TD₁₂** (buttons, color key, panel, Close-by line, ⓘ fact). The screen says only "TD₁₂ is tonal distance on the frets: this app's own measure, a model and not a standard unit"; log₂, the odd limit and Partch are in the article, which now opens with the two measures and where they part (C → E: TD 6.97, TD₁₂ 4.74). The odd limit is "a notion from Harry Partch"; the logarithm and the sums are called the app's own. |
+| RR4.7 RRB2–RRB5, RRB7–RRB11, RRA13 | 3cd5cf7 | The third blue area and its tag are the **blue 7th** (the standard name); the 7th harmonic is its one explanation and keeps the ring. A chord tone held at its fret has no tag. "Each root with its 3rd, 5th and ♭7: a dominant 7th", with the nearest harmonic on its own row of the table. Advanced: "3 of 5 pentatonic notes fit A7". The picture is "Blue notes are areas, not frets"; the blue 5th is "the ♭5 fret and the pitches around it". The article on the 7th harmonic points at the right G. The pentatonic is "the three roots and the ♭7s of their chords" (a fact), the harmonic reading following as the explanation. |
+| RR4.8 RRA2 | cfad14b | With a chord on the neck a label reads "G shape", no number: a number is a box's. |
+| RR4.9 RRA3 | 10b0780 | In a minor key, Key basics heads step 1 "Three roots of C major (I, IV, V)" and calls C "C major's home". |
+| RR4.10 RRA4, RRA10 | 18ca3af | Five more of the notes' move lines are hidden ("the backdoor" for the plain ♭VII triad, "the minor half cadence", "the passing step", "widens", "the chain"); the app's label "Departure" reads "Tonic to subdominant", "Tonic to predominant", "Tonic to minor dominant" (Beginner still reads "Leaving home"). |
+| RR4.11 RRA8, RRA9, RRA14 | ce7c257 | A smooth move is "one or two notes", not "one finger"; the primary triads are named once; the 7th degree's tendency is said once. |
+
+**Your decisions, recorded:** 17 (TD₁₂ on screen, the definition in the knowledge base; F12) and 18 (Beginner keeps
+Blues basics with its harmonics; F13; finding RRB6 declined). Your premise for the app is logged as **F14**, open: it
+reads as a top-level goal, so I have proposed wording and not edited the goals (FEEDBACK_LOG).
+
+**Decisions taken on your behalf (please check):**
+- *Decision 5's sentence is unchanged* where you agreed it; the articles now lead up to it instead of opening on it.
+- *"Blue notes are areas, not frets"* replaces the picture's title "The blues lives between the frets", which the
+  blue 5th (played at its fret) contradicted.
+- *The legend's "home: A, drawn on A minor's map"* stays beside the panel's "the map is C major's" (one map, two true
+  names; the legend's wording was settled earlier).
+- *The guide tip* on edge lengths now says "pure tonal distance (TD)", since its figures (1.58, 5.49) are the pure ones.
+
+**Left open (Low):** RRA7 (the TD fact's example in a minor key is i → V), RRA12 (double accidentals in the VL fact).
+Still waiting from RR3: **decision 16** (task RR3.10).
+
+**End checks:** `bin/test`: 422 unit tests, golden 38832/38832, story 657/657. `bin/ui-check --full`: 38 passed,
+6 known, 0 failed in WebKit and in Chromium. `bin/audit`: 3 High (U1–U3, RR6's, with you), 2 Medium (13 open Medium
+findings; NECK-3, LAYOUT-4, LAYOUT-5 untested), 4 Low.
+
+
 ## 2026-12-14 · RR4, Honest labels (batch, Claude Opus 5.5)
 
 **Done, one commit each, each with tests that fail on the old code and a ui-check scenario:**
