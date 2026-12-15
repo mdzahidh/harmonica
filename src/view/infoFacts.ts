@@ -172,7 +172,7 @@ export const INFO: Record<string, Entry> = {
       if (!t) return '';                    // a typed chord is on show, not one picked on the map: nothing to add
       const key = { tonic: tonicName(...c.home), kind: c.home[1] }, ins = movesIn(key, t);
       // ("leads to", not "pulls toward": in a deceptive cadence G7 pulls toward C and lands on Am, finding RSB2)
-      return ins.length ? `In ${c.keyName}, the first move that leads to ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term.toLowerCase()}.` : '';
+      return ins.length ? `In ${c.keyName}, the first move that leads to ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term[0].toLowerCase() + ins[0].term.slice(1)}.` : '';
     },
     // Beginner: the panel's own first row, in its words and with the map's chord names, and no numeral (RSB2)
     plain: { fact: c => {

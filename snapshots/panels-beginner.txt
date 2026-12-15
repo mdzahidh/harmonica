@@ -8,35 +8,28 @@ E
 G
 Bright and stable: the chord a major key is built on.
 Home chord
-(I)
 Where the music rests.
 Where it goes
 The chords C likes to move to, the most natural first.
 F
-I → IV
 Leaving home
 keeps C · E → F (+1), G → A (+2)
 G
-I → V
 Straight to the tension chord
 keeps G · C → B (−1), E → D (−2)
 Am
-I → vi
 Its relative: most notes shared, other mood
 keeps C–E · G → A (+2)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into C.
 G7
-V7 → I
 Home: the strongest ending
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 G
-V → I
 Home: the strongest ending
 keeps G · B → C (+1), D → E (+2)
 F
-IV → I
 The “amen” ending: a soft way home
 keeps C · F → E (−1), A → G (−2)
 4 more in Intermediate
@@ -65,34 +58,27 @@ F
 A
 The darker twin: the chord a minor key is built on.
 In C major: the 2 chord
-(ii)
 Moves away from home.
 Where it goes
 The chords Dm likes to move to, the most natural first.
 G
-ii → V
 The run-up to the tension chord
 keeps D · F → G (+2), A → B (+2)
 B°
-ii → vii°
 The run-up to the tension chord
 keeps D–F · A → B (+2)
 Am
-ii → vi
 Rises a 5th: a soft, light move
 keeps A · D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into Dm.
 Am
-vi → ii
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1)
 C
-I → ii
 Up a whole step
 C → D (+2), E → F (+1), G → A (+2)
 F
-IV → ii
 Same job, one more chord before the tension chord
 keeps F–A · C → D (+2)
 2 more in Intermediate
@@ -121,30 +107,24 @@ G
 B
 The darker twin: the chord a minor key is built on.
 In C major: the 3 chord
-(iii)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Em likes to move to, the most natural first.
 Am
-iii → vi
 Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C (+1)
 F
-iii → IV
 A move from Pachelbel’s Canon
 E → F (+1), G → A (+2), B → C (+1)
 What leads here
 Chords that lead nicely into Em.
 C
-I → iii
 Home to a stand-in for it
 keeps E–G · C → B (−1)
 Am
-vi → iii
 A move from Pachelbel’s Canon
 keeps E · A → G (−2), C → B (−1)
 B7
-V7 of iii → iii
 Its own pull chord
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 1 more in Intermediate
@@ -173,36 +153,29 @@ A
 C
 Bright and stable: the chord a major key is built on.
 In C major: the 4 chord
-(IV)
 Moves away from home.
 Where it goes
 The chords F likes to move to, the most natural first.
 G
-IV → V
 The run-up to the tension chord
 F → G (+2), A → B (+2), C → D (+2)
 C
-IV → I
 The “amen” ending: a soft way home
 home
 keeps C · F → E (−1), A → G (−2)
 Dm
-IV → ii
 Same job, one more chord before the tension chord
 keeps F–A · C → D (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into F.
 C
-I → IV
 Leaving home
 keeps C · E → F (+1), G → A (+2)
 C7
-V7 of IV → IV
 Its own pull chord
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 Am
-vi → IV
 A close neighbor: two notes shared
 keeps A–C · E → F (+1)
 3 more in Intermediate
@@ -231,35 +204,28 @@ B
 D
 Bright and stable: the chord a major key is built on.
 In C major: the 5 chord
-(V)
 The tension chord: it pulls you home.
 Where it goes
 The chords G likes to move to, the most natural first.
 C
-V → I
 Home: the strongest ending
 home
 keeps G · B → C (+1), D → E (+2)
 Am
-V → vi
 Surprise: you expect home and get Am instead
 G → A (+2), B → C (+1), D → E (+2)
 F
-V → IV
 Down to the 4 chord, the rock way
 G → F (−2), B → A (−2), D → C (−2)
 What leads here
 Chords that lead nicely into G.
 Dm
-ii → V
 The run-up to the tension chord
 keeps D · F → G (+2), A → B (+2)
 F
-IV → V
 The run-up to the tension chord
 F → G (+2), A → B (+2), C → D (+2)
 C
-I → V
 Straight to the tension chord
 keeps G · C → B (−1), E → D (−2)
 2 more in Intermediate
@@ -288,34 +254,27 @@ C
 E
 The darker twin: the chord a minor key is built on.
 In C major: the 6 chord
-(vi)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Am likes to move to, the most natural first.
 Dm
-vi → ii
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1)
 F
-vi → IV
 A close neighbor: two notes shared
 keeps A–C · E → F (+1)
 Em
-vi → iii
 A move from Pachelbel’s Canon
 keeps E · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Am.
 G7
-V7 → vi
 Surprise: you expect home and get Am instead
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 C
-I → vi
 Its relative: most notes shared, other mood
 keeps C–E · G → A (+2)
 Em
-iii → vi
 Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C (+1)
 2 more in Intermediate
@@ -344,27 +303,22 @@ D
 F
 Tense and unstable: it does not rest, it leads on to another chord.
 In C major: the chord on the 7th degree
-(vii°)
 The tension chord: it pulls you home.
 Where it goes
 The chords B° likes to move to, the most natural first.
 C
-vii° → I
 Steps up into home
 home
 B → C (+1), D → E (+2), F → G (+2)
 What leads here
 Chords that lead nicely into B°.
 F
-IV → vii°
 The run-up to the tension chord
 keeps F · A → B (+2), C → D (+2)
 Dm
-ii → vii°
 The run-up to the tension chord
 keeps D–F · A → B (+2)
 C
-I → vii°
 On to a passing chord
 C → B (−1), E → D (−2), G → F (−2)
 Smoothest moves
@@ -385,35 +339,28 @@ G
 B
 Soft and open: a gentle, jazzy major chord.
 Home chord
-(Imaj7)
 Where the music rests.
 Where it goes
 The chords Cmaj7 likes to move to, the most natural first.
 F
-Imaj7 → IV
 Leaving home
 keeps C · E → F (+1), G → A (+2), B → C (+1)
 G
-Imaj7 → V
 Straight to the tension chord
 keeps G–B · C → B (−1), E → D (−2)
 Am
-Imaj7 → vi
 Other mood: two notes shared
 keeps C–E · G → A (+2), B → C (+1)
 5 more in Intermediate
 What leads here
 Chords that lead nicely into Cmaj7.
 G7
-V7 → Imaj7
 Home: the strongest ending
 keeps G–B · D → C (−2), F → E (−1)
 G
-V → Imaj7
 Home: the strongest ending
 keeps G–B · D → C (−2)
 F
-IV → Imaj7
 The “amen” ending: a soft way home
 keeps C · F → E (−1), A → G (−2)
 4 more in Intermediate
@@ -438,30 +385,24 @@ A
 C
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 2 chord
-(ii7)
 Moves away from home.
 Where it goes
 The chords Dm7 likes to move to, the most natural first.
 G7
-ii7 → V7
 The run-up to the tension chord
 keeps D–F · A → G (−2), C → B (−1)
 Am
-ii7 → vi
 Rises a 5th: a soft, light move
 keeps A–C · D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into Dm7.
 Am
-vi → ii7
 Falls a 5th: a strong, natural move
 keeps A–C · E → F (+1)
 C
-I → ii7
 Up a whole step
 keeps C · E → F (+1), G → F (−2)
 F
-IV → ii7
 Same job, one more chord before the tension chord
 keeps F–A–C
 2 more in Intermediate
@@ -489,26 +430,21 @@ B
 D
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 3 chord
-(iii7)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Em7 likes to move to, the most natural first.
 Am
-iii7 → vi
 Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C (+1), D → C (−2)
 What leads here
 Chords that lead nicely into Em7.
 C
-I → iii7
 Home to a stand-in for it
 keeps E–G · C → B (−1)
 Am
-vi → iii7
 A move from Pachelbel’s Canon
 keeps E · A → G (−2), C → B (−1)
 B7
-V7 of iii → iii7
 Its own pull chord
 keeps B · D♯ → D (−1), F♯ → E (−2), A → G (−2)
 1 more in Intermediate
@@ -536,36 +472,29 @@ C
 E
 Soft and open: a gentle, jazzy major chord.
 In C major: the 4 chord
-(IVmaj7)
 Moves away from home.
 Where it goes
 The chords Fmaj7 likes to move to, the most natural first.
 G
-IVmaj7 → V
 The run-up to the tension chord
 F → G (+2), A → G (−2), C → B (−1), E → D (−2)
 C
-IVmaj7 → I
 The “amen” ending: a soft way home
 home
 keeps C–E · F → E (−1), A → G (−2)
 Dm
-IVmaj7 → ii
 Same job, one more chord before the tension chord
 keeps F–A · C → D (+2), E → F (+1)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into Fmaj7.
 C
-I → IVmaj7
 Leaving home
 keeps C–E · G → F (−2)
 C7
-V7 of IV → IVmaj7
 Its own pull chord
 keeps C–E · G → F (−2), B♭ → A (−1)
 Am
-vi → IVmaj7
 A close neighbor: three notes shared
 keeps A–C–E
 3 more in Intermediate
@@ -590,31 +519,25 @@ D
 F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 In C major: the 5 chord
-(V7)
 The tension chord: it pulls you home.
 Where it goes
 The chords G7 likes to move to, the most natural first.
 C
-V7 → I
 Home: the strongest ending
 home
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 Am
-V7 → vi
 Surprise: you expect home and get Am instead
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into G7.
 Dm
-ii → V7
 The run-up to the tension chord
 keeps D–F · A → G (−2)
 F
-IV → V7
 The run-up to the tension chord
 keeps F · A → G (−2), C → B (−1)
 C
-I → V7
 Straight to the tension chord
 keeps G · C → B (−1), E → F (+1)
 2 more in Intermediate
@@ -642,30 +565,24 @@ E
 G
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 6 chord
-(vi7)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Am7 likes to move to, the most natural first.
 Dm
-vi7 → ii
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G → F (−2)
 Em
-vi7 → iii
 Rises a 5th: a soft, light move
 keeps E–G · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Am7.
 G7
-V7 → vi7
 Surprise: you expect home and get Am7 instead
 keeps G · B → A (−2), D → C (−2), F → E (−1)
 C
-I → vi7
 Its relative: most notes shared, other mood
 keeps C–E–G
 Em
-iii → vi7
 Falls a 5th: a strong, natural move
 keeps E–G · B → C (+1)
 2 more in Intermediate
@@ -693,27 +610,22 @@ F
 A
 Dark and tense: in a minor key it starts the run-up to home.
 In C major: the chord on the 7th degree
-(viiø7)
 The tension chord: it pulls you home.
 Where it goes
 The chords Bø7 likes to move to, the most natural first.
 C
-viiø7 → I
 Steps up into home
 home
 B → C (+1), D → C (−2), F → E (−1), A → G (−2)
 What leads here
 Chords that lead nicely into Bø7.
 F
-IV → viiø7
 The run-up to the tension chord
 keeps F–A · C → B (−1)
 Dm
-ii → viiø7
 The run-up to the tension chord
 keeps D–F–A
 C
-I → viiø7
 On to a passing chord
 C → B (−1), E → F (+1), G → F (−2)
 Smoothest moves
@@ -738,30 +650,24 @@ E♭
 G
 The darker twin: the chord a minor key is built on.
 Outside C major
-(i)
 Home, turned minor: it borrows a note from outside the key.
 Where it goes
 The chords Cm likes to move to, the most natural first.
 F
-i → IV
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A (+2)
 G
-i → V
 Up a 5th, to the tension chord
 keeps G · C → B (−1), E♭ → D (−1)
 What leads here
 Chords that lead nicely into Cm.
 G7
-V7 → i
 A strong pull: the tension resolves
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 G
-V → i
 A strong pull: the tension resolves
 keeps G · B → C (+1), D → E♭ (+1)
 D♭7
-♭II7 → i
 A jazz pull from a half step above
 D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
@@ -789,27 +695,22 @@ A♭
 C
 The darker twin: the chord a minor key is built on.
 Outside C major
-(iv)
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
 The chords Fm likes to move to, the most natural first.
 C
-iv → I
 The “amen” ending: a soft way home
 home
 keeps C · F → E (−1), A♭ → G (−1)
 What leads here
 Chords that lead nicely into Fm.
 F
-IV → iv
 Turns minor: a darker shade
 keeps F–C · A → A♭ (−1)
 C
-I → iv
 To a darker chord, borrowed from the minor
 keeps C · E → F (+1), G → A♭ (+1)
 C7
-V7 of iv → iv
 Its own pull chord
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 1 more in Intermediate
@@ -838,20 +739,16 @@ C
 E♭
 Bright and stable: the chord a major key is built on.
 Outside C major
-(♭VI)
 Borrowed from C minor: it borrows two notes from outside the key.
 What leads here
 Chords that lead nicely into A♭.
 C
-I → ♭VI
 To a darker chord, borrowed from the minor
 keeps C · E → E♭ (−1), G → A♭ (+1)
 G7
-V7 → ♭VI
 Surprise: you expect home and get A♭ instead
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
 Fm
-iv → ♭VI
 A close neighbor: two notes shared
 keeps A♭–C · F → E♭ (−2)
 2 more in Intermediate
@@ -880,31 +777,25 @@ D
 F
 Bright and stable: the chord a major key is built on.
 Outside C major
-(♭VII)
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
 The chords B♭ likes to move to, the most natural first.
 C
-♭VII → I
 The rock way home: from a step below
 home
 B♭ → C (+2), D → E (+2), F → G (+2)
 F
-♭VII → IV
 Rises a 5th: a soft, light move
 keeps F · B♭ → A (−1), D → C (−2)
 What leads here
 Chords that lead nicely into B♭.
 A♭
-♭VI → ♭VII
 Up a whole step, rock style
 A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
 F
-IV → ♭VII
 Falls a 5th: a strong, natural move
 keeps F · A → B♭ (+1), C → D (+2)
 Fm
-iv → ♭VII
 Falls a 5th: a strong, natural move
 keeps F · A♭ → B♭ (+2), C → D (+2)
 1 more in Intermediate
@@ -933,22 +824,18 @@ G
 B♭
 Bright and stable: the chord a major key is built on.
 Outside C major
-(♭III)
 Borrowed from C minor: it borrows two notes from outside the key.
 Where it goes
 The chords E♭ likes to move to, the most natural first.
 F
-♭III → IV
 Up a whole step
 E♭ → F (+2), G → A (+2), B♭ → C (+2)
 What leads here
 Chords that lead nicely into E♭.
 C
-I → ♭III
 To a darker chord, borrowed from the minor
 keeps G · C → B♭ (−2), E → E♭ (−1)
 B♭
-♭VII → ♭III
 Falls a 5th: a strong, natural move
 keeps B♭ · D → E♭ (+1), F → G (+2)
 E7
@@ -979,12 +866,10 @@ F
 A♭
 Bright and stable: the chord a major key is built on.
 Outside C major
-(♭II)
 A half step above home: it borrows two notes from outside the key.
 What leads here
 Chords that lead nicely into D♭.
 A♭7
-V7 of ♭II → ♭II
 Its own pull chord
 keeps A♭ · C → D♭ (+1), E♭ → D♭ (−2), G♭ → F (−1)
 D7
@@ -1015,22 +900,18 @@ F♯
 A
 Bright and stable: the chord a major key is built on.
 Outside C major
-(II)
 The pull chord of G: it borrows a note from outside the key.
 Where it goes
 The chords D likes to move to, the most natural first.
 G
-II → V
 Falls a 5th: a strong, natural move
 keeps D · F♯ → G (+1), A → B (+2)
 Em
-II → iii
 Up a whole step
 D → E (+2), F♯ → G (+1), A → B (+2)
 What leads here
 Chords that lead nicely into D.
 A7
-V7 of II → II
 Its own pull chord
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 E♭7
@@ -1061,22 +942,18 @@ G♯
 B
 Bright and stable: the chord a major key is built on.
 Outside C major
-(III)
 The pull chord of Am: it borrows a note from outside the key.
 Where it goes
 The chords E likes to move to, the most natural first.
 Am
-III → vi
 Falls a 5th: a strong, natural move
 keeps E · G♯ → A (+1), B → C (+1)
 F
-III → IV
 Up a half step
 E → F (+1), G♯ → A (+1), B → C (+1)
 What leads here
 Chords that lead nicely into E.
 B7
-V7 of III → III
 Its own pull chord
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 F7
@@ -1107,18 +984,15 @@ C♯
 E
 Bright and stable: the chord a major key is built on.
 Outside C major
-(VI)
 The pull chord of Dm: it borrows a note from outside the key.
 Where it goes
 The chords A likes to move to, the most natural first.
 Dm
-VI → ii
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → F (+1)
 What leads here
 Chords that lead nicely into A.
 E7
-V7 of VI → VI
 Its own pull chord
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 B♭7
@@ -1149,23 +1023,19 @@ D♯
 F♯
 Bright and stable: the chord a major key is built on.
 Outside C major
-(VII)
 The pull chord of Em: it borrows two notes from outside the key.
 Where it goes
 The chords B likes to move to, the most natural first.
 Em
-VII → iii
 Falls a 5th: a strong, natural move
 keeps B · D♯ → E (+1), F♯ → G (+1)
 C
-VII → I
 Up a half step
 home
 B → C (+1), D♯ → E (+1), F♯ → G (+1)
 What leads here
 Chords that lead nicely into B.
 F♯7
-V7 of VII → VII
 Its own pull chord
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 C7
@@ -1196,23 +1066,19 @@ B♭
 D
 The darker twin: the chord a minor key is built on.
 Outside C major
-(v)
 Borrowed from C minor: it borrows a note from outside the key.
 Where it goes
 The chords Gm likes to move to, the most natural first.
 C
-v → I
 Falls a 5th: a strong, natural move
 home
 keeps G · B♭ → C (+2), D → E (+2)
 Dm
-v → ii
 Rises a 5th: a soft, light move
 keeps D · G → F (−2), B♭ → A (−1)
 What leads here
 Chords that lead nicely into Gm.
 D7
-V7 of v → v
 Its own pull chord
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 A♭7
@@ -1245,22 +1111,18 @@ A
 C
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside C major
-(II7)
 The pull chord of G: it borrows a note from outside the key.
 Where it goes
 The chords D7 likes to move to, the most natural first.
 G
-II7 → V
 D7 is G’s own pull chord
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 Em
-II7 → iii
 Surprise: it steps up instead
 D → E (+2), F♯ → G (+1), A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into D7.
 A7
-V7 of II → II7
 Its own pull chord
 keeps A · C♯ → C (−1), E → D (−2), G → F♯ (−1)
 E♭7
@@ -1290,22 +1152,18 @@ B
 D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside C major
-(III7)
 The pull chord of Am: it borrows a note from outside the key.
 Where it goes
 The chords E7 likes to move to, the most natural first.
 Am
-III7 → vi
 E7 is Am’s own pull chord
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 F
-III7 → IV
 Surprise: it steps up instead
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 What leads here
 Chords that lead nicely into E7.
 B7
-V7 of III → III7
 Its own pull chord
 keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 F7
@@ -1335,18 +1193,15 @@ E
 G
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside C major
-(VI7)
 The pull chord of Dm: it borrows a note from outside the key.
 Where it goes
 The chords A7 likes to move to, the most natural first.
 Dm
-VI7 → ii
 A7 is Dm’s own pull chord
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 What leads here
 Chords that lead nicely into A7.
 E7
-V7 of VI → VI7
 Its own pull chord
 keeps E · G♯ → G (−1), B → A (−2), D → C♯ (−1)
 B♭7
@@ -1376,26 +1231,21 @@ G
 B♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside C major
-(I7)
 The pull chord of F: it borrows a note from outside the key.
 Where it goes
 The chords C7 likes to move to, the most natural first.
 F
-I7 → IV
 C7 is F’s own pull chord
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 Dm
-I7 → ii
 Surprise: it steps up instead
 C → D (+2), E → F (+1), G → F (−2), B♭ → A (−1)
 What leads here
 Chords that lead nicely into C7.
 B°
-vii° → I7
 Steps up into the next chord
 B → C (+1), D → C (−2), F → E (−1)
 D♭7
-♭II7 → I7
 A jazz pull from a half step above
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
@@ -1422,19 +1272,16 @@ A♭
 C♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside C major
-(♭II7)
 It uses notes from outside the key.
 Where it goes
 The chords D♭7 likes to move to, the most natural first.
 C
-♭II7 → I
 A jazz pull from a half step above
 home
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 What leads here
 Chords that lead nicely into D♭7.
 A♭7
-V7 of ♭II → ♭II7
 Its own pull chord
 keeps A♭ · C → C♭ (−1), E♭ → D♭ (−2), G♭ → F (−1)
 D7
@@ -1464,26 +1311,21 @@ E♭
 G♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside C major
-(♭VI7)
 It uses notes from outside the key.
 Where it goes
 The chords A♭7 likes to move to, the most natural first.
 G
-♭VI7 → V
 A jazz pull from a half step above
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 What leads here
 Chords that lead nicely into A♭7.
 C
-I → ♭VI7
 To a chord from outside the key
 keeps C · E → E♭ (−1), G → A♭ (+1)
 Fm
-iv → ♭VI7
 A close neighbor: two notes shared
 keeps A♭–C · F → G♭ (+1)
 E♭7
-V7 of ♭VI → ♭VI7
 Its own pull chord
 keeps E♭ · G → G♭ (−1), B♭ → A♭ (−2), D♭ → C (−1)
 1 more in Intermediate
@@ -1511,16 +1353,13 @@ C
 E♭
 Very tense: a passing chord between two others, not one to rest on.
 Outside C major
-(♯iv°7)
 It uses notes from outside the key.
 Where it goes
 The chords F♯°7 likes to move to, the most natural first.
 G
-vii°7 of V → V
 Every note moves a step: it leads into the next chord
 F♯ → G (+1), A → G (−2), C → B (−1), E♭ → D (−1)
 Em
-vii°7 of iii → iii
 Every note moves a step: it leads into the next chord
 F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
@@ -1547,35 +1386,28 @@ G
 A
 A sweet major chord: swing endings and old pop.
 Home chord
-(I6)
 Where the music rests.
 Where it goes
 The chords C6 likes to move to, the most natural first.
 F
-I6 → IV
 Leaving home
 keeps C–A · E → F (+1), G → F (−2)
 G
-I6 → V
 Straight to the tension chord
 keeps G · C → B (−1), E → D (−2), A → G (−2)
 Am
-I6 → vi
 Its relative: most notes shared, other mood
 keeps C–E–A · G → A (+2)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into C6.
 G7
-V7 → I6
 Home: the strongest ending
 keeps G · B → A (−2), D → C (−2), F → E (−1)
 G
-V → I6
 Home: the strongest ending
 keeps G · B → C (+1), D → C (−2)
 F
-IV → I6
 The “amen” ending: a soft way home
 keeps A–C · F → E (−1)
 4 more in Intermediate
@@ -1603,36 +1435,29 @@ C
 D
 A sweet major chord: swing endings and old pop.
 In C major: the 4 chord
-(IV6)
 Moves away from home.
 Where it goes
 The chords F6 likes to move to, the most natural first.
 G
-IV6 → V
 The run-up to the tension chord
 keeps D · F → G (+2), A → G (−2), C → B (−1)
 C
-IV6 → I
 The “amen” ending: a soft way home
 home
 keeps C · F → E (−1), A → G (−2), D → C (−2)
 Dm
-IV6 → ii
 Same job, one more chord before the tension chord
 keeps F–A–D · C → D (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into F6.
 C
-I → IV6
 Leaving home
 keeps C · E → F (+1), G → F (−2)
 C7
-V7 of IV → IV6
 Its own pull chord
 keeps C · E → D (−2), G → F (−2), B♭ → A (−1)
 Am
-vi → IV6
 A close neighbor: two notes shared
 keeps A–C · E → F (+1)
 3 more in Intermediate
@@ -1660,35 +1485,28 @@ G
 D
 A major chord with one added note, the 9th: shimmering pop guitar.
 Home chord
-(Iadd9)
 Where the music rests.
 Where it goes
 The chords Cadd9 likes to move to, the most natural first.
 F
-Iadd9 → IV
 Leaving home
 keeps C · E → F (+1), G → A (+2), D → C (−2)
 G
-Iadd9 → V
 Straight to the tension chord
 keeps G–D · C → B (−1), E → D (−2)
 Am
-Iadd9 → vi
 Other mood: two notes shared
 keeps C–E · G → A (+2), D → C (−2)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into Cadd9.
 G7
-V7 → Iadd9
 Home: the strongest ending
 keeps G–D · B → C (+1), F → E (−1)
 G
-V → Iadd9
 Home: the strongest ending
 keeps G–D · B → C (+1)
 F
-IV → Iadd9
 The “amen” ending: a soft way home
 keeps C · F → E (−1), A → G (−2)
 4 more in Intermediate
@@ -1703,15 +1521,12 @@ C
 D
 No 3rd: neither major nor minor. Its 4th usually falls a half step, and the chord becomes major.
 In C major: the 5 chord
-(Vsus4)
 Where it goes
 The chords Gsus4 likes to move to, the most natural first.
 G
-Vsus4 → V
 A held note settles
 keeps G–D · C → B (−1)
 C
-Vsus4 → I
 Home, from the sus chord
 home
 keeps G–C · D → E (+2)
@@ -1732,15 +1547,12 @@ D
 ·
 F
 In C major: the 5 chord
-(V7sus4)
 Where it goes
 The chords G7sus4 likes to move to, the most natural first.
 G7
-V7sus4 → V7
 A held note settles
 keeps G–D–F · C → B (−1)
 C
-V7sus4 → I
 Home, from the sus chord
 home
 keeps G–C · D → C (−2), F → E (−1)
@@ -1755,12 +1567,10 @@ B
 D♯
 Unsettled: one note is pushed up, a step toward the next chord.
 Outside C major
-(V+)
 It uses notes from outside the key.
 Where it goes
 The chords G+ likes to move to, the most natural first.
 C
-V+ → I
 Pulls home, with one note pushed up
 home
 keeps G · B → C (+1), D♯ → E (+1)
@@ -1786,35 +1596,28 @@ G
 B♭
 Bright and stable: the chord a major key is built on.
 Home chord
-(I)
 Where the music rests.
 Where it goes
 The chords E♭ likes to move to, the most natural first.
 A♭
-I → IV
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → C (+2)
 B♭
-I → V
 Straight to the tension chord
 keeps B♭ · E♭ → D (−1), G → F (−2)
 Cm
-I → vi
 Its relative: most notes shared, other mood
 keeps E♭–G · B♭ → C (+2)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into E♭.
 B♭7
-V7 → I
 Home: the strongest ending
 keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 B♭
-V → I
 Home: the strongest ending
 keeps B♭ · D → E♭ (+1), F → G (+2)
 A♭
-IV → I
 The “amen” ending: a soft way home
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 4 more in Intermediate
@@ -1843,34 +1646,27 @@ A♭
 C
 The darker twin: the chord a minor key is built on.
 In E♭ major: the 2 chord
-(ii)
 Moves away from home.
 Where it goes
 The chords Fm likes to move to, the most natural first.
 B♭
-ii → V
 The run-up to the tension chord
 keeps F · A♭ → B♭ (+2), C → D (+2)
 D°
-ii → vii°
 The run-up to the tension chord
 keeps F–A♭ · C → D (+2)
 Cm
-ii → vi
 Rises a 5th: a soft, light move
 keeps C · F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords that lead nicely into Fm.
 Cm
-vi → ii
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A♭ (+1)
 E♭
-I → ii
 Up a whole step
 E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
 A♭
-IV → ii
 Same job, one more chord before the tension chord
 keeps A♭–C · E♭ → F (+2)
 2 more in Intermediate
@@ -1899,30 +1695,24 @@ B♭
 D
 The darker twin: the chord a minor key is built on.
 In E♭ major: the 3 chord
-(iii)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Gm likes to move to, the most natural first.
 Cm
-iii → vi
 Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E♭ (+1)
 A♭
-iii → IV
 A move from Pachelbel’s Canon
 G → A♭ (+1), B♭ → C (+2), D → E♭ (+1)
 What leads here
 Chords that lead nicely into Gm.
 E♭
-I → iii
 Home to a stand-in for it
 keeps G–B♭ · E♭ → D (−1)
 Cm
-vi → iii
 A move from Pachelbel’s Canon
 keeps G · C → B♭ (−2), E♭ → D (−1)
 D7
-V7 of iii → iii
 Its own pull chord
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 1 more in Intermediate
@@ -1951,36 +1741,29 @@ C
 E♭
 Bright and stable: the chord a major key is built on.
 In E♭ major: the 4 chord
-(IV)
 Moves away from home.
 Where it goes
 The chords A♭ likes to move to, the most natural first.
 B♭
-IV → V
 The run-up to the tension chord
 A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
 E♭
-IV → I
 The “amen” ending: a soft way home
 home
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 Fm
-IV → ii
 Same job, one more chord before the tension chord
 keeps A♭–C · E♭ → F (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into A♭.
 E♭
-I → IV
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → C (+2)
 E♭7
-V7 of IV → IV
 Its own pull chord
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 Cm
-vi → IV
 A close neighbor: two notes shared
 keeps C–E♭ · G → A♭ (+1)
 3 more in Intermediate
@@ -2009,35 +1792,28 @@ D
 F
 Bright and stable: the chord a major key is built on.
 In E♭ major: the 5 chord
-(V)
 The tension chord: it pulls you home.
 Where it goes
 The chords B♭ likes to move to, the most natural first.
 E♭
-V → I
 Home: the strongest ending
 home
 keeps B♭ · D → E♭ (+1), F → G (+2)
 Cm
-V → vi
 Surprise: you expect home and get Cm instead
 B♭ → C (+2), D → E♭ (+1), F → G (+2)
 A♭
-V → IV
 Down to the 4 chord, the rock way
 B♭ → A♭ (−2), D → C (−2), F → E♭ (−2)
 What leads here
 Chords that lead nicely into B♭.
 Fm
-ii → V
 The run-up to the tension chord
 keeps F · A♭ → B♭ (+2), C → D (+2)
 A♭
-IV → V
 The run-up to the tension chord
 A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
 E♭
-I → V
 Straight to the tension chord
 keeps B♭ · E♭ → D (−1), G → F (−2)
 2 more in Intermediate
@@ -2066,34 +1842,27 @@ E♭
 G
 The darker twin: the chord a minor key is built on.
 In E♭ major: the 6 chord
-(vi)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Cm likes to move to, the most natural first.
 Fm
-vi → ii
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A♭ (+1)
 A♭
-vi → IV
 A close neighbor: two notes shared
 keeps C–E♭ · G → A♭ (+1)
 Gm
-vi → iii
 A move from Pachelbel’s Canon
 keeps G · C → B♭ (−2), E♭ → D (−1)
 What leads here
 Chords that lead nicely into Cm.
 B♭7
-V7 → vi
 Surprise: you expect home and get Cm instead
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 E♭
-I → vi
 Its relative: most notes shared, other mood
 keeps E♭–G · B♭ → C (+2)
 Gm
-iii → vi
 Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E♭ (+1)
 2 more in Intermediate
@@ -2122,27 +1891,22 @@ F
 A♭
 Tense and unstable: it does not rest, it leads on to another chord.
 In E♭ major: the chord on the 7th degree
-(vii°)
 The tension chord: it pulls you home.
 Where it goes
 The chords D° likes to move to, the most natural first.
 E♭
-vii° → I
 Steps up into home
 home
 D → E♭ (+1), F → G (+2), A♭ → B♭ (+2)
 What leads here
 Chords that lead nicely into D°.
 A♭
-IV → vii°
 The run-up to the tension chord
 keeps A♭ · C → D (+2), E♭ → F (+2)
 Fm
-ii → vii°
 The run-up to the tension chord
 keeps F–A♭ · C → D (+2)
 E♭
-I → vii°
 On to a passing chord
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
 Smoothest moves
@@ -2163,35 +1927,28 @@ B♭
 D
 Soft and open: a gentle, jazzy major chord.
 Home chord
-(Imaj7)
 Where the music rests.
 Where it goes
 The chords E♭maj7 likes to move to, the most natural first.
 A♭
-Imaj7 → IV
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → C (+2), D → E♭ (+1)
 B♭
-Imaj7 → V
 Straight to the tension chord
 keeps B♭–D · E♭ → D (−1), G → F (−2)
 Cm
-Imaj7 → vi
 Other mood: two notes shared
 keeps E♭–G · B♭ → C (+2), D → E♭ (+1)
 5 more in Intermediate
 What leads here
 Chords that lead nicely into E♭maj7.
 B♭7
-V7 → Imaj7
 Home: the strongest ending
 keeps B♭–D · F → E♭ (−2), A♭ → G (−1)
 B♭
-V → Imaj7
 Home: the strongest ending
 keeps B♭–D · F → E♭ (−2)
 A♭
-IV → Imaj7
 The “amen” ending: a soft way home
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 4 more in Intermediate
@@ -2216,30 +1973,24 @@ C
 E♭
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 2 chord
-(ii7)
 Moves away from home.
 Where it goes
 The chords Fm7 likes to move to, the most natural first.
 B♭7
-ii7 → V7
 The run-up to the tension chord
 keeps F–A♭ · C → B♭ (−2), E♭ → D (−1)
 Cm
-ii7 → vi
 Rises a 5th: a soft, light move
 keeps C–E♭ · F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords that lead nicely into Fm7.
 Cm
-vi → ii7
 Falls a 5th: a strong, natural move
 keeps C–E♭ · G → A♭ (+1)
 E♭
-I → ii7
 Up a whole step
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
 A♭
-IV → ii7
 Same job, one more chord before the tension chord
 keeps A♭–C–E♭
 2 more in Intermediate
@@ -2267,26 +2018,21 @@ D
 F
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 3 chord
-(iii7)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Gm7 likes to move to, the most natural first.
 Cm
-iii7 → vi
 Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E♭ (+1), F → E♭ (−2)
 What leads here
 Chords that lead nicely into Gm7.
 E♭
-I → iii7
 Home to a stand-in for it
 keeps G–B♭ · E♭ → D (−1)
 Cm
-vi → iii7
 A move from Pachelbel’s Canon
 keeps G · C → B♭ (−2), E♭ → D (−1)
 D7
-V7 of iii → iii7
 Its own pull chord
 keeps D · F♯ → F (−1), A → G (−2), C → B♭ (−2)
 1 more in Intermediate
@@ -2314,36 +2060,29 @@ E♭
 G
 Soft and open: a gentle, jazzy major chord.
 In E♭ major: the 4 chord
-(IVmaj7)
 Moves away from home.
 Where it goes
 The chords A♭maj7 likes to move to, the most natural first.
 B♭
-IVmaj7 → V
 The run-up to the tension chord
 A♭ → B♭ (+2), C → B♭ (−2), E♭ → D (−1), G → F (−2)
 E♭
-IVmaj7 → I
 The “amen” ending: a soft way home
 home
 keeps E♭–G · A♭ → G (−1), C → B♭ (−2)
 Fm
-IVmaj7 → ii
 Same job, one more chord before the tension chord
 keeps A♭–C · E♭ → F (+2), G → A♭ (+1)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into A♭maj7.
 E♭
-I → IVmaj7
 Leaving home
 keeps E♭–G · B♭ → A♭ (−2)
 E♭7
-V7 of IV → IVmaj7
 Its own pull chord
 keeps E♭–G · B♭ → A♭ (−2), D♭ → C (−1)
 Cm
-vi → IVmaj7
 A close neighbor: three notes shared
 keeps C–E♭–G
 3 more in Intermediate
@@ -2368,31 +2107,25 @@ F
 A♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 In E♭ major: the 5 chord
-(V7)
 The tension chord: it pulls you home.
 Where it goes
 The chords B♭7 likes to move to, the most natural first.
 E♭
-V7 → I
 Home: the strongest ending
 home
 keeps B♭ · D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 Cm
-V7 → vi
 Surprise: you expect home and get Cm instead
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords that lead nicely into B♭7.
 Fm
-ii → V7
 The run-up to the tension chord
 keeps F–A♭ · C → B♭ (−2)
 A♭
-IV → V7
 The run-up to the tension chord
 keeps A♭ · C → B♭ (−2), E♭ → D (−1)
 E♭
-I → V7
 Straight to the tension chord
 keeps B♭ · E♭ → D (−1), G → A♭ (+1)
 2 more in Intermediate
@@ -2420,30 +2153,24 @@ G
 B♭
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 6 chord
-(vi7)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Cm7 likes to move to, the most natural first.
 Fm
-vi7 → ii
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2)
 Gm
-vi7 → iii
 Rises a 5th: a soft, light move
 keeps G–B♭ · C → B♭ (−2), E♭ → D (−1)
 What leads here
 Chords that lead nicely into Cm7.
 B♭7
-V7 → vi7
 Surprise: you expect home and get Cm7 instead
 keeps B♭ · D → C (−2), F → E♭ (−2), A♭ → G (−1)
 E♭
-I → vi7
 Its relative: most notes shared, other mood
 keeps E♭–G–B♭
 Gm
-iii → vi7
 Falls a 5th: a strong, natural move
 keeps G–B♭ · D → E♭ (+1)
 2 more in Intermediate
@@ -2471,27 +2198,22 @@ A♭
 C
 Dark and tense: in a minor key it starts the run-up to home.
 In E♭ major: the chord on the 7th degree
-(viiø7)
 The tension chord: it pulls you home.
 Where it goes
 The chords Dø7 likes to move to, the most natural first.
 E♭
-viiø7 → I
 Steps up into home
 home
 D → E♭ (+1), F → E♭ (−2), A♭ → G (−1), C → B♭ (−2)
 What leads here
 Chords that lead nicely into Dø7.
 A♭
-IV → viiø7
 The run-up to the tension chord
 keeps A♭–C · E♭ → D (−1)
 Fm
-ii → viiø7
 The run-up to the tension chord
 keeps F–A♭–C
 E♭
-I → viiø7
 On to a passing chord
 E♭ → D (−1), G → A♭ (+1), B♭ → A♭ (−2)
 Smoothest moves
@@ -2516,30 +2238,24 @@ G♭
 B♭
 The darker twin: the chord a minor key is built on.
 Outside E♭ major
-(i)
 Home, turned minor: it borrows a note from outside the key.
 Where it goes
 The chords E♭m likes to move to, the most natural first.
 A♭
-i → IV
 Falls a 5th: a strong, natural move
 keeps E♭ · G♭ → A♭ (+2), B♭ → C (+2)
 B♭
-i → V
 Up a 5th, to the tension chord
 keeps B♭ · E♭ → D (−1), G♭ → F (−1)
 What leads here
 Chords that lead nicely into E♭m.
 B♭7
-V7 → i
 A strong pull: the tension resolves
 keeps B♭ · D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 B♭
-V → i
 A strong pull: the tension resolves
 keeps B♭ · D → E♭ (+1), F → G♭ (+1)
 E7
-♭II7 → i
 A jazz pull from a half step above
 E → E♭ (−1), G♯ → G♭ (−2), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
@@ -2567,27 +2283,22 @@ C♭
 E♭
 The darker twin: the chord a minor key is built on.
 Outside E♭ major
-(iv)
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
 The chords A♭m likes to move to, the most natural first.
 E♭
-iv → I
 The “amen” ending: a soft way home
 home
 keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
 What leads here
 Chords that lead nicely into A♭m.
 A♭
-IV → iv
 Turns minor: a darker shade
 keeps A♭–E♭ · C → C♭ (−1)
 E♭
-I → iv
 To a darker chord, borrowed from the minor
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
 E♭7
-V7 of iv → iv
 Its own pull chord
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 1 more in Intermediate
@@ -2616,20 +2327,16 @@ D♯
 F♯
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(♭VI)
 Borrowed from E♭ minor: it borrows three notes from outside the key.
 What leads here
 Chords that lead nicely into B.
 E♭
-I → ♭VI
 To a darker chord, borrowed from the minor
 keeps E♭ · G → F♯ (−1), B♭ → B (+1)
 B♭7
-V7 → ♭VI
 Surprise: you expect home and get B instead
 B♭ → B (+1), D → D♯ (+1), F → F♯ (+1), A♭ → F♯ (−2)
 A♭m
-iv → ♭VI
 A close neighbor: two notes shared
 keeps C♭–E♭ · A♭ → F♯ (−2)
 2 more in Intermediate
@@ -2655,31 +2362,25 @@ F
 A♭
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(♭VII)
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
 The chords D♭ likes to move to, the most natural first.
 E♭
-♭VII → I
 The rock way home: from a step below
 home
 D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
 A♭
-♭VII → IV
 Rises a 5th: a soft, light move
 keeps A♭ · D♭ → C (−1), F → E♭ (−2)
 What leads here
 Chords that lead nicely into D♭.
 B
-♭VI → ♭VII
 Up a whole step, rock style
 B → D♭ (+2), D♯ → F (+2), F♯ → A♭ (+2)
 A♭
-IV → ♭VII
 Falls a 5th: a strong, natural move
 keeps A♭ · C → D♭ (+1), E♭ → F (+2)
 A♭m
-iv → ♭VII
 Falls a 5th: a strong, natural move
 keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
 1 more in Intermediate
@@ -2708,22 +2409,18 @@ B♭
 D♭
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(♭III)
 Borrowed from E♭ minor: it borrows two notes from outside the key.
 Where it goes
 The chords G♭ likes to move to, the most natural first.
 A♭
-♭III → IV
 Up a whole step
 G♭ → A♭ (+2), B♭ → C (+2), D♭ → E♭ (+2)
 What leads here
 Chords that lead nicely into G♭.
 E♭
-I → ♭III
 To a darker chord, borrowed from the minor
 keeps B♭ · E♭ → D♭ (−2), G → G♭ (−1)
 D♭
-♭VII → ♭III
 Falls a 5th: a strong, natural move
 keeps D♭ · F → G♭ (+1), A♭ → B♭ (+2)
 G7
@@ -2754,12 +2451,10 @@ G♯
 B
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(♭II)
 A half step above home: it borrows three notes from outside the key.
 What leads here
 Chords that lead nicely into E.
 B7
-V7 of ♭II → ♭II
 Its own pull chord
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 F7
@@ -2787,22 +2482,18 @@ A
 C
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(II)
 The pull chord of B♭: it borrows a note from outside the key.
 Where it goes
 The chords F likes to move to, the most natural first.
 B♭
-II → V
 Falls a 5th: a strong, natural move
 keeps F · A → B♭ (+1), C → D (+2)
 Gm
-II → iii
 Up a whole step
 F → G (+2), A → B♭ (+1), C → D (+2)
 What leads here
 Chords that lead nicely into F.
 C7
-V7 of II → II
 Its own pull chord
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
 F♯7
@@ -2833,22 +2524,18 @@ B
 D
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(III)
 The pull chord of Cm: it borrows a note from outside the key.
 Where it goes
 The chords G likes to move to, the most natural first.
 Cm
-III → vi
 Falls a 5th: a strong, natural move
 keeps G · B → C (+1), D → E♭ (+1)
 A♭
-III → IV
 Up a half step
 G → A♭ (+1), B → C (+1), D → E♭ (+1)
 What leads here
 Chords that lead nicely into G.
 D7
-V7 of III → III
 Its own pull chord
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 A♭7
@@ -2879,18 +2566,15 @@ E
 G
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(VI)
 The pull chord of Fm: it borrows a note from outside the key.
 Where it goes
 The chords C likes to move to, the most natural first.
 Fm
-VI → ii
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → A♭ (+1)
 What leads here
 Chords that lead nicely into C.
 G7
-V7 of VI → VI
 Its own pull chord
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 D♭7
@@ -2921,23 +2605,19 @@ F♯
 A
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-(VII)
 The pull chord of Gm: it borrows two notes from outside the key.
 Where it goes
 The chords D likes to move to, the most natural first.
 Gm
-VII → iii
 Falls a 5th: a strong, natural move
 keeps D · F♯ → G (+1), A → B♭ (+1)
 E♭
-VII → I
 Up a half step
 home
 D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
 What leads here
 Chords that lead nicely into D.
 A7
-V7 of VII → VII
 Its own pull chord
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 E♭7
@@ -2968,23 +2648,19 @@ D♭
 F
 The darker twin: the chord a minor key is built on.
 Outside E♭ major
-(v)
 Borrowed from E♭ minor: it borrows a note from outside the key.
 Where it goes
 The chords B♭m likes to move to, the most natural first.
 E♭
-v → I
 Falls a 5th: a strong, natural move
 home
 keeps B♭ · D♭ → E♭ (+2), F → G (+2)
 Fm
-v → ii
 Rises a 5th: a soft, light move
 keeps F · B♭ → A♭ (−2), D♭ → C (−1)
 What leads here
 Chords that lead nicely into B♭m.
 F7
-V7 of v → v
 Its own pull chord
 keeps F · A → B♭ (+1), C → D♭ (+1), E♭ → D♭ (−2)
 B7
@@ -3017,22 +2693,18 @@ C
 E♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside E♭ major
-(II7)
 The pull chord of B♭: it borrows a note from outside the key.
 Where it goes
 The chords F7 likes to move to, the most natural first.
 B♭
-II7 → V
 F7 is B♭’s own pull chord
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 Gm
-II7 → iii
 Surprise: it steps up instead
 F → G (+2), A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 What leads here
 Chords that lead nicely into F7.
 C7
-V7 of II → II7
 Its own pull chord
 keeps C · E → E♭ (−1), G → F (−2), B♭ → A (−1)
 F♯7
@@ -3062,22 +2734,18 @@ D
 F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside E♭ major
-(III7)
 The pull chord of Cm: it borrows a note from outside the key.
 Where it goes
 The chords G7 likes to move to, the most natural first.
 Cm
-III7 → vi
 G7 is Cm’s own pull chord
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 A♭
-III7 → IV
 Surprise: it steps up instead
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
 What leads here
 Chords that lead nicely into G7.
 D7
-V7 of III → III7
 Its own pull chord
 keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 A♭7
@@ -3107,18 +2775,15 @@ G
 B♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside E♭ major
-(VI7)
 The pull chord of Fm: it borrows a note from outside the key.
 Where it goes
 The chords C7 likes to move to, the most natural first.
 Fm
-VI7 → ii
 C7 is Fm’s own pull chord
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
 Chords that lead nicely into C7.
 G7
-V7 of VI → VI7
 Its own pull chord
 keeps G · B → B♭ (−1), D → C (−2), F → E (−1)
 D♭7
@@ -3148,26 +2813,21 @@ B♭
 D♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside E♭ major
-(I7)
 The pull chord of A♭: it borrows a note from outside the key.
 Where it goes
 The chords E♭7 likes to move to, the most natural first.
 A♭
-I7 → IV
 E♭7 is A♭’s own pull chord
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 Fm
-I7 → ii
 Surprise: it steps up instead
 E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 What leads here
 Chords that lead nicely into E♭7.
 D°
-vii° → I7
 Steps up into the next chord
 D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 E7
-♭II7 → I7
 A jazz pull from a half step above
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → D♭ (−1)
 Smoothest moves
@@ -3194,19 +2854,16 @@ B
 D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside E♭ major
-(♭II7)
 It uses notes from outside the key.
 Where it goes
 The chords E7 likes to move to, the most natural first.
 E♭
-♭II7 → I
 A jazz pull from a half step above
 home
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
 What leads here
 Chords that lead nicely into E7.
 B7
-V7 of ♭II → ♭II7
 Its own pull chord
 keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 F7
@@ -3236,26 +2893,21 @@ F♯
 A
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside E♭ major
-(♭VI7)
 It uses notes from outside the key.
 Where it goes
 The chords B7 likes to move to, the most natural first.
 B♭
-♭VI7 → V
 A jazz pull from a half step above
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 What leads here
 Chords that lead nicely into B7.
 E♭
-I → ♭VI7
 To a chord from outside the key
 keeps E♭ · G → F♯ (−1), B♭ → B (+1)
 A♭m
-iv → ♭VI7
 A close neighbor: two notes shared
 keeps C♭–E♭ · A♭ → A (+1)
 F♯7
-V7 of ♭VI → ♭VI7
 Its own pull chord
 keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D♯ (−1)
 1 more in Intermediate
@@ -3283,16 +2935,13 @@ E♭
 G♭
 Very tense: a passing chord between two others, not one to rest on.
 Outside E♭ major
-(♯iv°7)
 It uses notes from outside the key.
 Where it goes
 The chords A°7 likes to move to, the most natural first.
 B♭
-vii°7 of V → V
 Every note moves a step: it leads into the next chord
 A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
 Gm
-vii°7 of iii → iii
 Every note moves a step: it leads into the next chord
 A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
@@ -3319,35 +2968,28 @@ B♭
 C
 A sweet major chord: swing endings and old pop.
 Home chord
-(I6)
 Where the music rests.
 Where it goes
 The chords E♭6 likes to move to, the most natural first.
 A♭
-I6 → IV
 Leaving home
 keeps E♭–C · G → A♭ (+1), B♭ → A♭ (−2)
 B♭
-I6 → V
 Straight to the tension chord
 keeps B♭ · E♭ → D (−1), G → F (−2), C → B♭ (−2)
 Cm
-I6 → vi
 Its relative: most notes shared, other mood
 keeps E♭–G–C · B♭ → C (+2)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into E♭6.
 B♭7
-V7 → I6
 Home: the strongest ending
 keeps B♭ · D → C (−2), F → E♭ (−2), A♭ → G (−1)
 B♭
-V → I6
 Home: the strongest ending
 keeps B♭ · D → E♭ (+1), F → E♭ (−2)
 A♭
-IV → I6
 The “amen” ending: a soft way home
 keeps C–E♭ · A♭ → G (−1)
 4 more in Intermediate
@@ -3375,36 +3017,29 @@ E♭
 F
 A sweet major chord: swing endings and old pop.
 In E♭ major: the 4 chord
-(IV6)
 Moves away from home.
 Where it goes
 The chords A♭6 likes to move to, the most natural first.
 B♭
-IV6 → V
 The run-up to the tension chord
 keeps F · A♭ → B♭ (+2), C → B♭ (−2), E♭ → D (−1)
 E♭
-IV6 → I
 The “amen” ending: a soft way home
 home
 keeps E♭ · A♭ → G (−1), C → B♭ (−2), F → E♭ (−2)
 Fm
-IV6 → ii
 Same job, one more chord before the tension chord
 keeps A♭–C–F · E♭ → F (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into A♭6.
 E♭
-I → IV6
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
 E♭7
-V7 of IV → IV6
 Its own pull chord
 keeps E♭ · G → F (−2), B♭ → A♭ (−2), D♭ → C (−1)
 Cm
-vi → IV6
 A close neighbor: two notes shared
 keeps C–E♭ · G → A♭ (+1)
 3 more in Intermediate
@@ -3432,35 +3067,28 @@ B♭
 F
 A major chord with one added note, the 9th: shimmering pop guitar.
 Home chord
-(Iadd9)
 Where the music rests.
 Where it goes
 The chords E♭add9 likes to move to, the most natural first.
 A♭
-Iadd9 → IV
 Leaving home
 keeps E♭ · G → A♭ (+1), B♭ → C (+2), F → E♭ (−2)
 B♭
-Iadd9 → V
 Straight to the tension chord
 keeps B♭–F · E♭ → D (−1), G → F (−2)
 Cm
-Iadd9 → vi
 Other mood: two notes shared
 keeps E♭–G · B♭ → C (+2), F → E♭ (−2)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into E♭add9.
 B♭7
-V7 → Iadd9
 Home: the strongest ending
 keeps B♭–F · D → E♭ (+1), A♭ → G (−1)
 B♭
-V → Iadd9
 Home: the strongest ending
 keeps B♭–F · D → E♭ (+1)
 A♭
-IV → Iadd9
 The “amen” ending: a soft way home
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 4 more in Intermediate
@@ -3475,15 +3103,12 @@ E♭
 F
 No 3rd: neither major nor minor. Its 4th usually falls a half step, and the chord becomes major.
 In E♭ major: the 5 chord
-(Vsus4)
 Where it goes
 The chords B♭sus4 likes to move to, the most natural first.
 B♭
-Vsus4 → V
 A held note settles
 keeps B♭–F · E♭ → D (−1)
 E♭
-Vsus4 → I
 Home, from the sus chord
 home
 keeps B♭–E♭ · F → G (+2)
@@ -3504,15 +3129,12 @@ F
 ·
 A♭
 In E♭ major: the 5 chord
-(V7sus4)
 Where it goes
 The chords B♭7sus4 likes to move to, the most natural first.
 B♭7
-V7sus4 → V7
 A held note settles
 keeps B♭–F–A♭ · E♭ → D (−1)
 E♭
-V7sus4 → I
 Home, from the sus chord
 home
 keeps B♭–E♭ · F → E♭ (−2), A♭ → G (−1)
@@ -3527,12 +3149,10 @@ D
 F♯
 Unsettled: one note is pushed up, a step toward the next chord.
 Outside E♭ major
-(V+)
 It uses notes from outside the key.
 Where it goes
 The chords B♭+ likes to move to, the most natural first.
 E♭
-V+ → I
 Pulls home, with one note pushed up
 home
 keeps B♭ · D → E♭ (+1), F♯ → G (+1)
@@ -3558,35 +3178,28 @@ A
 C♯
 The darker twin: the chord a minor key is built on.
 Home chord
-(i)
 Where the music rests.
 Where it goes
 The chords F♯m likes to move to, the most natural first.
 Bm
-i → iv
 Leaving home
 keeps F♯ · A → B (+2), C♯ → D (+1)
 C♯
-i → V
 Straight to the tension chord
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
 D
-i → VI
 Swap one note: a close neighbor
 keeps F♯–A · C♯ → D (+1)
 4 more in Intermediate
 What leads here
 Chords that lead nicely into F♯m.
 C♯7
-V7 → i
 Home: the strongest ending
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 C♯
-V → i
 Home: the strongest ending
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
 Bm
-iv → i
 The “amen” ending: a soft way home
 keeps F♯ · B → A (−2), D → C♯ (−1)
 4 more in Intermediate
@@ -3615,30 +3228,24 @@ B
 D
 Tense and unstable: it does not rest, it leads on to another chord.
 In F♯ minor: the 2 chord
-(ii°)
 Moves away from home.
 Where it goes
 The chords G♯° likes to move to, the most natural first.
 C♯
-ii° → V
 The run-up to the tension chord
 keeps G♯ · B → C♯ (+2), D → E♯ (+3)
 A
-ii° → III
 Steps up into the next chord
 G♯ → A (+1), B → C♯ (+2), D → E (+2)
 What leads here
 Chords that lead nicely into G♯°.
 Bm
-iv → ii°
 Same job, one more chord before the tension chord
 keeps B–D · F♯ → G♯ (+2)
 D
-VI → ii°
 Down through the key, to a tense chord
 keeps D · F♯ → G♯ (+2), A → B (+2)
 F♯m
-i → ii°
 Leaving home
 F♯ → G♯ (+2), A → B (+2), C♯ → D (+1)
 Smoothest moves
@@ -3657,34 +3264,27 @@ C♯
 E
 Bright and stable: the chord a major key is built on.
 In F♯ minor: the ♭3 chord
-(III)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords A likes to move to, the most natural first.
 D
-III → VI
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → F♯ (+2)
 Bm
-III → iv
 Up a whole step
 A → B (+2), C♯ → D (+1), E → F♯ (+2)
 E
-III → VII
 Rises a 5th: a soft, light move
 keeps E · A → G♯ (−1), C♯ → B (−2)
 What leads here
 Chords that lead nicely into A.
 E
-VII → III
 Falls a 5th: a strong, natural move
 keeps E · G♯ → A (+1), B → C♯ (+2)
 F♯m
-i → III
 Its relative: most notes shared, other mood
 keeps A–C♯ · F♯ → E (−2)
 D
-VI → III
 The “amen” move: a soft landing
 keeps A · D → C♯ (−1), F♯ → E (−2)
 1 more in Intermediate
@@ -3713,36 +3313,29 @@ D
 F♯
 The darker twin: the chord a minor key is built on.
 In F♯ minor: the 4 chord
-(iv)
 Moves away from home.
 Where it goes
 The chords Bm likes to move to, the most natural first.
 C♯
-iv → V
 The run-up to the tension chord
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
 F♯m
-iv → i
 The “amen” ending: a soft way home
 home
 keeps F♯ · B → A (−2), D → C♯ (−1)
 E
-iv → VII
 Falls a 5th: a strong, natural move
 keeps B · D → E (+2), F♯ → G♯ (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into Bm.
 F♯m
-i → iv
 Leaving home
 keeps F♯ · A → B (+2), C♯ → D (+1)
 F♯7
-V7 of iv → iv
 Its own pull chord
 keeps F♯ · A♯ → B (+1), C♯ → D (+1), E → D (−2)
 D
-VI → iv
 A close neighbor: two notes shared
 keeps D–F♯ · A → B (+2)
 1 more in Intermediate
@@ -3771,27 +3364,22 @@ E
 G♯
 The darker twin: the chord a minor key is built on.
 In F♯ minor: the 5 chord
-(v)
 Leans toward home, without the strong pull of V.
 Where it goes
 The chords C♯m likes to move to, the most natural first.
 F♯m
-v → i
 Back home, gently
 home
 keeps C♯ · E → F♯ (+2), G♯ → A (+1)
 What leads here
 Chords that lead nicely into C♯m.
 Bm
-iv → v
 Up a whole step
 B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
 F♯m
-i → v
 Leaving home
 keeps C♯ · F♯ → E (−2), A → G♯ (−1)
 G♯7
-V7 of v → v
 Its own pull chord
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 1 more in Intermediate
@@ -3820,31 +3408,25 @@ E♯
 G♯
 Bright and stable: the chord a major key is built on.
 In F♯ minor: the 5 chord
-(V)
 The tension chord: it pulls you home.
 Where it goes
 The chords C♯ likes to move to, the most natural first.
 F♯m
-V → i
 Home: the strongest ending
 home
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
 D
-V → VI
 Surprise: you expect home and get D instead
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
 What leads here
 Chords that lead nicely into C♯.
 Bm
-iv → V
 The run-up to the tension chord
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
 D
-VI → V
 Down a half step
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 G♯°
-ii° → V
 The run-up to the tension chord
 keeps G♯ · B → C♯ (+2), D → E♯ (+3)
 3 more in Intermediate
@@ -3873,35 +3455,28 @@ F♯
 A
 Bright and stable: the chord a major key is built on.
 In F♯ minor: the ♭6 chord
-(VI)
 Moves away from home.
 Where it goes
 The chords D likes to move to, the most natural first.
 E
-VI → VII
 Up a whole step, rock style
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 C♯
-VI → V
 Down a half step
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 Bm
-VI → iv
 A close neighbor: two notes shared
 keeps D–F♯ · A → B (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into D.
 F♯m
-i → VI
 Swap one note: a close neighbor
 keeps F♯–A · C♯ → D (+1)
 C♯7
-V7 → VI
 Surprise: you expect home and get D instead
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 E
-VII → VI
 Down a whole step
 E → D (−2), G♯ → F♯ (−2), B → A (−2)
 2 more in Intermediate
@@ -3930,35 +3505,28 @@ G♯
 B
 Bright and stable: the chord a major key is built on.
 In F♯ minor: the chord on the ♭7
-(VII)
 Leans toward home, without the strong pull of V.
 Where it goes
 The chords E likes to move to, the most natural first.
 A
-VII → III
 Falls a 5th: a strong, natural move
 keeps E · G♯ → A (+1), B → C♯ (+2)
 F♯m
-VII → i
 The rock way home: from a step below
 home
 E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
 D
-VII → VI
 Down a whole step
 E → D (−2), G♯ → F♯ (−2), B → A (−2)
 What leads here
 Chords that lead nicely into E.
 F♯m
-i → VII
 Down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 D
-VI → VII
 Up a whole step, rock style
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 Bm
-iv → VII
 Falls a 5th: a strong, natural move
 keeps B · D → E (+2), F♯ → G♯ (+2)
 2 more in Intermediate
@@ -3989,34 +3557,27 @@ C♯
 E
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 Home chord
-(i7)
 Where the music rests.
 Where it goes
 The chords F♯m7 likes to move to, the most natural first.
 Bm
-i7 → iv
 Falls a 5th: a strong, natural move
 keeps F♯ · A → B (+2), C♯ → D (+1), E → D (−2)
 C♯
-i7 → V
 Up a 5th, to the tension chord
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1), E → E♯ (+1)
 C♯m
-i7 → v
 Up a 5th, to the tension chord
 keeps C♯–E · F♯ → E (−2), A → G♯ (−1)
 What leads here
 Chords that lead nicely into F♯m7.
 C♯7
-V7 → i7
 Home: the strongest ending
 keeps C♯ · E♯ → E (−1), G♯ → F♯ (−2), B → A (−2)
 C♯
-V → i7
 Home: the strongest ending
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
 Bm
-iv → i7
 The “amen” ending: a soft way home
 keeps F♯ · B → A (−2), D → C♯ (−1)
 4 more in Intermediate
@@ -4044,34 +3605,27 @@ D
 F♯
 Dark and tense: in a minor key it starts the run-up to home.
 In F♯ minor: the 2 chord
-(iiø7)
 Moves away from home.
 Where it goes
 The chords G♯ø7 likes to move to, the most natural first.
 C♯
-iiø7 → V
 The run-up to the tension chord
 keeps G♯ · B → C♯ (+2), D → C♯ (−1), F♯ → E♯ (−1)
 C♯7
-iiø7 → V7
 The run-up to the tension chord
 keeps G♯–B · D → C♯ (−1), F♯ → E♯ (−1)
 A
-iiø7 → III
 Steps up into the next chord
 G♯ → A (+1), B → A (−2), D → C♯ (−1), F♯ → E (−2)
 What leads here
 Chords that lead nicely into G♯ø7.
 Bm
-iv → iiø7
 Same job, one more chord before the tension chord
 keeps B–D–F♯
 D
-VI → iiø7
 Down through the key, to a tense chord
 keeps D–F♯ · A → G♯ (−1)
 F♯m
-i → iiø7
 Leaving home
 keeps F♯ · A → G♯ (−1), C♯ → D (+1)
 Smoothest moves
@@ -4098,35 +3652,28 @@ E
 G♯
 Soft and open: a gentle, jazzy major chord.
 In F♯ minor: the ♭3 chord
-(IIImaj7)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Amaj7 likes to move to, the most natural first.
 D
-IIImaj7 → VI
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → F♯ (+2), G♯ → A (+1)
 E
-IIImaj7 → VII
 Rises a 5th: a soft, light move
 keeps E–G♯ · A → G♯ (−1), C♯ → B (−2)
 Dmaj7
-IIImaj7 → VImaj7
 Falls a 5th: a strong, natural move
 keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into Amaj7.
 E
-VII → IIImaj7
 Falls a 5th: a strong, natural move
 keeps E–G♯ · B → A (−2)
 F♯m
-i → IIImaj7
 Other mood: two notes shared
 keeps A–C♯ · F♯ → E (−2)
 D
-VI → IIImaj7
 The “amen” move: a soft landing
 keeps A · D → C♯ (−1), F♯ → E (−2)
 1 more in Intermediate
@@ -4151,31 +3698,25 @@ F♯
 A
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In F♯ minor: the 4 chord
-(iv7)
 Moves away from home.
 Where it goes
 The chords Bm7 likes to move to, the most natural first.
 F♯m
-iv7 → i
 The “amen” ending: a soft way home
 home
 keeps F♯–A · B → A (−2), D → C♯ (−1)
 E7
-iv7 → VII7
 Falls a 5th: a strong, natural move
 keeps B–D · F♯ → E (−2), A → G♯ (−1)
 What leads here
 Chords that lead nicely into Bm7.
 F♯m
-i → iv7
 Leaving home
 keeps F♯–A · C♯ → D (+1)
 F♯7
-V7 of iv → iv7
 Its own pull chord
 keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D (−2)
 D
-VI → iv7
 A close neighbor: three notes shared
 keeps D–F♯–A
 1 more in Intermediate
@@ -4203,31 +3744,25 @@ G♯
 B
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 In F♯ minor: the 5 chord
-(V7)
 The tension chord: it pulls you home.
 Where it goes
 The chords C♯7 likes to move to, the most natural first.
 F♯m
-V7 → i
 Home: the strongest ending
 home
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 D
-V7 → VI
 Surprise: you expect home and get D instead
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 What leads here
 Chords that lead nicely into C♯7.
 Bm
-iv → V7
 The run-up to the tension chord
 keeps B · D → C♯ (−1), F♯ → E♯ (−1)
 D
-VI → V7
 Down a half step
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 G♯°
-ii° → V7
 The run-up to the tension chord
 keeps G♯–B · D → C♯ (−1)
 3 more in Intermediate
@@ -4255,35 +3790,28 @@ A
 C♯
 Soft and open: a gentle, jazzy major chord.
 In F♯ minor: the ♭6 chord
-(VImaj7)
 Moves away from home.
 Where it goes
 The chords Dmaj7 likes to move to, the most natural first.
 E
-VImaj7 → VII
 Up a whole step, rock style
 D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 C♯
-VImaj7 → V
 Down a half step
 keeps C♯ · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 Bm
-VImaj7 → iv
 A close neighbor: two notes shared
 keeps D–F♯ · A → B (+2), C♯ → D (+1)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into Dmaj7.
 F♯m
-i → VImaj7
 A close neighbor: three notes shared
 keeps F♯–A–C♯
 C♯7
-V7 → VImaj7
 Surprise: you expect home and get Dmaj7 instead
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
 E
-VII → VImaj7
 Down a whole step
 E → D (−2), G♯ → A (+1), B → A (−2)
 2 more in Intermediate
@@ -4308,31 +3836,25 @@ B
 D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 In F♯ minor: the chord on the ♭7
-(VII7)
 The tension chord of A, the relative major: it pulls there, not home.
 Where it goes
 The chords E7 likes to move to, the most natural first.
 A
-VII7 → III
 E7 is A’s own pull chord
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 F♯m
-VII7 → i
 Surprise: it steps up instead
 home
 E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
 Chords that lead nicely into E7.
 F♯m
-i → VII7
 Down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → D (+1)
 D
-VI → VII7
 Up a whole step, rock style
 keeps D · F♯ → E (−2), A → G♯ (−1)
 Bm
-iv → VII7
 Falls a 5th: a strong, natural move
 keeps B–D · F♯ → E (−2)
 2 more in Intermediate
@@ -4358,12 +3880,10 @@ G♯
 B
 Tense and unstable: it does not rest, it leads on to another chord.
 In F♯ minor: the chord on the raised 7th
-(vii°)
 The tension chord: it pulls you home.
 Where it goes
 The chords E♯° likes to move to, the most natural first.
 F♯m
-vii° → i
 Steps up into home
 home
 E♯ → F♯ (+1), G♯ → A (+1), B → C♯ (+2)
@@ -4383,30 +3903,24 @@ A♯
 C♯
 Bright and stable: the chord a major key is built on.
 Outside F♯ minor
-(I)
 Home, turned major: it borrows a note from outside the key.
 Where it goes
 The chords F♯ likes to move to, the most natural first.
 C♯
-I → V
 Up a 5th, to the tension chord
 keeps C♯ · F♯ → E♯ (−1), A♯ → G♯ (−2)
 Bm
-I → iv
 Falls a 5th: a strong, natural move
 keeps F♯ · A♯ → B (+1), C♯ → D (+1)
 What leads here
 Chords that lead nicely into F♯.
 C♯7
-V7 → I
 A strong pull: the tension resolves
 keeps C♯ · E♯ → F♯ (+1), G♯ → F♯ (−2), B → A♯ (−1)
 C♯
-V → I
 A strong pull: the tension resolves
 keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
 G7
-♭II7 → I
 A jazz pull from a half step above
 G → F♯ (−1), B → A♯ (−1), D → C♯ (−1), F → F♯ (+1)
 Smoothest moves
@@ -4434,26 +3948,21 @@ D♯
 F♯
 Bright and stable: the chord a major key is built on.
 Outside F♯ minor
-(IV)
 Borrowed from F♯ major: it borrows a note from outside the key.
 Where it goes
 The chords B likes to move to, the most natural first.
 E
-IV → VII
 Falls a 5th: a strong, natural move
 keeps B · D♯ → E (+1), F♯ → G♯ (+2)
 C♯m
-IV → v
 Up a whole step
 B → C♯ (+2), D♯ → E (+1), F♯ → G♯ (+2)
 C♯
-IV → V
 Up a whole step
 B → C♯ (+2), D♯ → E♯ (+2), F♯ → G♯ (+2)
 What leads here
 Chords that lead nicely into B.
 F♯7
-V7 of IV → IV
 Its own pull chord
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 C7
@@ -4484,22 +3993,18 @@ B
 D
 Bright and stable: the chord a major key is built on.
 Outside F♯ minor
-(♭II)
 A half step above home: it borrows a note from outside the key.
 Where it goes
 The chords G likes to move to, the most natural first.
 D
-♭II → VI
 Rises a 5th: a soft, light move
 keeps D · G → F♯ (−1), B → A (−2)
 A
-♭II → III
 Up a whole step
 G → A (+2), B → C♯ (+2), D → E (+2)
 What leads here
 Chords that lead nicely into G.
 D7
-V7 of ♭II → ♭II
 Its own pull chord
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 G♯7
@@ -4530,26 +4035,21 @@ B♯
 D♯
 Bright and stable: the chord a major key is built on.
 Outside F♯ minor
-(II)
 The pull chord of C♯: it borrows two notes from outside the key.
 Where it goes
 The chords G♯ likes to move to, the most natural first.
 C♯
-II → V
 Falls a 5th: a strong, natural move
 keeps G♯ · B♯ → C♯ (+1), D♯ → E♯ (+2)
 C♯m
-II → v
 Falls a 5th: a strong, natural move
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1)
 A
-II → III
 Up a half step
 G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1)
 What leads here
 Chords that lead nicely into G♯.
 E♭7
-V7 of II → II
 Its own pull chord
 keeps D♯ · G → G♯ (+1), B♭ → G♯ (−2), D♭ → B♯ (−1)
 A7
@@ -4582,26 +4082,21 @@ D♯
 F♯
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside F♯ minor
-(II7)
 The pull chord of C♯: it borrows two notes from outside the key.
 Where it goes
 The chords G♯7 likes to move to, the most natural first.
 C♯m
-II7 → v
 G♯7 is C♯m’s own pull chord
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 C♯
-II7 → V
 G♯7 is C♯’s own pull chord
 keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 A
-II7 → III
 Surprise: it steps up instead
 G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 What leads here
 Chords that lead nicely into G♯7.
 E♭7
-V7 of II → II7
 Its own pull chord
 keeps D♯ · G → F♯ (−1), B♭ → G♯ (−2), D♭ → B♯ (−1)
 A7
@@ -4631,30 +4126,24 @@ A
 C
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside F♯ minor
-(VI7)
 It uses notes from outside the key.
 Where it goes
 The chords D7 likes to move to, the most natural first.
 C♯
-VI7 → V
 A jazz pull from a half step above
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
 C♯m
-VI7 → v
 A jazz pull from a half step above
 D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
 What leads here
 Chords that lead nicely into D7.
 F♯m
-i → VI7
 A close neighbor: two notes shared
 keeps F♯–A · C♯ → D (+1)
 E
-VII → VI7
 Down a whole step
 E → D (−2), G♯ → A (+1), B → C (+1)
 A
-III → VI7
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → D (−2)
 1 more in Intermediate
@@ -4682,19 +4171,16 @@ D
 F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside F♯ minor
-(♭II7)
 It uses notes from outside the key.
 Where it goes
 The chords G7 likes to move to, the most natural first.
 F♯m
-♭II7 → i
 A jazz pull from a half step above
 home
 G → F♯ (−1), B → A (−2), D → C♯ (−1), F → F♯ (+1)
 What leads here
 Chords that lead nicely into G7.
 D7
-V7 of ♭II → ♭II7
 Its own pull chord
 keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 G♯7
@@ -4724,35 +4210,28 @@ C♯
 D♯
 A minor chord with an added 6th: bittersweet, a jazz sound.
 Outside F♯ minor
-(i6)
 It uses notes from outside the key.
 Where it goes
 The chords F♯m6 likes to move to, the most natural first.
 Bm
-i6 → iv
 Leaving home
 keeps F♯ · A → B (+2), C♯ → D (+1), D♯ → D (−1)
 C♯
-i6 → V
 Straight to the tension chord
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1), D♯ → C♯ (−2)
 D
-i6 → VI
 A close neighbor: two notes shared
 keeps F♯–A · C♯ → D (+1), D♯ → D (−1)
 4 more in Intermediate
 What leads here
 Chords that lead nicely into F♯m6.
 C♯7
-V7 → i6
 Home: the strongest ending
 keeps C♯ · E♯ → D♯ (−2), G♯ → F♯ (−2), B → A (−2)
 C♯
-V → i6
 Home: the strongest ending
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
 Bm
-iv → i6
 The “amen” ending: a soft way home
 keeps F♯ · B → A (−2), D → C♯ (−1)
 4 more in Intermediate
@@ -4779,20 +4258,16 @@ C♯
 ·
 E♯
 Home chord
-(i(maj7))
 Where the music rests.
 Where it goes
 The chords F♯mMaj7 likes to move to, the most natural first.
 Bm
-i(maj7) → iv
 Falls a 5th: a strong, natural move
 keeps F♯ · A → B (+2), C♯ → D (+1), E♯ → F♯ (+1)
 C♯
-i(maj7) → V
 Up a 5th, to the tension chord
 keeps C♯–E♯ · F♯ → E♯ (−1), A → G♯ (−1)
 C♯m
-i(maj7) → v
 Up a 5th, to the tension chord
 keeps C♯ · F♯ → E (−2), A → G♯ (−1), E♯ → E (−1)
 Smoothest moves
@@ -4814,22 +4289,18 @@ G
 B
 The darker twin: the chord a minor key is built on.
 Outside F♯ minor
-(vii)
 It uses notes from outside the key.
 Where it goes
 The chords Em likes to move to, the most natural first.
 A
-vii → III
 Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C♯ (+2)
 Bm
-vii → iv
 Rises a 5th: a soft, light move
 keeps B · E → D (−2), G → F♯ (−1)
 What leads here
 Chords that lead nicely into Em.
 B7
-V7 of vii → vii
 Its own pull chord
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 F7
@@ -4860,35 +4331,28 @@ C
 E
 The darker twin: the chord a minor key is built on.
 Home chord
-(i)
 Where the music rests.
 Where it goes
 The chords Am likes to move to, the most natural first.
 Dm
-i → iv
 Leaving home
 keeps A · C → D (+2), E → F (+1)
 E
-i → V
 Straight to the tension chord
 keeps E · A → G♯ (−1), C → B (−1)
 F
-i → VI
 Swap one note: a close neighbor
 keeps A–C · E → F (+1)
 4 more in Intermediate
 What leads here
 Chords that lead nicely into Am.
 E7
-V7 → i
 Home: the strongest ending
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 E
-V → i
 Home: the strongest ending
 keeps E · G♯ → A (+1), B → C (+1)
 Dm
-iv → i
 The “amen” ending: a soft way home
 keeps A · D → C (−2), F → E (−1)
 4 more in Intermediate
@@ -4917,30 +4381,24 @@ D
 F
 Tense and unstable: it does not rest, it leads on to another chord.
 In A minor: the 2 chord
-(ii°)
 Moves away from home.
 Where it goes
 The chords B° likes to move to, the most natural first.
 E
-ii° → V
 The run-up to the tension chord
 keeps B · D → E (+2), F → G♯ (+3)
 C
-ii° → III
 Steps up into the next chord
 B → C (+1), D → E (+2), F → G (+2)
 What leads here
 Chords that lead nicely into B°.
 Dm
-iv → ii°
 Same job, one more chord before the tension chord
 keeps D–F · A → B (+2)
 F
-VI → ii°
 Down through the key, to a tense chord
 keeps F · A → B (+2), C → D (+2)
 Am
-i → ii°
 Leaving home
 A → B (+2), C → D (+2), E → F (+1)
 Smoothest moves
@@ -4959,34 +4417,27 @@ E
 G
 Bright and stable: the chord a major key is built on.
 In A minor: the ♭3 chord
-(III)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords C likes to move to, the most natural first.
 F
-III → VI
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → A (+2)
 Dm
-III → iv
 Up a whole step
 C → D (+2), E → F (+1), G → A (+2)
 G
-III → VII
 Rises a 5th: a soft, light move
 keeps G · C → B (−1), E → D (−2)
 What leads here
 Chords that lead nicely into C.
 G
-VII → III
 Falls a 5th: a strong, natural move
 keeps G · B → C (+1), D → E (+2)
 Am
-i → III
 Its relative: most notes shared, other mood
 keeps C–E · A → G (−2)
 F
-VI → III
 The “amen” move: a soft landing
 keeps C · F → E (−1), A → G (−2)
 1 more in Intermediate
@@ -5015,36 +4466,29 @@ F
 A
 The darker twin: the chord a minor key is built on.
 In A minor: the 4 chord
-(iv)
 Moves away from home.
 Where it goes
 The chords Dm likes to move to, the most natural first.
 E
-iv → V
 The run-up to the tension chord
 D → B (−3), F → E (−1), A → G♯ (−1)
 Am
-iv → i
 The “amen” ending: a soft way home
 home
 keeps A · D → C (−2), F → E (−1)
 G
-iv → VII
 Falls a 5th: a strong, natural move
 keeps D · F → G (+2), A → B (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into Dm.
 Am
-i → iv
 Leaving home
 keeps A · C → D (+2), E → F (+1)
 A7
-V7 of iv → iv
 Its own pull chord
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 F
-VI → iv
 A close neighbor: two notes shared
 keeps F–A · C → D (+2)
 1 more in Intermediate
@@ -5073,27 +4517,22 @@ G
 B
 The darker twin: the chord a minor key is built on.
 In A minor: the 5 chord
-(v)
 Leans toward home, without the strong pull of V.
 Where it goes
 The chords Em likes to move to, the most natural first.
 Am
-v → i
 Back home, gently
 home
 keeps E · G → A (+2), B → C (+1)
 What leads here
 Chords that lead nicely into Em.
 Dm
-iv → v
 Up a whole step
 D → E (+2), F → G (+2), A → B (+2)
 Am
-i → v
 Leaving home
 keeps E · A → G (−2), C → B (−1)
 B7
-V7 of v → v
 Its own pull chord
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 1 more in Intermediate
@@ -5122,31 +4561,25 @@ G♯
 B
 Bright and stable: the chord a major key is built on.
 In A minor: the 5 chord
-(V)
 The tension chord: it pulls you home.
 Where it goes
 The chords E likes to move to, the most natural first.
 Am
-V → i
 Home: the strongest ending
 home
 keeps E · G♯ → A (+1), B → C (+1)
 F
-V → VI
 Surprise: you expect home and get F instead
 E → F (+1), G♯ → A (+1), B → C (+1)
 What leads here
 Chords that lead nicely into E.
 Dm
-iv → V
 The run-up to the tension chord
 D → B (−3), F → E (−1), A → G♯ (−1)
 F
-VI → V
 Down a half step
 F → E (−1), A → G♯ (−1), C → B (−1)
 B°
-ii° → V
 The run-up to the tension chord
 keeps B · D → E (+2), F → G♯ (+3)
 3 more in Intermediate
@@ -5175,35 +4608,28 @@ A
 C
 Bright and stable: the chord a major key is built on.
 In A minor: the ♭6 chord
-(VI)
 Moves away from home.
 Where it goes
 The chords F likes to move to, the most natural first.
 G
-VI → VII
 Up a whole step, rock style
 F → G (+2), A → B (+2), C → D (+2)
 E
-VI → V
 Down a half step
 F → E (−1), A → G♯ (−1), C → B (−1)
 Dm
-VI → iv
 A close neighbor: two notes shared
 keeps F–A · C → D (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into F.
 Am
-i → VI
 Swap one note: a close neighbor
 keeps A–C · E → F (+1)
 E7
-V7 → VI
 Surprise: you expect home and get F instead
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 G
-VII → VI
 Down a whole step
 G → F (−2), B → A (−2), D → C (−2)
 2 more in Intermediate
@@ -5232,35 +4658,28 @@ B
 D
 Bright and stable: the chord a major key is built on.
 In A minor: the chord on the ♭7
-(VII)
 Leans toward home, without the strong pull of V.
 Where it goes
 The chords G likes to move to, the most natural first.
 C
-VII → III
 Falls a 5th: a strong, natural move
 keeps G · B → C (+1), D → E (+2)
 Am
-VII → i
 The rock way home: from a step below
 home
 G → A (+2), B → C (+1), D → E (+2)
 F
-VII → VI
 Down a whole step
 G → F (−2), B → A (−2), D → C (−2)
 What leads here
 Chords that lead nicely into G.
 Am
-i → VII
 Down a whole step
 A → G (−2), C → B (−1), E → D (−2)
 F
-VI → VII
 Up a whole step, rock style
 F → G (+2), A → B (+2), C → D (+2)
 Dm
-iv → VII
 Falls a 5th: a strong, natural move
 keeps D · F → G (+2), A → B (+2)
 2 more in Intermediate
@@ -5291,34 +4710,27 @@ E
 G
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 Home chord
-(i7)
 Where the music rests.
 Where it goes
 The chords Am7 likes to move to, the most natural first.
 Dm
-i7 → iv
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G → F (−2)
 E
-i7 → V
 Up a 5th, to the tension chord
 keeps E · A → G♯ (−1), C → B (−1), G → G♯ (+1)
 Em
-i7 → v
 Up a 5th, to the tension chord
 keeps E–G · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Am7.
 E7
-V7 → i7
 Home: the strongest ending
 keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
 E
-V → i7
 Home: the strongest ending
 keeps E · G♯ → A (+1), B → C (+1)
 Dm
-iv → i7
 The “amen” ending: a soft way home
 keeps A · D → C (−2), F → E (−1)
 4 more in Intermediate
@@ -5346,34 +4758,27 @@ F
 A
 Dark and tense: in a minor key it starts the run-up to home.
 In A minor: the 2 chord
-(iiø7)
 Moves away from home.
 Where it goes
 The chords Bø7 likes to move to, the most natural first.
 E
-iiø7 → V
 The run-up to the tension chord
 keeps B · D → E (+2), F → E (−1), A → G♯ (−1)
 E7
-iiø7 → V7
 The run-up to the tension chord
 keeps B–D · F → E (−1), A → G♯ (−1)
 C
-iiø7 → III
 Steps up into the next chord
 B → C (+1), D → C (−2), F → E (−1), A → G (−2)
 What leads here
 Chords that lead nicely into Bø7.
 Dm
-iv → iiø7
 Same job, one more chord before the tension chord
 keeps D–F–A
 F
-VI → iiø7
 Down through the key, to a tense chord
 keeps F–A · C → B (−1)
 Am
-i → iiø7
 Leaving home
 keeps A · C → B (−1), E → F (+1)
 Smoothest moves
@@ -5400,35 +4805,28 @@ G
 B
 Soft and open: a gentle, jazzy major chord.
 In A minor: the ♭3 chord
-(IIImaj7)
 Restful: home, or a stand-in for it.
 Where it goes
 The chords Cmaj7 likes to move to, the most natural first.
 F
-IIImaj7 → VI
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → A (+2), B → C (+1)
 G
-IIImaj7 → VII
 Rises a 5th: a soft, light move
 keeps G–B · C → B (−1), E → D (−2)
 Fmaj7
-IIImaj7 → VImaj7
 Falls a 5th: a strong, natural move
 keeps C–E · G → F (−2), B → A (−2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into Cmaj7.
 G
-VII → IIImaj7
 Falls a 5th: a strong, natural move
 keeps G–B · D → C (−2)
 Am
-i → IIImaj7
 Other mood: two notes shared
 keeps C–E · A → G (−2)
 F
-VI → IIImaj7
 The “amen” move: a soft landing
 keeps C · F → E (−1), A → G (−2)
 1 more in Intermediate
@@ -5453,31 +4851,25 @@ A
 C
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In A minor: the 4 chord
-(iv7)
 Moves away from home.
 Where it goes
 The chords Dm7 likes to move to, the most natural first.
 Am
-iv7 → i
 The “amen” ending: a soft way home
 home
 keeps A–C · D → C (−2), F → E (−1)
 G7
-iv7 → VII7
 Falls a 5th: a strong, natural move
 keeps D–F · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Dm7.
 Am
-i → iv7
 Leaving home
 keeps A–C · E → F (+1)
 A7
-V7 of iv → iv7
 Its own pull chord
 keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
 F
-VI → iv7
 A close neighbor: three notes shared
 keeps F–A–C
 1 more in Intermediate
@@ -5505,31 +4897,25 @@ B
 D
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 In A minor: the 5 chord
-(V7)
 The tension chord: it pulls you home.
 Where it goes
 The chords E7 likes to move to, the most natural first.
 Am
-V7 → i
 Home: the strongest ending
 home
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 F
-V7 → VI
 Surprise: you expect home and get F instead
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 What leads here
 Chords that lead nicely into E7.
 Dm
-iv → V7
 The run-up to the tension chord
 keeps D · F → E (−1), A → G♯ (−1)
 F
-VI → V7
 Down a half step
 F → E (−1), A → G♯ (−1), C → B (−1)
 B°
-ii° → V7
 The run-up to the tension chord
 keeps B–D · F → E (−1)
 3 more in Intermediate
@@ -5557,35 +4943,28 @@ C
 E
 Soft and open: a gentle, jazzy major chord.
 In A minor: the ♭6 chord
-(VImaj7)
 Moves away from home.
 Where it goes
 The chords Fmaj7 likes to move to, the most natural first.
 G
-VImaj7 → VII
 Up a whole step, rock style
 F → G (+2), A → G (−2), C → B (−1), E → D (−2)
 E
-VImaj7 → V
 Down a half step
 keeps E · F → E (−1), A → G♯ (−1), C → B (−1)
 Dm
-VImaj7 → iv
 A close neighbor: two notes shared
 keeps F–A · C → D (+2), E → F (+1)
 3 more in Intermediate
 What leads here
 Chords that lead nicely into Fmaj7.
 Am
-i → VImaj7
 A close neighbor: three notes shared
 keeps A–C–E
 E7
-V7 → VImaj7
 Surprise: you expect home and get Fmaj7 instead
 keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
 G
-VII → VImaj7
 Down a whole step
 G → F (−2), B → C (+1), D → C (−2)
 2 more in Intermediate
@@ -5610,31 +4989,25 @@ D
 F
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 In A minor: the chord on the ♭7
-(VII7)
 The tension chord of C, the relative major: it pulls there, not home.
 Where it goes
 The chords G7 likes to move to, the most natural first.
 C
-VII7 → III
 G7 is C’s own pull chord
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 Am
-VII7 → i
 Surprise: it steps up instead
 home
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into G7.
 Am
-i → VII7
 Down a whole step
 A → G (−2), C → B (−1), E → F (+1)
 F
-VI → VII7
 Up a whole step, rock style
 keeps F · A → G (−2), C → B (−1)
 Dm
-iv → VII7
 Falls a 5th: a strong, natural move
 keeps D–F · A → G (−2)
 2 more in Intermediate
@@ -5660,12 +5033,10 @@ B
 D
 Tense and unstable: it does not rest, it leads on to another chord.
 In A minor: the chord on the raised 7th
-(vii°)
 The tension chord: it pulls you home.
 Where it goes
 The chords G♯° likes to move to, the most natural first.
 Am
-vii° → i
 Steps up into home
 home
 G♯ → A (+1), B → C (+1), D → E (+2)
@@ -5685,30 +5056,24 @@ C♯
 E
 Bright and stable: the chord a major key is built on.
 Outside A minor
-(I)
 Home, turned major: it borrows a note from outside the key.
 Where it goes
 The chords A likes to move to, the most natural first.
 E
-I → V
 Up a 5th, to the tension chord
 keeps E · A → G♯ (−1), C♯ → B (−2)
 Dm
-I → iv
 Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → F (+1)
 What leads here
 Chords that lead nicely into A.
 E7
-V7 → I
 A strong pull: the tension resolves
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 E
-V → I
 A strong pull: the tension resolves
 keeps E · G♯ → A (+1), B → C♯ (+2)
 B♭7
-♭II7 → I
 A jazz pull from a half step above
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
@@ -5736,26 +5101,21 @@ F♯
 A
 Bright and stable: the chord a major key is built on.
 Outside A minor
-(IV)
 Borrowed from A major: it borrows a note from outside the key.
 Where it goes
 The chords D likes to move to, the most natural first.
 G
-IV → VII
 Falls a 5th: a strong, natural move
 keeps D · F♯ → G (+1), A → B (+2)
 Em
-IV → v
 Up a whole step
 D → E (+2), F♯ → G (+1), A → B (+2)
 E
-IV → V
 Up a whole step
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 What leads here
 Chords that lead nicely into D.
 A7
-V7 of IV → IV
 Its own pull chord
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 E♭7
@@ -5786,22 +5146,18 @@ D
 F
 Bright and stable: the chord a major key is built on.
 Outside A minor
-(♭II)
 A half step above home: it borrows a note from outside the key.
 Where it goes
 The chords B♭ likes to move to, the most natural first.
 F
-♭II → VI
 Rises a 5th: a soft, light move
 keeps F · B♭ → A (−1), D → C (−2)
 C
-♭II → III
 Up a whole step
 B♭ → C (+2), D → E (+2), F → G (+2)
 What leads here
 Chords that lead nicely into B♭.
 F7
-V7 of ♭II → ♭II
 Its own pull chord
 keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 B7
@@ -5832,26 +5188,21 @@ D♯
 F♯
 Bright and stable: the chord a major key is built on.
 Outside A minor
-(II)
 The pull chord of E: it borrows two notes from outside the key.
 Where it goes
 The chords B likes to move to, the most natural first.
 E
-II → V
 Falls a 5th: a strong, natural move
 keeps B · D♯ → E (+1), F♯ → G♯ (+2)
 Em
-II → v
 Falls a 5th: a strong, natural move
 keeps B · D♯ → E (+1), F♯ → G (+1)
 C
-II → III
 Up a half step
 B → C (+1), D♯ → E (+1), F♯ → G (+1)
 What leads here
 Chords that lead nicely into B.
 F♯7
-V7 of II → II
 Its own pull chord
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 C7
@@ -5884,26 +5235,21 @@ F♯
 A
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside A minor
-(II7)
 The pull chord of E: it borrows two notes from outside the key.
 Where it goes
 The chords B7 likes to move to, the most natural first.
 Em
-II7 → v
 B7 is Em’s own pull chord
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 E
-II7 → V
 B7 is E’s own pull chord
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 C
-II7 → III
 Surprise: it steps up instead
 B → C (+1), D♯ → E (+1), F♯ → G (+1), A → G (−2)
 What leads here
 Chords that lead nicely into B7.
 F♯7
-V7 of II → II7
 Its own pull chord
 keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D♯ (−1)
 C7
@@ -5933,30 +5279,24 @@ C
 E♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside A minor
-(VI7)
 It uses notes from outside the key.
 Where it goes
 The chords F7 likes to move to, the most natural first.
 E
-VI7 → V
 A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Em
-VI7 → v
 A jazz pull from a half step above
 F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 What leads here
 Chords that lead nicely into F7.
 Am
-i → VI7
 A close neighbor: two notes shared
 keeps A–C · E → F (+1)
 G
-VII → VI7
 Down a whole step
 G → F (−2), B → C (+1), D → E♭ (+1)
 C
-III → VI7
 Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → F (−2)
 1 more in Intermediate
@@ -5984,19 +5324,16 @@ F
 A♭
 Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.
 Outside A minor
-(♭II7)
 It uses notes from outside the key.
 Where it goes
 The chords B♭7 likes to move to, the most natural first.
 Am
-♭II7 → i
 A jazz pull from a half step above
 home
 B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
 What leads here
 Chords that lead nicely into B♭7.
 F7
-V7 of ♭II → ♭II7
 Its own pull chord
 keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
 B7
@@ -6026,35 +5363,28 @@ E
 F♯
 A minor chord with an added 6th: bittersweet, a jazz sound.
 Outside A minor
-(i6)
 It uses notes from outside the key.
 Where it goes
 The chords Am6 likes to move to, the most natural first.
 Dm
-i6 → iv
 Leaving home
 keeps A · C → D (+2), E → F (+1), F♯ → F (−1)
 E
-i6 → V
 Straight to the tension chord
 keeps E · A → G♯ (−1), C → B (−1), F♯ → E (−2)
 F
-i6 → VI
 A close neighbor: two notes shared
 keeps A–C · E → F (+1), F♯ → F (−1)
 4 more in Intermediate
 What leads here
 Chords that lead nicely into Am6.
 E7
-V7 → i6
 Home: the strongest ending
 keeps E · G♯ → F♯ (−2), B → A (−2), D → C (−2)
 E
-V → i6
 Home: the strongest ending
 keeps E · G♯ → A (+1), B → C (+1)
 Dm
-iv → i6
 The “amen” ending: a soft way home
 keeps A · D → C (−2), F → E (−1)
 4 more in Intermediate
@@ -6081,20 +5411,16 @@ E
 ·
 G♯
 Home chord
-(i(maj7))
 Where the music rests.
 Where it goes
 The chords AmMaj7 likes to move to, the most natural first.
 Dm
-i(maj7) → iv
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G♯ → A (+1)
 E
-i(maj7) → V
 Up a 5th, to the tension chord
 keeps E–G♯ · A → G♯ (−1), C → B (−1)
 Em
-i(maj7) → v
 Up a 5th, to the tension chord
 keeps E · A → G (−2), C → B (−1), G♯ → G (−1)
 Smoothest moves
@@ -6116,22 +5442,18 @@ B♭
 D
 The darker twin: the chord a minor key is built on.
 Outside A minor
-(vii)
 It uses notes from outside the key.
 Where it goes
 The chords Gm likes to move to, the most natural first.
 C
-vii → III
 Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E (+2)
 Dm
-vii → iv
 Rises a 5th: a soft, light move
 keeps D · G → F (−2), B♭ → A (−1)
 What leads here
 Chords that lead nicely into Gm.
 D7
-V7 of vii → vii
 Its own pull chord
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 A♭7

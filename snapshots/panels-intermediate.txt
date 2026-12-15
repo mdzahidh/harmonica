@@ -43,7 +43,7 @@ keeps E–G · C → B (−1)
 B°
 I → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 C → B (−1), E → D (−2), G → F (−2)
 What leads here
 Ranked for C major: the strongest and commonest first.
@@ -288,12 +288,10 @@ keeps D–F · A → A♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 F♯m
-♯iv
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A · D → C♯ (−1), F → F♯ (+1)
 B♭m
-♭vii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F · D → D♭ (−1), A → B♭ (+1)
@@ -303,7 +301,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F · D → C (−2), A → A♭ (−1)
 Bm
-vii
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps D · F → F♯ (+1), A → B (+2)
@@ -437,7 +434,7 @@ keeps E–G · B → B♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 G♯m
-♯v
+♭vi
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B · E → D♯ (−1), G → G♯ (+1)
@@ -452,7 +449,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G · E → D (−2), B → B♭ (−1)
 C♯m
-♯i
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps E · G → G♯ (+1), B → C♯ (+2)
@@ -753,10 +749,8 @@ Two notes shared, same key signature: the 5th rises a whole step. The usual way 
 keeps G–B · D → E (+2)
 L
 Bm
-V → vii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
-two notes stay, 5 falls to ♯4: a step outside the key, on the sharp side (vii here is minor, not the diatonic vii°)
 keeps B–D · G → F♯ (−1)
 ↑
 Gsus4
@@ -938,7 +932,6 @@ keeps A–C · E → E♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 C♯m
-♯i
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps E · A → G♯ (−1), C → C♯ (+1)
@@ -953,7 +946,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C · A → G (−2), E → E♭ (−1)
 F♯m
-♯iv
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A · C → C♯ (+1), E → F♯ (+2)
@@ -1030,7 +1022,7 @@ keeps D–F · A → B (+2)
 C
 I → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 C → B (−1), E → D (−2), G → F (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
@@ -1776,7 +1768,7 @@ keeps D–F–A
 C
 I → viiø7
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 C → B (−1), E → F (+1), G → F (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
@@ -2044,7 +2036,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
 keeps C · F → E (−1), A♭ → A (+1)
 D♭m
-♭ii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A♭ · F → F♭ (−1), C → D♭ (+1)
@@ -2304,7 +2295,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 B♭m
-♭VII → ♭vii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps B♭–F · D → D♭ (−1)
@@ -2341,7 +2331,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D · B♭ → A (−1), F → F♯ (+1)
 G♭
-♭V
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B♭ · D → D♭ (−1), F → G♭ (+1)
@@ -2474,7 +2463,6 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps E♭ · G → F♯ (−1), B♭ → B (+1)
 G♭
-♭V
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B♭ · E♭ → D♭ (−2), G → G♭ (−1)
@@ -2563,13 +2551,11 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 D♭m
-♭II → ♭ii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps D♭–A♭ · F → F♭ (−1)
 R
 B♭m
-♭II → ♭vii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps D♭–F · A♭ → B♭ (+2)
@@ -2705,13 +2691,11 @@ II darkens to ii: ♯4 falls to 4, back inside the key
 keeps D–A · F♯ → F (−1)
 R
 Bm
-II → vii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps D–F♯ · A → B (+2)
 L
 F♯m
-II → ♯iv
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps F♯–A · D → C♯ (−1)
@@ -2730,7 +2714,6 @@ keeps D–F♯ · A → A♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 F♯
-♯IV
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F♯ · D → C♯ (−1), A → A♯ (+1)
@@ -2843,13 +2826,12 @@ III darkens to iii: ♯5 falls to 5, back inside the key
 keeps E–B · G♯ → G (−1)
 R
 C♯m
-III → ♯i
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps E–G♯ · B → C♯ (+2)
 L
 G♯m
-III → ♯v
+III → ♭vi
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps G♯–B · E → D♯ (−1)
@@ -2868,7 +2850,7 @@ keeps E–G♯ · B → B♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 G♯
-♯V
+♭VI
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♯ · E → D♯ (−1), B → B♯ (+1)
@@ -2883,7 +2865,7 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps B · E → D (−2), G♯ → G (−1)
 C♯
-♯I
+♭II
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♯ · E → E♯ (+1), B → C♯ (+2)
@@ -2974,13 +2956,11 @@ VI darkens to vi: ♯1 falls to 1, back inside the key
 keeps A–E · C♯ → C (−1)
 R
 F♯m
-VI → ♯iv
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps A–C♯ · E → F♯ (+2)
 L
 C♯m
-VI → ♯i
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps C♯–E · A → G♯ (−1)
@@ -2999,7 +2979,7 @@ keeps A–C♯ · E → E♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 C♯
-♯I
+♭II
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps C♯ · A → G♯ (−1), E → E♯ (+1)
@@ -3014,7 +2994,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps E · A → G (−2), C♯ → C (−1)
 F♯
-♯IV
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps C♯ · A → A♯ (+1), E → F♯ (+2)
@@ -3104,19 +3083,18 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Bm
-VII → vii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps B–F♯ · D♯ → D (−1)
 R
 G♯m
-VII → ♯v
+VII → ♭vi
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps B–D♯ · F♯ → G♯ (+2)
 L
 D♯m
-VII → ♯ii
+VII → ♭iii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps D♯–F♯ · B → A♯ (−1)
@@ -3135,7 +3113,7 @@ keeps B–D♯ · F♯ → F𝄪 (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 D♯
-♯II
+♭III
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (+1)
@@ -3150,7 +3128,7 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F♯ · B → A (−2), D♯ → D (−1)
 G♯
-♯V
+♭VI
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♯ · B → B♯ (+1), F♯ → G♯ (+2)
@@ -3276,7 +3254,6 @@ keeps G–B♭ · D → D♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 Bm
-vii
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps D · G → F♯ (−1), B♭ → B (+1)
@@ -3286,7 +3263,6 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B♭ · G → G♭ (−1), D → E♭ (+1)
 B♭m
-♭vii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B♭ · G → F (−2), D → D♭ (−1)
@@ -3991,7 +3967,7 @@ keeps E–G · C → B (−1), A → G (−2)
 B°
 I6 → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 C → B (−1), E → D (−2), G → F (−2), A → B (+2)
 What leads here
 Ranked for C major: the strongest and commonest first.
@@ -4264,7 +4240,7 @@ keeps E–G · C → B (−1), D → E (+2)
 B°
 Iadd9 → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 keeps D · C → B (−1), E → F (+1), G → F (−2)
 What leads here
 Ranked for C major: the strongest and commonest first.
@@ -4493,7 +4469,7 @@ keeps G–B♭ · E♭ → D (−1)
 D°
 I → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
 What leads here
 Ranked for E♭ major: the strongest and commonest first.
@@ -4738,12 +4714,10 @@ keeps F–A♭ · C → C♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 Am
-♯iv
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C · F → E (−1), A♭ → A (+1)
 D♭m
-♭vii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A♭ · F → F♭ (−1), C → D♭ (+1)
@@ -4753,7 +4727,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A♭ · F → E♭ (−2), C → C♭ (−1)
 Dm
-vii
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F · A♭ → A (+1), C → D (+2)
@@ -4902,7 +4875,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B♭ · G → F (−2), D → D♭ (−1)
 Em
-♭ii
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G · B♭ → B (+1), D → E (+2)
@@ -5203,10 +5175,8 @@ Two notes shared, same key signature: the 5th rises a whole step. The usual way 
 keeps B♭–D · F → G (+2)
 L
 Dm
-V → vii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
-two notes stay, 5 falls to ♯4: a step outside the key, on the sharp side (vii here is minor, not the diatonic vii°)
 keeps D–F · B♭ → A (−1)
 ↑
 B♭sus4
@@ -5388,7 +5358,6 @@ keeps C–E♭ · G → G♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 Em
-♭ii
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G · C → B (−1), E♭ → E (+1)
@@ -5403,7 +5372,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps E♭ · C → B♭ (−2), G → G♭ (−1)
 Am
-♯iv
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C · E♭ → E (+1), G → A (+2)
@@ -5480,7 +5448,7 @@ keeps F–A♭ · C → D (+2)
 E♭
 I → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
@@ -6226,7 +6194,7 @@ keeps F–A♭–C
 E♭
 I → viiø7
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 E♭ → D (−1), G → A♭ (+1), B♭ → A♭ (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
@@ -6494,7 +6462,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift.
 keeps E♭ · A♭ → G (−1), C♭ → C (+1)
 Em
-♭ii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C♭ · A♭ → G (−1), E♭ → E (+1)
@@ -6722,7 +6689,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 D♭m
-♭VII → ♭vii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps D♭–A♭ · F → F♭ (−1)
@@ -6759,7 +6725,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F · D♭ → C (−1), A♭ → A (+1)
 A
-♯IV
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♭ · F → E (−1), A♭ → A (+1)
@@ -6892,7 +6857,6 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♭ · B♭ → A (−1), D♭ → D (+1)
 A
-♯IV
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♭ · G♭ → E (−2), B♭ → A (−1)
@@ -7017,7 +6981,7 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B · E → D (−2), G♯ → G (−1)
 C♯
-♯VI
+♭VII
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♯ · E → E♯ (+1), B → C♯ (+2)
@@ -7093,13 +7057,11 @@ II darkens to ii: ♯4 falls to 4, back inside the key
 keeps F–C · A → A♭ (−1)
 R
 Dm
-II → vii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps F–A · C → D (+2)
 L
 Am
-II → ♯iv
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps A–C · F → E (−1)
@@ -7118,7 +7080,6 @@ keeps F–A · C → C♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 A
-♯IV
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps A · F → E (−1), C → C♯ (+1)
@@ -7231,7 +7192,6 @@ III darkens to iii: ♯5 falls to 5, back inside the key
 keeps G–D · B → B♭ (−1)
 R
 Em
-III → ♭ii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps G–B · D → E (+2)
@@ -7362,13 +7322,11 @@ VI darkens to vi: ♯1 falls to 1, back inside the key
 keeps C–G · E → E♭ (−1)
 R
 Am
-VI → ♯iv
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps C–E · G → A (+2)
 L
 Em
-VI → ♭ii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps E–G · C → B (−1)
@@ -7402,7 +7360,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps G · C → B♭ (−2), E → E♭ (−1)
 A
-♯IV
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps E · C → C♯ (+1), G → A (+2)
@@ -7492,7 +7449,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Dm
-VII → vii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps D–A · F♯ → F (−1)
@@ -7504,7 +7460,7 @@ Two notes shared, same key signature: the 5th rises a whole step. The usual way 
 keeps D–F♯ · A → B (+2)
 L
 F♯m
-VII → ♯ii
+VII → ♭iii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps F♯–A · D → C♯ (−1)
@@ -7523,7 +7479,7 @@ keeps D–F♯ · A → A♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 F♯
-♯II
+♭III
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F♯ · D → C♯ (−1), A → A♯ (+1)
@@ -7664,7 +7620,6 @@ keeps B♭–D♭ · F → F♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 Dm
-vii
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F · B♭ → A (−1), D♭ → D (+1)
@@ -7674,7 +7629,6 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps D♭ · B♭ → B𝄫 (−1), F → G♭ (+1)
 D♭m
-♭vii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps D♭ · B♭ → A♭ (−2), F → F♭ (−1)
@@ -8379,7 +8333,7 @@ keeps G–B♭ · E♭ → D (−1), C → B♭ (−2)
 D°
 I6 → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2), C → D (+2)
 What leads here
 Ranked for E♭ major: the strongest and commonest first.
@@ -8652,7 +8606,7 @@ keeps G–B♭ · E♭ → D (−1), F → G (+2)
 D°
 Iadd9 → vii°
 Passing chord
-I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
+I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.
 keeps F · E♭ → D (−1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
 Ranked for E♭ major: the strongest and commonest first.
@@ -8966,22 +8920,18 @@ keeps F♯–A · C♯ → C (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 A♯m
-♯iii
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C♯ · F♯ → E♯ (−1), A → A♯ (+1)
 Dm
-vi
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A · F♯ → F (−1), C♯ → D (+1)
 Am
-iii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A · F♯ → E (−2), C♯ → C (−1)
 D♯m
-♯vi
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F♯ · A → A♯ (+1), C♯ → D♯ (+2)
@@ -9091,7 +9041,7 @@ C♯
 E
 5
 Bright and stable: home in a major key, and its I, IV and V.
-III in F♯ minor
+III, the ♭3 chord, in F♯ minor
 ·
 tonic
 From F♯m:
@@ -9142,7 +9092,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Am
-III → iii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps A–E · C♯ → C (−1)
@@ -9179,12 +9128,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps C♯ · A → G♯ (−1), E → E♯ (+1)
 F
-♭I
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps A · C♯ → C (−1), E → F (+1)
 C
-♭V
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps E · A → G (−2), C♯ → C (−1)
@@ -9281,7 +9228,7 @@ B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
 F♯
 iv → I
 Minor plagal cadence
-The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.
+The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps F♯ · B → A♯ (−1), D → C♯ (−1)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
@@ -9350,17 +9297,14 @@ keeps B–D · F♯ → F (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 D♯m
-♯vi
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F♯ · B → A♯ (−1), D → D♯ (+1)
 Gm
-♭ii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps D · B → B♭ (−1), F♯ → G (+1)
 Dm
-vi
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps D · B → A (−2), F♯ → F (−1)
@@ -9503,22 +9447,18 @@ keeps C♯–E · G♯ → G (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 Fm
-♭i
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G♯ · C♯ → C (−1), E → F (+1)
 Am
-iii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps E · C♯ → C (−1), G♯ → A (+1)
 Em
-vii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps E · C♯ → B (−2), G♯ → G (−1)
 A♯m
-♯iii
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C♯ · E → E♯ (+1), G♯ → A♯ (+2)
@@ -9644,17 +9584,13 @@ Same root, the 3rd drops a half step: major turns minor. Here it lands back in t
 keeps C♯–G♯ · E♯ → E (−1)
 R
 A♯m
-V → ♯iii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
-two notes stay, 2 rises to the major 3: a step toward the parallel major
 keeps C♯–E♯ · G♯ → A♯ (+2)
 L
 Fm
-V → ♭i
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
-two notes stay, 5 falls to ♯4: far onto the sharp side
 keeps E♯–G♯ · C♯ → C (−1)
 ↑
 C♯sus4
@@ -9671,7 +9607,6 @@ keeps C♯–E♯ · G♯ → G𝄪 (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 F
-♭I
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps E♯ · C♯ → C (−1), G♯ → A (+1)
@@ -9686,7 +9621,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps G♯ · C♯ → B (−2), E♯ → E (−1)
 A♯
-♯III
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps E♯ · C♯ → C𝄪 (+1), G♯ → A♯ (+2)
@@ -9738,7 +9672,7 @@ F♯
 A
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VI in F♯ minor
+VI, the ♭6 chord, in F♯ minor
 ·
 subdominant
 From F♯m:
@@ -9807,7 +9741,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Dm
-VI → vi
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps D–A · F♯ → F (−1)
@@ -9843,12 +9776,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F♯ · D → C♯ (−1), A → A♯ (+1)
 B♭
-♭IV
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D · F♯ → F (−1), A → B♭ (+1)
 F
-♭I
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps A · D → C (−2), F♯ → F (−1)
@@ -9910,7 +9841,7 @@ G♯
 B
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VII in F♯ minor
+VII, the chord on the ♭7, in F♯ minor
 ·
 dominant
 No leading tone: a weak, modal pull home. It is also V of III (E → A).
@@ -9984,7 +9915,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Em
-VII → vii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps E–B · G♯ → G (−1)
@@ -10021,7 +9951,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♯ · E → D♯ (−1), B → B♯ (+1)
 C
-♭V
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps E · G♯ → G (−1), B → C (+1)
@@ -10297,7 +10226,7 @@ E
 G♯
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-IIImaj7 in F♯ minor
+IIImaj7, the ♭3 chord, in F♯ minor
 ·
 tonic
 Where it goes
@@ -10409,7 +10338,7 @@ keeps B–D · F♯ → E (−2), A → G♯ (−1)
 F♯
 iv7 → I
 Minor plagal cadence
-The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.
+The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps F♯ · B → A♯ (−1), D → C♯ (−1), A → A♯ (+1)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
@@ -10638,7 +10567,7 @@ A
 C♯
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-VImaj7 in F♯ minor
+VImaj7, the ♭6 chord, in F♯ minor
 ·
 subdominant
 Where it goes
@@ -10753,7 +10682,7 @@ B
 D
 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-VII7 in F♯ minor
+VII7, the chord on the ♭7, in F♯ minor
 ·
 dominant
 No leading tone: a weak, modal pull home. It is also V of III (E → A).
@@ -10976,13 +10905,11 @@ I darkens to i: 3 falls to ♭3, back inside the key
 keeps F♯–C♯ · A♯ → A (−1)
 R
 D♯m
-I → ♯vi
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps F♯–A♯ · C♯ → D♯ (+2)
 L
 A♯m
-I → ♯iii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps A♯–C♯ · F♯ → E♯ (−1)
@@ -11001,7 +10928,6 @@ keeps F♯–A♯ · C♯ → C𝄪 (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 A♯
-♯III
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps A♯ · F♯ → E♯ (−1), C♯ → C𝄪 (+1)
@@ -11016,7 +10942,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps C♯ · F♯ → E (−2), A♯ → A (−1)
 D♯
-♯VI
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps A♯ · F♯ → F𝄪 (+1), C♯ → D♯ (+2)
@@ -11135,7 +11060,6 @@ Two notes shared, same key signature: the 5th rises a whole step. The usual way 
 keeps B–D♯ · F♯ → G♯ (+2)
 L
 D♯m
-IV → ♯vi
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps D♯–F♯ · B → A♯ (−1)
@@ -11154,7 +11078,6 @@ keeps B–D♯ · F♯ → F𝄪 (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 D♯
-♯VI
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (+1)
@@ -11263,13 +11186,11 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Gm
-♭II → ♭ii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps G–D · B → B♭ (−1)
 R
 Em
-♭II → vii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps G–B · D → E (+2)
@@ -11300,12 +11221,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B · G → F♯ (−1), D → D♯ (+1)
 E♭
-♭VII
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G · B → B♭ (−1), D → E♭ (+1)
 B♭
-♭IV
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D · G → F (−2), B → B♭ (−1)
@@ -11410,13 +11329,11 @@ Same root, the 3rd drops a half step: major turns minor. Taking a chord from the
 keeps G♯–D♯ · B♯ → B (−1)
 R
 Fm
-II → ♭i
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps G♯–B♯ · D♯ → F (+2)
 L
 Cm
-II → ♭v
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps B♯–D♯ · G♯ → G (−1)
@@ -11435,7 +11352,6 @@ keeps G♯–B♯ · D♯ → D𝄪 (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 C
-♭V
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B♯ · G♯ → G (−1), D♯ → E (+1)
@@ -11450,7 +11366,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♯ · G♯ → F♯ (−2), B♯ → B (−1)
 F
-♭I
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B♯ · G♯ → A (+1), D♯ → F (+2)
@@ -11974,7 +11889,6 @@ B
 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside F♯ minor
-· vii
 From F♯m:
 VL 6
 ·
@@ -11982,19 +11896,16 @@ TD₁₂ 9.52
 Where it goes
 What the ear expects next, the strongest and commonest first.
 A
-vii → III
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps E · G → A (+2), B → C♯ (+2)
 Bm
-vii → iv
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps B · E → D (−2), G → F♯ (−1)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 B7
-V7 of vii → vii
 Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
@@ -12006,7 +11917,6 @@ A
 E
 G
 F7
-subV7 of vii → vii
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
@@ -12014,19 +11924,16 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 E
-vii → VII
 Parallel major
 Same root, the 3rd rises a half step: minor turns major. Here it lands back in the key.
 keeps E–B · G → G♯ (+1)
 R
 G
-vii → ♭II
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 keeps G–B · E → D (−2)
 L
 C
-vii → ♭V
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
 keeps E–G · B → C (+1)
@@ -12050,12 +11957,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B · E → D♯ (−1), G → G♯ (+1)
 Cm
-♭v
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G · E → E♭ (−1), B → C (+1)
 Gm
-♭ii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G · E → D (−2), B → B♭ (−1)
@@ -12218,22 +12123,18 @@ keeps A–C · E → E♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 C♯m
-♯iii
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps E · A → G♯ (−1), C → C♯ (+1)
 Fm
-vi
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C · A → A♭ (−1), E → F (+1)
 Cm
-iii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps C · A → G (−2), E → E♭ (−1)
 F♯m
-♯vi
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A · C → C♯ (+1), E → F♯ (+2)
@@ -12343,7 +12244,7 @@ E
 G
 5
 Bright and stable: home in a major key, and its I, IV and V.
-III in A minor
+III, the ♭3 chord, in A minor
 ·
 tonic
 From Am:
@@ -12394,7 +12295,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Cm
-III → iii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps C–G · E → E♭ (−1)
@@ -12431,12 +12331,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps E · C → B (−1), G → G♯ (+1)
 A♭
-♭I
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps C · E → E♭ (−1), G → A♭ (+1)
 E♭
-♭V
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G · C → B♭ (−2), E → E♭ (−1)
@@ -12533,7 +12431,7 @@ D → E (+2), F → G (+2), A → B (+2)
 A
 iv → I
 Minor plagal cadence
-The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.
+The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps A · D → C♯ (−1), F → E (−1)
 What leads here
 Ranked for A minor: the strongest and commonest first.
@@ -12602,17 +12500,14 @@ keeps D–F · A → A♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 F♯m
-♯vi
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps A · D → C♯ (−1), F → F♯ (+1)
 B♭m
-♭ii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F · D → D♭ (−1), A → B♭ (+1)
 Fm
-vi
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps F · D → C (−2), A → A♭ (−1)
@@ -12755,22 +12650,18 @@ keeps E–G · B → B♭ (−1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 G♯m
-♯vii
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B · E → D♯ (−1), G → G♯ (+1)
 Cm
-iii
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G · E → E♭ (−1), B → C (+1)
 Gm
-vii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps G · E → D (−2), B → B♭ (−1)
 C♯m
-♯iii
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps E · G → G♯ (+1), B → C♯ (+2)
@@ -12896,17 +12787,13 @@ Same root, the 3rd drops a half step: major turns minor. Here it lands back in t
 keeps E–B · G♯ → G (−1)
 R
 C♯m
-V → ♯iii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
-two notes stay, 2 rises to the major 3: a step toward the parallel major
 keeps E–G♯ · B → C♯ (+2)
 L
 G♯m
-V → ♯vii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
-two notes stay, 5 falls to ♯4: far onto the sharp side
 keeps G♯–B · E → D♯ (−1)
 ↑
 Esus4
@@ -12923,7 +12810,6 @@ keeps E–G♯ · B → B♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 G♯
-♯VII
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♯ · E → D♯ (−1), B → B♯ (+1)
@@ -12938,7 +12824,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps B · E → D (−2), G♯ → G (−1)
 C♯
-♯III
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♯ · E → E♯ (+1), B → C♯ (+2)
@@ -12990,7 +12875,7 @@ A
 C
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VI in A minor
+VI, the ♭6 chord, in A minor
 ·
 subdominant
 From Am:
@@ -13059,7 +12944,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Fm
-VI → vi
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps F–C · A → A♭ (−1)
@@ -13095,12 +12979,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps A · F → E (−1), C → C♯ (+1)
 D♭
-♭IV
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F · A → A♭ (−1), C → D♭ (+1)
 A♭
-♭I
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps C · F → E♭ (−2), A → A♭ (−1)
@@ -13162,7 +13044,7 @@ B
 D
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VII in A minor
+VII, the chord on the ♭7, in A minor
 ·
 dominant
 No leading tone: a weak, modal pull home. It is also V of III (G → C).
@@ -13236,7 +13118,6 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 Gm
-VII → vii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps G–D · B → B♭ (−1)
@@ -13273,7 +13154,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B · G → F♯ (−1), D → D♯ (+1)
 E♭
-♭V
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G · B → B♭ (−1), D → E♭ (+1)
@@ -13549,7 +13429,7 @@ G
 B
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-IIImaj7 in A minor
+IIImaj7, the ♭3 chord, in A minor
 ·
 tonic
 Where it goes
@@ -13661,7 +13541,7 @@ keeps D–F · A → G (−2), C → B (−1)
 A
 iv7 → I
 Minor plagal cadence
-The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.
+The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps A · D → C♯ (−1), F → E (−1), C → C♯ (+1)
 What leads here
 Ranked for A minor: the strongest and commonest first.
@@ -13890,7 +13770,7 @@ C
 E
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-VImaj7 in A minor
+VImaj7, the ♭6 chord, in A minor
 ·
 subdominant
 Where it goes
@@ -14005,7 +13885,7 @@ D
 F
 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-VII7 in A minor
+VII7, the chord on the ♭7, in A minor
 ·
 dominant
 No leading tone: a weak, modal pull home. It is also V of III (G → C).
@@ -14228,13 +14108,11 @@ I darkens to i: 3 falls to ♭3, back inside the key
 keeps A–E · C♯ → C (−1)
 R
 F♯m
-I → ♯vi
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps A–C♯ · E → F♯ (+2)
 L
 C♯m
-I → ♯iii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps C♯–E · A → G♯ (−1)
@@ -14253,7 +14131,6 @@ keeps A–C♯ · E → E♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 C♯
-♯III
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps C♯ · A → G♯ (−1), E → E♯ (+1)
@@ -14268,7 +14145,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps E · A → G (−2), C♯ → C (−1)
 F♯
-♯VI
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps C♯ · A → A♯ (+1), E → F♯ (+2)
@@ -14387,7 +14263,6 @@ Two notes shared, same key signature: the 5th rises a whole step. The usual way 
 keeps D–F♯ · A → B (+2)
 L
 F♯m
-IV → ♯vi
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps F♯–A · D → C♯ (−1)
@@ -14406,7 +14281,6 @@ keeps D–F♯ · A → A♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 F♯
-♯VI
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F♯ · D → C♯ (−1), A → A♯ (+1)
@@ -14515,13 +14389,11 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 B♭m
-♭II → ♭ii
 Parallel minor
 Same root, the 3rd drops a half step: major turns minor.
 keeps B♭–F · D → D♭ (−1)
 R
 Gm
-♭II → vii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps B♭–D · F → G (+2)
@@ -14552,12 +14424,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D · B♭ → A (−1), F → F♯ (+1)
 G♭
-♭VII
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B♭ · D → D♭ (−1), F → G♭ (+1)
 D♭
-♭IV
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F · B♭ → A♭ (−2), D → D♭ (−1)
@@ -14662,13 +14532,11 @@ Same root, the 3rd drops a half step: major turns minor. Taking a chord from the
 keeps B–F♯ · D♯ → D (−1)
 R
 G♯m
-II → ♯vii
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps B–D♯ · F♯ → G♯ (+2)
 L
 D♯m
-II → ♯iv
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps D♯–F♯ · B → A♯ (−1)
@@ -14687,7 +14555,6 @@ keeps B–D♯ · F♯ → F𝄪 (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 D♯
-♯IV
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (+1)
@@ -14702,7 +14569,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F♯ · B → A (−2), D♯ → D (−1)
 G♯
-♯VII
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♯ · B → B♯ (+1), F♯ → G♯ (+2)
@@ -15226,7 +15092,6 @@ D
 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Outside A minor
-· vii
 From Am:
 VL 6
 ·
@@ -15234,19 +15099,16 @@ TD₁₂ 9.52
 Where it goes
 What the ear expects next, the strongest and commonest first.
 C
-vii → III
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps G · B♭ → C (+2), D → E (+2)
 Dm
-vii → iv
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps D · G → F (−2), B♭ → A (−1)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 D7
-V7 of vii → vii
 Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
@@ -15258,7 +15120,6 @@ C
 G
 B♭
 A♭7
-subV7 of vii → vii
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
@@ -15266,19 +15127,16 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
 G
-vii → VII
 Parallel major
 Same root, the 3rd rises a half step: minor turns major. Here it lands back in the key.
 keeps G–D · B♭ → B (+1)
 R
 B♭
-vii → ♭II
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 keeps B♭–D · G → F (−2)
 L
 E♭
-vii → ♭V
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
 keeps G–B♭ · D → E♭ (+1)
@@ -15302,12 +15160,10 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps D · G → F♯ (−1), B♭ → B (+1)
 E♭m
-♭v
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B♭ · G → G♭ (−1), D → E♭ (+1)
 B♭m
-♭ii
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. It leaves the key behind.
 keeps B♭ · G → F (−2), D → D♭ (−1)

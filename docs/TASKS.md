@@ -809,8 +809,8 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
-### RR6.7 · R7C1, R7D2, R7D3, R7C12, R7D14, R7E12, R7C11, R7F7, R7E2, R7D6, R7D19, R7D7 · Numerals as analysis writes them
-**Tier:** theory · **Status:** todo
+### RR6.7 · R7C1, R7D2, R7D3, R7C12, R7D14, R7E12, R7F7, R7E2, R7D6, R7D19, R7D7 · Numerals as analysis writes them
+**Tier:** theory · **Status:** done 2026-12-14 RR6.7
 - **Outcome:** every numeral shown is one standard analysis writes: the raised 6th in minor as ♮VI/♯VI, never ♭VII; no ♭i, ♭iv, ♭I, ♭IV, ♯♯VI; a borrowed major chord upper case; no "I6" for an added 6th beside figured bass; a far chord without a numeral no one uses.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
@@ -845,7 +845,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
-### RR6.13 · R7E11, R7D17, R7C14, R7D18, R7B14, R7E7 · Conventions said as conventions
+### RR6.13 · R7C11, R7E11, R7D17, R7C14, R7D18, R7B14, R7E7 · Conventions said as conventions
 **Tier:** with Zahid · **Status:** todo
 - **Outcome:** the minor key's function colors, function labels for iii and the minor key's chords, and the app's own measure as a reason, each said as one school's or the app's; the map's two-name labels (locked) decided.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.

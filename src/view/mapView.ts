@@ -20,6 +20,8 @@ export interface Layers {
   level?: 'beginner' | 'intermediate' | 'advanced';
   /** Beginner: the one name a chord is drawn with (the key's own spelling; `oneChordName`) */
   oneName?: (names: string[]) => string;
+  /** the numeral as this view counts it (the Blues view: ♭III ♭VI ♭VII, against the major scale, as its notes do: R7F7) */
+  numeralAs?: (n: string) => string;
   /** the key's diminished chord, clicked on its label (it has no triangle: finding M6) */
   pickDim?: () => void;
 }
@@ -182,7 +184,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (a root spelled with a double sharp or flat comes second, after the fret's plain name, as the notes' do)
     const cn = (beginner && L.oneName ? [L.oneName(t.names)] : t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
-    const txt = cn + (t.numeral && !t.faded ? ` (${t.numeral})` : '');
+    const txt = cn + (t.numeral && !t.faded ? ` (${L.numeralAs ? L.numeralAs(t.numeral) : t.numeral})` : '');
     if (!t.faded && t.numeral) { if (t.home) keyMarks[0] = txt; else if (/^iv$/i.test(t.numeral)) keyMarks[1] = txt; }
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
     const fsName = Math.min(cn.includes('/') ? FS * 0.9 : FS, 1.0 / (0.62 * [...txt].length)) * ts;

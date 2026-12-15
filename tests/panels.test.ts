@@ -64,6 +64,12 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
   it('sweep-superset: a higher level only adds', () => expect(some(lostAtHigher(panels))).toBe(''));
   it('sweep-duplicates (K29): no section lists one chord twice under two spellings', () => expect(some(duplicates(panels))).toBe(''));
   it('sweep-spelling (K30): no row names a chord on a root players do not write', () => expect(some(oddSpellings(panels))).toBe(''));
+  it('decision 25 (R7C11): no Beginner panel shows a Roman numeral; Intermediate bridges III, VI, VII in minor', () => {
+    const RN = /(^|[\s(])[♭♯]?(VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii)(°|ø)?(7|maj7)?(\)|$|\s→)/m;
+    expect(some(panels.filter(p => p.lv === 'beginner' && RN.test(p.text)).map(p => `${p.key} ${p.chord}: ${p.text.match(RN)![0]}`))).toBe('');
+    const g = panels.find(p => p.key === 'Am' && p.lv === 'intermediate' && p.chord === 'G');
+    expect(g?.text).toContain('VII, the chord on the ♭7, in A minor');
+  });
   it('sweep-beginner-words (K35): no Beginner panel uses a listed term', () => {
     const j = jargonIn(panels, JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words);
     expect(j.panels, Object.entries(j.examples).map(([w, ls]) => `${w}: ${[...ls].slice(0, 3).join(' | ')}`).join(' ; ')).toBe(0);

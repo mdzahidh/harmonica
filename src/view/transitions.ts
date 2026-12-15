@@ -30,25 +30,29 @@ const SHAPE: Record<Quality, [number, number][]> = {
 export const chordNotes = (root: string, q: Quality) => [root, ...SHAPE[q].map(([s, f]) => spellUp(root, s, f))];
 export const chordName = (root: string, q: Quality) => root + q;
 
-/** the Roman numeral of a chord in a key: degree by letter, accidental against the key's own scale */
+/** The Roman numerals standard analysis writes, by the root's distance from the tonic in half steps, the triad's
+ *  quality and the key's mode (decision 23, R7C1, R7D2, R7D3, R7C12, R7D14). A numeral follows the chord's pitches,
+ *  never how a root happens to be spelled: A in C minor is no ♭VII, and the home chord respelled is still i. The table
+ *  holds the diatonic chords, the mixture chords, the Neapolitan, the major triads that are secondary dominants, the
+ *  secondary leading-tone triads and the chromatic mediants of I; any other chord has no numeral (it is named by
+ *  its relation instead). In minor the numerals count natural minor (III VI VII), with V and vii° on the raised 7th,
+ *  as classical analysis writes them. */
+const NUMERALS: Record<'' | 'm', Record<number, Partial<Record<'' | 'm' | '°', string>>>> = {
+  '': { 0: { '': 'I', m: 'i' }, 1: { '': '♭II', '°': '♯i°' }, 2: { '': 'II', m: 'ii', '°': 'ii°' }, 3: { '': '♭III', m: '♭iii', '°': '♯ii°' },
+    4: { '': 'III', m: 'iii', '°': 'iii°' }, 5: { '': 'IV', m: 'iv' }, 6: { '°': '♯iv°' }, 7: { '': 'V', m: 'v' },
+    8: { '': '♭VI', m: '♭vi', '°': '♯v°' }, 9: { '': 'VI', m: 'vi' }, 10: { '': '♭VII' }, 11: { '': 'VII', '°': 'vii°' } },
+  m: { 0: { m: 'i', '': 'I' }, 1: { '': '♭II' }, 2: { '': 'II', m: 'ii', '°': 'ii°' }, 3: { '': 'III' }, 5: { m: 'iv', '': 'IV' },
+    6: { '°': '♯iv°' }, 7: { m: 'v', '': 'V' }, 8: { '': 'VI' }, 10: { '': 'VII' }, 11: { '°': 'vii°' } },
+};
+/** the Roman numeral of a chord in a key, or '' where standard analysis writes none */
 export function numeralOf(key: Key, root: string, q: Quality): string {
-  // a root that is the player's name for a flat degree whose letter would take a double flat or an F♭ / C♭ (A in
-  // D♭ major for B𝄫, the borrowed ♭VI; D for E𝄫, the Neapolitan) is numbered as that degree, not as a sharp one (♯V):
-  // the spelling rule (SPELL-2) names the chord A, and the numeral follows its function
-  const own = spelledNumeral(key, root, q), alt = spellUp(root, 1, 0);
-  // (only the degrees a major key borrows from its parallel minor, and the Neapolitan: ♯IV against ♭V is left as spelled)
-  if (/^♯[^♯]/.test(own) && plainName(alt) === root) { const n = spelledNumeral(key, alt, q); if (/^♭(II|III|VI|VII|ii|iii|vi|vii)(?![IVi])/i.test(n)) return n; }
-  return own;
+  const tri: '' | 'm' | '°' = q === 'm' || q === 'm7' ? 'm' : q === '°' || q === '°7' ? '°' : '';
+  const n = NUMERALS[key.kind][mod(pcOf(root) - pcOf(key.tonic), 12)]?.[tri];
+  if (!n) return '';
+  return q === '7' || q === 'm7' ? n + '7' : q === '°7' ? n + '7' : n;
 }
-function spelledNumeral(key: Key, root: string, q: Quality) {
-  const deg = mod(LETTERS.indexOf(root[0]) - LETTERS.indexOf(key.tonic[0]), 7);
-  let acc = mod(pcOf(root) - pcOf(key.tonic) - SCALE[key.kind][deg] + 6, 12) - 6;
-  // minor's 7th degree: VII on the natural 7th (G in A minor), vii° on the raised one (G♯°); a diminished chord on
-  // the natural 7th (G°) is then ♭vii°, so the two do not share a numeral
-  if (key.kind && deg === 6 && (q === '°' || q === '°7')) acc -= 1;
-  const r = q === 'm' || q === 'm7' || q === '°' || q === '°7' ? ROMAN[deg].toLowerCase() : ROMAN[deg];
-  return (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc)) + r + (q === 'm' ? '' : q === 'm7' ? '7' : q);
-}
+/** an applied numeral ("V7/ii"), or '' when the chord it points at has no numeral of its own */
+export const applied = (head: string, target: string) => target ? `${head}/${target}` : '';
 /** its Roman numeral in the key: the core triad's numeral, then the rest of its symbol (V7, Imaj7, iiø7, Vsus4) */
 /** an applied numeral as the level reads it: "V7/V" (Advanced, the textbook's shorthand) or "V7 of V" (below
  *  it: the slash says the first numeral counts from the second, the second from home) */
@@ -58,6 +62,7 @@ export function numeralFor(key: Key, c: { root: string; formula: string[]; type?
   const s = c.type?.sym ?? (c.name ? c.name.slice(c.root.length).replace(/\/[A-G][♯♭]?$/, '') : '');
   if ((['', 'm', '7', 'm7', '°', '°7'] as string[]).includes(s)) return numeralOf(key, c.root, s as Quality);
   const q: Quality = c.formula.includes('♭3') ? (c.formula.includes('♭5') ? '°' : 'm') : '', n = numeralOf(key, c.root, q);
+  if (!n) return '';
   if (s === 'ø7') return n.replace('°', 'ø7');
   // the minor-major 7th as i(maj7): "imaj7" would misread as a major chord's
   const rest = q === 'm' ? s.replace(/^m(?!aj)/, '') : q === '°' ? s.replace(/^(dim|°)/, '') : s;
@@ -188,7 +193,7 @@ export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number,
     // in a minor key, a major chord on 2 points at the key's major V (harmonic minor's), not at natural v: B → E in A minor
     const root = spellUp(t.names[0], 3, 5), toV = key.kind === 'm' && mod(pcOf(root) - pcOf(key.tonic), 12) === 7;
     const q = toV ? '' as const : (['', 'm'] as const).find(q => inKey(key, chordNotes(root, q), true));
-    if (q !== undefined && pcOf(root) !== pcOf(key.tonic)) {
+    if (q !== undefined && pcOf(root) !== pcOf(key.tonic) && numeralOf(key, root, q)) {
       const num = numeralOf(key, root, q), tgt = chordName(root, q);
       out.push({ head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${t.names[1]}, is a leading tone to ${root}, so for a moment ${tgt} sounds like home (${triadNameOf(t)} → ${tgt}, V/${num} → ${num}).` });
     }
@@ -258,7 +263,7 @@ const IN: Record<string, Rule[]> = {
   ':vii°': [
     r(3, 5, '', 'Predominant to dominant', 'IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi.'),
     r(1, 2, 'm', 'Predominant to dominant', 'ii–vii°: two notes stay; vii° is V7 without its root.'),
-    r(0, 0, '', 'Passing chord', 'I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.'),
+    r(0, 0, '', 'Passing chord', 'I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.'),
   ],
   // the major key's chords borrowed from its parallel minor (modal mixture)
   ':iv': [
@@ -383,8 +388,8 @@ export function movesIn(key: Key, t: Triad): In[] {
   for (const rule of rules) {
     if ((rule.from === 'dom' || rule.from === 'sub') && !stable) continue;
     let root: string, rq: Quality, numeral: string;
-    if (rule.from === 'dom') { root = spellUp(X, 4, 7); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : `V7/${num}`; }
-    else if (rule.from === 'sub') { root = simple(spellUp(X, 1, 1)); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : `subV7/${num}`; }
+    if (rule.from === 'dom') { root = spellUp(X, 4, 7); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : applied('V7', num); }
+    else if (rule.from === 'sub') { root = simple(spellUp(X, 1, 1)); rq = '7'; numeral = isTonic ? numeralOf(key, root, rq) : applied('subV7', num); }
     else { root = spellUp(key.tonic, rule.from[0], rule.from[1]); rq = rule.from[2]; numeral = numeralOf(key, root, rq); }
     // a secondary dominant already listed as a major chord on the same root (VII → III: VII is III's own V) is
     // not repeated; but the tonic is never its stand-in (I → IV is a departure, I7 → IV a secondary dominant)

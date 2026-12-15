@@ -50,7 +50,7 @@ const RULES: Record<Family, Rule[]> = {
   ],
   min: [
     [3, 5, '7', 'ii → V7', 'The ii–V', 'The root falls a 5th to the dominant: the first step of ii–V–I, the backbone of jazz and standards.'],
-    [4, 7, '', 'iv → I', 'Minor plagal cadence', 'The borrowed iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th. A wistful “Amen”.'],
+    [4, 7, '', 'iv → I', 'Minor plagal cadence', 'The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.'],
     [4, 7, 'm', 'iv → i', 'Plagal cadence, minor', 'In a minor key, iv falls back to i: the minor “Amen”.'],
     [3, 5, 'm', 'vi → ii', 'Down a 5th', 'Minor to minor, the root a 5th lower: one step around the circle of 5ths.'],
   ],
@@ -112,7 +112,7 @@ export function resolutions(c: TypedChord): Resolution[] {
     root = SIMPLE[root] ?? root;
     const r = readChord(root + sym);
     const [n0, n1] = numerals.split(' → ').map(x => x.replace(/maj7|7/, ''));
-    const nums = fam === 'majColor' ? `${n0}${c.name.slice(c.root.length)} → ${n1}${sym === 'maj7' ? 'maj7' : sym === 'm7' ? '7' : ''}`
+    const nums = fam === 'majColor' ? `${n0}${c.name.slice(c.root.length).replace(/\/.*$/, '')} → ${n1}${sym === 'maj7' ? 'maj7' : sym === 'm7' ? '7' : ''}`
       : sym === sym0 ? numerals : sym === '7' ? 'V7sus4 → V7' : numerals.replace('V7', 'V');
     if (!r.ok) return [];
     // a resting major chord's notes, and a tritone substitute's tritone, are named from the chord at hand

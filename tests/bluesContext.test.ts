@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chordInBlues, noteInBlues } from '../src/view/bluesContext';
+import { bluesNumeral, chordInBlues, noteInBlues } from '../src/view/bluesContext';
 
 describe('a note in the blues', () => {
   it('C in A: the blue third, fits only over D7 as its ♭7', () => {
@@ -34,5 +34,12 @@ describe('a chord in the blues', () => {
     const c = chordInBlues('A', 'C', '', ['C', 'E', 'G']);
     expect(c.tones.map(t => `${t.name} ${t.interval}`)).toEqual(['C ♭3', 'E 5', 'G ♭7']);
     expect(c.tones.every(t => t.minor)).toBe(true);
+  });
+});
+
+// R7F7: one count on one Blues screen: the map's numerals as the panel writes them (♭III ♭VI ♭VII, against the major scale)
+describe('the Blues map counts as its panel does', () => {
+  it('III, VI, VII become ♭III, ♭VI, ♭VII; the rest stay', () => {
+    expect(['i', 'III', 'iv', 'v', 'VI', 'VII', 'V', 'ii°', 'VII7'].map(bluesNumeral)).toEqual(['i', '♭III', 'iv', 'v', '♭VI', '♭VII', 'V', 'ii°', '♭VII7']);
   });
 });

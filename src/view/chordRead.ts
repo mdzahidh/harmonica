@@ -11,7 +11,7 @@ import { halfSteps } from './halfSteps';
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
 import { functionOf, pcOf, plainName, pretty, spellUp, triadName, type Triad } from './theory';
 import { chordNotes, numeralFor, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
-  type Key, type Quality, type Reading, type VoiceMove } from './transitions';
+  applied, type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 export const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced'];
@@ -181,7 +181,7 @@ export function dim7Targets(c: TypedChord, key: Key): MoveData[] {
     const yc = chordOf(y.root + y.q), as = chordOf(spellUp(y.root, 6, 11) + '°7');
     if (!yc || !as) return [];
     const home = same(y, y.q, tonic, tonic.q), tn = numeralOf(key, y.root, y.q);
-    return [{ dir: 'out' as const, other: otherOf(yc), nums: home ? `vii°7 → ${tn}` : `vii°7/${tn} → ${tn}`, term: 'Leading-tone diminished 7th',
+    return [{ dir: 'out' as const, other: otherOf(yc), nums: home ? `vii°7 → ${tn}` : tn ? `vii°7/${tn} → ${tn}` : '', term: 'Leading-tone diminished 7th',
       why: `As ${as.name} (${as.notes.join(' ')}): its ${as.root}, the leading tone, rises a half step to ${y.root}, and the other notes step onto ${yc.name}.`,
       ...voiceMoves(c.notes, yc.notes), home }];
   });
@@ -354,7 +354,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       // numbered by the chord it resolves to, a 4th above this one (subV7/III for D♭7 in A minor, not ♭IV7); onto the
       // tonic it is the key's ♭II7 (finding RA12)
       const tg = spellUp(c.root, 3, 5), tq = (['', 'm'] as const).find(q => inKey(key, chordNotes(tg, q), true));
-      const subNum = !sc ? '' : pcOf(tg) === pcOf(key.tonic) || tq === undefined ? numeralFor(key, sc) : `subV7/${numeralOf(key, tg, tq)}`;
+      const subNum = !sc ? '' : pcOf(tg) === pcOf(key.tonic) || tq === undefined ? numeralFor(key, sc) : applied('subV7', numeralOf(key, tg, tq));
       if (sc) subs.push({ dir: 'out', other: otherOf(sc), nums: subNum, term: 'Tritone substitute',
         why: `The same tritone (${c.notes[1]}–${c.notes[3]}) over a root a tritone away: it resolves to the same chord.`,
         ...voiceMoves(c.notes, sc.notes) });
@@ -366,7 +366,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m).map(trueCounts);
+  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m).map(trueCounts).map(wholePair);
   return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
 }
 
@@ -442,6 +442,11 @@ function trueCounts(m: MoveData): MoveData {
   const keep = (t?: string) => t === undefined ? t : t.split(/(?<=[.!?])\s+/).filter(x => heldClaimsHold(x, m.held.length)).join(' ');
   const why = keep(m.why), story = keep(m.story);
   return why === m.why && story === m.story ? m : { ...m, why: why || undefined, story: story || undefined };
+}
+/** a row's numerals stand as a pair or not at all: where one end has none (decision 23), "V → " would read as a slip */
+function wholePair(m: MoveData): MoveData {
+  if (m.nums === undefined || m.nums.split(' → ').every(x => x.trim())) return m;
+  const { nums: _drop, ...rest } = m; return rest;
 }
 /** a chord listed once in a section: rows matched by pitch (its root's and the rest of its symbol), the first kept */
 function byPitch(l: MoveData[]) {

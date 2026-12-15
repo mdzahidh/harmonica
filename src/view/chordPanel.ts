@@ -40,7 +40,7 @@ function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
     // a half-step row's arrow is Intermediate's)
     ...(m.badge && (!beginner || /^[PRL]$/.test(m.badge)) ? [H('span', { class: 'mbadge' }, m.badge)] : []),
     H('span', { class: 'mtxt' },
-      H('span', { class: 'mhead' }, H('b', {}, m.other.name), ...(m.nums && !(beginner && /subV|\+6/.test(m.nums)) ? [H('span', { class: 'nums' }, of(m.nums))] : []),
+      H('span', { class: 'mhead' }, H('b', {}, m.other.name), ...(m.nums && !beginner ? [H('span', { class: 'nums' }, of(m.nums))] : [])   /* Beginner: no numerals (decision 25) */,
         H('span', { class: 'term' }, beginner ? plain(m.term, m.landsHome ?? m.home) : of(m.term)),
         ...(m.home ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : [])),
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
@@ -84,15 +84,19 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 2. its job in the key
   const job = H('div', { class: 'cjob' });
   if (j.inside) {
-    job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num, c.root, ctx.key)}` : `${j.num} in ${ctx.keyName}`,
-      ...(beginner && j.num ? [H('span', { class: 'nums' }, `(${j.num})`)] : []),
+    // Beginner: the plain degree, no numeral; Intermediate, in a minor key, where the two counts differ (III, VI, VII):
+    // the numeral, then the guitarist's count beside it (decision 25, R7C11)
+    const bridge = mid && !adv && ctx.key.kind === 'm' && /^(III|VI|VII)(?![IV])/.test(j.num);
+    job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num, c.root, ctx.key)}`
+      : bridge ? `${j.num}, ${plainDegree(j.num, c.root, ctx.key)}, in ${ctx.keyName}` : `${j.num} in ${ctx.keyName}`,
+      ...(bridge ? [info('keyRelative')] : []),
       ...(j.fn && !beginner ? [' · ', H('span', { class: 'fn' }, j.fn), info('function')] : [])));
     const line = beginner ? plainJob(j, c, ctx.key) : '';
     if (line) job.append(H('p', { class: 'plain' }, line));
     if (j.note && mid) job.append(H('p', { class: 'plain' }, j.note));
   } else {
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
-      ...(!j.num ? [] : beginner ? [H('span', { class: 'nums' }, `(${j.num})`)] : [` · ${j.num}`])));
+      ...(!j.num || beginner ? [] : [` · ${j.num}`])));
     // a role only where one holds; where none does, nothing is said about it (absence is not a claim)
     if (beginner) job.append(H('p', { class: 'plain' }, plainJob(j, c, ctx.key)));
     else if (j.why.length) job.append(H('ul', { class: 'outside' }, ...j.why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, adv)}`))));

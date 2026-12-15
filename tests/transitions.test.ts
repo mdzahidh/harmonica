@@ -19,8 +19,17 @@ describe('the helpers', () => {
     expect(numeralOf(Am, 'G', '')).toBe('VII');
     expect(numeralOf(Am, 'E', '7')).toBe('V7');
     expect(numeralOf(Am, 'G♯', '°7')).toBe('vii°7');
-    expect(numeralOf(Am, 'G♯', 'm')).toBe('♯vii');            // the L of V; vii is the minor chord on ♭7
-    expect(numeralOf(Am, 'G', 'm')).toBe('vii');
+    // decision 23: a numeral only where standard analysis writes one; by pitch, never by the root's spelling
+    expect(numeralOf(Am, 'G♯', 'm')).toBe('');                // the L of V: no numeral a teacher writes
+    expect(numeralOf(Am, 'G', 'm')).toBe('');                 // (Phrygian-side, not a mixture chord)
+    expect(numeralOf({ tonic: 'C', kind: 'm' }, 'A', '')).toBe('');          // the raised 6th's major chord: no ♭VII (R7C1, R7D2)
+    expect(numeralOf({ tonic: 'C', kind: 'm' }, 'B♭', '')).toBe('VII');
+    expect(numeralOf({ tonic: 'C♯', kind: 'm' }, 'D♭', 'm')).toBe('i');     // home respelled is still i (R7D3)
+    expect(numeralOf({ tonic: 'D♭', kind: '' }, 'C♯', '')).toBe('I');       // (R7D4)
+    expect(numeralOf({ tonic: 'C♯', kind: 'm' }, 'C', '')).toBe('');        // no ♭I (R7C12)
+    expect(numeralOf(C, 'F♯', '')).toBe('');                  // a tritone away: no ♯IV / ♭V
+    expect(numeralOf(C, 'A♭', 'm')).toBe('♭vi');              // the hexatonic pole, a doubly chromatic mediant
+    expect(numeralOf(C, 'C♯', '°7')).toBe('♯i°7');            // vii°7/ii
     expect(numeralOf(Am, 'B♭', '7')).toBe('♭II7');
     expect(numeralOf(C, 'E♭', '')).toBe('♭III');
   });
@@ -37,8 +46,8 @@ describe('the key changes the story, not the moves', () => {
   it('the same three moves out of G in any key', () => {
     const t = (k: Key) => movesOut(k, g).map(o => name(o.move.target));
     expect(t(C)).toEqual(t(Am));
-    expect(movesOut(C, g).map(o => `${o.from}→${o.to}`)).toEqual(['V→v', 'V→iii', 'V→vii']);
-    expect(movesOut(Am, g).map(o => `${o.from}→${o.to}`)).toEqual(['VII→vii', 'VII→v', 'VII→ii']);
+    expect(movesOut(C, g).map(o => `${o.from}→${o.to}`)).toEqual(['V→v', 'V→iii', 'V→']);   // (Bm in C: no numeral, decision 23)
+    expect(movesOut(Am, g).map(o => `${o.from}→${o.to}`)).toEqual(['VII→', 'VII→v', 'VII→ii']);
   });
   it('into G: home in G major, the dominant in C major, the passing step in A minor', () => {
     expect(movesIn(G, g).slice(0, 2).map(i => `${i.chord} ${i.term}`)).toEqual(['D7 Authentic cadence', 'D Authentic cadence (V, no 7th)']);
@@ -63,7 +72,8 @@ describe('the key changes the story, not the moves', () => {
     expect(movesIn(C, minor(0)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['G7 V7', 'G V', 'D♭7 ♭II7']);
   });
   it('a chord outside the key gets its secondary dominant and substitute, spelled as players write them', () =>
-    expect(movesIn(C, major(6)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C♯7 V7/♯IV', 'G7 subV7/♯IV']));
+    // (F♯ in C has no numeral: decision 23; its dominant and substitute are listed, unnumbered, not V7/♯IV)
+    expect(movesIn(C, major(6)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C♯7 ', 'G7 ']));
   it('a chord borrowed from the parallel minor gets the moves that lead to it in the key', () =>
     expect(movesIn(C, major(3)).map(i => `${i.chord} ${i.numeral}`)).toEqual(['C I', 'B♭ ♭VII', 'E7 subV7/♭III']));
 });
@@ -105,7 +115,11 @@ describe('in step with the notes (reference/key-story/data/transitions.json)', (
     const here = numeralOf(k, t.names[0], t.kind), kk = k.kind ? 'minor' : 'major';
     return [...movesOut(k, t).map(o => `${kk} out ${o.from}>${o.to}`), ...movesIn(k, t).map(i => `${kk} in ${i.numeral}>${here}`)];
   }));
-  const theirs = new Set((notes as { moves: { key: string; kind: string; from: string; to: string }[] }).moves.map(m => `${m.key} ${m.kind} ${m.from}>${m.to}`));
+  // decision 23: the notes number these targets (Bm in C; E♭m, A♭m, B♭m, C♯m, G♯m in A minor's frame) with numerals no
+  // analyst writes; the app shows the same moves, by chord name, with no numeral
+  const UNNUMBERED = new Set(['major out V>vii', 'minor out III>iii', 'minor out V>♯iii', 'minor out V>♯vii', 'minor out VI>vi', 'minor out VII>vii']);
+  const theirs = new Set((notes as { moves: { key: string; kind: string; from: string; to: string }[] }).moves
+    .map(m => `${m.key} ${m.kind} ${m.from}>${m.to}`).map(x => UNNUMBERED.has(x) ? x.replace(/>.*$/, '>') : x));
   it('every move in the notes is a move the app shows', () => expect([...theirs].filter(x => !app.has(x))).toEqual([]));
   // moves the app added since the last round, whose lines are asked of Newton (ERRATA R4)
   const PENDING = new Set(['major in V>I', 'minor in V>i']);

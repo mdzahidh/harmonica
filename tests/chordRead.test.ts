@@ -276,9 +276,10 @@ describe('THEORY-3: borrowed ♭VI and ♭II say where they go (K32)', () => {
 
   it('a borrowed chord typed as players write it is numbered by its degree, and its rows use the key’s letters', () => {
     const k = ctx('D♭', ''), num = (s: string) => readIn(read(s), k, 'intermediate').job?.num;
-    // A for B𝄫 (♭VI), D for E𝄫 (♭II), B for C♭ (♭VII), E for F♭ (♭III); a tritone above the tonic stays ♯IV, as spelled
-    expect(['A', 'D', 'B', 'E', 'G'].map(num)).toEqual(['♭VI', '♭II', '♭VII', '♭III', '♯IV']);
-    expect(readIn(read('F#'), ctx('C', ''), 'intermediate').job?.num).toBe('♯IV');
+    // A for B𝄫 (♭VI), D for E𝄫 (♭II), B for C♭ (♭VII), E for F♭ (♭III); a tritone above the tonic has no numeral
+    // (decision 23: no analyst writes ♯IV or ♭V for it)
+    expect(['A', 'D', 'B', 'E', 'G'].map(num)).toEqual(['♭VI', '♭II', '♭VII', '♭III', '']);
+    expect(readIn(read('F#'), ctx('C', ''), 'intermediate').job?.num).toBe('');
     // B up a whole step in D♭ lands on D♭m, i of the parallel minor, not C♯m
     expect(readIn(read('B'), k, 'intermediate').goes.map(g => `${g.nums} ${g.other.name}`)).toContain('♭VII → i D♭m');
     expect(readIn(read('A'), k, 'intermediate').goes.map(g => `${g.nums} ${g.other.name}`)).toEqual(
@@ -497,4 +498,23 @@ describe('THEORY-2: a respelled leading-tone 7th says whose notes it holds (the 
       }
     }
   });
+});
+
+// RR6.7 (decision 23): a numeral only where standard analysis writes one, by pitch, never by a root's spelling; a row's
+// numerals stand as a whole pair; no ♭ or ♯ on i or I; no double accidentals
+describe('numerals as analysis writes them (RR6.7)', () => {
+  it('in all 24 keys, every numeral the panel shows is one of the standard set', () => {
+    const STD = /^(?:[♭♯]?(?:VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i))(?:°|ø)?/;
+    const bad: string[] = [];
+    const NAMES = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+    for (const t of NAMES) for (const k of ['', 'm'] as const) for (const r of NAMES) for (const q of ['', 'm', '7', 'm7', 'maj7', '°7', '6']) {
+      const c = readChord(r + q); if (!c.ok) continue;
+      const rd = readIn(c.chord, ctx(t, k), 'advanced');
+      for (const n of [rd.job?.num ?? '', ...[...rd.goes, ...rd.leads].flatMap(m => (m.nums ?? '').split(/ → |\//))])
+        if (n && (/^[♭♯][Ii](?![IViv°])/.test(n) || /[♭♯]{2}|𝄪|𝄫/.test(n) || (!STD.test(n) && !/^(Ger\+6|subV7|V7|vii°7)$/.test(n)))) bad.push(`${r}${q} in ${t}${k}: ${n}`);
+      if ([...rd.goes, ...rd.leads].some(m => m.nums !== undefined && m.nums.split(' → ').some(x => !x.trim()))) bad.push(`${r}${q} in ${t}${k}: a half pair`);
+    }
+    expect([...new Set(bad)].slice(0, 10)).toEqual([]);
+  }, 60000);
+
 });
