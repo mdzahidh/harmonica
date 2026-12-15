@@ -76,7 +76,8 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     if (!o.none?.[best]) pick(best);
   });
   // each box's name over the middle of its box, "A (4) box" in one line (in two on the narrow neck, "A (4)" over
-  // "box"); with a chord, the shape the chord takes there, "E (1) shape": "shape" for a chord's form, "box" for the
+  // "box"); with a chord, the shape the chord takes there, "E shape", with no number: a number is a box's, and the
+  // chord's shape in a box is mostly not that box's letter (RRA2). "shape" for a chord's form, "box" for the
   // position (decision 7); never a bare letter, which would read as a note or a chord; where boxes overlap so much that two
   // names would touch (E major's E and D boxes, a fret apart), they part just enough
   const PILL = narrow ? 36 : 70, GAP = 3, TOP = 4, PH = narrow ? 31 : 20;
@@ -94,15 +95,15 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     const why = o.none?.[i] ?? null;
     const g = S('g', { class: 'boxlab' + (on ? ' on' : '') + (why ? ' none' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(on),
       ...(why ? { 'aria-disabled': 'true' } : {}),
-      'aria-label': o.chord ? `${o.chord.name} in its ${sh} shape (${no}), the ${b.shape} box, frets ${b.lo} to ${b.hi}`
+      'aria-label': o.chord ? `${o.chord.name} in its ${sh} shape, in the ${b.shape} box (${shapeNo(b.shape)}), frets ${b.lo} to ${b.hi}`
         : `The ${b.shape} box (${no}), frets ${b.lo} to ${b.hi}` });
     g.append(S('title', {}, why ?? (o.chord
-      ? `${o.chord.name} in its ${sh} shape (${no}), in ${keyName}’s ${b.shape} box, frets ${b.lo}–${b.hi}`
+      ? `${o.chord.name} in its ${sh} shape, in ${keyName}’s ${b.shape} box (box ${shapeNo(b.shape)}), frets ${b.lo}–${b.hi}`
       : `The ${b.shape} box of ${keyName}, frets ${b.lo}–${b.hi}, where its home chord takes the ${b.shape} shape: box ${no}, numbered from the E box (root on the 6th string)`
         + (minor ? `; the same as minor pentatonic box ${no}` : '')) + '. Click to pick it'),
       S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
     const t = S('text', { x: cx, y: top + 13, 'text-anchor': 'middle' }), word = o.chord ? 'shape' : 'box';
-    t.append(S('tspan', { class: 'l' }, sh), S('tspan', { class: 'n', dx: 2 }, `(${no})`));
+    t.append(S('tspan', { class: 'l' }, sh), ...(o.chord ? [] : [S('tspan', { class: 'n', dx: 2 }, `(${no})`)]));
     if (narrow) g.append(t, S('text', { x: cx, y: top + 25, 'text-anchor': 'middle', class: 'w' }, word));
     else { t.append(S('tspan', { class: 'w', dx: 4 }, word)); t.setAttribute('y', String(top + 14)); g.append(t); }
     const go = (e: Event) => { e.stopPropagation(); if (!why) pick(i); };

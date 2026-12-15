@@ -611,7 +611,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Batch note (2026-12-14):** decision 5's sentence stays word for word where it was agreed; each article now leads up to it instead of opening on it. A chord tone held at its fret (the IV's ♭7) carries no tag. The picture is titled "Blue notes are areas, not frets". Kept as it is: the legend's "home: A, drawn on A minor's map" beside the panel's "the map is C major's" (the same map; the legend's wording was settled in B11).
 
 ### RR4.8 · RRA2 · A number belongs to a box, never to a shape
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-14 RR4.8
 - **Outcome:** with a chord on the neck a label reads "G shape" with no number; with no chord, "C (3) box".
 - **Test:** unit, every chord of C major and A minor; ui-check `one-name`.
 - **Evidence:** audits/review-rr4-a.md (RRA2).

@@ -10,7 +10,7 @@ The panel under the map shows the key on a guitar in standard tuning, high E on 
 ## Two layers
 
 - **The backdrop:** the key's seven notes over the whole neck, small and dim. A red star marks the key's home wherever it is, as on the map.
-- **On top, drawn bold:** what you are looking at, either the scale (or one of its [[modes|modes]]) or the chord on display. It is shown in the box picked, or with **All boxes** over the whole neck. Click a box's name to pick it ("C (3) box"; with a chord on display, the shape the chord takes there, "E (1) shape"); the same box is used everywhere in the app ([[boxes]]).
+- **On top, drawn bold:** what you are looking at, either the scale (or one of its [[modes|modes]]) or the chord on display. It is shown in the box picked, or with **All boxes** over the whole neck. Click a box's name to pick it ("C (3) box"; with a chord on display, the shape the chord takes there, "E shape", with no number: the numbers belong to the boxes); the same box is used everywhere in the app ([[boxes]]).
 
 ## Labels and the 1
 

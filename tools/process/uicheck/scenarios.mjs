@@ -398,12 +398,17 @@ export const SCENARIOS = [
       if (tags.some(x => /7th harmonic/.test(x))) bad.push('a move is tagged "7th harmonic"'); if (!tags.some(x => /blue 7th/.test(x))) bad.push('no move is tagged "blue 7th"');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'one-name', finding: 'S3, KB-kingdoms', does: 'In C major the neck names its five places "boxes" ("C (3) box"); type G and they name the shape G takes in each ("D (2) shape"). Pick the note F♯: it is "Outside C major". The legend\'s distance is in half steps, not frets. In the Blues view the legend and the blues basics call A, D and E "the three roots", never "the fundamentals" or a parent and a child, and nothing on screen says "the Blues Bend", "clashes" or "semitone".',
+  { name: 'one-name', finding: 'S3, KB-kingdoms, RRA2, RRA3', does: 'In C major the neck names its five places "boxes" ("C (3) box"); type G and they name the shape G takes in each, with no number ("G shape": a number belongs to a box). In A minor, Key basics heads its first step "Three roots of C major (I, IV, V)" and calls C "C major\'s home", not "home". Pick the note F♯: it is "Outside C major". The legend\'s distance is in half steps, not frets. In the Blues view the legend and the blues basics call A, D and E "the three roots", never "the fundamentals" or a parent and a child, and nothing on screen says "the Blues Bend", "clashes" or "semitone".',
     async run(t) { const bad = [], pg = await t.open('/#C'); await pg.waitForTimeout(150);
       const words = async () => pg.$$eval('.dock-body g.boxlab:not(.all) .w', e => [...new Set(e.map(x => x.textContent.trim()))]);
       const w0 = await words(); if (w0.join() !== 'box') bad.push(`with no chord the boxes are called: ${w0.join(', ')}`);
       await type(pg, 'G'); await pg.waitForTimeout(150);
       const w1 = await words(); if (w1.join() !== 'shape') bad.push(`with G on the neck the labels say: ${w1.join(', ')}`);
+      const nums = await pg.$$eval('.dock-body g.boxlab:not(.all) text', e => e.map(x => x.textContent.trim()).filter(x => /\(\d\)/.test(x)));
+      if (nums.length) bad.push(`with G on the neck a shape carries a number: ${nums.join(', ')}`);
+      { const m = await t.open('/?kb=keyBasics#9m'); await m.waitForTimeout(250); const kb = ((await m.textContent('aside.kb')) ?? '').replace(/\s+/g, ' ');
+        if (!kb.includes('Three roots of C major (I, IV, V)')) bad.push('A minor: the first step is not headed "Three roots of C major (I, IV, V)"');
+        if (!kb.includes('C major’s home')) bad.push('A minor: C is not called "C major’s home"'); await m.close().catch(() => {}); }
       const fs = pg.locator('.mapwrap svg g.note', { hasText: /^F♯/ }).first();
       if (await fs.count()) { await fs.click({ force: true }); await pg.waitForTimeout(150);
         const txt = await panelText(pg); if (!/Outside C major/.test(txt) || /Off the/.test(txt)) bad.push(`F♯: "${txt.slice(0, 80)}"`); } else bad.push('no F♯ on the map');
