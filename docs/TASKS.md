@@ -86,7 +86,7 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 26 | Numerals in minor keys counted the classical way (III VI VII) beside notes counted against the major scale (♭3 ♭6 ♭7), which needed bridge text. | One count on screen, the guitarist's and jazz count against the major scale, for notes and chords: i ii° ♭III iv v ♭VI ♭VII in minor (V, vii° on the raised 7th). The classical count is in the knowledge base. Beginner's map keeps its numerals as marks, as every level shows them. No text bridges two counts or two levels. | agreed 2026-12-14 (Zahid: "stick to one way, the best modern way") |
 | 27 | RR2F12: the Blues panel shows numerals (I7 IV7 V7) at Beginner, where decision 25 shows the Key view's plain degree only. | Keep them. "One, four, five" is how the blues is taught from the first lesson, and the counts agree in a blues (no minor-key mismatch). Decision 25 is about the Key view's minor-key degrees; the Blues view is the exception, written down. | agreed 2026-12-15 (Zahid: "agree to all the recommendations") |
 | 28 | RR2F16: a minor chord's form is called "E shape", "A shape" (Am 577555 "in its E shape"). | "Em shape", "Am shape", "Dm shape" for a minor chord's form, the players' name; "E box" stays the name of the place. The `boxes` article changes with it. | agreed 2026-12-15 |
-| 29 | RR2A4: the root-position diminished triad on string sets 6–4 and 5–3 (B–D–F at 7–5–3, five frets) is not drawn. | Zahid agreed "keep it undrawn" (the article now says only what is true: a five-fret stretch). Claude then revised the recommendation: draw it like every other inversion (VOIC-4: every inversion on every set), with a short note that it is a stretch near the nut (comfortable at 14–12–10). | waits on Zahid (revised recommendation asked 2026-12-15) |
+| 29 | RR2A4: the root-position diminished triad on string sets 6–4 and 5–3 (B–D–F at 7–5–3, five frets) is not drawn. | Draw it like every other inversion (VOIC-4: every inversion on every set), with a short stretch note: "a five-fret stretch near the nut, easier higher up" (B° at 7–5–3 on strings 6–4, 14–12–10 on 5–3). | agreed 2026-12-15 (Zahid: "I definitely have seen players play with such stretch") |
 | 30 | RR2D19: the app's own cadence labels ("Rock cadence", "Pachelbel step", "Aeolian rise") read as textbook terms. | Lower-case the app's own labels, no capital "Cadence" ("rock cadence (V–IV–I)", "Pachelbel step"), and one ⓘ line that "Mixolydian", "subtonic" and "Aeolian cadence" are names from rock and pop analysis, not the common-practice textbooks. The two wording slips in D19 are fixed with it. | agreed 2026-12-15 |
 | 31 | RR2D20: a home minor-major 7th (AmMaj7 in A minor) is given harmonic minor only. | Name melodic minor ("jazz minor") first, the jazz player's choice: its 6th is a whole step above the 5th, where harmonic minor's ♭6 is a half step above it and rubs (an avoid note); with melodic minor the 9, 11 and 13 are all available. Harmonic minor stays as the second scale. | agreed 2026-12-15 (Zahid: "I myself would love to learn about" it) |
 | 32 | RR2D11 (second half): F/G and Dm7/G in C are read as "In C major" and nothing more. | Read a major triad or m7 over the note a whole step above its root as the sus dominant on the bass: Dm7/G = G C D F A = G9sus4, F/G = G11 (no 5th); "V9sus4 in C major: the dominant without its leading tone, a softer pull home", resolving to I directly or through V7 (Gsus → G7 → C). | agreed 2026-12-15 |
@@ -834,12 +834,13 @@ Done with Zahid, by day: he converges by reacting to a running build.
   (the blues moves' guide tones, chord naming of symmetric chords).
 - **Test:** kb tests, the tips snapshot.
 
-### RR6.22 · RR2D-low, RR2F-low · Decisions 27, 28, 30, 31, 32
+### RR6.22 · RR2D-low, RR2F-low, RR2A4 · Decisions 27–32
 **Tier:** theory · **Status:** todo
 - **Outcome:** the Blues view's numerals at Beginner written down as decision 25's exception (27); "Em shape" for a
   minor chord's form, and the `boxes` article with it (28); the app's own cadence labels in lower case, with the
   ⓘ line on rock-analysis names, and D19's two wording slips (30); melodic minor first over a home minor-major 7th
-  (31); F/G and Dm7/G read as the sus dominant (32). Decision 29 waits on Zahid.
+  (31); F/G and Dm7/G read as the sus dominant (32); the root-position diminished triad on the low string sets
+  drawn, with its stretch said (29).
 - **Test:** unit tests for each, the panel and tips snapshots accepted for exactly these changes.
 
 ### RR6.17 · — · The knowledge base reads like a book (F30)

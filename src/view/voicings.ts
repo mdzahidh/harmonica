@@ -472,7 +472,9 @@ export function triadOver(bass: number, triad: number[], home: number): Voicing 
   return best?.[1] ?? null;
 }
 
-export interface NeckTriad { set: number; inv: number; frets: number[] }
+/** `stretch`: the shape spans five frets (a diminished triad in root position on strings 6–4 or 5–3, B–D–F at
+ *  7–5–3): drawn like every other inversion (VOIC-4, decision 29), with a note that it is a stretch */
+export interface NeckTriad { set: number; inv: number; frets: number[]; stretch?: true }
 /** a three-note chord in close position on each set of three adjacent strings (0: E A D … 3: G B E), in every
  *  inversion, up the neck to maxFret: the triads guitarists learn string set by string set. cyc: its pitch
  *  classes rising from the root (A C E); inversion i puts cyc[i] lowest. Each shape fits a four-fret window */
@@ -485,7 +487,11 @@ export function closeTriads(cyc: number[], maxFret = 15): NeckTriad[] {
       let m = TUNING[set] + f0;
       const fr = [f0];
       for (let i = 1; i < 3; i++) { m += mod(want[i] - m, 12) || 12; fr.push(m - TUNING[set + i]); }   // the next one up
-      if (fr.every(f => f >= 0 && f <= maxFret) && Math.max(...fr) - Math.min(...fr) <= 3) out.push({ set, inv, frets: fr });
+      // (a span of four frets between the outer notes, five frets under the hand, is only the root-position
+      // diminished triad on the two low sets, two minor 3rds each two frets back: players do play it, a stretch near
+      // the nut and easier higher up, so it is drawn and marked: decision 29, RR2A4)
+      const span = Math.max(...fr) - Math.min(...fr);
+      if (fr.every(f => f >= 0 && f <= maxFret) && span <= 4) out.push({ set, inv, frets: fr, ...(span === 4 ? { stretch: true as const } : {}) });
     }
   }
   return out.sort((a, b) => a.set - b.set || Math.min(...a.frets) - Math.min(...b.frets));

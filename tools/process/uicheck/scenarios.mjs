@@ -373,6 +373,16 @@ export const SCENARIOS = [
       }
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'dim-stretch', finding: 'RR2A4, decision 29', does: 'In C major at Intermediate type B° and show its triads on strings 6–4 across all boxes: the root-position shape at 7–5–3 is drawn like every other inversion, and the line under the neck says "Root position on strings 6–4: a five-fret stretch near the nut, easier higher up."',
+    async run(t) { const pg = await t.open('/#0'); await pg.click('button[data-level=intermediate]'); await type(pg, 'B°'); await pg.waitForTimeout(150);
+      await pg.locator('.dock-body button', { hasText: /^Triads$/ }).first().click(); await pg.waitForTimeout(120);
+      await pg.locator('.dock-body button', { hasText: /^6–4$/ }).first().click(); await pg.waitForTimeout(120);
+      await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
+      const titles = await pg.$$eval('.dock-body polyline.fd-link > title', e => e.map(x => x.textContent));
+      const cap = ((await pg.textContent('.dock-body')) ?? '').replace(/\s+/g, ' ');
+      check(titles.some(x => /^root position: a five-fret stretch/.test(x)) && cap.includes('Root position on strings 6–4: a five-fret stretch near the nut, easier higher up.'),
+        `titles: ${titles.join(' | ')}`); } },
+
   { name: 'neck-held', finding: 'G5', does: 'In C major type Cmaj7 and pick the third box (frets 4–8): the neck draws the top-string form, xxx557, not the six-string barre 875557, whose notes two frets past the barre on both sides no hand reaches.',
     async run(t) { const got = await neckShape(t, '0', 'Cmaj7', 2); check(got === 'xxx557', `Cmaj7 in C's box at frets 4–8: ${got}`); } },
 

@@ -73,6 +73,7 @@ export function degree(root: string, n: string, tension = false) {
 const SETS = ['6–4', '5–3', '4–2', '3–1'];
 /** a close triad by its bass: the root, the 3rd or the 5th lowest */
 const INV = ['root position', '1st inversion', '2nd inversion'], INV_TAG = ['R', '1st', '2nd'];
+const STRETCH = 'a five-fret stretch near the nut, easier higher up';
 /** a close triad's tag and its title, by the note in the bass: R, 1st, 2nd; a sus triad, with no 3rd to invert on,
  *  names its bass note, 4th (or 2nd) and 5th (R7F10) */
 export function invTag(pcs: number[], inv: number): [string, string] {
@@ -330,10 +331,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
           if (!bold.has(at)) { bold.set(at, pcAt(tr.set + i, f)); if (shapeOn) tri.add(at); }
         });
         const ln = S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' });
-        ln.append(S('title', {}, INV[tr.inv])); under.push(ln);
+        ln.append(S('title', {}, INV[tr.inv] + (tr.stretch ? `: ${STRETCH}` : ''))); under.push(ln);
         linked.push(tr); if (advanced) tagged.push(tr);       // its inversion tagged once every dot is placed (below)
         drawn.push(tr);
       }
+      // (a root-position diminished triad on a low set is drawn, and said to be a stretch: decision 29)
+      if (drawn.some(tr => tr.stretch)) caption.push(H('p', { class: 'cc-note' }, `Root position on strings ${[...new Set(drawn.filter(tr => tr.stretch).map(tr => SETS[tr.set]))].join(' and ')}: ${STRETCH}.`));
       if (own.length > 1) caption.push(H('div', { class: 'alts' }, H('span', { class: 'cc-note' }, 'Triad:'),
         seg('Triad', own.map((q, i) => [String(i), q.name] as const), String(triadPick), q => { triadPick = +q; redraw(); })));
     } else caption.push(H('p', { class: 'cc-shape' }, `${c!.name} holds no triad.`));

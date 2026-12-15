@@ -323,13 +323,24 @@ describe('RR6.21: the articles and tips, second fresh read', () => {
     expect(body('fit')).toContain('3 of 5 on I, 4 of 5 on IV, 2 of 5 on V');
     expect(readFileSync('src/view/tips.ts', 'utf8')).not.toMatch(/most relaxed stretch/);
   });
-  it('RR2A4: a root-position diminished triad is a five-fret stretch on the low sets, which the app does not draw', async () => {
+  it('RR2A4, decision 29: a root-position diminished triad on the low sets is drawn, marked as a five-fret stretch, and nothing else is', async () => {
     const { closeTriads } = await import('../src/view/voicings');
     const roots = closeTriads([11, 2, 5]).filter(t => t.inv === 0);
-    expect(roots.some(t => t.set < 2)).toBe(false);
-    expect(roots.some(t => t.set === 2) && roots.some(t => t.set === 3)).toBe(true);
-    expect(body('closeTriads')).not.toMatch(/does not fit a hand/);
-    expect(body('closeTriads')).toContain('is a five-fret stretch on the two lowest sets (B–D–F at 7–5–3)');
+    // every inversion on every set (VOIC-4): B–D–F at 7–5–3 on strings 6–4, and 14–12–10 on strings 5–3
+    for (const set of [0, 1, 2, 3]) expect(roots.some(t => t.set === set), `set ${set}`).toBe(true);
+    expect(roots.filter(t => t.set === 0).map(t => t.frets)).toContainEqual([7, 5, 3]);
+    expect(roots.filter(t => t.set === 1).map(t => t.frets)).toContainEqual([14, 12, 10]);
+    expect(roots.filter(t => t.set < 2).every(t => t.stretch)).toBe(true);
+    // the only five-fret shapes, over every triad (major, minor, diminished, augmented, sus2, sus4) on every root
+    // and inversion, are the diminished triad's root position on the two low sets
+    const KINDS: [string, number[]][] = [['', [0, 4, 7]], ['m', [0, 3, 7]], ['°', [0, 3, 6]], ['+', [0, 4, 8]], ['sus2', [0, 2, 7]], ['sus4', [0, 5, 7]]];
+    for (let r = 0; r < 12; r++) for (const [k, iv] of KINDS) for (const t of closeTriads(iv.map(i => (r + i) % 12))) {
+      const span = Math.max(...t.frets) - Math.min(...t.frets);
+      expect(span <= 4 && (span === 4) === !!t.stretch, `${r}${k}`).toBe(true);
+      if (t.stretch) expect(k === '°' && t.inv === 0 && t.set < 2, `${r}${k} set ${t.set} inv ${t.inv}`).toBe(true);
+    }
+    expect(body('closeTriads')).not.toMatch(/does not fit a hand|upper two only/);
+    expect(body('closeTriads')).toContain('spans five frets (B–D–F at 7–5–3 on strings 6–4)');
   });
   it('RR2A5: a triad’s half-step moves are the five the app lists, P and L among them', async () => {
     const { readChord } = await import('../src/view/chordText');

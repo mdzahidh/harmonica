@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // The neck under the map (src/view/neckDock.ts), rendered in-process: what it draws in a box, and what it names.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderDock, showOnNeck } from '../src/view/neckDock';
 import { pickBox } from '../src/view/neck';
 import { readChord } from '../src/view/chordText';
@@ -96,5 +96,21 @@ describe('decision 28 (RR2F16): a minor chord’s form is the “Em shape”, th
     renderDock(scale, { T: 'A', home: { name: 'A', minor: true }, key: { tonic: 'A', kind: 'm' }, keyName: 'A minor', chord: null, level: 'intermediate' });
     const titles = [...scale.querySelectorAll('g.boxlab:not(.all) > title')].map(t => t.textContent ?? '');
     expect(titles.some(t => /The E box of A minor, frets 4–8, where its home chord takes the Em shape/.test(t)), titles.join(' | ')).toBe(true);
+  });
+});
+
+describe('decision 29 (RR2A4): the root-position diminished triad on the low sets is drawn, with its stretch said', () => {
+  it('B° in C major, all four sets along the whole neck: drawn at 7–5–3 and 14–12–10, the caption and the line’s title say it is a stretch', async () => {
+    localStorage.setItem('harmonica-neck', JSON.stringify({ shape: false, triads: true, triadSet: -1, all: true }));
+    vi.resetModules();
+    const dock = await import('../src/view/neckDock'), text = await import('../src/view/chordText');
+    const r = text.readChord('B°'); if (!r.ok) throw new Error('B°');
+    const el = document.createElement('div');
+    dock.showOnNeck('chord');
+    dock.renderDock(el, { T: 'C', home: { name: 'C', minor: false }, key: { tonic: 'C', kind: '' }, keyName: 'C major', chord: r.chord, level: 'intermediate' });
+    expect(el.textContent).toContain('Root position on strings 6–4 and 5–3: a five-fret stretch near the nut, easier higher up.');
+    const titles = [...el.querySelectorAll('polyline.fd-link > title')].map(t => t.textContent);
+    expect(titles.filter(t => t === 'root position: a five-fret stretch near the nut, easier higher up').length).toBe(2);
+    localStorage.removeItem('harmonica-neck');
   });
 });
