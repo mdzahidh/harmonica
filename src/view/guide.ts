@@ -8,7 +8,7 @@ import { MAP_TIPS, NECK_TIPS, RANK, tipFits, tipText, type Lv, type Tip } from '
 const EVERY = 45_000;
 
 /** what a help card holds: its name, its articles (in order, for one view each), its tips */
-interface Spec { name: string; label: string; store: string; links: [string, string, Tip['view'], Lv?][]; tips: Tip[] }
+interface Spec { name: string; label: string; store: string; links: [string, Tip['view'], Lv?][]; tips: Tip[] }
 // ---- the learner's level: Beginner sees the first articles and only how-to tips, without the distances
 let level: Lv = 'intermediate';
 const guides: (() => void)[] = [];
@@ -17,20 +17,20 @@ export function setGuideLevel(lv: Lv) { level = lv; guides.forEach(f => f()); }
 const MAP: Spec = {
   name: 'The map', label: 'Help with the map', store: 'harmonica-tip',
   // (the drafts, harmonicsChords, kingdoms, bluesLeads and bluesGreats, return here once written; decision 13)
-  links: [['readingMap', 'How to read this map', 'key'],
-    ['moves', 'One-step moves: P, R and L', 'key'],
-    ['vl', 'Voice-leading distance (VL)', 'key', 'intermediate'], ['td', 'Tonal distance (TD)', 'key', 'intermediate'],
-    ['bluesBasics', 'Blues basics: how the blues is built', 'blues'], ['bends', 'Bends, curls and slides', 'blues'],
-    ['bluesMoves', 'Moves between the blues’ chords', 'blues', 'intermediate']],
+  links: [['readingMap', 'key'],
+    ['moves', 'key'],
+    ['vl', 'key', 'intermediate'], ['td', 'key', 'intermediate'],
+    ['bluesBasics', 'blues'], ['bends', 'blues'],
+    ['bluesMoves', 'blues', 'intermediate']],
   tips: MAP_TIPS,
 };
 const NECK: Spec = {
   name: 'On the neck', label: 'Help with the neck', store: 'harmonica-tip-neck',
   // (the draft scaleBuilt returns here once written)
-  links: [['boxes', 'The five boxes (CAGED)', 'key'], ['closeTriads', 'Triads on the neck', 'key', 'intermediate'],
-    ['modes', 'Modes and chord scales', 'key', 'intermediate'],
-    ['pentatonic', 'The minor pentatonic', 'blues'], ['bluesScale', 'The blues scale', 'blues', 'intermediate'], ['majorPentatonic', 'The major pentatonic', 'blues', 'intermediate'],
-    ['blue3', 'The blue third', 'blues']],
+  links: [['boxes', 'key'], ['closeTriads', 'key', 'intermediate'],
+    ['modes', 'key', 'intermediate'],
+    ['pentatonic', 'blues'], ['bluesScale', 'blues', 'intermediate'], ['majorPentatonic', 'blues', 'intermediate'],
+    ['blue3', 'blues']],
   tips: NECK_TIPS,
 };
 export const mapHelp = () => help(MAP);
@@ -59,7 +59,8 @@ function help(spec: Spec, inBar = false): Guide {
   // the head: a help mark (a ? in a ring, in the text's color); open, the card drops over the legend
   const head = H('button', { type: 'button', class: 'gd-head', 'aria-expanded': String(open), 'aria-label': spec.label, title: `${spec.label}: articles, and a tip` }, helpIcon());
   // only finished articles: a draft is not on a learner's path (decision 13)
-  const linkEls = spec.links.filter(([id]) => ARTICLES.has(id)).map(([id, t, v, min]) => [term(id, t), v, min ?? 'beginner'] as const);
+  // (each link reads as its article's own title: the card and the drawer name it alike, U7)
+  const linkEls = spec.links.filter(([id]) => ARTICLES.has(id)).map(([id, v, min]) => [term(id), v, min ?? 'beginner'] as const);
   const links = H('div', { class: 'gd-links' }, ...linkEls.map(([b]) => b));
   const text = H('p', { class: 'gd-text' });
   const more = H('button', { type: 'button', class: 'gd-more' }, 'More');

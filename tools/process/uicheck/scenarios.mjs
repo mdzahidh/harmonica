@@ -234,13 +234,20 @@ export const SCENARIOS = [
       await pg.locator('button.info:visible').first().click(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(150);
       check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },
 
-  { name: 'kb-articles', finding: 'U7', does: 'Open the knowledge base: it opens on its start page, which offers places to begin, and one of them opens its article (Back returns to the start). Open every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
+  { name: 'kb-articles', finding: 'U7', does: 'Open the knowledge base: it opens on its start page, which offers places to begin, and one of them opens its article (Back returns to the start). The help cards’ links read as the titles of the articles they open. Open every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
     async run(t) { const pg = await t.open('/'); await pg.click('button.kb-open');
       check((await pg.textContent('.kb-page h2')).trim() === 'Start here', `it opens on "${(await pg.textContent('.kb-page h2')).trim()}", not its start page`);
       const starts = pg.locator('.kb-start-item'); check(await starts.count() >= 3, `the start page offers ${await starts.count()} places to begin`);
       const first = (await starts.first().locator('b').textContent()).trim(); await starts.first().click();
       check((await pg.textContent('.kb-page h2')).trim() === first, `a place to begin, "${first}", opens "${(await pg.textContent('.kb-page h2')).trim()}"`);
       await pg.click('aside.kb button[aria-label=Back]'); check((await pg.textContent('.kb-page h2')).trim() === 'Start here', 'Back does not return to the start page');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+      // the help cards' links read as their articles' titles (U7): the link's text opens its tooltip, "<title>: <summary>"
+      for (const label of ['Help with the map', 'Help with the neck']) { await pg.click(`button.gd-head[aria-label="${label}"]`); await pg.waitForTimeout(120);
+        for (const [txt, tip] of await pg.$$eval('.guide .gd-links .kb-term', e => e.filter(x => x.getClientRects().length).map(x => [x.textContent.trim(), x.title])))
+          check(tip.startsWith(txt + ': '), `${label}: the link "${txt}" opens "${tip.split(': ')[0]}"`);
+        await pg.click(`button.gd-head[aria-label="${label}"]`); await pg.waitForTimeout(80); }
+      await pg.click('button.kb-open'); await pg.waitForTimeout(120);
       const n = await pg.$$eval('.kb-item', e => e.length); check(n >= 50, `only ${n} articles listed`);
       for (let i = 0; i < n; i++) { const it = pg.locator('.kb-item').nth(i), name = (await it.textContent()).trim(); await it.click();
         check((await pg.textContent('.kb-page h2')).trim() === name, `${name}: the page is titled otherwise`);
