@@ -613,13 +613,15 @@ export const SCENARIOS = [
 
   { name: 'aug-second', finding: 'K16', does: 'In A minor and in F♯ minor, type the ii° chord: at Intermediate its row to V says "F → G♯ is an augmented 2nd. In part-writing F falls to E and the leading tone is reached from above." (in F♯ minor D → E♯, falling to C♯); at Beginner it says nothing of it.',
     async run(t) { const bad = [], pg = await t.open('/');
-      const row = () => pg.$$eval('aside.panel .mrow', rs => rs.map(r => r.textContent.replace(/\s+/g, ' ')).find(x => x.includes('ii° → V')) ?? '');
+      // (Beginner shows no numerals, decision 25: its row to V is found by V's name, E or E7 in A minor)
+      const row = (lv, V) => pg.$$eval('aside.panel .mrow', (rs, [lv, V]) => rs.map(r => r.textContent.replace(/\s+/g, ' ').trim())
+        .find(x => lv === 'beginner' ? new RegExp(`^${V}7?(?![m♯♭0-9°ø])`).test(x) : x.includes('ii° → V')) ?? '', [lv, V]);
       for (const [r, ii, b6, lt, five] of [[9, 'B°', 'F', 'G♯', 'E'], [6, 'G♯°', 'D', 'E♯', 'C♯']]) {
         await pg.click(`header button[data-r="${r}"][data-k="m"]`);
         for (const lv of ['intermediate', 'beginner']) {
           await pg.click(`button[data-level=${lv}]`); await pg.fill('#chord-in', ''); await pg.fill('#chord-in', ii); await pg.waitForTimeout(30);
-          const x = await row(), says = x.includes(`${b6} → ${lt} is an augmented 2nd. In part-writing ${b6} falls to ${five} and the leading tone is reached from above.`);
-          if (!x) bad.push(`${ii} (${lv}): no ii° → V row`);
+          const x = await row(lv, five), says = x.includes(`${b6} → ${lt} is an augmented 2nd. In part-writing ${b6} falls to ${five} and the leading tone is reached from above.`);
+          if (!x) bad.push(`${ii} (${lv}): no row to V`);
           else if (lv === 'intermediate' && !says) bad.push(`${ii} (${lv}): the row does not say ${b6} → ${lt} is an augmented 2nd`);
           else if (lv === 'beginner' && x.includes('augmented')) bad.push(`${ii} (beginner): the row speaks of an augmented 2nd`); } }
       check(!bad.length, bad.join(' · ')); } },
