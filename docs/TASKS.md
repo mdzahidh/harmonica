@@ -76,6 +76,8 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 16 | RNB3: borrowed chords other than ♭VII (the fresh read of RR3). | Proposed, not agreed: the derivation decision 8 uses for ♭VII, everywhere: the chord's tones plus the key's own notes where they make a scale players use. E♭ and E♭maj7 in C: E♭ Lydian (E♭ F G A B♭ C D), not E♭ Ionian, whose A♭ neither the chord nor the key has; Gm and Gm7 in C: G Dorian (the key's E), not G Phrygian. A♭ (♭VI) and Fm (iv) stay as now: the key's notes make no scale players use there. The other convention takes the source key's notes (C minor: E♭ Ionian, G Phrygian); both are taught, and one should hold throughout. | proposed 2026-12-14 (batch: Zahid's) |
 | 17 | RRA1: the figure on screen is TD₁₂, the sentence beside it defines pure TD (C → E: 4.74 shown, 6.97 by the sentence). | Every figure shown is labeled **TD₁₂**; plain "TD" means the pure measure only. The main screen says no more than that it is the app's own measure, on the frets; the definition and the difference (the fret cannot tell G♯ from A♭) are one ⓘ away, in the `td` article. This replaces decision 6's "the sentence wherever TD is introduced": the sentence stays in the article. | agreed 2026-12-14 (Zahid, feedback F12) |
 | 18 | RRB6: *Blues basics*, a harmonics account, is offered at Beginner. | Keep it at Beginner (Zahid: the harmonic series is what lifted him out of the beginner phase; it can spark the curiosity that carries a learner on). The finding is declined. The plain statement still comes first (GOALS, principles of G1), and each statement is hedged as RR4.2 and RR4.7 word it. | agreed 2026-12-14 (Zahid, feedback F13) |
+| 19 | RSA11: in a minor key Beginner reads "the 3 chord (III)" for a chord whose root the map labels ♭3. | Proposed, not agreed: say "the ♭3 chord (III)", "the ♭6 chord (VI)", "the chord on the ♭7 (VII)" and "the chord on the raised 7th (vii°)", so the words match the map's note numbers (decision 2) and the classical numeral stays in brackets. The other choice keeps the words by the numeral. | proposed 2026-12-14 (batch: Zahid's) |
+| 20 | RSB12: at Beginner the map shows P, R and L badges, and the panel's rows no longer carry the letters. | Proposed, not agreed: the row shows its letter at Beginner too, beside the plain words ("P · Same root, other mood"): one convention everywhere, and the words explain the letter. The other choice takes the badges off Beginner's map and rewords the tip and the popup. | proposed 2026-12-14 (batch: Zahid's) |
 
 ## RR0 · Ground
 
@@ -669,6 +671,67 @@ The app's own model called its own, one explanation called one explanation, stan
   control it points at.
 - **Test:** the Beginner-words sweep extended to every popup and tip; each tip's control exists at its level.
 - **Evidence:** b §10.
+
+### RR5.5 · RSB1, RSA3 · A blues in E♭ or A♭ is spelled in flats everywhere
+**Tier:** theory · **Status:** todo
+- **Outcome:** in the Blues view every chord name on the map and every note and chord a popup names is spelled
+  from the blues' root as the view names it (E♭, A♭): no D♯m, no "E♯" for F, no "the D♯ minor scale, E♯ and B".
+- **Test:** unit, all 12 roots: each name a blues popup gives is one the panel gives; no Beginner map name in a
+  flat blues carries a sharp.
+- **Evidence:** audits/review-rr5-b.md (RSB1).
+
+### RR5.6 · RSB2, RSB3, RSB8 · The popups name chords and keys as the screen does
+**Tier:** theory · **Status:** todo
+- **Outcome:** "What leads here" at Beginner uses the panel's plain words and the chord names on the map, with no
+  slash numeral; at every level a deceptive cadence "leads to" its chord, it does not "pull toward" it. The loop of
+  P and L starts and ends on the picked chord's own name. A neighboring key is named in the same spelling family as
+  the sentence (D♯ minor's neighbor is A♯ minor; B♭ minor's is E♭ minor), and a key the app lists under another
+  name says so once.
+- **Test:** unit, 24 keys × 24 chords: no listed term at Beginner; the loop's first and last names are the map's;
+  each neighbor key is a fifth away as spelled.
+- **Evidence:** audits/review-rr5-b.md.
+
+### RR5.7 · RSB4, RSB5, RSB7, RSB9, RSB10 · The last Beginner popups and tips
+**Tier:** theory · **Status:** todo
+- **Outcome:** plain answers at Beginner for the blues moves, the lead ("one of the chord's own notes, or its
+  9th"), the neck and the bends popups; the "All boxes" sentence is not in Beginner's tip; the open-strings fact is
+  said under "Here" only where it is about the root on screen; the red band's tip says "its one diminished chord".
+- **Test:** the `beginner-popups` scenario extended (guide tone, harmonic, mode, All boxes); the tips test.
+- **Evidence:** audits/review-rr5-b.md.
+
+### RR5.8 · RSB6, RSB11 · "resolve" only where a note that rubs lands on a chord tone
+**Tier:** theory · **Status:** todo
+- **Outcome:** a move tagged "resolve" starts on a note that does not fit the chord; a move from one chord tone to
+  another is an "arrival" or carries no tag; the definition's examples are moves that start on a rub.
+- **Test:** unit, all 12 roots: every "resolve" starts on a note `markOver` does not call a fit.
+- **Evidence:** audits/review-rr5-b.md.
+
+### RR5.9 · RSA4, RSA17 · One name for a chord at Beginner: on the map, in the panel's head and in its rows
+**Tier:** theory · **Status:** todo
+- **Outcome:** the name Beginner's map draws is the name the panel opens with (G, notes G B D, never A𝄫), and a
+  row names its chord as the map draws it. A chord from outside the key takes the name players write.
+- **Test:** unit, every triangle in 24 keys: the panel's head equals the map's label, and every row's chord is
+  a label on the map.
+- **Evidence:** audits/review-rr5-a.md.
+
+### RR5.10 · RSA1, RSA2 · Only the key's V is "the tension chord"; a major 7th on the 5th is no dominant
+**Tier:** theory · **Status:** todo
+- **Outcome:** "The run-up to the tension chord" only on a move that lands on the key's V; an applied ii–V has its
+  own true name. At every level a chord with a major 7th on the 5th degree takes no dominant move: no cadence
+  onto home, no run-up into it (Gmaj7 = G B D F♯ has no tritone, and F♯ is outside C major).
+- **Test:** unit, 24 keys: every row named "…the tension chord" lands on V; no cadence starts from a chord
+  holding a major 7th.
+- **Evidence:** audits/review-rr5-a.md.
+
+### RR5.11 · RSA5, RSA6, RSA7, RSA8, RSA9, RSA10, RSA12, RSA13, RSA14, RSA15, RSA19 · Beginner's move names, each true of the row it is on
+**Tier:** theory · **Status:** todo
+- **Outcome:** a name that counts notes is shown only where the count holds for the two chords as shown; a name
+  reads as a move, true from either end; "step" means a half or a whole step only; a deceptive cadence is "you
+  expect home and get Am instead"; a sus chord "settles" only when it resolves; a diminished 7th "leads into",
+  it does not "step up"; a minor key's VII7 is the relative major's tension chord; "V of vi" is "the pull chord
+  of Am".
+- **Test:** unit sweep over 24 keys and every chord type, each name checked by the notes.
+- **Evidence:** audits/review-rr5-a.md.
 
 ## RR6 · The first minute, and the look
 
