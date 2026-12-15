@@ -5,6 +5,35 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · The fresh read of RR5 (review on Fable 5.2; fixes by Claude Fable 5.2, the last task by Claude Opus 5.5)
+
+Two independent passes read RR5's changes without seeing our logs: 31 findings, **6 High, 13 Medium, 12 Low**
+([review-rr5-a.md](../audits/review-rr5-a.md), [review-rr5-b.md](../audits/review-rr5-b.md); registered in 98676c8).
+All 6 Highs and 11 of the 13 Mediums are fixed; the other 2 Mediums wait on your decisions 19 and 20.
+
+| Task | Commit | What a user now reads |
+|---|---|---|
+| RR5.5 RSB1, RSA3 (**High**, found by both passes) | 03aa7b6 | A blues in E♭ or A♭ is spelled in flats everywhere: the map's chords (no "E♯", D♯m, G♯m) and every popup ("Leave out F and C♭", "over E♭7"). The view now names its key from the blues' root, not from the minor-key table. |
+| RR5.10 RSA1, RSA2 (**High**) | e29f243 | "The run-up to the tension chord" is said only of moves that reach the key's V. A major 7th on the 5th degree (Gmaj7 in C) is not read as the dominant: it takes no "home" or "tension" move, at any level. |
+| RR5.9 RSA4 (**High**), RSA17 | 5cc59e0 | At Beginner a chord has one name on the map, in the panel's heading and in every row (E♭ in E♭ major; C♯m, not D♭m; B♭m, not A♯m). A name the user **typed** is kept as typed, at every level. |
+| RR5.6 RSB2 (**High**), RSB3, RSB8 | 5d783a1 | "What leads here" at Beginner repeats the panel's first row in its words and names, with no numeral: "In C major, the first chord that leads into Am is G7. Surprise: you expect home and get Am instead." At every level a move "leads to" its chord (G7 does not "pull toward" Am). The P–L loop starts and ends on the picked chord's own name (D♭, not C♯). A neighboring key is a 5th away as spelled: from D♯ minor "A♯ minor (listed here as B♭ minor)", from B♭ minor "E♭ minor (listed here as D♯ minor)". |
+| RR5.7 RSB4, RSB5, RSB7, RSB9, RSB10 | e4a9080 | Plain answers at Beginner for the blues moves, the lead ("one of the chord's own notes … or its 9th"), the neck and the Chord box: no guide tones, harmonic numbers, modes, All boxes or triads. The ♭3 curl "lives in the half step between the ♭3 and the chord's 3rd" (every level). The open-strings fact is said of the root on screen ("In D, two of the three roots (D and A) are open bass strings"), and not at all where none is. The red band's tip: "the one left over, its diminished chord". |
+| RR5.8 RSB6 (+ part of RSB11) | bd74fe7 | A lead move is tagged "resolve" only when it starts on a note that rubs. The ♭7 up to the root (over I and V) and the IV's root up to its 9th have no tag: they move between two notes that fit. Beginner's circle popup says "home", not "tonic". |
+| RR5.11 RSA5–RSA10, RSA12–RSA15, RSA19 | 3fdcef5 | Each Beginner move name is now checked against the two chords on its row. **Counts:** "A close neighbor: three notes shared" for Am → Fmaj7; "Swap one note" and "most notes shared" only where true; "borrowed from the minor" only where the minor key has every note. **Steps:** "step" means a half or a whole step only ("Up a half step", "Down a whole step"); other moves are "a strong, natural move" etc. **Direction:** C7 → C7sus4 "The 3rd lifts: a note left hanging"; Csus4 → C "A held note settles". **Deceptive cadence:** "you expect home and get Am instead". **Diminished 7th:** "Every note moves a step: it leads into home". **Named moves, not chords:** "Home to a stand-in for it", "On to a passing chord", "C7 is F's own pull chord". G7 in A minor: "The tension chord of C, the relative major: it pulls there, not home." E in C major: "The pull chord of Am" (was "V of vi"). Am7 in A minor is the home chord, as Cmaj7 is in C. |
+
+**Decisions taken on your behalf (please check):**
+- *A typed name is kept at Beginner* (RR5.9). The one-name rule applies to chords picked on the map; a chord you type keeps your spelling. That keeps SPELL-1 ("the name a user typed is the name shown") and "a higher level only adds" (the sweep that checks it found the clash).
+- *A key the list names the other way is named once, in brackets* (RR5.6): "C♯ major (listed here as D♭ major)". The sentence stays in one spelling family, so the 5th is visible as spelled.
+- *No tag rather than a new "arrival" tag* (RR5.8) for the moves between two chord tones: their lines already say where they land, and one tag fewer is less to learn.
+- *The wording in RR5.11* is mine where the review gave none: "The 3rd lifts: a note left hanging", "Down through the key, to a tense chord" (a fall of six frets, VI → ii° and IV → vii°), "Home to a stand-in for it", "On to a passing chord", "The back way home, from a step below" (♭VII7 → I, the backdoor), "Pulls home, with one note pushed up" (V+ → I), "Down to the 4 chord, the rock way". Each is held true by a test over every chord type on every root in all 24 keys (5,000+ rows).
+- *Changed at every level:* the bends fact (the curl lies between the ♭3 and the chord's 3rd, not "between the two pentatonics"); "leads to" for the move into a chord; a sus chord's resolution is listed once, under "Where it goes"; a half-step row keeps the chord's own root spelling (D♭7 → D♭7sus4, not C♯7sus4).
+
+**Shelved, for you:** **decision 19** (RSA11: a minor key's chord numbers against the map's note numbers) and **decision 20** (RSB12: show the P, R, L letters on Beginner's rows so they match the map's badges). Still waiting from before: **decision 16** (RR3.10) and **F14** (your premise, proposed as a goal).
+
+**Left open (Low):** RSA16 (tritone substitutes at Beginner), RSA18 (the legend and the panel in minor keys), and what remains of RSB11 (a bold F → F♯ pair with D7 picked; "blue 5th" unexplained in one row; the legend of kinds over IV7; the blank faded triangle in a tip).
+
+**End checks:** `bin/test`: 452 unit tests, golden 38832/38832, story 657/657. `bin/ui-check --full`: 42 passed, 5 known, 0 failed in WebKit and in Chromium (the five known are RR6's U1–U3 and U5, U6). `bin/audit`: 3 High (U1–U3, RR6's, with you), 2 Medium (8 open Medium findings: RR6's U4–U7, U10, KB-layers, and RNB3, RSA11 waiting on decisions 16 and 19; NECK-3, LAYOUT-4, LAYOUT-5 untested), 4 Low. `bin/release-check`: RR4 and RR5 11 of 11 each; what remains is RR6 (with you), RR7 (the gate) and decisions 16, 19, 20. **The batch stops here, before RR6.**
+
 ## 2026-12-14 · RR5, Each level clean (batch, Claude Fable 5.2)
 
 **Done, one commit each, each with unit tests over every key and a ui-check scenario:**
