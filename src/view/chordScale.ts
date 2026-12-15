@@ -61,6 +61,13 @@ export function bluesChordScale(c: TypedChord): ChordScale | null {
 export function chordScale(c: TypedChord, key: Key): ChordScale {
   const root = c.root, ks = keyScale(key);
   const tonePcs = new Set(c.notes.map(pcOf)), toneFrets = [...tonePcs].map(p => mod(p - pcOf(root), 12));
+  // two of the chord's notes on one letter (C7/C♯: C and C♯) fit no seven-note scale spelled by letter: the chord's
+  // own notes, and no scale is offered (R7D5)
+  if (new Set(c.notes.map(n => n[0])).size < c.notes.length) {
+    const own = c.notes.map((n, i): ScaleNote => ({ name: n, steps: steps(root, n), frets: frets(root, n), label: c.formula[i], tone: true }));
+    return { name: c.notes.map(pretty).join(' '), how: 'the chord’s own notes: two of them share a letter, so no seven-note scale holds them all',
+      notes: own, outside: !c.notes.every(n => ks.some(x => pcOf(x) === pcOf(n))) };
+  }
   // by letter: the chord's note, or the key's
   const byLetter = new Map<number, string>();
   for (const n of ks) byLetter.set(steps(root, n), n);
@@ -162,6 +169,13 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
     const only = build(new Map(c.notes.map(n => [steps(root, n), n] as [number, string])));
     return { name: only.map(n => pretty(n.name)).join(' '), how: `not a scale of ${keyName}: its notes alone${sym}`, notes: only, outside: changed.length > 0 };
   }
+  // the key's notes with the chord's that make no scale players name (G7♯9 in C: G A♯ B C D E F) are no chord scale:
+  // the chord's notes alone, with no tensions offered (R7D11)
+  if (!mode && changed.length) {
+    const only = build(new Map(c.notes.map(n => [steps(root, n), n] as [number, string])));
+    const fit = c.formula.includes('𝄫7') ? ' (the diminished scale, whole–half, fits any °7)' : c.formula.includes('♯5') && c.formula.includes('3') ? ' (the whole-tone scale fits an augmented chord)' : '';
+    return { name: only.map(n => pretty(n.name)).join(' '), how: `no scale players name: its notes alone${fit}`, notes: only, outside: true };
+  }
   return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how: how + dim7, notes, outside: changed.length > 0 };
 }
 
@@ -209,12 +223,22 @@ const QUALITY: Record<string, string> = { '4,7': '', '3,7': 'm', '3,6': '°', '4
 /** a 7th chord with tensions, named as lead sheets write it: the highest natural extension names the chord when the
  *  ones below it are there too (G7 + 9 + 11 is G11; + 9 + 13 is G13, with an 11 as G13(11)); anything else in
  *  parentheses (G7(♭9, ♭13), G7(11, 13)) */
-function extended(c: TypedChord, base: string, adds: string[]) {
-  const sym = c.type?.sym ?? '', head = { '7': '', maj7: 'maj', m7: 'm' }[sym];
+function extended(c: TypedChord, base: string, adds0: string[]) {
+  // a 7th the triad lacks goes into the symbol, where a bare 7 would read as ♭7: C with the major 7th, 9 and 11 is
+  // Cmaj11, not C(7, 9, 11); E♭m with the major 7th E♭mMaj7; C6 with it Cmaj7(13) (R7D10)
+  let sym = c.type?.sym ?? '', adds = adds0;
+  const sev = adds.find(x => x === '7' || x === '♭7'), minor = sym === 'm' || sym === 'm6';
+  if (sev && !c.bass && ['', 'm', '6', 'm6', 'add9'].includes(sym)) {
+    const more = sym === '6' || sym === 'm6' ? ['13'] : sym === 'add9' ? ['9'] : [];
+    adds = [...adds.filter(x => x !== sev), ...more];
+    sym = minor ? (sev === '7' ? 'mMaj7' : 'm7') : sev === '7' ? 'maj7' : '7';
+    if (!adds.length) return pretty(c.root) + sym;
+  }
+  const head = ({ '7': '', maj7: 'maj', m7: 'm', mMaj7: 'mMaj' } as Record<string, string>)[sym];
   if (head === undefined || c.bass) return `${base}(${adds.join(', ')})`;
   const has = (x: string) => adds.includes(x), alt = adds.filter(x => !['9', '11', '13'].includes(x));
   const top = has('9') && has('13') ? '13' : has('9') && has('11') ? '11' : has('9') ? '9' : null;
-  if (!top) return `${base}(${adds.join(', ')})`;
+  if (!top) return sym !== (c.type?.sym ?? '') ? `${pretty(c.root)}${sym}(${adds.join(', ')})` : `${base}(${adds.join(', ')})`;
   const rest = [...(top === '13' && has('11') && head !== 'm' ? ['11'] : []), ...alt];
   return `${pretty(c.root)}${head}${top}${rest.length ? `(${rest.join(', ')})` : ''}`;
 }

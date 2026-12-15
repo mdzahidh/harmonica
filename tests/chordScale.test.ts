@@ -373,3 +373,28 @@ describe('the fresh read of RR3: the tritone substitute’s scale (RNB1, RNB2)',
     expect(scaleOf('E7', K('E♭')).name).toBe('E Lydian dominant');
   });
 });
+
+describe('upper triads and scales name what they are (R7D10, R7D11, R7D5)', () => {
+  const get = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(s); return r.chord; };
+  const C: Key = { tonic: 'C', kind: '' };
+  it('a 7th the triad lacks goes into the symbol: Cmaj11 over C, E♭mMaj7 over E♭m in C minor, never a bare "(7"', () => {
+    const r = (s: string, k: Key) => { const c = get(s); return triadsOver(c, chordScale(c, k)).map(t => t.result); };
+    expect(r('C', C)).toContain('Cmaj11');
+    expect(r('Ebm', { tonic: 'C', kind: 'm' })).toContain('E♭mMaj7');
+    for (const t of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) for (const k of ['', 'm'] as const)
+      for (const q of ['', 'm', '6', 'm6', 'add9']) {
+        const c = get(t + q);
+        for (const x of triadsOver(c, chordScale(c, { tonic: t, kind: k }))) expect(x.result, `${t}${q} in ${t}${k}`).not.toMatch(/\((♭?7)[,)]/);
+      }
+  });
+  it('notes that make no scale players name are no chord scale: G7♯9 in C has its notes alone, no tensions', () => {
+    const sc = chordScale(get('G7#9'), C);
+    expect(sc.notes.every(n => n.tone)).toBe(true);
+    expect(sc.how).toMatch(/^no scale players name/);
+  });
+  it('two chord notes on one letter fit no scale: C7/C♯ keeps C and C♯, and offers nothing more', () => {
+    const sc = chordScale(get('C7/C#'), C);
+    expect(sc.notes.map(n => n.name)).toEqual(expect.arrayContaining(['C', 'C♯']));
+    expect(sc.notes.every(n => n.tone)).toBe(true);
+  });
+});

@@ -248,7 +248,7 @@ x3000x
 9
 11
 B° over C
-→ C(7, 9, 11)
+→ Cmaj11
 B · D · F
 7 9 11
 x3x431
@@ -521,7 +521,7 @@ A · C · E
 xx0210
 ♭7
 C over D
-→ Dm(♭7, 9, 11)
+→ Dm11
 C · E · G
 ♭7 9 11
 xx0010
@@ -766,7 +766,7 @@ G · B · D
 ♭7
 ♭9
 B° over E
-→ Em(♭7, ♭9)
+→ Em7(♭9)
 B · D · F
 5 ♭7 ♭9
 xx2431
@@ -775,7 +775,7 @@ xx2431
 ♭7
 ♭9
 Dm over E
-→ Em(♭7, ♭9, 11)
+→ Em7(♭9, 11)
 D · F · A
 ♭7 ♭9 11
 0xx231
@@ -1065,7 +1065,7 @@ C · E · G
 xx3010
 1
 Em over F
-→ F(7, 9, ♯11)
+→ Fmaj9(♯11)
 E · G · B
 7 9 ♯11
 xx3000
@@ -1351,7 +1351,7 @@ D · F · A
 11
 ♭7
 F over G
-→ G(♭7, 9, 11)
+→ G11
 F · A · C
 ♭7 9 11
 3xx211
@@ -1613,7 +1613,7 @@ E · G · B
 5 ♭7 9
 x0x000
 G over A
-→ Am(♭7, 9, 11)
+→ Am11
 G · B · D
 ♭7 9 11
 x0000x
@@ -3528,7 +3528,7 @@ x3x333
 9
 11
 B♭ over C
-→ Cm(♭7, 9, 11)
+→ Cm11
 B♭ · D · F
 ♭7 9 11
 x3x331
@@ -3787,7 +3787,7 @@ C · E♭ · G
 11
 ♭7
 E♭ over F
-→ Fm(♭7, 9, 11)
+→ Fm11
 E♭ · G · B♭
 ♭7 9 11
 1110xx
@@ -4064,7 +4064,7 @@ E♭ · G · B♭
 ♯11
 7
 Gm over A♭
-→ A♭(7, 9, ♯11)
+→ A♭maj9(♯11)
 G · B♭ · D
 7 9 ♯11
 xx6333
@@ -4329,7 +4329,7 @@ x1x211
 7
 9
 Am over B♭
-→ B♭(7, 9, ♯11)
+→ B♭maj9(♯11)
 A · C · E
 7 9 ♯11
 x1x210
@@ -4589,7 +4589,7 @@ xx1331
 7
 9
 Dm over E♭
-→ E♭(7, 9, ♯11)
+→ E♭maj9(♯11)
 D · F · A
 7 9 ♯11
 xx1231
@@ -4850,7 +4850,7 @@ x4111x
 9
 ♯11
 Cm over D♭
-→ D♭(7, 9, ♯11)
+→ D♭maj9(♯11)
 C · E♭ · G
 7 9 ♯11
 x4x543
@@ -5106,7 +5106,7 @@ A · C · E
 xx0210
 ♭7
 C over D
-→ D(♭7, 9, 11)
+→ D11
 C · E · G
 ♭7 9 11
 xx0010
@@ -5360,7 +5360,7 @@ xx2431
 ♭7
 ♭9
 Dm over E
-→ E(♭7, ♭9, 11)
+→ E7(♭9, 11)
 D · F · A
 ♭7 ♭9 11
 0xx231
@@ -5604,7 +5604,7 @@ E · G♯ · B
 x0x100
 7
 G♯° over A
-→ A(7, 9, 11)
+→ Amaj11
 G♯ · B · D
 7 9 11
 x0010x
@@ -5861,7 +5861,7 @@ x2x322
 7
 9
 A♯° over B
-→ B(7, 9, 11)
+→ Bmaj11
 A♯ · C♯ · E
 7 9 11
 x2x320
@@ -6110,7 +6110,7 @@ D · F · A
 11
 ♭7
 F over G
-→ Gm(♭7, 9, 11)
+→ Gm11
 F · A · C
 ♭7 9 11
 3xx211
@@ -7713,13 +7713,13 @@ C · E · G
 x3x010
 1
 Em over C
-→ C6(7)
+→ Cmaj7(13)
 E · G · B
 3 5 7
 x3x000
 1
 G over C
-→ C6(7, 9)
+→ Cmaj13
 G · B · D
 5 7 9
 x3000x
@@ -7728,7 +7728,7 @@ x3000x
 9
 11
 B° over C
-→ C6(7, 9, 11)
+→ Cmaj13(11)
 B · D · F
 7 9 11
 x3x431
@@ -7953,20 +7953,20 @@ xx3211
 3
 5
 Am over F
-→ F6(7)
+→ Fmaj7(13)
 A · C · E
 3 5 7
 xx3210
 1
 5
 C over F
-→ F6(7, 9)
+→ Fmaj13
 C · E · G
 5 7 9
 xx3010
 1
 Em over F
-→ F6(7, 9, ♯11)
+→ Fmaj13(♯11)
 E · G · B
 7 9 ♯11
 xx3000
@@ -8165,7 +8165,7 @@ x3000x
 9
 11
 B° over C
-→ Cadd9(7, 11)
+→ Cmaj11
 B · D · F
 7 9 11
 x3x431
@@ -8525,65 +8525,16 @@ Gsus2
 G+: chord scale and upper triads
 In the key of C major. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-G A B C D♯ E F
-· the C major scale with the chord’s D♯
+G B D♯
+· no scale players name: its notes alone (the whole-tone scale fits an augmented chord)
 G
 1
-A
-9
 B
 3
-C
-11
 D♯
 ♯5
-E
-13
-F
-♭7
-11 (C): a half step above the 3; 13 (E): a half step above the ♯5
 Upper triads over G
-1
-♯5
-G+ over G
-in the chord
-G · B · D♯
-1 3 ♯5
-3x100x
-1
-9
-11
-♭7
-F over G
-→ G+(♭7, 9, 11)
-F · A · C
-♭7 9 11
-3xx211
-11: a half step above the 3
-1
-9
-11
-Am over G
-→ G+(9, 11, 13)
-A · C · E
-9 11 13
-3xx210
-11: a half step above the 3
-1
-11
-C over G
-→ G+(11, 13)
-C · E · G
-11 13 1
-3xx010
-11: a half step above the 3
-1
-Em over G
-→ G+(13)
-E · G · B
-13 1 3
-3xx000
-13: a half step above the ♯5
+None.
 G+ on its own, in any key
 Resolves to
 Where G+ goes when it resolves, read from its own root; the commonest first.
@@ -8852,7 +8803,7 @@ xx1331
 7
 9
 D° over E♭
-→ E♭(7, 9, 11)
+→ E♭maj11
 D · F · A♭
 7 9 11
 xx1131
@@ -9133,7 +9084,7 @@ C · E♭ · G
 11
 ♭7
 E♭ over F
-→ Fm(♭7, 9, 11)
+→ Fm11
 E♭ · G · B♭
 ♭7 9 11
 1110xx
@@ -9383,7 +9334,7 @@ B♭ · D · F
 5
 ♭7
 D° over G
-→ Gm(♭7, ♭9)
+→ Gm7(♭9)
 D · F · A♭
 5 ♭7 ♭9
 3xx131
@@ -9393,7 +9344,7 @@ D · F · A♭
 11
 ♭7
 Fm over G
-→ Gm(♭7, ♭9, 11)
+→ Gm7(♭9, 11)
 F · A♭ · C
 ♭7 ♭9 11
 3xx111
@@ -9693,7 +9644,7 @@ E♭ · G · B♭
 ♯11
 7
 Gm over A♭
-→ A♭(7, 9, ♯11)
+→ A♭maj9(♯11)
 G · B♭ · D
 7 9 ♯11
 xx6333
@@ -9985,7 +9936,7 @@ x1x111
 ♭7
 9
 A♭ over B♭
-→ B♭(♭7, 9, 11)
+→ B♭11
 A♭ · C · E♭
 ♭7 9 11
 x1111x
@@ -10264,7 +10215,7 @@ x3x333
 9
 11
 B♭ over C
-→ Cm(♭7, 9, 11)
+→ Cm11
 B♭ · D · F
 ♭7 9 11
 x3x331
@@ -12253,7 +12204,7 @@ xx1321
 ♭7
 9
 D♭ over E♭
-→ E♭m(♭7, 9, 11)
+→ E♭m11
 D♭ · F · A♭
 ♭7 9 11
 xx1121
@@ -12515,7 +12466,7 @@ E♭ · G♭ · B♭
 11
 ♭7
 G♭ over A♭
-→ A♭m(♭7, 9, 11)
+→ A♭m11
 G♭ · B♭ · D♭
 ♭7 9 11
 4xx322
@@ -12755,7 +12706,7 @@ x2x322
 7
 9
 A♯° over B
-→ B(7, 9, 11)
+→ Bmaj11
 A♯ · C♯ · E
 7 9 11
 x2x320
@@ -13021,7 +12972,7 @@ x4111x
 9
 ♯11
 Cm over D♭
-→ D♭(7, 9, ♯11)
+→ D♭maj9(♯11)
 C · E♭ · G
 7 9 ♯11
 x4x543
@@ -13277,7 +13228,7 @@ D♭ · F · A♭
 ♯11
 7
 Fm over G♭
-→ G♭(7, 9, ♯11)
+→ G♭maj9(♯11)
 F · A♭ · C
 7 9 ♯11
 xx4111
@@ -13495,7 +13446,7 @@ xx2442
 7
 9
 D♯° over E
-→ E(7, 9, 11)
+→ Emaj11
 D♯ · F♯ · A
 7 9 11
 xx2242
@@ -13756,7 +13707,7 @@ C · E♭ · G
 11
 ♭7
 E♭ over F
-→ F(♭7, 9, 11)
+→ F11
 E♭ · G · B♭
 ♭7 9 11
 1110xx
@@ -14013,7 +13964,7 @@ D · F · A♭
 11
 ♭7
 Fm over G
-→ G(♭7, ♭9, 11)
+→ G7(♭9, 11)
 F · A♭ · C
 ♭7 ♭9 11
 3xx111
@@ -14259,7 +14210,7 @@ x3000x
 9
 11
 B° over C
-→ C(7, 9, 11)
+→ Cmaj11
 B · D · F
 7 9 11
 x3x431
@@ -14510,7 +14461,7 @@ A · C♯ · E
 xx0220
 7
 C♯° over D
-→ D(7, 9, 11)
+→ Dmaj11
 C♯ · E · G
 7 9 11
 xx0020
@@ -14763,7 +14714,7 @@ x1x111
 ♭7
 9
 A♭ over B♭
-→ B♭m(♭7, 9, 11)
+→ B♭m11
 A♭ · C · E♭
 ♭7 9 11
 x1111x
@@ -16388,7 +16339,7 @@ xx1343
 7
 3
 Gm over E♭
-→ E♭6(7)
+→ E♭maj7(13)
 G · B♭ · D
 3 5 7
 xx1333
@@ -16397,7 +16348,7 @@ xx1333
 7
 9
 B♭ over E♭
-→ E♭6(7, 9)
+→ E♭maj13
 B♭ · D · F
 5 7 9
 xx1331
@@ -16406,7 +16357,7 @@ xx1331
 7
 9
 D° over E♭
-→ E♭6(7, 9, 11)
+→ E♭maj13(11)
 D · F · A♭
 7 9 11
 xx1131
@@ -16636,7 +16587,7 @@ A♭ · C · E♭
 5
 7
 Cm over A♭
-→ A♭6(7)
+→ A♭maj7(13)
 C · E♭ · G
 3 5 7
 xx6543
@@ -16645,7 +16596,7 @@ xx6543
 5
 7
 E♭ over A♭
-→ A♭6(7, 9)
+→ A♭maj13
 E♭ · G · B♭
 5 7 9
 4xx343
@@ -16655,7 +16606,7 @@ E♭ · G · B♭
 ♯11
 7
 Gm over A♭
-→ A♭6(7, 9, ♯11)
+→ A♭maj13(♯11)
 G · B♭ · D
 7 9 ♯11
 xx6333
@@ -16865,7 +16816,7 @@ xx1331
 7
 9
 D° over E♭
-→ E♭add9(7, 11)
+→ E♭maj11
 D · F · A♭
 7 9 11
 xx1131
@@ -17244,72 +17195,16 @@ B♭sus2
 B♭+: chord scale and upper triads
 In the key of E♭ major. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-B♭ C D E♭ F♯ G A♭
-· the E♭ major scale with the chord’s F♯
+B♭ D F♯
+· no scale players name: its notes alone (the whole-tone scale fits an augmented chord)
 B♭
 1
-C
-9
 D
 3
-E♭
-11
 F♯
 ♯5
-G
-13
-A♭
-♭7
-11 (E♭): a half step above the 3; 13 (G): a half step above the ♯5
 Upper triads over B♭
-1
-1
-3
-♯5
-B♭+ over B♭
-in the chord
-B♭ · D · F♯
-1 3 ♯5
-x1x332
-1
-11
-♭7
-9
-A♭ over B♭
-→ B♭+(♭7, 9, 11)
-A♭ · C · E♭
-♭7 9 11
-x1111x
-11: a half step above the 3
-1
-11
-9
-Cm over B♭
-→ B♭+(9, 11, 13)
-C · E♭ · G
-9 11 13
-x1101x
-11: a half step above the 3
-1
-1
-11
-13
-E♭ over B♭
-→ B♭+(11, 13)
-E♭ · G · B♭
-11 13 1
-x1x343
-11: a half step above the 3
-1
-1
-3
-13
-Gm over B♭
-→ B♭+(13)
-G · B♭ · D
-13 1 3
-x1x333
-13: a half step above the ♯5
+None.
 B♭+ on its own, in any key
 Resolves to
 Where B♭+ goes when it resolves, read from its own root; the commonest first.
@@ -17576,7 +17471,7 @@ C♯ · E · G♯
 1
 9
 E over F♯
-→ F♯m(♭7, 9, 11)
+→ F♯m11
 E · G♯ · B
 ♭7 9 11
 2xx100
@@ -17998,7 +17893,7 @@ E · G♯ · B
 x0x100
 7
 G♯° over A
-→ A(7, 9, 11)
+→ Amaj11
 G♯ · B · D
 7 9 11
 x0010x
@@ -18288,7 +18183,7 @@ x2x222
 ♭7
 9
 A over B
-→ Bm(♭7, 9, 11)
+→ Bm11
 A · C♯ · E
 ♭7 9 11
 x2x220
@@ -18542,7 +18437,7 @@ x4x454
 ♭9
 5
 G♯° over C♯
-→ C♯m(♭7, ♭9)
+→ C♯m7(♭9)
 G♯ · B · D
 5 ♭7 ♭9
 x4x434
@@ -18552,7 +18447,7 @@ x4x434
 ♭9
 11
 Bm over C♯
-→ C♯m(♭7, ♭9, 11)
+→ C♯m7(♭9, 11)
 B · D · F♯
 ♭7 ♭9 11
 x4x432
@@ -18839,7 +18734,7 @@ x4x434
 ♭9
 11
 Bm over C♯
-→ C♯(♭7, ♭9, 11)
+→ C♯7(♭9, 11)
 B · D · F♯
 ♭7 ♭9 11
 x4x432
@@ -19124,7 +19019,7 @@ xx0220
 ♯11
 7
 C♯m over D
-→ D(7, 9, ♯11)
+→ Dmaj9(♯11)
 C♯ · E · G♯
 7 9 ♯11
 xx0120
@@ -19412,7 +19307,7 @@ xx2432
 ♭7
 9
 D over E
-→ E(♭7, 9, 11)
+→ E11
 D · F♯ · A
 ♭7 9 11
 0xx232
@@ -21378,7 +21273,7 @@ C♯ · E♯ · G♯
 9
 7
 E♯° over F♯
-→ F♯(7, 9, 11)
+→ F♯maj11
 E♯ · G♯ · B
 7 9 11
 2xx101
@@ -21649,7 +21544,7 @@ x2x222
 ♭7
 9
 A over B
-→ B(♭7, 9, 11)
+→ B11
 A · C♯ · E
 ♭7 9 11
 x2x220
@@ -21903,7 +21798,7 @@ D · F♯ · A
 ♯11
 7
 F♯m over G
-→ G(7, 9, ♯11)
+→ Gmaj9(♯11)
 F♯ · A · C♯
 7 9 ♯11
 xx5222
@@ -22157,7 +22052,7 @@ D♯ · F♯ · A♯
 11
 ♭7
 F♯ over G♯
-→ G♯(♭7, 9, 11)
+→ G♯11
 F♯ · A♯ · C♯
 ♭7 9 11
 4xx322
@@ -23006,7 +22901,7 @@ xx4222
 ♭3
 5
 A over F♯
-→ F♯m6(♭7)
+→ F♯m7(13)
 A · C♯ · E
 ♭3 5 ♭7
 2xx220
@@ -23015,7 +22910,7 @@ A · C♯ · E
 9
 5
 C♯m over F♯
-→ F♯m6(♭7, 9)
+→ F♯m13
 C♯ · E · G♯
 5 ♭7 9
 2xx120
@@ -23023,7 +22918,7 @@ C♯ · E · G♯
 1
 9
 E over F♯
-→ F♯m6(♭7, 9, 11)
+→ F♯m13
 E · G♯ · B
 ♭7 9 11
 2xx100
@@ -23425,7 +23320,7 @@ xx2432
 ♭7
 9
 D over E
-→ Em(♭7, 9, 11)
+→ Em11
 D · F♯ · A
 ♭7 9 11
 0xx232
@@ -23715,7 +23610,7 @@ E · G · B
 5 ♭7 9
 x0x000
 G over A
-→ Am(♭7, 9, 11)
+→ Am11
 G · B · D
 ♭7 9 11
 x0000x
@@ -24129,7 +24024,7 @@ x3000x
 9
 11
 B° over C
-→ C(7, 9, 11)
+→ Cmaj11
 B · D · F
 7 9 11
 x3x431
@@ -24413,7 +24308,7 @@ A · C · E
 xx0210
 ♭7
 C over D
-→ Dm(♭7, 9, 11)
+→ Dm11
 C · E · G
 ♭7 9 11
 xx0010
@@ -24662,7 +24557,7 @@ G · B · D
 ♭7
 ♭9
 B° over E
-→ Em(♭7, ♭9)
+→ Em7(♭9)
 B · D · F
 5 ♭7 ♭9
 xx2431
@@ -24671,7 +24566,7 @@ xx2431
 ♭7
 ♭9
 Dm over E
-→ Em(♭7, ♭9, 11)
+→ Em7(♭9, 11)
 D · F · A
 ♭7 ♭9 11
 0xx231
@@ -24947,7 +24842,7 @@ xx2431
 ♭7
 ♭9
 Dm over E
-→ E(♭7, ♭9, 11)
+→ E7(♭9, 11)
 D · F · A
 ♭7 ♭9 11
 0xx231
@@ -25229,7 +25124,7 @@ C · E · G
 xx3010
 1
 Em over F
-→ F(7, 9, ♯11)
+→ Fmaj9(♯11)
 E · G · B
 7 9 ♯11
 xx3000
@@ -25518,7 +25413,7 @@ D · F · A
 11
 ♭7
 F over G
-→ G(♭7, 9, 11)
+→ G11
 F · A · C
 ♭7 9 11
 3xx211
@@ -27444,7 +27339,7 @@ E · G♯ · B
 x0x100
 7
 G♯° over A
-→ A(7, 9, 11)
+→ Amaj11
 G♯ · B · D
 7 9 11
 x0010x
@@ -27709,7 +27604,7 @@ A · C · E
 xx0210
 ♭7
 C over D
-→ D(♭7, 9, 11)
+→ D11
 C · E · G
 ♭7 9 11
 xx0010
@@ -27965,7 +27860,7 @@ x1x211
 7
 9
 Am over B♭
-→ B♭(7, 9, ♯11)
+→ B♭maj9(♯11)
 A · C · E
 7 9 ♯11
 x1x210
@@ -28222,7 +28117,7 @@ x2x222
 ♭7
 9
 A over B
-→ B(♭7, 9, 11)
+→ B11
 A · C♯ · E
 ♭7 9 11
 x2x220
@@ -29061,19 +28956,19 @@ A · C · E
 x0x210
 ♭3
 C over A
-→ Am6(♭7)
+→ Am7(13)
 C · E · G
 ♭3 5 ♭7
 x0x010
 ♭7: a half step above the 6
 Em over A
-→ Am6(♭7, 9)
+→ Am13
 E · G · B
 5 ♭7 9
 x0x000
 ♭7: a half step above the 6
 G over A
-→ Am6(♭7, 9, 11)
+→ Am13
 G · B · D
 ♭7 9 11
 x0000x
@@ -29473,7 +29368,7 @@ D · F · A
 11
 ♭7
 F over G
-→ Gm(♭7, 9, 11)
+→ Gm11
 F · A · C
 ♭7 9 11
 3xx211

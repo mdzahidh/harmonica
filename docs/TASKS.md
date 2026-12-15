@@ -823,7 +823,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
 ### RR6.9 · R7C3, R7D5, R7D10, R7D11 · A chord is named for what it is
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR6.9
 - **Outcome:** a slash chord whose bass is not a chord tone is read as the chord it makes (F/G a G9sus4 sound, C/A Am7), or shown as notes only; upper-triad results and unnamed sets get standard names or none.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.

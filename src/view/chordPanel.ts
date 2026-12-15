@@ -75,7 +75,9 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
   const near = { name: c.name, root: c.root, notes: c.notes, tonic: ctx.key.tonic };   // (each row's near end)
 
   // ---- 1. what it is (notes the app cannot name: the notes and their intervals, at every level, and nothing more)
-  box.append(H('div', { class: 'phead' }, H('h2', {}, typed.name, H('span', { class: 'sub' }, c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : 'chord'))),
+  // (a slash chord read as the chord it makes, C/A: headed as written, its name and type beside it, R7C3)
+  const kind = c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : 'chord';
+  box.append(H('div', { class: 'phead' }, H('h2', {}, typed.written ?? typed.name, H('span', { class: 'sub' }, typed.written ? `${c.name}, ${kind}` : kind))),
     H('div', { class: 'typed' }, glyph(c.shape), H('div', {},
       H('p', { class: 'pnotes' }, ...typed.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ...(beginner && !less ? [] : [` ${typed.formula[i]}`])]),
         ...(typed.bass ? [` · bass ${typed.bass}`] : [])),

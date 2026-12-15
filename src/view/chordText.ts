@@ -62,6 +62,7 @@ export interface TypedChord {
   type?: ChordType;      // the panel's chord type with the same tones, if any
   unnamed?: true;        // notes typed that spell no chord the app can name, in any inversion (C D♭ D)
   foreignBass?: true;    // the bass after a slash is not one of the chord's notes (G7/C♯): added to the chord
+  written?: string;      // a slash chord read as the chord its notes make over the bass: C/A is Am7, written C/A
 }
 export type ReadResult = { ok: true; chord: TypedChord } | { ok: false; error: string };
 
@@ -180,11 +181,19 @@ function fromSymbol(s: string): ReadResult {
   const foreign = !!bass && !tones.some(t => mod(t[2], 12) === mod(pcOf(bass!) - pcOf(root), 12));
   if (foreign) {
     const [bs, bf] = interval(root, bass!);
-    tones.push([DEGREE[`${bs},${bf}`] ?? '?', bs, bf]);
+    // (a degree the chord tables lack is named by letter against the major scale: C♯ under C7 is ♯1, A♯ under C ♯6)
+    const acc = mod(bf - [0, 2, 4, 5, 7, 9, 11][bs] + 6, 12) - 6;
+    tones.push([DEGREE[`${bs},${bf}`] ?? (acc < 0 ? '♭'.repeat(-acc) : '♯'.repeat(acc)) + (bs + 1), bs, bf]);
   }
   const shown = (pretty(root) + typed.replace(/b(?=\d)/g, '♭').replace(/#/g, '♯')) + (bass ? '/' + pretty(bass) : '');
   const chord = build(shown, root, tones, bass);
-  return { ok: true, chord: foreign ? { ...chord, foreignBass: true } : chord };
+  if (!foreign) return { ok: true, chord };
+  // a bass that is no chord tone makes another chord: read from the bass up, it is the chord those notes name on the
+  // bass (C/A is Am7, Cm/A Aø7, Am/F♯ F♯ø7), written as typed. Where they name none on the bass (F/G, C7/C♯), the
+  // chord over the bass keeps its notes but no type: F A C over G is no "added 9th" (R7C3)
+  const up = fromNotes([bass!, ...chord.notes.filter(n => pcOf(n) !== pcOf(bass!))]);
+  if (up.ok && !up.chord.unnamed && !up.chord.bass && pcOf(up.chord.root) === pcOf(bass!)) return { ok: true, chord: { ...up.chord, written: shown } };
+  return { ok: true, chord: { ...chord, type: undefined, foreignBass: true } };
 }
 
 /** the notation, short: for the input's tooltip */

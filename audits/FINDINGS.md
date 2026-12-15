@@ -22,16 +22,12 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| R7C3 | High | A slash chord whose bass is not a chord note is named as another chord type: F/G "added 9th", C/A "major 6th: a sweet major chord" (it is Am7), Cm/A and Am/F♯ "minor 6th" | THEORY-5 | rr7-c | open |
-| R7D5 | High | A slash chord whose bass sits on a chord tone's letter (C7/C♯, Am/C♯) gets a chord scale that lacks one of the chord's own notes (for C7/C♯: no C), and its bass is labeled "?" (also C/A♯). | THEORY-8 | rr7-d | open |
 | R7F2 | High | Under the neck: "C°7 holds no triad." A °7 chord holds four diminished triads. Shown for any chord whose scale in the key is not seven notes: 885 chord × key combinations of the 6,144 tried (°7, 7♭9, 7♯9, 7♯5, maj7♯5). | SAY-3 | rr7-f | open |
 | R7F3 | High | The box at the nut in five keys (B major, B minor, C♯ minor, F♯ minor, G♯ minor) says "frets 0–4, where its home chord takes the C shape" (D, G, A): the home chord cannot take that shape there, and the neck itself draws it in another. | NECK-2 | rr7-f | open |
 | R7C5 | Medium | The tonic chord with a color note from outside (Am6 in A minor) is headed "Outside A minor", while its rows call it home | SAY-3 | rr7-c | open |
 | R7C6 | Medium | "Borrowed from A major" said of D7 in A minor, "Borrowed from C minor" of B♭maj7 and Gm6 in C: the chord is not a chord of that scale | SAY-3 | rr7-c | open |
 | R7C7 | Medium | The ♭II chord of a minor key: "the most natural first" lists ♭II → VI and ♭II → III and leaves out ♭II → V, which Intermediate ranks first | THEORY-3 | rr7-c | open |
 | R7C8 | Medium | "Leans toward home, without the strong pull of V": a numeral in a Beginner sentence, in keys where both E and Em are "the 5 chord" | LVL-3 | rr7-c | open |
-| R7D10 | Medium | Upper-triad results are named with a bare "7" that means the major 7th: "C(7, 9, 11)" (= Cmaj11), "C6(7)", "E♭m(7)" (= E♭mMaj7). In a chord symbol 7 reads as ♭7. | THEORY-5 | rr7-d | open |
-| R7D11 | Medium | A seven-note set no one teaches is shown under "Chord scale" where the key's notes and the chord's make no known scale (G7♯9 in C: "G A♯ B C D E F"), each extra note titled "an available tension". | SAY-1 | rr7-d | open |
 | R7D15 | Medium | Lines written for a triad stand on rows where they are false or misleading: "The 5th rises a half step and two notes stay" on i → VImaj7 (three stay, no voice rises); "none is held" on vii°7 → i9; "no note is shared" on Cadd4 → Dm; DmMaj7 → G as "ii(maj7) → V: The ii–V". | SAY-3 | rr7-d | open |
 | R7D8 | Medium | The same borrowed chord gets a different chord scale by key and spelling: ♭VI is "A♭ Lydian (borrowed from the parallel key)" in C, but "A Ionian · no scale of D♭ major fits it" in D♭ (also E♭, A♭; ♭III, ♭VII, ♭II), under a heading that says "Borrowed ♭VI". | THEORY-8 | rr7-d | open |
 | R7D9 | Medium | A secondary-dominant triad the panel names "V of ii" / "V of iii" (A, B in C) gets "A Ionian · no scale of C major fits it", with G♯ as an available tension; A7 in the same key gets A Mixolydian ♭13. Triad and 7th disagree (also B and B7 in A minor; avoid notes of V and V7). | THEORY-8 | rr7-d | open |
@@ -85,6 +81,10 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| R7C3 | High | A slash chord whose bass is not a chord note is named as another chord type: F/G "added 9th", C/A "major 6th: a sweet major chord" (it is Am7), Cm/A and Am/F♯ "minor 6th" | THEORY-5 | rr7-c | fixed 2026-12-14 RR6.9 |
+| R7D5 | High | A slash chord whose bass sits on a chord tone's letter (C7/C♯, Am/C♯) gets a chord scale that lacks one of the chord's own notes (for C7/C♯: no C), and its bass is labeled "?" (also C/A♯). | THEORY-8 | rr7-d | fixed 2026-12-14 RR6.9 |
+| R7D10 | Medium | Upper-triad results are named with a bare "7" that means the major 7th: "C(7, 9, 11)" (= Cmaj11), "C6(7)", "E♭m(7)" (= E♭mMaj7). In a chord symbol 7 reads as ♭7. | THEORY-5 | rr7-d | fixed 2026-12-14 RR6.9 |
+| R7D11 | Medium | A seven-note set no one teaches is shown under "Chord scale" where the key's notes and the chord's make no known scale (G7♯9 in C: "G A♯ B C D E F"), each extra note titled "an available tension". | SAY-1 | rr7-d | fixed 2026-12-14 RR6.9 |
 | R7E3 | High | ⓘ "Keys with this chord" fact names a chord with one spelling and its keys with the other: "A♯ is in B♭ major and F major", "C♯ is in C♯ major and A♭ major, neighbors on the circle of fifths". 104 of 576 key × chord cases, including the V of four minor keys and iii and V of F♯ major. | THEORY-7 | rr7-e | fixed 2026-12-14 RR6.6 |
 | R7E4 | High | ⓘ "Smoothest moves" fact (the P–L loop) names the home key's own chord by its enharmonic: in A major "A → Am → F → Fm → D♭ → D♭m → A" (D♭m is the key's iii, C♯m); in C minor "… G♯m → G♯ → Cm" (G♯ is the key's VI, A♭). 126 of 576 key × chord cases at Intermediate and at Advanced; with the home chord picked, 10 of 24 keys. At Beginner the parallel move changes the root's name instead ("A♭ → G♯m"): 216 of 576. | SPELL-1 | rr7-e | fixed 2026-12-14 RR6.6 |
 | R7E5 | High | Beginner map: a chord's one name and the one name on each of its three corner notes disagree. "E" sits on F♭ A♭ C♭; "G" on G C♭ D; "Am" on A B♯ E. 92 of 576 chords; in 51 the corners are not even a stack of 3rds by letter. | SPELL-1 | rr7-e | fixed 2026-12-14 RR6.6 |
