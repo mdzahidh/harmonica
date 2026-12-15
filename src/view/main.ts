@@ -442,7 +442,15 @@ function resetView(): [[number, number, number, number], [number, number, number
  *  (LAYOUT-1: 11px and 9px, as `audit.json`'s `readable` checks): on a short screen the top three rows would need
  *  smaller names, so ⤢ and the opening keep their middle and let the outer rows' edges go (2026-12-15) */
 const READ_PX = { chord: 11, note: 9 };
+// measured once per drawing of the map: a pick adds labels of its own, and must not move the map (LAYOUT-6, F20)
+let readMost: number | null = null;
 function readableMost(): number {
+  if (readMost !== null) return readMost;
+  const m = measureReadable();
+  if (Number.isFinite(m)) readMost = m;   // (not yet measurable on a first layout: asked again at the next fit)
+  return m;
+}
+function measureReadable(): number {
   // (each name's height in map units, from its own box: the flat map's names carry no transform)
   const units = (sel: string) => Math.min(...[...svg.querySelectorAll<SVGTextElement>(sel)].filter(e => !/^[★\s]*$/.test(e.textContent ?? ''))
     .map(e => e.getBBox().height).filter(h => h > 0));
@@ -465,6 +473,7 @@ function mapHomeView(): [number, number, number, number] {
 
 function draw() {
   const isBlues = settings.mode === 'blues';
+  readMost = null;
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
