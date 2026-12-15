@@ -88,7 +88,7 @@ describe('Beginner’s chord panel in plain, true words (RR5.1, K35)', () => {
 // RR5.4 (H5): a tip is shown only at a level that has the control it points at
 describe('Beginner’s tips (RR5.4, H5)', () => {
   // what Beginner's screen does not offer (the ui-check scenario `beginner-tips` holds that these are really absent)
-  const MISSING = /\bVL\b|\bTD\b|TD₁₂|Triads 6–4|\bmodes?\b|Lead over the chord|both pentatonics|Pick a scale|blues scale or major pentatonic|Every number on the neck/;
+  const MISSING = /\bVL\b|\bTD\b|TD₁₂|Triads 6–4|\bmodes?\b|Lead over the chord|both pentatonics|Pick a scale|blues scale or major pentatonic|Every number on the neck|All boxes|marks the seventh/;
   const ALL = [...MAP_TIPS, ...NECK_TIPS];
   it('no tip Beginner is offered points at a control Beginner lacks, or uses a listed term', () => {
     const offered = ALL.filter(t => tipFits(t, 'beginner'));
@@ -119,6 +119,21 @@ describe('Beginner’s ⓘ popups (RR5.4, H4)', () => {
         expect(hard(txt), `${key} in ${tonicName(r, k)}${k}: ${txt}`).toEqual([]);
       }
     }
+  });
+  it('RR5.7 (RSB4, RSB7): the blues moves, the lead, the neck, the Chord box and the bends answer Beginner without guide tones, harmonics, modes, All boxes, triads or a second pentatonic', () => {
+    const LACKS = /guide tone|harmonic|\bmodes?\b|all five|All boxes|triads|major pentatonic|the two pentatonics/i;
+    for (const key of ['bluesMoves', 'fit', 'keyNeck', 'chordText']) {
+      const lead = INFO[key].plain?.lead;
+      expect(lead, key).toBeTruthy();
+      expect(lead!, key).not.toMatch(LACKS);
+      expect(hard(lead!), key).toEqual([]);
+    }
+    for (let r = 0; r < 12; r++) for (const key of ['bluesMoves', 'fit', 'keyNeck', 'chordText', 'bends']) {
+      const p = INFO[key].plain, f = p?.fact ? p.fact(ctx([r, 'm'])) : INFO[key].fact(ctx([r, 'm']));
+      expect(f, `${key}: ${f}`).not.toMatch(LACKS);
+    }
+    // the ♭3 curl: a half step, from the ♭3 to the chord's 3rd
+    expect(INFO.bends.fact(ctx([9, 'm']))).toContain('in the half step between the ♭3 and the chord’s 3rd');
   });
   it('the pentatonic’s plain fact names the two notes the minor scale loses, and what is left has no half step', () => {
     for (let r = 0; r < 12; r++) {

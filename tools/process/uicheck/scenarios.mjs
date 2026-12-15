@@ -447,14 +447,15 @@ export const SCENARIOS = [
         if (!/^D°/.test(head)) bad.push(`${lv}: a click on "D° (vii°)" opened "${head.slice(0, 30)}"`); await pg.fill('#chord-in', ''); await pg.waitForTimeout(80); }
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'beginner-popups', finding: 'H4', does: 'At Beginner, click every ⓘ on screen in the Key view (C major, then with G typed, then with A♭, a chord from outside the key, then with Am picked on the map, where "What leads here" says "…leads into Am is G7. Surprise…" with no numeral) and in the Blues view (A, then with A7 picked): no popup uses one of the listed theory terms, or a measure Beginner is not shown (TD, VL), and each still gives a one-line answer.',
+  { name: 'beginner-popups', finding: 'H4', does: 'At Beginner, click every ⓘ on screen in the Key view (C major, then with G typed, then with A♭, a chord from outside the key, then with Am picked on the map, where "What leads here" says "…leads into Am is G7. Surprise…" with no numeral) and in the Blues view (A, then with A7 picked): no popup uses one of the listed theory terms, or a measure Beginner is not shown (TD, VL), or a thing Beginner\'s screen lacks (guide tones, the harmonic numbers of a fit, a mode, All boxes, triads on the neck, the major pentatonic), and each still gives a one-line answer.',
     async run(t) { const bad = new Set(), words = t.cfg.beginner_jargon.words; let seen = 0;
       const sweep = async (pg, where) => { const n = await pg.$$eval('button.info', e => e.filter(x => x.getClientRects().length).length);
         for (let i = 0; i < n; i++) { const b = pg.locator('button.info:visible').nth(i); if (!(await b.count())) break;
           await b.scrollIntoViewIfNeeded().catch(() => {}); await b.click({ force: true }).catch(() => {}); await pg.waitForTimeout(40);
           if (await pg.evaluate(() => document.querySelector('.info-pop').hidden)) continue;
           const head = ((await pg.textContent('.info-pop h3')) ?? '').trim(), txt = ((await pg.innerText('.info-pop')) ?? '').replace('More in the knowledge base', '').replace(/\s+/g, ' '); seen++;
-          const hit = [...words.filter(w => new RegExp(`\\b${w}`, 'i').test(txt)), ...(/\bTD\b|TD₁₂|\bVL\b/.test(txt) ? ['TD or VL'] : [])];
+          const hit = [...words.filter(w => new RegExp(`\\b${w}`, 'i').test(txt)), ...(/\bTD\b|TD₁₂|\bVL\b/.test(txt) ? ['TD or VL'] : []),
+            ...(txt.match(/guide tones?|harmonic 1, 3|\ba mode\b|All boxes|or all five|shapes and triads|the major pentatonic/gi) ?? [])];   // (RSB4, RSB7: what Beginner's screen lacks)
           if (hit.length) { bad.add(`${where}, "${head}": ${hit.join(', ')}`); if (process.argv.includes('--examples')) console.log(`    ${where} · ${head} [${hit.join(', ')}]\n      ${txt.slice(0, 400)}`); }
           if (((await pg.textContent('.info-pop .info-lead')) ?? '').trim().length < 9) bad.add(`${where}, "${head}": no answer`);
           await pg.keyboard.press('Escape'); } };
@@ -479,7 +480,7 @@ export const SCENARIOS = [
           await b.keyboard.press('Escape'); } }
       check(seen >= 15, `only ${seen} popups opened`); check(!bad.size, some([...bad], 8)); } },
 
-  { name: 'beginner-tips', finding: 'H5', does: 'At Beginner the controls a tip may not point at are indeed not offered: no VL or TD layer, no Triads and no modes on the neck, and in the Blues view no "Lead over the chord" and no scale choice beside the neck; the ones Beginner\'s tips do point at are there (Scale boundary, Circle of 5ths, the Chord box, Chord Shape, Fingers, the box names, the 12 bars). The tip each help card shows points at none of the missing ones.',
+  { name: 'beginner-tips', finding: 'H5', does: 'At Beginner the controls a tip may not point at are indeed not offered: no VL or TD layer, no Triads and no modes on the neck, and in the Blues view no "Lead over the chord" and no scale choice beside the neck; the ones Beginner\'s tips do point at are there (Scale boundary, Circle of 5ths, the Chord box, Chord Shape, Fingers, the box names, the 12 bars). The tip each help card shows points at none of the missing ones (nor at All boxes).',
     async run(t) { const bad = [];
       const labels = async pg => pg.$$eval('button, summary, label', e => e.filter(x => x.getClientRects().length).map(x => (x.textContent ?? '').replace(/\s+/g, ' ').trim()).filter(Boolean));
       const k = await t.open('/?chord=G'); await k.click('button[data-level=beginner]'); await k.waitForTimeout(200);
@@ -494,7 +495,7 @@ export const SCENARIOS = [
       if ((await b.$$('button.bar')).length !== 12) bad.push('the Blues view does not offer 12 bars');
       for (const pg of [k, b]) { const tips = await pg.$$eval('.gd-text', e => e.map(x => (x.textContent ?? '').trim()).filter(Boolean));
         if (!tips.length) bad.push('a view shows no tip');
-        for (const tip of tips) if (/\bVL\b|\bTD\b|Triads 6–4|another mode|Lead over the chord|both pentatonics|Pick a scale|tritone/.test(tip)) bad.push(`a Beginner tip points at a control Beginner lacks: "${tip.slice(0, 70)}"`); }
+        for (const tip of tips) if (/\bVL\b|\bTD\b|Triads 6–4|another mode|Lead over the chord|both pentatonics|Pick a scale|tritone|All boxes|marks the seventh/.test(tip)) bad.push(`a Beginner tip points at a control Beginner lacks: "${tip.slice(0, 70)}"`); }
       check(!bad.length, some(bad, 6)); } },
 
   { name: 'key-roles', finding: 'K33', does: 'In C major at Intermediate, pick the note F: the panel names it "Subdominant: tends down a half step to 3." and has no "Key role" line. Pick B: "Leading tone". Type each of the key\'s chords (C, Dm, Em, F, G, Am, G7): no panel says "Key role", and no line uses the notes\' private words (the engine, the parent, the sibling, the house, the shadow tonic, the away world). In A minor, the note G is "Subtonic".',

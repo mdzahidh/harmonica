@@ -692,7 +692,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr5-b.md.
 
 ### RR5.7 · RSB4, RSB5, RSB7, RSB9, RSB10 · The last Beginner popups and tips
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.7
 - **Outcome:** plain answers at Beginner for the blues moves, the lead ("one of the chord's own notes, or its
   9th"), the neck and the bends popups; the "All boxes" sentence is not in Beginner's tip; the open-strings fact is
   said under "Here" only where it is about the root on screen; the red band's tip says "its one diminished chord".

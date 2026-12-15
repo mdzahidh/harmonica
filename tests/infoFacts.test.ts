@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INFO, OPEN_ROOTS, type InfoContext } from '../src/view/infoFacts';
+import { INFO, openRoots, type InfoContext } from '../src/view/infoFacts';
 import { tonicName } from '../src/view/homeMap';
 import { blues, pcOf, triadAt, triadName, type Triad } from '../src/view/theory';
 
@@ -33,21 +33,29 @@ describe('ⓘ facts: the keys a chord links', () => {
   it('Am: C and G', () => expect(INFO.keys.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toMatch(/^Am is in C major and G major/));
 });
 
-// RR1.2 H2: the open strings are E A D G B E. In A the roots D A E are all open bass strings; in E the roots are
-// E, A and B, and B is not an open string.
+// RR1.2 H2, RR5.7 RSB9: the open strings are E A D G B E. In A the roots D A E are all open bass strings; in E the
+// roots are E, A and B, and B is not an open string. The fact is said of the root on screen, and of no other.
 describe('ⓘ facts: open bass strings in the blues', () => {
   const OPEN = new Set(['E', 'A', 'D'].map(pcOf));
-  it('the count of open roots in A and E is what the facts say', () => {
-    expect(blues('A').chords.filter(c => OPEN.has(pcOf(c.root))).length).toBe(3);
-    expect(blues('E').chords.filter(c => OPEN.has(pcOf(c.root))).length).toBe(2);
-    expect(OPEN_ROOTS).toBe('In A, all three roots are open bass strings. In E, two are, and B7 is an easy open chord.');
-  });
-  it('the 12-bar and the three roots say it, in every blues key, and never "A or E … all three"', () => {
-    for (let r = 0; r < 12; r++) for (const id of ['twelveBar', 'fundamentals']) {
-      const f = INFO[id].fact(ctx([r, 'm']));
-      expect(f).toContain(OPEN_ROOTS);
-      expect(f).not.toMatch(/A or E,? all three|in A and E|In E all three/);
+  it('in every blues root the fact names that root, and exactly its roots that are open bass strings', () => {
+    for (let r = 0; r < 12; r++) {
+      const root = tonicName(r, 'm'), b = blues(root), open = b.chords.filter(c => OPEN.has(pcOf(c.root))).map(c => c.root);
+      const f = openRoots(root);
+      for (const id of ['twelveBar', 'fundamentals']) {
+        const x = INFO[id].fact(ctx([r, 'm']));
+        expect(x.endsWith(f), x).toBe(true);
+        expect(x).not.toMatch(/A or E,? all three|in A and E|In E all three/);
+        if (root !== 'A') expect(x, x).not.toMatch(/In A,/);
+      }
+      if (!open.length) { expect(f).toBe(''); continue; }
+      expect(f.startsWith(`In ${root}, ${['', 'one of the three', 'two of the three', 'all three'][open.length]} roots (`), f).toBe(true);
+      const named = f.match(/\(([^)]*)\)/)![1].split(/, | and /);
+      expect(named).toEqual(open);
     }
+    expect(openRoots('A')).toBe('In A, all three roots (A, D and E) are open bass strings.');
+    expect(openRoots('E')).toBe('In E, two of the three roots (E and A) are open bass strings. B7 is an easy open chord.');
+    expect(openRoots('C')).toBe('');
+    expect(INFO.twelveBar.fact(ctx([5, 'm']))).toBe('');
   });
 });
 

@@ -28,7 +28,16 @@ const list = (xs: string[]) => xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1
 
 // the open strings E A D G B E: in A the roots A D E are all open bass strings; in E, E and A are, and B is not
 // (B7, x21202, is the open chord players use for it)
-export const OPEN_ROOTS = 'In A, all three roots are open bass strings. In E, two are, and B7 is an easy open chord.';
+/** which of a blues' three roots are open bass strings (E, A, D), said of the root on screen and of no other
+ *  (finding RSB9): A has all three (A D E); E two (E A; its V, B7, is the open chord x21202); D two (D A); G one (D);
+ *  B one (E); where none is, nothing is said */
+export function openRoots(root: string): string {
+  const cs = blues(root).chords, open = cs.filter(c => ['E', 'A', 'D'].includes(c.root)).map(c => c.root);
+  if (!open.length) return '';
+  const n = ['', 'one', 'two', 'all three'][open.length];
+  return `In ${root}, ${n}${open.length < 3 ? ' of the three' : ''} roots (${list(open)}) ${open.length === 1 ? 'is an open bass string' : 'are open bass strings'}.`
+    + (root === 'E' ? ' B7 is an easy open chord.' : '');
+}
 
 /** the two major keys that hold a triad and are neighbors on the circle of fifths: its own key (where a major triad
  *  is I, a minor triad vi) and the next key clockwise (where it is IV, or ii). For Am: C and G (F and F♯ differ) */
@@ -198,7 +207,7 @@ export const INFO: Record<string, Entry> = {
     fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in ${c.homeName.replace('m', '')}, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).`,
   },
   twelveBar: {
-    fact: () => OPEN_ROOTS,
+    fact: c => openRoots(c.homeName.replace('m', '')),
   },
   fit: {
     // the root's ♭3 over the three chords: the I's ♭3 (the blue note), the IV's ♭7 (harmonic 7), the V's ♭6 (rubs)
@@ -207,9 +216,11 @@ export const INFO: Record<string, Entry> = {
       const mark = (ch: typeof I) => ({ fit: 'fits (✓)', blue: 'is the blue note (~)', color: 'fits (✓)', rub: 'rubs (X)' })[markOver(n, ch)];
       return `Take ${n.name} in a blues in ${I.root}: over ${I.name} it ${mark(I)}, the chord’s ♭3 against its 3; over ${IV.name} it ${mark(IV)}, the chord’s ♭7; over ${V.name} it ${mark(V)}. Same note, three marks.`;
     },
+    // (Beginner's chips show ✓ and X; the harmonic numbers are Advanced's: RSB7)
+    plain: { lead: 'A lead note fits a chord when it is one of the chord’s own notes (root, 3rd, 5th, ♭7) or its 9th.' },
   },
   bends: {
-    fact: () => 'The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the minor and the major pentatonic.',
+    fact: () => 'The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.',
   },
   blue3: {
     fact: c => {
@@ -244,6 +255,8 @@ export const INFO: Record<string, Entry> = {
   },
   keyNeck: {
     fact: () => '',
+    // (Beginner's neck has no modes and no All boxes: RSB7)
+    plain: { lead: 'The neck under the map shows the key’s notes, and on top the scale or the chord on display, one box at a time.' },
   },
   keyRelative: {
     fact: c => c.home[1] ? `${c.keyName} uses the notes of ${tonicName(mapRoot(...c.home), '')} major.` : `${c.keyName}’s relative minor is ${tonicName(c.home[0] + 9, 'm')} minor.`,
@@ -251,7 +264,7 @@ export const INFO: Record<string, Entry> = {
   fundamentals: {
     fact: c => {
       const r = c.homeName.replace('m', ''), [I, IV, V] = blues(r).chords;
-      return `In ${r} the three roots are ${IV.root} ← ${I.root} → ${V.root}. ${OPEN_ROOTS}`;
+      return `In ${r} the three roots are ${IV.root} ← ${I.root} → ${V.root}. ${openRoots(r)}`.trim();
     },
   },
   majorPentatonic: {
@@ -259,7 +272,10 @@ export const INFO: Record<string, Entry> = {
   },
   chordText: {
     fact: () => '',
+    plain: { lead: 'Writing a chord: type a chord symbol or its notes, and the map draws it and the neck shows its shapes in the key.' },
   },
+  // (the rows under it say where each change happens and what it does; the two guide tones are Intermediate's: RSB4)
+  bluesMoves: { fact: () => '', plain: { lead: 'The 12 bars change chord five ways. Each change here says where it happens in the form and what it does.' } },
   chordScale: {
     fact: () => '',
   },
