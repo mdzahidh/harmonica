@@ -314,7 +314,7 @@ export const SCENARIOS = [
       const drawn = () => pg.evaluate(() => { const fr = [null, null, null, null, null, null];
         for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
         return fr; });
-      const label = async () => ((await pg.textContent('.dock-body g.boxlab.on:not(.all) .l')) ?? '').trim();
+      const label = async () => ((await pg.textContent('.dock-body g.boxlab.on:not(.all) .sh')) ?? '').replace(/ shape$/, '').trim();   // (the chord's shape, under the box's name: F19)
       const boxesN = async () => pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length);
       const pick = async i => { await pg.locator('.dock-body g.boxlab:not(.all)').nth(i).click(); await pg.waitForTimeout(120); };
       const agree = async (what, root) => { const fr = await drawn(), n = nameOf(fr, root), l = await label();
@@ -328,7 +328,7 @@ export const SCENARIOS = [
       const alone = [];
       for (let i = 0; i < await boxesN(); i++) { await pick(i); alone.push(await label()); }
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(150);
-      const all = await pg.$$eval('.dock-body g.boxlab:not(.all) .l', e => e.map(x => x.textContent.trim()));
+      const all = await pg.$$eval('.dock-body g.boxlab:not(.all) .sh', e => e.map(x => x.textContent.replace(/ shape$/, '').trim()));
       if (all.join('') !== alone.join('')) bad.push(`F, all boxes: labelled ${all.join(' ')}, each box alone ${alone.join(' ')}`);
       // a D-form grip is named the D shape, not E (RNA1): Em7 in C's box at frets 2–6 is xx2433
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(100);
@@ -418,14 +418,20 @@ export const SCENARIOS = [
       if (tags.some(x => /7th harmonic/.test(x))) bad.push('a move is tagged "7th harmonic"'); if (!tags.some(x => /blue 7th/.test(x))) bad.push('no move is tagged "blue 7th"');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'one-name', finding: 'S3, KB-kingdoms, RRA2, RRA3', does: 'In C major the neck names its five places "boxes" ("C (3) box"); type G and they name the shape G takes in each, with no number ("G shape": a number belongs to a box). In A minor, Key basics heads its first step "Three roots of C major (I, IV, V)" and calls C "C major\'s home", not "home". Pick the note F♯: it is "Outside C major". The legend\'s distance is in half steps, not frets. In the Blues view the legend and the blues basics call A, D and E "the three roots", never "the fundamentals" or a parent and a child, and nothing on screen says "the Blues Bend", "clashes" or "semitone".',
+  { name: 'one-name', finding: 'S3, KB-kingdoms, RRA2, RRA3', does: 'In C major the neck names its five places "boxes" ("C (3) box"); type G and each box keeps its name and number, with the shape G takes there under it, with no number ("E shape": a number belongs to a box). In A minor, Key basics heads its first step "Three roots of C major (I, IV, V)" and calls C "C major\'s home", not "home". Pick the note F♯: it is "Outside C major". The legend\'s distance is in half steps, not frets. In the Blues view the legend and the blues basics call A, D and E "the three roots", never "the fundamentals" or a parent and a child, and nothing on screen says "the Blues Bend", "clashes" or "semitone".',
     async run(t) { const bad = [], pg = await t.open('/#C'); await pg.waitForTimeout(150);
       const words = async () => pg.$$eval('.dock-body g.boxlab:not(.all) .w', e => [...new Set(e.map(x => x.textContent.trim()))]);
       const w0 = await words(); if (w0.join() !== 'box') bad.push(`with no chord the boxes are called: ${w0.join(', ')}`);
       await type(pg, 'G'); await pg.waitForTimeout(150);
-      const w1 = await words(); if (w1.join() !== 'shape') bad.push(`with G on the neck the labels say: ${w1.join(', ')}`);
-      const nums = await pg.$$eval('.dock-body g.boxlab:not(.all) text', e => e.map(x => x.textContent.trim()).filter(x => /\(\d\)/.test(x)));
-      if (nums.length) bad.push(`with G on the neck a shape carries a number: ${nums.join(', ')}`);
+      // (with a chord, each box keeps its name and number, and the chord's shape there is under it, with no number: F19)
+      const w1 = await words(); if (w1.join() !== 'box') bad.push(`with G on the neck the boxes are called: ${w1.join(', ')}`);
+      const shs = await pg.$$eval('.dock-body g.boxlab:not(.all) .sh', e => e.map(x => x.textContent.trim()));
+      if (shs.length !== 5 || shs.some(x => !/^[CAGED] shape$/.test(x))) bad.push(`with G on the neck the shapes under the boxes read: ${shs.join(', ') || 'nothing'}`);
+      const onSh = await pg.evaluate(() => { const sh = document.querySelector('.dock-body g.boxlab.on .sh'), l = document.querySelector('.dock-body g.boxlab.on .l');
+        return sh && l ? getComputedStyle(sh).fill !== getComputedStyle(l).fill : false; });
+      if (!onSh) bad.push('with G on the neck the picked box’s shape is missing, or drawn in the pill’s own white');
+      const boxNums = await pg.$$eval('.dock-body g.boxlab:not(.all) .n', e => e.length);
+      if (boxNums !== 5) bad.push(`with G on the neck ${boxNums} of the 5 boxes carry their number`);
       { const m = await t.open('/?kb=keyBasics#9m'); await m.waitForTimeout(250); const kb = ((await m.textContent('aside.kb')) ?? '').replace(/\s+/g, ' ');
         if (!kb.includes('Three roots of C major (I, IV, V)')) bad.push('A minor: the first step is not headed "Three roots of C major (I, IV, V)"');
         if (!kb.includes('C major’s home')) bad.push('A minor: C is not called "C major’s home"'); await m.close().catch(() => {}); }

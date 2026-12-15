@@ -491,8 +491,12 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .boxneck .boxlab .l { font-weight: 800; }
 .boxneck .boxlab .n { font-size: 10px; fill: var(--mute); }
 .boxneck .boxlab.on rect { fill: var(--accent); stroke: var(--accent); }
+.boxneck .boxlab text.sh { font-size: 11px; font-weight: 600; fill: var(--ink-2); }
+.boxneck .boxlab.none text.sh { fill: var(--faint); }
 .boxneck .boxlab text.w { font-size: 9.5px; font-weight: 500; fill: var(--mute); letter-spacing: .02em; }
 .boxneck .boxlab.on text, .boxneck .boxlab.on .n { fill: var(--card); }
+/* (the chord's shape lies under the pill, not on it: it keeps its ink when the box is picked, F19) */
+.boxneck .boxlab.on text.sh { fill: var(--ink); font-weight: 700; }
 .boxneck .boxlab:focus-visible { outline: none; }
 /* a box where the chord has nothing to show: dimmed, dashed, its name saying why on hover */
 .boxneck .boxlab.none { cursor: not-allowed; }
