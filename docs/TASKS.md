@@ -802,14 +802,14 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** ui-check `ui-rules` passes; `kb-articles` checks the start page.
 - **Evidence:** b §12. (The rest of U4, U6 and U7 stays open, after the review.)
 
-### RR6.18 · RR2C1, RR2C2, RR2C3, RR2C4, RR2C5, RR2C6, RR2C7, RR2D1, RR2D2, RR2D3, RR2D4, RR2D5, RR2D6, RR2D7, RR2D8, RR2D9, RR2D10, RR2D11, RR2D12 · The chord panel, second fresh read
+### RR6.18 · RR2A2, RR2C1, RR2C2, RR2C3, RR2C4, RR2C5, RR2C6, RR2C7, RR2D1, RR2D2, RR2D3, RR2D4, RR2D5, RR2D6, RR2D7, RR2D8, RR2D9, RR2D10, RR2D11, RR2D12 · The chord panel, second fresh read
 **Tier:** theory · **Status:** todo
 - **Outcome:** every statement of the chord panel at every level true of its chord in all 24 keys, as the reports
   (audits/review-rr7r2-c.md, -d.md) derive: one spelling per chord on a row, no "outside" beside "borrows no notes",
   the authentic cadence for V7 with an outside tension, numerals per decisions 23 and 26.
 - **Test:** in-process sweeps in `tests/` for each finding, the text snapshot.
 
-### RR6.19 · RR2E1, RR2E2, RR2E3, RR2E4, RR2E5, RR2E6, RR2E7 · The map, the note panel and the ⓘ, second fresh read
+### RR6.19 · RR2E1, RR2E2, RR2E3, RR2E4, RR2E6, RR2E7 · The map, the note panel and the ⓘ, second fresh read
 **Tier:** theory · **Status:** todo
 - **Outcome:** as audits/review-rr7r2-e.md derives: no numerals in Beginner's note panel, one name a fret, no ♭1 or
   𝄫7, F not E♯ at Beginner, TD₁₂ where the figure is TD₁₂, the into popup's numerals per decision 23, the raised 7th's
@@ -822,8 +822,8 @@ Done with Zahid, by day: he converges by reacting to a running build.
   offered, add11 keeps its 3rd, the blues-scale boxes as players learn them, the taught fingers.
 - **Test:** voicing and neck tests in `tests/`.
 
-### RR6.21 · RR2A1, RR2A2, RR2A3, RR2A4, RR2B1, RR2B2, RR2B3 · The articles and tips, second fresh read
-**Tier:** theory · **Status:** todo
+### RR6.21 · RR2A1, RR2A3, RR2A4, RR2B1, RR2B2, RR2B3, RR2E5 · The articles and tips, second fresh read
+**Tier:** theory · **Status:** done 2026-12-15 RR6.21
 - **Outcome:** as audits/review-rr7r2-a.md and -b.md derive; the app's code changed where an article describes it
   (the blues moves' guide tones, chord naming of symmetric chords).
 - **Test:** kb tests, the tips snapshot.

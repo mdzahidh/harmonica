@@ -43,7 +43,7 @@ describe('the map from goals to tests', () => {
   it('a task moved out of the release names Zahid\'s word for it', () => {
     const t = (status: string) => ({ id: 'RR9.1', milestone: 'RR9', findings: [], title: 't', tier: 'any', waits: [], status, done: false, shelved: false, moved: /^moved/.test(status) });
     expect(planProblems(map, { tasks: [t('moved: later')], decisions: {} }).join()).toMatch(/without naming/);
-    expect(planProblems(map, { tasks: [t('moved: by his word (F21)')], decisions: {} }).filter(x => x.includes('RR9.1'))).toEqual([]);
+    expect(planProblems(map, { tasks: [t('moved: by his word (F21)')], decisions: {} }).filter((x: string) => x.includes('RR9.1'))).toEqual([]);
   });
   it('every ui-check scenario says in plain words what a user does and sees', () => {
     for (const s of SCENARIOS) expect(s.does.length, s.name).toBeGreaterThan(30);
