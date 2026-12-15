@@ -796,6 +796,56 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** ui-check `ui-rules` passes; `kb-articles` checks the start page.
 - **Evidence:** b §12. (The rest of U4, U6 and U7 stays open, after the review.)
 
+<!-- RR6.6–RR6.13: the fixes of the fresh correctness review (RR7.1 run early, 2026-12-14, at Zahid's word: correctness before UI) -->
+
+### RR6.6 · R7E3, R7E4, R7E5, R7E6, R7E8, R7C10, R7D4, R7D12, R7D13, R7F1, R7F8, R7A11, R7F13, R7E13 · One name for a pitch in a key
+**Tier:** theory · **Status:** todo
+- **Outcome:** a note or chord in a key has one spelling everywhere it is shown: the chord, its notes, its corners on the map, its rows, its facts, the keys that hold it, the Blues view; a typed enharmonic of a key chord is read as that chord. (The map's two-name labels at Intermediate are locked: R7E7 waits on Zahid.)
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
+### RR6.7 · R7C1, R7D2, R7D3, R7C12, R7D14, R7E12, R7C11, R7F7, R7E2, R7D6, R7D19, R7D7 · Numerals as analysis writes them
+**Tier:** theory · **Status:** todo
+- **Outcome:** every numeral shown is one standard analysis writes: the raised 6th in minor as ♮VI/♯VI, never ♭VII; no ♭i, ♭iv, ♭I, ♭IV, ♯♯VI; a borrowed major chord upper case; no "I6" for an added 6th beside figured bass; a far chord without a numeral no one uses.
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
+### RR6.8 · R7D1, R7C2, R7C4, R7D15, R7C9, R7C15, R7D16 · Every move line true of its two chords
+**Tier:** theory · **Status:** todo
+- **Outcome:** each move line (notes kept, notes moving, which way, the sus lines, the cadence names) is computed from the two chords as shown, not written for a triad and reused; a test checks every row in all 24 keys by arithmetic.
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
+### RR6.9 · R7C3, R7D5, R7D10, R7D11 · A chord is named for what it is
+**Tier:** theory · **Status:** todo
+- **Outcome:** a slash chord whose bass is not a chord tone is read as the chord it makes (F/G a G9sus4 sound, C/A Am7), or shown as notes only; upper-triad results and unnamed sets get standard names or none.
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
+### RR6.10 · R7C5, R7C6, R7C13, R7D8, R7D9, R7E9, R7E10, R7E1, R7C7, R7C8 · Borrowed, outside and the chord's scale
+**Tier:** theory · **Status:** todo
+- **Outcome:** borrowed is said only of a chord of the parallel key; a home chord with a color note is not "outside"; the same borrowed chord gets the same scale in every key; V of ii and V7 of ii agree; the note panel's VII7 in minor; the facts' outside counts.
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
+### RR6.11 · R7F2, R7F3, R7F9, R7F10, R7F11, R7F12, R7F15 · The neck: triads, the box at the nut, grips
+**Tier:** theory · **Status:** todo
+- **Outcome:** a °7 shows its triads; the box at the nut names a shape the home chord can take there; standard grips of 11th and m13 chords (3rd left out) are offered, or the decision says why not.
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
+### RR6.12 · R7F5, R7F6 · The Blues note panel agrees with its table
+**Tier:** theory · **Status:** todo
+- **Outcome:** the count of bars a note fits matches the table above it; the ♭6 and the 7 are described as the lead panel uses them.
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
+### RR6.13 · R7E11, R7D17, R7C14, R7D18, R7B14, R7E7 · Conventions said as conventions
+**Tier:** with Zahid · **Status:** todo
+- **Outcome:** the minor key's function colors, function labels for iii and the minor key's chords, and the app's own measure as a reason, each said as one school's or the app's; the map's two-name labels (locked) decided.
+- **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
+- **Evidence:** the fresh review, audits/review-rr7-*.md.
+
 ## RR7 · The gate
 
 ### RR7.1 · — · A fresh review audit
