@@ -360,7 +360,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key))).map(m => mid ? augSecond(m, key) : m);
+  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m);
   return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
 }
 
@@ -370,12 +370,32 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
  *  that puts a double flat or sharp, or an F♭, C♭, E♯ or B♯ the key does not have, on its root, the root takes the
  *  name players write (A7, not B𝄫7). Its notes are spelled from the new root, and its numeral read again from it
  *  (the reader numbers A in D♭ as ♭VI, as it numbers B𝄫). */
-export function asPlayed(m: MoveData, key: ChordCtx['key']): MoveData {
+/** The one name Beginner reads for a chord, wherever it is shown: on the map, in the panel's head and in a row
+ *  (findings RSA4, RSA17). A root that is a note of the key takes the key's spelling (E♭ in E♭ major, A♯ in D♯ minor).
+ *  Any other root takes the name players write: of the fret's two names, the one whose chord has fewer notes spelled
+ *  with a double sharp or flat or as E♯, B♯, F♭, C♭ (C♯m, not D♭m with its F♭; B♭m, not A♯m with its E♯; G, not A𝄫);
+ *  where both are clean (F♯ and G♭), the key's side: sharps in a sharp key, else flats. The rule reads the pitch and
+ *  the chord type only, so the same chord has the same name everywhere on the screen. */
+export function beginnerChordName(name: string, key: ChordCtx['key']): string {
+  const c = chordOf(name);
+  if (!c) return name;
+  const sym = name.slice(c.root.length), pc = pcOf(c.root);
+  const scale = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, d) => spellUp(key.tonic, d, f));
+  const own = scale.find(n => pcOf(n) === pc);
+  if (own) return pretty(own) + sym;
+  const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const odd = (root: string) => { const x = chordOf(root + sym); return x ? x.notes.filter(n => /^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(n)).length : 99; };
+  const sharpKey = scale.some(n => n.includes('♯')), side = (n: string) => (n.includes(sharpKey ? '♯' : '♭') ? 0 : 1);
+  return [...new Set([SHARP[pc], FLAT[pc]])].sort((a, b) => odd(a) - odd(b) || side(a) - side(b))[0] + sym;
+}
+export function asPlayed(m: MoveData, key: ChordCtx['key'], beginner = false): MoveData {
   const r = m.other.root, scale = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, d) => spellUp(key.tonic, d, f));
   // (a minor key's raised 7th is a root's letter only for the leading-tone chords, vii°, vii°7, viiø7: A♭7, the
   // tritone substitute of V7/III in A minor, is not G♯7, nor F's mediant G♯: finding RA3)
   if (key.kind && /^[°ø]/.test(m.other.name.slice(r.length))) scale.push(spellUp(key.tonic, 6, 11));
-  const p = scale.find(n => pcOf(n) === pcOf(r)) ?? plainName(r);
+  // (Beginner: the one name the map draws for this chord)
+  const b = beginner ? chordOf(beginnerChordName(m.other.name, key))?.root : undefined;
+  const p = b ?? scale.find(n => pcOf(n) === pcOf(r)) ?? plainName(r);
   if (p === r) return m;
   const was = chordOf(m.other.name), oc = chordOf(p + m.other.name.slice(r.length));
   if (!oc || !was) return m;

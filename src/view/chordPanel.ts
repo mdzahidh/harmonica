@@ -34,13 +34,17 @@ function plainDegree(num: string) {
 const voiceText = (held: string[], mv: VoiceMove[]) =>
   [...(held.length ? [`keeps ${held.join('–')}`] : []), ...(mv.length ? [mv.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
 
-function moveRow(m: MoveData, lv: Level, ev: PanelEvents) {
+function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here?: string) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
+  // Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret
+  // (A♭ and G♯m): the row says the two names are one note, where it says "same root"
+  const plain = (t: string, home?: boolean) => { const p = plainTerm(t, home);
+    return here && here !== m.other.root && p.startsWith('Same root') ? p.replace('Same root', `Same root (${here} = ${m.other.root})`) : p; };
   const b = H('button', { type: 'button', class: 'mrow' },
     ...(m.badge && !beginner ? [H('span', { class: 'mbadge' }, m.badge)] : []),   // (P, R, L: letters a beginner has no key to)
     H('span', { class: 'mtxt' },
       H('span', { class: 'mhead' }, H('b', {}, m.other.name), ...(m.nums && !(beginner && /subV|\+6/.test(m.nums)) ? [H('span', { class: 'nums' }, of(m.nums))] : []),
-        H('span', { class: 'term' }, beginner ? plainTerm(m.term, m.landsHome ?? m.home) : of(m.term)),
+        H('span', { class: 'term' }, beginner ? plain(m.term, m.landsHome ?? m.home) : of(m.term)),
         ...(m.home ? [H('span', { class: 'tag home', title: 'It lands on the key’s home chord' }, 'home')] : [])),
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
       // shown when the row is picked: the notes' line, the voices, any diagram
@@ -111,7 +115,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 5. smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
   if (rd.smooth.length || rd.steps.length) box.append(section('Smoothest moves', ctx.triad ? 'moves' : 'halfSteps',
     H('p', { class: 'about' }, beginner ? 'Keep most fingers where they are and move one note.' : 'Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.'),
-    H('div', { class: 'mrows' }, ...rd.smooth.map(m => moveRow(m, lv, ev)), ...rd.steps.slice(0, CAP[lv]).map(m => moveRow(m, lv, ev))),
+    H('div', { class: 'mrows' }, ...rd.smooth.map(m => moveRow(m, lv, ev, c.root)), ...rd.steps.slice(0, CAP[lv]).map(m => moveRow(m, lv, ev))),
     ...(rd.rare.length ? [H('p', { class: 'shead', title: 'Correct, but players seldom reach for these as a change' }, 'Rarely used'),
       H('div', { class: 'mrows rare' }, ...rd.rare.map(m => moveRow(m, lv, ev)))] : [])));
 

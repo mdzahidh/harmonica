@@ -163,7 +163,11 @@ export const SCENARIOS = [
 
   { name: 'sweep-superset', does: 'A higher level only adds: every move a chord\'s panel lists at Beginner is listed at Intermediate, and every Intermediate one at Advanced.',
     async run(t) { const by = {}, bad = [];
-      for (const p of await t.sweep()) (by[p.key + '|' + p.chord] ??= {})[p.lv] = new Set(p.rows.map(r => r.name));
+      // a chord is the same chord under either name: Beginner reads the one name players write (G♯m), the higher levels
+      // the spelling the harmony gives it (A♭m), so the rows are compared by pitch and type
+      const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, byPitch = n => { const m = n.match(/^([A-G])([♯♭𝄪𝄫]*)(.*)$/); if (!m) return n;
+        const acc = [...m[2]].reduce((a, ch) => a + ({ '♯': 1, '♭': -1, '𝄪': 2, '𝄫': -2 }[ch] ?? 0), 0); return `${(PC[m[1]] + acc + 24) % 12}${m[3]}`; };
+      for (const p of await t.sweep()) (by[p.key + '|' + p.chord] ??= {})[p.lv] = new Set(p.rows.map(r => byPitch(r.name)));
       for (const [k, v] of Object.entries(by)) for (const [lo, hi] of [['beginner', 'intermediate'], ['intermediate', 'advanced']]) {
         const lost = [...v[lo]].filter(x => !v[hi].has(x)); if (lost.length) bad.push(`${k.replace('|', ': ')} loses ${lost.join(', ')} at ${hi}`); }
       check(!bad.length, some(bad)); } },

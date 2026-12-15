@@ -4,7 +4,8 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { drawn, homeMap, keyDegree, keyOwn, mapRoot, oneChordName, shownNames, tonicName } from './homeMap';
+import { drawn, homeMap, keyDegree, keyOwn, mapRoot, shownNames, tonicName } from './homeMap';
+import { beginnerChordName } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
@@ -75,7 +76,7 @@ const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: layersNow().color
 function layersNow(): Layers {
   const L = settings.layers, b = settings.level === 'beginner';
   return { ...L, vl: b ? false : L.vl, td: b ? false : L.td, color: b ? settings.colorB : L.color, level: settings.level,
-    oneName: ns => oneChordName(ns, ...home),
+    oneName: ns => beginnerChordName(ns[0], keyOf()),
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
     pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
 }
@@ -478,7 +479,7 @@ function drawBlues() {
   const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => oneChordName(ns, home[0], 'm', bluesRoot()) }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => beginnerChordName(ns[0], keyOf()) }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
@@ -841,14 +842,17 @@ function showSelection() {
     showCard(null);
     return;
   }
-  const rc = tr && readName(triadName(tr));
+  // (Beginner: the chord opens under the one name the map drew for it, G and not A𝄫: finding RSA4)
+  // (a name the user typed is kept as typed, at every level: SPELL-1)
+  const picked = tr ? (settings.level === 'beginner' && !chordIn.value ? beginnerChordName(triadName(tr), keyOf()) : triadName(tr)) : '';
+  const rc = tr && readName(picked);
   if (!t || !tr || !rc) {
     panel.replaceChildren(H('p', { class: 'hint' }, 'Click on a chord or a note and find out more about them.'));
     handle.select(null); showCard(null); return;
   }
   renderChordPanel(panel, rc, chordCtx(tr, t.row), settings.level, chordEv);
   paintSelection();
-  showCard(tr.names[0] + tr.kind);
+  showCard(settings.level === 'beginner' && !chordIn.value ? picked : tr.names[0] + tr.kind);
 }
 
 // ---------------------------------------------------------------- one chord on display

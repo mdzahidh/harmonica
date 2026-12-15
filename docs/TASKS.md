@@ -707,7 +707,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr5-b.md.
 
 ### RR5.9 · RSA4, RSA17 · One name for a chord at Beginner: on the map, in the panel's head and in its rows
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.9
 - **Outcome:** the name Beginner's map draws is the name the panel opens with (G, notes G B D, never A𝄫), and a
   row names its chord as the map draws it. A chord from outside the key takes the name players write.
 - **Test:** unit, every triangle in 24 keys: the panel's head equals the map's label, and every row's chord is
