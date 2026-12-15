@@ -69,8 +69,8 @@ export function renderBlues(box: HTMLElement, st: BluesState, ev: BluesEvents) {
     const btns = list.slice(0, beginner ? 3 : undefined).map(m => {
       const btn = H('button', { type: 'button', class: 'move', 'aria-pressed': 'false' },
         H('span', { class: 'mtxt' },
-          H('span', { class: 'ihead' }, H('b', {}, `${m.from.name} → ${m.to.name}`), H('span', { class: 'rn' }, `(${m.from.numeral} → ${m.to.numeral})`), H('span', { class: 'term' }, m.term)),
-          H('span', { class: 'about' }, m.why),
+          H('span', { class: 'ihead' }, H('b', {}, `${m.from.name} → ${m.to.name}`), H('span', { class: 'rn' }, `(${m.from.numeral} → ${m.to.numeral})`), H('span', { class: 'term' }, beginner ? m.plain.term : m.term)),
+          H('span', { class: 'about' }, beginner ? m.plain.why : m.why),
           ...(beginner ? [] : [H('small', { class: 'vl' }, `${m.voices.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')}${m.held.length ? ` · keeps ${m.held.join('–')}` : ''}`)]),
           H('small', { class: 'mbars' }, m.bars.length ? `Bar${m.bars.length > 1 ? 's' : ''} ${m.bars.map(([f, t]) => `${f} → ${t}`).join(', ')}` : '')));
       const out = m.from.numeral === c.numeral, other = out ? m.to : m.from;

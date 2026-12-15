@@ -650,7 +650,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** b §4.
 
 ### RR5.2 · B8 · Beginner's Blues rows
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.2
 - **Outcome:** a plain line per move: "to the IV: the first change", "back home", "the turnaround".
 - **Test:** the Beginner-words sweep extended to the Blues view's rows.
 - **Evidence:** b §8.

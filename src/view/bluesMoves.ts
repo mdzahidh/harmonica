@@ -12,6 +12,8 @@ export interface BluesMove {
   /** the bars where the form makes this change, 1-based: [4, 5] is bar 4 into bar 5 (12 → 1 wraps) */
   bars: [number, number][];
   term: string; why: string;
+  /** the same move in a beginner's words: what it is in the 12 bars, with no term the level has not got (B8) */
+  plain: { term: string; why: string };
   voices: Voice[];          // the guide tones (3 and ♭7) and where they go
   held: string[];           // the notes both chords share
 }
@@ -33,19 +35,24 @@ export function bluesMoves(root: string) {
   const at = (c: BluesChord) => b.chords.indexOf(c);
   const barsOf = (f: BluesChord, t: BluesChord) => b.form.flatMap((c, i) => (c === f && b.form[(i + 1) % 12] === t ? [[i + 1, (i + 1) % 12 + 1] as [number, number]] : []));
   const shared = (f: BluesChord, t: BluesChord) => f.tones.filter(n => t.tones.some(m => pcOf(m) === pcOf(n))).map(P);
-  const mk = (f: BluesChord, t: BluesChord, term: string, why: string, targets?: [string, string]): BluesMove =>
-    ({ from: f, to: t, bars: barsOf(f, t), term, why, voices: guide(f, targets ?? [t.tones[1], t.tones[3]]), held: shared(f, t) });
+  const mk = (f: BluesChord, t: BluesChord, term: string, why: string, plain: [string, string], targets?: [string, string]): BluesMove =>
+    ({ from: f, to: t, bars: barsOf(f, t), term, why, plain: { term: plain[0], why: plain[1] }, voices: guide(f, targets ?? [t.tones[1], t.tones[3]]), held: shared(f, t) });
   const moves: BluesMove[] = [
     mk(I, IV, `${I.name} as the V7 of ${P(IV.root)}`,
-      `${I.name} is the dominant 7th of ${P(IV.root)}: its guide tones each fall a half step onto ${IV.name}’s. A quick-change blues makes this move in bar 1 → 2 too.`),
+      `${I.name} is the dominant 7th of ${P(IV.root)}: its guide tones each fall a half step onto ${IV.name}’s. A quick-change blues makes this move in bar 1 → 2 too.`,
+      ['to the IV: the first change', `The first chord change of the 12 bars: ${I.name} leans toward ${IV.name}.`]),
     mk(IV, I, 'the plagal return (IV → I)',
-      `Home again: the guide tones each rise a half step, and ${P(IV.root)} falls to ${P(I.tones[1])}, the 4 → 3 of an amen cadence.`),
+      `Home again: the guide tones each rise a half step, and ${P(IV.root)} falls to ${P(I.tones[1])}, the 4 → 3 of an amen cadence.`,
+      ['back home', `Home again, a soft landing: two notes of ${IV.name} each rise one fret.`]),
     mk(I, V, 'up to V (I → V)',
-      `Both guide tones rise a half step. In bar 8 → 9 it opens the form’s last line; in bar 11 → 12 it is the turnaround, which sets up bar 1.`),
+      `Both guide tones rise a half step. In bar 8 → 9 it opens the form’s last line; in bar 11 → 12 it is the turnaround, which sets up bar 1.`,
+      ['up to the V', `It opens the last line, and at the very end it is the turnaround: ${V.name} sets up the next 12 bars.`]),
     mk(V, IV, 'the blues retrogression (V → IV)',
-      `V steps back to IV instead of resolving, a move classical harmony avoids and the blues makes its own: the guide tones fall a whole step together.`),
+      `V steps back to IV instead of resolving, a move classical harmony avoids and the blues makes its own: the guide tones fall a whole step together.`,
+      ['down to the IV', `${V.name} steps down to ${IV.name} instead of going straight home: a move the blues made its own.`]),
     mk(V, I, 'the dominant resolution (V → I)',
       `The tritone closes in: ${P(V.tones[1])}, the leading tone, rises to ${P(I.root)}, and ${P(V.tones[3])} falls to ${P(I.tones[1])}. Players also let ${P(V.tones[1])} fall to ${P(I.tones[3])}, the blues’ ♭7.`,
+      ['home from the V', `The strongest pull in the blues: ${V.name}, the tension chord, goes home to ${I.name}.`],
       [I.root, I.tones[1]]),
   ];
   const n = (s: number, f: number, q: string) => plainName(spellUp(root, s, f)) + q;

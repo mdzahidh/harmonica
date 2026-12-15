@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { bluesMoves } from '../src/view/bluesMoves';
+import { blues, practiceMoves } from '../src/view/theory';
 
 // the guide tones (3 and ♭7) of each change in the 12-bar form, in A: computed from the chords, checked by hand
 describe('the blues moves', () => {
@@ -23,5 +25,33 @@ describe('the blues moves', () => {
   });
   it('spells the substitutes from the root', () => {
     expect(subs.map(s => s.chord)).toEqual(['B♭7', 'D♯°7', 'Em7 → A7', 'F7', 'Bm7']);
+  });
+});
+
+// RR5.2 (B8): at Beginner each change is said as what it is in the 12 bars, in words the level has
+describe('the blues moves in a beginner’s words (B8)', () => {
+  const JARGON: string[] = JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words;
+  const hard = new RegExp(`\\b(${[...JARGON, 'guide tone', 'retrogression', 'leading tone', 'cadence', 'resolution', 'dominant 7th of'].join('|')})`, 'i');
+  const ROOTS = ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭'];
+  it('in all 12 roots: five plain lines, none with a term a Beginner has not met', () => {
+    for (const r of ROOTS) {
+      const { moves } = bluesMoves(r);
+      expect(moves.map(m => m.plain.term)).toEqual(['to the IV: the first change', 'back home', 'up to the V', 'down to the IV', 'home from the V']);
+      for (const m of moves) { expect(`${m.plain.term}. ${m.plain.why}`, `${r} ${m.from.name} → ${m.to.name}`).not.toMatch(hard); expect(m.plain.why).toMatch(new RegExp(`${m.from.name}|${m.to.name}`)); }
+    }
+  });
+  it('each plain line is true of the form: I → IV is the first change, IV → I raises two notes a fret each, I → V opens the last line and ends the form, V → I restarts it', () => {
+    for (const r of ROOTS) {
+      const { moves } = bluesMoves(r), [toIV, home, toV, down, res] = moves;
+      expect(Math.min(...moves.flatMap(m => m.bars.map(b => b[0]).filter(x => x < 12)))).toBe(toIV.bars[0][0]);   // the first change of the 12 bars
+      expect(home.voices.map(v => v.frets)).toEqual([1, 1]);
+      expect(toV.bars).toEqual([[8, 9], [11, 12]]);            // bar 9 opens the third line; bar 12 is the turnaround
+      expect(down.bars).toEqual([[9, 10]]);
+      expect(res.bars).toEqual([[12, 1]]);                     // the V of bar 12 sets up the next 12 bars
+    }
+  });
+  it('the first three lead moves over each chord, as Beginner reads them, carry none of those terms either', () => {
+    for (const r of ROOTS) for (const c of blues(r).chords) for (const m of practiceMoves(r, c).slice(0, 3))
+      expect(m.why.split(' | ')[0], `${r} ${c.name}`).not.toMatch(hard);
   });
 });

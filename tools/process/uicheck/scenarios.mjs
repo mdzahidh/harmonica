@@ -342,7 +342,7 @@ export const SCENARIOS = [
           if (per.some(k => k < 2 || k > 3) || per.filter(k => k === 3).length > 2 || (i > 0 && per.some(k => k !== 2))) bad.push(`major pentatonic, box ${i + 1} (${lab}): ${per.join('')} notes per string`); } }
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'blues-words', finding: 'B11', does: 'In the Blues view in A at Beginner: the legend reads "home: A, drawn on A minor\'s map" (a blues in A is not in A minor) and calls the ♭7\'s line a line, as Beginner draws it; with A7 picked, no move carries the tag "7th harmonic". At Intermediate, a note that rubs says "bend up 1 fret" or "2 frets", never "+2"; and after a move is shown, picking a note clears the move\'s two chords from under the neck.',
+  { name: 'blues-words', finding: 'B11, B8', does: 'In the Blues view in A at Beginner, with A7 picked, each chord change reads in plain words ("to the IV: the first change", "back home") and the panel uses none of the listed theory terms, nor "guide tones", "retrogression" or "leading tone". Also at Beginner: the legend reads "home: A, drawn on A minor\'s map" (a blues in A is not in A minor) and calls the ♭7\'s line a line, as Beginner draws it; with A7 picked, no move carries the tag "7th harmonic". At Intermediate, a note that rubs says "bend up 1 fret" or "2 frets", never "+2"; and after a move is shown, picking a note clears the move\'s two chords from under the neck.',
     async run(t) { const bad = [], pg = await t.open('/?view=blues');
       await pg.click('button.root[data-r="9"]').catch(() => {}); await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150);
       const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
@@ -350,6 +350,9 @@ export const SCENARIOS = [
       if (/dotted/.test(leg)) bad.push('Beginner legend calls the ♭7 line dotted');
       await pg.locator('button.bar').first().click(); await pg.waitForTimeout(150);
       if (/7th harmonic/.test(await panelText(pg))) bad.push('Beginner: a move carries "7th harmonic"');
+      { const bt = await panelText(pg), words = [...t.cfg.beginner_jargon.words, 'guide tone', 'retrogression', 'leading tone'].filter(w => new RegExp(`\\b${w}`, 'i').test(bt));
+        if (words.length) bad.push(`Beginner's Blues panel says: ${words.join(', ')}`);
+        if (!/to the IV: the first change/.test(bt) || !/back home/.test(bt)) bad.push('Beginner: the moves are not in plain words ("to the IV: the first change", "back home")'); }
       await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
       const mv = pg.locator('aside.panel button.move').first();
       if (await mv.count()) { await mv.click(); await pg.waitForTimeout(150);

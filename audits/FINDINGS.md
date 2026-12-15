@@ -27,7 +27,6 @@ caught it.
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | open |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | open |
-| B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | open |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
 | H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | open |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
@@ -62,6 +61,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | fixed 2026-12-14 RR5.2 |
 | K35 | Medium | Beginner still meets theory jargon in the chord panel (the chord type's line, half-step rows, outside-chord headings) | LVL-3 | b §4 | fixed 2026-12-14 RR5.1 |
 | RRA8 | Low | The note panel says the same thing twice for the 7th degree (the degree line and "Worth knowing") | UXC-1 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.11 |
 | RRA9 | Low | vl.md: "one finger slides a fret or two and the rest stay put" is false for 4 of the 7 chords within VL 2 of C | KB-2 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-14 RR4.11 |
