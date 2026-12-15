@@ -20,7 +20,7 @@ This file is the work queue for that release. Any model can take a task from it.
   - `with Zahid`: taste or a teaching judgment. Interactive only, never at night.
 - **Waits on.** A decision in the table below. The whole task is not started until that line reads
   **agreed**. Only Zahid makes a line read agreed.
-- **Status.** `todo` · `done <date> <task id>` · `shelved: <the question it waits on>`. Change it in the
+- **Status.** `todo` · `done <date> <task id>` · `shelved: <the question it waits on>` · `moved: <why>` (out of this release by Zahid's word, naming his F item or decision; only he moves a task out). Change it in the
   task's own commit. The task id stands for the commit, whose name begins with it (`git log --grep '^RR2.3'`).
 - **Where the test goes.** A pure module (no screen) is tested in `tests/<module>.test.ts`; what only the
   screen shows, in a ui-check scenario (`tools/process/uicheck/scenarios.mjs`). Either is linked from its
@@ -774,7 +774,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** b §12.
 
 ### RR6.3 · U3 · The phone, at the minimum
-**Tier:** any · **Waits on:** decision 12 · **Status:** todo
+**Tier:** any · **Waits on:** decision 12 · **Status:** moved: out of this release by Zahid's word (F21, 2026-12-14: the phone is not in this version; U3 stays open)
 - **Outcome (requirement LAYOUT-2):** at 390 × 844 the page does not scroll sideways, a tapped chord's panel
   is on screen at once, and names on the map are readable.
 - **Also (from RR6.1, RR6.2):** the first-step line and the level hint must show on the phone; the old phone-only
@@ -783,7 +783,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** b §12, §14.
 
 ### RR6.4 · — · A design language, chosen from three studies
-**Tier:** with Zahid · **Status:** todo
+**Tier:** with Zahid · **Status:** todo (step 1 done: five studies, Nouveau chosen, F15, F22; steps 2–3 and retiring the others left)
 - **Step 1:** three look studies of the same three screens (the Key view with a chord picked, the Blues
   view, an article), each in light and dark, as real screenshots of the running app. He picks one.
 - **Step 2:** one set of design values (type, spacing, the colors of everything around the map), written

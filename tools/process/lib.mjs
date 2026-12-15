@@ -135,7 +135,8 @@ export function openFindings(map) {
 
 /** The reviewer release (docs/TASKS.md): its decisions and its tasks, as the file writes them.
  *  A task is a heading `### RR2.3 · K39 · title` (the findings it closes, or —) and, under it, a line of
- *  fields: **Tier:** … · **Waits on:** decision N · **Status:** todo | done <date> <commit> | shelved: … */
+ *  fields: **Tier:** … · **Waits on:** decision N · **Status:** todo | done <date> <commit> | shelved: … |
+ *  moved: … (out of this release by Zahid's word, naming his feedback item or decision) */
 export function loadPlan() {
   if (!exists(FILES.tasks)) return null;
   const md = read(FILES.tasks), tasks = [], decisions = {};
@@ -148,7 +149,7 @@ export function loadPlan() {
     const fields = lines[i + 1] || '', field = name => (fields.match(new RegExp(`\\*\\*${name}:\\*\\*\\s*([^·]*)`)) || [])[1]?.trim() || '';
     const status = field('Status'), waits = [...field('Waits on').matchAll(/decisions?\s+([\d, and]+)/g)].flatMap(m => m[1].match(/\d+/g) || []);
     tasks.push({ id: h[1], milestone: h[1].split('.')[0], findings: h[2] === '—' ? [] : ids(h[2]), title: h[3], tier: field('Tier'),
-      waits, status, done: /^done/i.test(status), shelved: /^shelved/i.test(status) });
+      waits, status, done: /^done/i.test(status), shelved: /^shelved/i.test(status), moved: /^moved/i.test(status) });
   });
   return { tasks, decisions };
 }
@@ -167,7 +168,8 @@ export function planProblems(map, plan) {
   for (const t of plan.tasks) {
     if (seen.has(t.id)) p.push(`task ${t.id}: listed twice`); seen.add(t.id);
     if (!t.tier) p.push(`task ${t.id}: no tier`);
-    if (!/^(todo|done|shelved)/i.test(t.status)) p.push(`task ${t.id}: status is "${t.status}"`);
+    if (!/^(todo|done|shelved|moved)/i.test(t.status)) p.push(`task ${t.id}: status is "${t.status}"`);
+    if (t.moved && !/\bF\d+\b|decision \d+/.test(t.status)) p.push(`task ${t.id}: moved out of the release without naming Zahid's word (an F item or a decision)`);
     for (const id of t.findings) {
       if (!known.has(id)) p.push(`task ${t.id}: names ${id}, which is not in the register`);
       else if (t.done && known.get(id).open) p.push(`task ${t.id}: done, but finding ${id} is still open`);
