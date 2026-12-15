@@ -63,8 +63,6 @@ caught it.
 | RSB10 | Low | Tip: "the red band marks the seventh, its diminished chord" reads as the 7th degree (false in a minor key) or as a 7th chord | INFO-4 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSB11 | Low | Small inconsistencies in Beginner’s lead list and popups ("1 → 2 of D7" beside "D7’s 9th"; "F → F♯ over D7" in bold when no listed move uses it; "blue 5th" unexplained; a minor key’s scale popup lands "in G major (relative of E minor)"; "tonic" for "home") | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSB12 | Low | P, R and L at Beginner: the map’s badges, a tip, a help-card link and a popup use the letters; the panel’s rows drop them, so a badge cannot be matched to its row (a teaching choice for Zahid) | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | decision 20 |
-| RSA1 | High | "The run-up to the tension chord" is shown on moves that land on IV, on a minor key’s III, VI and VII, and on home itself (G° → C in C major, tagged "home"): 66 rows, 11 onto home | THEORY-3, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
-| RSA2 | High | A major 7th or major 9th chord on the 5th degree is read as the key’s V at every level: Gmaj7 → C is "Home: the strongest ending" (an authentic cadence), Gmaj7 "the tension chord"; it has no tritone and its F♯ is outside the key | THEORY-2, THEORY-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA4 | High | The one name on Beginner’s map is not the name in the panel: click "G" in D♭ major and the panel reads "A𝄫 · A𝄫 C♭ E𝄫", with the row "Gm: Same root, other mood" (60 triangles in 20 keys; 100 more rows name a chord differently from the map) | SPELL-1, UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA5 | Medium | "A held note settles" is shown for the move into a sus chord (C7 → C7sus4), where the 3rd leaves and nothing settles: 288 rows | THEORY-4, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA6 | Medium | "Steps up into home / the next chord" is shown for a diminished 7th whose root falls or leaps (D°7 → C, F°7 → C): 468 of 868 rows | THEORY-4, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
@@ -86,6 +84,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RSA1 | High | "The run-up to the tension chord" is shown on moves that land on IV, on a minor key’s III, VI and VII, and on home itself (G° → C in C major, tagged "home"): 66 rows, 11 onto home | THEORY-3, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | fixed 2026-12-14 RR5.10 |
+| RSA2 | High | A major 7th or major 9th chord on the 5th degree is read as the key’s V at every level: Gmaj7 → C is "Home: the strongest ending" (an authentic cadence), Gmaj7 "the tension chord"; it has no tritone and its F♯ is outside the key | THEORY-2, THEORY-3 | fresh read of RR5 (audits/review-rr5-a.md) | fixed 2026-12-14 RR5.10 |
 | RSB1 | High | A blues in E♭ or A♭ is spelled in D♯ and G♯ on Beginner’s map (D♯m, G♯m, a major chord named "E♯") and in five popups ("a blues in D♯", "D♯7", "F𝄪", "the D♯ minor scale, E♯ and B"), while the rest of the screen says E♭ | SPELL-1, INFO-2 | fresh read of RR5 (audits/review-rr5-b.md) | fixed 2026-12-14 RR5.5 |
 | RSA3 | High | Beginner’s Blues map in E♭ and A♭ names every chord from D♯ minor and G♯ minor (the same fault as RSB1) | SPELL-1 | fresh read of RR5 (audits/review-rr5-a.md) | fixed 2026-12-14 RR5.5 |
 | H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | fixed 2026-12-14 RR5.4 |

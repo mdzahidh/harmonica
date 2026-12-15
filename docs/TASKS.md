@@ -715,7 +715,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr5-a.md.
 
 ### RR5.10 · RSA1, RSA2 · Only the key's V is "the tension chord"; a major 7th on the 5th is no dominant
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.10
 - **Outcome:** "The run-up to the tension chord" only on a move that lands on the key's V; an applied ii–V has its
   own true name. At every level a chord with a major 7th on the 5th degree takes no dominant move: no cadence
   onto home, no run-up into it (Gmaj7 = G B D F♯ has no tritone, and F♯ is outside C major).

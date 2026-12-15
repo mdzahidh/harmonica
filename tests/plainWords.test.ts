@@ -141,3 +141,41 @@ describe('Beginner’s ⓘ popups (RR5.4, H4)', () => {
     expect(readFileSync('src/view/infoFacts.ts', 'utf8')).toMatch(/\(TD₁₂ < 5\.5\)/);
   });
 });
+
+// RR5.10 (RSA1, RSA2): "the tension chord" is the key's V and nothing else
+describe('only the key’s V is "the tension chord" (RR5.10)', () => {
+  const rel = (k: ChordCtx, root: string) => (pcOf(root) - pcOf(k.key.tonic) + 12) % 12;
+  it('in all 24 keys, for every chord type on every root: a row named "…the tension chord" lands on the key’s V or its leading-tone chord', () => {
+    const bad = new Set<string>(); let n = 0;
+    for (const k of KEYS) for (const root of ROOTS) for (const t of CHORD_TYPES) {
+      let c: TypedChord; try { c = read(root + t.sym); } catch { continue; }
+      const r = readIn(c, k, 'beginner');
+      for (const m of [...r.goes, ...r.leads]) {
+        if (!/^(The run-up to|Straight to|On to) the tension chord/.test(plainTerm(m.term, m.landsHome ?? m.home))) continue;
+        n++;
+        const target = m.dir === 'out' ? m.other.root : c.root, at = rel(k, target);
+        if (at !== 7 && at !== 11) bad.add(`${k.keyName}: ${c.name} ${m.dir === 'out' ? '→' : '←'} ${m.other.name} "${plainTerm(m.term)}" (${m.term})`);
+      }
+    }
+    expect([...bad]).toEqual([]);
+    expect(n).toBeGreaterThan(300);
+  }, 60_000);
+  it('a chord with a major 7th on the 5th degree takes no dominant move at any level: Gmaj7 = G B D F♯ has no tritone, and F♯ is outside C major', () => {
+    for (const k of KEYS) for (const sym of ['maj7', 'maj9']) for (const lv of ['beginner', 'intermediate', 'advanced'] as const) {
+      const five = spellUp(k.key.tonic, 4, 7), c = read(five + sym), r = readIn(c, k, lv);
+      const notes = c.notes.map(pcOf), has = (a: number, b: number) => notes.includes((pcOf(five) + a) % 12) && notes.includes((pcOf(five) + b) % 12);
+      expect(has(4, 10), c.name).toBe(false);                                  // no 3 with ♭7: no tritone
+      for (const m of r.goes) expect(`${m.term} ${plainTerm(m.term, m.home)}`, `${k.keyName} ${c.name} → ${m.other.name} (${lv})`).not.toMatch(/cadence|strongest ending|tension/i);
+      for (const m of r.leads) expect(`${m.term} ${plainTerm(m.term)}`, `${k.keyName} ${m.other.name} → ${c.name} (${lv})`).not.toMatch(/dominant|tension chord/i);
+    }
+    // the plain V, V7, V6 and Vadd9 keep them
+    const C = KEYS[0];
+    for (const s of ['G', 'G7', 'G6', 'Gadd9']) expect(readIn(read(s), C, 'intermediate').goes.some(m => m.other.name === 'C' && /cadence/i.test(m.term)), s).toBe(true);
+  });
+  it('an applied ii–V is named by its root motion, which is true of it: the root falls a 5th', () => {
+    const C = KEYS[0], r = readIn(read('G°'), C, 'beginner'), row = r.goes.find(m => m.other.name === 'C');
+    if (row) { expect(plainTerm(row.term, true)).not.toMatch(/tension chord/); expect((pcOf('C') - pcOf('G') + 12) % 12).toBe(5); }
+    expect(plainTerm('Minor ii–V, applied')).toBe('Falls a 5th: a strong, natural move');
+    expect(plainTerm('Minor ii–V')).toBe('The run-up to the tension chord');
+  });
+});

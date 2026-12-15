@@ -195,11 +195,15 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
   const known = knownKind(c) && !foreign, inside = job.inside, fn = job.fn;
 
+  // A major chord with a major 7th on the key's 5th degree is no dominant (Gmaj7 in C: G B D F♯ has no tritone, and
+  // F♯ is outside the key): it takes none of V's moves, neither a cadence onto home nor a run-up into it. G6 and
+  // Gadd9, all notes in the key and no 7th, keep them (finding RSA2)
+  const restingV = core === 'V' && has(c, '7');
   // ---- where it goes: the key's own moves out of it (the move tables read backward), then the chord's
   // resolutions, the one onto home first
   const goes: (MoveData & { rank: number })[] = [];
   // (a sus or augmented chord is not its triad: the key's moves out of the triad are not its moves, RA9)
-  if (known && triadQ(c) !== null) for (const y of keyChords(key)) {
+  if (known && triadQ(c) !== null && !restingV) for (const y of keyChords(key)) {
     const yt = bareTriad(y.root, y.q);
     for (const i of movesIn(key, yt)) if (same(i, i.quality, c, fq)) {
       const yc = chordOf(y.root + y.q);
@@ -293,7 +297,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // (a sus or augmented chord is not its triad, and no cadence closes on a dominant 7th: V7 → I7 is no authentic
   // cadence, RA9)
   const dom7 = has(c, '3') && has(c, '♭7');
-  const leads: MoveData[] = !known || triadQ(c) === null || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
+  const leads: MoveData[] = !known || triadQ(c) === null || restingV || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
     .filter(i => !same(i, i.quality, c, fq) && !(dom7 && /cadence/i.test(i.term))).flatMap(i => {
     const vm = voiceMoves(chordNotes(i.root, i.quality), c.notes), oc = chordOf(i.chord);
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);

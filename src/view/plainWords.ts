@@ -16,7 +16,9 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Plagal motion/, 'The “amen” move: a soft landing', 'The “amen” move: a soft landing'],
   [/^Secondary dominant/, 'Its own pull chord', 'Its own pull chord'],
   [/^Tritone substitute/, 'A jazz pull from a half step above', 'A jazz pull from a half step above'],
-  [/^The ii–V|^Predominant to dominant|^Minor ii–V/, 'The run-up to the tension chord', 'The run-up to the tension chord'],
+  // (an applied ii–V lands on some other key's V, which here may be IV or home itself: it is named by its root motion, RSA1)
+  [/^Minor ii–V, applied/, 'Falls a 5th: a strong, natural move', 'Falls a 5th: a strong, natural move'],
+  [/^The ii–V|^Predominant to dominant|^Minor ii–V$/, 'The run-up to the tension chord', 'The run-up to the tension chord'],
   [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural step', 'Falls a 5th: a strong, natural step'],
   [/^Tonic to (subdominant|predominant|minor dominant)/, 'Leaving home', 'Leaving home'],
   [/^Relative (major|minor)$/, 'Its relative: most notes shared, other mood', 'Its relative: most notes shared, other mood'],
