@@ -835,7 +835,8 @@ Done with Zahid, by day: he converges by reacting to a running build.
   neck, moves) are drawn by the app's own code; examples are in the key on screen (C major as the fallback); a
   reading order in chapters from the start page, the list kept for look-ups. The facts do not change; every claim
   is checked as before.
-- **Order:** one sample chapter first (Reading the map), for Zahid's reaction; then the rest in its pattern.
+- **Order:** the outline is docs/BOOK_OUTLINE.md (Fable). The sample is Chapter 1, "One string, many notes", for
+  Zahid's reaction; then Part I and Chapters 8–9 before the reviewer's link, the rest hidden until written.
 - **Test:** the kb unit tests (every figure renders in all 24 keys, every link resolves); the text snapshot of the
   articles; `kb-articles`; the fresh review (RR7.1) reads the new text.
 
