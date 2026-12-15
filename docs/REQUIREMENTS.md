@@ -35,7 +35,7 @@ Aliases (files in `tests/`):
 | facts | tests/infoFacts.test.ts | read | tests/chordRead.test.ts |
 | plain | tests/plainWords.test.ts | guard | tests/guard.test.ts |
 | moves | tests/moveLines.test.ts | changes | tests/changes.test.ts |
-| book | tests/book.test.ts | | |
+| book | tests/book.test.ts | dock | tests/neckDock.test.ts |
 | sweep | tests/panels.test.ts | shapes | tests/chordShapes.test.ts |
 | themes | tests/themes.test.ts | rr2 | tests/chordPanelRR2.test.ts |
 | note-panel | tests/notePanel.test.ts | blues-panel | tests/bluesPanel.test.ts |
@@ -122,7 +122,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | NECK-1 | The neck shows the key's five boxes (CAGED), each an unbroken run of the scale, in every key. | G3 | M | 🟡 | `scale: the key’s five boxes (CAGED), up the neck`, `scale: every box holds an unbroken run of the scale, in every key`, `ui-check: neck-boxes`, `scale: G7, G14: the Blues view’s scales` |
-| NECK-2 | Each box names the shape of the chord drawn in it, as guitarists name it. | G3, G1 | M | 🟡 | `voic: the shape a chord takes in a box`, `voic: G6: a shape is named from where its roots lie`, `ui-check: neck-box-names`, `voic: the neck: triads, the box at the nut, grips (RR6.11)` |
+| NECK-2 | Each box names the shape of the chord drawn in it, as guitarists name it: "E shape" for a major chord's form, "Em shape" for a minor chord's (decision 28); the box keeps its letter ("E box"). | G3, G1 | M | 🟡 | `voic: the shape a chord takes in a box`, `dock: decision 28 (RR2F16): a minor chord’s form is the “Em shape”, the box keeps its letter`, `voic: G6: a shape is named from where its roots lie`, `ui-check: neck-box-names`, `voic: the neck: triads, the box at the nut, grips (RR6.11)` |
 | NECK-3 | Degrees on the neck count from the root as guitarists count them (1 ♭3 4 5 ♭7), with home in one red everywhere. | G3, G9 | M | ✅ | manual: the neck's labels in a major and a minor key |
 
 ### VOIC — Voicings a hand can play

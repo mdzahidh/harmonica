@@ -87,7 +87,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | neck-dock | The fretboard under the map: the scale, its modes, the chord (`neckDock.ts`, `neck.ts`) | NECK-1, NECK-3 |
-| box-shapes | The five boxes, each naming the shape of the chord in it (`voicings.ts`) | NECK-2 |
+| box-shapes | The five boxes, each naming the shape of the chord in it, "Em shape" for a minor chord (`voicings.ts`, `neck.ts`) | NECK-2 |
 
 ### VOIC — Voicings a hand can play
 

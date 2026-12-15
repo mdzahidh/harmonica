@@ -263,12 +263,15 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box`}`,
     FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
-      // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the E-shape barre 799777)
+      // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the Em-shape barre 799777)
       // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
       // with all boxes on, never a pick left from another chord or box, G12)
       // (a box where no shape of the chord fits names none: RR2F9)
       chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => !shapesIn ? chordShapeIn(b, onePc, minorChord)
-        : shapesIn[i].length ? shapeOf(shownIn(i)!, onePc, minorChord, chordShapeIn(b, onePc, minorChord)) || chordShapeIn(b, onePc, minorChord) : '') } : undefined,
+        : shapesIn[i].length ? shapeOf(shownIn(i)!, onePc, minorChord, chordShapeIn(b, onePc, minorChord)) || chordShapeIn(b, onePc, minorChord) : ''),
+        // (a minor chord with its perfect 5th, m, m6, m7, m(maj7), m9…, is in its "Em shape" (decision 28); a
+        // diminished or half-diminished chord keeps the letter: players have no one name for its form)
+        minor: minorChord && c!.formula.includes('5') } : undefined,
       none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
   const bold = new Map<string, number>();       // "string,fret" → pitch class

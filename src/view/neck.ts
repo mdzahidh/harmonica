@@ -49,7 +49,7 @@ export interface FrameOpts {
   /** an "All boxes" pill at the row's right end, after the boxes' names: on when the whole neck is shown */
   all?: { on: boolean; pick: () => void };
   /** a chord on display: each box named by the shape the chord takes there (shapes[i] for all[i]), not the key's */
-  chord?: { name: string; shapes: string[] };
+  chord?: { name: string; shapes: string[]; minor?: boolean };
   /** per box: why it has nothing to show (dimmed, not picked by a click), or null */
   none?: (string | null)[];
 }
@@ -80,7 +80,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   });
   // each box's name over the middle of its box, "A (4) box" in one line (in two on the narrow neck, "A (4)" over
   // "box"), with a scale or a chord alike (F19); with a chord, the shape the chord takes there under it in small type,
-  // "E shape", with no number: a number is a box's, and the chord's shape in a box is mostly not that box's letter
+  // "E shape" ("Em shape" for a minor chord), with no number: a number is a box's, and the chord's shape in a box is mostly not that box's letter
   // (RRA2). "shape" for a chord's form, "box" for the position (decision 7); never a bare letter, which would read
   // as a note or a chord; where boxes overlap so much that two names would touch (E major's E and D boxes, a fret
   // apart), they part just enough
@@ -95,7 +95,9 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     for (let j = 0; j < cxs.length; j++) cxs[j] = Math.min(hi, Math.max(lo, cxs[j]));
   }
   for (const [i, b] of all.entries()) {
-    const cx = cxs[i], top = TOP, on = shade && b === bx, sh = o.chord?.shapes[i] ?? b.shape, no = shapeNo(b.shape);
+    const cx = cxs[i], top = TOP, on = shade && b === bx, no = shapeNo(b.shape);
+    // a minor chord's form by the players' name, "Em shape", "Am shape" (decision 28); the box keeps its letter
+    const shL = o.chord?.shapes[i] ?? b.shape, sh = shL && o.chord?.minor ? `${shL}m` : shL, home = `${b.shape}${minor ? 'm' : ''}`;
     const why = o.none?.[i] ?? null;
     const g = S('g', { class: 'boxlab' + (on ? ' on' : '') + (why ? ' none' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(on),
       ...(why ? { 'aria-disabled': 'true' } : {}),
@@ -106,8 +108,8 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     if (o.chord && !why && sh) g.append(S('text', { x: cx, y: top + PH + 12, 'text-anchor': 'middle', class: 'sh' }, `${sh} shape`));
     g.append(S('title', {}, why ?? (o.chord && !sh ? `No ${o.chord.name} shape fits ${keyName}’s ${b.shape} box (box ${no}), frets ${b.lo}–${b.hi}`
       : o.chord ? `${o.chord.name} in its ${sh} shape, in ${keyName}’s ${b.shape} box (box ${shapeNo(b.shape)}), frets ${b.lo}–${b.hi}`
-      : b.up ? `The ${b.shape} box of ${keyName} at the nut, frets ${b.lo}–${b.hi}: its notes, with open strings; the home chord’s ${b.shape} shape would need frets below the nut, so it is played an octave up, frets ${b.up[0]}–${b.up[1]}: box ${no}, numbered from the E box (root on the 6th string)`
-      : `The ${b.shape} box of ${keyName}, frets ${b.lo}–${b.hi}, where its home chord takes the ${b.shape} shape: box ${no}, numbered from the E box (root on the 6th string)`
+      : b.up ? `The ${b.shape} box of ${keyName} at the nut, frets ${b.lo}–${b.hi}: its notes, with open strings; the home chord’s ${home} shape would need frets below the nut, so it is played an octave up, frets ${b.up[0]}–${b.up[1]}: box ${no}, numbered from the E box (root on the 6th string)`
+      : `The ${b.shape} box of ${keyName}, frets ${b.lo}–${b.hi}, where its home chord takes the ${home} shape: box ${no}, numbered from the E box (root on the 6th string)`
         + (minor ? `; the same as minor pentatonic box ${no}` : '')) + '. Click to pick it'),
       S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
     const t = S('text', { x: cx, y: top + 13, 'text-anchor': 'middle' }), word = 'box';

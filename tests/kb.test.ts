@@ -43,7 +43,7 @@ describe('the guitar facts in the articles agree with the voicing code', () => {
   const pcs = (fr: (number | null)[]) => new Set(fr.flatMap((f, s) => (f === null ? [] : [(TUNING[s] + f) % 12])));
   // [article, chord's pitch classes (root first), frets as the article writes them, shape]
   const GRIPS: [string, number[], string, string][] = [
-    ['keyNeck', [11, 2, 6], '799777', 'E'],                 // Bm, E shape (G major's C box)
+    ['keyNeck', [11, 2, 6], '799777', 'E'],                 // Bm, its Em shape (G major's C box)
     ['voicings', [7, 11, 2], '355433', 'E'],                // G, E shape (C major's A box)
     ['voicings', [7, 11, 2], 'x-10-12-12-12-10', 'A'],      // G, A shape (C major's D box)
     ['voicings', [0, 4, 7], 'x35553', 'A'],                 // C, the A-shape barre
@@ -73,7 +73,7 @@ describe('the guitar facts in the articles agree with the voicing code', () => {
     const line = body.match(/In C major: (.*)\./)![1];       // "the C box at frets 0–3, the A box 2–6, G 4–8, …" (decision 7: a place is a box)
     for (const b of C) expect(line, b.shape).toContain(b.shape === 'C' ? `C box at frets ${b.lo}–${b.hi}` : b.shape === 'A' ? `A box ${b.lo}–${b.hi}` : `${b.shape} ${b.lo}–${b.hi}`);
     const am1 = boxes(9, true).find(b => b.shape === 'E')!;
-    expect(body).toContain(`box 1 is the E box, where Am takes its E shape, at frets ${am1.lo}–${am1.hi}`);
+    expect(body).toContain(`box 1 is the E box, where Am takes its Em shape, at frets ${am1.lo}–${am1.hi}`);
     const wide = C.filter(b => b.hi - b.lo === 4).map(b => b.shape).sort().join('');
     expect(wide).toBe('ADG');
     expect(body).toContain('Three of the five boxes need a one-fret stretch for that and span five frets (in a major key, the A, G and D boxes)');

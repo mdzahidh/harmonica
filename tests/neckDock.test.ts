@@ -67,3 +67,34 @@ describe('RR2F9: a box where no shape of the chord fits names no shape', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('decision 28 (RR2F16): a minor chord’s form is the “Em shape”, the box keeps its letter', () => {
+  it('in all 24 keys: a minor chord with its 5th names its shapes “Xm shape”; major, ° and ø keep the letter; boxes keep theirs', () => {
+    const bad: string[] = [];
+    for (let k = 0; k < 12; k++) for (const minor of [false, true]) for (const name of ['Am', 'Am7', 'Am6', 'Am(maj7)', 'Am9', 'C', 'G7', 'B°', 'Bø7']) {
+      const r = readChord(name); if (!r.ok) throw new Error(name);
+      const tonic = ROOTS[k], el = document.createElement('div'), want = /^Am/.test(name) ? /^[CAGED]m shape$/ : /^[CAGED] shape$/;
+      pickBox(0); showOnNeck('chord');
+      renderDock(el, { T: tonic, home: { name: tonic, minor }, key: { tonic, kind: minor ? 'm' : '' }, keyName: `${tonic} ${minor ? 'minor' : 'major'}`, chord: r.chord, level: 'intermediate' });
+      for (const g of el.querySelectorAll('g.boxlab:not(.all)')) {
+        const sh = g.querySelector('text.sh')?.textContent ?? '', box = g.querySelector('tspan.l')?.textContent ?? '';
+        if (sh && !want.test(sh)) bad.push(`${name} in ${tonic}${minor ? 'm' : ''}: “${sh}”`);
+        if (!/^[CAGED]$/.test(box)) bad.push(`${name} in ${tonic}${minor ? 'm' : ''}: box “${box}”`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+  it('Am 577555 in A minor: “Am in its Em shape, in the E box”; the box’s title says the home chord takes its Em shape', () => {
+    const r = readChord('Am'); if (!r.ok) throw new Error('Am');
+    const el = document.createElement('div');
+    pickBox(0); showOnNeck('chord');
+    renderDock(el, { T: 'A', home: { name: 'A', minor: true }, key: { tonic: 'A', kind: 'm' }, keyName: 'A minor', chord: r.chord, level: 'intermediate' });
+    const labels = [...el.querySelectorAll('g.boxlab:not(.all)')].map(g => g.getAttribute('aria-label') ?? '');
+    expect(labels.some(l => l.startsWith('Am in its Em shape, in the E box (1)'))).toBe(true);
+    const scale = document.createElement('div');
+    showOnNeck('scale');
+    renderDock(scale, { T: 'A', home: { name: 'A', minor: true }, key: { tonic: 'A', kind: 'm' }, keyName: 'A minor', chord: null, level: 'intermediate' });
+    const titles = [...scale.querySelectorAll('g.boxlab:not(.all) > title')].map(t => t.textContent ?? '');
+    expect(titles.some(t => /The E box of A minor, frets 4–8, where its home chord takes the Em shape/.test(t)), titles.join(' | ')).toBe(true);
+  });
+});
