@@ -835,7 +835,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** kb tests, the tips snapshot.
 
 ### RR6.22 · RR2D-low, RR2F-low, RR2A4 · Decisions 27–32
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-15 RR6.22
 - **Outcome:** the Blues view's numerals at Beginner written down as decision 25's exception (27); "Em shape" for a
   minor chord's form, and the `boxes` article with it (28); the app's own cadence labels in lower case, with the
   ⓘ line on rock-analysis names, and D19's two wording slips (30); melodic minor first over a home minor-major 7th
