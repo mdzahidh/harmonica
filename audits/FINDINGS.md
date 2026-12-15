@@ -23,9 +23,7 @@ caught it.
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
 | R7C1 | High | In C, D, F, G and B♭ minor the chord a major 6th above the tonic (A in C minor) is numbered ♭VII / ♭vii; rows read "♭VII → VII: Up a half step" | THEORY-1 | rr7-c | open |
-| R7C2 | High | "The 3rd lifts: a note left hanging" on a minor chord going to its sus2, where the 3rd falls a half step | THEORY-4 | rr7-c | open |
 | R7C3 | High | A slash chord whose bass is not a chord note is named as another chord type: F/G "added 9th", C/A "major 6th: a sweet major chord" (it is Am7), Cm/A and Am/F♯ "minor 6th" | THEORY-5 | rr7-c | open |
-| R7D1 | High | "I → ♭VI … the bass falls a major 3rd, **two notes stay**": one note stays (C major and A♭ major share only C). All 12 major keys. | THEORY-4 | rr7-d | open |
 | R7D2 | High | In C, D, F, G and B♭ minor a chord on the raised 6th (A, Am, A7 in C minor) is numbered **♭VII / ♭vii**; in the other minor keys the same chord is ♯VI / ♯vi. ♭VII in C minor reads as B♭. Shown on map-picked chords and in rows ("V7 → ♭vii"). (same cause as R7C1) | THEORY-1 | rr7-d | open |
 | R7D3 | High | Rows of a minor key's own V and I carry senseless numerals where the target is respelled for the player: **"V → ♭i"**, **"V → ♭iv"**, "I → ♭iv" (C♯, D♯, F♯, G♯ minor). | THEORY-1 | rr7-d | open |
 | R7D4 | High | A chord typed under the other name of a key note is numbered by its letter and called outside: C♯ in D♭ major is "Outside D♭ major · **♯VII**", with rows "♯VII → IV: Home to the subdominant"; G♭ in F♯ is "♭♭II"; Fdim in F♯ is "♭i°". | SPELL-1 | rr7-d | open |
@@ -41,12 +39,10 @@ caught it.
 | R7C10 | Medium | A row names a chord in one spelling and its notes in the other: B → E♭m "keeps D♯–F♯ · B → B♭"; D♭7 → C♯7sus4 "F → F♯" | SPELL-1 | rr7-c | open |
 | R7C11 | Medium | In a minor key the plain degree and the numeral beside it count from different scales: G is "the chord on the ♭7 (VII)" and G♭ is "(♭VII)" | THEORY-1 | rr7-c | open |
 | R7C12 | Medium | Numerals with no standing in practice, on the map at Beginner: "♭I" (C in C♯ minor), "♭IV"; typed roots give "♯♯VI", and rows show a raw "V7/♯♯I" | THEORY-1 | rr7-c | open |
-| R7C4 | Medium | "A held note settles" on Gsus4 → Cm and Csus2 → G: under the names shown, the note that moves is not the suspended one | THEORY-4 | rr7-c | open |
 | R7C5 | Medium | The tonic chord with a color note from outside (Am6 in A minor) is headed "Outside A minor", while its rows call it home | SAY-3 | rr7-c | open |
 | R7C6 | Medium | "Borrowed from A major" said of D7 in A minor, "Borrowed from C minor" of B♭maj7 and Gm6 in C: the chord is not a chord of that scale | SAY-3 | rr7-c | open |
 | R7C7 | Medium | The ♭II chord of a minor key: "the most natural first" lists ♭II → VI and ♭II → III and leaves out ♭II → V, which Intermediate ranks first | THEORY-3 | rr7-c | open |
 | R7C8 | Medium | "Leans toward home, without the strong pull of V": a numeral in a Beginner sentence, in keys where both E and Em are "the 5 chord" | LVL-3 | rr7-c | open |
-| R7C9 | Medium | "Keep most fingers where they are and move one note": true of the notes, false of the hand for most of the pairs listed | SAY-3 | rr7-c | open |
 | R7D10 | Medium | Upper-triad results are named with a bare "7" that means the major 7th: "C(7, 9, 11)" (= Cmaj11), "C6(7)", "E♭m(7)" (= E♭mMaj7). In a chord symbol 7 reads as ♭7. | THEORY-5 | rr7-d | open |
 | R7D11 | Medium | A seven-note set no one teaches is shown under "Chord scale" where the key's notes and the chord's make no known scale (G7♯9 in C: "G A♯ B C D E F"), each extra note titled "an available tension". | SAY-1 | rr7-d | open |
 | R7D12 | Medium | A half-step row's label spells the moving note differently from the chord it names and from its own voice line: D♭7 → D♭7sus4 is labeled "F → F♯" above "F → G♭". | SPELL-1 | rr7-d | open |
@@ -72,8 +68,6 @@ caught it.
 | R7A11 | Low | bluesBasics block: in B♭ and F the note labeled ♭5 is spelled E and B (an augmented 4th by letter), not F♭ and C♭ (with R7F8) | SPELL-1 | rr7-a | open |
 | R7C13 | Low | A °7 typed from another of its notes (D°7 in C minor) is "Outside … uses notes from outside the key", though its four pitches are the key's own vii°7; borrowed notes are counted by spelling (C♯ in C "borrows three") | SAY-3 | rr7-c | open |
 | R7C14 | Low | "Restful: home, or a stand-in for it" under iii, vi and III, which are never home; iii as tonic is one convention | SAY-4 | rr7-c | open |
-| R7C15 | Low | ♭VI7 → V (F7 → E in A minor) is "A jazz pull": it is also classical harmony's augmented 6th; "Rises a 5th: a soft, light move" on the move to the dominant | THEORY-3 | rr7-c | open |
-| R7D16 | Low | Wording: "Plagal cadence … the root is held"; "IV–♭VII–I … falling by fifths into home from a step below"; "Descending fifth" for VI–ii° (a diminished 5th); the Mixolydian cadence illustrated by the Aeolian one; others listed. | THEORY-3 | rr7-d | open |
 | R7D17 | Low | Function labels stated without saying they are one school's: iii "tonic"; a minor key's III "tonic", VI "subdominant", VII "dominant". "♭vii°" for the diminished triad on the subtonic. | SAY-4 | rr7-d | open |
 | R7D18 | Low | "Close by: TD₁₂ 4.74 from C, as low as some of the key's own chords" gives the app's own measure as a reason without calling it the app's; the label is only behind the ⓘ. | MODEL-5 | rr7-d | open |
 | R7D19 | Low | "On its own" numerals carry a note name for a slash chord: "Imaj7/G → vi7". | THEORY-1 | rr7-d | open |
@@ -119,6 +113,12 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| R7D1 | High | "I → ♭VI … the bass falls a major 3rd, **two notes stay**": one note stays (C major and A♭ major share only C). All 12 major keys. | THEORY-4 | rr7-d | fixed 2026-12-14 RR6.8 |
+| R7C2 | High | "The 3rd lifts: a note left hanging" on a minor chord going to its sus2, where the 3rd falls a half step | THEORY-4 | rr7-c | fixed 2026-12-14 RR6.8 |
+| R7C4 | Medium | "A held note settles" on Gsus4 → Cm and Csus2 → G: under the names shown, the note that moves is not the suspended one | THEORY-4 | rr7-c | fixed 2026-12-14 RR6.8 |
+| R7C9 | Medium | "Keep most fingers where they are and move one note": true of the notes, false of the hand for most of the pairs listed | SAY-3 | rr7-c | fixed 2026-12-14 RR6.8 |
+| R7C15 | Low | ♭VI7 → V (F7 → E in A minor) is "A jazz pull": it is also classical harmony's augmented 6th; "Rises a 5th: a soft, light move" on the move to the dominant | THEORY-3 | rr7-c | fixed 2026-12-14 RR6.8 |
+| R7D16 | Low | Wording: "Plagal cadence … the root is held"; "IV–♭VII–I … falling by fifths into home from a step below"; "Descending fifth" for VI–ii° (a diminished 5th); the Mixolydian cadence illustrated by the Aeolian one; others listed. | THEORY-3 | rr7-d | fixed 2026-12-14 RR6.8 |
 | R7B1 | High | `td.md`: "G → G♯ is 25/16 … its fret step, 8 frets". G–G♯ is one fret (25/24); the voice that moves 25/16 and 8 frets is C → G♯. | KB-2 | rr7-b | fixed 2026-12-14 760db6d |
 | R7A1 | High | boxes: "The A, G and D boxes … each spans five frets" is false in every minor key (there it is the G, E and C boxes), and contradicts the article's own "E box … at frets 4–8" for A minor | KB-2 | rr7-a | fixed 2026-12-14 760db6d |
 | R7B2 | High | Tip (all levels): the quick change goes "to IV in bar 2 and back to I in bar 3, before the usual four bars of I". There are no four bars of I after it; the quick change is inside the first four bars. | KB-2 | rr7-b | fixed 2026-12-14 760db6d |

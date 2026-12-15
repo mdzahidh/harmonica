@@ -41,7 +41,7 @@ The “amen” ending: a soft way home
 keeps C · F → E (−1), A → G (−2)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Cm
 Same root, other mood
@@ -97,7 +97,7 @@ Same job, one more chord before the tension chord
 keeps F–A · C → D (+2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 D
 Same root, other mood
@@ -149,7 +149,7 @@ Its own pull chord
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 E
 Same root, other mood
@@ -207,7 +207,7 @@ A close neighbor: two notes shared
 keeps A–C · E → F (+1)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Fm
 Same root, other mood
@@ -264,7 +264,7 @@ Straight to the tension chord
 keeps G · C → B (−1), E → D (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Gm
 Same root, other mood
@@ -320,7 +320,7 @@ Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C (+1)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 A
 Same root, other mood
@@ -368,7 +368,7 @@ I → vii°
 On to a passing chord
 C → B (−1), E → D (−2), G → F (−2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Bm
 One note moves a half step
 keeps B–D · F → F♯ (+1)
@@ -418,7 +418,7 @@ The “amen” ending: a soft way home
 keeps C · F → E (−1), A → G (−2)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 CmMaj7
 One note moves a half step
 keeps C–G–B · E → E♭ (−1)
@@ -466,7 +466,7 @@ Same job, one more chord before the tension chord
 keeps F–A–C
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F7
 One note moves a half step
 keeps F–A–C · D → E♭ (+1)
@@ -513,7 +513,7 @@ Its own pull chord
 keeps B · D♯ → D (−1), F♯ → E (−2), A → G (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 G7
 One note moves a half step
 keeps G–B–D · E → F (+1)
@@ -570,7 +570,7 @@ A close neighbor: three notes shared
 keeps A–C–E
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 FmMaj7
 One note moves a half step
 keeps F–C–E · A → A♭ (−1)
@@ -619,7 +619,7 @@ Straight to the tension chord
 keeps G · C → B (−1), E → F (+1)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 G♯°7
 One note moves a half step
 keeps B–D–F · G → G♯ (+1)
@@ -670,7 +670,7 @@ Falls a 5th: a strong, natural move
 keeps E–G · B → C (+1)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 C7
 One note moves a half step
 keeps C–E–G · A → B♭ (+1)
@@ -717,7 +717,7 @@ I → viiø7
 On to a passing chord
 C → B (−1), E → F (+1), G → F (−2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Dm7
 One note moves a half step
 keeps D–F–A · B → C (+1)
@@ -748,7 +748,7 @@ Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A (+2)
 G
 i → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps G · C → B (−1), E♭ → D (−1)
 What leads here
 Chords that lead nicely into Cm.
@@ -765,7 +765,7 @@ D♭7
 A jazz pull from a half step above
 D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 C
 Same root, other mood
@@ -814,7 +814,7 @@ Its own pull chord
 keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 F
 Same root, other mood
@@ -856,7 +856,7 @@ A close neighbor: two notes shared
 keeps A♭–C · F → E♭ (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 G♯m
 Same root (A♭ = G♯), other mood
@@ -909,7 +909,7 @@ Falls a 5th: a strong, natural move
 keeps F · A♭ → B♭ (+2), C → D (+2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 B♭m
 Same root, other mood
@@ -955,7 +955,7 @@ E7
 A jazz pull from a half step above
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 E♭m
 Same root, other mood
@@ -991,7 +991,7 @@ D7
 A jazz pull from a half step above
 D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 C♯m
 Same root (D♭ = C♯), other mood
@@ -1037,7 +1037,7 @@ E♭7
 A jazz pull from a half step above
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Dm
 Same root, other mood
@@ -1083,7 +1083,7 @@ F7
 A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Em
 Same root, other mood
@@ -1125,7 +1125,7 @@ B♭7
 A jazz pull from a half step above
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Am
 Same root, other mood
@@ -1172,7 +1172,7 @@ C7
 A jazz pull from a half step above
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Bm
 Same root, other mood
@@ -1219,7 +1219,7 @@ A♭7
 A jazz pull from a half step above
 A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 G
 Same root, other mood
@@ -1267,7 +1267,7 @@ E♭7
 A jazz pull from a half step above
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 D♯°7
 One note moves a half step
 keeps F♯–A–C · D → D♯ (+1)
@@ -1312,7 +1312,7 @@ F7
 A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F°7
 One note moves a half step
 keeps G♯–B–D · E → F (+1)
@@ -1353,7 +1353,7 @@ B♭7
 A jazz pull from a half step above
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → G (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A♯°7
 One note moves a half step
 keeps C♯–E–G · A → A♯ (+1)
@@ -1399,7 +1399,7 @@ D♭7
 A jazz pull from a half step above
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 C♯°7
 One note moves a half step
 keeps E–G–B♭ · C → C♯ (+1)
@@ -1441,7 +1441,7 @@ D7
 A jazz pull from a half step above
 D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → C♭ (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 D°7
 One note moves a half step
 keeps F–A♭–C♭ · D♭ → D (+1)
@@ -1488,7 +1488,7 @@ Its own pull chord
 keeps E♭ · G → G♭ (−1), B♭ → A♭ (−2), D♭ → C (−1)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A°7
 One note moves a half step
 keeps C–E♭–G♭ · A♭ → A (+1)
@@ -1524,7 +1524,7 @@ vii°7 of iii → iii
 Every note moves a step: it leads into the next chord
 F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Cm6
 One note moves a half step
 keeps A–C–E♭ · F♯ → G (+1)
@@ -1580,7 +1580,7 @@ The “amen” ending: a soft way home
 keeps A–C · F → E (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A7
 One note moves a half step
 keeps E–G–A · C → C♯ (+1)
@@ -1637,7 +1637,7 @@ A close neighbor: two notes shared
 keeps A–C · E → F (+1)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 D7
 One note moves a half step
 keeps A–C–D · F → F♯ (+1)
@@ -1716,9 +1716,9 @@ Home, from the sus chord
 home
 keeps G–C · D → E (+2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Cm
-A held note settles
+The held note stays as the chord changes under it
 keeps G–C · D → E♭ (+1)
 
 ### G7sus4 in C
@@ -1765,7 +1765,7 @@ Pulls home, with one note pushed up
 home
 keeps G · B → C (+1), D♯ → E (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 B
 One note moves a half step
 keeps B–D♯ · G → F♯ (−1)
@@ -1819,7 +1819,7 @@ The “amen” ending: a soft way home
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 E♭m
 Same root, other mood
@@ -1875,7 +1875,7 @@ Same job, one more chord before the tension chord
 keeps A♭–C · E♭ → F (+2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 F
 Same root, other mood
@@ -1927,7 +1927,7 @@ Its own pull chord
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 G
 Same root, other mood
@@ -1985,7 +1985,7 @@ A close neighbor: two notes shared
 keeps C–E♭ · G → A♭ (+1)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 A♭m
 Same root, other mood
@@ -2042,7 +2042,7 @@ Straight to the tension chord
 keeps B♭ · E♭ → D (−1), G → F (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 B♭m
 Same root, other mood
@@ -2098,7 +2098,7 @@ Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E♭ (+1)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 C
 Same root, other mood
@@ -2146,7 +2146,7 @@ I → vii°
 On to a passing chord
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Dm
 One note moves a half step
 keeps D–F · A♭ → A (+1)
@@ -2196,7 +2196,7 @@ The “amen” ending: a soft way home
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 E♭mMaj7
 One note moves a half step
 keeps E♭–B♭–D · G → G♭ (−1)
@@ -2244,7 +2244,7 @@ Same job, one more chord before the tension chord
 keeps A♭–C–E♭
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A♭7
 One note moves a half step
 keeps A♭–C–E♭ · F → G♭ (+1)
@@ -2291,7 +2291,7 @@ Its own pull chord
 keeps D · F♯ → F (−1), A → G (−2), C → B♭ (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 B♭7
 One note moves a half step
 keeps B♭–D–F · G → A♭ (+1)
@@ -2348,7 +2348,7 @@ A close neighbor: three notes shared
 keeps C–E♭–G
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A♭mMaj7
 One note moves a half step
 keeps A♭–E♭–G · C → C♭ (−1)
@@ -2397,7 +2397,7 @@ Straight to the tension chord
 keeps B♭ · E♭ → D (−1), G → A♭ (+1)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 B°7
 One note moves a half step
 keeps D–F–A♭ · B♭ → B (+1)
@@ -2448,7 +2448,7 @@ Falls a 5th: a strong, natural move
 keeps G–B♭ · D → E♭ (+1)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 E♭7
 One note moves a half step
 keeps E♭–G–B♭ · C → D♭ (+1)
@@ -2495,7 +2495,7 @@ I → viiø7
 On to a passing chord
 E♭ → D (−1), G → A♭ (+1), B♭ → A♭ (−2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Fm7
 One note moves a half step
 keeps F–A♭–C · D → E♭ (+1)
@@ -2526,7 +2526,7 @@ Falls a 5th: a strong, natural move
 keeps E♭ · G♭ → A♭ (+2), B♭ → C (+2)
 B♭
 i → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps B♭ · E♭ → D (−1), G♭ → F (−1)
 What leads here
 Chords that lead nicely into E♭m.
@@ -2543,7 +2543,7 @@ E7
 A jazz pull from a half step above
 E → E♭ (−1), G♯ → G♭ (−2), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 E♭
 Same root, other mood
@@ -2592,7 +2592,7 @@ Its own pull chord
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 A♭
 Same root, other mood
@@ -2634,7 +2634,7 @@ A close neighbor: two notes shared
 keeps C♭–E♭ · A♭ → F♯ (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 E♭m
 Swap one note: a close neighbor
 keeps D♯–F♯ · B → B♭ (−1)
@@ -2684,7 +2684,7 @@ Falls a 5th: a strong, natural move
 keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 C♯m
 Same root (D♭ = C♯), other mood
@@ -2730,7 +2730,7 @@ G7
 A jazz pull from a half step above
 G → G♭ (−1), B → B♭ (−1), D → D♭ (−1), F → G♭ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 F♯m
 Same root (G♭ = F♯), other mood
@@ -2766,7 +2766,7 @@ F7
 A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A♭m
 Swap one note: a close neighbor
 keeps G♯–B · E → E♭ (−1)
@@ -2809,7 +2809,7 @@ F♯7
 A jazz pull from a half step above
 F♯ → F (−1), A♯ → A (−1), C♯ → C (−1), E → F (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Fm
 Same root, other mood
@@ -2855,7 +2855,7 @@ A♭7
 A jazz pull from a half step above
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Gm
 Same root, other mood
@@ -2897,7 +2897,7 @@ D♭7
 A jazz pull from a half step above
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Cm
 Same root, other mood
@@ -2944,7 +2944,7 @@ E♭7
 A jazz pull from a half step above
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Dm
 Same root, other mood
@@ -2991,7 +2991,7 @@ B7
 A jazz pull from a half step above
 B → B♭ (−1), D♯ → D♭ (−2), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 B♭
 Same root, other mood
@@ -3039,7 +3039,7 @@ F♯7
 A jazz pull from a half step above
 F♯ → F (−1), A♯ → A (−1), C♯ → C (−1), E → E♭ (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F♯°7
 One note moves a half step
 keeps A–C–E♭ · F → F♯ (+1)
@@ -3084,7 +3084,7 @@ A♭7
 A jazz pull from a half step above
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A♭°7
 One note moves a half step
 keeps B–D–F · G → A♭ (+1)
@@ -3125,7 +3125,7 @@ D♭7
 A jazz pull from a half step above
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 C♯°7
 One note moves a half step
 keeps E–G–B♭ · C → C♯ (+1)
@@ -3171,7 +3171,7 @@ E7
 A jazz pull from a half step above
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → D♭ (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 E°7
 One note moves a half step
 keeps G–B♭–D♭ · E♭ → E (+1)
@@ -3213,7 +3213,7 @@ F7
 A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F°7
 One note moves a half step
 keeps G♯–B–D · E → F (+1)
@@ -3260,7 +3260,7 @@ Its own pull chord
 keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D♯ (−1)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 C°7
 One note moves a half step
 keeps D♯–F♯–A · B → C (+1)
@@ -3296,7 +3296,7 @@ vii°7 of iii → iii
 Every note moves a step: it leads into the next chord
 A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 E♭m6
 One note moves a half step
 keeps C–E♭–G♭ · A → B♭ (+1)
@@ -3352,7 +3352,7 @@ The “amen” ending: a soft way home
 keeps C–E♭ · A♭ → G (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 C7
 One note moves a half step
 keeps G–B♭–C · E♭ → E (+1)
@@ -3409,7 +3409,7 @@ A close neighbor: two notes shared
 keeps C–E♭ · G → A♭ (+1)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F7
 One note moves a half step
 keeps C–E♭–F · A♭ → A (+1)
@@ -3488,9 +3488,9 @@ Home, from the sus chord
 home
 keeps B♭–E♭ · F → G (+2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 E♭m
-A held note settles
+The held note stays as the chord changes under it
 keeps B♭–E♭ · F → G♭ (+1)
 
 ### B♭7sus4 in E♭
@@ -3537,7 +3537,7 @@ Pulls home, with one note pushed up
 home
 keeps B♭ · D → E♭ (+1), F♯ → G (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 D
 One note moves a half step
 keeps D–F♯ · B♭ → A (−1)
@@ -3591,7 +3591,7 @@ The “amen” ending: a soft way home
 keeps F♯ · B → A (−2), D → C♯ (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 F♯
 Same root, other mood
@@ -3642,7 +3642,7 @@ i → ii°
 Leaving home
 F♯ → G♯ (+2), A → B (+2), C♯ → D (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 G♯m
 One note moves a half step
 keeps G♯–B · D → D♯ (+1)
@@ -3689,7 +3689,7 @@ The “amen” move: a soft landing
 keeps A · D → C♯ (−1), F♯ → E (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Am
 Same root, other mood
@@ -3747,7 +3747,7 @@ A close neighbor: two notes shared
 keeps D–F♯ · A → B (+2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 B
 Same root, other mood
@@ -3796,7 +3796,7 @@ Its own pull chord
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 C♯
 Same root, other mood
@@ -3849,7 +3849,7 @@ The run-up to the tension chord
 keeps G♯ · B → C♯ (+2), D → E♯ (+3)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 C♯m
 Same root, other mood
@@ -3906,7 +3906,7 @@ Down a whole step
 E → D (−2), G♯ → F♯ (−2), B → A (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Dm
 Same root, other mood
@@ -3963,7 +3963,7 @@ Falls a 5th: a strong, natural move
 keeps B · D → E (+2), F♯ → G♯ (+2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Em
 Same root, other mood
@@ -3999,11 +3999,11 @@ Falls a 5th: a strong, natural move
 keeps F♯ · A → B (+2), C♯ → D (+1), E → D (−2)
 C♯
 i7 → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1), E → E♯ (+1)
 C♯m
 i7 → v
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps C♯–E · F♯ → E (−2), A → G♯ (−1)
 What leads here
 Chords that lead nicely into F♯m7.
@@ -4021,7 +4021,7 @@ The “amen” ending: a soft way home
 keeps F♯ · B → A (−2), D → C♯ (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A7
 One note moves a half step
 keeps A–C♯–E · F♯ → G (+1)
@@ -4075,7 +4075,7 @@ i → iiø7
 Leaving home
 keeps F♯ · A → G♯ (−1), C♯ → D (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Bm7
 One note moves a half step
 keeps B–D–F♯ · G♯ → A (+1)
@@ -4131,7 +4131,7 @@ The “amen” move: a soft landing
 keeps A · D → C♯ (−1), F♯ → E (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 AmMaj7
 One note moves a half step
 keeps A–E–G♯ · C♯ → C (−1)
@@ -4180,7 +4180,7 @@ A close neighbor: three notes shared
 keeps D–F♯–A
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 D7
 One note moves a half step
 keeps D–F♯–A · B → C (+1)
@@ -4232,7 +4232,7 @@ The run-up to the tension chord
 keeps G♯–B · D → C♯ (−1)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 D°7
 One note moves a half step
 keeps E♯–G♯–B · C♯ → D (+1)
@@ -4288,7 +4288,7 @@ Down a whole step
 E → D (−2), G♯ → A (+1), B → A (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 DmMaj7
 One note moves a half step
 keeps D–A–C♯ · F♯ → F (−1)
@@ -4337,7 +4337,7 @@ Falls a 5th: a strong, natural move
 keeps B–D · F♯ → E (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F°7
 One note moves a half step
 keeps G♯–B–D · E → F (+1)
@@ -4368,7 +4368,7 @@ Steps up into home
 home
 E♯ → F♯ (+1), G♯ → A (+1), B → C♯ (+2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Fm
 One note moves a half step
 keeps E♯–G♯ · B → C (+1)
@@ -4389,7 +4389,7 @@ Where it goes
 The chords F♯ likes to move to, the most natural first.
 C♯
 I → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps C♯ · F♯ → E♯ (−1), A♯ → G♯ (−2)
 Bm
 I → iv
@@ -4410,7 +4410,7 @@ G7
 A jazz pull from a half step above
 G → F♯ (−1), B → A♯ (−1), D → C♯ (−1), F → F♯ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 F♯m
 Same root, other mood
@@ -4460,7 +4460,7 @@ C7
 A jazz pull from a half step above
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Bm
 Same root, other mood
@@ -4506,7 +4506,7 @@ G♯7
 A jazz pull from a half step above
 G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → G (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Gm
 Same root, other mood
@@ -4556,7 +4556,7 @@ A7
 A jazz pull from a half step above
 A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → G♯ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 G♯m
 Same root, other mood
@@ -4608,7 +4608,7 @@ A7
 A jazz pull from a half step above
 A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → F♯ (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A°7
 One note moves a half step
 keeps B♯–D♯–F♯ · G♯ → A (+1)
@@ -4659,7 +4659,7 @@ Falls a 5th: a strong, natural move
 keeps A · C♯ → D (+1), E → D (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 D♯°7
 One note moves a half step
 keeps F♯–A–C · D → D♯ (+1)
@@ -4701,7 +4701,7 @@ G♯7
 A jazz pull from a half step above
 G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → F (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 G♯°7
 One note moves a half step
 keeps B–D–F · G → G♯ (+1)
@@ -4757,7 +4757,7 @@ The “amen” ending: a soft way home
 keeps F♯ · B → A (−2), D → C♯ (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F♯6
 One note moves a half step
 keeps F♯–C♯–D♯ · A → A♯ (+1)
@@ -4789,14 +4789,14 @@ Falls a 5th: a strong, natural move
 keeps F♯ · A → B (+2), C♯ → D (+1), E♯ → F♯ (+1)
 C♯
 i(maj7) → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps C♯–E♯ · F♯ → E♯ (−1), A → G♯ (−1)
 C♯m
 i(maj7) → v
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps C♯ · F♯ → E (−2), A → G♯ (−1), E♯ → E (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F♯maj7
 One note moves a half step
 keeps F♯–C♯–E♯ · A → A♯ (+1)
@@ -4836,7 +4836,7 @@ F7
 A jazz pull from a half step above
 F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 E
 Same root, other mood
@@ -4893,7 +4893,7 @@ The “amen” ending: a soft way home
 keeps A · D → C (−2), F → E (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 A
 Same root, other mood
@@ -4944,7 +4944,7 @@ i → ii°
 Leaving home
 A → B (+2), C → D (+2), E → F (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Bm
 One note moves a half step
 keeps B–D · F → F♯ (+1)
@@ -4991,7 +4991,7 @@ The “amen” move: a soft landing
 keeps C · F → E (−1), A → G (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Cm
 Same root, other mood
@@ -5049,7 +5049,7 @@ A close neighbor: two notes shared
 keeps F–A · C → D (+2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 D
 Same root, other mood
@@ -5098,7 +5098,7 @@ Its own pull chord
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 E
 Same root, other mood
@@ -5151,7 +5151,7 @@ The run-up to the tension chord
 keeps B · D → E (+2), F → G♯ (+3)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Em
 Same root, other mood
@@ -5208,7 +5208,7 @@ Down a whole step
 G → F (−2), B → A (−2), D → C (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Fm
 Same root, other mood
@@ -5265,7 +5265,7 @@ Falls a 5th: a strong, natural move
 keeps D · F → G (+2), A → B (+2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Gm
 Same root, other mood
@@ -5301,11 +5301,11 @@ Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G → F (−2)
 E
 i7 → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps E · A → G♯ (−1), C → B (−1), G → G♯ (+1)
 Em
 i7 → v
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps E–G · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Am7.
@@ -5323,7 +5323,7 @@ The “amen” ending: a soft way home
 keeps A · D → C (−2), F → E (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 C7
 One note moves a half step
 keeps C–E–G · A → B♭ (+1)
@@ -5377,7 +5377,7 @@ i → iiø7
 Leaving home
 keeps A · C → B (−1), E → F (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Dm7
 One note moves a half step
 keeps D–F–A · B → C (+1)
@@ -5433,7 +5433,7 @@ The “amen” move: a soft landing
 keeps C · F → E (−1), A → G (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 CmMaj7
 One note moves a half step
 keeps C–G–B · E → E♭ (−1)
@@ -5482,7 +5482,7 @@ A close neighbor: three notes shared
 keeps F–A–C
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F7
 One note moves a half step
 keeps F–A–C · D → E♭ (+1)
@@ -5534,7 +5534,7 @@ The run-up to the tension chord
 keeps B–D · F → E (−1)
 3 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F°7
 One note moves a half step
 keeps G♯–B–D · E → F (+1)
@@ -5590,7 +5590,7 @@ Down a whole step
 G → F (−2), B → C (+1), D → C (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 FmMaj7
 One note moves a half step
 keeps F–C–E · A → A♭ (−1)
@@ -5639,7 +5639,7 @@ Falls a 5th: a strong, natural move
 keeps D–F · A → G (−2)
 2 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 G♯°7
 One note moves a half step
 keeps B–D–F · G → G♯ (+1)
@@ -5670,7 +5670,7 @@ Steps up into home
 home
 G♯ → A (+1), B → C (+1), D → E (+2)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 G♯m
 One note moves a half step
 keeps G♯–B · D → D♯ (+1)
@@ -5691,7 +5691,7 @@ Where it goes
 The chords A likes to move to, the most natural first.
 E
 I → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps E · A → G♯ (−1), C♯ → B (−2)
 Dm
 I → iv
@@ -5712,7 +5712,7 @@ B♭7
 A jazz pull from a half step above
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Am
 Same root, other mood
@@ -5762,7 +5762,7 @@ E♭7
 A jazz pull from a half step above
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Dm
 Same root, other mood
@@ -5808,7 +5808,7 @@ B7
 A jazz pull from a half step above
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 B♭m
 Same root, other mood
@@ -5858,7 +5858,7 @@ C7
 A jazz pull from a half step above
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 Bm
 Same root, other mood
@@ -5910,7 +5910,7 @@ C7
 A jazz pull from a half step above
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 C°7
 One note moves a half step
 keeps D♯–F♯–A · B → C (+1)
@@ -5961,7 +5961,7 @@ Falls a 5th: a strong, natural move
 keeps C · E → F (+1), G → F (−2)
 1 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 F♯°7
 One note moves a half step
 keeps A–C–E♭ · F → F♯ (+1)
@@ -6003,7 +6003,7 @@ B7
 A jazz pull from a half step above
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → A♭ (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 B°7
 One note moves a half step
 keeps D–F–A♭ · B♭ → B (+1)
@@ -6059,7 +6059,7 @@ The “amen” ending: a soft way home
 keeps A · D → C (−2), F → E (−1)
 4 more in Intermediate
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 A6
 One note moves a half step
 keeps A–E–F♯ · C → C♯ (+1)
@@ -6091,14 +6091,14 @@ Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1), G♯ → A (+1)
 E
 i(maj7) → V
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps E–G♯ · A → G♯ (−1), C → B (−1)
 Em
 i(maj7) → v
-Rises a 5th: a soft, light move
+Up a 5th, to the tension chord
 keeps E · A → G (−2), C → B (−1), G♯ → G (−1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 Amaj7
 One note moves a half step
 keeps A–E–G♯ · C → C♯ (+1)
@@ -6138,7 +6138,7 @@ A♭7
 A jazz pull from a half step above
 A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Keep most fingers where they are and move one note.
+One note moves; the others stay.
 P
 G
 Same root, other mood

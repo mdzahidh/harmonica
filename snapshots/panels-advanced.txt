@@ -72,7 +72,7 @@ keeps G · B → C (+1), D → E (+2)
 F
 IV → I
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps C · F → E (−1), A → G (−2)
 B°
 vii° → I
@@ -87,7 +87,7 @@ keeps C · F → E (−1), A♭ → G (−1)
 B♭
 ♭VII → I
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 B♭ → C (+2), D → E (+2), F → G (+2)
 D♭7
 ♭II7 → I
@@ -95,7 +95,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Cm
 I → i
@@ -119,7 +119,7 @@ keeps E–G · C → B (−1)
 Csus4
 E → F
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C–G · E → F (+1)
 ↑
 C+
@@ -381,7 +381,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 2
 E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 D
 ii → II
@@ -406,7 +406,7 @@ keeps D–F · A → B♭ (+1)
 Dsus2
 F → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A · F → E (−1)
 ↓
 D°
@@ -635,7 +635,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 3
 F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 E
 iii → III
@@ -660,7 +660,7 @@ keeps E–G · B → C (+1)
 Esus2
 G → F♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B · G → F♯ (−1)
 ↓
 E°
@@ -858,7 +858,7 @@ C
 IV → I
 Plagal cadence
 home
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps C · F → E (−1), A → G (−2)
 Dm
 IV → ii
@@ -923,7 +923,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Fm
 IV → iv
@@ -946,7 +946,7 @@ keeps A–C · F → E (−1)
 Fsus4
 A → B♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F–C · A → B♭ (+1)
 ↑
 F+
@@ -1206,7 +1206,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 5
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Gm
 V → v
@@ -1230,7 +1230,7 @@ keeps B–D · G → F♯ (−1)
 Gsus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D · B → C (+1)
 ↑
 G+
@@ -1485,7 +1485,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 6
 B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 A
 vi → VI
@@ -1510,7 +1510,7 @@ keeps A–C · E → F (+1)
 Asus2
 C → B
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A–E · C → B (−1)
 ↓
 A°
@@ -1720,7 +1720,7 @@ Passing chord
 I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
 C → B (−1), E → D (−2), G → F (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Bm
 F → F♯
@@ -1912,7 +1912,7 @@ keeps G–B · D → C (−2)
 F
 IV → Imaj7
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps C · F → E (−1), A → G (−2)
 B°
 vii° → Imaj7
@@ -1927,7 +1927,7 @@ keeps C · F → E (−1), A♭ → G (−1)
 B♭
 ♭VII → Imaj7
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 B♭ → B (+1), D → C (−2), F → E (−1)
 D♭7
 ♭II7 → Imaj7
@@ -1935,7 +1935,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 keeps C♭ · D♭ → C (−1), F → E (−1), A♭ → G (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 CmMaj7
 E → E♭
@@ -1946,7 +1946,7 @@ keeps C–G–B · E → E♭ (−1)
 C7
 B → B♭
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps C–E–G · B → B♭ (−1)
 Rarely used
 ↑
@@ -2140,7 +2140,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 2
 E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F7
 D → E♭
@@ -2341,7 +2341,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 3
 F → E (−1), A → G (−2), C → B (−1), E♭ → D (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 G7
 E → F
@@ -2517,7 +2517,7 @@ C
 IVmaj7 → I
 Plagal cadence
 home
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps C–E · F → E (−1), A → G (−2)
 Dm
 IVmaj7 → ii
@@ -2557,7 +2557,6 @@ Am
 vi → IVmaj7
 Relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
-two notes stay, 3 rises to 4
 keeps A–C–E
 G
 V → IVmaj7
@@ -2577,7 +2576,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 keeps F♭ · G♭ → F (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 FmMaj7
 A → A♭
@@ -2588,7 +2587,7 @@ keeps F–C–E · A → A♭ (−1)
 F7
 E → E♭
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps F–A–C · E → E♭ (−1)
 Rarely used
 ↑
@@ -2780,7 +2779,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 5
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 G♯°7
 G → G♯
@@ -2791,7 +2790,7 @@ keeps B–D–F · G → G♯ (+1)
 G7sus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D–F · B → C (+1)
 ↓
 Gm7
@@ -3003,7 +3002,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 6
 B♭ → A (−1), D → C (−2), F → E (−1), A♭ → G (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 C7
 A → B♭
@@ -3186,7 +3185,6 @@ keeps F–A · C → B (−1)
 Dm
 ii → viiø7
 Predominant to dominant
-ii–vii°: two notes stay; vii° is V7 without its root.
 keeps D–F–A
 C
 I → viiø7
@@ -3194,7 +3192,7 @@ Passing chord
 I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
 C → B (−1), E → F (+1), G → F (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Dm7
 B → C
@@ -3397,7 +3395,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
 D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 C
 i → I
@@ -3421,7 +3419,7 @@ keeps C–E♭ · G → A♭ (+1)
 Csus2
 E♭ → D
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C–G · E♭ → D (−1)
 ↓
 C°
@@ -3660,7 +3658,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 F
 iv → IV
@@ -3683,7 +3681,7 @@ keeps F–A♭ · C → D♭ (+1)
 Fsus2
 A♭ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F–C · A♭ → G (−1)
 ↓
 F°
@@ -3897,7 +3895,7 @@ Ranked for C major: the strongest and commonest first.
 C
 I → ♭VI
 Borrowed ♭VI
-Home to the parallel minor’s ♭VI: the bass falls a major 3rd, two notes stay.
+Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).
 keeps C · E → E♭ (−1), G → A♭ (+1)
 G7
 V7 → ♭VI
@@ -3927,7 +3925,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → A♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 A♭m
 ♭VI → ♭vi
@@ -3950,7 +3948,7 @@ keeps C–E♭ · A♭ → G (−1)
 A♭sus4
 C → D♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A♭–E♭ · C → D♭ (+1)
 ↑
 A♭+
@@ -4158,7 +4156,7 @@ C
 ♭VII → I
 Mixolydian cadence
 home
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 B♭ → C (+2), D → E (+2), F → G (+2)
 F
 ♭VII → IV
@@ -4185,7 +4183,7 @@ A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
 F
 IV → ♭VII
 Descending fifth
-IV–♭VII–I: a rock move, falling by fifths into home from a step below.
+IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home.
 keeps F · A → B♭ (+1), C → D (+2)
 Fm
 iv → ♭VII
@@ -4198,7 +4196,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 B♭m
 ♭VII → ♭vii
@@ -4222,7 +4220,7 @@ keeps D–F · B♭ → A (−1)
 B♭sus4
 D → E♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B♭–F · D → E♭ (+1)
 ↑
 B♭+
@@ -4460,7 +4458,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 E♭m
 ♭III → ♭iii
@@ -4483,7 +4481,7 @@ keeps G–B♭ · E♭ → D (−1)
 E♭sus4
 G → A♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E♭–B♭ · G → A♭ (+1)
 ↑
 E♭+
@@ -4722,7 +4720,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 D♭m
 ♭II → ♭ii
@@ -4745,7 +4743,7 @@ keeps F–A♭ · D♭ → C (−1)
 D♭sus4
 F → G♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D♭–A♭ · F → G♭ (+1)
 ↑
 D♭+
@@ -4988,7 +4986,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Dm
 II → ii
@@ -5012,7 +5010,7 @@ keeps F♯–A · D → C♯ (−1)
 Dsus4
 F♯ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A · F♯ → G (+1)
 ↑
 D+
@@ -5241,7 +5239,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Em
 III → iii
@@ -5265,7 +5263,7 @@ keeps G♯–B · E → D♯ (−1)
 Esus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B · G♯ → A (+1)
 ↑
 E+
@@ -5494,7 +5492,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Am
 VI → vi
@@ -5518,7 +5516,7 @@ keeps C♯–E · A → G♯ (−1)
 Asus4
 C♯ → D
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A–E · C♯ → D (+1)
 ↑
 A+
@@ -5744,7 +5742,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Bm
 VII → vii
@@ -5767,7 +5765,7 @@ keeps D♯–F♯ · B → A♯ (−1)
 Bsus4
 D♯ → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B–F♯ · D♯ → E (+1)
 ↑
 B+
@@ -6004,7 +6002,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 G
 v → V
@@ -6027,7 +6025,7 @@ keeps G–B♭ · D → E♭ (+1)
 Gsus2
 B♭ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D · B♭ → A (−1)
 ↓
 G°
@@ -6250,7 +6248,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 D♯°7
 D → D♯
@@ -6261,7 +6259,7 @@ keeps F♯–A–C · D → D♯ (+1)
 D7sus4
 F♯ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A–C · F♯ → G (+1)
 ↓
 Dm7
@@ -6447,7 +6445,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F°7
 E → F
@@ -6458,7 +6456,7 @@ keeps G♯–B–D · E → F (+1)
 E7sus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B–D · G♯ → A (+1)
 ↓
 Em7
@@ -6644,7 +6642,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → G (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A♯°7
 A → A♯
@@ -6655,7 +6653,7 @@ keeps C♯–E–G · A → A♯ (+1)
 A7sus4
 C♯ → D
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A–E–G · C♯ → D (+1)
 ↓
 Am7
@@ -6834,7 +6832,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 C♯°7
 C → C♯
@@ -6845,7 +6843,7 @@ keeps E–G–B♭ · C → C♯ (+1)
 C7sus4
 E → F
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C–G–B♭ · E → F (+1)
 ↓
 Cm7
@@ -7032,7 +7030,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → C♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 D°7
 D♭ → D
@@ -7043,7 +7041,7 @@ keeps F–A♭–C♭ · D♭ → D (+1)
 D♭7sus4
 F → F♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D♭–A♭–C♭ · F → G♭ (+1)
 ↓
 D♭m7
@@ -7213,7 +7211,7 @@ Ranked for C major: the strongest and commonest first.
 C
 I → ♭VI7
 Borrowed ♭VI
-Home to the parallel minor’s ♭VI: the bass falls a major 3rd, two notes stay.
+Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).
 keeps C · E → E♭ (−1), G → A♭ (+1)
 Fm
 iv → ♭VI7
@@ -7238,7 +7236,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → G♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A°7
 A♭ → A
@@ -7249,7 +7247,7 @@ keeps C–E♭–G♭ · A♭ → A (+1)
 A♭7sus4
 C → D♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A♭–E♭–G♭ · C → D♭ (+1)
 ↓
 A♭m7
@@ -7420,7 +7418,7 @@ Leading-tone diminished 7th
 As D♯°7 (D♯ F♯ A C): its D♯, the leading tone, rises a half step to E, and the other notes step onto Em.
 F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Cm6
 F♯ → G
@@ -7635,7 +7633,7 @@ keeps G · B → C (+1), D → C (−2)
 F
 IV → I6
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps A–C · F → E (−1)
 B°
 vii° → I6
@@ -7650,7 +7648,7 @@ keeps C · F → E (−1), A♭ → G (−1)
 B♭
 ♭VII → I6
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 B♭ → A (−1), D → C (−2), F → E (−1)
 D♭7
 ♭II7 → I6
@@ -7658,7 +7656,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → A (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A7
 C → C♯
@@ -7839,7 +7837,7 @@ C
 IV6 → I
 Plagal cadence
 home
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps C · F → E (−1), A → G (−2), D → C (−2)
 Dm
 IV6 → ii
@@ -7899,7 +7897,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → D (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 D7
 F → F♯
@@ -8115,7 +8113,7 @@ keeps G–D · B → C (+1)
 F
 IV → Iadd9
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps C · F → E (−1), A → G (−2)
 B°
 vii° → Iadd9
@@ -8130,7 +8128,7 @@ keeps C · F → E (−1), A♭ → G (−1)
 B♭
 ♭VII → Iadd9
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 keeps D · B♭ → C (+2), F → E (−1)
 D♭7
 ♭II7 → Iadd9
@@ -8274,12 +8272,12 @@ home
 In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home.
 keeps G–C · D → E (+2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Cm
 D → E♭
 Suspension (Csus2 → Cm)
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–C · D → E♭ (+1)
 Gsus4: chord scale and upper triads
 In the key of C major. Click a triad to show the chord it makes on the map and the neck.
@@ -8513,7 +8511,7 @@ Augmented dominant, minor
 Into a minor home the ♯5 is held as the new ♭3.
 keeps G–D♯ · B → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 B
 G → F♯
@@ -8704,7 +8702,7 @@ keeps B♭ · D → E♭ (+1), F → G (+2)
 A♭
 IV → I
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 D°
 vii° → I
@@ -8719,7 +8717,7 @@ keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
 D♭
 ♭VII → I
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
 E7
 ♭II7 → I
@@ -8727,7 +8725,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 E♭m
 I → i
@@ -8751,7 +8749,7 @@ keeps G–B♭ · E♭ → D (−1)
 E♭sus4
 G → A♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E♭–B♭ · G → A♭ (+1)
 ↑
 E♭+
@@ -9024,7 +9022,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 2
 G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 F
 ii → II
@@ -9049,7 +9047,7 @@ keeps F–A♭ · C → D♭ (+1)
 Fsus2
 A♭ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F–C · A♭ → G (−1)
 ↓
 F°
@@ -9283,7 +9281,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 3
 A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 G
 iii → III
@@ -9308,7 +9306,7 @@ keeps G–B♭ · D → E♭ (+1)
 Gsus2
 B♭ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D · B♭ → A (−1)
 ↓
 G°
@@ -9514,7 +9512,7 @@ E♭
 IV → I
 Plagal cadence
 home
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 Fm
 IV → ii
@@ -9579,7 +9577,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → A♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 A♭m
 IV → iv
@@ -9602,7 +9600,7 @@ keeps C–E♭ · A♭ → G (−1)
 A♭sus4
 C → D♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A♭–E♭ · C → D♭ (+1)
 ↑
 A♭+
@@ -9873,7 +9871,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 5
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 B♭m
 V → v
@@ -9897,7 +9895,7 @@ keeps D–F · B♭ → A (−1)
 B♭sus4
 D → E♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B♭–F · D → E♭ (+1)
 ↑
 B♭+
@@ -10160,7 +10158,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 6
 D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 C
 vi → VI
@@ -10185,7 +10183,7 @@ keeps C–E♭ · G → A♭ (+1)
 Csus2
 E♭ → D
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C–G · E♭ → D (−1)
 ↓
 C°
@@ -10408,7 +10406,7 @@ Passing chord
 I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Dm
 A♭ → A
@@ -10608,7 +10606,7 @@ keeps B♭–D · F → E♭ (−2)
 A♭
 IV → Imaj7
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 D°
 vii° → Imaj7
@@ -10623,7 +10621,7 @@ keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
 D♭
 ♭VII → Imaj7
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 D♭ → D (+1), F → E♭ (−2), A♭ → G (−1)
 E7
 ♭II7 → Imaj7
@@ -10631,7 +10629,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 keeps D · E → E♭ (−1), G♯ → G (−1), B → B♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 E♭mMaj7
 G → G♭
@@ -10642,7 +10640,7 @@ keeps E♭–B♭–D · G → G♭ (−1)
 E♭7
 D → D♭
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps E♭–G–B♭ · D → D♭ (−1)
 Rarely used
 ↑
@@ -10847,7 +10845,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 2
 G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → E♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A♭7
 F → G♭
@@ -11053,7 +11051,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 3
 A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 B♭7
 G → A♭
@@ -11237,7 +11235,7 @@ E♭
 IVmaj7 → I
 Plagal cadence
 home
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps E♭–G · A♭ → G (−1), C → B♭ (−2)
 Fm
 IVmaj7 → ii
@@ -11277,7 +11275,6 @@ Cm
 vi → IVmaj7
 Relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
-two notes stay, 3 rises to 4
 keeps C–E♭–G
 B♭
 V → IVmaj7
@@ -11297,7 +11294,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 keeps G · A → A♭ (−1), C♯ → C (−1), E → E♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 A♭mMaj7
 C → C♭
@@ -11308,7 +11305,7 @@ keeps A♭–E♭–G · C → C♭ (−1)
 A♭7
 G → G♭
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps A♭–C–E♭ · G → G♭ (−1)
 Rarely used
 ↑
@@ -11511,7 +11508,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 5
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → A♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 B°7
 B♭ → B
@@ -11522,7 +11519,7 @@ keeps D–F–A♭ · B♭ → B (+1)
 B♭7sus4
 D → E♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B♭–F–A♭ · D → E♭ (+1)
 ↓
 B♭m7
@@ -11742,7 +11739,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 6
 D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 E♭7
 C → D♭
@@ -11938,7 +11935,6 @@ keeps A♭–C · E♭ → D (−1)
 Fm
 ii → viiø7
 Predominant to dominant
-ii–vii°: two notes stay; vii° is V7 without its root.
 keeps F–A♭–C
 E♭
 I → viiø7
@@ -11946,7 +11942,7 @@ Passing chord
 I–vii°6–I6: a passing chord between two positions of home, the bass walking up by step.
 E♭ → D (−1), G → A♭ (+1), B♭ → A♭ (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Fm7
 D → E♭
@@ -12157,7 +12153,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
 E → E♭ (−1), G♯ → G♭ (−2), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 E♭
 i → I
@@ -12181,7 +12177,7 @@ keeps E♭–G♭ · B♭ → B (+1)
 E♭sus2
 G♭ → F
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E♭–B♭ · G♭ → F (−1)
 ↓
 E♭°
@@ -12422,7 +12418,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A → A♭ (−1), C♯ → C♭ (−2), E → E♭ (−1), G → A♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 A♭
 iv → IV
@@ -12445,7 +12441,7 @@ keeps A♭–C♭ · E♭ → E (+1)
 A♭sus2
 C♭ → B♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A♭–E♭ · C♭ → B♭ (−1)
 ↓
 A♭°
@@ -12652,7 +12648,7 @@ Ranked for E♭ major: the strongest and commonest first.
 E♭
 I → ♭VI
 Borrowed ♭VI
-Home to the parallel minor’s ♭VI: the bass falls a major 3rd, two notes stay.
+Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).
 keeps E♭ · G → F♯ (−1), B♭ → B (+1)
 B♭7
 V7 → ♭VI
@@ -12682,7 +12678,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 E♭m
 B → A♯
@@ -12693,7 +12689,7 @@ keeps D♯–F♯ · B → B♭ (−1)
 Bsus4
 D♯ → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B–F♯ · D♯ → E (+1)
 ↓
 Bm
@@ -12884,7 +12880,7 @@ E♭
 ♭VII → I
 Mixolydian cadence
 home
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
 A♭
 ♭VII → IV
@@ -12911,7 +12907,7 @@ B → D♭ (+2), D♯ → F (+2), F♯ → A♭ (+2)
 A♭
 IV → ♭VII
 Descending fifth
-IV–♭VII–I: a rock move, falling by fifths into home from a step below.
+IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home.
 keeps A♭ · C → D♭ (+1), E♭ → F (+2)
 A♭m
 iv → ♭VII
@@ -12924,7 +12920,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 D♭m
 ♭VII → ♭vii
@@ -12948,7 +12944,7 @@ keeps F–A♭ · D♭ → C (−1)
 D♭sus4
 F → G♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D♭–A♭ · F → G♭ (+1)
 ↑
 D♭+
@@ -13184,7 +13180,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G → G♭ (−1), B → B♭ (−1), D → D♭ (−1), F → G♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 G♭m
 ♭III → ♭iii
@@ -13207,7 +13203,7 @@ keeps B♭–D♭ · G♭ → F (−1)
 G♭sus4
 B♭ → B
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G♭–D♭ · B♭ → C♭ (+1)
 ↑
 G♭+
@@ -13431,7 +13427,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 A♭m
 E → D♯
@@ -13442,7 +13438,7 @@ keeps G♯–B · E → E♭ (−1)
 Esus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B · G♯ → A (+1)
 ↓
 Em
@@ -13667,7 +13663,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Fm
 II → ii
@@ -13691,7 +13687,7 @@ keeps A–C · F → E (−1)
 Fsus4
 A → B♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F–C · A → B♭ (+1)
 ↑
 F+
@@ -13925,7 +13921,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Gm
 III → iii
@@ -13949,7 +13945,7 @@ keeps B–D · G → F♯ (−1)
 Gsus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D · B → C (+1)
 ↑
 G+
@@ -14181,7 +14177,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Cm
 VI → vi
@@ -14205,7 +14201,7 @@ keeps E–G · C → B (−1)
 Csus4
 E → F
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C–G · E → F (+1)
 ↑
 C+
@@ -14433,7 +14429,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Dm
 VII → vii
@@ -14456,7 +14452,7 @@ keeps F♯–A · D → C♯ (−1)
 Dsus4
 F♯ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A · F♯ → G (+1)
 ↑
 D+
@@ -14689,7 +14685,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B → B♭ (−1), D♯ → D♭ (−2), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 B♭
 v → V
@@ -14712,7 +14708,7 @@ keeps B♭–D♭ · F → G♭ (+1)
 B♭sus2
 D♭ → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B♭–F · D♭ → C (−1)
 ↓
 B♭°
@@ -14940,7 +14936,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → E♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F♯°7
 F → F♯
@@ -14951,7 +14947,7 @@ keeps A–C–E♭ · F → F♯ (+1)
 F7sus4
 A → B♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F–C–E♭ · A → B♭ (+1)
 ↓
 Fm7
@@ -15142,7 +15138,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A♭°7
 G → G♯
@@ -15153,7 +15149,7 @@ keeps B–D–F · G → A♭ (+1)
 G7sus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D–F · B → C (+1)
 ↓
 Gm7
@@ -15342,7 +15338,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 C♯°7
 C → C♯
@@ -15353,7 +15349,7 @@ keeps E–G–B♭ · C → C♯ (+1)
 C7sus4
 E → F
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C–G–B♭ · E → F (+1)
 ↓
 Cm7
@@ -15544,7 +15540,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → D♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 E°7
 E♭ → E
@@ -15555,7 +15551,7 @@ keeps G–B♭–D♭ · E♭ → E (+1)
 E♭7sus4
 G → A♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E♭–B♭–D♭ · G → A♭ (+1)
 ↓
 E♭m7
@@ -15746,7 +15742,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F°7
 E → F
@@ -15757,7 +15753,7 @@ keeps G♯–B–D · E → F (+1)
 E7sus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B–D · G♯ → A (+1)
 ↓
 Em7
@@ -15917,7 +15913,7 @@ Ranked for E♭ major: the strongest and commonest first.
 E♭
 I → ♭VI7
 Borrowed ♭VI
-Home to the parallel minor’s ♭VI: the bass falls a major 3rd, two notes stay.
+Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).
 keeps E♭ · G → F♯ (−1), B♭ → B (+1)
 A♭m
 iv → ♭VI7
@@ -15942,7 +15938,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 C°7
 B → C
@@ -15953,7 +15949,7 @@ keeps D♯–F♯–A · B → C (+1)
 B7sus4
 D♯ → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B–F♯–A · D♯ → E (+1)
 ↓
 Bm7
@@ -16121,7 +16117,7 @@ Leading-tone diminished 7th
 As F♯°7 (F♯ A C E♭): its F♯, the leading tone, rises a half step to G, and the other notes step onto Gm.
 A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 E♭m6
 A → B♭
@@ -16339,7 +16335,7 @@ keeps B♭ · D → E♭ (+1), F → E♭ (−2)
 A♭
 IV → I6
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps C–E♭ · A♭ → G (−1)
 D°
 vii° → I6
@@ -16354,7 +16350,7 @@ keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
 D♭
 ♭VII → I6
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 D♭ → C (−1), F → E♭ (−2), A♭ → G (−1)
 E7
 ♭II7 → I6
@@ -16362,7 +16358,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
 E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → C (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 C7
 E♭ → E
@@ -16554,7 +16550,7 @@ E♭
 IV6 → I
 Plagal cadence
 home
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps E♭ · A♭ → G (−1), C → B♭ (−2), F → E♭ (−2)
 Fm
 IV6 → ii
@@ -16614,7 +16610,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → F (−2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F7
 A♭ → A
@@ -16841,7 +16837,7 @@ keeps B♭–F · D → E♭ (+1)
 A♭
 IV → Iadd9
 Plagal cadence
-The “amen”: the root is held as a common tone. Softer than V–I.
+The “amen”: the tonic is held as a common tone. Softer than V–I.
 keeps E♭ · A♭ → G (−1), C → B♭ (−2)
 D°
 vii° → Iadd9
@@ -16856,7 +16852,7 @@ keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
 D♭
 ♭VII → Iadd9
 Mixolydian cadence
-From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
+From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 keeps F · D♭ → E♭ (+2), A♭ → G (−1)
 E7
 ♭II7 → Iadd9
@@ -17011,12 +17007,12 @@ home
 In pop and modern jazz a sus chord does the dominant’s job on its own: its root falls a 5th to home.
 keeps B♭–E♭ · F → G (+2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 E♭m
 F → G♭
 Suspension (E♭sus2 → E♭m)
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B♭–E♭ · F → G♭ (+1)
 B♭sus4: chord scale and upper triads
 In the key of E♭ major. Click a triad to show the chord it makes on the map and the neck.
@@ -17266,7 +17262,7 @@ Augmented dominant, minor
 Into a minor home the ♯5 is held as the new ♭3.
 keeps B♭–F♯ · D → E♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 D
 B♭ → A
@@ -17498,7 +17494,7 @@ No leading tone, so it does not pull home: a succession, not a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps C♯ · E → F♯ (+2), G♯ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 F♯
 i → I
@@ -17523,7 +17519,7 @@ keeps F♯–A · C♯ → D (+1)
 F♯sus2
 A → G♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F♯–C♯ · A → G♯ (−1)
 ↓
 F♯°
@@ -17745,7 +17741,7 @@ Tonic to predominant
 Home to the predominant, on the way to V.
 F♯ → G♯ (+2), A → B (+2), C♯ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 G♯m
 D → D♯
@@ -17931,7 +17927,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Am
 III → iii
@@ -17955,7 +17951,7 @@ keeps C♯–E · A → G♯ (−1)
 Asus4
 C♯ → D
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A–E · C♯ → D (+1)
 ↑
 A+
@@ -18220,7 +18216,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 C → B (−1), E → D (−2), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 B
 iv → IV
@@ -18244,7 +18240,7 @@ keeps B–D · F♯ → G (+1)
 Bsus2
 D → C♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B–F♯ · D → C♯ (−1)
 ↓
 B°
@@ -18487,7 +18483,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 5
 D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 C♯
 v → V
@@ -18510,7 +18506,7 @@ keeps C♯–E · G♯ → A (+1)
 C♯sus2
 E → D♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C♯–G♯ · E → D♯ (−1)
 ↓
 C♯°
@@ -18779,7 +18775,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: ♭6 slides down to 5
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 C♯m
 V → v
@@ -18804,7 +18800,7 @@ keeps E♯–G♯ · C♯ → C (−1)
 C♯sus4
 E♯ → F♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C♯–G♯ · E♯ → F♯ (+1)
 ↑
 C♯+
@@ -19075,7 +19071,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Dm
 VI → vi
@@ -19098,7 +19094,7 @@ keeps F♯–A · D → C♯ (−1)
 Dsus4
 F♯ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A · F♯ → G (+1)
 ↑
 D+
@@ -19370,7 +19366,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to ♭7
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Em
 VII → vii
@@ -19394,7 +19390,7 @@ keeps G♯–B · E → D♯ (−1)
 Esus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B · G♯ → A (+1)
 ↑
 E+
@@ -19659,7 +19655,7 @@ No leading tone, so it does not pull home: a succession, not a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps C♯–E · G♯ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A7
 F♯ → G
@@ -19868,7 +19864,7 @@ Tonic to predominant
 Home to the predominant, on the way to V.
 keeps F♯ · A → G♯ (−1), C♯ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Bm7
 G♯ → A
@@ -20081,7 +20077,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps A♭ · B♭ → A (−1), D → C♯ (−1), F → E (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 AmMaj7
 C♯ → C
@@ -20092,7 +20088,7 @@ keeps A–E–G♯ · C♯ → C (−1)
 A7
 G♯ → G
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps A–C♯–E · G♯ → G (−1)
 Rarely used
 ↑
@@ -20268,7 +20264,6 @@ D
 VI → iv7
 Relative step
 VI and iv share two notes: both lean away from home.
-two notes stay, ♭3 rises to 4
 keeps D–F♯–A
 C7
 subV7/iv → iv7
@@ -20277,7 +20272,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 C → B (−1), E → D (−2), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 D7
 B → C
@@ -20512,7 +20507,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: ♭6 slides down to 5
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → B (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 D°7
 C♯ → D
@@ -20523,7 +20518,7 @@ keeps E♯–G♯–B · C♯ → D (+1)
 C♯7sus4
 E♯ → F♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C♯–G♯–B · E♯ → F♯ (+1)
 ↓
 C♯m7
@@ -20740,7 +20735,6 @@ Ranked for F♯ minor: the strongest and commonest first.
 F♯m
 i → VImaj7
 Leading-tone exchange
-The 5th rises a half step and two notes stay.
 keeps F♯–A–C♯
 C♯7
 V7 → VImaj7
@@ -20765,7 +20759,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps D♭ · E♭ → D (−1), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 DmMaj7
 F♯ → F
@@ -20776,7 +20770,7 @@ keeps D–A–C♯ · F♯ → F (−1)
 D7
 C♯ → C
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps D–F♯–A · C♯ → C (−1)
 Rarely used
 ↑
@@ -20968,7 +20962,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to ♭7
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 E♯°7
 E → F
@@ -20979,7 +20973,7 @@ keeps G♯–B–D · E → E♯ (+1)
 E7sus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B–D · G♯ → A (+1)
 ↓
 Em7
@@ -21154,7 +21148,7 @@ Leading-tone triad
 Its root, the leading tone, rises a half step to the root of the chord it leads to.
 E♯ → F♯ (+1), G♯ → A♯ (+2), B → C♯ (+2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Fm
 B → C
@@ -21346,7 +21340,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
 G → F♯ (−1), B → A♯ (−1), D → C♯ (−1), F → F♯ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 F♯m
 I → i
@@ -21370,7 +21364,7 @@ keeps A♯–C♯ · F♯ → E♯ (−1)
 F♯sus4
 A♯ → B
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F♯–C♯ · A♯ → B (+1)
 ↑
 F♯+
@@ -21590,7 +21584,7 @@ keeps B · D♯ → E (+1), F♯ → G♯ (+2)
 F♯
 IV → I
 Plagal cadence
-The “Amen” close: the root rises a 5th to home, and the 4th falls to the 3rd.
+The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd.
 keeps F♯ · B → A♯ (−1), D♯ → C♯ (−2)
 C♯m
 IV → v
@@ -21622,7 +21616,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Bm
 IV → iv
@@ -21645,7 +21639,7 @@ keeps D♯–F♯ · B → A♯ (−1)
 Bsus4
 D♯ → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B–F♯ · D♯ → E (+1)
 ↑
 B+
@@ -21881,7 +21875,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Gm
 ♭II → ♭ii
@@ -21905,7 +21899,7 @@ keeps B–D · G → F♯ (−1)
 Gsus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D · B → C (+1)
 ↑
 G+
@@ -22140,7 +22134,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → G♯ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 G♯m
 II → ii
@@ -22163,7 +22157,7 @@ keeps B♯–D♯ · G♯ → G (−1)
 G♯sus4
 B♯ → C♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G♯–D♯ · B♯ → C♯ (+1)
 ↑
 G♯+
@@ -22409,7 +22403,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → F♯ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A°7
 G♯ → A
@@ -22420,7 +22414,7 @@ keeps B♯–D♯–F♯ · G♯ → A (+1)
 G♯7sus4
 B♯ → C♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G♯–D♯–F♯ · B♯ → C♯ (+1)
 ↓
 G♯m7
@@ -22620,7 +22614,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 D♯°7
 D → D♯
@@ -22631,7 +22625,7 @@ keeps F♯–A–C · D → D♯ (+1)
 D7sus4
 F♯ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A–C · F♯ → G (+1)
 ↓
 Dm7
@@ -22810,7 +22804,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → F (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 G♯°7
 G → G♯
@@ -22821,7 +22815,7 @@ keeps B–D–F · G → G♯ (+1)
 G7sus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D–F · B → C (+1)
 ↓
 Gm7
@@ -23062,7 +23056,7 @@ No leading tone, so it does not pull home: a succession, not a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps C♯ · E → D♯ (−1), G♯ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F♯6
 A → A♯
@@ -23246,7 +23240,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F♯ · A → B (+2), C♯ → D♯ (+2), E♯ → F♯ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F♯maj7
 A → B♭
@@ -23437,7 +23431,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 E
 vii → VII
@@ -23460,7 +23454,7 @@ keeps E–G · B → C (+1)
 Esus2
 G → F♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B · G → F♯ (−1)
 ↓
 E°
@@ -23724,7 +23718,7 @@ No leading tone, so it does not pull home: a succession, not a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps E · G → A (+2), B → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 A
 i → I
@@ -23749,7 +23743,7 @@ keeps A–C · E → F (+1)
 Asus2
 C → B
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A–E · C → B (−1)
 ↓
 A°
@@ -23963,7 +23957,7 @@ Tonic to predominant
 Home to the predominant, on the way to V.
 A → B (+2), C → D (+2), E → F (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Bm
 F → F♯
@@ -24138,7 +24132,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Cm
 III → iii
@@ -24162,7 +24156,7 @@ keeps E–G · C → B (−1)
 Csus4
 E → F
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps C–G · E → F (+1)
 ↑
 C+
@@ -24429,7 +24423,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 D
 iv → IV
@@ -24453,7 +24447,7 @@ keeps D–F · A → B♭ (+1)
 Dsus2
 F → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A · F → E (−1)
 ↓
 D°
@@ -24693,7 +24687,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 5
 F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 E
 v → V
@@ -24716,7 +24710,7 @@ keeps E–G · B → C (+1)
 Esus2
 G → F♯
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B · G → F♯ (−1)
 ↓
 E°
@@ -24972,7 +24966,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: ♭6 slides down to 5
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Em
 V → v
@@ -24997,7 +24991,7 @@ keeps G♯–B · E → D♯ (−1)
 Esus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B · G♯ → A (+1)
 ↑
 E+
@@ -25258,7 +25252,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Fm
 VI → vi
@@ -25281,7 +25275,7 @@ keeps A–C · F → E (−1)
 Fsus4
 A → B♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F–C · A → B♭ (+1)
 ↑
 F+
@@ -25551,7 +25545,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to ♭7
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Gm
 VII → vii
@@ -25575,7 +25569,7 @@ keeps B–D · G → F♯ (−1)
 Gsus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D · B → C (+1)
 ↑
 G+
@@ -25840,7 +25834,7 @@ No leading tone, so it does not pull home: a succession, not a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps E–G · B → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 C7
 A → B♭
@@ -26041,7 +26035,7 @@ Tonic to predominant
 Home to the predominant, on the way to V.
 keeps A · C → B (−1), E → F (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Dm7
 B → C
@@ -26243,7 +26237,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps C♭ · D♭ → C (−1), F → E (−1), A♭ → G (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 CmMaj7
 E → E♭
@@ -26254,7 +26248,7 @@ keeps C–G–B · E → E♭ (−1)
 C7
 B → B♭
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps C–E–G · B → B♭ (−1)
 Rarely used
 ↑
@@ -26432,7 +26426,6 @@ F
 VI → iv7
 Relative step
 VI and iv share two notes: both lean away from home.
-two notes stay, ♭3 rises to 4
 keeps F–A–C
 E♭7
 subV7/iv → iv7
@@ -26441,7 +26434,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to 4
 E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F7
 D → E♭
@@ -26673,7 +26666,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: ♭6 slides down to 5
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F°7
 E → F
@@ -26684,7 +26677,7 @@ keeps G♯–B–D · E → F (+1)
 E7sus4
 G♯ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps E–B–D · G♯ → A (+1)
 ↓
 Em7
@@ -26891,7 +26884,6 @@ Ranked for A minor: the strongest and commonest first.
 Am
 i → VImaj7
 Leading-tone exchange
-The 5th rises a half step and two notes stay.
 keeps A–C–E
 E7
 V7 → VImaj7
@@ -26916,7 +26908,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps F♭ · G♭ → F (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 FmMaj7
 A → A♭
@@ -26927,7 +26919,7 @@ keeps F–C–E · A → A♭ (−1)
 F7
 E → E♭
 Major 7th ↔ dominant
-The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.
+The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).
 keeps F–A–C · E → E♭ (−1)
 Rarely used
 ↑
@@ -27117,7 +27109,7 @@ The same tritone as the dominant 7th, with the bass a half step above the target
 the tritone substitute: its root slides down a half step to ♭7
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 G♯°7
 G → G♯
@@ -27128,7 +27120,7 @@ keeps B–D–F · G → G♯ (+1)
 G7sus4
 B → C
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D–F · B → C (+1)
 ↓
 Gm7
@@ -27303,7 +27295,7 @@ Leading-tone triad
 Its root, the leading tone, rises a half step to the root of the chord it leads to.
 G♯ → A (+1), B → C♯ (+2), D → E (+2)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 G♯m
 D → D♯
@@ -27499,7 +27491,7 @@ Tritone substitute
 The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Am
 I → i
@@ -27523,7 +27515,7 @@ keeps C♯–E · A → G♯ (−1)
 Asus4
 C♯ → D
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps A–E · C♯ → D (+1)
 ↑
 A+
@@ -27734,7 +27726,7 @@ keeps D · F♯ → G (+1), A → B (+2)
 A
 IV → I
 Plagal cadence
-The “Amen” close: the root rises a 5th to home, and the 4th falls to the 3rd.
+The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd.
 keeps A · D → C♯ (−1), F♯ → E (−2)
 Em
 IV → v
@@ -27766,7 +27758,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Dm
 IV → iv
@@ -27789,7 +27781,7 @@ keeps F♯–A · D → C♯ (−1)
 Dsus4
 F♯ → G
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D–A · F♯ → G (+1)
 ↑
 D+
@@ -28021,7 +28013,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 B♭m
 ♭II → ♭ii
@@ -28045,7 +28037,7 @@ keeps D–F · B♭ → A (−1)
 B♭sus4
 D → E♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B♭–F · D → E♭ (+1)
 ↑
 B♭+
@@ -28285,7 +28277,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 Bm
 II → ii
@@ -28308,7 +28300,7 @@ keeps D♯–F♯ · B → A♯ (−1)
 Bsus4
 D♯ → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B–F♯ · D♯ → E (+1)
 ↑
 B+
@@ -28548,7 +28540,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 C°7
 B → C
@@ -28559,7 +28551,7 @@ keeps D♯–F♯–A · B → C (+1)
 B7sus4
 D♯ → E
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B–F♯–A · D♯ → E (+1)
 ↓
 Bm7
@@ -28749,7 +28741,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → E♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F♯°7
 F → F♯
@@ -28760,7 +28752,7 @@ keeps A–C–E♭ · F → F♯ (+1)
 F7sus4
 A → B♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps F–C–E♭ · A → B♭ (+1)
 ↓
 Fm7
@@ -28940,7 +28932,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → A♭ (−1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 B°7
 B♭ → B
@@ -28951,7 +28943,7 @@ keeps D–F–A♭ · B♭ → B (+1)
 B♭7sus4
 D → E♭
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps B♭–F–A♭ · D → E♭ (+1)
 ↓
 B♭m7
@@ -29199,7 +29191,7 @@ No leading tone, so it does not pull home: a succession, not a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps E · G → F♯ (−1), B → C (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A6
 C → C♯
@@ -29374,7 +29366,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A · C → D (+2), E → F♯ (+2), G♯ → A (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 Amaj7
 C → C♯
@@ -29557,7 +29549,7 @@ Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
-Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.
+Voice leading: one note moves, the rest stay, whatever the key.
 P
 G
 vii → VII
@@ -29580,7 +29572,7 @@ keeps G–B♭ · D → E♭ (+1)
 Gsus2
 B♭ → A
 Suspension
-A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.
+A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G–D · B♭ → A (−1)
 ↓
 G°

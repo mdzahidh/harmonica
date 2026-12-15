@@ -55,7 +55,7 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Modal mixture/, 'Turns minor: a darker shade', 'Turns minor: a darker shade'],
   [/^Borrowed/, 'To a darker chord, borrowed from the minor', 'To a darker chord, borrowed from the minor'],
   [/^Dominant 7th$/, 'The tension chord pulls home', 'Its own pull chord'],
-  [/^German augmented 6th/, 'A jazz pull from a half step above', 'A jazz pull from a half step above'],
+  [/^German augmented 6th/, 'A pull from a half step above', 'A pull from a half step above'],
   [/^Neapolitan to dominant/, 'On to the tension chord', 'On to the tension chord'],
   [/^Dorian IV back/, 'Back home from the bright IV', 'Back home from the bright IV'],
   [/^Passing chord/, 'On to a passing chord', 'On to a passing chord'],
@@ -109,9 +109,17 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
   const shared = [...tp].filter(x => fp.has(x)).length, gone = [...fp].filter(x => !tp.has(x)).length, come = [...tp].filter(x => !fp.has(x)).length;
   const rise = (pcOf(rootOf(e.to)) - pcOf(rootOf(e.from)) + 12) % 12, sus = (n: string) => /sus/.test(n);
   if (/^Deceptive cadence/.test(term)) return `Surprise: you expect home and get ${e.to} instead`;
-  if (/^Suspension/.test(term)) return sus(e.to) && !sus(e.from) ? 'The 3rd lifts: a note left hanging' : p;
+  // (a sus is named by which way its note moves: the 3rd rises to a 4th, falls to a 2nd; a suspended note "settles"
+  // only where it moves and the chord keeps its root: Gsus4 → Cm keeps the C: R7C2, R7C4)
+  if (/^Suspension/.test(term)) {
+    if (sus(e.to) && !sus(e.from)) return /sus2/.test(e.to) ? 'The 3rd drops: a note left hanging' : 'The 3rd lifts: a note left hanging';
+    const sn = (pcOf(rootOf(e.from)) + (/sus2/.test(e.from) ? 2 : 5)) % 12;
+    if (sus(e.from) && (tp.has(sn) || rise !== 0)) return tp.has(sn) ? 'The held note stays as the chord changes under it' : 'The held note moves on, to a new chord';
+    return p;
+  }
   if (/^Sus dominant/.test(term)) return home ? 'Home, from the sus chord' : 'Falls a 5th: a strong, natural move';
   if (/^Descending fifth/.test(term) && rise !== 5) return 'Down through the key, to a tense chord';
+  if (/^Up a 5th/.test(term) && (pcOf(rootOf(e.to)) - pcOf(e.tonic) + 12) % 12 === 7) return 'Up a 5th, to the tension chord';
   if (/^Relative step/.test(term)) return shared >= 2 ? `A close neighbor: ${WORD[shared]} notes shared` : 'A close neighbor';
   if (/^Leading-tone exchange|^L \(/.test(term) && !(gone === 1 && come === 1)) return `A close neighbor: ${WORD[shared]} notes shared`;
   if (/^Relative (major|minor)$/.test(term) && !(shared * 2 > Math.max(fp.size, tp.size))) return `Other mood: ${WORD[shared]} notes shared`;

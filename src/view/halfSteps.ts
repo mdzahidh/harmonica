@@ -55,10 +55,10 @@ const plain = (n: string) => (/[𝄪𝄫]|♯♯|♭♭/.test(n) ? FLAT[pcOf(n)]
 // a line is [the pair's first chord → its second, the way back] where the two directions read differently
 const SAME: [string, string[][], string | [string, string]][] = [
   ['Major ↔ minor', [['', 'm'], ['7', 'm7'], ['6', 'm6'], ['maj7', 'mMaj7']], 'The 3rd moves a half step: the parallel major or minor (P on the map).'],
-  ['Suspension', [['sus4', ''], ['7sus4', '7'], ['sus2', 'm']], 'A suspended note settles onto the 3rd, or the 3rd lifts to a suspension.'],
+  ['Suspension', [['sus4', ''], ['7sus4', '7'], ['sus2', 'm']], 'A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).'],
   ['Line cliché', [['', '+'], ['+', '6'], ['6', '7'], ['m', 'mMaj7'], ['mMaj7', 'm7'], ['m7', 'm6']],
     'One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.'],
-  ['Major 7th ↔ dominant', [['maj7', '7']], ['The 7th drops a half step: Imaj7 becomes V7 of IV, and leans toward it.',
+  ['Major 7th ↔ dominant', [['maj7', '7']], ['The 7th drops a half step: a major 7th chord becomes a dominant 7th, which leans a 5th down (Cmaj7 → C7, the V7 of F).',
     'The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.']],
   ['Altered 5th', [['7', '+7'], ['7', '7♭5']], 'The dominant’s 5th bends up or down a half step toward the next chord: jazz.'],
   ['Half-diminished ↔ minor 7th', [['ø7', 'm7']], 'The 5th moves: ii of a minor key and ii of a major key.'],

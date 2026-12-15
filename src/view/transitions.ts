@@ -217,10 +217,10 @@ const IN: Record<string, Rule[]> = {
   ':I': [
     { from: 'dom', term: 'Authentic cadence', why: 'The strongest close: the leading tone rises to the root and the 7th falls to the 3rd.' },
     r(4, 7, '', 'Authentic cadence (V, no 7th)', 'The everyday close of folk, pop and hymns: the leading tone rises to the root and the bass falls a fifth. Without the 7th there is no tritone, so the pull is plainer than V7’s.'),
-    r(3, 5, '', 'Plagal cadence', 'The “amen”: the root is held as a common tone. Softer than V–I.'),
+    r(3, 5, '', 'Plagal cadence', 'The “amen”: the tonic is held as a common tone. Softer than V–I.'),
     r(6, 11, '°', 'Leading-tone chord', 'Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic.'),
     r(3, 5, 'm', 'Minor plagal cadence', 'The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.'),
-    r(6, 10, '', 'Mixolydian cadence', 'From a whole step below, as in rock (♭VI–♭VII–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.'),
+    r(6, 10, '', 'Mixolydian cadence', 'From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.'),
     { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.' },
   ],
   ':ii': [
@@ -267,14 +267,14 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   ':♭VI': [
-    r(0, 0, '', 'Borrowed ♭VI', 'Home to the parallel minor’s ♭VI: the bass falls a major 3rd, two notes stay.'),
+    r(0, 0, '', 'Borrowed ♭VI', 'Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).'),
     r(4, 7, '7', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI.'),
     r(3, 5, 'm', 'Relative step', 'iv and ♭VI share two notes, both from the parallel minor.'),
     DOM, SUB,
   ],
   ':♭VII': [
     r(5, 8, '', 'Aeolian rise', '♭VI–♭VII, on the way home: the Aeolian cadence ♭VI–♭VII–I of rock and film.'),
-    r(3, 5, '', 'Descending fifth', 'IV–♭VII–I: a rock move, falling by fifths into home from a step below.'),
+    r(3, 5, '', 'Descending fifth', 'IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home.'),
     r(3, 5, 'm', 'Descending fifth', 'iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I.'),
     DOM, SUB,
   ],

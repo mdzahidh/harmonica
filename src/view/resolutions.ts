@@ -34,7 +34,7 @@ const RULES: Record<Family, Rule[]> = {
   ],
   maj: [
     [3, 5, '', 'V → I', 'Authentic cadence', 'The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it.'],
-    [4, 7, '', 'IV → I', 'Plagal cadence', 'The “Amen” close: the root rises a 5th to home, and the 4th falls to the 3rd.'],
+    [4, 7, '', 'IV → I', 'Plagal cadence', 'The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd.'],
     [3, 5, 'm', 'V → i', 'Authentic cadence, minor', 'The major V of a minor key (its raised 7th) pulls into the minor home.'],
     [1, 2, 'm', 'V → vi', 'Deceptive cadence', 'Where the ear expects home, the bass steps up to vi.'],
     [1, 1, '', 'V → ♭VI', 'Deceptive cadence to ♭VI', 'Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → VI).'],

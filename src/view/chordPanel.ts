@@ -113,7 +113,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
 
   // ---- 5. smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
   if (rd.smooth.length || rd.steps.length) box.append(section('Smoothest moves', ctx.triad ? 'moves' : 'halfSteps',
-    H('p', { class: 'about' }, beginner ? 'Keep most fingers where they are and move one note.' : 'Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.'),
+    H('p', { class: 'about' }, beginner ? 'One note moves; the others stay.' : 'Voice leading: one note moves, the rest stay, whatever the key.'),
     H('div', { class: 'mrows' }, ...rd.smooth.map(m => moveRow(m, lv, ev, near)), ...rd.steps.slice(0, CAP[lv]).map(m => moveRow(m, lv, ev, near))),
     ...(rd.rare.length ? [H('p', { class: 'shead', title: 'Correct, but players seldom reach for these as a change' }, 'Rarely used'),
       H('div', { class: 'mrows rare' }, ...rd.rare.map(m => moveRow(m, lv, ev, near)))] : [])));

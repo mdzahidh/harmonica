@@ -78,6 +78,11 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 18 | RRB6: *Blues basics*, a harmonics account, is offered at Beginner. | Keep it at Beginner (Zahid: the harmonic series is what lifted him out of the beginner phase; it can spark the curiosity that carries a learner on). The finding is declined. The plain statement still comes first (GOALS, principles of G1), and each statement is hedged as RR4.2 and RR4.7 word it. | agreed 2026-12-14 (Zahid, feedback F13) |
 | 19 | RSA11: in a minor key Beginner reads "the 3 chord (III)" for a chord whose root the map labels ♭3. | Say "the ♭3 chord (III)", "the ♭6 chord (VI)", "the chord on the ♭7 (VII)" and "the chord on the raised 7th (vii°)", so the words match the map's note numbers (decision 2) and the classical numeral stays in brackets. The other choice keeps the words by the numeral. | agreed 2026-12-14 (Zahid: "go with the proposed wording") |
 | 20 | RSB12: at Beginner the map shows P, R and L badges, and the panel's rows no longer carry the letters. | The row shows its letter at Beginner too, beside the plain words ("P · Same root, other mood"): one convention everywhere, and the words explain the letter. The other choice takes the badges off Beginner's map and rewords the tip and the popup. | agreed 2026-12-14 (Zahid) |
+| 21 | R7E7: the key's own chords carry a second, enharmonic name on the map at Intermediate ("E♭ / D♯ (I)"), a locked label. | The key's own chords show the key's spelling only; chords outside the key keep both names. | agreed 2026-12-14 |
+| 22 | R7E11: the minor key's v and VII are painted "dominant: pulls home". | Only V (with the raised 7th) is "dominant"; v and VII take a dominant tint labeled as having no leading tone, if the musician's check (Fable, in the role) holds it sound. | agreed 2026-12-14, on that check |
+| 23 | R7D14, R7C12: far chords carry numerals no analyst writes (♭I, ♯i, ♭IV), changing with the key. | Numerals only for the standard chromatic chords; the others are named by their relation (the slide, a chromatic mediant), if that is how it is taught professionally (Fable's check). | agreed 2026-12-14, on that check |
+| 24 | R7F9: 11th and minor 13th chords get no shape. | Offer the grips players use, the 3rd left out of an 11th, and say so. | agreed 2026-12-14 |
+| 25 | R7C11: in minor, Beginner's plain degree (from the major scale, decision 19) and the numeral beside it count from different scales. | Beginner shows the plain degree only; numerals from Intermediate, if consistent with beginner teaching and no trap later (Fable's check). | agreed 2026-12-14, on that check |
 
 ## RR0 · Ground
 
@@ -810,8 +815,8 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
-### RR6.8 · R7D1, R7C2, R7C4, R7D15, R7C9, R7C15, R7D16 · Every move line true of its two chords
-**Tier:** theory · **Status:** todo
+### RR6.8 · R7D1, R7C2, R7C4, R7C9, R7C15, R7D16 · Every move line true of its two chords
+**Tier:** theory · **Status:** done 2026-12-14 RR6.8
 - **Outcome:** each move line (notes kept, notes moving, which way, the sus lines, the cadence names) is computed from the two chords as shown, not written for a triad and reused; a test checks every row in all 24 keys by arithmetic.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
@@ -822,7 +827,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
-### RR6.10 · R7C5, R7C6, R7C13, R7D8, R7D9, R7E9, R7E10, R7E1, R7C7, R7C8 · Borrowed, outside and the chord's scale
+### RR6.10 · R7D15, R7C5, R7C6, R7C13, R7D8, R7D9, R7E9, R7E10, R7E1, R7C7, R7C8 · Borrowed, outside and the chord's scale
 **Tier:** theory · **Status:** todo
 - **Outcome:** borrowed is said only of a chord of the parallel key; a home chord with a color note is not "outside"; the same borrowed chord gets the same scale in every key; V of ii and V7 of ii agree; the note panel's VII7 in minor; the facts' outside counts.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.

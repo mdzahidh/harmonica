@@ -366,7 +366,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m);
+  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m).map(trueCounts);
   return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
 }
 
@@ -428,6 +428,20 @@ export function augSecond(m: MoveData, key: ChordCtx['key']): MoveData {
     : key.kind && at(v.from) === 11 && at(v.to) === 8
       ? `${v.from} → ${v.to} is an augmented 2nd. In part-writing the leading tone rises to the tonic, ${key.tonic}.` : '';
   return line ? { ...m, why: m.why ? `${m.why} ${line}` : line } : m;
+}
+/** A row's line is written for its relation between two triads, and the relation also matches 7ths and added notes,
+ *  where a count in it can turn false ("two notes stay" onto ♭VImaj7, "none is held" onto i9: R7D1, R7D15). Every
+ *  sentence that counts the notes held is checked against the row's own held notes, and one that is false is left
+ *  out: the row says less rather than something untrue (THEORY-4, SAY-3). */
+const HELD_CLAIMS: [RegExp, number][] = [[/\bthree notes stay\b/, 3], [/\btwo notes stay\b/, 2], [/\bone note stays\b/, 1],
+  [/\bno note is shared\b|\bnone is held\b|\bnothing is held\b|\bno common tone\b/, 0]];
+export function heldClaimsHold(text: string, held: number): boolean {
+  return HELD_CLAIMS.every(([re, n]) => !re.test(text) || n === held);
+}
+function trueCounts(m: MoveData): MoveData {
+  const keep = (t?: string) => t === undefined ? t : t.split(/(?<=[.!?])\s+/).filter(x => heldClaimsHold(x, m.held.length)).join(' ');
+  const why = keep(m.why), story = keep(m.story);
+  return why === m.why && story === m.story ? m : { ...m, why: why || undefined, story: story || undefined };
 }
 /** a chord listed once in a section: rows matched by pitch (its root's and the rest of its symbol), the first kept */
 function byPitch(l: MoveData[]) {
