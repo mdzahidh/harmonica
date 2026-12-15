@@ -577,12 +577,12 @@ function showBluesLegend() {
     // (a blues in A is not in A minor: its home is A, drawn on A minor's map; B11)
     item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), `home: ${r}, drawn on ${r} minor’s map`),
     // (the ♭7's line as the map draws it: dotted, the minor 3rd's mark, except at Beginner, where every line is solid)
-    item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: '#fdf3e1', stroke: '#111827', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
-      S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: '#111827', 'stroke-width': 2.6, 'stroke-linecap': 'round', ...(settings.level === 'beginner' ? {} : { 'stroke-dasharray': '0 4.5' }) })),
+    item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: '#fdf3e1', stroke: 'var(--map-ink)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
+      S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: 'var(--map-ink)', 'stroke-width': 2.6, 'stroke-linecap': 'round', ...(settings.level === 'beginner' ? {} : { 'stroke-dasharray': '0 4.5' }) })),
       settings.level === 'beginner' ? 'a dominant 7th: its major triad, and the line out to the ♭7' : 'a dominant 7th: its major triad, and the dotted minor 3rd out to the ♭7'),
   ];
   if (settings.penta) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#2563eb', 'stroke-opacity': 0.22, 'stroke-width': 9, 'stroke-linecap': 'round' }),
-    S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#2563eb', 'stroke-width': 1.6 })),
+    S('circle', { cx: 5, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#2563eb', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#2563eb', 'stroke-width': 1.6 })),
     `the ${r} minor pentatonic: the three roots ${[1, 0, 2].map(i => b.chords[i].root).join(' ')} and their ♭7s ${[1, 0, 2].map(i => b.chords[i].tones[3]).join(' ')}`));
   if (bluesLead()) {
     const badge = (col: string, t: string) => swatch(S('circle', { cx: 14, cy: 8, r: 7, fill: col }),
@@ -591,7 +591,7 @@ function showBluesLegend() {
     items.push(item(badge('#15803d', adv ? '3' : '✓'), `fits ${b.chords[bluesChord ?? 0].name}${adv ? ': the note’s harmonic number' : ''}`), ...((bluesChord ?? 0) !== 1 ? [item(badge('#1d4ed8', '~'), 'the blue note: the ♭3 against the chord’s 3, rubbed on purpose')] : []), item(badge('#c2410c', 'X'), 'rubs: a note to bend from'));
   }
   if (bluesMajor()) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#db2777', 'stroke-opacity': 0.2, 'stroke-width': 9, 'stroke-linecap': 'round' }),
-    S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#db2777', 'stroke-width': 1.6 })),
+    S('circle', { cx: 5, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 })),
     `the ${r} major pentatonic: ${(['1', '2', '3', '5', '6'] as const).map(d => intervalNote(r, INTERVALS.indexOf(d))).join(' ')}, borrowed over ${b.chords[0].name}`));
   if (settings.level !== 'beginner') items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
   legend.replaceChildren(H('div', { class: 'keys' }, ...items));
@@ -1064,8 +1064,8 @@ function edgeSwatch([x1, y1, x2, y2, dot]: typeof EDGES[number]) {
   const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = 5.5, w = 3.2;
   const bx = x2 - ux * h, by = y2 - uy * h;               // the arrowhead's base, on the line
   return swatch(
-    S('line', { x1, y1, x2: bx, y2: by, stroke: '#2d3748', 'stroke-width': dot ? 2.4 : 1.4, 'stroke-linecap': 'round', 'stroke-dasharray': dot ? '0 4.5' : 'none' }),
-    S('polygon', { points: `${x2},${y2} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`, fill: '#2d3748' }));
+    S('line', { x1, y1, x2: bx, y2: by, stroke: 'var(--ink-2)', 'stroke-width': dot ? 2.4 : 1.4, 'stroke-linecap': 'round', 'stroke-dasharray': dot ? '0 4.5' : 'none' }),
+    S('polygon', { points: `${x2},${y2} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`, fill: 'var(--ink-2)' }));
 }
 
 function showLegend(ends: [string, string]) {
@@ -1081,7 +1081,7 @@ function showLegend(ends: [string, string]) {
   if (L.scale && L.level === 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' })),
     `${ends[0]}°, the scale’s diminished chord: tense and unstable`));
   if (L.scale && L.level !== 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
-    S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
+    S('circle', { cx: 5, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));
   // (a minor key: V full dominant, v and ♭VII a softer tint, worded per level: decision 22)
   const minorKey = home[1] === 'm', lvl = L.level ?? 'intermediate';
@@ -1089,14 +1089,14 @@ function showLegend(ends: [string, string]) {
     beginner: ['tension: pulls home', 'a gentler pull home'],
     intermediate: ['dominant (V): tension, pulls home', 'v, ♭VII: a softer pull, no leading tone'],
     advanced: ['dominant (V): leading tone 7 → 1', 'minor dominant v, subtonic ♭VII: no leading tone'] };
-  const sw = (f: string) => swatch(S('rect', { x: 4, y: 2, width: 20, height: 12, rx: 3, fill: FN_FILL[f], stroke: '#2d3748', 'stroke-width': 1.2 }));
+  const sw = (f: string) => swatch(S('rect', { x: 4, y: 2, width: 20, height: 12, rx: 3, fill: FN_FILL[f], stroke: 'var(--ink-2)', 'stroke-width': 1.2 }));
   if (L.color === 'fn') items.push(...(['tonic', 'subdominant', 'dominant'] as const).map(f =>
     minorKey && f === 'dominant' ? item(sw(f), ...(lvl === 'beginner' ? [H('b', {}, f), `: ${DOM.beginner[0]}`] : [DOM[lvl][0]]))
       : item(sw(f), H('b', {}, f), `: ${FN_WORD[f]}`)),
     ...(minorKey ? [item(sw('softer'), DOM[lvl][1])] : []));
   if (L.color === 'mm') items.push(
-    item(swatch(S('polygon', { points: '6,14 14,2 22,14', fill: MAJOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'major'),
-    item(swatch(S('polygon', { points: '6,2 22,2 14,14', fill: MINOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'minor'));
+    item(swatch(S('polygon', { points: '6,14 14,2 22,14', fill: MAJOR_FILL, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'major'),
+    item(swatch(S('polygon', { points: '6,2 22,2 14,14', fill: MINOR_FILL, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'minor'));
   legend.replaceChildren(H('div', { class: 'keys' }, ...items));
   if (L.color === 'td' || L.color === 'vl') legend.append(colorKey());
 }

@@ -45,29 +45,29 @@ function miniLattice(T: string, o: { notes: Pt[]; fresh?: Pt[]; up?: Pt[]; dn?: 
   const tri = (k: 'up' | 'dn', [a, b]: Pt): Pt[] => k === 'up' ? [[a, b], [a, b + 1], [a + 1, b]] : [[a, b + 1], [a + 1, b], [a + 1, b + 1]];
   for (const [k, list, fill] of [['up', o.up ?? [], '#fbe0de'], ['dn', o.dn ?? [], '#dce8fb']] as const) for (const p of list) {
     const q = tri(k, p), c = q.map(at);   // the root is the first corner, ▲ or ▼
-    s.append(S('polygon', { points: c.map(v => v.join()).join(' '), fill, stroke: '#1f2937', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
+    s.append(S('polygon', { points: c.map(v => v.join()).join(' '), fill, stroke: 'var(--map-ink)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
     const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3 + 4;
-    s.append(S('text', { x: cx, y: cy, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: '#111827' }, spellUp(T, ...STEP[fret(q[0])]) + (k === 'dn' ? 'm' : '')));
+    s.append(S('text', { x: cx, y: cy, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, spellUp(T, ...STEP[fret(q[0])]) + (k === 'dn' ? 'm' : '')));
   }
   // the edges between notes present: 5ths and major 3rds solid, minor 3rds dotted (the map's code)
   for (const p of all) for (const [da, db, dot] of [[1, 0, 0], [0, 1, 0], [1, -1, 1]] as const) {
     const w: Pt = [p[0] + da, p[1] + db];
     if (!has.has(id(w))) continue;
     const [[x1, y1], [x2, y2]] = [at(p), at(w)];
-    s.append(S('line', { x1, y1, x2, y2, stroke: '#2d3748', 'stroke-width': dot ? 2.2 : 1.2, 'stroke-linecap': 'round', ...(dot ? { 'stroke-dasharray': '0 6' } : {}) }));
+    s.append(S('line', { x1, y1, x2, y2, stroke: 'var(--ink-2)', 'stroke-width': dot ? 2.2 : 1.2, 'stroke-linecap': 'round', ...(dot ? { 'stroke-dasharray': '0 6' } : {}) }));
   }
   // a diminished chord: its two minor 3rds as the map draws the key's vii°, a bold dotted line, and its name
   if (o.dim) {
     const c = o.dim.at.map(at);
-    s.append(S('polyline', { points: c.map(v => v.join()).join(' '), fill: 'none', stroke: '#111827', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-dasharray': '0 7' }));
+    s.append(S('polyline', { points: c.map(v => v.join()).join(' '), fill: 'none', stroke: 'var(--map-ink)', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-dasharray': '0 7' }));
     const [mx, my] = c[1];   // under the middle note, left of the line: the open space below the strip
-    s.append(S('text', { x: mx - R + 2, y: my + R + 18, 'font-size': 11, 'font-weight': 700, fill: '#111827', 'text-anchor': 'end' }, o.dim.label));
+    s.append(S('text', { x: mx - R + 2, y: my + R + 18, 'font-size': 11, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'end' }, o.dim.label));
   }
   const fresh = new Set((o.fresh ?? []).map(id));
   for (const p of all) {
     const [x, y] = at(p), f = fret(p), nm = spellUp(T, ...STEP[f]);
-    s.append(S('circle', { cx: x, cy: y, r: R, fill: '#fff', stroke: fresh.has(id(p)) ? '#111827' : '#4a5568', 'stroke-width': fresh.has(id(p)) ? 2.8 : 1.4 }),
-      S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: '#111827' }, nm));
+    s.append(S('circle', { cx: x, cy: y, r: R, fill: 'var(--map-note)', stroke: fresh.has(id(p)) ? 'var(--map-ink)' : 'var(--mute)', 'stroke-width': fresh.has(id(p)) ? 2.8 : 1.4 }),
+      S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, nm));
     if (o.home && id(o.home) === id(p)) s.append(S('text', { x, y: y - R - 3, 'font-size': 13, 'text-anchor': 'middle', fill: HOME }, '★'));
   }
   return s;
@@ -81,18 +81,18 @@ const STEP: Record<number, [number, number]> = {
 function scaleLine(T: string) {
   const W = 300, Y = 46, x = (c: number) => 14 + c * ((W - 28) / 1200);
   const s = S('svg', { class: 'between', viewBox: `0 0 ${W} 96`, width: W, height: 96, role: 'img', 'aria-label': 'The major scale in just intonation against the frets' });
-  s.append(S('line', { x1: x(0) - 6, y1: Y, x2: x(1200) + 6, y2: Y, stroke: '#a0aec0', 'stroke-width': 1.2 }));
-  for (let k = 0; k <= 12; k++) s.append(S('line', { x1: x(k * 100), y1: Y - 5, x2: x(k * 100), y2: Y + 5, stroke: '#4a5568', 'stroke-width': 1.2 }));
+  s.append(S('line', { x1: x(0) - 6, y1: Y, x2: x(1200) + 6, y2: Y, stroke: 'var(--faint)', 'stroke-width': 1.2 }));
+  for (let k = 0; k <= 12; k++) s.append(S('line', { x1: x(k * 100), y1: Y - 5, x2: x(k * 100), y2: Y + 5, stroke: 'var(--mute)', 'stroke-width': 1.2 }));
   const ns = [...NOTES, { deg: '1', ratio: [2, 1] as [number, number], semis: 12, at: [0, 0] as Pt, steps: 7 }];
   ns.forEach((n, i) => {
     const c = cents(...n.ratio), off = c - n.semis * 100;
     s.append(S('circle', { cx: x(c), cy: Y, r: 4, fill: '#1d4ed8' }),
-      S('text', { x: x(n.semis * 100), y: Y + 18, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: '#111827' }, spellUp(T, n.steps % 7, n.semis % 12)),
-      S('text', { x: x(n.semis * 100), y: Y + 31, 'font-size': 9.5, 'text-anchor': 'middle', fill: '#718096' }, i === 7 ? '' : signed(off)));
+      S('text', { x: x(n.semis * 100), y: Y + 18, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, spellUp(T, n.steps % 7, n.semis % 12)),
+      S('text', { x: x(n.semis * 100), y: Y + 31, 'font-size': 9.5, 'text-anchor': 'middle', fill: 'var(--mute)' }, i === 7 ? '' : signed(off)));
     if (i < 7) {   // the step to the next note: 9/8 (204¢), 10/9 (182¢) or 16/15 (112¢)
       const nx = ns[i + 1], r = [n.ratio[1] * nx.ratio[0], n.ratio[0] * nx.ratio[1]], g = gcd(r[0], r[1]);
       s.append(S('text', { x: (x(n.semis * 100) + x(nx.semis * 100)) / 2, y: Y - 12, 'font-size': 9.5, 'font-weight': 600, 'text-anchor': 'middle',
-        fill: r[0] / g === 16 ? '#b45309' : '#4a5568' }, `${r[0] / g}/${r[1] / g}`));
+        fill: r[0] / g === 16 ? '#b45309' : 'var(--mute)' }, `${r[0] / g}/${r[1] / g}`));
     }
   });
   return s;

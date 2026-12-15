@@ -15,11 +15,13 @@ export type ThemeId = (typeof THEMES)[number]['id'];
 const KEY = 'tonnetz-theme';
 
 /** whether the switcher is offered: in development, or when the address asks for it */
-export const themesOn = (dev: boolean, search: string) => dev || new URLSearchParams(search).has('themes');
+export const themesOn = (dev: boolean, search: string) => { const q = new URLSearchParams(search); return dev || q.has('themes') || q.has('theme'); };
 
-/** the theme to start with: the one picked before, where the switcher is on; else the default */
-export function startTheme(on: boolean, stored: string | null): ThemeId {
-  return on && THEMES.some(t => t.id === stored) ? (stored as ThemeId) : 'studio';
+/** the theme to start with, where the switcher is on: the one the address names (?theme=nouveau), else the one picked
+ *  before; else the default */
+export function startTheme(on: boolean, stored: string | null, asked: string | null = null): ThemeId {
+  const ok = (x: string | null) => THEMES.some(t => t.id === x);
+  return !on ? 'studio' : ok(asked) ? (asked as ThemeId) : ok(stored) ? (stored as ThemeId) : 'studio';
 }
 
 /** show a theme: its tokens take over, and onChange redraws what was drawn with the last theme's values */
@@ -32,7 +34,7 @@ export function applyTheme(id: ThemeId, onChange?: () => void) {
 export function initThemes(dev: boolean, redraw: () => void): HTMLElement | null {
   let stored: string | null = null;
   try { stored = localStorage.getItem(KEY); } catch { /* no storage */ }
-  const on = themesOn(dev, location.search), cur = startTheme(on, stored);
+  const on = themesOn(dev, location.search), cur = startTheme(on, stored, new URLSearchParams(location.search).get('theme'));
   document.documentElement.dataset.theme = cur;
   if (cur !== 'studio') { forgetTokens(); redraw(); }   // (the map was drawn before the theme was known)
   if (!on) return null;

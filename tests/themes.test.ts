@@ -44,5 +44,9 @@ describe('ART-3: themes are token sets, and the colors with meaning are no theme
     expect(startTheme(false, 'score')).toBe('studio');
     expect(startTheme(true, 'score')).toBe('score');
     expect(startTheme(true, 'nonsense')).toBe('studio');
+    // (?theme=bauhaus opens on that theme, over the one picked before)
+    expect(themesOn(false, '?theme=bauhaus')).toBe(true);
+    expect(startTheme(true, 'score', 'bauhaus')).toBe('bauhaus');
+    expect(startTheme(true, 'score', 'nonsense')).toBe('score');
   });
 });

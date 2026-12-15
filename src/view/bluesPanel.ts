@@ -165,19 +165,19 @@ function miniMap(root: string, cur: BluesChord | null, ring: 'minor' | 'major' |
   const chords = [[-1, 'IV7'], [0, 'I7'], [1, 'V7']] as const;
   for (const [r, num] of chords) {
     const tri = [at(r, 0), at(r + 1, 0), at(r, 1)], on = cur?.numeral === num;
-    s.append(S('polygon', { points: tri.map(p => p.join()).join(' '), fill: on ? '#fde9c8' : '#fdf3e1', stroke: '#1f2937', 'stroke-width': on ? 2.6 : 1.6, 'stroke-linejoin': 'round' }));
+    s.append(S('polygon', { points: tri.map(p => p.join()).join(' '), fill: on ? '#fde9c8' : '#fdf3e1', stroke: 'var(--map-ink)', 'stroke-width': on ? 2.6 : 1.6, 'stroke-linejoin': 'round' }));
     const [f, g] = [at(r + 1, 0), at(r + 2, -1)];
-    s.append(S('line', { x1: f[0], y1: f[1], x2: g[0], y2: g[1], stroke: '#1f2937', 'stroke-width': 2.4, 'stroke-dasharray': '0 6', 'stroke-linecap': 'round' }));
+    s.append(S('line', { x1: f[0], y1: f[1], x2: g[0], y2: g[1], stroke: 'var(--map-ink)', 'stroke-width': 2.4, 'stroke-dasharray': '0 6', 'stroke-linecap': 'round' }));
     const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3 + 4;
-    s.append(S('text', { x: cx, y: cy, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: '#111827' }, num));
+    s.append(S('text', { x: cx, y: cy, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, num));
   }
   const seen = new Set<string>(), SET = new Set(ring === 'major' ? [0, 2, 4, 7, 9] : [0, 3, 5, 7, 10]);
   for (const [a, b] of pts) {
     if (seen.has(`${a},${b}`)) continue; seen.add(`${a},${b}`);
     const [x, y] = at(a, b), f = fret([a, b]);
     if (ring && SET.has(f)) s.append(S('circle', { cx: x, cy: y, r: R + 3.5, fill: 'none', stroke: ring === 'major' ? MAJ : PENT, 'stroke-width': 2.2 }));
-    s.append(S('circle', { cx: x, cy: y, r: R, fill: '#fff', stroke: '#4a5568', 'stroke-width': 1.4 }),
-      S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: '#111827' }, intervalNote(root, f)));
+    s.append(S('circle', { cx: x, cy: y, r: R, fill: 'var(--map-note)', stroke: 'var(--mute)', 'stroke-width': 1.4 }),
+      S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, intervalNote(root, f)));
   }
   return s;
 }
@@ -204,21 +204,21 @@ function betweenFrets(root: string, I: BluesChord) {
     s.append(S('rect', { x: x(lo), y: Y - 13, width: x(hi) - x(lo), height: 26, fill: `url(#${id})` }),
       S('text', { x: (x(lo) + x(hi)) / 2, y: Y - 18, 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle', fill: BEND }, l));
   });
-  s.append(S('line', { x1: x(0) - 6, y1: Y, x2: x(1200) + 6, y2: Y, stroke: '#a0aec0', 'stroke-width': 1.2 }));
+  s.append(S('line', { x1: x(0) - 6, y1: Y, x2: x(1200) + 6, y2: Y, stroke: 'var(--faint)', 'stroke-width': 1.2 }));
   const scale = new Set([0, 3, 5, 6, 7, 10, 12]);
   for (let k = 0; k <= 12; k++) {
     const on = scale.has(k);
-    s.append(S('line', { x1: x(k * 100), y1: Y - 5, x2: x(k * 100), y2: Y + 5, stroke: '#4a5568', 'stroke-width': 1.2 }),
-      S('text', { x: x(k * 100), y: Y + 18, 'font-size': 10.5, 'text-anchor': 'middle', fill: on || k === 4 ? '#111827' : '#718096', 'font-weight': on || k === 4 ? 700 : 400 }, INTERVALS[k % 12]),
-      S('text', { x: x(k * 100), y: Y + 31, 'font-size': 9.5, 'text-anchor': 'middle', fill: '#718096' }, intervalNote(root, k)));
+    s.append(S('line', { x1: x(k * 100), y1: Y - 5, x2: x(k * 100), y2: Y + 5, stroke: 'var(--mute)', 'stroke-width': 1.2 }),
+      S('text', { x: x(k * 100), y: Y + 18, 'font-size': 10.5, 'text-anchor': 'middle', fill: on || k === 4 ? 'var(--map-ink)' : 'var(--mute)', 'font-weight': on || k === 4 ? 700 : 400 }, INTERVALS[k % 12]),
+      S('text', { x: x(k * 100), y: Y + 31, 'font-size': 9.5, 'text-anchor': 'middle', fill: 'var(--mute)' }, intervalNote(root, k)));
     if (on) s.append(S('circle', { cx: x(k * 100), cy: Y, r: 4, fill: PENT }));
   }
   // the I chord's 3rd, missing from the scale; the 7th harmonic, under the ♭7 fret
   s.append(S('rect', { x: x(400) - 4, y: Y - 4, width: 8, height: 8, transform: `rotate(45 ${x(400)} ${Y})`, fill: FIT }),
-    S('circle', { cx: x(H7), cy: Y, r: 3.6, fill: '#fff', stroke: BEND, 'stroke-width': 1.6 }));
+    S('circle', { cx: x(H7), cy: Y, r: 3.6, fill: 'var(--map-note)', stroke: BEND, 'stroke-width': 1.6 }));
   const key = (mark: Node, label: string, at: number) => {
     const g = S('g', { transform: `translate(${at},${Y + 50})` });
-    g.append(mark, S('text', { x: 8, y: 3.5, 'font-size': 10.5, fill: '#4a5568' }, label));
+    g.append(mark, S('text', { x: 8, y: 3.5, 'font-size': 10.5, fill: 'var(--mute)' }, label));
     return g;
   };
   s.append(key(S('circle', { r: 4, fill: PENT }), 'blues scale', 10),
@@ -290,11 +290,11 @@ function ruler(m: PracticeMove, root: string) {
   const end = m.frets * 100, lo = Math.min(0, end), hi = Math.max(lo + 200, 0, end);
   const W = 270, Y = 30, x = (c: number) => 16 + (c - lo) * 0.9;
   const s = S('svg', { class: 'ruler', viewBox: `0 0 ${W} 50`, width: W, height: 50, role: 'img', 'aria-label': `${m.kind} ${m.from} to ${m.to}` });
-  s.append(S('line', { x1: x(lo - 12), y1: Y, x2: x(hi + 12), y2: Y, stroke: '#a0aec0', 'stroke-width': 1.2 }));
+  s.append(S('line', { x1: x(lo - 12), y1: Y, x2: x(hi + 12), y2: Y, stroke: 'var(--faint)', 'stroke-width': 1.2 }));
   for (let c = lo; c <= hi; c += 100) {
     const k = c / 100, tgt = k === m.frets, st = k === 0;
-    s.append(S('line', { x1: x(c), y1: Y - 5, x2: x(c), y2: Y + 5, stroke: '#4a5568', 'stroke-width': 1.4 }),
-      S('text', { x: x(c), y: Y + 17, 'font-size': 11, 'text-anchor': 'middle', fill: '#4a5568', 'font-weight': tgt || st ? 700 : 400 },
+    s.append(S('line', { x1: x(c), y1: Y - 5, x2: x(c), y2: Y + 5, stroke: 'var(--mute)', 'stroke-width': 1.4 }),
+      S('text', { x: x(c), y: Y + 17, 'font-size': 11, 'text-anchor': 'middle', fill: 'var(--mute)', 'font-weight': tgt || st ? 700 : 400 },
         intervalNote(root, m.fromPc - pcOf(root) + k)));
   }
   const x0 = x(0), x1 = x(end), dir = Math.sign(end), h = 7, w = 4;
@@ -311,10 +311,10 @@ function ruler(m: PracticeMove, root: string) {
     s.append(S('path', { d: `M${x0},${Y - 4} Q${cx},${cy} ${bx},${by}`, fill: 'none', stroke: BEND, 'stroke-width': 2, 'stroke-linecap': 'round' }),
       S('polygon', { points: `${ex},${ey} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`, fill: BEND }));
   }
-  if (m.stop) s.append(S('circle', { cx: x(m.stop.cents), cy: Y, r: 4, fill: '#fff', stroke: BEND, 'stroke-width': 1.6 }),
+  if (m.stop) s.append(S('circle', { cx: x(m.stop.cents), cy: Y, r: 4, fill: 'var(--map-note)', stroke: BEND, 'stroke-width': 1.6 }),
     S('text', { x: x(m.stop.cents), y: Y + 17, 'font-size': 10, 'font-weight': 600, 'text-anchor': 'middle', fill: BEND }, m.stop.label));
   // the start (blue: in the blues scale; hollow: outside it) and the target fret (green: fits the chord; orange: rubs)
-  s.append(S('circle', { cx: x0, cy: Y, r: 4.5, fill: m.outside ? '#fff' : PENT, stroke: PENT, 'stroke-width': 1.6 }),
+  s.append(S('circle', { cx: x0, cy: Y, r: 4.5, fill: m.outside ? 'var(--map-note)' : PENT, stroke: PENT, 'stroke-width': 1.6 }),
     S('rect', { x: x1 - 4, y: Y - 4, width: 8, height: 8, transform: `rotate(45 ${x1} ${Y})`, fill: m.harmonic === null ? '#c2410c' : FIT }));
   return s;
 }
