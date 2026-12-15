@@ -810,7 +810,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** in-process sweeps in `tests/` for each finding, the text snapshot.
 
 ### RR6.19 · RR2E1, RR2E2, RR2E3, RR2E4, RR2E6, RR2E7 · The map, the note panel and the ⓘ, second fresh read
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-15 RR6.19
 - **Outcome:** as audits/review-rr7r2-e.md derives: no numerals in Beginner's note panel, one name a fret, no ♭1 or
   𝄫7, F not E♯ at Beginner, TD₁₂ where the figure is TD₁₂, the into popup's numerals per decision 23, the raised 7th's
   pure pitch.
