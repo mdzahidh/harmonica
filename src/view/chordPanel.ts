@@ -115,7 +115,9 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 
   // ---- 3. where it goes
   if (rd.goes.length) box.append(section('Where it goes', 'function',
-    H('p', { class: 'about' }, beginner ? `The chords ${c.name} likes to move to, the most natural first.` : 'What the ear expects next, the strongest and commonest first.'),
+    H('p', { class: 'about' }, beginner ? `The chords ${c.name} likes to move to, the most natural first.` : j.inside || j.isHome ? 'What the ear expects next, the strongest and commonest first.'
+      // (a chord from outside sets up no expectation of its own in the key: its rows are where it can go, RA24)
+      : 'Where it can go next, the strongest first.'),
     list(rd.goes.map(g => moveRow(g, lv, ev, near)), lv, more)));
 
   // ---- 4. what leads here

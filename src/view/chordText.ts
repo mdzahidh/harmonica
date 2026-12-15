@@ -191,6 +191,11 @@ function fromSymbol(s: string): ReadResult {
   // a bass that is no chord tone makes another chord: read from the bass up, it is the chord those notes name on the
   // bass (C/A is Am7, Cm/A Aø7, Am/F♯ F♯ø7), written as typed. Where they name none on the bass (F/G, C7/C♯), the
   // chord over the bass keeps its notes but no type: F A C over G is no "added 9th" (R7C3)
+  // a triad over its own 7th (G/F, C/B♭, Am/G) is the 7th chord in third inversion, as analysis reads it (V⁴₂): G7/F,
+  // C7/B♭, Am7/G (RA25)
+  const seventh = mod(pcOf(bass!) - pcOf(root), 12), tri = typed === '' ? '' : typed === 'm' ? 'm' : null;
+  const as7 = tri !== null && (seventh === 10 || seventh === 11) ? `${pretty(root)}${tri}${seventh === 10 ? '7' : tri ? 'Maj7' : 'maj7'}/${pretty(bass!)}` : null;
+  if (as7) { const r7 = fromSymbol(as7.replace(/♯/g, '#').replace(/♭/g, 'b')); if (r7.ok && !r7.chord.foreignBass) return { ok: true, chord: { ...r7.chord, written: shown } }; }
   const up = fromNotes([bass!, ...chord.notes.filter(n => pcOf(n) !== pcOf(bass!))]);
   if (up.ok && !up.chord.unnamed && !up.chord.bass && pcOf(up.chord.root) === pcOf(bass!)) return { ok: true, chord: { ...up.chord, written: shown } };
   return { ok: true, chord: { ...chord, type: undefined, foreignBass: true } };

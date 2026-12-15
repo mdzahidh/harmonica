@@ -206,7 +206,10 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
   // the chord's notes alone, with no tensions offered (R7D11)
   if (!mode && changed.length) {
     const only = build(new Map(c.notes.map(n => [steps(root, n), n] as [number, string])));
-    const fit = c.formula.includes('𝄫7') ? ' (the diminished scale, whole–half, fits any °7)' : c.formula.includes('♯5') && c.formula.includes('3') ? ' (the whole-tone scale fits an augmented chord)' : '';
+    // the symmetric scale players use where there is one; a 7♭9 takes the half-whole diminished scale (G18)
+    const dom = c.formula.includes('3') && !c.formula.includes('♭3') && c.formula.includes('♭7')
+    const fit = c.formula.includes('𝄫7') ? ' (the diminished scale, whole–half, fits any °7)' : c.formula.includes('♯5') && c.formula.includes('3') ? ' (the whole-tone scale fits an augmented chord)'
+      : dom && c.formula.includes('♭9') ? ' (the half-whole diminished scale fits a 7♭9)' : '';
     return { name: only.map(n => pretty(n.name)).join(' '), how: `no scale players name: its notes alone${fit}`, notes: only, outside: true };
   }
   return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '), how: how + dim7, notes, outside: changed.length > 0 };

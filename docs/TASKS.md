@@ -852,6 +852,12 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
+### RR6.14 · RA21, RA22, RA24, RA25, RB7, RB8, RB9, RB10, K36, RRA12, G18 (theory part) · The low theory items
+**Tier:** theory · **Status:** done 2026-12-15 RR6.14
+- **Outcome:** the minor v said one way (a weak, modal pull home); an outside chord's moves are where it can go, not what the ear expects; a triad over its own 7th read as the 7th chord inverted (G/F is G7/F); the fret's plain name first on the map; a comma from home said as a comma, and no harmonic past the 15th; test comments that claim no more than the tests; I6 and I⁶ told apart in the knowledge base; a 7♭9 with no mode named the half-whole diminished scale. RA22, RB7 and RRA12 were already settled by decision 26, RR6.6 and R7E8.
+- **Test:** a unit test or a panel-sweep test for each, in all 24 keys where the panel is involved; the text snapshot's diff is the change.
+- **Evidence:** audits/review-rr2-a.md, review-rr2-b.md, review-rr4-a.md, b §4, b §7.
+
 ## RR7 · The gate
 
 ### RR7.1 · — · A fresh review audit

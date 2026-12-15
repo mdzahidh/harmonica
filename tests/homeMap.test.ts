@@ -253,6 +253,13 @@ describe('one name for a note in a key (RR6.6)', () => {
 });
 
 describe('function colors and words in a minor key (decision 22, RR6.13)', () => {
+  it('RB8: of a triangle’s two names the fret’s plain one comes first', async () => {
+    const { plainFirst } = await import('../src/view/mapView');
+    expect(plainFirst(['E♯m', 'Fm'])).toEqual(['Fm', 'E♯m']);
+    expect(plainFirst(['C♭', 'B'])).toEqual(['B', 'C♭']);
+    expect(plainFirst(['F♯♯', 'G'])).toEqual(['G', 'F♯♯']);
+    expect(plainFirst(['G♯m', 'A♭m'])).toEqual(['G♯m', 'A♭m']);   // both plain: the map's order stands
+  });
   it('V is the full dominant, a minor key’s v and VII the softer tint; a major key is unchanged', async () => {
     const { fnFill, FN_FILL } = await import('../src/view/mapView');
     expect(fnFill('V', true)).toBe(FN_FILL.dominant);

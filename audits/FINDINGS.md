@@ -29,26 +29,16 @@ caught it.
 | U7 | Medium | The knowledge-base drawer: several rough edges | UXC-3 | b §12 | open |
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
-| K36 | Low | Smaller items in the chord panel ("I6" for C6; the typing of F♯♯ and E♭♭ was fixed in RR2.4) | THEORY-1, DO-3 | b §4 | open |
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
 | N6 | Low | "Plain minor" here is "natural minor" elsewhere (its first half, which scale the degrees count against, fixed in RR2.6) | THEORY-9, UXC-1 | b §6 | open |
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
-| RA21 | Low | v and VII contradict themselves ("weak, modal pull home" beside "does not pull home") | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | open |
-| RA22 | Low | Major-key wording in minor-key rows ("♭VI" where the numeral says VI) | THEORY-1 | fresh read of RR2 (audits/review-rr2-a.md) | open |
-| RA24 | Low | Generic root-motion rows under "what the ear expects" for outside chords; C° → F at Beginner "the run-up to the tension chord" | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
-| RA25 | Low | G/F and C/B♭ are read as a foreign bass (no numeral) though the bass is the chord's 7th | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | open |
-| RB7 | Low | Degrees no player uses on used notes (♭1, ♭4; 𝄫7 in G♯ and D♯ minor) | THEORY-9 | fresh read of RR2 (audits/review-rr2-b.md) | open |
-| RB8 | Low | Faded repeats lead with the stranger spelling (F♭ over E in C major) | SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | open |
-| RB9 | Low | Pure-pitch wording: "1178.5¢ above C … fret 0¢" a comma from the tonic; "the 225th harmonic" | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | open |
-| RB10 | Low | Test comments that overstate (D → E "reaches every note", every bend "lands on a chord tone") | THEORY-4 | fresh read of RR2 (audits/review-rr2-b.md) | open |
-| G18 | Low | G16's items left after RR3.6: no scale name for G7♭9 in C (Mixolydian ♭9) or a 7♯5 (whole-tone); a major triad on V of a minor key marks ♭9 and ♭13 as avoid notes; the 13 over a ii m7 (one line at Advanced); upper-triad charts over the bare root ("Am over D" fingered as a chord with no 3rd); the box's names and wording ("the C box", "C shape box", "C (3) shape"); two neighboring "A (4) shape" labels at the nut in five keys | VOIC-4, THEORY-8, NECK-2 | b §7, re-filed from G16 by RR3.6 | open |
+| G18 | Low | G16's items left after RR3.6 (the theory ones fixed by RR6.10 and RR6.14: 7♭9 half-whole, 7♯5 whole-tone, V of minor takes V7's scale; the 13 over ii m7 is an available tension, the modern jazz convention): upper-triad charts over the bare root ("Am over D" fingered as a chord with no 3rd); the box's names and wording ("the C box", "C shape box", "C (3) shape"); two neighboring "A (4) shape" labels at the nut in five keys | VOIC-4, THEORY-8, NECK-2 | b §7, re-filed from G16 by RR3.6 | open |
 | RNA9 | Low | x32333 and other ring-finger barres are listed but never offered (only the index barres) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA10 | Low | Gaps in the taught list let odd shapes lead (Fadd9 1030xx before xx3213) | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA11 | Low | Small fingering departures from charts (xxx557 1 2 3, the D-form 6 1 3 2 4, x2323x 1 2 1 3, Esus4 1 2 3, Dsus2 2 3) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RRA7 | Low | The ⓘ fact for TD picks i → V as its "far" example in every minor key, and the VL fact calls V "outside the key" there | INFO-2 | fresh read of RR4 (audits/review-rr4-a.md) | open |
-| RRA12 | Low | The ⓘ fact for VL shows raw double accidentals (B♭♭, F♯♯m, E♯m, B♯m) where the map shows A, Gm, Fm, Cm first | SPELL-1 | fresh read of RR4 (audits/review-rr4-a.md) | open |
 | RSB11 | Low | Small inconsistencies in Beginner’s lead list and popups ("1 → 2 of D7" beside "D7’s 9th"; "F → F♯ over D7" in bold when no listed move uses it; "blue 5th" unexplained; a minor key’s scale popup lands "in G major (relative of E minor)"; "tonic" for "home") **Done in RR5.6 to RR5.8 (2026-12-14):** "the 2 (the 9th)" in the IV’s row; a minor key’s scale popup lands on a minor key; "resolve" only from a note that rubs. "home" for "tonic" in Beginner’s circle popup. **Left:** the bold F → F♯ pair with D7 picked; "blue 5th" unexplained in a Beginner row; the legend of kinds over IV7; the blank faded triangle | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSA16 | Low | Every chord from outside the key lists a tritone substitute as one of two "chords that lead nicely into" it at Beginner: true, but past a first-year student | LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 | RSA18 | Low | Legend and panel in minor keys: "the key’s one diminished chord" against the panel’s vii°; red for v and VII is "pulls home" in the legend and "leans" in the panel; the band’s two red rings are not in Beginner’s legend | UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
@@ -57,6 +47,16 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RA21 | Low | v and VII contradict themselves ("weak, modal pull home" beside "does not pull home") | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-15 RR6.14 |
+| RA22 | Low | Major-key wording in minor-key rows ("♭VI" where the numeral says VI) | THEORY-1 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-15 RR6.14 |
+| RA24 | Low | Generic root-motion rows under "what the ear expects" for outside chords; C° → F at Beginner "the run-up to the tension chord" | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-15 RR6.14 |
+| RA25 | Low | G/F and C/B♭ are read as a foreign bass (no numeral) though the bass is the chord's 7th | SAY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-15 RR6.14 |
+| RB7 | Low | Degrees no player uses on used notes (♭1, ♭4; 𝄫7 in G♯ and D♯ minor) | THEORY-9 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-15 RR6.14 |
+| RB8 | Low | Faded repeats lead with the stranger spelling (F♭ over E in C major) | SPELL-1 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-15 RR6.14 |
+| RB9 | Low | Pure-pitch wording: "1178.5¢ above C … fret 0¢" a comma from the tonic; "the 225th harmonic" | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-15 RR6.14 |
+| RB10 | Low | Test comments that overstate (D → E "reaches every note", every bend "lands on a chord tone") | THEORY-4 | fresh read of RR2 (audits/review-rr2-b.md) | fixed 2026-12-15 RR6.14 |
+| K36 | Low | Smaller items in the chord panel ("I6" for C6; the typing of F♯♯ and E♭♭ was fixed in RR2.4) | THEORY-1, DO-3 | b §4 | fixed 2026-12-15 RR6.14 |
+| RRA12 | Low | The ⓘ fact for VL shows raw double accidentals (B♭♭, F♯♯m, E♯m, B♯m) where the map shows A, Gm, Fm, Cm first | SPELL-1 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-15 RR6.14 |
 | R7E11 | Medium | Function color legend: "dominant: tension: pulls home" is painted on the minor key's v and VII, while the note panel says the subtonic has "no leading-tone pull" and the scale fact says "for a real pull home, minor keys raise the 7th". 12 minor keys, every level. | THEORY-2 | rr7-e | fixed 2026-12-15 RR6.13 |
 | R7D17 | Low | Function labels stated without saying they are one school's: iii "tonic"; a minor key's III "tonic", VI "subdominant", VII "dominant". "♭vii°" for the diminished triad on the subtonic. | SAY-4 | rr7-d | fixed 2026-12-15 RR6.13 |
 | R7C14 | Low | "Restful: home, or a stand-in for it" under iii, vi and III, which are never home; iii as tonic is one convention | SAY-4 | rr7-c | fixed 2026-12-15 RR6.13 |

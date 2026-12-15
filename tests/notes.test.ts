@@ -68,6 +68,15 @@ describe('DEEP-2: pure pitch from the point clicked, at Advanced only (N5)', () 
     expect(purePitch(2, 0, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure interval is +3.9¢ from it.');
     expect(purePitch(-2, 1, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure interval is −17.6¢ from it.');
   });
+  it('RB9: a point on home’s own fret is a comma from it, and no harmonic past the 15th is named', () => {
+    // 3⁴/5 = 81/5 → 81/80 (four octaves down), 1200·log₂(81/80) = 21.5¢: the syntonic comma, on C’s own fret
+    const p = purePitch(4, -1, 'C', 'C');
+    expect(p[0]).toBe('From C: 81/80 (3⁴·5⁻¹ on the lattice), a comma (21.5¢) above C.');
+    expect(p.at(-1)).toBe('Its fret is C’s own: 12-TET folds the comma away.');
+    // 3²·5² = 225 (A♯, 225/128): a harmonic that far up teaches nothing, so it is not named
+    expect(purePitch(2, 2, 'C', 'A♯').join(' ')).not.toMatch(/harmonic/);
+    expect(purePitch(1, 1, 'C', 'B')).toContain('B is the 15th harmonic of C, folded into the octave.');
+  });
   it('the simple intervals: 3/2 702.0¢, 5/4 386.3¢, 4/3 498.0¢, 6/5 315.6¢, and the harmonics named', () => {
     expect(purePitch(1, 0, 'C', 'G')[0]).toContain('3/2 (3 on the lattice), 702.0¢');
     expect(purePitch(0, 1, 'C', 'E')).toContain('E is the 5th harmonic of C, folded into the octave.');

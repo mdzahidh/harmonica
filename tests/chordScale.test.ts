@@ -396,6 +396,11 @@ describe('upper triads and scales name what they are (R7D10, R7D11, R7D5)', () =
     expect(sc.notes.every(n => n.tone)).toBe(true);
     expect(sc.how).toMatch(/^no scale players name/);
   });
+  it('G18: a 7♭9 with no mode in the key names the half-whole diminished scale that fits it', () => {
+    const sc = chordScale(get('G7b9'), C);
+    expect(sc.how).toBe('no scale players name: its notes alone (the half-whole diminished scale fits a 7♭9)');
+    expect(chordScale(get('G7#9'), C).how).toBe('no scale players name: its notes alone');
+  });
   it('two chord notes on one letter fit no scale: C7/C♯ keeps C and C♯, and offers nothing more', () => {
     const sc = chordScale(get('C7/C#'), C);
     expect(sc.notes.map(n => n.name)).toEqual(expect.arrayContaining(['C', 'C♯']));

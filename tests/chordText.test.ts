@@ -111,15 +111,19 @@ describe('a slash chord over a bass that is no chord tone (R7C3)', () => {
   it('is read as the chord its notes make on the bass, written as typed: C/A is Am7, Cm/A Aø7, Am/F♯ F♯ø7', () => {
     expect([get('C/A'), get('Cm/A'), get('Am/F#')].map(c => `${c.name} ${c.written}`)).toEqual(['Am7 C/A', 'Aø7 Cm/A', 'F♯ø7 Am/F♯']);
   });
+  it('RA25: a triad over its own 7th is the 7th chord in third inversion: G/F is G7/F, C/B Cmaj7/B, Am/G Am7/G', () => {
+    expect(['G/F', 'C/B', 'Am/G'].map(s => `${get(s).name} ${get(s).written}`)).toEqual(['G7/F G/F', 'Cmaj7/B C/B', 'Am7/G Am/G']);
+  });
   it('where they make no chord on the bass (F/G, C7/C♯), it keeps its notes but is named no type: F A C over G is no "added 9th"', () => {
-    for (const s of ['F/G', 'C7/C#', 'C/A#', 'Am/C#']) { const c = get(s); expect(c.type, s).toBeUndefined(); expect(c.foreignBass, s).toBe(true); }
+    for (const s of ['F/G', 'C7/C#', 'C/D', 'Am/C#']) { const c = get(s); expect(c.type, s).toBeUndefined(); expect(c.foreignBass, s).toBe(true); }
     expect(get('C7/C#').formula).toEqual(['1', '3', '5', '♭7', '♯1']);   // (no "?": the bass's degree by letter, R7D5)
   });
   it('over all 12 roots and the common types, a foreign bass never takes the upper chord’s type name', () => {
     for (const r of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) for (const q of ['', 'm', '7', 'm7', 'maj7'])
       for (const b of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) {
         const c = get(`${r}${q}/${b}`);
-        if (c.written) expect(pcR7(c.root), `${r}${q}/${b}`).toBe(pcR7(b));
+        // (read on the bass, or as the 7th chord over its own 7th, G/F as G7/F: RA25)
+        if (c.written) expect(pcR7(c.bass ?? c.root), `${r}${q}/${b}`).toBe(pcR7(b));
         else if (c.foreignBass) expect(c.type, `${r}${q}/${b}`).toBeUndefined();
       }
   });

@@ -87,12 +87,14 @@ describe('keys that contain a triad', () => {
   });
 });
 
-// The dominant 7th's resolution, as common-practice voice leading teaches it: its tritone resolves by half step
-// inward (major) or by step (minor), the leading tone up to the root and the 7th down to the 3rd. G7 → C: B → C
-// (+1), F → E (−1); G is held (V's root is I's 5th); D may go to E (+2) or C (−2), equal in frets. The table takes
-// D → E, which reaches every note of C; four-part textbooks prefer D → C (the root doubled, not the 3rd). The table
-// is not drawn in the app (only these lines read it), so the tie is noted here, not shown. E7 → Am: G♯ → A (+1),
-// D → C (−2: the 7th falls a whole step to minor's ♭3), B → C (+1), E held.
+// The dominant 7th's resolution, as common-practice voice leading teaches it: the leading tone rises a half step to
+// the root and the 7th falls by step to the 3rd (a half step to major's 3rd, a whole step to minor's ♭3); voiced as
+// a diminished 5th the tritone closes inward, as an augmented 4th it opens outward. G7 → C: B → C (+1), F → E (−1);
+// G is held (V's root is I's 5th); D may go to E (+2) or C (−2), equal in frets, and either way every note of C
+// sounds (with G held: G C E E or G C C E). The table takes D → E; four-part textbooks prefer D → C (the root
+// doubled, not the 3rd). The table is not drawn in the app (only these lines read it), so the tie is noted here, not
+// shown. E7 → Am: G♯ → A (+1), D → C (−2), E held; the table's B → C doubles the 3rd, where the textbook line is
+// B → A (2 down to 1). (RB10)
 describe('V7 → I and V7 → i: each voice of the dominant 7th, by step', () => {
   it('G7 → C and E7 → Am', () => {
     expect(dominantOf(C).voices.map(v => `${v.from}→${v.to} ${v.frets}`)).toEqual(['G→G 0', 'B→C 1', 'D→E 2', 'F→E -1']);
@@ -124,7 +126,7 @@ describe('the 12-bar blues in A: its chords, form and scale', () => {
   // one that is: over A7, C → C♯ (the blue ♭3 curled to the 3rd) and D → E (4 to 5); over E7, G → G♯ (its ♭3 to its
   // 3rd). One more over I7 starts on a chord tone: G → A, the ♭7 bent up to the root, the strongest arrival. With the major pentatonic's notes, the 6 bent a
   // half step to the ♭7 of each chord: F♯ → G over A7, B → C over D7, C♯ → D over E7.
-  it('each bend lands on a chord tone of the chord under it', () => {
+  it('the bends over each chord, the blues bends and the major pentatonic’s 6 → ♭7', () => {   // (not all on a chord tone: RB10)
     const fmt = (i: number, ns = scale) => bendsOver(b.chords[i], ns).map(x => `${x.from.name}→${x.to}`);
     expect(fmt(0)).toEqual(['C→C♯', 'D→E', 'G→A']);
     expect(fmt(2)).toContain('G→G♯');
@@ -135,8 +137,9 @@ describe('the 12-bar blues in A: its chords, form and scale', () => {
 });
 
 import { markOf, practiceMoves } from '../src/view/theory';
-// The moves players use over each chord, in the app's order. The moves themselves follow from the bends above (each
-// lands on a chord tone) plus holds and slides; the order is a convention drawn from common blues teaching, not a
+// The moves players use over each chord, in the app's order. The moves themselves come from the bends above plus
+// holds and slides; not every bend lands on a chord tone (C → D, ♭3 → 4, over A7 and G → A over E7 are marked X,
+// RB10); the order is a convention drawn from common blues teaching, not a
 // count from a corpus, and this test only keeps it stable.
 describe('moves as played over each chord of a blues in A, in the app’s order (a convention)', () => {
   const show = (r: string, i: number) => practiceMoves(r, blues(r).chords[i]).map(x => `${x.kind} ${x.from}→${x.to} ${x.fromI}→${x.toI}${x.harmonic === null ? 'X' : x.harmonic}`);

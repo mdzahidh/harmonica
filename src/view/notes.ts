@@ -164,9 +164,14 @@ export function purePitch(da: number, db: number, home: string, nm: string): str
   const c = 1200 * Math.log2(num / den), et = mod(7 * da + 4 * db, 12) * 100, dev = ((c - et + 1800) % 1200) - 600;
   const n = 3 ** Math.abs(da) * 5 ** Math.abs(db);
   const ord = (k: number) => `${k}${k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th'}`;
-  const out = [`From ${home}: ${num}/${den} (${lattice} on the lattice), ${c.toFixed(1)}¢ above ${home}, octaves folded.`];
-  if (da >= 0 && db >= 0 && n > 1) out.push(`${nm} is the ${ord(n)} harmonic of ${home}, folded into the octave.`);
-  else if (da <= 0 && db <= 0 && n > 1) out.push(`${home} is the ${ord(n)} harmonic of ${nm}: ${nm} lies under home.`);
-  out.push(`Its fret is ${et}¢ above ${home}: the pure interval is ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ from it.`);
+  // (a point on home's own fret is a comma from it: said as that, not as 1178.5¢ above it; RB9)
+  const comma = et === 0 && Math.abs(dev) > 1, side = dev < 0 ? 'below' : 'above';
+  const out = [comma ? `From ${home}: ${num}/${den} (${lattice} on the lattice), a comma (${Math.abs(dev).toFixed(1)}¢) ${side} ${home}.`
+    : `From ${home}: ${num}/${den} (${lattice} on the lattice), ${c.toFixed(1)}¢ above ${home}, octaves folded.`];
+  // (a harmonic number only while it teaches: up to the 15th, as 3, 5, 9, 15; the 225th says nothing: RB9)
+  if (n > 1 && n <= 15 && da >= 0 && db >= 0) out.push(`${nm} is the ${ord(n)} harmonic of ${home}, folded into the octave.`);
+  else if (n > 1 && n <= 15 && da <= 0 && db <= 0) out.push(`${home} is the ${ord(n)} harmonic of ${nm}: ${nm} lies under home.`);
+  out.push(comma ? `Its fret is ${home}’s own: 12-TET folds the comma away.`
+    : `Its fret is ${et}¢ above ${home}: the pure interval is ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ from it.`);
   return out;
 }

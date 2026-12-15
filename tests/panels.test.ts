@@ -71,6 +71,17 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
     expect(g?.text).toContain('♭VII in A minor');
     expect(some(panels.filter(p => p.lv !== 'beginner' && /m$/.test(p.key) && /(^|[^♭♯A-Za-z])(VII|VI|III)(?![IVXa-z])/m.test(p.text)).map(p => `${p.key} ${p.chord} (${p.lv})`))).toBe('');
   });
+  it('RA21: the minor v is a weak, modal pull home everywhere, never "does not pull home"', () => {
+    expect(some(panels.filter(p => /does not pull home/.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+    const v = panels.filter(p => /\nNatural-minor v\n/.test(p.text));
+    expect(v.length).toBeGreaterThan(0);
+    expect(some(v.filter(p => !/No leading tone, so its pull home is weak and modal/.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+  });
+  it('RA24: a chord from outside the key lists where it can go, not what the ear expects', () => {
+    const out = panels.filter(p => p.lv !== 'beginner' && /\nOutside /.test(p.text) && /\nWhere it goes\n/.test(p.text));
+    expect(out.length).toBeGreaterThan(0);
+    expect(some(out.filter(p => !/Where it can go next/.test(p.text) || /What the ear expects/.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+  });
   it('sweep-beginner-words (K35): no Beginner panel uses a listed term', () => {
     const j = jargonIn(panels, JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words);
     expect(j.panels, Object.entries(j.examples).map(([w, ls]) => `${w}: ${[...ls].slice(0, 3).join(' | ')}`).join(' ; ')).toBe(0);

@@ -3337,7 +3337,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 F
 i → IV
 Down a 5th
@@ -3599,7 +3599,7 @@ VL 2
 ·
 TD₁₂ 8.07
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C
 iv → I
 Minor plagal cadence
@@ -3855,7 +3855,7 @@ VL 2
 ·
 TD₁₂ 4.74
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 G
 ♭VI → V
 Borrowed ♭VI to the dominant
@@ -4138,7 +4138,7 @@ VL 6
 ·
 TD₁₂ 9.52
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C
 ♭VII → I
 Mixolydian cadence
@@ -4402,7 +4402,7 @@ VL 3
 ·
 TD₁₂ 7.69
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 F
 ♭III → IV
 Up a whole step
@@ -4665,7 +4665,7 @@ VL 3
 ·
 TD₁₂ 12.11
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 G
 ♭II → V
 Neapolitan to dominant
@@ -4924,7 +4924,7 @@ VL 6
 ·
 TD₁₂ 9.52
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 G
 II → V
 Down a 5th
@@ -5183,7 +5183,7 @@ VL 2
 ·
 TD₁₂ 4.74
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Am
 III → vi
 Down a 5th
@@ -5433,7 +5433,7 @@ VL 3
 ·
 TD₁₂ 7.69
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Dm
 VI → ii
 Down a 5th
@@ -5675,7 +5675,7 @@ VL 3
 ·
 TD₁₂ 12.11
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Em
 VII → iii
 Down a 5th
@@ -5926,7 +5926,7 @@ VL 4
 ·
 TD₁₂ 6.34
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C
 v → I
 Down a 5th
@@ -6165,7 +6165,7 @@ Outside C major
 V of V
 : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G sounds like home (D → G, V/V → V).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 G
 II7 → V
 Secondary dominant
@@ -6372,7 +6372,7 @@ Outside C major
 V of vi
 : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am sounds like home (E → Am, V/vi → vi).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Am
 III7 → vi
 Secondary dominant
@@ -6569,7 +6569,7 @@ Outside C major
 V of ii
 : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm sounds like home (A → Dm, V/ii → ii).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Dm
 VI7 → ii
 Secondary dominant
@@ -6761,7 +6761,7 @@ Outside C major
 V of IV
 : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment F sounds like home (C → F, V/IV → IV).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 F
 I7 → IV
 Secondary dominant
@@ -6961,7 +6961,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major
 · ♭II7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C
 ♭II7 → I
 Tritone substitute
@@ -7158,7 +7158,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside C major
 · ♭VI7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 G
 Ger+6 → V
 German augmented 6th (= subV7/V)
@@ -7364,7 +7364,7 @@ Three minor 3rds splitting the octave in four, two tritones: a passing and leadi
 Outside C major
 · ♯iv°7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 G
 vii°7/V → V
 Leading-tone diminished 7th
@@ -8456,7 +8456,7 @@ Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Outside C major
 · V+
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C
 V+ → I
 Augmented dominant
@@ -12004,7 +12004,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 A♭
 i → IV
 Down a 5th
@@ -12268,7 +12268,7 @@ VL 2
 ·
 TD₁₂ 8.07
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E♭
 iv → I
 Minor plagal cadence
@@ -12522,7 +12522,7 @@ Outside E♭ major
 Borrowed ♭VI
 : From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 B♭
 ♭VI → V
 Borrowed ♭VI to the dominant
@@ -12771,7 +12771,7 @@ VL 6
 ·
 TD₁₂ 9.52
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E♭
 ♭VII → I
 Mixolydian cadence
@@ -13038,7 +13038,7 @@ VL 3
 ·
 TD₁₂ 7.69
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 A♭
 ♭III → IV
 Up a whole step
@@ -13291,7 +13291,7 @@ Outside E♭ major
 Neapolitan
 : ♭II: a predominant a half step above home, usually in first inversion, on its way to V.
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 B♭
 ♭II → V
 Neapolitan to dominant
@@ -13512,7 +13512,7 @@ VL 6
 ·
 TD₁₂ 9.52
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 B♭
 II → V
 Down a 5th
@@ -13776,7 +13776,7 @@ VL 2
 ·
 TD₁₂ 4.74
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Cm
 III → vi
 Down a 5th
@@ -14029,7 +14029,7 @@ VL 3
 ·
 TD₁₂ 7.69
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Fm
 VI → ii
 Down a 5th
@@ -14283,7 +14283,7 @@ VL 3
 ·
 TD₁₂ 12.11
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Gm
 VII → iii
 Down a 5th
@@ -14541,7 +14541,7 @@ VL 4
 ·
 TD₁₂ 6.34
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E♭
 v → I
 Down a 5th
@@ -14785,7 +14785,7 @@ Outside E♭ major
 V of V
 : A secondary dominant: its 3rd, A, is a leading tone to B♭, so for a moment B♭ sounds like home (F → B♭, V/V → V).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 B♭
 II7 → V
 Secondary dominant
@@ -14997,7 +14997,7 @@ Outside E♭ major
 V of vi
 : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm sounds like home (G → Cm, V/vi → vi).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Cm
 III7 → vi
 Secondary dominant
@@ -15197,7 +15197,7 @@ Outside E♭ major
 V of ii
 : A secondary dominant: its 3rd, E, is a leading tone to F, so for a moment Fm sounds like home (C → Fm, V/ii → ii).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Fm
 VI7 → ii
 Secondary dominant
@@ -15401,7 +15401,7 @@ Outside E♭ major
 V of IV
 : A secondary dominant: its 3rd, G, is a leading tone to A♭, so for a moment A♭ sounds like home (E♭ → A♭, V/IV → IV).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 A♭
 I7 → IV
 Secondary dominant
@@ -15605,7 +15605,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major
 · ♭II7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E♭
 ♭II7 → I
 Tritone substitute
@@ -15792,7 +15792,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside E♭ major
 · ♭VI7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 B♭
 Ger+6 → V
 German augmented 6th (= subV7/V)
@@ -15995,7 +15995,7 @@ Three minor 3rds splitting the octave in four, two tritones: a passing and leadi
 Outside E♭ major
 · ♯iv°7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 B♭
 vii°7/V → V
 Leading-tone diminished 7th
@@ -17139,7 +17139,7 @@ Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Outside E♭ major
 · V+
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E♭
 V+ → I
 Augmented dominant
@@ -17324,7 +17324,7 @@ G → F♯ (−1), B → A (−2), D → C♯ (−1), F → F♯ (+1)
 C♯m
 v → i
 Natural-minor v
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps C♯ · E → F♯ (+2), G♯ → A (+1)
 Smoothest moves
@@ -18256,7 +18256,7 @@ F♯m
 v → i
 Natural-minor v
 home
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps C♯ · E → F♯ (+2), G♯ → A (+1)
 F♯
@@ -19443,7 +19443,7 @@ G → F♯ (−1), B → A (−2), D → C♯ (−1), F → E (−1)
 C♯m
 v → i7
 Natural-minor v
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps C♯–E · G♯ → A (+1)
 Smoothest moves
@@ -21085,7 +21085,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C♯
 I → V
 Up a 5th
@@ -21350,7 +21350,7 @@ VL 4
 ·
 TD₁₂ 6.34
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 F♯m
 IV → i
 Dorian IV back to i
@@ -21616,7 +21616,7 @@ VL 4
 ·
 TD₁₂ 8.81
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C♯
 ♭II → V
 Neapolitan to dominant
@@ -21865,7 +21865,7 @@ VL 5
 ·
 TD₁₂ 10.53
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C♯
 II → V
 Down a 5th
@@ -22128,7 +22128,7 @@ Outside F♯ minor
 V of V
 : A secondary dominant: its 3rd, B♯, is a leading tone to C♯, so for a moment C♯ sounds like home (G♯ → C♯, V/V → V).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C♯m
 II7 → v
 Secondary dominant
@@ -22343,7 +22343,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside F♯ minor
 · ♭VI7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C♯m
 ♭VI7 → v
 Tritone substitute
@@ -22541,7 +22541,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside F♯ minor
 · ♭II7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 F♯m
 ♭II7 → i
 Tritone substitute
@@ -22817,7 +22817,7 @@ G → A (+2), B → C♯ (+2), D → D♯ (+1), F → F♯ (+1)
 C♯m
 v → i6
 Natural-minor v
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps C♯ · E → D♯ (−1), G♯ → A (+1)
 Smoothest moves
@@ -23159,7 +23159,7 @@ VL 6
 ·
 TD₁₂ 9.52
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 A
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
@@ -23467,7 +23467,7 @@ B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
 Em
 v → i
 Natural-minor v
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps E · G → A (+2), B → C (+1)
 Smoothest moves
@@ -24379,7 +24379,7 @@ Am
 v → i
 Natural-minor v
 home
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps E · G → A (+2), B → C (+1)
 A
@@ -25541,7 +25541,7 @@ B♭ → A (−1), D → C (−2), F → E (−1), A♭ → G (−1)
 Em
 v → i7
 Natural-minor v
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps E–G · B → C (+1)
 Smoothest moves
@@ -27155,7 +27155,7 @@ VL 1
 ·
 TD₁₂ 4.04
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E
 I → V
 Up a 5th
@@ -27412,7 +27412,7 @@ VL 4
 ·
 TD₁₂ 6.34
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Am
 IV → i
 Dorian IV back to i
@@ -27674,7 +27674,7 @@ VL 4
 ·
 TD₁₂ 8.81
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E
 ♭II → V
 Neapolitan to dominant
@@ -27928,7 +27928,7 @@ VL 5
 ·
 TD₁₂ 10.53
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 E
 II → V
 Down a 5th
@@ -28181,7 +28181,7 @@ Outside A minor
 V of V
 : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E sounds like home (B → E, V/V → V).
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Em
 II7 → v
 Secondary dominant
@@ -28386,7 +28386,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside A minor
 · ♭VI7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Em
 ♭VI7 → v
 Tritone substitute
@@ -28585,7 +28585,7 @@ Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. 
 Outside A minor
 · ♭II7
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 Am
 ♭II7 → i
 Tritone substitute
@@ -28868,7 +28868,7 @@ B♭ → C (+2), D → E (+2), F → F♯ (+1), A♭ → A (+1)
 Em
 v → i6
 Natural-minor v
-No leading tone, so it does not pull home: a succession, not a cadence.
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
 natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
 keeps E · G → F♯ (−1), B → C (+1)
 Smoothest moves
@@ -29193,7 +29193,7 @@ VL 6
 ·
 TD₁₂ 9.52
 Where it goes
-What the ear expects next, the strongest and commonest first.
+Where it can go next, the strongest first.
 C
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.

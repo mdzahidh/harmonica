@@ -10,6 +10,11 @@ import { S, HOME } from './svg';
 import { drawn, keyNameIn, keyOwn, oneNoteName, ordered } from './homeMap';
 import { functionOf, stepRatio, type Mark } from './theory';
 
+/** A triangle's two names, the fret's plain one first: a root spelled with a double sharp or flat, or as E♯, B♯,
+ *  F♭ or C♭, comes second, as the notes' do (RB8). */
+export const plainFirst = (names: string[]): string[] =>
+  names.length === 2 && /♯♯|♭♭|^(E♯|B♯|F♭|C♭)m?$/.test(names[0]) && !/♯♯|♭♭|^(E♯|B♯|F♭|C♭)m?$/.test(names[1]) ? [names[1], names[0]] : names;
+
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
 export interface Layers {
   scale: boolean;      // the key's outline, continued along its tritone
@@ -185,10 +190,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle', 'pointer-events': 'none' };
     if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME, 'pointer-events': 'none' }, '★'));
-    // (a root spelled with a double sharp or flat comes second, after the fret's plain name, as the notes' do)
+    // (a root spelled with a double sharp or flat, or as E♯, B♯, F♭ or C♭, comes second, after the fret's plain name, as the notes' do: RB8)
     // (a key's own chord: the key's spelling alone, at every level: decision 21, R7E7)
     const ownName = L.home && t.numeral && !t.faded ? keyNameIn(t.names, ...L.home) : null;
-    const cn = (beginner && L.oneName ? [L.oneName(t.names)] : ownName ? [ownName] : t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+    const cn = (beginner && L.oneName ? [L.oneName(t.names)] : ownName ? [ownName] : plainFirst(t.names)).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${L.numeralAs ? L.numeralAs(t.numeral) : t.numeral})` : '');
     if (!t.faded && t.numeral) { if (t.home) keyMarks[0] = txt; else if (/^iv$/i.test(t.numeral)) keyMarks[1] = txt; }

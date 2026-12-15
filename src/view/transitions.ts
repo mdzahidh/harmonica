@@ -323,7 +323,7 @@ const IN: Record<string, Rule[]> = {
     r(6, 10, '', 'Subtonic cadence', 'From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.'),
     r(6, 11, '°7', 'Leading-tone seventh', 'V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.'),
     { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the root.' },
-    r(4, 7, 'm', 'Natural-minor v', 'No leading tone, so it does not pull home: a succession, not a cadence.'),
+    r(4, 7, 'm', 'Natural-minor v', 'No leading tone, so its pull home is weak and modal: a succession more than a cadence.'),   // (as the chord’s own line says: RA21)
   ],
   'm:III': [
     r(6, 10, '', 'Descending fifth', 'VII is the dominant of the relative major.'),
