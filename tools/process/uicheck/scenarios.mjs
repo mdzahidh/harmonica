@@ -447,7 +447,7 @@ export const SCENARIOS = [
         if (!/^D°/.test(head)) bad.push(`${lv}: a click on "D° (vii°)" opened "${head.slice(0, 30)}"`); await pg.fill('#chord-in', ''); await pg.waitForTimeout(80); }
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'beginner-popups', finding: 'H4', does: 'At Beginner, click every ⓘ on screen in the Key view (C major, then with G picked, then with A♭, a chord from outside the key) and in the Blues view (A, then with A7 picked): no popup uses one of the listed theory terms, or a measure Beginner is not shown (TD, VL), and each still gives a one-line answer.',
+  { name: 'beginner-popups', finding: 'H4', does: 'At Beginner, click every ⓘ on screen in the Key view (C major, then with G typed, then with A♭, a chord from outside the key, then with Am picked on the map, where "What leads here" says "…leads into Am is G7. Surprise…" with no numeral) and in the Blues view (A, then with A7 picked): no popup uses one of the listed theory terms, or a measure Beginner is not shown (TD, VL), and each still gives a one-line answer.',
     async run(t) { const bad = new Set(), words = t.cfg.beginner_jargon.words; let seen = 0;
       const sweep = async (pg, where) => { const n = await pg.$$eval('button.info', e => e.filter(x => x.getClientRects().length).length);
         for (let i = 0; i < n; i++) { const b = pg.locator('button.info:visible').nth(i); if (!(await b.count())) break;
@@ -461,6 +461,12 @@ export const SCENARIOS = [
       const k = await t.open('/'); await k.click('button[data-level=beginner]'); await k.waitForTimeout(150); await sweep(k, 'Key');
       await type(k, 'G'); await k.waitForTimeout(150); await sweep(k, 'Key, G');
       await type(k, 'Ab'); await k.waitForTimeout(150); await sweep(k, 'Key, A♭');
+      // a chord picked on the map: "What leads here" answers in the panel's plain words, with no numeral (RSB2)
+      await type(k, ''); await k.locator('.mapwrap svg g.tri', { hasText: /^Am/ }).first().click(); await k.waitForTimeout(200); await sweep(k, 'Key, Am picked');
+      { const i = k.locator('section.csec', { hasText: 'What leads here' }).locator('button.info').first();
+        if (await i.count()) { await i.click({ force: true }); await k.waitForTimeout(60); const txt = ((await k.innerText('.info-pop')) ?? '').replace(/\s+/g, ' ');
+          if (!/leads into Am is G7\. Surprise/.test(txt) || /\(V7\)|deceptive|pulls toward/i.test(txt)) bad.add(`"What leads here" with Am picked: "${txt.slice(0, 140)}"`);
+          await k.keyboard.press('Escape'); } else bad.add('no ⓘ beside "What leads here" with Am picked'); }
       const b = await t.open('/?view=blues'); await b.click('button.root[data-r="9"]').catch(() => {}); await b.click('button[data-level=beginner]'); await b.waitForTimeout(150); await sweep(b, 'Blues');
       await b.locator('button.bar').first().click(); await b.waitForTimeout(150); await sweep(b, 'Blues, A7');
       // a blues in E♭ is spelled in flats everywhere: the map's chords and every popup (RSB1, RSA3)

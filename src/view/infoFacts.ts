@@ -2,7 +2,9 @@
 // Pure: no DOM, so each fact can be tested in every key (info.ts draws the popup).
 import type { Row } from '../core/cd';
 import { mapRoot, tonicName } from './homeMap';
-import { blues, cycle, dominantOf, keysOf, markOver, pcOf, spellUp, triadName, type Triad } from './theory';
+import { beginnerChordName, chordOf, readIn } from './chordRead';
+import { plainTerm } from './plainWords';
+import { blues, cycle, dominantOf, keysOf, markOver, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
 import { interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
 
 export interface InfoContext {
@@ -35,11 +37,34 @@ export function neighborKeys(t: Triad): [string, string] {
   return t.kind ? [at('vi'), at('ii')] : [at('I'), at('IV')];
 }
 
-/** one step along the row of fifths: the next key, and the one note that changes */
-const slideLine = (c: InfoContext) => {
-  const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
-  return `Slide the outline one step right and you are in ${spellUp(tonic, 4, 7)} major${k ? ` (relative of ${tonicName(r + 7, 'm')} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${spellUp(tonic, 3, 6)}. Neighboring keys on the circle of fifths are neighbors on the map.`;
+/** a key by the name the sentence spells it with, and, where the app's key list has it under the other name, that
+ *  name once (finding RSB8): from F♯ major the key a 5th up is C♯ major, which the list calls D♭ major */
+export const keyAs = (name: string, k: '' | 'm') => {
+  const w = k ? 'minor' : 'major', listed = tonicName(pcOf(name), k);
+  return listed === name ? `${name} ${w}` : `${name} ${w} (listed here as ${listed} ${w})`;
 };
+/** one step along the row of fifths: the next key, and the one note that changes. Spelled from the home key's own
+ *  name, so the two keys are a 5th apart as written (D♯ minor → A♯ minor, B becomes B♯), and a minor key lands on a
+ *  minor key (RSB8, RSB11). The note that rises is the major key's 4th, the minor key's 6th */
+const slideLine = (c: InfoContext) => {
+  const [r, k] = c.home, h = tonicName(r, k), was = k ? spellUp(h, 5, 8) : spellUp(h, 3, 5);
+  return `Slide the outline one step right and you are in ${keyAs(spellUp(h, 4, 7), k)}: only one note changes, ${was} becomes ${spellUp(was, 0, 1)}. Neighboring keys on the circle of fifths are neighbors on the map.`;
+};
+/** the loop of P and L from a chord: six chords, each named from the one before by its interval (P keeps the root; L
+ *  goes a major 3rd up from a major chord, a major 3rd down from a minor one), with a root respelled where it would
+ *  take a double accidental or E♯ B♯ F♭ C♭ (a loop of major 3rds must change spelling once: C, A♭, E). It starts on
+ *  the chord's name as the map shows it; at Beginner every chord has the map's one name (finding RSB3) */
+export function loopPL(c: InfoContext, t: Triad): string[] {
+  const key = { tonic: tonicName(...c.home), kind: c.home[1] }, beg = c.level === 'beginner';
+  const as = (n: string) => beg ? beginnerChordName(n, key) : n, out = [as(triadName(t))];
+  let root: string = t.names[0], k = t.kind;
+  for (let i = 0; i < 5; i++) {
+    if (i % 2) root = plainName(k ? spellUp(root, 5, 8) : spellUp(root, 2, 4));
+    k = k ? '' : 'm';
+    out.push(as(root + k));
+  }
+  return out;
+}
 const none = { fact: () => '' };
 export const INFO: Record<string, Entry> = {
   intervals: none, modes: none, boxes: none, voicings: none, closeTriads: none, upperTriads: none,
@@ -75,8 +100,9 @@ export const INFO: Record<string, Entry> = {
       const arc = [spellUp(tonic, 3, 5), tonic, spellUp(tonic, 4, 7), spellUp(tonic, 1, 2), spellUp(tonic, 5, 9), spellUp(tonic, 2, 4), spellUp(tonic, 6, 11)];
       // a minor key has its relative major's seven notes, counted from its own tonic (the 5th of the arc):
       // A minor is F C G D A E B, four fifths below A to two above; its neighbors are the minor keys a 5th away
-      if (k) return `${c.keyName} is the arc ${arc.join(' ')}: four fifths below the tonic to two above. One step clockwise is ${tonicName(r + 7, 'm')} minor, one step back ${tonicName(r + 5, 'm')} minor: each keeps six of these notes.`;
-      return `${c.keyName} is the arc ${arc.join(' ')}: a fifth below the tonic to five above. One step clockwise, ${spellUp(tonic, 4, 7)} major, keeps six of them and sharpens ${arc[0]}.`;
+      const h = tonicName(r, k);
+      if (k) return `${c.keyName} is the arc ${arc.join(' ')}: four fifths below the tonic to two above. One step clockwise is ${keyAs(spellUp(h, 4, 7), 'm')}, one step back ${keyAs(spellUp(h, 3, 5), 'm')}: each keeps six of these notes.`;
+      return `${c.keyName} is the arc ${arc.join(' ')}: a fifth below the tonic to five above. One step clockwise, ${keyAs(spellUp(tonic, 4, 7), '')}, keeps six of them and sharpens ${arc[0]}.`;
     },
   },
   color: {
@@ -90,11 +116,11 @@ export const INFO: Record<string, Entry> = {
     fact: c => {
       const t = c.sel;
       if (!t) return 'Alternate L and R from C and you walk the line of fifths: C, Em, G, Bm, D… Alternate P and L and after six chords you are home again: C, Cm, A♭, A♭m, E, Em (the hexatonic cycle, a favorite of film composers).';
-      const hex = cycle(pcOf(t.names[0]), t.kind, ['P', 'L']);
-      return `Alternate P and L from ${triadName(t)} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This hexatonic cycle is a favorite of film composers.`;
+      const hex = loopPL(c, t);
+      return `Alternate P and L from ${hex[0]} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This hexatonic cycle is a favorite of film composers.`;
     },
     plain: { fact: c => {
-      const t = c.sel, hex = cycle(t ? pcOf(t.names[0]) : 0, t ? t.kind : '', ['P', 'L']);
+      const t = c.sel, hex = t ? loopPL(c, t) : cycle(0, '', ['P', 'L']);
       return `Alternate P and L from ${hex[0]} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. Film composers love this loop of six chords.`;
     } },
   },
@@ -134,8 +160,17 @@ export const INFO: Record<string, Entry> = {
       const t = c.sel;
       if (!t) return '';                    // a typed chord is on show, not one picked on the map: nothing to add
       const key = { tonic: tonicName(...c.home), kind: c.home[1] }, ins = movesIn(key, t);
-      return ins.length ? `In ${c.keyName}, the first move that pulls toward ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term.toLowerCase()}.` : '';
+      // ("leads to", not "pulls toward": in a deceptive cadence G7 pulls toward C and lands on Am, finding RSB2)
+      return ins.length ? `In ${c.keyName}, the first move that leads to ${triadName(t)} is ${ins[0].chord} (${ins[0].numeral}): ${ins[0].term.toLowerCase()}.` : '';
     },
+    // Beginner: the panel's own first row, in its words and with the map's chord names, and no numeral (RSB2)
+    plain: { fact: c => {
+      const t = c.sel;
+      if (!t) return '';
+      const key = { tonic: tonicName(...c.home), kind: c.home[1] }, name = beginnerChordName(triadName(t), key), ch = chordOf(name);
+      const m = ch && readIn(ch, { key, keyName: c.keyName, homeName: c.homeName, triad: t, row: c.selRow }, 'beginner').leads[0];
+      return m ? `In ${c.keyName}, the first chord that leads into ${name} is ${m.other.name}. ${plainTerm(m.term, m.landsHome ?? m.home)}.` : '';
+    } },
   },
   sub: {
     fact: c => {

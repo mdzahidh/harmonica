@@ -60,7 +60,7 @@ describe('ⓘ facts: the circle of fifths in a minor key', () => {
       const arc = f.match(/is the arc ((?:\S+ ){6}\S+):/)![1].split(' ');
       expect(pcOf(arc[4]), f).toBe(r);
       expect(f).toContain('four fifths below the tonic to two above');
-      const next = f.match(/One step clockwise is (\S+) minor, one step back (\S+) minor/)!;
+      const next = f.match(/One step clockwise is (\S+) minor(?: \(listed here as \S+ minor\))?, one step back (\S+) minor/)!;
       expect(pcOf(next[1]), f).toBe((r + 7) % 12);
       expect(pcOf(next[2]), f).toBe((r + 5) % 12);
     }
@@ -130,5 +130,90 @@ describe('ⓘ facts and tips: the small errors are gone', () => {
     expect(src).toContain('usually heard as D Mixolydian');
     expect(src).toContain('✓ fits the chord, ~ is the blue note, X rubs');
     expect(src).toContain('Voice-leading distance (VL): how many half steps the notes move in all');
+  });
+});
+
+// RR5.6 (RSB2, RSB3, RSB8): the popups name chords and keys as the screen does
+import { beginnerChordName } from '../src/view/chordRead';
+import { keyAs, loopPL } from '../src/view/infoFacts';
+describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', () => {
+  const JARGON: string[] = JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words;
+  const KEYS: [number, '' | 'm'][] = [];
+  for (let r = 0; r < 12; r++) KEYS.push([r, ''], [r, 'm']);
+  const at = (home: [number, '' | 'm'], t: Triad, level: InfoContext['level']) => ({ ...ctx(home, t), level });
+  const keyOf = (home: [number, '' | 'm']) => ({ tonic: tonicName(...home), kind: home[1] });
+
+  it('RSB2: at Beginner "What leads here" has no listed term, no numeral, and the map’s chord names (24 keys × 24 chords)', () => {
+    let n = 0;
+    for (const home of KEYS) for (const t of TRIADS) {
+      const f = INFO.into.plain!.fact!(at(home, t, 'beginner'));
+      if (!f) continue;
+      n++;
+      expect(JARGON.filter(w => new RegExp(`\\b${w}`, 'i').test(f)), f).toEqual([]);
+      expect(f, f).not.toMatch(/\/|\b[♭♯]?(?:[IV]+|[iv]+)7?\)|pulls toward|𝄫|𝄪|♭♭|♯♯/);
+      const m = f.match(/leads into (\S+) is (\S+)\. /)!;
+      expect(m, f).not.toBeNull();
+      expect(m[1]).toBe(beginnerChordName(triadName(t), keyOf(home)));
+      expect(m[2]).toBe(beginnerChordName(m[2], keyOf(home)));
+    }
+    expect(n).toBeGreaterThan(500);
+    // C major: G7 leads into Am as a surprise, in the panel's words
+    expect(INFO.into.plain!.fact!(at([0, ''], triadAt('dn', -1, 0), 'beginner'))).toBe('In C major, the first chord that leads into Am is G7. Surprise: sounds like home, but isn’t.');
+  }, 60000);
+  it('RSB2: at every level a move "leads to" its chord; none "pulls toward" it (G7 pulls toward C, and lands on Am)', () => {
+    for (const home of KEYS) for (const t of TRIADS) expect(INFO.into.fact(ctx(home, t))).not.toMatch(/pulls toward/);
+    expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toBe('In C major, the first move that leads to Am is G7 (V7): deceptive cadence.');
+  });
+
+  it('RSB3: the loop of P and L starts and ends on the picked chord’s name, and is a true loop', () => {
+    for (const home of KEYS) for (const t of TRIADS) for (const level of ['beginner', 'intermediate'] as const) {
+      const c = at(home, t, level), hex = loopPL(c, t), f = (level === 'beginner' ? INFO.moves.plain!.fact! : INFO.moves.fact)(c);
+      const first = level === 'beginner' ? beginnerChordName(triadName(t), keyOf(home)) : triadName(t);
+      expect(hex[0], f).toBe(first);
+      expect(f).toContain(`from ${first} and`);
+      expect(f).toContain(`: ${hex.join(' → ')} → ${first}.`);
+      // P keeps the root and swaps the mood; L: a major 3rd up from a major chord, down from a minor one
+      const pc = (n: string) => pcOf(n.replace(/m$/, '')), minor = (n: string) => n.endsWith('m');
+      expect(hex.length).toBe(6);
+      for (let i = 0; i < 6; i++) {
+        const a = hex[i], b = hex[(i + 1) % 6];
+        expect(minor(b), f).toBe(!minor(a));
+        expect((pc(b) - pc(a) + 12) % 12, f).toBe(i % 2 === 0 ? 0 : minor(a) ? 8 : 4);
+        // (the chord after the first keeps its root: P; from there on no odd root. At Beginner each is the map's
+        // one name, which is the key's own spelling for a note of the key: E♯ in F♯ major)
+        if (i > 1 && level !== 'beginner') expect(a, f).not.toMatch(/𝄫|𝄪|♭♭|♯♯|^(E♯|B♯|F♭|C♭)m?$/);
+        if (level === 'beginner') expect(a, f).toBe(beginnerChordName(a, keyOf(home)));
+      }
+    }
+    expect(INFO.moves.plain!.fact!(at([1, ''], triadAt('up', -5, 0), 'beginner'))).toMatch(/^Alternate P and L from D♭ /);
+    expect(INFO.moves.fact(ctx([0, ''], triadAt('up', 0, 0)))).toContain('C → Cm → A♭ → A♭m → E → Em → C.');
+  });
+
+  it('RSB8: a neighboring key is a 5th away as spelled, and a key listed under another name says so once', () => {
+    const L = 'CDEFGAB';
+    const fifthUp = (a: string, b: string) => (L.indexOf(b[0]) - L.indexOf(a[0]) + 7) % 7 === 4 && (pcOf(b) - pcOf(a) + 12) % 12 === 7;
+    for (const home of KEYS) {
+      const h = tonicName(...home), w = home[1] ? 'minor' : 'major';
+      for (const f of [INFO.scale.fact(ctx(home)), INFO.scale.plain!.fact!(ctx(home))]) {
+        const m = f.match(new RegExp(`you are in (\\S+) ${w}(?: \\(listed here as (\\S+) ${w}\\))?: only one note changes, (\\S+) becomes (\\S+)\\.`))!;
+        expect(m, f).not.toBeNull();
+        expect(fifthUp(h, m[1]), f).toBe(true);
+        expect(m[2], f).toBe(tonicName(pcOf(m[1]), home[1]) === m[1] ? undefined : tonicName(pcOf(m[1]), home[1]));
+        // the one note that changes: the old key's 4th (a minor key's 6th) rises a half step, on the same letter,
+        // and becomes the new key's leading tone (a minor key's 2nd)
+        expect((pcOf(m[3]) - pcOf(h) + 12) % 12, f).toBe(home[1] ? 8 : 5);
+        expect(m[4][0], f).toBe(m[3][0]);
+        expect((pcOf(m[4]) - pcOf(m[3]) + 12) % 12, f).toBe(1);
+        expect(f).not.toMatch(/relative of/);
+      }
+      const c = INFO.circle.fact(ctx(home));
+      const up = c.match(new RegExp(`One step clockwise,? (?:is )?(\\S+) ${w}`))!;
+      expect(fifthUp(h, up[1]), c).toBe(true);
+      if (home[1]) expect(fifthUp(c.match(/one step back (\S+) minor/)![1], h), c).toBe(true);
+    }
+    expect(INFO.scale.plain!.fact!(ctx([3, 'm']))).toMatch(/^Slide the outline one step right and you are in A♯ minor \(listed here as B♭ minor\): only one note changes, B becomes B♯\./);
+    expect(INFO.scale.plain!.fact!(ctx([6, '']))).toMatch(/you are in C♯ major \(listed here as D♭ major\): only one note changes, B becomes B♯\./);
+    expect(INFO.circle.fact(ctx([10, 'm']))).toMatch(/One step clockwise is F minor, one step back E♭ minor \(listed here as D♯ minor\)/);
+    expect(keyAs('G', '')).toBe('G major');
   });
 });

@@ -681,7 +681,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr5-b.md (RSB1).
 
 ### RR5.6 · RSB2, RSB3, RSB8 · The popups name chords and keys as the screen does
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.6
 - **Outcome:** "What leads here" at Beginner uses the panel's plain words and the chord names on the map, with no
   slash numeral; at every level a deceptive cadence "leads to" its chord, it does not "pull toward" it. The loop of
   P and L starts and ends on the picked chord's own name. A neighboring key is named in the same spelling family as
