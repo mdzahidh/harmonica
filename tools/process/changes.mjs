@@ -35,7 +35,8 @@ export function classify(files) {
 /** the UI scenarios a change needs, and in which browsers: none for a change of pure code or text alone (its unit
  *  tests and the in-process sweep hold it); the smoke set for wiring; WebKit too for drawing */
 export function uiPlan(files, cfg) {
-  const k = classify(files), smoke = cfg.ui_smoke ?? [];
+  // (cfg: audit.json, whose ui_smoke is { comment, scenarios })
+  const k = classify(files), smoke = cfg.ui_smoke?.scenarios ?? [];
   const scenarios = new Set();
   if (k.wiring.length || k.drawing.length) smoke.forEach(s => scenarios.add(s));
   if (k.kb.length) scenarios.add('kb-articles');

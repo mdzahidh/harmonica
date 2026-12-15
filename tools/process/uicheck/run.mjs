@@ -26,7 +26,7 @@ if (has('--list')) { for (const s of SCENARIOS) console.log(`${s.name.padEnd(22)
 let only = val('--only')?.split(','), full = has('--full'), plan = null;
 if (has('--changed')) {
   const { changedFiles, uiPlan } = await import('../changes.mjs'), ref = val('--changed');
-  plan = uiPlan(changedFiles(ref && !ref.startsWith('--') ? ref : 'HEAD'), { ui_smoke: readJson(FILES.config).ui_smoke?.scenarios });
+  plan = uiPlan(changedFiles(ref && !ref.startsWith('--') ? ref : 'HEAD'), readJson(FILES.config));
   if (!plan.scenarios.length) { console.log('nothing to walk in a browser for this change (its unit tests hold it)'); process.exit(0); }
   only = [...new Set([...(only ?? []), ...plan.scenarios])];
 }
