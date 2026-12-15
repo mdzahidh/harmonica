@@ -256,3 +256,62 @@ describe('the neck: triads, the box at the nut, grips (RR6.11)', () => {
     expect(triadsIn(c, cs11(c, { tonic: 'C', kind: '' })).map(t => t.name)).toEqual(['C°', 'E♭°', 'G♭°', 'B𝄫°']);
   });
 });
+
+// RR6.20 (review RR7.1, second round, pass F): the neck, as a guitarist checks it
+const ROOT_NAMES = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+/** the diatonic triads and 7th chords of a key (and V, V7 in minor), by name */
+const diatonic = (k: number, minor: boolean) => {
+  const deg: [number, string][] = minor
+    ? [[0, 'm7'], [2, 'm7b5'], [3, 'maj7'], [5, 'm7'], [7, 'm7'], [8, 'maj7'], [10, '7'], [7, '7'], [0, 'm'], [3, ''], [5, 'm'], [7, ''], [8, ''], [10, '']]
+    : [[0, 'maj7'], [2, 'm7'], [4, 'm7'], [5, 'maj7'], [7, '7'], [9, 'm7'], [11, 'm7b5'], [0, ''], [2, 'm'], [4, 'm'], [5, ''], [7, ''], [9, 'm']];
+  return deg.map(([d, q]) => ROOT_NAMES[(k + d) % 12] + q);
+};
+/** the open E, A and D forms (major, minor, 7, m7, maj7, 6, m6, sus): a grip that is one of them moved up the neck,
+ *  whole or with strings muted (5x565x is E7 020100 at fret 5 without its 5th and 1st strings), is that form */
+const OPEN_FORMS: [string, string[]][] = [
+  ['E', ['022100', '022000', '020100', '020000', '021100', '022120', '022020', '022200', '020200']],
+  ['A', ['x02220', 'x02210', 'x02020', 'x02010', 'x02120', 'x02222', 'x02212', 'x02230', 'x02200']],
+  ['D', ['xx0232', 'xx0231', 'xx0212', 'xx0211', 'xx0222', 'xx0202', 'xx0201', 'xx0233', 'xx0230']],
+];
+const formOf = (fr: (number | null)[]) => {
+  for (const [form, ts] of OPEN_FORMS) for (const t of ts.map(chart)) {
+    const s0 = t.findIndex(f => f !== null), r = fr[s0];
+    if (r === null || r < 1 || fr.findIndex(f => f !== null) !== s0) continue;
+    if (fr.every((f, s) => f === null || (t[s] !== null && f === t[s]! + r))) return form;
+  }
+  return null;
+};
+import { shapeOf as shapeOfV } from '../src/view/voicings';
+import { pcOf } from '../src/view/theory';
+describe('RR2F1: a grip is named by its form, never by the box it sits in', () => {
+  const named = (name: string, k: number, minor: boolean) => {
+    const r = readChord(name); if (!r.ok) throw new Error(name);
+    const c = r.chord, p = partsOf(c), root = pcOf(c.root), mc = c.formula.includes('♭3') && !c.formula.includes('3');
+    return boxes(k, minor).flatMap(b => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true)
+      .map(v => [fs_(v), shapeOfV(v, root, mc, chordShapeIn(b, root, mc))!] as const));
+  };
+  it('the review’s cases: 242222 F♯m7 E, x24342 Bmaj7 A, 5x565x A7 E, 5x555x Am7 E, 7877xx Bm7♭5 E, x2323x A, xx2434 E7 D', () => {
+    const cases: [string, number, boolean, string, string][] = [
+      ['F♯m7', 9, false, '242222', 'E'], ['Bmaj7', 11, false, 'x24342', 'A'], ['A7', 2, true, '5x565x', 'E'], ['Am7', 0, false, '5x555x', 'E'],
+      ['Dm7', 0, false, '10-x-10-10-10-x', 'E'], ['Bm7b5', 0, false, 'x2323x', 'A'], ['Bm7b5', 0, false, '7877xx', 'E'], ['Bm7b5', 0, false, '7x776x', 'E'],
+      ['E7', 4, false, 'xx2434', 'D'], ['G9', 0, false, 'x-10-9-10-10-x', 'C'],
+    ];
+    for (const [name, k, m, grip, want] of cases) {
+      const got = named(name, k, m).filter(([g]) => g === grip);
+      expect(got.length, `${name} ${grip} offered`).toBeGreaterThan(0);
+      for (const [, n] of got) expect(n, `${name} ${grip}`).toBe(want);
+    }
+  });
+  it('in all 24 keys, every box: a diatonic chord’s grip has one name, and an E, A or D form moved up the neck is never called G or C', () => {
+    const names = new Map<string, Set<string>>(), wrong: string[] = [];
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const name of diatonic(k, m)) for (const [g, n] of named(name, k, m)) {
+      const id = `${name} ${g}`;
+      if (!names.has(id)) names.set(id, new Set());
+      names.get(id)!.add(n);
+      const f = formOf(chart(g));
+      if (f && f !== n) wrong.push(`${id}: ${n}, the ${f} form`);
+    }
+    expect(wrong).toEqual([]);
+    expect([...names].filter(([, s]) => s.size > 1).map(([id, s]) => `${id}: ${[...s].join('/')}`)).toEqual([]);
+  });
+});

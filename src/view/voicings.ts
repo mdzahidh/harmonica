@@ -127,34 +127,64 @@ export function chordShapeIn(b: Box, root: number, minor: boolean): string {
 const ROOTS: Record<string, Record<number, number>> = {
   E: { 0: 0, 2: 2, 5: 0 }, D: { 2: 0, 4: 3 }, C: { 1: 0, 4: -2 }, A: { 1: 0, 3: 2 }, G: { 0: 0, 3: -3, 5: 0 },
 };
+/** the two forms that share a lowest root string, as their open major chords lie, fret by fret from that root (the
+ *  strings below it unused): on the 6th, E 022100 and G 320003; on the 5th, A x02220 and C x32010; on the 4th, D
+ *  xx0232 and the E shape's top, xx3211 (F) */
+const OPEN_FORM: Record<number, [number[], number[]]> = {
+  0: [[0, 2, 2, 1, 0, 0], [0, -1, -3, -3, -3, 0]],
+  1: [[0, 0, 2, 2, 2, 0], [0, 0, -1, -3, -2, -3]],
+  2: [[0, 0, 0, 2, 3, 2], [0, 0, 0, -1, -2, -2]],
+};
 /** the CAGED shape a voicing is, read from where its roots lie: every root on a string where that shape has one, at
  *  its fret (xx3211, F, is the top of the E shape: roots on the 4th and 1st strings; xx0232 the D shape: 4th and
  *  2nd). A partial grip takes the name of the full shape it is part of. Where its roots fit two shapes (a root on
- *  the 4th string alone: E or D), or none (no root, or the bass of a slash chord alone), the one whose window, among
- *  the chord's own five, holds most of its notes. Null when no root is played */
+ *  the 4th string alone: E or D), the way the hand reaches from the root decides; where it reaches both ways, or
+ *  the roots fit no shape (no root, or the bass of a slash chord alone), the one whose window, among the chord's
+ *  own five, holds most of its notes, then the box's own (`prefer`). The name never depends on the box where the
+ *  form alone decides it: 242222 (F♯m7) is the E form in every box. Null when no root is played */
 export function shapeOf(v: Voicing, root: number, minor = false, prefer?: string): string | null {
   const rs = v.frets.flatMap((f, s) => (f !== null && mod(TUNING[s] + f, 12) === mod(root, 12) ? [[s, f]] : []));
   if (!rs.length) return null;
   const fits = Object.keys(ROOTS).filter(n => rs.every(([s]) => s in ROOTS[n]) &&
     new Set(rs.map(([s, f]) => mod(f - ROOTS[n][s], 12))).size === 1);
   if (fits.length === 1) return fits[0];
-  // (two: the box's own shape where it is one of them, so a hybrid grip is named for the position it is played in:
-  // C6 87798x in the E box is its E shape, not a G shape: R7F11)
-  if (prefer && fits.includes(prefer)) return prefer;
-  // two shapes share the roots played: the hand decides, which way it reaches from the lowest root (RNA1). From a
-  // root on the 6th string, up the neck is E (022100), down G (320003); on the 5th, up A (x02220, x24242), down C
-  // (x32010); on the 4th, up D (xx0232, xx2433), down E's top (xx3211); on the 3rd, up G, down A; on the 2nd, up C,
-  // down D; on the 1st, up E, down G
+  // two shapes share the roots played (RNA1, RR2F1). From a root on the 6th string they are E (022100, 242222 for
+  // F♯m7) and G (320003); on the 5th, A (x02220, x24342 for Bmaj7) and C (x32010, x-10-9-10-10-x for G9); on the
+  // 4th, D (xx0232, xx2434 for E7) and E's top (xx3211). First, the form whose open chord its other strings lie
+  // nearest, fret for fret from the root (7x776x, Bø7, is the E form with its 5th lowered, not a G form); then the
+  // way the hand reaches from the root: a grip at or above it is the upper form (E, A, D), one below it the lower
+  // (G, C, E's top); on the 3rd string, up G, down A; on the 2nd, up C, down D; on the 1st, up E, down G
+  let lean: string | null = null;
   if (fits.length === 2) {
-    const [s0, f0] = rs[0], rest = v.frets.filter((f, s): f is number => f !== null && f > 0 && s !== s0);
-    const up = rest.filter(f => f > f0).length, down = rest.filter(f => f < f0).length;
-    const WAY: Record<number, [string, string]> = { 0: ['E', 'G'], 1: ['A', 'C'], 2: ['D', 'E'], 3: ['G', 'A'], 4: ['C', 'D'], 5: ['E', 'G'] };
+    const [s0, f0] = rs[0], WAY: Record<number, [string, string]> = { 0: ['E', 'G'], 1: ['A', 'C'], 2: ['D', 'E'], 3: ['G', 'A'], 4: ['C', 'D'], 5: ['E', 'G'] };
     const [u, d] = WAY[s0];
-    if (up !== down && fits.includes(u) && fits.includes(d)) return up > down ? u : d;
+    if (fits.includes(u) && fits.includes(d)) {
+      const off = OPEN_FORM[s0];
+      if (off) {
+        const cost = (t: number[]) => v.frets.reduce<number>((c, f, s) => (f === null || s <= s0 ? c : c + Math.abs(f - f0 - t[s])), 0);
+        const cu = cost(off[0]), cd = cost(off[1]);
+        if (Math.abs(cu - cd) >= 2) return cu < cd ? u : d;
+      }
+      const rest = v.frets.filter((f, s): f is number => f !== null && f > 0 && s !== s0);
+      const up = rest.filter(f => f > f0).length, down = rest.filter(f => f < f0).length;
+      if (up && !down) return u;
+      if (down && !up) return d;
+      // (all at the root's fret: from the 6th, 5th or 4th string the barre of the upper form, 2x222x the E form's
+      // m7; on the top strings both forms hold it, xxx555 in A's C6 x35555 and G's 8-7-5-5-5-5, so the box decides)
+      if (rest.length && !up && !down && s0 <= 2) return u;
+      if (up !== down) lean = up > down ? u : d;
+    }
   }
+  // a hybrid, reaching both ways (C6 87798x: E 3rd-string and 2nd-string notes, G 5th- and 4th-string ones): the
+  // form whose window among the chord's own five holds most of it (C6's E window, frets 7–10: R7F11), then the box's
+  // own name, then the way most of its notes lie
   const own = boxes(root, minor), within = (f: number, b: Box) => (f === 0 ? b.lo === 0 : [0, 12, -12].some(d => f + d >= b.lo && f + d <= b.hi));
   const score = (n: string) => { const b = own.find(x => x.shape === n); return b ? v.frets.filter(f => f !== null && within(f, b)).length : -1; };
-  return (fits.length ? fits : Object.keys(ROOTS)).reduce((p, q) => (score(q) > score(p) ? q : p));
+  const pool = fits.length ? fits : Object.keys(ROOTS), top = Math.max(...pool.map(score)), best = pool.filter(n => score(n) === top);
+  if (best.length === 1) return best[0];
+  if (prefer && best.includes(prefer)) return prefer;
+  if (lean && best.includes(lean)) return lean;
+  return best[0];
 }
 /** in the box at the nut a pitch is played once: a note that the next string up has within the box is left to it
  *  (the B on the G string's 4th fret is the open B string), so the open boxes hold two pentatonic notes a string, as
