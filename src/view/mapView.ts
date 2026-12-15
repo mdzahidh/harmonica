@@ -793,9 +793,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // the key's region: its six chords (they hold all seven notes; the diminished chord's chain runs a row lower, and
   // fitting it too shrank the names below readable: F16, LAYOUT-1), each note whole, and the diminished chord's
   // name beside its band (shown with Scale boundary: a toggle must not put it off-screen)
-  const [dx, dy] = dimAt(cp);
+  // (the label's room counted as its longer, major-key form, "B° (vii°)" beside "B° (ii°)": a key and its relative
+  // minor keep one box, so ⤢ shows them alike: F27)
+  const [dx, dy] = dimAt(cp), keepW = Math.max(dimW, dimLines.length ? [...String(dimLines[0][0]).replace('(ii°)', '(vii°)')].length * FS * 0.6 : 0);
   const kp = [...m.keyPlaces.flatMap(p => tri(...p)).map(P),
-    [dx + dimW, dy] as [number, number]], pad = NR * 1.05;   // (each of the scale’s notes whole: F16; no more, so the names stay readable, LAYOUT-1)
+    [dx + keepW, dy] as [number, number]], pad = NR * 1.05;   // (each of the scale’s notes whole: F16; no more, so the names stay readable, LAYOUT-1)
   const kx = kp.map(p => p[0]), ky = kp.map(p => p[1]), x0 = Math.min(...kx) - pad, y0 = Math.min(...ky) - pad;
   const keyBox: [number, number, number, number] = kp.length ? [x0, y0, Math.max(...kx) + pad - x0, Math.max(...ky) + pad - y0] : box;
   return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };

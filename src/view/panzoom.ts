@@ -3,7 +3,7 @@
 // A drag longer than a few pixels swallows the click that follows, so panning never moves home.
 export interface PanZoom {
   /** show `focus` (else the box) whole; zooming out still reaches the whole box */
-  fit(box: [number, number, number, number], focus?: [number, number, number, number]): void;
+  fit(box: [number, number, number, number], focus?: [number, number, number, number], limit?: Limit): void;
   /** the map's space changed (a panel opened, the neck folded): fit again, unless the user has zoomed or panned
    *  since the last fit, whose view is then kept (U1) */
   refit(): void;
@@ -17,8 +17,10 @@ export interface PanZoom {
   moved(): boolean;
   /** whether a camera move of the app's own is under way (hold) */
   busy(): boolean;
-  /** ⤢: glide to show `focus` (else the box) whole, clear of what lies over the map; it becomes the last fit */
-  reset(box: [number, number, number, number], focus?: [number, number, number, number]): void;
+  /** ⤢: glide to show `focus` (else the box) whole, clear of what lies over the map; it becomes the last fit.
+   *  `limit` (fit and reset): the most map units a pixel may hold, so names stay readable, asked at each fit; past it the fit keeps the
+   *  center and lets the edges go */
+  reset(box: [number, number, number, number], focus?: [number, number, number, number], limit?: Limit): void;
   /** move the view by (dx, dy) map units, at the same zoom: the last fit moves with it */
   shift(dx: number, dy: number): void;
   tween(box: [number, number, number, number], t: number, focus?: [number, number, number, number]): void;
@@ -26,9 +28,13 @@ export interface PanZoom {
 
 /** inset(): the screen pixels at the map's left and bottom that something lies over (the legend, the dock): a fit
  *  keeps the map clear of them */
+/** a fit's limit: the most map units a pixel may hold (so names stay readable), and what must stay in view when it
+ *  bites */
+export type Limit = { most: () => number; keep?: () => [number, number, number, number] };   // (keep wins over most)
+
 export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1], last: [number, number, number, number] = [0, 0, 1, 1];
-  let wholeW = 1, touched = false;     // touched: the user zoomed or panned since the last fit
+  let wholeW = 1, touched = false, cap: Limit | null = null;     // touched: the user zoomed or panned since the last fit
   let held = false, from: number[] | null = null;   // a camera move of the app's own: refits wait; where it set out
   // --upx: map units per screen pixel, so CSS can draw lines a fixed number of screen pixels wide
   // and each hairline (line.hair) 1.3 screen px wide, set as its attribute: WebKit does not repaint a line whose
@@ -87,7 +93,7 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     set();
   };
   // a wider or narrower box: fitted again while the user has not moved the map, else the same view
-  new ResizeObserver(() => { if (!touched && !raf) { vb = fitted(last); home = [...vb]; set(); } else scale(); }).observe(svg);
+  new ResizeObserver(() => { if (!touched && !raf) { vb = fitted(last, cap); home = [...vb]; set(); } else scale(); }).observe(svg);
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   // a scroll over the map moves the map, never the page: a plain scroll (two fingers on a trackpad, the wheel, or
   // shift + wheel across) pans it, ⌘ + scroll (Ctrl + scroll off the Mac) or a pinch zooms about the pointer
@@ -139,18 +145,27 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
   svg.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
 
   // the box whole and centered in the part of the map not under the insets, the view widened to match
-  const fitted = (box: [number, number, number, number]) => {
-    const r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
-    if ((!L && !B) || !r.width || !r.height) return [...box];
-    const w = r.width - L, h = r.height - B, s = Math.max(box[2] / w, box[3] / h);
-    return [box[0] - L * s - (w * s - box[2]) / 2, box[1] - (h * s - box[3]) / 2, r.width * s, r.height * s];
+  // (at most `most` map units a pixel: then the box's middle stays in the middle and its edges go)
+  const fitted = (box: [number, number, number, number], limit: Limit | null = null) => {
+    const most = limit?.most() ?? Infinity, r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
+    if ((!L && !B && most === Infinity) || !r.width || !r.height) return [...box];
+    const w = r.width - L, h = r.height - B, need = Math.max(box[2] / w, box[3] / h), k = limit?.keep?.();
+    // never so far in that `keep` does not fit: it holds what the view is for (the key's own chords)
+    const s = Math.min(need, Math.max(most, k ? Math.max(k[2] / w, k[3] / h) : 0));
+    const v = [box[0] - L * s - (w * s - box[2]) / 2, box[1] - (h * s - box[3]) / 2, r.width * s, r.height * s];
+    // cut by the limit: slide (no more than needed) so that `keep` is in the free space
+    if (k && s < need) for (const [a, lo, len] of [[0, L * s, w * s], [1, 0, h * s]] as const) {
+      const f0 = v[a] + lo, over = k[a] + k[a + 2] - (f0 + len), under = f0 - k[a];
+      if (k[a + 2] <= len) v[a] += over > 0 ? over : under > 0 ? -under : 0;
+    }
+    return v;
   };
   return {
-    refit() { if (touched || raf || held) return; vb = fitted(last); home = [...vb]; set(); },
+    refit() { if (touched || raf || held) return; vb = fitted(last, cap); home = [...vb]; set(); },
     hold(on) { held = on; from = null; },
     moved: () => touched,
     busy: () => held,
-    reset(box, focus) { last = focus ?? box; wholeW = fitted(box)[2]; this.zoom(0); },
+    reset(box, focus, limit) { last = focus ?? box; cap = limit ?? null; wholeW = fitted(box)[2]; this.zoom(0); },
     shift(dx, dy) {
       stop(); vb = [vb[0] + dx, vb[1] + dy, vb[2], vb[3]]; home = [home[0] + dx, home[1] + dy, home[2], home[3]];
       last = [last[0] + dx, last[1] + dy, last[2], last[3]]; set();
@@ -158,14 +173,14 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     tween(box, t, focus) {
       stop(); from ??= [...vb];
       const to = fitted(focus ?? box);
-      if (t >= 1) { last = focus ?? box; touched = false; wholeW = fitted(box)[2]; vb = to; home = [...vb]; set(); from = null; return; }
+      if (t >= 1) { last = focus ?? box; cap = null; touched = false; wholeW = fitted(box)[2]; vb = to; home = [...vb]; set(); from = null; return; }
       vb = from.map((v, k) => k < 2 ? v + (to[k] - v) * t : v * Math.pow(to[k] / v, t)); set();
     },
-    fit(box, focus) { last = focus ?? box; touched = false; stop(); wholeW = fitted(box)[2]; vb = fitted(last); home = [...vb]; set(); },
+    fit(box, focus, limit) { last = focus ?? box; cap = limit ?? null; touched = false; stop(); wholeW = fitted(box)[2]; vb = fitted(last, cap); home = [...vb]; set(); },
     zoom(f, focus) {
       touched = f !== 0;
       if (f === 0) {                                  // fit again, clear of what lies over the map now, eased
-        const from = [...vb], to = fitted(last); home = [...to];
+        const from = [...vb], to = fitted(last, cap); home = [...to];
         glide(e => { vb = from.map((v, k) => k < 2 ? v + (to[k] - v) * e : v * Math.pow(to[k] / v, e)); set(); });
         return;
       }

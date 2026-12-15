@@ -800,7 +800,7 @@ export const SCENARIOS = [
       await pg.click('header button[data-r="9"][data-k="m"]'); await pg.waitForTimeout(300);
       if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`A minor: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'reset-zoom', finding: 'F26, F27', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the top three rows of chords and their notes are whole on screen, G (I) and Em (vi) meeting in the middle of the map\'s free space; pick E minor, then press ⤢ again: the map does not move. Turn the circle on, zoom in twice with +, press ⤢: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space.',
+  { name: 'reset-zoom', finding: 'F26, F27', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the top three rows of chords and their notes are whole on screen (on a screen too short for that at a readable size, the names are at the readable size, the key\'s seven notes are whole and the outer rows\' edges go, the view sliding off the middle only as far as that needs), G (I) and Em (vi) meeting in the middle of the map\'s free space; pick E minor, then press ⤢ again: the map does not move. Turn the circle on, zoom in twice with +, press ⤢: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
       const w = () => pg.evaluate(() => +(document.querySelector('.mapwrap svg').getAttribute('viewBox') ?? '0 0 0').split(' ')[2]);
       const at = (name) => pg.evaluate(name => { const g = [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(name));
@@ -824,10 +824,20 @@ export const SCENARIOS = [
       const top3 = await pg.evaluate(fr => { const gs = [...document.querySelectorAll('svg.map g[data-n]')], top = Math.max(...gs.map(g => +g.dataset.n.split(',')[1]));
         return gs.filter(g => +g.dataset.n.split(',')[1] >= top - 3).map(g => [g.dataset.n, g.querySelector('circle').getBoundingClientRect()])
           .filter(([, r]) => !(r.top >= fr.t - 0.5 && r.bottom <= fr.b + 0.5 && r.left >= fr.l - 0.5 && r.right <= fr.r + 0.5)).map(([n]) => n); }, fr);
-      if (top3.length) bad.push(`⤢ on the map: notes of the top three rows not whole on screen: ${top3.join(' ')}`);
+      // on a short screen the three rows would need names too small to read: then the names are at the readable size,
+      // the key's own seven notes are whole and the outer rows' edges go (LAYOUT-1 before F27)
+      const want = t.cfg.readable, rd = await pg.evaluate(fr => { const hs = sel => [...document.querySelectorAll(sel)].filter(e => !/^[★\s]*$/.test(e.textContent)).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
+        // (the map repeats notes: each of the seven degrees needs one whole copy, as in opening-fit)
+        const whole = [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => /\([1-7]\)/.test(g.textContent)).map(g => [g.textContent.match(/\(([1-7])\)/)[1], g.querySelector('circle').getBoundingClientRect()])
+          .filter(([, r]) => r.top >= fr.t - 0.5 && r.bottom <= fr.b + 0.5 && r.left >= fr.l - 0.5 && r.right <= fr.r + 0.5).map(([d]) => d);
+        return { chord: Math.min(...hs('.mapwrap svg g.tri text')), note: Math.min(...hs('.mapwrap svg g.note text')), key: 7 - new Set(whole).size }; }, fr);
+      if (!(rd.chord >= want.chord_name_px - 0.2 && rd.note >= want.note_name_px - 0.2)) bad.push(`⤢ on the map: names too small to read (chord ${rd.chord.toFixed(1)}px, note ${rd.note.toFixed(1)}px)`);
+      if (top3.length && !(rd.chord < want.chord_name_px * 1.03 || rd.note < want.note_name_px * 1.03)) bad.push(`⤢ on the map: notes of the top three rows not whole on screen, with room to zoom out: ${top3.join(' ')}`);
+      if (rd.key) bad.push(`⤢ on the map: ${rd.key} of the key's seven notes have no whole copy on screen`);
       const mid = await pg.evaluate(() => { const rs = ['G (I)', 'Em (vi)'].map(n => [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(n))?.getBoundingClientRect());
         if (rs.some(r => !r)) return null; return [(Math.min(...rs.map(r => r.left)) + Math.max(...rs.map(r => r.right))) / 2, (Math.min(...rs.map(r => r.top)) + Math.max(...rs.map(r => r.bottom))) / 2]; });
-      if (!mid || Math.hypot(mid[0] - (fr.l + fr.r) / 2, mid[1] - (fr.t + fr.b) / 2) > 0.02 * (fr.r - fr.l)) bad.push(`⤢ on the map: G (I) and Em (vi) meet at ${mid?.map(Math.round)}, not the middle of the free space (${Math.round((fr.l + fr.r) / 2)}, ${Math.round((fr.t + fr.b) / 2)})`);
+      // (cut by the readable size, the view may slide off the middle just enough to keep the key's chords whole)
+      if (!top3.length && (!mid || Math.hypot(mid[0] - (fr.l + fr.r) / 2, mid[1] - (fr.t + fr.b) / 2) > 0.02 * (fr.r - fr.l))) bad.push(`⤢ on the map: G (I) and Em (vi) meet at ${mid?.map(Math.round)}, not the middle of the free space (${Math.round((fr.l + fr.r) / 2)}, ${Math.round((fr.t + fr.b) / 2)})`);
       const vb = () => pg.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
       const v0 = await vb();
       await pg.click('header button[data-r="4"][data-k="m"]'); await pg.waitForTimeout(300);
@@ -858,7 +868,7 @@ export const SCENARIOS = [
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'opening-fit', finding: 'F16, F17', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck. Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
+  { name: 'opening-fit', finding: 'F16, F17, F29', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck, and pressing ⤢ does not move the view (the app opens on what ⤢ shows). Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
     async run(t) { const bad = [];
       const key = await t.open('/'); await key.waitForTimeout(400);
       const kNotes = await key.evaluate(() => [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => /\([1-7]\)/.test(g.textContent)).length);
@@ -871,6 +881,10 @@ export const SCENARIOS = [
       // (the map repeats notes: each of the seven degrees needs one whole copy)
       const missing = ['1', '2', '3', '4', '5', '6', '7'].filter(d => !cut.includes(d));
       if (missing.length) bad.push(`Key view: no whole copy of degree ${missing.join(', ')}`);
+      const vb = () => key.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
+      const v0 = await vb(); await key.locator('.zoom button[data-z="0"]').first().click(); await key.waitForTimeout(450); const v1 = await vb();
+      const off = Math.max(...v1.map((x, i) => Math.abs(x - v0[i]))) / v0[2];
+      if (off > 0.002) bad.push(`Key view: ⤢ moves the opening view (by ${(off * 100).toFixed(1)}% of its width)`);
       const bl = await t.open('/?view=blues'); await bl.waitForTimeout(400);
       const bcut = await bl.evaluate(() => { const svg = document.querySelector('svg.map').getBoundingClientRect(), dock = document.querySelector('.dock')?.getBoundingClientRect();
         const side = document.querySelector('.mapside .legend')?.getBoundingClientRect(), bottom = dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom;

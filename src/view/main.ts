@@ -28,7 +28,7 @@ import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
-import { panZoom } from './panzoom';
+import { panZoom, type Limit } from './panzoom';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, stripGeometry, stripModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
 import './style.css';
@@ -431,10 +431,20 @@ zoomBar.addEventListener('click', e => {
 });
 /** what ⤢ shows, and what switching between the Key and Blues views opens on (F28): in the Blues, its chords and
  *  leads; on the circle, the whole circle; on the map, its top three rows (F27) */
-function resetView(): [[number, number, number, number], [number, number, number, number]?] {
+function resetView(): [[number, number, number, number], [number, number, number, number]?, Limit?] {
   if (settings.mode !== 'key') return [handle.box, bluesFit ?? undefined];
   if (ringMode && ringGeo && ringT === 2) return [ringBox(ringGeo)];
-  return [handle.box, mapHomeView()];
+  return [handle.box, mapHomeView(), { most: readableMost, keep: () => handle.keyBox }];
+}
+/** the most map units a screen pixel may hold with every chord name and note name on the map still readable
+ *  (LAYOUT-1: 11px and 9px, as `audit.json`'s `readable` checks): on a short screen the top three rows would need
+ *  smaller names, so ⤢ and the opening keep their middle and let the outer rows' edges go (2026-12-15) */
+const READ_PX = { chord: 11, note: 9 };
+function readableMost(): number {
+  // (each name's height in map units, from its own box: the flat map's names carry no transform)
+  const units = (sel: string) => Math.min(...[...svg.querySelectorAll<SVGTextElement>(sel)].filter(e => !/^[★\s]*$/.test(e.textContent ?? ''))
+    .map(e => e.getBBox().height).filter(h => h > 0));
+  return Math.min(units('g.tri text') / READ_PX.chord, units('g.note text') / READ_PX.note);
 }
 /** ⤢ on the map (F27): the top three rows of chords and their notes, whole, centered on the middle of the home chord's
  *  major-third edge, which it shares with its relative (C (I) and Am (vi): C–E), so a key and its relative minor
@@ -461,11 +471,10 @@ function draw() {
   dockChrome();
   const m = drawKeyMap();
   svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`);   // (the key's own name: D♭ major, not C♯; M7)
-  const box = handle.box;
   // keep the selection across a redraw (a layer toggled): the same place on the new map
   selected = selected && m.triangles.find(t => t.place.join() === selected!.place.join()) || null;
   showSelection();
-  fitOnce(box);
+  fitOnce();
   showLegend(m.tritone.ends);
   if (settings.circle && !ringMode) handle.circle(1, false);    // redrawn while still sliding: the strip
 }
@@ -537,17 +546,16 @@ function growTo(to: number, done: () => void) {
 const wrapped = (w: MapTriangle['place']) => tri(...w).map(p => (ringGeo ? ringGeo.wrap(p) : p).join()).sort().join('|');
 const samePlace = (u: MapTriangle['place'], v: MapTriangle['place']) => u[0] === v[0] && wrapped(u) === wrapped(v);
 /** fit the view when the map itself changes (a new home, or the other view) */
-function fitOnce(box: [number, number, number, number], focus: [number, number, number, number] = handle.keyBox) {
+function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
   const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
   const kind = settings.mode + (ringMode ? (ringT === 2 ? 'rings' : 'strip') : 'map');
-  // the map opens on the key's own region (the Key view: its seven notes and chords; the Blues: its chords and
-  // leads), each note whole, as large as fits (U1, F16); ⤢ comes back here, and zooming out reaches the whole map.
+  // the map opens on what ⤢ shows (Zahid, 2026-12-15): in the Key view its top three rows, which hold the key's
+  // seven notes and chords (U1, F16, F27); in the Blues, its chords and leads. Zooming out reaches the whole map.
   // Another key in the same view never refits, before or after the way to the circle: the zoom stays and the view
   // moves by as much as the key's region did, so the new key sits where the old one was (Zahid, F24, F26). The other
   // view (Key, Blues) opens as its ⤢ would show it (F28)
   if (key !== lastHome) {
-    if (!lastFocus) pz.fit(box, focus);
-    else if (lastKind === kind) pz.shift(focus[0] - lastFocus[0], focus[1] - lastFocus[1]);
+    if (lastFocus && lastKind === kind) pz.shift(focus[0] - lastFocus[0], focus[1] - lastFocus[1]);
     else pz.fit(...resetView());
   }
   lastHome = key; lastKind = kind; lastFocus = focus;
@@ -613,7 +621,7 @@ function drawBlues() {
   syncBluesBar();
   // fit the blues' own region (its chords, their ♭7s, both pentatonics' notes), each note whole (F16); zooming out
   // still reaches the whole map
-  fitOnce(handle.box, bluesFit ?? undefined);
+  fitOnce(bluesFit ?? undefined);
   showBluesLegend();
 }
 /** a chord or a note clicked in the blues: what it is in the blues, and only that */
@@ -1063,7 +1071,7 @@ const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': 
 circleBtn.addEventListener('click', () => {
   settings.circle = !settings.circle; save(); syncLayers(); select(null);
   cancelAnimationFrame(growRaf);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); if (!ringMode) pz.fit(handle.box, handle.keyBox); else pz.fit(ringBox(ringGeo!)); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); pz.fit(...resetView()); return; }
   pz.hold(true); syncFirstStep(); cameraOut();
   const again = () => { draw(); pz.hold(false); };
   if (settings.circle) {
