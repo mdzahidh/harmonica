@@ -617,7 +617,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr4-a.md (RRA2).
 
 ### RR4.9 · RRA3 · The three roots in a minor key
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR4.9
 - **Outcome:** in a minor key the step is headed "Three roots of C major (I, IV, V)" and C is labeled
   "I of C major", not "home"; home stays A minor.
 - **Test:** unit, all 12 minor keys.

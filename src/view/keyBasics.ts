@@ -110,10 +110,13 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   // 1. three fundamentals, each the 3rd harmonic of the one before
   const node = (n: string, num: string, role: string) => H('div', { class: 'fn' }, H('b', {}, n), H('small', {}, num), H('span', {}, role));
   const arrow = () => H('div', { class: 'farrow' }, H('small', {}, '×3'), arrowSvg());
-  side.append(sec('1 · Three roots (I, IV, V)', 'keyFundamentals',
+  // in a minor key these are the relative major's I, IV and V, and are called so: home is the minor tonic (RRA3)
+  const roots = sec('1 · Three roots (I, IV, V)', 'keyFundamentals',
     H('p', { class: 'ex' }, 'A major key rests on three notes, a stack of 5ths: each the ', term('harmonics', '3rd harmonic'), ' of the one before (×3: an octave and a fifth up):'),
-    H('div', { class: 'fund' }, node(F, 'IV', `${C} is its 3rd harmonic`), arrow(), node(C, 'I', 'home'), arrow(), node(G, 'V', `${C}’s 3rd harmonic`)),
-    miniLattice(T, { notes: [[-1, 0], [0, 0], [1, 0]], fresh: [[-1, 0], [0, 0], [1, 0]], home: home.minor ? undefined : [0, 0] })));
+    H('div', { class: 'fund' }, node(F, 'IV', `${C} is its 3rd harmonic`), arrow(), node(C, 'I', home.minor ? `${T} major’s home` : 'home'), arrow(), node(G, 'V', `${C}’s 3rd harmonic`)),
+    miniLattice(T, { notes: [[-1, 0], [0, 0], [1, 0]], fresh: [[-1, 0], [0, 0], [1, 0]], home: home.minor ? undefined : [0, 0] }));
+  if (home.minor) { const h = roots.querySelector('h3'); if (h?.firstChild) h.firstChild.textContent = `1 · Three roots of ${T} major (I, IV, V)`; }
+  side.append(roots);
 
   // 2. each with its 3rd and 5th harmonics: a major triad, 4 : 5 : 6
   const tri = (r: Pt) => [nm(r), nm([r[0], r[1] + 1]), nm([r[0] + 1, r[1]])];
