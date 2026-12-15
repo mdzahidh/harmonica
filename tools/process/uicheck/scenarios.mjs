@@ -696,7 +696,7 @@ export const SCENARIOS = [
         if (!(ms > 0 && ms <= max)) bad.push(`${ms}ms${cpu > 1 ? ` on a ${cpu}× slower processor` : ''} (budget ${max}ms)`); }
       check(!bad.length, 'the map is drawn after ' + bad.join(' and ')); } },
 
-  { name: 'map-note-names', finding: 'M4, M5', does: 'In every key: on the map a note\'s second name (C♯ under D♭) carries no degree, the key\'s own double sharp leads (C𝄪 (7), the raised 7th of D♯ minor), and at Advanced the hover over a note measures it from the key\'s tonic as the note panel does, its ratio folded into the octave, in one tooltip per note (E major: E is 1/1 above E, 0.0¢; G♯ is 5/4 above E, 386.3¢, −13.7¢ from its fret), and never says "a comma" of a gap that is not one.',
+  { name: 'map-note-names', finding: 'M4, M5', does: 'In every key: on the map a note\'s second name (C♯ under D♭) carries no degree, the key\'s own double sharp leads (C𝄪 (7), the raised 7th of D♯ minor), and at Advanced the hover over a note measures it from the key\'s tonic as the note panel does, its ratio folded into the octave, in one tooltip per note (E major: E is 1/1 above E, 0.0¢; G♯ is 5/4 above E, 386.3¢, the pure note 13.7¢ below its fret), and never says "a comma" of a gap that is not one.',
     async run(t) { const bad = [];
       for (let r = 0; r < 12; r++) for (const k of ['', 'm']) {
         const pg = await t.open(`/#${r}${k}`);
@@ -715,7 +715,7 @@ export const SCENARIOS = [
         for (const x of tips) { const m = x.match(/^\S+: (\d+)\/(\d+) /); if (m && !(+m[1] >= +m[2] && +m[1] < 2 * +m[2])) bad.push(`key ${r}${k}: an unfolded ratio "${x.slice(0, 40)}"`); }
         if (tips.some(x => /above C,/.test(x)) && tonic !== 'C') bad.push(`key ${r}${k}: a hover measures from C`);
         if (tips.some(x => /a comma/.test(x))) bad.push(`key ${r}${k}: a hover says "a comma"`);
-        if (r === 4 && !k && !tips.some(x => x.startsWith('G♯: 5/4 (5 on the lattice) above E, 386.3¢, octaves folded; its fret is 400¢, −13.7¢'))) bad.push('E major: G♯ is not read as 5/4 above E, −13.7¢'); }
+        if (r === 4 && !k && !tips.some(x => x.startsWith('G♯: 5/4 (5 on the lattice) above E, 386.3¢, octaves folded; its fret is 400¢: the pure note is 13.7¢ below it'))) bad.push('E major: G♯ is not read as 5/4 above E, 13.7¢ below its fret'); }
       check(!bad.length, some([...new Set(bad)], 4)); } },
 
   { name: 'borrowed-goes', finding: 'K32', does: 'In every major key at Intermediate, type the borrowed ♭VI (A♭ in C, A in D♭) and ♭II (D♭ in C): "Where it goes" lists ♭VI → V, ♭VI → ♭VII and ♭VI → I, and ♭II → V, each to the right chord.',
@@ -726,7 +726,9 @@ export const SCENARIOS = [
       for (const r of [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5]) {
         await pg.click(`header button[data-r="${r}"][data-k=""]`);
         const tonic = (await pg.textContent(`header button[data-r="${r}"][data-k=""]`)).trim();
-        const V = played(up(tonic, 4, 7)), bVII = played(up(tonic, 6, 10)), bVI = played(up(tonic, 5, 8)), bII = played(up(tonic, 1, 1));
+        // (♭VII as the key writes it, C♭ in D♭, unless that needs a double flat: RR2D3, decision 23)
+        const keyName = x => /𝄫/.test(x) ? played(x) : x;
+        const V = played(up(tonic, 4, 7)), bVII = keyName(up(tonic, 6, 10)), bVI = played(up(tonic, 5, 8)), bII = played(up(tonic, 1, 1));
         await pg.fill('#chord-in', ''); await pg.fill('#chord-in', bVI); await pg.waitForTimeout(30);
         const g6 = await goes();
         for (const [n, to] of [['♭VI → V', V], ['♭VI → ♭VII', bVII], ['♭VI → I', tonic]])
