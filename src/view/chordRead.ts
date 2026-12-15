@@ -366,7 +366,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // (a relation between two triads is not one into a 7th chord: Am → Fmaj7 is no leading-tone exchange, A♭7 in C holds
   // a G♭ that C minor lacks, so "both from the parallel minor" and the borrowed ♭VI are the triad's: RR2D15)
   const plainTriad = c.notes.length === 3 && triadQ(c) !== null;
-  const triadOnly = (t: string) => !plainTriad && (/^Leading-tone exchange/.test(t) || (!inside && /^(Borrowed|Relative step|Down a (whole|half) step|Modal mixture|Up a whole step to ♭VII)/.test(t)));
+  const triadOnly = (t: string) => !plainTriad && (/^Leading-tone exchange/.test(t) || (!inside && /^(Borrowed|relative step|Down a (whole|half) step|Modal mixture|Up a whole step to ♭VII)/.test(t)));
   const leads: MoveData[] = !known || triadQ(c) === null || restingV || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
     .filter(i => !triadOnly(i.term))
     // (a tritone substitute is jazz harmony, past a first-year player: at Advanced, as where it goes and the

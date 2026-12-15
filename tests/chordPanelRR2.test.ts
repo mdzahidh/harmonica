@@ -258,7 +258,7 @@ describe('RR6.18: the chord panel, second fresh read, all 24 keys at the three l
     const bad: string[] = [];
     for (const x of READS) if (x.c.notes.length > 3) for (const m of x.r.leads) if (/^Leading-tone exchange/.test(m.term)) bad.push(at(x, m));
     const a7 = READS.find(x => x.k.keyName === 'C major' && x.lv === 'advanced' && x.c.name === 'A♭7')!;
-    for (const m of a7.r.leads) if (/^(Borrowed|Relative step)/.test(m.term)) bad.push(at(a7, m));
+    for (const m of a7.r.leads) if (/^(Borrowed|relative step)/.test(m.term)) bad.push(at(a7, m));
     expect(bad.slice(0, 10)).toEqual([]);
   });
   it('RR2D16: no note is written with two signs where one is the note’s (F♯♯ is F𝄪)', () => {

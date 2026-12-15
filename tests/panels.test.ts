@@ -87,6 +87,15 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
     expect(some(panels.filter(p => p.lv !== 'advanced' && /Tritone substitute|A jazz pull from a half step above/.test(leads(p))).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
     expect(panels.some(p => p.lv === 'advanced' && /\nTritone substitute\n/.test(leads(p)))).toBe(true);
   });
+  it('decision 30 (RR2D19): the app’s own move labels in lower case, the textbook cadences and the modal names keep theirs', () => {
+    expect(some(panels.filter(p => /^(Rock cadence|Relative step|Step up|Aeolian rise)/m.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+    // (D19's slips: vi holds I's root and 3rd, it swaps no root; a tritone substitute's bass is a half step above the target's root)
+    expect(some(panels.filter(p => /swaps the root|bass a half step above the root/.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+    for (const t of ['rock cadence (V–IV–I)', 'relative step', 'step up from home', 'Pachelbel step', 'Authentic cadence', 'Mixolydian cadence'])
+      expect(panels.some(p => p.lv !== 'beginner' && p.text.split('\n').includes(t)), t).toBe(true);
+    const fn = readFileSync('src/kb/function.md', 'utf8');
+    expect(fn).toMatch(/"Mixolydian cadence" \(♭VII → I\), "subtonic cadence" \(♭VII → i\) and "Aeolian cadence" \(♭VI → ♭VII → I\) come from rock and pop analysis, not from the common-practice textbooks/);
+  });
   it('sweep-beginner-words (K35): no Beginner panel uses a listed term', () => {
     const j = jargonIn(panels, JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words);
     expect(j.panels, Object.entries(j.examples).map(([w, ls]) => `${w}: ${[...ls].slice(0, 3).join(' | ')}`).join(' ; ')).toBe(0);

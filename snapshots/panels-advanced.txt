@@ -32,7 +32,7 @@ The same key turned to its darker side.
 keeps C–E · G → A (+2)
 Dm
 I → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 C → D (+2), E → F (+1), G → A (+2)
 Em
@@ -357,7 +357,7 @@ The circle-of-fifths motion that drives vi–ii–V–I.
 keeps A · C → D (+2), E → F (+1)
 C
 I → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 C → D (+2), E → F (+1), G → A (+2)
 F
@@ -905,13 +905,13 @@ F
 A
 Am
 vi → IV
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 two notes stay, 3 rises to 4
 keeps A–C · E → F (+1)
 G
 V → IV
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 G → F (−2), B → A (−2), D → C (−2)
 Em
@@ -1163,7 +1163,7 @@ Where the ear expects home, the bass steps up to vi.
 G → A (+2), B → C (+1), D → E (+2)
 F
 V → IV
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 G → F (−2), B → A (−2), D → C (−2)
 Cm
@@ -1445,7 +1445,7 @@ The circle-of-fifths motion that drives vi–ii–V–I.
 keeps A · C → D (+2), E → F (+1)
 F
 vi → IV
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 two notes stay, 3 rises to 4
 keeps A–C · E → F (+1)
@@ -1883,7 +1883,7 @@ To its relative minor, a quiet change of mood. Note by note: three notes stay; t
 keeps C–E–G · B → A (−2)
 Dm
 Imaj7 → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 C → D (+2), E → F (+1), G → F (−2), B → A (−2)
 Em
@@ -2120,7 +2120,7 @@ The circle-of-fifths motion that drives vi–ii–V–I.
 keeps A–C · E → F (+1)
 C
 I → ii7
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 keeps C · E → F (+1), G → F (−2)
 F
@@ -2549,12 +2549,12 @@ Its leading tone, E, is held as the new major 7th.
 keeps C–E · G → F (−2), B♭ → A (−1)
 Am
 vi → IVmaj7
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 keeps A–C–E
 G
 V → IVmaj7
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 G → F (−2), B → C (+1), D → C (−2)
 Em
@@ -3906,7 +3906,7 @@ The leading tone rises as the ear expects, but the bass steps up a half step to 
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
 Fm
 iv → ♭VI
-Relative step
+relative step
 iv and ♭VI share two notes, both from the parallel minor.
 keeps A♭–C · F → E♭ (−2)
 E♭7
@@ -7572,7 +7572,7 @@ The same key turned to its darker side.
 keeps C–E–A · G → A (+2)
 Dm
 I6 → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 keeps A · C → D (+2), E → F (+1), G → F (−2)
 Em
@@ -7837,13 +7837,13 @@ Secondary dominant
 keeps C · E → D (−2), G → F (−2), B♭ → A (−1)
 Am
 vi → IV6
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 two notes stay, 3 rises to 4
 keeps A–C · E → F (+1)
 G
 V → IV6
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 keeps D · G → F (−2), B → C (+1)
 Em
@@ -8044,7 +8044,7 @@ The same key turned to its darker side.
 keeps C–E · G → A (+2), D → C (−2)
 Dm
 Iadd9 → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 keeps D · C → D (+2), E → F (+1), G → A (+2)
 Em
@@ -8583,7 +8583,7 @@ The same key turned to its darker side.
 keeps E♭–G · B♭ → C (+2)
 Fm
 I → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
 Gm
@@ -8919,7 +8919,7 @@ The circle-of-fifths motion that drives vi–ii–V–I.
 keeps C · E♭ → F (+2), G → A♭ (+1)
 E♭
 I → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
 A♭
@@ -9481,13 +9481,13 @@ A♭
 C
 Cm
 vi → IV
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 two notes stay, 3 rises to 4
 keeps C–E♭ · G → A♭ (+1)
 B♭
 V → IV
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 B♭ → A♭ (−2), D → C (−2), F → E♭ (−2)
 Gm
@@ -9750,7 +9750,7 @@ Where the ear expects home, the bass steps up to vi.
 B♭ → C (+2), D → E♭ (+1), F → G (+2)
 A♭
 V → IV
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 B♭ → A♭ (−2), D → C (−2), F → E♭ (−2)
 E♭m
@@ -10041,7 +10041,7 @@ The circle-of-fifths motion that drives vi–ii–V–I.
 keeps C · E♭ → F (+2), G → A♭ (+1)
 A♭
 vi → IV
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 two notes stay, 3 rises to 4
 keeps C–E♭ · G → A♭ (+1)
@@ -10500,7 +10500,7 @@ To its relative minor, a quiet change of mood. Note by note: three notes stay; t
 keeps E♭–G–B♭ · D → C (−2)
 Fm
 Imaj7 → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2), D → C (−2)
 Gm
@@ -10748,7 +10748,7 @@ The circle-of-fifths motion that drives vi–ii–V–I.
 keeps C–E♭ · G → A♭ (+1)
 E♭
 I → ii7
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
 A♭
@@ -11190,12 +11190,12 @@ Its leading tone, G, is held as the new major 7th.
 keeps E♭–G · B♭ → A♭ (−2), D♭ → C (−1)
 Cm
 vi → IVmaj7
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 keeps C–E♭–G
 B♭
 V → IVmaj7
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 B♭ → A♭ (−2), D → E♭ (+1), F → E♭ (−2)
 Gm
@@ -12588,7 +12588,7 @@ The leading tone rises as the ear expects, but the bass steps up a half step to 
 B♭ → C♭ (+1), D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 A♭m
 iv → ♭VI
-Relative step
+relative step
 iv and ♭VI share two notes, both from the parallel minor.
 keeps C♭–E♭ · A♭ → G♭ (−2)
 G♭7
@@ -16228,7 +16228,7 @@ The same key turned to its darker side.
 keeps E♭–G–C · B♭ → C (+2)
 Fm
 I6 → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 keeps C · E♭ → F (+2), G → A♭ (+1), B♭ → A♭ (−2)
 Gm
@@ -16504,13 +16504,13 @@ Secondary dominant
 keeps E♭ · G → F (−2), B♭ → A♭ (−2), D♭ → C (−1)
 Cm
 vi → IV6
-Relative step
+relative step
 vi and IV share two notes: the turn in I–V–vi–IV.
 two notes stay, 3 rises to 4
 keeps C–E♭ · G → A♭ (+1)
 B♭
 V → IV6
-Rock cadence (V–IV–I)
+rock cadence (V–IV–I)
 V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.
 keeps F · B♭ → A♭ (−2), D → E♭ (+1)
 Gm
@@ -16722,7 +16722,7 @@ The same key turned to its darker side.
 keeps E♭–G · B♭ → C (+2), F → E♭ (−2)
 Fm
 Iadd9 → ii
-Step up from home
+step up from home
 Opens I–ii–V–I, the ii–V–I with home in front.
 keeps F · E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
 Gm
@@ -18044,7 +18044,7 @@ iv–ii°: they share two notes and the same job before V.
 keeps B–D · F♯ → G♯ (+2)
 C♯m
 iv → v
-Step up
+step up
 iv–v: predominant to the natural-minor dominant.
 a whole step up between minor chords: motion without a pull
 B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
@@ -18074,7 +18074,7 @@ B
 D
 D
 ♭VI → iv
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps D–F♯ · A → B (+2)
@@ -18323,7 +18323,7 @@ What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 Bm
 iv → v
-Step up
+step up
 iv–v: predominant to the natural-minor dominant.
 a whole step up between minor chords: motion without a pull
 B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
@@ -18885,7 +18885,7 @@ Down a half step
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 Bm
 ♭VI → iv
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps D–F♯ · A → B (+2)
@@ -20115,7 +20115,7 @@ Its 3rd, A♯, falls a half step to the new 7th, A: the guide-tone line of jazz.
 keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D (−2)
 D
 ♭VI → iv7
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 keeps D–F♯–A
 C7
@@ -20563,7 +20563,7 @@ Down a half step
 keeps C♯ · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 Bm
 ♭VImaj7 → iv
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps D–F♯ · A → B (+2), C♯ → D (+1)
@@ -24189,7 +24189,7 @@ iv–ii°: they share two notes and the same job before V.
 keeps D–F · A → B (+2)
 Em
 iv → v
-Step up
+step up
 iv–v: predominant to the natural-minor dominant.
 a whole step up between minor chords: motion without a pull
 D → E (+2), F → G (+2), A → B (+2)
@@ -24219,7 +24219,7 @@ D
 F
 F
 ♭VI → iv
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps F–A · C → D (+2)
@@ -24465,7 +24465,7 @@ What leads here
 Ranked for A minor: the strongest and commonest first.
 Dm
 iv → v
-Step up
+step up
 iv–v: predominant to the natural-minor dominant.
 a whole step up between minor chords: motion without a pull
 D → E (+2), F → G (+2), A → B (+2)
@@ -25004,7 +25004,7 @@ Down a half step
 F → E (−1), A → G♯ (−1), C → B (−1)
 Dm
 ♭VI → iv
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps F–A · C → D (+2)
@@ -26215,7 +26215,7 @@ Its 3rd, C♯, falls a half step to the new 7th, C: the guide-tone line of jazz.
 keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
 F
 ♭VI → iv7
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 keeps F–A–C
 E♭7
@@ -26650,7 +26650,7 @@ Down a half step
 keeps E · F → E (−1), A → G♯ (−1), C → B (−1)
 Dm
 ♭VImaj7 → iv
-Relative step
+relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps F–A · C → D (+2), E → F (+1)

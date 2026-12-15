@@ -292,7 +292,7 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
     expect(plainMove('Suspension', false, e('C7', 'C7sus4'))).toBe('The 3rd lifts: a note left hanging');
     expect(plainMove('Suspension', true, e('Csus4', 'C'))).toBe('A held note settles');
     expect(plainMove('Deceptive cadence', false, e('G7', 'Am'))).toBe('Surprise: you expect home and get Am instead');
-    expect(plainMove('Relative step', false, e('Am', 'Fmaj7'))).toBe('A close neighbor: three notes shared');
+    expect(plainMove('relative step', false, e('Am', 'Fmaj7'))).toBe('A close neighbor: three notes shared');
     expect(plainMove('Secondary dominant', false, e('C7', 'F'))).toBe('C7 is F’s own pull chord');
   });
 });

@@ -257,7 +257,7 @@ const IN: Record<string, Rule[]> = {
   ],
   ':ii': [
     r(5, 9, 'm', 'Descending fifth', 'The circle-of-fifths motion that drives vi–ii–V–I.'),
-    r(0, 0, '', 'Step up from home', 'Opens I–ii–V–I, the ii–V–I with home in front.'),
+    r(0, 0, '', 'step up from home', 'Opens I–ii–V–I, the ii–V–I with home in front.'),
     r(3, 5, '', 'Within the predominant', 'IV and ii share two notes and the same function: IV–ii adds motion before V.'),
     DOM, SUB,
   ],
@@ -269,8 +269,8 @@ const IN: Record<string, Rule[]> = {
   ':IV': [
     r(0, 0, '', 'Tonic to subdominant', 'Home to the subdominant: the first move of I–IV–V–I.'),
     DOM,
-    r(5, 9, 'm', 'Relative step', 'vi and IV share two notes: the turn in I–V–vi–IV.'),
-    r(4, 7, '', 'Rock cadence (V–IV–I)', 'V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
+    r(5, 9, 'm', 'relative step', 'vi and IV share two notes: the turn in I–V–vi–IV.'),
+    r(4, 7, '', 'rock cadence (V–IV–I)', 'V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
     r(2, 4, 'm', 'Pachelbel step', 'iii–IV: the bass rises a half step, as in …vi–iii–IV–I.'),
     SUB,
   ],
@@ -301,7 +301,7 @@ const IN: Record<string, Rule[]> = {
   ':♭VI': [
     r(0, 0, '', 'Borrowed ♭VI', 'Home to the parallel minor’s ♭VI: the bass falls a major 3rd, one note stays (the tonic).'),
     r(4, 7, '7', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI.'),
-    r(3, 5, 'm', 'Relative step', 'iv and ♭VI share two notes, both from the parallel minor.'),
+    r(3, 5, 'm', 'relative step', 'iv and ♭VI share two notes, both from the parallel minor.'),
     DOM, SUB,
   ],
   ':♭VII': [
@@ -338,11 +338,11 @@ const IN: Record<string, Rule[]> = {
   'm:iv': [
     r(0, 0, 'm', 'Tonic to subdominant', 'Home to the subdominant.'),
     DOM,
-    r(5, 8, '', 'Relative step', 'VI and iv share two notes: both lean away from home.'),
+    r(5, 8, '', 'relative step', 'VI and iv share two notes: both lean away from home.'),
     SUB,
   ],
   'm:v': [
-    r(3, 5, 'm', 'Step up', 'iv–v: predominant to the natural-minor dominant.'),
+    r(3, 5, 'm', 'step up', 'iv–v: predominant to the natural-minor dominant.'),
     r(0, 0, 'm', 'Tonic to minor dominant', 'Home to v; without a leading tone v will not pull back strongly.'),
     DOM, SUB,
   ],
