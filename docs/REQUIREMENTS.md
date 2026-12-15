@@ -35,6 +35,7 @@ Aliases (files in `tests/`):
 | facts | tests/infoFacts.test.ts | read | tests/chordRead.test.ts |
 | plain | tests/plainWords.test.ts | guard | tests/guard.test.ts |
 | moves | tests/moveLines.test.ts | changes | tests/changes.test.ts |
+| book | tests/book.test.ts | | |
 | sweep | tests/panels.test.ts | shapes | tests/chordShapes.test.ts |
 | themes | tests/themes.test.ts | rr2 | tests/chordPanelRR2.test.ts |
 
@@ -163,6 +164,7 @@ Aliases (files in `tests/`):
 | KB-3 | Every number in an article that the app can compute (cents, ratios, frets, TD) is checked against the core. | G1, G8 | S | ✅ | `kb: every number in an article that the app can compute agrees with it` |
 | KB-4 | A draft article is hidden until it is finished: not listed, not linked from a help card, a tip, an ⓘ or another article at any level, and not opened by its address (decision 13). | G4, G2 | S | ✅ | `audit: kb`, `kb: draft articles are hidden`, `ui-check: kb-articles` |
 | KB-5 | Every article can be reached from the app, and leads on to another; the knowledge base opens on a start page with places to begin (RR6.5). | G4 | C | 🟡 | `kb: KB-low: one count in the articles too (decision 26)`, `ui-check: kb-articles`, manual: review audit |
+| KB-6 | The book (F30): its chapters lead the knowledge base's start page, in order, each with its question; a chapter reads as one story with two folded layers under it (A closer look, open from Intermediate; The math, open at Advanced; both always openable), its figures drawn by the app from the same tested numbers the chapter's tables give, and its "Show me on the map" closes the book on the app in the state the chapter describes. Every sound is started by the reader, quiet (peak −18 dBFS), over by itself within 4 s a note, muted by the book's one remembered switch, and drawn as it plays; nothing moves when nothing was plucked or played; an unwritten next chapter or an unsupplied recording is left out. | G4, G8 | S | ✅ | `book: the book: chapters and directives`, `book: the book: the string’s numbers agree with Chapter 1`, `book: the book: what is heard is what is drawn`, `ui-check: book-ch1` |
 
 ## G5: A clean tool for the working musician
 

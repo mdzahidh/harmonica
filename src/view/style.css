@@ -706,10 +706,10 @@ html.kb-on { overflow: hidden; }
 .kb-chip:hover { background: var(--soft); border-color: var(--line-strong); }
 /* the start page's places to begin: one card each, its title over its summary */
 .kb-start { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-.kb-start-item { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 1px solid var(--line); background: var(--card);
+.kb-start-item, .kb-chapter { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 1px solid var(--line); background: var(--card);
   border-radius: 10px; padding: 12px 14px; cursor: pointer; font: inherit; color: var(--ink); }
-.kb-start-item:hover { background: var(--soft); border-color: var(--line-strong); }
-.kb-start-item span { color: var(--mute); font-size: 14px; }
+.kb-start-item:hover, .kb-chapter:hover { background: var(--soft); border-color: var(--line-strong); }
+.kb-start-item span, .kb-chapter span { color: var(--mute); font-size: 14px; }
 .info-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border: 0; background: none; padding: 4px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
 .info-more:hover { text-decoration: underline; }
 @media (max-width: 720px) {
@@ -920,3 +920,79 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* a move's row or chip: a double click goes there, so its text is not selected on the way */
 .mrow, .mchip { user-select: none; -webkit-user-select: none; }
 
+
+/* ---- the book (F30): a chapter in the knowledge base's page, read like a book: a comfortable measure, generous
+   leading, figures at the column's width, the two folded layers under the story */
+.kb-page h3 + .kb-start { margin-top: 8px; }
+.kb-chapter b { font-family: var(--font-display); font-style: var(--display-style); font-weight: var(--display-weight); font-size: 18px; }
+.kb-story { margin-top: 18px; }
+.kb-page.book-page { font-size: 16px; line-height: 1.68; }
+.kb-page.book-page > * { max-width: 66ch; }
+.book-page p { margin: 12px 0; }
+.book-page ol { padding-left: 24px; }
+.book-page ol li { margin: 6px 0; }
+.book-page h3 { margin-top: 34px; font-size: 22px; }
+.book-page h4 { margin: 24px 0 4px; font-size: 16px; }
+.book-question { margin: 6px 0 18px; font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--ink-2); }
+.book-gist { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid var(--line-strong); background: var(--soft); border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 1.5; }
+.book-fig { margin: 22px 0 26px; padding: 0; }
+.book-fig figcaption, .book-cap { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--mute); }
+.book-fig svg { display: block; width: 100%; height: auto; }
+.book-small { font-size: 12px; fill: var(--mute); }
+.book-note { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.book-fig .dim { opacity: .28; }
+/* the string: pulled with a drag (on touch screens too) */
+svg.book-string { touch-action: none; user-select: none; -webkit-user-select: none; }
+.book-grab { cursor: grab; }
+.book-line { pointer-events: none; }
+.book-finger { cursor: ew-resize; outline: none; }
+.book-finger:focus-visible path { stroke: var(--ink); stroke-width: 2.5; }
+.book-frac { font-size: 13px; font-weight: 600; fill: var(--accent-strong); }
+.book-controls { display: flex; justify-content: flex-start; margin: 2px 0 8px; }
+.book-touch { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; cursor: pointer; }
+.book-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
+@media (max-width: 720px) { .book-rows { grid-template-columns: 1fr; } }
+.book-row { display: grid; grid-template-columns: auto 14px minmax(60px, 1fr) 72px; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 8px; }
+.book-row.lit { background: var(--accent-soft); }
+.book-row.dim .book-mini, .book-row.dim .book-bar, .book-row.dim .book-n { opacity: .3; }
+.book-row.off .book-mini, .book-row.off .book-n { opacity: .4; }
+.book-n { font-size: 13.5px; font-weight: 600; text-align: right; color: var(--ink); }
+.book-mini { display: block; width: 100%; height: 28px; overflow: visible; }
+.book-mini path.rest { stroke: var(--mute); stroke-opacity: .6; }
+.book-bar { display: block; height: 9px; border-radius: 5px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.book-bar-fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 5px; }
+/* an on/off switch: a track with a knob */
+.book-switch { flex: none; position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: var(--line-strong); cursor: pointer; transition: background .15s; }
+.book-switch .book-knob { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: left .15s; }
+.book-switch[aria-checked="true"] { background: var(--accent); }
+.book-switch[aria-checked="true"] .book-knob { left: 19px; }
+.book-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.book-rowsfig .book-hnum { font-size: 11.5px; }
+/* the spectrogram: drawn at the column's width */
+.book-spec { display: block; width: 100%; height: auto; aspect-ratio: 640 / 230; }
+.book-plate { position: relative; }
+.book-plate img { display: block; max-width: 100%; border-radius: 8px; }
+.book-rec { display: inline-block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+/* a play button, and "Show me on the map" */
+.book-listenbox, .book-showbox { margin: 18px 0 22px; }
+.book-listen, .book-show { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 999px; }
+.book-listen { padding: 5px 16px 5px 5px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); }
+.book-listen:hover { background: var(--soft); }
+.book-play { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-ink); flex: none; }
+.book-play svg { margin-left: 1px; }
+.book-listen[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.book-listen[aria-pressed="true"] .book-play svg { margin-left: 0; }
+.book-show { padding: 8px 18px 8px 14px; border: 0; background: var(--selected); color: var(--on-ink); }
+.book-show:hover { background: var(--accent-strong); }
+.book-listen:focus-visible, .book-show:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the folded layers: a clear chevron that turns when open */
+details.book-fold { margin: 28px 0 8px; border-top: 1px solid var(--line-strong); padding-top: 12px; }
+details.book-fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display); font-style: var(--display-style); font-size: 21px; color: var(--ink); }
+details.book-fold > summary::-webkit-details-marker { display: none; }
+details.book-fold > summary::before { content: ''; flex: none; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; margin-left: 2px; }
+details.book-fold[open] > summary::before { transform: rotate(45deg); }
+details.book-fold > summary:hover { color: var(--accent-strong); }
+details.book-fold > :not(summary) { max-width: 66ch; }
+.book-next { margin-top: 30px; }
+.kb-mute[hidden] { display: none; }

@@ -121,6 +121,7 @@ these tables, so keep the format exactly.
 | kb-drawer | The knowledge base: a drawer over the app with a start page, search and groups (`kb.ts`, `kbData.ts`) | KB-1, KB-5 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
+| book | The book: chapters with interactive figures and sound, read in the drawer (`src/book/`) | KB-6 |
 
 ### PANEL — The chord look-up
 

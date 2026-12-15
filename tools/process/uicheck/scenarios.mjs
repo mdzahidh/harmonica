@@ -261,7 +261,52 @@ export const SCENARIOS = [
       const d = await t.open('/?kb=kingdoms'); await d.waitForTimeout(150);
       check(!/kingdoms/i.test(await d.textContent('.kb-page h2').catch(() => '')), 'the draft "kingdoms" opens by its address'); } },
 
-  { name: 'blues', does: 'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
+  // (F30)
+  { name: 'book-ch1', does: 'Open the knowledge base and, from its start page, Chapter 1 of the book: the string and the harmonic rows are drawn. Drag the string and let go: it moves, then comes to rest and nothing animates any more. Switch harmonic 2 off: its bar drops to nothing. At Beginner both folded layers start closed, at Advanced both open. A play button plays (the click allows the sound, nothing is logged as an error) and shows it is playing; the mute switch mutes it. "Show me on the map" closes the book on A major with the A chord picked.',
+    async run(t) { const pg = await t.open('/', { init: COUNT });
+      const chapter = async () => { await pg.click('button.kb-open'); await pg.click('button.kb-chapter[data-chapter="ch01"]'); await pg.waitForTimeout(150); };
+      await pg.click('button[data-level=beginner]'); await chapter();
+      check((await pg.textContent('.kb-page h2')).trim() === 'One string, many notes', `the chapter opens "${(await pg.textContent('.kb-page h2')).trim()}"`);
+      check(await pg.$('figure[data-fig=string] svg.book-string') && await pg.$$eval('figure[data-fig=string] .book-row', e => e.length) === 8, 'the string figure, with its eight harmonics, is not drawn');
+      check(await pg.$$eval('figure[data-fig=harmonic-rows] rect.book-hbar', e => e.length) === 8, 'the harmonic rows are not drawn');
+      check(!(await pg.$('figure[data-fig=plate]')), 'the recorded plate is shown with no recording supplied');
+      check(await pg.$$eval('details.book-fold', e => e.every(d => !d.open)), 'at Beginner a folded layer starts open');
+      // pluck: drag the string down and let go
+      const line = () => pg.getAttribute('figure[data-fig=string] path.book-line', 'd');
+      const g = await pg.locator('figure[data-fig=string] rect.book-grab').boundingBox();
+      await pg.mouse.move(g.x + g.width * 0.3, g.y + g.height / 2); await pg.mouse.down(); await pg.mouse.move(g.x + g.width * 0.3, g.y + g.height * 0.85, { steps: 4 }); await pg.mouse.up();
+      await pg.waitForTimeout(250); const a = await line(); await pg.waitForTimeout(120); const b = await line();
+      check(a !== b, 'the plucked string does not move');
+      await pg.waitForTimeout(5600); const r0 = await pg.evaluate(() => window.__p.raf), l0 = await line(); await pg.waitForTimeout(600);
+      check(await pg.evaluate(() => window.__p.raf) === r0, 'the string still animates 6 s after the pluck');
+      check(l0 === await line() && (l0.match(/ -?[\d.]+/g) || []).every(y => Math.abs(+y - 78) < 0.01), 'the string does not come to rest, straight');
+      // a harmonic switched off: its bar drops to nothing
+      const bar2 = () => pg.getAttribute('figure[data-fig=harmonic-rows] rect.book-hbar[data-n="2"]', 'data-v');
+      check(+(await bar2()) > 0.05, `harmonic 2's bar is ${await bar2()} before it is switched off`);
+      await pg.click('figure[data-fig=string] button.book-switch[aria-label="Harmonic 2"]'); await pg.waitForTimeout(80);
+      check(+(await bar2()) === 0, `harmonic 2's bar is ${await bar2()} once it is off`);
+      // a play button: sounds, shows it plays, and the mute holds it
+      const play = pg.locator('button.book-listen[data-listen="solo-3"]'); await play.click(); await pg.waitForTimeout(200);
+      check(await play.getAttribute('aria-pressed') === 'true', 'the play button does not show it is playing');
+      check(await play.getAttribute('data-sounding') === 'true', 'the play button made no sound');
+      check(await pg.evaluate(() => !!(window.AudioContext || window.webkitAudioContext)), 'no Web Audio');
+      await play.click(); await pg.waitForTimeout(80); check(await play.getAttribute('aria-pressed') === 'false', 'a second click does not stop it');
+      await pg.click('button.kb-mute'); check(await pg.getAttribute('button.kb-mute', 'aria-pressed') === 'true', 'the mute switch does not show it is on');
+      check(await pg.evaluate(() => localStorage.getItem('tonnetz-book-mute')) === '1', 'the mute is not remembered');
+      await play.click(); await pg.waitForTimeout(120);
+      check(await play.getAttribute('aria-pressed') === 'true' && await play.getAttribute('data-sounding') === 'false', 'muted, the play button still sounds (or shows nothing)');
+      await play.click(); await pg.click('button.kb-mute');
+      // the level decides which layers start open
+      await pg.keyboard.press('Escape'); await pg.click('button[data-level=advanced]'); await chapter();
+      check(await pg.$$eval('details.book-fold', e => e.length === 2 && e.every(d => d.open)), 'at Advanced a folded layer starts closed');
+      await pg.click('details.book-math > summary'); check(!(await pg.$eval('details.book-math', d => d.open)), 'a layer does not fold');
+      // Show me on the map
+      await pg.click('button.book-show'); await pg.waitForTimeout(250);
+      check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), '"Show me on the map" leaves the book open');
+      check(await pg.evaluate(() => location.hash) === '#9', `the map is in ${await pg.evaluate(() => location.hash)}, not A major`);
+      check(await title(pg) === 'A', `the chord picked is "${await title(pg)}", not A`); } },
+
+  { name: 'blues', does:'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
     async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
       check(roots.length === 12, `${roots.length} roots offered`);
       for (const r of roots) { await pg.click(`button.root[data-r="${r}"]`); const name = (await pg.textContent(`button.root[data-r="${r}"]`)).trim();

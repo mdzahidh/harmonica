@@ -14,7 +14,8 @@ shows is computed in the browser from the modules below and from data bundled at
 index.html → src/view/main.ts
                ├── src/core/      the locked model: pure TypeScript, no DOM
                ├── src/view/*.ts  theory read in a home key (pure), and the SVG UI
-               └── src/kb/*.md    the knowledge base, bundled as text
+               ├── src/kb/*.md    the knowledge base, bundled as text
+               └── src/book/      the book's chapters (Markdown, bundled), their figures and sound
 reference/     source material, read-only, never read at run time (bundled where needed)
 golden/        the locked numbers, read-only
 ```
@@ -71,13 +72,30 @@ Three rules hold the structure together:
 | `neckDock.ts`, `neck.ts` | The fretboard under the map |
 | `info.ts`, `guide.ts` | The ⓘ popups (their facts are `infoFacts.ts`); the help cards and tips |
 | `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge-base drawer (opening on its start page), its articles, the live Key basics |
+
 | `svg.ts`, `style.css` | Shared SVG helpers (among them the one close button and the drawn home star) and the one stylesheet. Its first block is the design tokens (colors, type, corners, shadow), the app's one look, Nouveau (F22); the SVG helper sets a `var(--…)` value as a style, so the map's neutral marks follow them. Colors with meaning (the colour code, the major/minor and function fills, home's red, the warnings) are not tokens (F15, ART-3) |
+
+**The book (`src/book/`, F30)**
+
+| File | What it holds |
+|---|---|
+| `*.md` | The chapters: front matter (`id`, `title`, `part`, `order`, `question`, `summary`, `next`, `absorbs`), Markdown, directive lines (`::figure`, `::listen`, `::show map`, each with an indented `> caption`) and two folded layers (`:::closer`, `:::math`) |
+| `book.ts` | Pure: bundles the chapters and reads them into blocks; a directive, figure, sound or layer it does not know is an error. `storyOf` finds the chapter that absorbs an article (the entry then ends with "The story: …") |
+| `modes.ts` | Pure: the ideal string of Chapter 1: pluck strengths aₙ = 2·sin(nπp)/(n²π²p(1−p)), the light touch (only modes with a node there survive), nodes in frets, the harmonics' notes; one decay rate for every harmonic (the model, as the chapter says) |
+| `listen.ts` | Pure: what each play button sounds (notes as harmonic strengths over the open A) and the one loudness curve both the sound and the spectrogram use |
+| `sound.ts` | Web Audio, made on the first click that asks for sound: additive sines at n × 110 Hz, each note's harmonics scaled to sum to 1, master −18 dBFS and a limiter; every note ends by itself; the book's one mute, remembered |
+| `render.ts` | Draws a chapter in the drawer's page: head, story, figures, play buttons, "Show me on the map", the layers open by level; returns the function that stops its sound and motion |
+| `figures/state.ts` | What a chapter's figures share (pluck point, switches, touch, what is sounding) and the one animation loop, which runs only while something sounds and only for figures on screen |
+| `figures/string.ts`, `harmonicRows.ts`, `spectrogram.ts`, `plate.ts` | The string (drag to pluck, eight modes with bars and switches, the light touch), the fingerprint on a pitch line, the computed spectrogram (canvas), and the recorded plate, shown only if `src/book/plates/<chapter>.<png/jpg/webp>` exists |
+
+The drawer (`kb.ts`) opens a chapter as `book:<id>` (also `?kb=book:ch01`); `main.ts` gives it the level and
+`showOnMap` (`setBook`). The book is the only part of the app that makes sound.
 
 ## 3. State and the address
 
 - **Level, view, layers, panel sizes** are kept in the browser's local storage. Nothing leaves the browser.
 - **The address** carries the key as `#<root 0–11><m for minor>` and accepts `?view=blues`, `?chord=G`,
-  `?note=C♯` and `?kb=<article>`. It does not yet carry the level (requirement DO-7).
+  `?note=C♯` and `?kb=<article>` (or `?kb=book:<chapter>`). It does not yet carry the level (requirement DO-7).
 
 ## 4. The knowledge base
 

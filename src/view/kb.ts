@@ -5,10 +5,13 @@
 import { H, S, closeButton } from './svg';
 
 import { ARTICLES, GROUPS, type Article } from './kbData';
+import { CHAPTERS, chapter, chapterNo, storyOf, type Chapter } from '../book/book';
+import { renderChapter, type Level } from '../book/render';
+import { isMuted, onMute, setMuted, stopAll } from '../book/sound';
 export { ARTICLES, GROUPS, article, type Article } from './kbData';
 
 // ---------------------------------------------------------------- Markdown, the small part we use
-// blocks: ## headings, paragraphs, "- " lists, | tables |; inline: **bold**, *italic*, `code`, [[id]] and
+// blocks: ## headings, paragraphs, "- " and "1. " lists, | tables |; inline: **bold**, *italic*, `code`, [[id]] and
 // [[id|text]] links to other articles
 function inline(s: string, go: (id: string) => void): Node[] {
   const out: Node[] = [];
@@ -45,6 +48,7 @@ export function markdown(text: string, go: (id: string) => void = open): Node[] 
     const h = lines[0].match(/^(#{2,3})\s+(.*)$/);
     if (h && lines.length === 1) { out.push(H(h[1].length === 2 ? 'h3' : 'h4', {}, ...inline(h[2], go))); continue; }
     if (lines.every(l => l.startsWith('- '))) { out.push(H('ul', {}, ...lines.map(l => H('li', {}, ...inline(l.slice(2), go))))); continue; }
+    if (lines.every(l => /^\d+\.\s/.test(l))) { out.push(H('ol', {}, ...lines.map(l => H('li', {}, ...inline(l.replace(/^\d+\.\s+/, ''), go))))); continue; }
     if (lines.every(l => l.trim().startsWith('|'))) {
       const cells = (l: string) => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
       const rows = lines.filter(l => !/^\|?\s*:?-{2,}/.test(l.trim().replace(/^\|/, '')));
@@ -83,10 +87,18 @@ export const setFacts = (f: (id: string) => string) => { factFor = f; };
 const search = H('input', { type: 'search', class: 'kb-search', placeholder: 'Search the knowledge base', 'aria-label': 'Search the knowledge base' }) as HTMLInputElement;
 const backBtn = H('button', { type: 'button', class: 'kb-icon', 'aria-label': 'Back', title: 'Back' }, svgIcon('M10 3 L5 8 L10 13'));
 const closeBtn = closeButton('Close the knowledge base', 'Close (Esc)');
+/** a speaker, drawn; muted, crossed out */
+const speaker = (muted: boolean) => svgIcon('M2.5 6H5l3.5-3v10L5 10H2.5z' + (muted ? 'M11 6l4 4M15 6l-4 4' : 'M11 5.5c1.2 1.4 1.2 3.6 0 5M13 3.8c2.1 2.4 2.1 6 0 8.4'), 20);
+/** the book's one mute, in the same place on every chapter page */
+const muteBtn = H('button', { type: 'button', class: 'kb-icon kb-mute', hidden: '' });
+const syncMute = (m: boolean) => { muteBtn.replaceChildren(speaker(m)); muteBtn.setAttribute('aria-pressed', String(m));
+  muteBtn.setAttribute('aria-label', m ? 'Sound off: turn the book’s sound on' : 'Sound on: mute the book'); muteBtn.title = m ? 'Sound off (click to turn on)' : 'Sound on (click to mute)'; };
+syncMute(isMuted()); onMute(syncMute);
+muteBtn.addEventListener('click', () => setMuted(!isMuted()));
 const list = H('nav', { class: 'kb-list', 'aria-label': 'Articles' });
 const page = H('article', { class: 'kb-page' });
 const drawer = H('aside', { class: 'kb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Knowledge base', hidden: '' },
-  H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, closeBtn),
+  H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, muteBtn, closeBtn),
   H('div', { class: 'kb-main' }, list, page));
 const scrim = H('div', { class: 'kb-scrim', hidden: '' });
 document.body.append(scrim, drawer);
@@ -94,21 +106,33 @@ document.body.append(scrim, drawer);
 let history: string[] = [], current = '', opener: Element | null = null;
 export const kbOpen = () => !drawer.hidden;
 
+/** what the book needs from the app: the level, and a way to close the book on the app in a given state */
+let bookHooks: { level: () => Level; show: (key: string, chord: string) => void } = { level: () => 'intermediate', show: () => {} };
+export const setBook = (h: typeof bookHooks) => { bookHooks = h; };
+/** a chapter's address in the drawer's history and in ?kb=: "book:ch01" */
+const BOOK = 'book:';
+const chapterAt = (id?: string) => (id?.startsWith(BOOK) ? chapter(id.slice(BOOK.length)) : undefined);
+/** the chapter on the page stops its sound and motion when the page changes */
+let leave = () => {};
+
 /** open the knowledge base at an article (none, or one not there: its start page, with the index) */
 export function open(id?: string, push = true) {
   const fresh = drawer.hidden;
   if (fresh) { opener = document.activeElement; history = []; current = START; }
-  const a = (id && ARTICLES.get(id)) || null, next = a ? a.id : START;
+  const c = chapterAt(id), a = (!c && id && ARTICLES.get(id)) || null, next = c ? BOOK + c.id : a ? a.id : START;
   if (push && !fresh && current !== next) history.push(current);
   current = next;
   drawer.hidden = false; scrim.hidden = false;
   document.documentElement.classList.add('kb-on');
-  drawList(); if (a) drawPage(a); else drawStart();
+  leave(); leave = () => {};
+  drawList(); if (c) drawChapter(c); else if (a) drawPage(a); else drawStart();
+  muteBtn.hidden = !c;
   backBtn.hidden = !history.length;
   page.scrollTop = 0;
   (drawer.querySelector('.kb-page h2') as HTMLElement | null)?.focus({ preventScroll: true });
 }
 export function close() {
+  leave(); leave = () => {}; stopAll();
   drawer.hidden = true; scrim.hidden = true;
   document.documentElement.classList.remove('kb-on');
   (opener as HTMLElement | null)?.focus?.();
@@ -160,10 +184,26 @@ function drawStart() {
   const first = FIRST.map(id => ARTICLES.get(id)).filter((x): x is Article => !!x);
   const row = (a: Article) => { const b = H('button', { type: 'button', class: 'kb-start-item' }, H('b', {}, a.title), H('span', {}, lead(a.summary)));
     b.addEventListener('click', () => open(a.id)); return b; };
+  const chap = (c: Chapter) => { const b = H('button', { type: 'button', class: 'kb-chapter', 'data-chapter': c.id },
+    H('b', {}, `${chapterNo(c)} · ${c.title}`), H('span', {}, c.question));
+    b.addEventListener('click', () => open(BOOK + c.id)); return b; };
   page.replaceChildren(
     H('h2', { tabindex: '-1' }, 'Start here'),
+    ...(CHAPTERS.length ? [H('h3', {}, 'The book'), H('div', { class: 'kb-start' }, ...CHAPTERS.map(chap)), H('h3', {}, 'The reference')] : []),
     H('p', { class: 'kb-summary' }, 'The terms and ideas the app uses, a page each. Pick one from the list or search for it, or begin here:'),
     H('div', { class: 'kb-start' }, ...first.map(row)));
+}
+function drawChapter(c: Chapter) {
+  leave = renderChapter(page, c, { markdown: t => markdown(t, id => open(id)), level: bookHooks.level(), go: id => open(BOOK + id),
+    show: (key, chord) => { close(); bookHooks.show(key, chord); } });
+}
+/** an entry whose story a chapter tells ends with one line that leads to it */
+function story(a: Article): Node[] {
+  const c = storyOf(a.id);
+  if (!c) return [];
+  const l = H('a', { href: `?kb=${BOOK}${c.id}`, class: 'kb-link' }, `${chapterNo(c)}, ${c.title}`);
+  l.addEventListener('click', e => { e.preventDefault(); open(BOOK + c.id); });
+  return [H('p', { class: 'kb-story' }, H('b', {}, 'The story: '), l)];
 }
 function drawPage(a: Article) {
   const fact = factFor(a.id);
@@ -175,5 +215,6 @@ function drawPage(a: Article) {
     H('p', { class: 'kb-summary' }, a.summary),
     ...(fact ? [H('div', { class: 'kb-fact' }, H('b', {}, 'Here: '), fact)] : []),
     ...markdown(a.body, id => open(id)),
+    ...story(a),
     ...(see.length ? [H('div', { class: 'kb-see' }, H('h4', {}, 'See also'), H('div', {}, ...see.map(seeBtn)))] : []));
 }

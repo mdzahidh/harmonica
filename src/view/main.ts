@@ -10,7 +10,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
-import { bookIcon, open as openKB, setWidget, term } from './kb';
+import { bookIcon, open as openKB, setBook, setWidget, term } from './kb';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -1217,6 +1217,16 @@ function colorKey() {
     H('div', { class: 'pats' }, H('div', { class: 'k' }, q === 'td' ? 'Dots = voice-leading distance in half steps (none while smooth, ≤ 2)' : 'Dots = tonal distance band'),
       H('div', {}, ...levelText(e).map((s, i) => H('span', { class: 'dot' }, dot(lvls[i]), s)))));
 }
+
+/** the book's "Show me on the map": the Key view, in a key (A, Am), with a major or minor chord picked (F30) */
+function showOnMap(key: string, chord: string) {
+  const k = key.match(/^([A-G][♯♭]?)(m?)$/), c = chord.match(/^([A-G][♯♭]?)(m?)$/);
+  if (!k || !c) return;
+  if (settings.mode !== 'key') { settings.mode = 'key'; selected = null; selNote = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode(); }
+  setHome([pcOf(k[1]), k[2] as '' | 'm']);
+  goChord(c[1], c[2] as '' | 'm');
+}
+setBook({ level: () => settings.level, show: showOnMap });
 
 /** the knowledge base: every term and idea in full, a drawer over the app */
 function kbButton() {

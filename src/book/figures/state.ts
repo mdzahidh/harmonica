@@ -1,0 +1,86 @@
+// What a chapter's figures share: the string's pluck point, its switches and the light touch, and what is sounding
+// now (a pluck, or a play button's notes). One state per chapter page; the figures draw from it, and one animation
+// loop runs them only while something moves and only for figures on screen.
+import { DUR, N, TAU, pluck, sounding, survives } from '../modes';
+import { envelope, length, program, stepAt, type Step } from '../listen';
+import { play, type Playing } from '../sound';
+import type { ListenId } from '../book';
+
+export interface Event { at: number; steps: Step[]; pull: number; listen: ListenId | null; handle: Playing }
+export interface Figure { el: Element; draw(now: number): void; visible?: boolean }
+
+export class BookState {
+  /** where the string was last pulled (a fraction of its length from the nut), and how far (−1 … 1) */
+  p = 1 - 25.4 / 648; pull = 0.7;
+  on: boolean[] = Array(N).fill(true);
+  touch: number | null = null;
+  /** the pull being dragged, drawn as the triangle it makes */
+  drag: { p: number; pull: number } | null = null;
+  event: Event | null = null;
+  private figs = new Set<Figure>();
+  private subs = new Set<() => void>();
+  private raf = 0;
+  private timer = 0;
+  private io: IntersectionObserver | null = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver(es => { for (const e of es) for (const f of this.figs) if (f.el === e.target) f.visible = e.isIntersecting; this.kick(); }) : null;
+
+  /** the strengths that sound for a pluck now: the pull's point, less what is switched off or touched */
+  amps() { return sounding(this.p, this.on, this.touch); }
+  /** the unmasked pluck's harmonic 1: the bars' scale */
+  scale() { return Math.abs(pluck(this.p)[0]); }
+
+  add(f: Figure) { f.visible = !this.io; this.figs.add(f); this.io?.observe(f.el); f.draw(performance.now()); }
+  /** something changed that the still pictures show */
+  changed() { const now = performance.now(); for (const f of this.figs) f.draw(now); this.subs.forEach(s => s()); this.kick(); }
+  watch(f: () => void) { this.subs.add(f); }
+
+  /** what is sounding at `now`: the step, its time into it and its strengths (with the switches applied to a pluck) */
+  now(now: number) {
+    const e = this.event;
+    if (!e) return null;
+    const t = (now - e.at) / 1000, s = stepAt(e.steps, Math.max(0, t));
+    if (!s) return null;
+    const amps = e.listen ? s.step.amps : s.step.amps.map((a, i) => (this.on[i] && survives(i + 1, this.touch) ? a : 0));
+    return { e, t, local: t - s.t0, step: s.step, i: s.i, amps, env: envelope(Math.max(t - s.t0, 0.02), s.step.dur, TAU) };
+  }
+  /** the highest strength in what is sounding, so a play button's bars are drawn to one scale */
+  eventScale(e: Event) { return Math.max(...e.steps.flatMap(s => s.amps.map(Math.abs))) || 1; }
+
+  /** pluck the string where it was pulled */
+  pluck() {
+    this.stopEvent();
+    const steps = [{ amps: this.amps(), dur: DUR }];
+    this.event = { at: performance.now(), steps, pull: this.pull, listen: null, handle: play(steps) };
+    this.ends(); this.changed();
+  }
+  /** a play button: its notes, drawn as they sound */
+  listen(id: ListenId) {
+    const was = this.event?.listen;
+    this.stopEvent();
+    if (was === id) { this.changed(); return; }
+    const steps = program(id);
+    this.event = { at: performance.now() + 30, steps, pull: 0.55, listen: id, handle: play(steps) };
+    this.ends(); this.changed();
+  }
+  stopEvent() { this.event?.handle.stop(); this.event = null; clearTimeout(this.timer); }
+  /** the event's end: a timer, so a play button far from the figures still returns to rest when its sound ends */
+  private ends() { const e = this.event!; clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => { if (this.event === e) { this.event = null; this.changed(); } }, e.at - performance.now() + length(e.steps) * 1000 + 30); }
+  /** the switches changed while a pluck rings: the sound follows */
+  remask() { const e = this.event; if (e && !e.listen) e.handle.mask(this.on.map((o, i) => o && survives(i + 1, this.touch))); }
+
+  private active(now: number) { const e = this.event; return !!e && (now - e.at) / 1000 < length(e.steps); }
+  /** run the loop while something moves and a figure that shows it is on screen; then stop (no idle frames) */
+  kick() {
+    if (this.raf) return;
+    const tick = () => {
+      this.raf = 0;
+      const now = performance.now();
+      if (!this.active(now)) { for (const f of this.figs) if (f.visible) f.draw(now); return; }
+      for (const f of this.figs) if (f.visible) f.draw(now);
+      if ([...this.figs].some(f => f.visible)) this.raf = requestAnimationFrame(tick);
+    };
+    if (this.active(performance.now()) && [...this.figs].some(f => f.visible)) this.raf = requestAnimationFrame(tick);
+  }
+  dispose() { this.stopEvent(); if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; this.io?.disconnect(); this.figs.clear(); this.subs.clear(); }
+}
