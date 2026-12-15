@@ -13,8 +13,10 @@ const OPEN: [string, string?][] = [
   ['x32000'], ['xx3210'], ['320002'], ['x02120'], ['xx0222'], ['021100'],
   ['x02010'], ['020000'], ['022030'], ['xx0211'], ['x20202'],
   ['x02222'], ['022120'], ['xx0202'], ['320000'], ['x02212'], ['022020'],
-  ['xx0233', '---134'], ['xx0230'], ['x02230'], ['x02200'], ['022200'], ['020200'], ['xx0213'],
+  ['xx0233', '---134'], ['xx0230', '---13-'], ['x02230'], ['x02200'], ['022200', '-234--'], ['020200'], ['xx0213'],
   ['x32030'], ['x30033'], ['xx0101'], ['320202', '31-2-4'], ['032010'], ['332010'], ['x20003'], ['200232'],
+  // the Cadd9 and C6 every chart has (RNA10)
+  ['x32033', '-21-34'], ['x32210'],
 ];
 /** the movable shapes, frets from the first string played (its root): E-form on the 6th string, A-form on the 5th,
  *  D-form on the 4th, and the top-string forms of the E shape */
@@ -36,6 +38,9 @@ const MOVABLE: Frets[] = [
   // grips taught on their own (R7F12): the C7 form (x3231x), the m6 without its 5th (x3121x), the maj7 on the top four
   // strings, root on the 4th (xx5432 for Gmaj7)
   [x, 0, -1, 0, -2, x], [x, 0, -2, -1, -2, x], [x, x, 0, -1, -2, -3],
+  // and the standard grips the list missed (RNA10): the add9 root on the 4th (xx3213 for Fadd9), the maj9 (x3243x for
+  // Cmaj9), the 13 with the 5th string muted (8x8-9-10-x for C13)
+  [x, x, 0, -1, -2, 0], [x, 0, -1, 1, 0, x], [0, x, 0, 1, 2, x],
 ];
 const chartOf = (fr: Frets) => {
   const xs = fr.map(f => (f === null ? 'x' : String(f)));
@@ -55,9 +60,12 @@ export function standardness(fr: Frets): 0 | 1 | 2 {
 export const isStandard = (fr: Frets) => standardness(fr) > 0;
 /** the fingers methods teach for movable grips where they differ from one finger per fret: a ring-finger barre (Gm7
  *  3x333x: 2 x 3 3 3; C9 x32333: 2 1 3 3 3; RNA6, RNA9), the E-form 7♭9 with the little finger on top (1 3 1 2 1 4,
- *  RNA8) */
+ *  RNA8), the index across two strings (xxx557: 1 1 3, RNA11) */
 const MOVABLE_FINGERS: [Frets, string][] = [
   [[0, x, 0, 0, 0, x], '2-333-'], [[x, 0, -1, 0, 0, 0], '-21333'], [[x, 0, -1, 0, 0, x], '-2133-'], [[0, 2, 0, 1, 0, 1], '131214'],
+  // the index across two strings where charts lay it (RNA11): the maj7 on the top strings (xxx557: 1 1 3), the D-form 6
+  // (x-x-10-12-10-12: 1 3 1 4, as its m6 is 1 3 1 2)
+  [[x, x, x, 0, 0, 2], '---113'], [[x, x, 0, 2, 0, 2], '--1314'],
 ];
 /** the fingers taught for a grip, where the list gives them ('---134'), else null */
 export function taught(fr: Frets): (number | null)[] | null {

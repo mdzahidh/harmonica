@@ -864,6 +864,12 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** the facts in all 12 minor keys; a source and article scan for "plain minor"; the panel sweep for the tritone substitute's level; the text snapshot's diff is the change.
 - **Evidence:** audits/review-rr4-a.md, b §6, audits/review-rr5-a.md, review-rr5-b.md.
 
+### RR6.16 · RNA9, RNA10, RNA11 · Grips and fingers as the charts give them (and G18's upper-triad charts)
+**Tier:** theory · **Status:** done 2026-12-15 RR6.16
+- **Outcome:** the standard grips the list missed are taught (xx3213 add9, x32033 Cadd9, x32210 C6, x3243x maj9, 8x8-9-10-x 13), so Fadd9 at the nut leads with xx3213; the fingerings charts give where the one-finger-per-fret rule differed (xxx557 1 1 3, the D-form 6 1 3 1 4, Esus4 2 3 4, Dsus2 1 3, Cadd9 2 1 3 4); the ring-finger C9 x32333 has its taught fingering (RNA9's E9 x76787 is E7♯9, no 9th grip; the A-shape barre's two fingerings are in the article). An upper-triad chart that leaves out the chord's 3rd says so (G18).
+- **Test:** the fingers and the leading grips in tests/voicings.test.ts; the upper-triad charts in tests/chordShapes.test.ts.
+- **Evidence:** audits/review-rr3-a.md (RNA9–RNA11), b §7.
+
 ## RR7 · The gate
 
 ### RR7.1 · — · A fresh review audit

@@ -63,6 +63,7 @@ export function upperGroup(c: TypedChord, key: Key, keyName: string, ev: ShapeEv
   });
   const avoids = sc.notes.filter(n => n.avoid);
   const bx = boxes(pcOf(key.tonic), !!key.kind)[boxIndex()];
+  const i3 = c.formula.findIndex(f => f === '3' || f === '♭3'), third = i3 >= 0 ? c.notes[i3] : undefined;
   const triadRow = (t: OverTriad) => {
     const lab = new Map<number, string>([[r, '1'], ...t.notes.map((n, i) => [pcOf(n), t.labels[i]] as [number, string])]);
     const tp = new Set(t.notes.map(pcOf)), v = triadOver(r, [...tp], bx.lo);
@@ -72,7 +73,10 @@ export function upperGroup(c: TypedChord, key: Key, keyName: string, ev: ShapeEv
         H('b', {}, `${t.name} over ${pretty(c.root)}`),
         H('span', { class: 'res' }, t.inside ? 'in the chord' : `→ ${t.result}`),
         H('small', {}, t.notes.join(' · '), ' ', H('span', { class: 'formula' }, t.labels.join(' '))),
+        // (the chart holds the root and the triad only: where the triad leaves out the chord's 3rd, the chart says so,
+        // so "Am over D → Dm9" is not taken for a full Dm9: G18)
         ...(v ? [H('small', { class: 'fs' }, fretString(v))] : []),
+        ...(v && third && !tp.has(pcOf(third)) ? [H('small', {}, `Without the 3rd, ${pretty(third)}`)] : []),
         ...(t.avoid ? [H('span', { class: 'avoid-why' }, warnIcon(14), `${t.avoid.label}: ${t.avoid.why}`)] : [])));
     b.title = 'Click to show it on the map';
     const shape: Shape = { name: t.inside ? c.name : t.result, root: r, shape: t.tones.map(([s, f]) => latticeOf(s, f)) };

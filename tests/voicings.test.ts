@@ -202,8 +202,17 @@ describe('RNA5, RNA6, RNA8: grips and fingerings, as methods teach them', () => 
   it('the whole G-form barre does not lead in C major’s box at frets 4–8 (C7 875556, C6 875555, Cadd9 87575x)', () => {
     expect(inG('C7')[0]).not.toBe('875556'); expect(inG('C6')[0]).not.toBe('875555'); expect(inG('Cadd9')[0]).not.toBe('87575x');
   });
-  const F: [string, string][] = [['3x333x', '2-333-'], ['x32333', '-21333'], ['8-10-8-9-8-9', '131214'], ['320202', '31-2-4']];
+  const F: [string, string][] = [['3x333x', '2-333-'], ['x32333', '-21333'], ['8-10-8-9-8-9', '131214'], ['320202', '31-2-4'],
+    // RNA11: as the charts give them
+    ['xxx557', '---113'], ['x-x-10-12-10-12', '--1314'], ['022200', '-234--'], ['xx0230', '---13-'], ['x32033', '-21-34']];
   for (const [fr, want] of F) it(`${fr} is fingered ${want}`, () => expect(fingers(fr)).toBe(want));
+  it('RNA10: the grips every chart has lead where they fit: Fadd9 at the nut is xx3213, not 1030xx; C6 x32210', () => {
+    const lead = (name: string, lo: number) => { const r = readChord(name); if (!r.ok) throw new Error(name);
+      const p = partsOf(r.chord); return boxShapes(p.pcs, p.bass, p.optional, boxes(0, false).find(b => b.lo === lo)!, p.voice).map(fs_)[0]; };
+    expect(lead('Fadd9', 0)).toBe('xx3213');
+    expect(lead('C6', 0)).toBe('x32210');
+    for (const g of ['xx3213', 'x3243x', '8-x-8-9-10-x', 'x32033', 'x32210']) expect(isStandard(chart(g)), g).toBe(true);
+  });
 });
 
 import { playedTwice } from '../src/view/voicings';
