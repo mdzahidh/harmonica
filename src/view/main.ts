@@ -4,7 +4,7 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { drawn, homeMap, keyDegree, keyNameIn, keyOwn, mapRoot, oneNoteName, shownNames, shownTriad, tonicName } from './homeMap';
+import { homeMap, keyDegree, mapRoot, noteTitle, shownNames, shownTriad, tonicName } from './homeMap';
 import { beginnerChordName } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
@@ -737,11 +737,8 @@ function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = n
 // (Beginner: the one name the map draws, the key's or the fret's plain one: R7E6; the Blues view keeps its own)
 const noteNames = (p: Pt) => {
   const n = model.notes.find(x => x.a === p[0] && x.b === p[1]), ns = n?.names ?? names(p);
-  if (settings.level === 'beginner' && settings.mode !== 'blues') return { name: oneNoteName(ns, fret(p), home[0], home[1]).replace(/ \(.*\)$/, '') };
-  // (a key's own note is titled as the map draws it, by the key's spelling: G♯ in A minor, not A♭; decision 21)
-  const kn = settings.mode !== 'blues' && n?.used ? keyNameIn(ns, home[0], home[1]) : null;
-  if (kn) { const name = drawn(kn.replace(/ \(.*\)$/, '')), alt = ns.map(x => drawn(x.replace(/ \(.*\)$/, ''))).find(x => x !== name); return alt ? { name, alt } : { name }; }
-  return shownNames(ns);
+  // (a key's own note is titled as the map draws it, by the key's spelling alone: G♯ in A minor; decision 21, RR2E15)
+  return settings.mode === 'blues' ? shownNames(ns) : noteTitle(ns, fret(p), !!n?.used, settings.level, home);
 };
 function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 
@@ -921,13 +918,11 @@ const chordCtx = (triad: Triad | null, row: Row | null): ChordCtx =>
 const chordEv: ChordEvents = { preview: showMove, close: () => select(null), upper: { chord: sh => upperEv.chord(sh) }, go: p => goTo(p) };
 /** a note's pure pitch, for the Advanced note panel, from the lattice point clicked (notes.ts, `purePitch`) */
 function pureLines(p: Pt, nm: string): string[] {
-  const root = model.notes.find(n => n.root), ns = model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? [];
+  const root = model.notes.find(n => n.root);
   // the rings close only in 12-TET (twelve fifths are one place): a position is no single pure pitch (RB4)
+  // (where the point's lattice name is not the one clicked, purePitch says so: RR2E7)
   if (!root || ringGeo) return [];
-  // the fret's plain name over a lattice detour (D over C𝄪 in F♯ major): say which point this is, as its ratio is that one's
-  const via = ns.length === 2 && /♯♯|♭♭/.test(ns[0]) && !keyOwn(ns[0]) ? drawn(ns[0]) : null;
-  return [...(via ? [`On the lattice this point is ${via}: the same fret as ${nm}, reached by another chain of 5ths and 3rds, so its pure pitch is ${via.replace(/ \(.*\)$/, '')}'s.`] : []),
-    ...purePitch(p[0] - root.a, p[1] - root.b, tonicName(...home), nm)];
+  return purePitch(p[0] - root.a, p[1] - root.b, tonicName(...home), nm);
 }
 /** the selection on the map (and the move shown, or the note's chord): on its own after a redraw of the map alone */
 function paintSelection() {
@@ -1187,7 +1182,7 @@ function showLegend(ends: [string, string]) {
   // (a minor key: V full dominant, v and ♭VII a softer tint, worded per level: decision 22)
   const minorKey = home[1] === 'm', lvl = L.level ?? 'intermediate';
   const DOM: Record<string, [string, string]> = {
-    beginner: ['tension: pulls home', 'a gentler pull home'],
+    beginner: ['tension, pulls home', 'a gentler pull home'],
     intermediate: ['dominant (V): tension, pulls home', 'v, ♭VII: a softer pull, no leading tone'],
     advanced: ['dominant (V): leading tone 7 → 1', 'minor dominant v, subtonic ♭VII: no leading tone'] };
   const sw = (f: string) => swatch(S('rect', { x: 4, y: 2, width: 20, height: 12, rx: 3, fill: FN_FILL[f], stroke: 'var(--ink-2)', 'stroke-width': 1.2 }));

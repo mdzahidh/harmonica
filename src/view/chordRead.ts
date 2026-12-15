@@ -309,7 +309,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     // cadence holds; one named only by its root motion (C → D♭: up a half step) is not where the chord goes
     if (leaves && !holds && !inKey({ tonic: key.tonic, kind: key.kind ? '' : 'm' }, r.chord.notes)) continue;
     const to = numeralFor(key, r.chord), named = holds
-      ? { term: key.kind === 'm' ? r.term.replace(' to ♭VI', '') : r.term, about: r.about } : asMotion(c, r);
+      ? { term: key.kind === 'm' ? r.term.replace(' to ♭VI', '') : r.term, about: r.about } : asMotion(c, r, !!to);
     const at = GOES[key.kind][core]?.indexOf(to.replace(/7$/, '')) ?? -1;
     goes.push({ dir: 'out', other: otherOf(r.chord), nums: `${num} → ${to}`, term: named.term, why: named.about,
       ...voiceMoves(c.notes, r.chord.notes), home: same(r.chord, familyQ(r.chord), tonic, key.kind),
@@ -366,7 +366,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // (a relation between two triads is not one into a 7th chord: Am → Fmaj7 is no leading-tone exchange, A♭7 in C holds
   // a G♭ that C minor lacks, so "both from the parallel minor" and the borrowed ♭VI are the triad's: RR2D15)
   const plainTriad = c.notes.length === 3 && triadQ(c) !== null;
-  const triadOnly = (t: string) => !plainTriad && (/^Leading-tone exchange/.test(t) || (!inside && /^(Borrowed|Relative step|Down a (whole|half) step|Modal mixture|Aeolian rise)/.test(t)));
+  const triadOnly = (t: string) => !plainTriad && (/^Leading-tone exchange/.test(t) || (!inside && /^(Borrowed|Relative step|Down a (whole|half) step|Modal mixture|Up a whole step to ♭VII)/.test(t)));
   const leads: MoveData[] = !known || triadQ(c) === null || restingV || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
     .filter(i => !triadOnly(i.term))
     // (a tritone substitute is jazz harmony, past a first-year player: at Advanced, as where it goes and the
@@ -475,7 +475,12 @@ export function beginnerChordName(name: string, key: ChordCtx['key']): string {
   const sym = name.slice(c.root.length), pc = pcOf(c.root);
   const scale = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, d) => spellUp(key.tonic, d, f));
   const own = scale.find(n => pcOf(n) === pc);
-  if (own) return pretty(own) + sym;
+  // (the key's letter on an E♯, B♯, F♭ or C♭ root only for the key's own chords: E♯° (vii°) in F♯ major, but F major
+  // there is F, not E♯ (E♯ G𝄪 B♯), and Fm in D♯ minor, not E♯m: RR2E4. A root players write keeps the key's letter, the
+  // double sharp or flat inside included, as charts write it: A♯ (V of vi) in F♯ major, G♭m (the borrowed iv) in D♭)
+  const ownNotes = [...scale, ...(key.kind ? [spellUp(key.tonic, 6, 11)] : [])].map(pretty);
+  const clean = (r: string) => !/^(E♯|B♯|F♭|C♭)$/.test(pretty(r)) || !!chordOf(pretty(r) + sym)?.notes.every(n => ownNotes.includes(n));
+  if (own && clean(own)) return pretty(own) + sym;
   const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
   const odd = (root: string) => { const x = chordOf(root + sym); return x ? x.notes.filter(n => /^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(n)).length : 99; };
   const sharpKey = scale.some(n => n.includes('♯')), side = (n: string) => (n.includes(sharpKey ? '♯' : '♭') ? 0 : 1);

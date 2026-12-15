@@ -72,38 +72,42 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   const chordRow = (name: string, numeral: string, root: string, sym: string, what: string) => {
     const t = typeOf(sym === '7' || sym === 'maj7' || sym === 'm7' || sym === 'ø7' || sym === '°' || sym === 'm' ? sym : '');
     const b = H('button', { type: 'button', class: 'irow' }, H('span', { class: 'itxt' },
-      H('span', { class: 'ihead' }, H('b', {}, pretty(name)), H('span', { class: 'rn' }, `(${shownNumeral(numeral, key)})`), H('span', { class: 'term' }, what))));
+      // (Beginner: no Roman numeral in a panel, decision 25; the map keeps its own as marks, decision 26: RR2E1)
+      H('span', { class: 'ihead' }, H('b', {}, pretty(name)), ...(beginner ? [] : [H('span', { class: 'rn' }, `(${shownNumeral(numeral, key)})`)]), H('span', { class: 'term' }, what))));
     return H('li', {}, shows(b, { name: pretty(name), root: pcOf(root), shape: chordOn(root, t).shape }, ev));
   };
   const keyBody: Node[] = [];
-  if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not in the natural minor scale: raised a half step, it is the leading tone, used in the key’s V and V7.' : k.off ?? ''));
+  if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not in the natural minor scale: raised a half step, it is the leading tone, the 3rd of the key’s major chord on the 5th.' : k.off ?? ''));
   else if (!k.onScale) keyBody.push(H('div', { class: 'outside' },
     H('p', {}, beginner ? 'It is not one of the key’s seven notes.' : k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
   else if (k.name && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, k.name[0].toUpperCase() + k.name.slice(1)), `: ${k.tendency}.`));
   if (k.inChords.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
     ...k.inChords.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, beginner ? '' : `its ${c.part}`)))));
   if (k.onIt.length && !beginner) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },
-    ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, c.quality === '7' && key.kind === 'm' && (pcOf(c.root) - pcOf(key.tonic) + 12) % 12 === 7 ? 'with the raised 7th (harmonic minor)' : ''   /* only V7 holds it (R7E1) */)))));
+    ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, (c.quality === '7' || c.quality === '') && key.kind === 'm' && (pcOf(c.root) - pcOf(key.tonic) + 12) % 12 === 7 ? 'with the raised 7th (harmonic minor)' : ''   /* only V and V7 hold it (R7E1) */)))));
   if (k.facts.length && !beginner) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
   // its pure pitch: Advanced only, from the lattice point clicked (N5)
   if (adv && pure?.length) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));
   // one count for notes and chords, said once (decisions 2, 26)
-  const counts = `Degrees count from the tonic, ${pretty(key.tonic)}, against the major scale.`;
+  const counts = `Degrees count from ${beginner ? 'home' : 'the tonic'}, ${pretty(key.tonic)}, against the major scale.`;   // (Beginner's word is "home": RR2E15)
   box.append(group(beginner ? `${n} in ${keyName}` : `Note ${n}: in the context of the key of ${keyName}`, counts, ...keyBody));
 
   // ---- chords built on it, in any key (Beginner: the major and minor chords only)
   const groups = [...new Set(CHORD_TYPES.map(c => c.group))].filter(g => !beginner || g === 'Triads');
+  // (a note where a chord spelled from its name takes a triple sharp or flat, C♭°7's B𝄫♭ or F𝄪+'s C𝄪♯, has the whole
+  // list named from the plain root, B or G, so the list has one root: R7E13, RR2E15)
+  const root = CHORD_TYPES.some(c => chordOn(note, c).notes.some(x => /[♭𝄫]{2,}|[♯𝄪]{2,}/u.test(x))) ? plainName(note) : note, rn = pretty(root);
   const row = (c: ChordType) => {
     // (a chord whose spelling from this name takes a triple sharp or flat, C♭°7's B𝄫♭, is named from the plain
     // root, B°7: R7E13)
-    const on0 = chordOn(note, c), on = on0.notes.some(x => /[♭𝄫]{2,}|[♯𝄪]{2,}/u.test(x)) ? chordOn(plainName(note), c) : on0;
+    const on = chordOn(root, c);
     const b = H('button', { type: 'button', class: 'move crow' }, glyph(on.shape),
       H('span', { class: 'mtxt' },
         H('span', { class: 'ihead' }, H('b', {}, on.name), H('span', { class: 'term' }, c.name)),
         H('small', {}, on.notes.join(' · '), ...(beginner ? [] : [H('span', { class: 'formula' }, `  ${on.formula.join(' ')}`)])),
-        H('span', { class: 'about' }, c.use)));
+        H('span', { class: 'about' }, beginner ? c.plain ?? c.use : c.use)));
     return shows(b, { name: on.name, root: pc, shape: on.shape }, ev);
   };
-  box.append(group(beginner ? `Chords built on ${n}` : 'Any key', beginner ? '' : `Chords with ${n} as the root, the most common first. Each shape is the chord on the map’s lattice.`,
+  box.append(group(beginner ? `Chords built on ${rn}` : 'Any key', beginner ? '' : `Chords with ${rn} as the root, the most common first. Each shape is the chord on the map’s lattice.`,
     ...groups.map(g => sec(g, H('div', { class: 'moves' }, ...CHORD_TYPES.filter(c => c.group === g && (!beginner || c.sym === '' || c.sym === 'm')).map(row))))));
 }
