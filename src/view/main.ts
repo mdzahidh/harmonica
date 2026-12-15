@@ -38,6 +38,8 @@ import './themes.css';
 const themeSwitch = initThemes(import.meta.env.DEV, () => draw());
 
 type Home = [number, '' | 'm'];
+/** the Blues view's region to fit: its chords and leads (F16) */
+let bluesFit: [number, number, number, number] | null = null;
 
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
@@ -465,12 +467,12 @@ function growTo(to: number, done: () => void) {
 const wrapped = (w: MapTriangle['place']) => tri(...w).map(p => (ringGeo ? ringGeo.wrap(p) : p).join()).sort().join('|');
 const samePlace = (u: MapTriangle['place'], v: MapTriangle['place']) => u[0] === v[0] && wrapped(u) === wrapped(v);
 /** fit the view when the map itself changes (a new home, or the other view) */
-function fitOnce(box: [number, number, number, number]) {
+function fitOnce(box: [number, number, number, number], focus: [number, number, number, number] = handle.keyBox) {
   const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
   if (key !== lastHome) {
-    // the map opens on the key's own region, its names large enough to read (U1); ⤢ comes back here, and zooming
-    // out still reaches the whole map
-    pz.fit(box, handle.keyBox); lastHome = key;
+    // the map opens on the key's own region (the Key view: its seven notes and chords; the Blues: its chords and
+    // leads), each note whole, as large as fits (U1, F16); ⤢ comes back here, and zooming out reaches the whole map
+    pz.fit(box, focus); lastHome = key;
   }
 }
 
@@ -510,11 +512,13 @@ function drawBlues() {
     const n = b.note(deg[k][i]), h = fitOver(n, cur), mark = markOver(n, cur);
     return { pt, label: h ? (settings.level === 'advanced' ? String(h) : '✓') : mark === 'blue' ? '~' : 'X', mark };
   })) : null;
-  handle.blues({
+  const majorPts: Pt[][] = [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]];   // A E B; F♯ C♯
+  bluesFit = handle.blues({
     chords: b.chords.map((x, i) => ({ root: at(x.step), name: x.name, numeral: x.numeral, current: i === (bluesLead() ? bluesChord ?? 0 : bluesChord) })),
     pentatonic: settings.penta ? [roots, roots.map(sev)] : null,
-    major: bluesMajor() ? [[0, 1, 2].map(at), [[R[0] - 1, R[1] + 1], [R[0], R[1] + 1]]] : null,   // A E B; F♯ C♯
+    major: bluesMajor() ? majorPts : null,
     lead,
+    fitAlso: [...roots, ...roots.map(sev), ...majorPts.flat()],
   });
   if (selected || selNote) showBluesSelection();
   else {
@@ -530,9 +534,9 @@ function drawBlues() {
   const now = `blues|${home.join()}|${selected ? selected.place.join() : selNote ? 'n' + selNote.join() : bluesChord}`;
   if (now !== shownFor) { panel.scrollTop = 0; shownFor = now; }
   syncBluesBar();
-  // fit what is drawn (its notes are larger than the key's), centred, with an even margin all round
-  const bb = svg.getBBox(), pad = 0.06 * Math.max(bb.width, bb.height);
-  fitOnce(bb.width ? [bb.x - pad, bb.y - pad, bb.width + 2 * pad, bb.height + 2 * pad] : handle.box);
+  // fit the blues' own region (its chords, their ♭7s, both pentatonics' notes), each note whole (F16); zooming out
+  // still reaches the whole map
+  fitOnce(handle.box, bluesFit ?? undefined);
   showBluesLegend();
 }
 /** a chord or a note clicked in the blues: what it is in the blues, and only that */

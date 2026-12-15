@@ -724,4 +724,29 @@ export const SCENARIOS = [
         if (b.fills !== a.fills) bad.push(`${id}: the map's major/minor colors changed`);
         if (b.sizes !== a.sizes) bad.push(`${id}: sizes ${a.sizes} became ${b.sizes}`); }
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'opening-fit', finding: 'F16, F17', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck. Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
+    async run(t) { const bad = [];
+      const key = await t.open('/'); await key.waitForTimeout(400);
+      const kNotes = await key.evaluate(() => [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => /\([1-7]\)/.test(g.textContent)).length);
+      if (kNotes < 7) bad.push(`Key view: ${kNotes} scale notes drawn`);
+      const cut = await key.evaluate(() => { const svg = document.querySelector('svg.map').getBoundingClientRect(), dock = document.querySelector('.dock')?.getBoundingClientRect();
+        const side = document.querySelector('.mapside .legend')?.getBoundingClientRect(), bottom = dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom;
+        const left = side && side.width ? Math.max(svg.left, side.right) : svg.left;
+        return [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => /\([1-7]\)/.test(g.textContent)).map(g => [g.textContent, g.querySelector('circle').getBoundingClientRect()])
+          .filter(([, r]) => r.top >= svg.top - 0.5 && r.bottom <= bottom + 0.5 && r.left >= left - 0.5 && r.right <= svg.right + 0.5).map(([n]) => n.match(/\(([1-7])\)/)[1]); });
+      // (the map repeats notes: each of the seven degrees needs one whole copy)
+      const missing = ['1', '2', '3', '4', '5', '6', '7'].filter(d => !cut.includes(d));
+      if (missing.length) bad.push(`Key view: no whole copy of degree ${missing.join(', ')}`);
+      const bl = await t.open('/?view=blues'); await bl.waitForTimeout(400);
+      const bcut = await bl.evaluate(() => { const svg = document.querySelector('svg.map').getBoundingClientRect(), dock = document.querySelector('.dock')?.getBoundingClientRect();
+        const side = document.querySelector('.mapside .legend')?.getBoundingClientRect(), bottom = dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom;
+        const left = side && side.width ? Math.max(svg.left, side.right) : svg.left;
+        return [...document.querySelectorAll('svg.map .bchord, svg.map .bsev')].map(e => e.getBoundingClientRect())
+          .filter(r => r.top < svg.top - 0.5 || r.bottom > bottom + 0.5 || r.left < left - 0.5 || r.right > svg.right + 0.5).length; });
+      if (bcut) bad.push(`Blues view: ${bcut} of the chords and ♭7s cut off`);
+      await bl.locator('button.bar').nth(4).click(); await bl.waitForTimeout(150);
+      const w = await bl.evaluate(() => { const px = e => e ? parseFloat(getComputedStyle(e).strokeWidth) * (e.getScreenCTM()?.a ?? 1) : 0;
+        return { own: Math.max(...[...document.querySelectorAll('svg.map .bchord')].map(px)), sel: Math.max(0, ...[...document.querySelectorAll('svg.map g.sel *')].map(px)) }; });
+      if (!(w.sel > w.own * 1.8)) bad.push(`Blues view: the pick's outline (${w.sel.toFixed(1)}px) does not stand out from the chords' (${w.own.toFixed(1)}px)`);
+      check(!bad.length, bad.join(' · ')); } },
 ];

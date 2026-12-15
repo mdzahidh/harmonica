@@ -82,6 +82,8 @@ export interface BluesOverlay {
   major: Pt[][] | null;
   /** the lead over the current chord: each pentatonic point's harmonic number, or X */
   lead: { pt: Pt; label: string; mark: Mark }[] | null;
+  /** points the view must hold whether or not they are shown: both pentatonics' notes (F16) */
+  fitAlso?: Pt[];
 }
 /** a move between the selected chord and another, shown on the map: the other chord's shape and an arrow
  *  for each voice that moves (pitch classes; the view places the other chord next to the selected one) */
@@ -114,7 +116,8 @@ export interface MapHandle {
   chord(c: { name: string; root: number; shape: Pt[] } | null, look?: 'pick' | 'move', steps?: StepBadge[], at?: Pt[] | null): void;
   /** where the move shown last drew its other chord (lattice points, in the shape's order), null with none */
   moveAt(): Pt[] | null;
-  blues(b: BluesOverlay | null): void;
+  /** draw the blues over the map; returns the region to fit: its chords, their ♭7s and both pentatonics' notes */
+  blues(b: BluesOverlay | null): [number, number, number, number] | null;
   /** the flat map folding into the circle of fifths: 0 the map … 1 the top three rows in one line of fifths …
    *  2 bent into a circle … 3 the plain circle; done() when it gets there */
   circle(to: number, animate: boolean, done?: () => void): void;
@@ -627,9 +630,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   // ---- the blues view
   const PENT = '#2563eb', MAJ = '#db2777';
-  function blues(b: BluesOverlay | null) {
+  function blues(b: BluesOverlay | null): [number, number, number, number] | null {
     gBluesBase.replaceChildren(); gBlues.replaceChildren();
-    if (!b) return;
+    if (!b) return null;
     // everything but the blues steps back: the lattice, the other chords, and the notes the blues does not use
     const focus = new Set([...b.chords.flatMap(c => { const [a, bb] = c.root; return [c.root, [a, bb + 1], [a + 1, bb], [a + 2, bb - 1]] as Pt[]; }),
       ...(b.pentatonic ?? []).flat(), ...(b.major ?? []).flat()].map(id));
@@ -640,19 +643,21 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const sevens: Pt[] = [];
     for (const c of b.chords) {
       const [a, bb] = c.root, q: Pt[] = [c.root, [a, bb + 1], [a + 1, bb]], sev: Pt = [a + 2, bb - 1];
-      const w = FS * (c.current ? 0.42 : 0.26), cp = q.map(P);
+      // (outlined thin, as the Key view outlines its chords: the thick outline is the user's selection alone; the chord
+      // in play is the deeper fill: F17)
+      const w = FS * 0.12, cp = q.map(P);
       const cx = (cp[0][0] + cp[1][0] + cp[2][0]) / 3, cy = (cp[0][1] + cp[1][1] + cp[2][1]) / 3;
-      gBluesBase.append(S('polygon', { points: pts(q), fill: c.current ? '#fde9c8' : '#fdf3e1', stroke: 'var(--map-ink)', 'stroke-width': w, 'stroke-linejoin': 'round' }));
-      if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: 'var(--map-ink)',
-        'stroke-width': beginner ? w : w * 1.5, 'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
+      gBluesBase.append(S('polygon', { class: 'bchord', points: pts(q), fill: c.current ? '#fbd9a6' : '#fdf3e1', stroke: 'var(--mute)', 'stroke-width': w, 'stroke-linejoin': 'round' }));
+      if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: 'var(--mute)',
+        'stroke-width': beginner ? w * 1.5 : w * 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
       if (has.has(id(sev))) sevens.push(sev);
       gBluesBase.append(S('text', { x: cx, y: cy + FS * 0.2, 'font-size': FS * 1.1, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle' }, c.name),
         S('text', { x: cx, y: cy + FS * 1.05, 'font-size': FS * 0.7, 'font-weight': 600, fill: 'var(--mute)', 'text-anchor': 'middle' }, c.numeral));
     }
-    // the ♭7s: a dark ring, as bold as the chord outlines, and a tag
+    // the ♭7s: a ring as fine as the chord outlines, and a tag
     for (const p of sevens) {
       const [x, y] = P(p);
-      gBlues.append(S('circle', { cx: x, cy: y, r: NR * 1.02, fill: 'none', stroke: 'var(--map-ink)', 'stroke-width': FS * 0.26 }),
+      gBlues.append(S('circle', { class: 'bsev', cx: x, cy: y, r: NR * 1.02, fill: 'none', stroke: 'var(--mute)', 'stroke-width': FS * 0.12 }),
         S('text', { x: x - NR * 1.05, y: y + NR * 1.25, 'font-size': FS * 0.75, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle',
           stroke: 'var(--map-bg)', 'stroke-width': FS * 0.18, 'paint-order': 'stroke' }, '♭7'));
     }
@@ -677,6 +682,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       gBlues.append(S('circle', { cx: bx, cy: by, r: NR * 0.4, fill: col, stroke: 'var(--map-bg)', 'stroke-width': NR * 0.06 }),
         S('text', { x: bx, y: by + NR * 0.15, 'font-size': NR * (n.label === '~' ? 0.62 : 0.46), 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, n.label));
     }
+    // the region to fit (F16): the chords, their ♭7s and every note of both pentatonics (shown or not, so a toggle does
+    // not move the map), each note whole with its rings and badge
+    const fitPts = [...b.chords.flatMap(c => { const [a, bb] = c.root; return [c.root, [a, bb + 1], [a + 1, bb], [a + 2, bb - 1]] as Pt[]; }),
+      ...(b.fitAlso ?? [])].map(P), pad = NR * 1.9;
+    const xs = fitPts.map(p => p[0]), ys = fitPts.map(p => p[1]), x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+    return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0];
   }
 
   // ---- the circle of fifths. A note's place on the line of fifths is k = a + 4b: a step right is a fifth,
@@ -757,11 +768,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const focus = (): [number, number] | null => chordAt ?? (selPlace ? centroid(tri(...selPlace)) : selPoint ? P(selPoint) as [number, number] : null);
   // a link asked for by a click that redrew the map: drawn once whoever redrew it has selected the original
   if (nextLink) { const l = nextLink; nextLink = null; requestAnimationFrame(() => { if (gLink.isConnected) drawLink(...l); }); }
-  // the key's region: its six chords and the diminished chord's notes, padded by a note circle and a little more
-  // and the diminished chord's name beside its band (shown with Scale boundary: a toggle must not put it off-screen)
+  // the key's region: its six chords (they hold all seven notes; the diminished chord's chain runs a row lower, and
+  // fitting it too shrank the names below readable: F16, LAYOUT-1), each note whole, and the diminished chord's
+  // name beside its band (shown with Scale boundary: a toggle must not put it off-screen)
   const [dx, dy] = dimAt(cp);
-  const kp = [...[...m.keyPlaces.flatMap(p => tri(...p)), ...m.tritone.chain].map(P),
-    [dx + dimW, dy] as [number, number]], pad = NR * 0.7;   // (a ring's outer edge may be clipped: the names' size comes first)
+  const kp = [...m.keyPlaces.flatMap(p => tri(...p)).map(P),
+    [dx + dimW, dy] as [number, number]], pad = NR * 1.05;   // (each of the scale’s notes whole: F16; no more, so the names stay readable, LAYOUT-1)
   const kx = kp.map(p => p[0]), ky = kp.map(p => p[1]), x0 = Math.min(...kx) - pad, y0 = Math.min(...ky) - pad;
   const keyBox: [number, number, number, number] = kp.length ? [x0, y0, Math.max(...kx) + pad - x0, Math.max(...ky) + pad - y0] : box;
   return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };

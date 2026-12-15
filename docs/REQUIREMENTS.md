@@ -196,7 +196,7 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| LAYOUT-1 | On a desktop screen (1440 × 900) the map, the panel and the neck are all in view, and every chord and note name on the map is large enough to read (`audit.json`, `readable`). | G6 | M | 🟡 | `ui-check: map-readable` |
+| LAYOUT-1 | On a desktop screen (1440 × 900) the map, the panel and the neck are all in view, and every chord and note name on the map is large enough to read (`audit.json`, `readable`). | G6 | M | 🟡 | `ui-check: map-readable`, `ui-check: opening-fit` |
 | LAYOUT-2 | On a phone the page does not scroll sideways, and what a tap opens is on screen. | G6, G9 | M | 🟡 | `ui-check: phone` |
 | LAYOUT-3 | On a tablet the layout uses the screen in both orientations. | G6 | C | ⬜ | |
 | LAYOUT-4 | What is being looked at is bold; everything else is dimmed or hidden (the key's notes behind a chord on the neck). | G6, G7 | M | ✅ | manual: a chord on the neck in one box |
@@ -232,7 +232,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | UXC-1 | One name for each concept, everywhere: on the map, in the panels, in the tooltips and in the knowledge base. | G9, G1 | M | 🟡 | `ui-check: one-name`, `audit: never-shown`, `plain: Beginner’s move names, each true of its row (RR5.11)`, `plain: Beginner’s degree words match the map’s note numbers (decision 19, RSA11)`, `ui-check: beginner-prl`, manual: review audit |
 | UXC-2 | One color for each meaning, everywhere: home, each function, each kind of fit. | G9, G7 | M | ✅ | `home: the major triad on the 5th has the numeral V and the dominant color, in all 12 minor keys; v keeps its own`, manual: review audit |
-| UXC-3 | The same kind of control looks and behaves the same everywhere (every fold, every close, every picked row). | G9 | S | 🟡 | manual: review audit |
+| UXC-3 | The same kind of control looks and behaves the same everywhere (every fold, every close, every picked row). | G9 | S | 🟡 | `ui-check: opening-fit`, manual: review audit |
 
 ### FAM — Familiar
 
