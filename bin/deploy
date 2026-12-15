@@ -16,7 +16,7 @@ echo "== ui-check"; bash bin/ui-check --full || { echo "error: a ui-check scenar
 echo "== audit (AUDIT.md)"
 bash bin/audit || { echo "error: the audit has High findings: fix them before deploying (AUDIT.md §2)" >&2; exit 1; }
 echo "== build";    npm run -s build
-echo "== would deploy:"; git log --oneline "main..$branch"
+echo "== would deploy:"; git --no-pager log --oneline "main..$branch"
 [ "${1:-}" != --check ] || { echo "== check only: nothing deployed"; exit 0; }
 git branch -f main "$branch"
 git push -q origin "$branch" main
