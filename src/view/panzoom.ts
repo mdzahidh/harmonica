@@ -2,7 +2,11 @@
 // the pointer; a drag or a plain scroll pans. A scroll over the map never scrolls the page.
 // A drag longer than a few pixels swallows the click that follows, so panning never moves home.
 export interface PanZoom {
-  fit(box: [number, number, number, number]): void;
+  /** show `focus` (else the box) whole; zooming out still reaches the whole box */
+  fit(box: [number, number, number, number], focus?: [number, number, number, number]): void;
+  /** the map's space changed (a panel opened, the neck folded): fit again, unless the user has zoomed or panned
+   *  since the last fit, whose view is then kept (U1) */
+  refit(): void;
   /** f > 0: zoom by f, as the +/- buttons do (eased, about focus, in map units, which glides to the middle of the
    *  map's visible part; with none, about that middle); 0: fit again, eased */
   zoom(f: number, focus?: [number, number] | null): void;
@@ -12,6 +16,7 @@ export interface PanZoom {
  *  keeps the map clear of them */
 export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1], last: [number, number, number, number] = [0, 0, 1, 1];
+  let wholeW = 1, touched = false;     // touched: the user zoomed or panned since the last fit
   // --upx: map units per screen pixel, so CSS can draw lines a fixed number of screen pixels wide
   // and each hairline (line.hair) 1.3 screen px wide, set as its attribute: WebKit does not repaint a line whose
   // width comes from a calc() on --upx when only the variable changes (edges went missing in Safari after a zoom)
@@ -58,7 +63,8 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     return [vb[0] - ox + (cx - r.left) * s, vb[1] - oy + (cy - r.top) * s, s];
   };
   // the width a zoom may reach: from a sixth of the fitted view to half again as wide; the gestures and the buttons alike
-  const clampW = (w: number) => Math.min(home[2] * 1.5, Math.max(home[2] / 6, w));
+  // (with a focus, zooming out reaches the whole box: wholeW is its fitted width)
+  const clampW = (w: number) => Math.min(Math.max(home[2] * 1.5, wholeW * 1.1), Math.max(home[2] / 6, w));
   const zoomAt = (f: number, cx?: number, cy?: number) => {
     stop();
     const r = svg.getBoundingClientRect();
@@ -67,12 +73,13 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     vb = [ux - (ux - vb[0]) * k, uy - (uy - vb[1]) * k, vb[2] * k, vb[3] * k];
     set();
   };
-  new ResizeObserver(scale).observe(svg);                    // the same view in a wider or narrower box
+  // a wider or narrower box: fitted again while the user has not moved the map, else the same view
+  new ResizeObserver(() => { if (!touched && !raf) { vb = fitted(last); home = [...vb]; set(); } else scale(); }).observe(svg);
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   // a scroll over the map moves the map, never the page: a plain scroll (two fingers on a trackpad, the wheel, or
   // shift + wheel across) pans it, ⌘ + scroll (Ctrl + scroll off the Mac) or a pinch zooms about the pointer
   svg.addEventListener('wheel', e => {
-    e.preventDefault();
+    e.preventDefault(); touched = true;
     const px = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;              // lines and pages to pixels
     const dx = e.deltaX * px, dy = e.deltaY * px;
     // a trackpad pinch arrives as a wheel event with ctrlKey set, on every platform
@@ -102,11 +109,12 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
       moved += Math.abs(dx) + Math.abs(dy);
       if (moved > 6) {
         if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId);
+        touched = true;
         const s = toUser(0, 0)[2];
         vb[0] -= dx * s; vb[1] -= dy * s; set(); svg.classList.add('panning');
       }
     } else if (ptrs.size === 2) {
-      moved = 99;
+      moved = 99; touched = true;
       const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
       if (pinch0) zoomAt(d / pinch0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
       pinch0 = d;
@@ -125,8 +133,10 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     return [box[0] - L * s - (w * s - box[2]) / 2, box[1] - (h * s - box[3]) / 2, r.width * s, r.height * s];
   };
   return {
-    fit(box) { last = box; stop(); vb = fitted(box); home = [...vb]; set(); },
+    refit() { if (touched || raf) return; vb = fitted(last); home = [...vb]; set(); },
+    fit(box, focus) { last = focus ?? box; touched = false; stop(); wholeW = fitted(box)[2]; vb = fitted(last); home = [...vb]; set(); },
     zoom(f, focus) {
+      touched = f !== 0;
       if (f === 0) {                                  // fit again, clear of what lies over the map now, eased
         const from = [...vb], to = fitted(last); home = [...to];
         glide(e => { vb = from.map((v, k) => k < 2 ? v + (to[k] - v) * e : v * Math.pow(to[k] / v, e)); set(); });

@@ -753,7 +753,7 @@ The app's own model called its own, one explanation called one explanation, stan
 Done with Zahid, by day: he converges by reacting to a running build.
 
 ### RR6.1 · U1 · The map opens readable
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-14 RR6.1
 - **Outcome (requirement LAYOUT-1):** at 1440 × 900 a fresh load shows chord names of 11px or more and note
   names of 9px or more (`audit.json`, `readable`), with the panel open and the neck in view. The map refits
   when the panel or the neck opens or folds. Only zoom and fit change: the geometry is locked.

@@ -369,6 +369,7 @@ function fitPanels() {
   if (!wide.matches) rightCol.style.height = '';
   // from its top (12px off the window's, once scrolled) down to the stage's bottom, or to the window's
   else rightCol.style.height = `${Math.round(Math.min(innerHeight - 12, stage.getBoundingClientRect().bottom) - Math.max(12, rightCol.getBoundingClientRect().top))}px`;
+  pz.refit();   // the map's free space changed: the key fitted again, unless the user moved the map (U1)
 }
 new ResizeObserver(fitPanels).observe(dock);
 // and when what the dock shows changes (its text's height sets the dock's own)
@@ -452,10 +453,9 @@ const samePlace = (u: MapTriangle['place'], v: MapTriangle['place']) => u[0] ===
 function fitOnce(box: [number, number, number, number]) {
   const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
   if (key !== lastHome) {
-    pz.fit(box); lastHome = key;
-    // on a phone the whole map is too small to read: start on the key, pinch or drag for the rest
-    const w = svg.clientWidth;
-    if (w && w < 640) pz.zoom(Math.min(2.4, 640 / w * 1.1));
+    // the map opens on the key's own region, its names large enough to read (U1); ⤢ comes back here, and zooming
+    // out still reaches the whole map
+    pz.fit(box, handle.keyBox); lastHome = key;
   }
 }
 

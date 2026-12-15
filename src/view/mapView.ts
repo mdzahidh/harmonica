@@ -90,6 +90,8 @@ export interface StepBadge { pc: number; dir: 1 | -1; title: string; show?(): vo
 export interface MapHandle {
   /** the content's bounds in lattice units (x, y, w, h) */
   box: [number, number, number, number];
+  /** the key's own region (its chords and its diminished chord, with their notes): where the map opens (U1) */
+  keyBox: [number, number, number, number];
   select(s: Selection | null): void;
   transition(t: TransitionView | null): void;
   /** a selected note (its lattice point), instead of a chord */
@@ -179,7 +181,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${t.numeral})` : '');
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
-    const fsName = Math.min(cn.includes('/') ? FS * 0.85 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
+    const fsName = Math.min(cn.includes('/') ? FS * 0.9 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
     const showDist = (L.vl || L.td) && !t.faded;
     const dist = t.home ? 'home' : distText(r.vl, r.td12, L), dy = (showDist ? 0 : FS * 0.35) * ts;
     // (Beginner: a repeat is a blank ghost; a click still shows where the map has it)
@@ -232,19 +234,22 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     for (let i = 0; i < ch.length - 1; i++) if (!cnt.has([ch[i], ch[i + 1]].map(id).sort().join('|'))) bold([ch[i], ch[i + 1]]);
   }
 
-  // 4. the tritone: broad red band along vii° (ii° in minor), rings on its ends, a label below
+  // 4. the tritone: broad red band along vii° (ii° in minor), rings on its ends, a label beside the outer one
   const cp = ch.map(P), v7 = m.tritone.row;
+  const dimLines = ([[dimLabel(m.tritone), FS, 700, '#111827'], ...(beginner ? [] : [[`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, FS * 0.72, 700, '#c53030'] as const]),
+    [distText(v7.vl, v7.td12, L), FS * 0.68, 500, '#111827']] as const).filter(l => l[0]);
+  // the label's width, from its lines (bold sans: about 0.6 of the type size a character)
+  const dimW = Math.max(...dimLines.map(([t, f]) => [...t].length * f * 0.6));
+  const dimAt = (c: number[][]): [number, number] => geo ? [c[0][0] + 0.55, c[0][1] - 0.35] : [c[2][0] + NR * 1.3 + FS * 0.3, c[2][1] - FS * 0.3];
   if (L.scale) {
   gTt.append(S('polyline', { points: cp.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.32,
     'stroke-width': FS * 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  const [lx, ly] = geo ? [cp[0][0] + 0.55, cp[0][1] - 0.35] : [cp[2][0] + 0.48, cp[2][1] + 0.5];   // rings: by the outer end
+  const [lx, ly] = dimAt(cp);   // beside the ring at the outer end, where the map has width to spare
   // the label is the chord's handle: it has no triangle of its own, so the name takes the click (M6). Beginner
   // reads the chord's name only: "tritone" is a term for later, and the legend says what the band is
   const dimG = S('g', { class: 'dimlab', ...(L.pickDim ? { role: 'button', tabindex: '0', 'aria-label': `${dimLabel(m.tritone)}: read this chord`, cursor: 'pointer', 'pointer-events': 'all' } : {}) });
-  const dimLines = ([[dimLabel(m.tritone), FS, 700, '#111827'], ...(beginner ? [] : [[`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, FS * 0.72, 700, '#c53030'] as const]),
-    [distText(v7.vl, v7.td12, L), FS * 0.68, 500, '#111827']] as const).filter(l => l[0]);
   if (L.pickDim) dimG.append(S('title', {}, 'Click to read this chord'),
-    S('rect', { x: lx - FS * 0.3, y: ly - FS * 1.15, width: FS * 6.2, height: FS * (dimLines.length * 0.95 + 0.5), fill: 'transparent' }));
+    S('rect', { x: lx - FS * 0.3, y: ly - FS * 1.15, width: dimW + FS * 0.6, height: FS * (dimLines.length * 0.95 + 0.5), fill: 'transparent' }));
   dimLines.forEach(([txt, f, w, col], i) => dimG.append(S('text', { x: lx, y: ly + FS * (i * 0.95 - 0.2), 'font-size': f, 'font-weight': w, fill: col }, txt)));
   if (L.pickDim) { const go = (e: Event) => { e.stopPropagation(); L.pickDim!(); };
     dimG.addEventListener('click', go);
@@ -308,7 +313,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // (the fret's plain name over a lattice detour carries no degree either: the degree belongs to another point, D (♭6)
       // at 8/5 where this one is C𝄪, 25/16, in F♯ major)
       const lattice = dbl && i === 1 && !beginner, txt = drawn(n.used && i === 0 && !dbl ? ln : ln.replace(/ \(.*\)$/, ''));
-      g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.58, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
+      g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.8, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
         fill: lattice ? mute : ink, 'text-anchor': 'middle' }, txt));
     });
     if (dbl) {
@@ -731,5 +736,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const focus = (): [number, number] | null => chordAt ?? (selPlace ? centroid(tri(...selPlace)) : selPoint ? P(selPoint) as [number, number] : null);
   // a link asked for by a click that redrew the map: drawn once whoever redrew it has selected the original
   if (nextLink) { const l = nextLink; nextLink = null; requestAnimationFrame(() => { if (gLink.isConnected) drawLink(...l); }); }
-  return { box, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };
+  // the key's region: its six chords and the diminished chord's notes, padded by a note circle and a little more
+  // and the diminished chord's name beside its band (shown with Scale boundary: a toggle must not put it off-screen)
+  const [dx, dy] = dimAt(cp);
+  const kp = [...[...m.keyPlaces.flatMap(p => tri(...p)), ...m.tritone.chain].map(P),
+    [dx + dimW, dy] as [number, number]], pad = NR * 0.7;   // (a ring's outer edge may be clipped: the names' size comes first)
+  const kx = kp.map(p => p[0]), ky = kp.map(p => p[1]), x0 = Math.min(...kx) - pad, y0 = Math.min(...ky) - pad;
+  const keyBox: [number, number, number, number] = kp.length ? [x0, y0, Math.max(...kx) + pad - x0, Math.max(...ky) + pad - y0] : box;
+  return { box, keyBox, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };
 }

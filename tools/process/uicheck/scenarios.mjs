@@ -69,11 +69,17 @@ export const SCENARIOS = [
         return { text: p.innerText.trim(), shown: b.width > 150 && b.height > 30 && b.left < innerWidth && b.top < innerHeight && getComputedStyle(p).visibility !== 'hidden' && !document.querySelector('.rightcol').classList.contains('folded') }; });
       check(r.shown && /click/i.test(r.text), `the first instruction is not on screen (the details panel is ${r.shown ? 'shown but says nothing to do' : 'folded away'})`); } },
 
-  { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen, every chord name and note name on the map is large enough to read.',
-    async run(t) { const pg = await t.open('/'), want = t.cfg.readable;
-      const h = await pg.evaluate(() => { const hs = sel => [...document.querySelectorAll(sel)].filter(e => !/^[★\s]*$/.test(e.textContent)).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
-        return { chord: Math.min(...hs('.mapwrap svg g.tri text')), note: Math.min(...hs('.mapwrap svg g.note text')) }; });
-      check(h.chord >= want.chord_name_px && h.note >= want.note_name_px, `the smallest chord name is ${h.chord.toFixed(1)}px high (at least ${want.chord_name_px}) and the smallest note name ${h.note.toFixed(1)}px (at least ${want.note_name_px})`); } },
+  { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen (1440 × 900) the map opens on the key, and every chord name and note name on it is large enough to read; it stays so with the details panel open, and with the neck folded and opened again.',
+    async run(t) { const pg = await t.open('/'), want = t.cfg.readable, bad = [];
+      const measure = async where => { await pg.waitForTimeout(450);
+        const h = await pg.evaluate(() => { const hs = sel => [...document.querySelectorAll(sel)].filter(e => !/^[★\s]*$/.test(e.textContent)).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
+          return { chord: Math.min(...hs('.mapwrap svg g.tri text')), note: Math.min(...hs('.mapwrap svg g.note text')) }; });
+        if (!(h.chord >= want.chord_name_px && h.note >= want.note_name_px)) bad.push(`${where}: the smallest chord name is ${h.chord.toFixed(1)}px high (at least ${want.chord_name_px}) and the smallest note name ${h.note.toFixed(1)}px (at least ${want.note_name_px})`); };
+      await measure('as it opens');
+      await pg.click('.rightcol .rc-fold'); await measure('with the details panel open');
+      await pg.click('.dock-bar'); await measure('with the neck folded');
+      await pg.click('.dock-bar'); await measure('with the neck open again');
+      check(!bad.length, some(bad, 4)); } },
 
   { name: 'pick-key', does: 'Click each of the 24 keys: the map, the neck and the address follow, with no error.',
     async run(t) { const pg = await t.open('/');
