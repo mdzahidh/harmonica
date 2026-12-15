@@ -18,6 +18,10 @@ export interface Layers {
   color: 'off' | 'mm' | 'td' | 'vl' | 'fn';   // off: bare (the blues view); mm: major / minor; td, vl: the book's Parula code; fn: function in the key
   /** the learner's level: how much the map says (Beginner: no faded names, one spelling per note, no fret counts) */
   level?: 'beginner' | 'intermediate' | 'advanced';
+  /** Beginner: the one name a chord is drawn with (the key's own spelling; `oneChordName`) */
+  oneName?: (names: string[]) => string;
+  /** the key's diminished chord, clicked on its label (it has no triangle: finding M6) */
+  pickDim?: () => void;
 }
 /** function in the key, Riemann's three: home (and its stand-ins) at rest, away, the tension that pulls home */
 export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4' };
@@ -122,7 +126,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const pat = patternDefs(svg, 0.17);
   const root = S('g'), layer = (cls: string) => { const g = S('g', { class: cls }); root.append(g); return g; };
   const gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
-    gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
+    gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gDim = layer('dim'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
     gLink = layer('links');
   gLink.setAttribute('pointer-events', 'none');
   gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none'); gPick.setAttribute('pointer-events', 'none');
@@ -171,7 +175,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle', 'pointer-events': 'none' };
     if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME, 'pointer-events': 'none' }, '★'));
     // (a root spelled with a double sharp or flat comes second, after the fret's plain name, as the notes' do)
-    const cn = (t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+    const cn = (beginner && L.oneName ? [L.oneName(t.names)] : t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${t.numeral})` : '');
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
@@ -234,9 +238,18 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   gTt.append(S('polyline', { points: cp.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#e53e3e', 'stroke-opacity': 0.32,
     'stroke-width': FS * 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   const [lx, ly] = geo ? [cp[0][0] + 0.55, cp[0][1] - 0.35] : [cp[2][0] + 0.48, cp[2][1] + 0.5];   // rings: by the outer end
-  ([[dimLabel(m.tritone), 0, FS, 700, '#111827'], [`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, 1, FS * 0.72, 700, '#c53030'],
-    [distText(v7.vl, v7.td12, L), 2, FS * 0.68, 500, '#111827']] as const).forEach(([txt, i, f, w, col]) =>
-    txt && gTt.append(S('text', { x: lx, y: ly + FS * (i * 0.95 - 0.2), 'font-size': f, 'font-weight': w, fill: col }, txt)));
+  // the label is the chord's handle: it has no triangle of its own, so the name takes the click (M6). Beginner
+  // reads the chord's name only: "tritone" is a term for later, and the legend says what the band is
+  const dimG = S('g', { class: 'dimlab', ...(L.pickDim ? { role: 'button', tabindex: '0', 'aria-label': `${dimLabel(m.tritone)}: read this chord`, cursor: 'pointer', 'pointer-events': 'all' } : {}) });
+  const dimLines = ([[dimLabel(m.tritone), FS, 700, '#111827'], ...(beginner ? [] : [[`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, FS * 0.72, 700, '#c53030'] as const]),
+    [distText(v7.vl, v7.td12, L), FS * 0.68, 500, '#111827']] as const).filter(l => l[0]);
+  if (L.pickDim) dimG.append(S('title', {}, 'Click to read this chord'),
+    S('rect', { x: lx - FS * 0.3, y: ly - FS * 1.15, width: FS * 6.2, height: FS * (dimLines.length * 0.95 + 0.5), fill: 'transparent' }));
+  dimLines.forEach(([txt, f, w, col], i) => dimG.append(S('text', { x: lx, y: ly + FS * (i * 0.95 - 0.2), 'font-size': f, 'font-weight': w, fill: col }, txt)));
+  if (L.pickDim) { const go = (e: Event) => { e.stopPropagation(); L.pickDim!(); };
+    dimG.addEventListener('click', go);
+    dimG.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go(e); } }); }
+  gDim.append(dimG);   // above the notes: a faded repeat's circle beside the band would take the click
   }
 
   const noteEls: { g: SVGElement; a: number; b: number; used: boolean }[] = [];
@@ -653,7 +666,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const moving = noteEls.filter(e => e.b >= b1 - 2), rest = noteEls.filter(e => e.b < b1 - 2);
   const offs = moving.map(e => e.a + 4 * e.b - tk), lo = Math.min(...offs), hi = Math.max(...offs);
   const sl = Math.min((bw - 1.2) / (hi - lo), 1.1), sc = 2 * Math.PI * R / 12, mid = (lo + hi) / 2;
-  const faders = [gTris, gEdges, gKey, gTt, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues];
+  const faders = [gTris, gEdges, gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues];
   const NC = NR * 0.95;                                     // a note's radius on the circle of fifths
   const homeN = m.notes.find(n => n.root);
   if (!geo) gCircle.append(plainCircle(ringG, homeN ? homeN.a + 4 * homeN.b : tk));

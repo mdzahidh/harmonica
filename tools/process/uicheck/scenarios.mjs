@@ -426,6 +426,23 @@ export const SCENARIOS = [
       for (const re of [/\bfundamentals\b/i, /the parent/i, /the Blues Bend/, /\bclash/i, /semitone/i]) if (re.test(all)) bad.push(`the Blues view says ${re}`);
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'beginner-map', finding: 'M3, M6', does: 'In E♭ major at Beginner every chord on the map has one name (the home chord reads "E♭ (I)", never "E♭ / D♯"), and no note carries a caret. Turn Scale boundary on: the legend says what the red band is ("D°, the key\'s one diminished chord"), the map does not say "tritone", and a click on the name "D° (vii°)" opens that chord\'s panel, as a click on any of the other six does. At Intermediate the same click works too.',
+    async run(t) { const bad = [], pg = await t.open('/#3'); await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150);
+      const labels = await pg.$$eval('.mapwrap svg g.tri text', e => e.map(x => x.textContent ?? '').filter(x => x && x !== '★'));
+      const two = labels.filter(x => / \/ /.test(x)); if (two.length) bad.push(`chords with two names: ${two.slice(0, 4).join(', ')}`);
+      if (!labels.includes('E♭ (I)')) bad.push(`the home chord is not "E♭ (I)": ${labels.filter(x => /\(I\)/.test(x)).join(', ')}`);
+      const all = (await pg.textContent('.mapwrap svg')) ?? ''; if (/\u0302/.test(all)) bad.push('a caret degree on the map');
+      await pg.click('button.toggle[data-l=scale]'); await pg.waitForTimeout(150);
+      const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
+      if (!/D°, the key’s one diminished chord/.test(leg)) bad.push(`the legend does not explain the red band: "${leg.slice(0, 140)}"`);
+      if (/tritone/i.test(((await pg.textContent('.mapwrap svg')) ?? '') + leg)) bad.push('Beginner’s map or legend says "tritone"');
+      for (const lv of ['beginner', 'intermediate']) { await pg.click(`button[data-level=${lv}]`); await pg.waitForTimeout(120);
+        const dim = pg.locator('.mapwrap svg g.dimlab'); if (!(await dim.count())) { bad.push(`${lv}: no label for the diminished chord`); continue; }
+        await dim.click({ force: true }); await pg.waitForTimeout(200);
+        const head = ((await pg.textContent('aside.panel h2').catch(() => '')) ?? '').trim();
+        if (!/^D°/.test(head)) bad.push(`${lv}: a click on "D° (vii°)" opened "${head.slice(0, 30)}"`); await pg.fill('#chord-in', ''); await pg.waitForTimeout(80); }
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'key-roles', finding: 'K33', does: 'In C major at Intermediate, pick the note F: the panel names it "Subdominant: tends down a half step to 3." and has no "Key role" line. Pick B: "Leading tone". Type each of the key\'s chords (C, Dm, Em, F, G, Am, G7): no panel says "Key role", and no line uses the notes\' private words (the engine, the parent, the sibling, the house, the shadow tonic, the away world). In A minor, the note G is "Subtonic".',
     async run(t) { const bad = [], pg = await t.open('/'); await pg.click('button[data-level=intermediate]').catch(() => {}); await pg.waitForTimeout(150);
       const MET = /Key role|\bengine\b|\bparent\b|\bsibling\b|\bhouse\b|shadow tonic|away world|doorknob|doorbell|semitone/i;

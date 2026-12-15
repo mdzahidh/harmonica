@@ -131,3 +131,40 @@ describe('THEORY-1, SPELL-1: the circle of fifths in minor keys (the fresh read 
     }
   });
 });
+
+// RR5.3 (M3): Beginner's map gives a chord one name
+import { oneChordName } from '../src/view/homeMap';
+import { pcOf as pc5, spellUp as up5 } from '../src/view/theory';
+describe('LVL-3: one name per chord on Beginner’s map (M3)', () => {
+  const rootOf = (n: string) => n.match(/^[A-G][♯♭]*/)![0];
+  it('in all 24 keys a chord of the key is named by the key’s own spelling: E♭, never "E♭ / D♯"', () => {
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const tonic = tonicName(r, k), scale = (k ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((s, i) => up5(tonic, i, s));
+      for (const t of homeMap(r, k, 1).triangles) {
+        const n = oneChordName(t.names, r, k);
+        expect(t.names, `${tonic}${k}`).toContain(n);                          // one of the chord's own names, so the same chord
+        expect(n).not.toMatch(/ \/ /);
+        if (t.numeral && !t.faded) expect(scale, `${tonic}${k}: ${t.names.join(' / ')} (${t.numeral}) → ${n}`).toContain(rootOf(n));
+        // where both spellings are on offer and one is a note of the key, that one is taken
+        const own = t.names.filter(x => scale.includes(rootOf(x)));
+        if (own.length) expect(n).toBe(own[0]);
+      }
+    }
+    expect(oneChordName(['E♭', 'D♯'], 3, '')).toBe('E♭');
+    expect(oneChordName(['A♭', 'G♯'], 3, '')).toBe('A♭');
+  });
+  it('a chord from outside the key gets the name players write: no C♭, F♭, B♯, and no double sharp or flat where a plain name exists', () => {
+    const odd: string[] = [];
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const tonic = tonicName(r, k), scale = (k ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((s, i) => up5(tonic, i, s));
+      for (const t of homeMap(r, k, 1).triangles) {
+        const n = oneChordName(t.names, r, k);
+        if (/^(E♯|B♯|F♭|C♭)|♯♯|♭♭/.test(n) && !scale.includes(rootOf(n))) odd.push(`${tonic}${k}: ${t.names.join(' / ')} → ${n}`);
+        expect(pc5(rootOf(n))).toBe(pc5(rootOf(t.names[0])));
+      }
+    }
+    expect(odd).toEqual([]);
+    expect(oneChordName(['F♭', 'E'], 3, '')).toBe('E');            // E♭ major: the chord on ♭2 is E
+    expect(oneChordName(['F♯♯m', 'Gm'], 6, '')).toBe('Gm');        // F♯ major
+  });
+});

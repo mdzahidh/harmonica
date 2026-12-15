@@ -4,7 +4,7 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { drawn, homeMap, keyDegree, keyOwn, mapRoot, shownNames, tonicName } from './homeMap';
+import { drawn, homeMap, keyDegree, keyOwn, mapRoot, oneChordName, shownNames, tonicName } from './homeMap';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
@@ -74,7 +74,10 @@ const enc = (): Encoding => ({ ...DEFAULT_ENCODING, colour_by: layersNow().color
  *  level hides controls without changing what the others are set to */
 function layersNow(): Layers {
   const L = settings.layers, b = settings.level === 'beginner';
-  return { ...L, vl: b ? false : L.vl, td: b ? false : L.td, color: b ? settings.colorB : L.color, level: settings.level };
+  return { ...L, vl: b ? false : L.vl, td: b ? false : L.td, color: b ? settings.colorB : L.color, level: settings.level,
+    oneName: ns => oneChordName(ns, ...home),
+    // the key's diminished chord has no triangle: its label opens it, as typing its name does
+    pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
 }
 
 const parseHash = (): Home | null => { const m = location.hash.match(/^#(\d{1,2})(m?)$/); return m && +m[1] < 12 ? [+m[1], m[2] as '' | 'm'] : null; };
@@ -475,7 +478,7 @@ function drawBlues() {
   const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => oneChordName(ns, home[0], 'm') }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
@@ -1032,6 +1035,9 @@ function showLegend(ends: [string, string]) {
     item(H('b', { class: 'eg faded' }, L.level === 'beginner' ? '' : 'Gm'), 'faded: a repeat of a chord shown elsewhere'),
   ];
   if (L.scale) items.push(item(swatch(S('line', { x1: 3, y1: 8, x2: 25, y2: 8, stroke: SCALE_INK, 'stroke-width': 3, 'stroke-linecap': 'round' })), 'the scale boundary: the key’s chords'));
+  // (Beginner: the band is the key's seventh chord, said plainly; its name on the map opens it)
+  if (L.scale && L.level === 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' })),
+    `${ends[0]}°, the key’s one diminished chord: tense and unstable`));
   if (L.scale && L.level !== 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));

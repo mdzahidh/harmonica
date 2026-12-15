@@ -94,7 +94,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | LVL-1 | One switch sets the level everywhere (Beginner, Intermediate, Advanced), and the app starts at Intermediate. | G2, G9 | M | ✅ | `ui-check: first-load`, `ui-check: levels` |
 | LVL-2 | A higher level only adds: every move listed at one level is listed at the next. | G2 | M | ✅ | `ui-check: sweep-superset`, `panel: ofNumeral: applied numerals by level` |
-| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words`, `plain: Beginner’s chord panel in plain, true words (RR5.1, K35)`, `blues-moves: the blues moves in a beginner’s words (B8)` |
+| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words`, `plain: Beginner’s chord panel in plain, true words (RR5.1, K35)`, `blues-moves: the blues moves in a beginner’s words (B8)`, `ui-check: beginner-map`, `home: LVL-3: one name per chord on Beginner’s map (M3)` |
 | LVL-4 | Advanced serves the player who knows the terms: the standard terms and numbers, without the explanations written for a learner. | G2, G5 | S | ⬜ | |
 | LVL-5 | Every key works at every level: each of its chords is read, and its tonic is called home. | G2 | M | ✅ | `ui-check: sweep-no-errors`, `ui-check: sweep-home`, `ui-check: pick-key` |
 
@@ -183,7 +183,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | MAP-1 | A key and its relative minor share one map; only the stars and the numbers measured from home move. | G5, G8 | M | ✅ | `home: a key and its relative minor share one map` |
-| MAP-2 | Every chord and note drawn can be picked by clicking its name, on the map and on the circle of fifths. | G5, G9 | M | 🟡 | `ui-check: pick-chord`, `ui-check: circle`, `ui-check: circle-names` |
+| MAP-2 | Every chord and note drawn can be picked by clicking its name, on the map and on the circle of fifths. | G5, G9 | M | 🟡 | `ui-check: pick-chord`, `ui-check: circle`, `ui-check: circle-names`, `ui-check: beginner-map` |
 | MAP-3 | Zoom, pan and Back work with the mouse, the trackpad and touch, and a drag never picks a chord. | G5, G9 | S | ✅ | manual: zoom, pan, then Back |
 | MAP-4 | Each mark on the map is a layer the user shows or hides, and the legend lists only what is shown. | G5, G6 | S | ✅ | manual: toggle each layer |
 

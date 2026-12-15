@@ -656,7 +656,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** b §8.
 
 ### RR5.3 · M3, M6 · Beginner's map
-**Tier:** theory · **Waits on:** decision 2 · **Status:** todo
+**Tier:** theory · **Waits on:** decision 2 · **Status:** done 2026-12-14 RR5.3
 - **Outcome:** one name per chord and per note, in the key's own spelling (E♭, never "E♭ / D♯"). No caret
   degrees. With the scale boundary on, the legend explains what it draws, or Beginner does not have the
   control. The key's diminished chord can be clicked on the map like the other six.
