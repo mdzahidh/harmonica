@@ -141,7 +141,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | key-map | The key's map, shared with its relative minor (`mapView.ts`, `homeMap.ts`) | MAP-1, MAP-2, MAP-7 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
-| zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; ⤢ back to the key's region or the whole circle (`panzoom.ts`) | MAP-3, MAP-6, MAP-8 |
+| zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; ⤢ back to the top three rows (centered between the key and its relative) or the whole circle (`panzoom.ts`) | MAP-3, MAP-6, MAP-8 |
 | layers-legend | Layers to show or hide, and the legend of what is shown (`main.ts`) | MAP-4 |
 
 ### LAYOUT — Layout and readability

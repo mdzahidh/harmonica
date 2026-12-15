@@ -11,7 +11,7 @@ import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, open as openKB, setWidget, term } from './kb';
-import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
+import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { saysLess } from './chordRead';
@@ -421,7 +421,7 @@ function placeHelp() {
 }
 new MutationObserver(() => requestAnimationFrame(placeHelp)).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
 new ResizeObserver(() => requestAnimationFrame(placeHelp)).observe(mapwrap);
-// ⤢ (Zahid, F26): on the map, the key's region, whole and in the middle; on the circle of fifths, the whole circle
+// ⤢ (Zahid, F26, F27): on the map, the top three rows, centered between the key and its relative; on the circle of fifths, the whole circle
 zoomBar.addEventListener('click', e => {
   const z = (e.target as HTMLElement).dataset.z;
   if (!z) return;
@@ -429,8 +429,22 @@ zoomBar.addEventListener('click', e => {
   if (pz.busy()) return;                                        // on the way to or from the circle: its own camera
   if (settings.mode !== 'key') pz.zoom(0);
   else if (ringMode && ringGeo && ringT === 2) pz.reset(ringBox(ringGeo));
-  else pz.reset(handle.box, handle.keyBox);
+  else pz.reset(handle.box, mapHomeView());
 });
+/** ⤢ on the map (F27): the top three rows of chords and their notes, whole, centered on the middle of the home chord's
+ *  major-third edge, which it shares with its relative (C (I) and Am (vi): C–E), so a key and its relative minor
+ *  reset to the same view */
+function mapHomeView(): [number, number, number, number] {
+  const { flat, box } = keyMap(), top = Math.max(...flat.notes.map(n => n.b));
+  const star = flat.triangles.find(t => t.star && !t.faded);
+  const ps = flat.notes.filter(n => n.b >= top - 3).map(n => Pflat([n.a, n.b]));
+  if (!star || !ps.length) return box;
+  const v = tri(...star.place), e = v.flatMap(p => v.filter(q => q[0] === p[0] && q[1] === p[1] + 1).map(q => [p, q]))[0];
+  if (!e) return box;
+  const [p0, p1] = e.map(Pflat), cx = (p0[0] + p1[0]) / 2, cy = (p0[1] + p1[1]) / 2, pad = 0.4 * 1.05;   // each note whole
+  const hw = Math.max(...ps.map(p => Math.abs(p[0] - cx))) + pad, hh = Math.max(...ps.map(p => Math.abs(p[1] - cy))) + pad;
+  return [cx - hw, cy - hh, 2 * hw, 2 * hh];
+}
 
 function draw() {
   const isBlues = settings.mode === 'blues';

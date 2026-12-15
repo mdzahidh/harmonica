@@ -800,7 +800,7 @@ export const SCENARIOS = [
       await pg.click('header button[data-r="9"][data-k="m"]'); await pg.waitForTimeout(300);
       if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`A minor: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'reset-zoom', finding: 'F26', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the key\'s region comes back as the map opened, every note of G major whole on screen. Turn the circle on, zoom in twice with +, press ⤢: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space.',
+  { name: 'reset-zoom', finding: 'F26, F27', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the top three rows of chords and their notes are whole on screen, G (I) and Em (vi) meeting in the middle of the map\'s free space; pick E minor, then press ⤢ again: the map does not move. Turn the circle on, zoom in twice with +, press ⤢: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
       const w = () => pg.evaluate(() => +(document.querySelector('.mapwrap svg').getAttribute('viewBox') ?? '0 0 0').split(' ')[2]);
       const at = (name) => pg.evaluate(name => { const g = [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(name));
@@ -810,7 +810,6 @@ export const SCENARIOS = [
       const free = () => pg.evaluate(() => { const svg = document.querySelector('svg.map').getBoundingClientRect(), dock = document.querySelector('.dock')?.getBoundingClientRect();
         const side = document.querySelector('.mapside .legend')?.getBoundingClientRect();
         return { l: side && side.width ? Math.max(svg.left, side.right) : svg.left, r: svg.right, t: svg.top, b: dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom }; });
-      const w0 = await w();
       await pg.click(btn); if (!(await settle('Circle'))) bad.push('the circle never settles');
       await pg.click(btn); if (!(await settle('Neighborhood'))) bad.push('the map never comes back');
       await pg.waitForTimeout(300);
@@ -821,13 +820,20 @@ export const SCENARIOS = [
       if (!c || !g || Math.hypot(g[0] - c[0], g[1] - c[1]) > 3) bad.push(`G (I) is at ${g?.map(Math.round)}, C (I) was at ${c?.map(Math.round)}`);
       const fit = pg.locator('.zoom button[data-z="0"]').first(), plus = pg.locator('.zoom button[data-z="1.4"]').first();
       await fit.click(); await pg.waitForTimeout(450);
-      if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`⤢ on the map: the view is ${(await w()).toFixed(2)} wide, the key's region opened at ${w0.toFixed(2)}`);
       const fr = await free();
-      const whole = await pg.evaluate(fr => [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => /\([1-7]\)/.test(g.textContent))
-        .filter(g => { const r = g.querySelector('circle').getBoundingClientRect(); return r.top >= fr.t - 0.5 && r.bottom <= fr.b + 0.5 && r.left >= fr.l - 0.5 && r.right <= fr.r + 0.5; })
-        .map(g => g.textContent.match(/\(([1-7])\)/)[1]), fr);
-      const missing = ['1', '2', '3', '4', '5', '6', '7'].filter(d => !whole.includes(d));
-      if (missing.length) bad.push(`⤢ on the map: no whole copy of degree ${missing.join(', ')}`);
+      const top3 = await pg.evaluate(fr => { const gs = [...document.querySelectorAll('svg.map g[data-n]')], top = Math.max(...gs.map(g => +g.dataset.n.split(',')[1]));
+        return gs.filter(g => +g.dataset.n.split(',')[1] >= top - 3).map(g => [g.dataset.n, g.querySelector('circle').getBoundingClientRect()])
+          .filter(([, r]) => !(r.top >= fr.t - 0.5 && r.bottom <= fr.b + 0.5 && r.left >= fr.l - 0.5 && r.right <= fr.r + 0.5)).map(([n]) => n); }, fr);
+      if (top3.length) bad.push(`⤢ on the map: notes of the top three rows not whole on screen: ${top3.join(' ')}`);
+      const mid = await pg.evaluate(() => { const rs = ['G (I)', 'Em (vi)'].map(n => [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(n))?.getBoundingClientRect());
+        if (rs.some(r => !r)) return null; return [(Math.min(...rs.map(r => r.left)) + Math.max(...rs.map(r => r.right))) / 2, (Math.min(...rs.map(r => r.top)) + Math.max(...rs.map(r => r.bottom))) / 2]; });
+      if (!mid || Math.hypot(mid[0] - (fr.l + fr.r) / 2, mid[1] - (fr.t + fr.b) / 2) > 0.02 * (fr.r - fr.l)) bad.push(`⤢ on the map: G (I) and Em (vi) meet at ${mid?.map(Math.round)}, not the middle of the free space (${Math.round((fr.l + fr.r) / 2)}, ${Math.round((fr.t + fr.b) / 2)})`);
+      const vb = () => pg.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
+      const v0 = await vb();
+      await pg.click('header button[data-r="4"][data-k="m"]'); await pg.waitForTimeout(300);
+      const v1 = await vb(); await fit.click(); await pg.waitForTimeout(450); const v2 = await vb();
+      const off = (u) => Math.max(...u.map((x, i) => Math.abs(x - v0[i]))) / v0[2];
+      if (off(v1) > 0.001 || off(v2) > 0.001) bad.push(`E minor (G's relative) moved the map: ${off(v1) > 0.001 ? 'on picking it' : 'on ⤢ after it'}`);
       await pg.click(btn); if (!(await settle('Circle'))) bad.push('the circle never settles');
       await plus.click(); await pg.waitForTimeout(350); await plus.click(); await pg.waitForTimeout(350);
       await fit.click(); await pg.waitForTimeout(450);
