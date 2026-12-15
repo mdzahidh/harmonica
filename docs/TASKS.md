@@ -725,7 +725,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr5-a.md.
 
 ### RR5.11 · RSA5, RSA6, RSA7, RSA8, RSA9, RSA10, RSA12, RSA13, RSA14, RSA15, RSA19 · Beginner's move names, each true of the row it is on
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.11
 - **Outcome:** a name that counts notes is shown only where the count holds for the two chords as shown; a name
   reads as a move, true from either end; "step" means a half or a whole step only; a deceptive cadence is "you
   expect home and get Am instead"; a sus chord "settles" only when it resolves; a diminished 7th "leads into",

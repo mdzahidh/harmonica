@@ -166,7 +166,7 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
     }
     expect(n).toBeGreaterThan(500);
     // C major: G7 leads into Am as a surprise, in the panel's words
-    expect(INFO.into.plain!.fact!(at([0, ''], triadAt('dn', -1, 0), 'beginner'))).toBe('In C major, the first chord that leads into Am is G7. Surprise: sounds like home, but isn’t.');
+    expect(INFO.into.plain!.fact!(at([0, ''], triadAt('dn', -1, 0), 'beginner'))).toBe('In C major, the first chord that leads into Am is G7. Surprise: you expect home and get Am instead.');
   }, 60000);
   it('RSB2: at every level a move "leads to" its chord; none "pulls toward" it (G7 pulls toward C, and lands on Am)', () => {
     for (const home of KEYS) for (const t of TRIADS) expect(INFO.into.fact(ctx(home, t))).not.toMatch(/pulls toward/);

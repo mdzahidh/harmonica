@@ -3,7 +3,7 @@
 import type { Row } from '../core/cd';
 import { mapRoot, tonicName } from './homeMap';
 import { beginnerChordName, chordOf, readIn } from './chordRead';
-import { plainTerm } from './plainWords';
+import { plainMove } from './plainWords';
 import { blues, cycle, dominantOf, keysOf, markOver, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
 import { interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
 
@@ -180,7 +180,7 @@ export const INFO: Record<string, Entry> = {
       if (!t) return '';
       const key = { tonic: tonicName(...c.home), kind: c.home[1] }, name = beginnerChordName(triadName(t), key), ch = chordOf(name);
       const m = ch && readIn(ch, { key, keyName: c.keyName, homeName: c.homeName, triad: t, row: c.selRow }, 'beginner').leads[0];
-      return m ? `In ${c.keyName}, the first chord that leads into ${name} is ${m.other.name}. ${plainTerm(m.term, m.landsHome ?? m.home)}.` : '';
+      return m ? `In ${c.keyName}, the first chord that leads into ${name} is ${m.other.name}. ${plainMove(m.term, !!(m.landsHome ?? m.home), { dir: 'in', from: m.other.name, to: name, fromNotes: m.other.notes, toNotes: ch.notes, tonic: key.tonic })}.` : '';
     } },
   },
   sub: {

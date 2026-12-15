@@ -1,6 +1,10 @@
 // The chord panel's Beginner wording (no DOM): a chord type, a chord's job, a move's name and an outside chord's
 // heading, each in words a first-year student has, and each still true (requirement LVL-3, finding K35). A term the
 // level has not got (audit.json, beginner_jargon) appears in none of them; tests/plainWords.test.ts holds that.
+import { beginnerChordName, has, type Job } from './chordRead';
+import type { TypedChord } from './chordText';
+import { pcOf, spellUp } from './theory';
+import { borrowsLine, type Key } from './transitions';
 
 export const PLAIN_FN: Record<string, string> = {
   tonic: 'Restful: home, or a stand-in for it.', subdominant: 'Moves away from home.',
@@ -11,7 +15,7 @@ export const PLAIN_FN: Record<string, string> = {
 export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Authentic cadence/, 'Home: the strongest ending', 'A strong pull: the tension resolves'],
   [/^Deceptive resolution/, 'Surprise: it steps up instead', 'Surprise: it steps up instead'],
-  [/^Deceptive/, 'Surprise: sounds like home, but isn’t', 'Surprise: sounds like home, but isn’t'],
+  [/^Deceptive/, 'Surprise: you expect home, and it turns away', 'Surprise: you expect home, and it turns away'],
   [/^(Plagal|Minor plagal) cadence/, 'The “amen” ending: a soft way home', 'The “amen” move: a soft landing'],
   [/^Plagal motion/, 'The “amen” move: a soft landing', 'The “amen” move: a soft landing'],
   [/^Secondary dominant/, 'Its own pull chord', 'Its own pull chord'],
@@ -19,36 +23,44 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   // (an applied ii–V lands on some other key's V, which here may be IV or home itself: it is named by its root motion, RSA1)
   [/^Minor ii–V, applied/, 'Falls a 5th: a strong, natural move', 'Falls a 5th: a strong, natural move'],
   [/^The ii–V|^Predominant to dominant|^Minor ii–V$/, 'The run-up to the tension chord', 'The run-up to the tension chord'],
-  [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural step', 'Falls a 5th: a strong, natural step'],
+  [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural move', 'Falls a 5th: a strong, natural move'],
   [/^Tonic to (subdominant|predominant|minor dominant)/, 'Leaving home', 'Leaving home'],
   [/^Relative (major|minor)$/, 'Its relative: most notes shared, other mood', 'Its relative: most notes shared, other mood'],
   [/^Relative step/, 'A close neighbor: two notes shared', 'A close neighbor: two notes shared'],
   [/^Suspension|^Sus dominant/, 'A held note settles', 'A held note settles'],
-  [/^Leading-tone (chord|triad|seventh|diminished|7th)/, 'Steps up into home', 'Steps up into the next chord'],
+  // (a diminished 7th leads into four chords, its root as often falling as rising: each of its notes moves by a step, RSA6)
+  [/^Leading-tone diminished 7th/, 'Every note moves a step: it leads into home', 'Every note moves a step: it leads into the next chord'],
+  [/^Leading-tone (chord|triad|seventh|7th)/, 'Steps up into home', 'Steps up into the next chord'],
   [/^Leading-tone exchange/, 'Swap one note: a close neighbor', 'Swap one note: a close neighbor'],
   [/^Parallel (major|minor)/, 'Same root, other mood', 'Same root, other mood'],
-  [/^Backdoor|^Mixolydian cadence|^Subtonic cadence/, 'The rock way home: from a step below', 'Up a whole step, rock style'],
+  [/^Backdoor/, 'The back way home, from a step below', 'The back way home, from a step below'],
+  [/^Mixolydian cadence|^Subtonic cadence/, 'The rock way home: from a step below', 'Up a whole step, rock style'],
   [/^Aeolian rise/, 'Up a whole step, rock style', 'Up a whole step, rock style'],
   [/^To the dominant/, 'Straight to the tension chord', 'Straight to the tension chord'],
-  [/^Up a 5th/, 'Rises a 5th: a soft, light step', 'Rises a 5th: a soft, light step'],
-  [/^Up a 4th/, 'Up a 4th, onto home', 'Up a 4th: a step away'],
-  [/^(Up|Down) a (whole|half) step/, 'One step along', 'One step along'], [/^Tonic substitute/, 'Almost home', 'Almost home'],
-  [/^Line cliché/, 'One voice walks inside the chord', 'One voice walks inside the chord'],
-  [/^Pachelbel step/, 'A step from Pachelbel’s Canon', 'A step from Pachelbel’s Canon'],
-  [/^Within the predominant/, 'Same job, one more step before the tension chord', 'Same job, one more step before the tension chord'],
-  [/^Rock cadence/, 'Down to IV, the rock way (V–IV–I)', 'Down to IV, the rock way (V–IV–I)'],
+  [/^Up a 5th/, 'Rises a 5th: a soft, light move', 'Rises a 5th: a soft, light move'],
+  [/^Up a 4th/, 'Up a 4th, onto home', 'Up a 4th'],
+  [/^Up a half step/, 'Up a half step', 'Up a half step'], [/^Up a whole step/, 'Up a whole step', 'Up a whole step'],
+  [/^Down a half step/, 'Down a half step', 'Down a half step'], [/^Down a whole step/, 'Down a whole step', 'Down a whole step'],
+  [/^Tonic substitute/, 'Home to a stand-in for it', 'Home to a stand-in for it'],
+  // (one note moves one fret: the same move has one name, RSA15)
+  [/^Line cliché/, 'One note moves a half step', 'One note moves a half step'],
+  [/^Pachelbel step/, 'A move from Pachelbel’s Canon', 'A move from Pachelbel’s Canon'],
+  [/^Within the predominant/, 'Same job, one more chord before the tension chord', 'Same job, one more chord before the tension chord'],
+  [/^Rock cadence/, 'Down to the 4 chord, the rock way', 'Down to the 4 chord, the rock way'],
   [/^Natural-minor v/, 'Back home, gently', 'Back home, gently'],
-  [/^Step up/, 'One step up', 'One step up'],
+  [/^Step up/, 'Up a whole step', 'Up a whole step'],
   // a half-step move (one note, one fret), whatever the two chord types are called
   [/ ↔ |^Altered 5th/, 'One note moves a half step', 'One note moves a half step'],
   [/^L \(/, 'Swap one note: a close neighbor', 'Swap one note: a close neighbor'],
-  [/^Modal mixture/, 'Turns minor: a darker step', 'Turns minor: a darker step'],
-  [/^Borrowed/, 'A darker chord, borrowed from the minor', 'A darker chord, borrowed from the minor'],
+  [/^Modal mixture/, 'Turns minor: a darker shade', 'Turns minor: a darker shade'],
+  [/^Borrowed/, 'To a darker chord, borrowed from the minor', 'To a darker chord, borrowed from the minor'],
   [/^Dominant 7th$/, 'The tension chord pulls home', 'Its own pull chord'],
   [/^German augmented 6th/, 'A jazz pull from a half step above', 'A jazz pull from a half step above'],
   [/^Neapolitan to dominant/, 'On to the tension chord', 'On to the tension chord'],
   [/^Dorian IV back/, 'Back home from the bright IV', 'Back home from the bright IV'],
-  [/^Passing chord/, 'A passing chord between two others', 'A passing chord between two others'],
+  [/^Passing chord/, 'On to a passing chord', 'On to a passing chord'],
+  // (RSA15: the jazz backdoor, ♭VII7 → I, is not the rock ♭VII; an augmented V had no plain name)
+  [/^Augmented dominant/, 'Pulls home, with one note pushed up', 'A strong pull, with one note pushed up'],
 ];
 /** a chord type in a beginner's words (K35): what it sounds like and where it is met, with no term the level has
  *  not got (tritone, the mode names, numerals in a sentence). Each line is true of the type in any key; where no
@@ -56,7 +68,7 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
 export const PLAIN_USE: Record<string, string> = {
   '': 'Bright and stable: the chord a major key is built on.',
   m: 'The darker twin: the chord a minor key is built on.',
-  '7': 'Restless: it wants to move on, most often to the chord a 5th below. The three chords of a blues.',
+  '7': 'Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.',
   maj7: 'Soft and open: a gentle, jazzy major chord.',
   m7: 'Mellow: a softer minor chord, at home in jazz, funk and soul.',
   sus4: 'No 3rd: neither major nor minor. Its 4th usually falls a half step, and the chord becomes major.',
@@ -76,9 +88,52 @@ export const PLAIN_USE: Record<string, string> = {
 };
 /** the one type name a beginner is given the plainer of its two standard names for */
 export const PLAIN_NAME: Record<string, string> = { 'ø7': 'minor 7th flat 5 (m7♭5)' };
-/** why a chord from outside the key matters, in a beginner's words: the heading of its first reading */
-export const plainHead = (head: string, tonic: string) =>
-  /^Borrowed ♭|^Minor iv$|^Mixolydian v$/.test(head) ? `Borrowed from ${tonic} minor` : head === 'Dorian IV' ? `Borrowed from ${tonic} major`
+/** why a chord from outside the key matters, in a beginner's words: the heading of its first reading. "V of vi" is
+ *  the pull chord of the chord it leads to, named (RSA12) */
+export const plainHead = (head: string, tonic: string, target?: string) =>
+  /^V of/.test(head) && target ? `The pull chord of ${target}` : /^Borrowed ♭|^Minor iv$|^Mixolydian v$/.test(head) ? `Borrowed from ${tonic} minor` : head === 'Dorian IV' ? `Borrowed from ${tonic} major`
     : head === 'Parallel minor' ? 'Home, turned minor' : head === 'Picardy third' ? 'Home, turned major' : head === 'Neapolitan' ? 'A half step above home'
       : head === 'The minor key’s dominant' ? 'The minor key’s tension chord' : head;
 export const plainTerm = (t: string, home = false) => { const p = PLAIN_TERM.find(([re]) => re.test(t)); return p ? p[home ? 1 : 2] : t; };
+
+/** the two ends of a row: the chord it starts on and the chord it lands on, with their notes, and the key's tonic */
+export interface MoveEnds { dir: 'in' | 'out'; from: string; to: string; fromNotes: string[]; toNotes: string[]; tonic: string }
+const WORD = ['no', 'one', 'two', 'three', 'four', 'five'];
+const rootOf = (name: string) => name.match(/^[A-G](?:𝄪|𝄫|♯♯|♭♭|[♯♭])?/)?.[0] ?? name;
+/** A row's Beginner name, true of the two chords as the row shows them (RR5.11). The table's name is written for two
+ *  plain triads; a chord with more notes, or a move the other way, can make it false. Here every name that counts
+ *  notes is counted again (RSA7), a sus is named by which way it moves (RSA5), a fall that is not a 5th is not called
+ *  one (RSA14), and a name that described one chord says which (RSA8). */
+export function plainMove(term: string, home: boolean, e: MoveEnds): string {
+  const p = plainTerm(term, home), fp = new Set(e.fromNotes.map(pcOf)), tp = new Set(e.toNotes.map(pcOf));
+  const shared = [...tp].filter(x => fp.has(x)).length, gone = [...fp].filter(x => !tp.has(x)).length, come = [...tp].filter(x => !fp.has(x)).length;
+  const rise = (pcOf(rootOf(e.to)) - pcOf(rootOf(e.from)) + 12) % 12, sus = (n: string) => /sus/.test(n);
+  if (/^Deceptive cadence/.test(term)) return `Surprise: you expect home and get ${e.to} instead`;
+  if (/^Suspension/.test(term)) return sus(e.to) && !sus(e.from) ? 'The 3rd lifts: a note left hanging' : p;
+  if (/^Sus dominant/.test(term)) return home ? 'Home, from the sus chord' : 'Falls a 5th: a strong, natural move';
+  if (/^Descending fifth/.test(term) && rise !== 5) return 'Down through the key, to a tense chord';
+  if (/^Relative step/.test(term)) return shared >= 2 ? `A close neighbor: ${WORD[shared]} notes shared` : 'A close neighbor';
+  if (/^Leading-tone exchange|^L \(/.test(term) && !(gone === 1 && come === 1)) return `A close neighbor: ${WORD[shared]} notes shared`;
+  if (/^Relative (major|minor)$/.test(term) && !(shared * 2 > Math.max(fp.size, tp.size))) return `Other mood: ${WORD[shared]} notes shared`;
+  if (/^Borrowed/.test(term)) {
+    const minor = [0, 2, 3, 5, 7, 8, 10].map(s => (pcOf(e.tonic) + s) % 12);
+    return [...tp].every(x => minor.includes(x)) ? p : 'To a chord from outside the key';
+  }
+  // (beside the chord it pulls into, the name says whose pull chord it is)
+  if (/^Secondary dominant/.test(term) && e.dir === 'out') return `${e.from} is ${e.to}’s own pull chord`;
+  return p;
+}
+
+/** the job line Beginner reads under a chord's name: inside the key its role (a minor key's VII7 is the relative
+ *  major's tension chord, RSA10); outside it, why it is there (the pull chord of the chord it leads to, RSA12) and
+ *  how many notes it borrows. '' where there is nothing to say: no empty line is drawn (RSA19) */
+export function plainJob(j: Job, c: TypedChord, key: Key): string {
+  if (j.inside) return j.isHome ? 'Where the music rests.'
+    : j.core === 'VII' && has(c, '3') && has(c, '♭7') ? `The tension chord of ${spellUp(key.tonic, 2, 3)}, the relative major: it pulls there, not home.`
+      : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, without the strong pull of V.' : PLAIN_FN[j.fn] ?? '';
+  const w0 = j.why[0]?.head, bl = borrowsLine(key, c.notes);
+  if (!w0) return 'It uses notes from outside the key.';
+  if (w0 === 'Close by') return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
+  const tgt = w0.startsWith('V of') ? beginnerChordName(spellUp(c.root, 3, 5) + (/^[♭♯]?[iv]/.test(w0.slice(5)) ? 'm' : ''), key) : undefined;
+  return `${plainHead(w0, key.tonic, tgt)}: ${bl}.`;
+}

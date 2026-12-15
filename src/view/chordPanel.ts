@@ -12,8 +12,8 @@ import { glyph } from './notePanel';
 import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Preview } from './panel';
 import { H, warnIcon } from './svg';
 import { keysOf } from './theory';
-import { PLAIN_FN, PLAIN_NAME, PLAIN_USE, plainHead, plainTerm } from './plainWords';
-import { borrowsLine, ofNumeral, voiceMoves, type VoiceMove } from './transitions';
+import { PLAIN_NAME, PLAIN_USE, plainJob, plainMove } from './plainWords';
+import { ofNumeral, voiceMoves, type VoiceMove } from './transitions';
 
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
 /** how many rows a list shows at each level (Advanced: all) */
@@ -34,12 +34,16 @@ function plainDegree(num: string) {
 const voiceText = (held: string[], mv: VoiceMove[]) =>
   [...(held.length ? [`keeps ${held.join('–')}`] : []), ...(mv.length ? [mv.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
 
-function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here?: string) {
+/** the panel's chord, at the near end of every row, and the key's tonic */
+interface Here { name: string; root: string; notes: string[]; tonic: string }
+function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
   // Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret
   // (A♭ and G♯m): the row says the two names are one note, where it says "same root"
-  const plain = (t: string, home?: boolean) => { const p = plainTerm(t, home);
-    return here && here !== m.other.root && p.startsWith('Same root') ? p.replace('Same root', `Same root (${here} = ${m.other.root})`) : p; };
+  const out = m.dir === 'out', plain = (t: string, home?: boolean) => {
+    const p = plainMove(t, !!home, { dir: m.dir, from: out ? here.name : m.other.name, to: out ? m.other.name : here.name,
+      fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic });
+    return here.root !== m.other.root && p.startsWith('Same root') ? p.replace('Same root', `Same root (${here.root} = ${m.other.root})`) : p; };
   const b = H('button', { type: 'button', class: 'mrow' },
     ...(m.badge && !beginner ? [H('span', { class: 'mbadge' }, m.badge)] : []),   // (P, R, L: letters a beginner has no key to)
     H('span', { class: 'mtxt' },
@@ -73,6 +77,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
   const less = saysLess(c), rd = readIn(c, ctx, lv);
   const more = beginner ? 'Intermediate' : 'Advanced';
+  const near = { name: c.name, root: c.root, notes: c.notes, tonic: ctx.key.tonic };   // (each row's near end)
 
   // ---- 1. what it is (notes the app cannot name: the notes and their intervals, at every level, and nothing more)
   box.append(H('div', { class: 'phead' }, H('h2', {}, c.name, H('span', { class: 'sub' }, c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : 'chord'))),
@@ -89,13 +94,14 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
     job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num)}` : `${j.num} in ${ctx.keyName}`,
       ...(beginner && j.num ? [H('span', { class: 'nums' }, `(${j.num})`)] : []),
       ...(j.fn && !beginner ? [' · ', H('span', { class: 'fn' }, j.fn), info('function')] : [])));
-    if (beginner) job.append(H('p', { class: 'plain' }, j.isHome ? 'Where the music rests.' : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, without the strong pull of V.' : PLAIN_FN[j.fn] ?? ''));
+    const line = beginner ? plainJob(j, c, ctx.key) : '';
+    if (line) job.append(H('p', { class: 'plain' }, line));
     if (j.note && mid) job.append(H('p', { class: 'plain' }, j.note));
   } else {
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
       ...(!j.num ? [] : beginner ? [H('span', { class: 'nums' }, `(${j.num})`)] : [` · ${j.num}`])));
     // a role only where one holds; where none does, nothing is said about it (absence is not a claim)
-    if (beginner) job.append(H('p', { class: 'plain' }, j.why.length ? `${plainHead(j.why[0].head, ctx.key.tonic)}: ${borrowsLine(ctx.key, c.notes)}.` : 'It uses notes from outside the key.'));
+    if (beginner) job.append(H('p', { class: 'plain' }, plainJob(j, c, ctx.key)));
     else if (j.why.length) job.append(H('ul', { class: 'outside' }, ...j.why.map(w => H('li', {}, H('b', {}, w.head), `: ${ofNumeral(w.why, adv)}`))));
   }
   if (mid && ctx.row && !ctx.row.home) job.append(H('p', { class: 'pdist' }, `From ${ctx.homeName}: `,
@@ -105,29 +111,29 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 3. where it goes
   if (rd.goes.length) box.append(section('Where it goes', 'function',
     H('p', { class: 'about' }, beginner ? `The chords ${c.name} likes to move to, the most natural first.` : 'What the ear expects next, the strongest and commonest first.'),
-    list(rd.goes.map(g => moveRow(g, lv, ev)), lv, more)));
+    list(rd.goes.map(g => moveRow(g, lv, ev, near)), lv, more)));
 
   // ---- 4. what leads here
   if (rd.leads.length) box.append(section('What leads here', 'into',
     H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : `Ranked for ${ctx.keyName}: the strongest and commonest first.`),
-    list(rd.leads.map(l => moveRow(l, lv, ev)), lv, more)));
+    list(rd.leads.map(l => moveRow(l, lv, ev, near)), lv, more)));
 
   // ---- 5. smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
   if (rd.smooth.length || rd.steps.length) box.append(section('Smoothest moves', ctx.triad ? 'moves' : 'halfSteps',
     H('p', { class: 'about' }, beginner ? 'Keep most fingers where they are and move one note.' : 'Voice leading: one note moves, the rest stay. Smooth for the hand, whatever the key.'),
-    H('div', { class: 'mrows' }, ...rd.smooth.map(m => moveRow(m, lv, ev, c.root)), ...rd.steps.slice(0, CAP[lv]).map(m => moveRow(m, lv, ev))),
+    H('div', { class: 'mrows' }, ...rd.smooth.map(m => moveRow(m, lv, ev, near)), ...rd.steps.slice(0, CAP[lv]).map(m => moveRow(m, lv, ev, near))),
     ...(rd.rare.length ? [H('p', { class: 'shead', title: 'Correct, but players seldom reach for these as a change' }, 'Rarely used'),
-      H('div', { class: 'mrows rare' }, ...rd.rare.map(m => moveRow(m, lv, ev)))] : [])));
+      H('div', { class: 'mrows rare' }, ...rd.rare.map(m => moveRow(m, lv, ev, near)))] : [])));
 
   // ---- 5b. chromatic moves
   if (rd.chroma.length) box.append(section('Chromatic moves', 'chromatic',
     H('p', { class: 'about' }, 'Color shifts by one or no shared note: the sound of film scores.'),
-    H('div', { class: 'mrows' }, ...rd.chroma.map(m => moveRow(m, lv, ev)))));
+    H('div', { class: 'mrows' }, ...rd.chroma.map(m => moveRow(m, lv, ev, near)))));
 
   // ---- 6. stands in for
   if (rd.subs.length) box.append(section('Stands in for', 'function',
     H('p', { class: 'about' }, 'Chords that can do the same job: swap one in for variety.'),
-    H('div', { class: 'mrows' }, ...rd.subs.map(s => moveRow(s, lv, ev)))));
+    H('div', { class: 'mrows' }, ...rd.subs.map(s => moveRow(s, lv, ev, near)))));
 
   // ---- 7. color it: the same root as other chord types
   const chips = rd.colors.map(v => {

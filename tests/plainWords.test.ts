@@ -202,3 +202,83 @@ describe('only the key’s V is "the tension chord" (RR5.10)', () => {
     expect(plainTerm('Minor ii–V')).toBe('The run-up to the tension chord');
   });
 });
+
+// RR5.11 (RSA5–RSA10, RSA12–RSA15, RSA19): each Beginner name is true of the row it is on, checked by the notes
+import { plainJob, plainMove } from '../src/view/plainWords';
+describe('Beginner’s move names, each true of its row (RR5.11)', () => {
+  const pc = (ns: string[]) => new Set(ns.map(pcOf));
+  const rootOf = (n: string) => n.match(/^[A-G](?:𝄪|𝄫|♯♯|♭♭|[♯♭])?/)![0];
+  const WORD = ['no', 'one', 'two', 'three', 'four', 'five'];
+  it('in all 24 keys, every row of every chord type on every root', () => {
+    const bad = new Set<string>(); let rows = 0;
+    const no = (cond: boolean, why: string) => { if (!cond) bad.add(why); };
+    for (const k of KEYS) for (const root of ROOTS) for (const t of CHORD_TYPES) {
+      let c: TypedChord; try { c = read(root + t.sym); } catch { continue; }
+      const r = readIn(c, k, 'beginner');
+      for (const m of [...r.goes, ...r.leads, ...r.smooth, ...r.steps, ...r.rare, ...r.chroma, ...r.subs]) {
+        rows++;
+        const out = m.dir === 'out', from = out ? c.name : m.other.name, to = out ? m.other.name : c.name;
+        const fn = out ? c.notes : m.other.notes, tn = out ? m.other.notes : c.notes;
+        const name = plainMove(m.term, !!(m.landsHome ?? m.home), { dir: m.dir, from, to, fromNotes: fn, toNotes: tn, tonic: k.key.tonic });
+        const fp = pc(fn), tp = pc(tn), shared = [...tp].filter(x => fp.has(x)).length;
+        const gone = [...fp].filter(x => !tp.has(x)), come = [...tp].filter(x => !fp.has(x));
+        const rise = (pcOf(rootOf(to)) - pcOf(rootOf(from)) + 12) % 12, at = `${k.keyName}: ${from} → ${to} "${name}" (${m.term})`;
+        no(!jargon(name).length, `jargon: ${at}`);
+        // "step": a half or a whole step, and only where one is
+        const STEP: [RegExp, (() => boolean)][] = [
+          [/Up a half step/, () => rise === 1], [/Up a whole step/, () => rise === 2], [/Down a half step/, () => rise === 11],
+          [/Down a whole step/, () => rise === 10], [/^Steps up into/, () => rise === 1], [/steps up instead/, () => rise === 1 || rise === 2],
+          [/from a step below/, () => rise === 2], [/from a half step above/, () => rise === 11],
+          [/Every note moves a step/, () => [...fp].every(f => [...tp].some(x => [1, 2, 10, 11].includes((x - f + 12) % 12)))],
+          [/One note moves a half step/, () => gone.length === 1 && come.length === 1 && [1, 11].includes((come[0] - gone[0] + 12) % 12)],
+        ];
+        if (/\bsteps?\b/i.test(name)) { const s = STEP.find(([re]) => re.test(name)); no(!!s && s[1](), `step: ${at}`); }
+        if (/Falls a 5th/.test(name)) no(rise === 5, `5th: ${at}`);
+        if (/Rises a 5th/.test(name)) no(rise === 7, `5th up: ${at}`);
+        if (/Up a 4th/.test(name)) no(rise === 5, `4th: ${at}`);
+        const cnt = name.match(/\b(no|one|two|three|four|five) notes shared/);
+        if (cnt) no(WORD.indexOf(cnt[1]) === shared, `count: ${at}`);
+        if (/Swap one note/.test(name)) no(gone.length === 1 && come.length === 1, `swap: ${at}`);
+        if (/most notes shared/.test(name)) no(shared * 2 > Math.max(fp.size, tp.size), `most: ${at}`);
+        if (/borrowed from the minor/.test(name)) { const nm = [0, 2, 3, 5, 7, 8, 10].map(s => (pcOf(k.key.tonic) + s) % 12); no([...tp].every(x => nm.includes(x)), `borrowed: ${at}`); }
+        if (/Surprise: you expect home and get/.test(name)) no(name.endsWith(`get ${to} instead`), `deceptive: ${at}`);
+        if (/sounds like home/.test(name)) bad.add(`deceptive says home: ${at}`);
+        if (/a note left hanging/.test(name)) no(/sus/.test(to) && !/sus/.test(from), `sus in: ${at}`);
+        if (/A held note settles/.test(name)) no(/sus/.test(from), `sus out: ${at}`);
+        if (/’s own pull chord/.test(name) && !/^Its/.test(name)) no(name === `${from} is ${to}’s own pull chord` && rise === 5 && fp.has((pcOf(rootOf(from)) + 4) % 12), `pull: ${at}`);
+        if (/^(Almost home|A darker chord|A passing chord)/.test(name)) bad.add(`names a chord, not a move: ${at}`);
+        if (/rock way home/.test(name)) no(!/^[A-G][♯♭]?7$/.test(from), `backdoor: ${at}`);   // (a dominant ♭VII7 is the jazz backdoor)
+        no(!/\b(V–IV–I|voice)\b/.test(name), `wording: ${at}`);
+      }
+      // the job line: no empty line; a minor key's VII7 points at the relative major; "V of" names its target
+      if (r.job) {
+        const line = plainJob(r.job, c, k.key);
+        no(!jargon(line).length, `jargon in job: ${k.keyName} ${c.name}: ${line}`);
+        no(!/^(V of|Close by)/.test(line), `heading: ${k.keyName} ${c.name}: ${line}`);
+        const pull = line.match(/^The pull chord of (\S+):/);
+        if (pull) no((pcOf(c.root) - pcOf(rootOf(pull[1])) + 12) % 12 === 7, `pull of: ${k.keyName} ${c.name}: ${line}`);
+        if (k.key.kind === 'm' && r.job.inside && r.job.core === 'VII' && c.formula.includes('3') && c.formula.includes('♭7'))
+          no(line === `The tension chord of ${spellUp(k.key.tonic, 2, 3)}, the relative major: it pulls there, not home.`, `VII7: ${k.keyName} ${c.name}: ${line}`);
+      }
+      // a sus chord's resolution is not listed twice
+      const twice = r.steps.filter(s => r.goes.some(g => pcOf(g.other.root) === pcOf(s.other.root) && g.other.name.slice(g.other.root.length) === s.other.name.slice(s.other.root.length)));
+      no(!twice.length, `twice: ${k.keyName} ${c.name}: ${twice.map(x => x.other.name)}`);
+    }
+    expect([...bad].slice(0, 30)).toEqual([]);
+    expect(rows).toBeGreaterThan(5000);
+  }, 120_000);
+  it('the examples the review gave', () => {
+    const A = KEYS.find(k => k.keyName === 'A minor')!, C = KEYS[0];
+    const job = (k: ChordCtx, n: string) => plainJob(readIn(read(n), k, 'beginner').job!, read(n), k.key);
+    expect(job(A, 'G7')).toBe('The tension chord of C, the relative major: it pulls there, not home.');
+    expect(job(A, 'G')).toBe('Leans toward home, without the strong pull of V.');
+    expect(job(C, 'E')).toBe('The pull chord of Am: it borrows a note from outside the key.');
+    expect(readIn(read('Am7'), A, 'beginner').job!.isHome).toBe(true);
+    const e = (from: string, to: string) => ({ dir: 'out' as const, from, to, fromNotes: read(from).notes, toNotes: read(to).notes, tonic: 'C' });
+    expect(plainMove('Suspension', false, e('C7', 'C7sus4'))).toBe('The 3rd lifts: a note left hanging');
+    expect(plainMove('Suspension', true, e('Csus4', 'C'))).toBe('A held note settles');
+    expect(plainMove('Deceptive cadence', false, e('G7', 'Am'))).toBe('Surprise: you expect home and get Am instead');
+    expect(plainMove('Relative step', false, e('Am', 'Fmaj7'))).toBe('A close neighbor: three notes shared');
+    expect(plainMove('Secondary dominant', false, e('C7', 'F'))).toBe('C7 is F’s own pull chord');
+  });
+});

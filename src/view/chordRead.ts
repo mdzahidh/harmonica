@@ -140,7 +140,8 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
   const fq = familyQ(c), cq = coreQ(c), num = numeralFor(key, c), core = numeralOf(key, c.root, cq);
   const known = knownKind(c), tq = triadQ(c), dom7 = has(c, '3') && has(c, '♭7');
   // home is the tonic triad, with or without color: not a sus, an augmented chord or a dominant 7th on its root (finding RA9)
-  const isHome = same(c, fq, { root: key.tonic }, key.kind) && !c.bass && tq !== null && !dom7, fn = inside && tq !== null ? functionOf(core) : '';
+  // (by its core triad: Am7, Am6 and Am9 are home in A minor, as Cmaj7 is in C major: RSA19)
+  const isHome = same(c, cq, { root: key.tonic }, key.kind) && !c.bass && tq !== null && !dom7, fn = inside && tq !== null ? functionOf(core) : '';
   // a role only where its premises hold (requirement SAY-3): the chord is a kind the panel knows and holds the triad
   // the role is read from, and a secondary dominant has no major 7th
   const why: Reading[] = known && tq !== null && (!inside || (ctx.row && !ctx.row.home && !ctx.row.key))
@@ -318,11 +319,16 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       term: o.move.name, story: ri?.fwd, ...voiceMoves(c.notes, oc.notes) });
   }
   const steps = halfSteps(c).filter(m => !shown.has(`${pcOf(m.chord.root)}|${m.chord.name.slice(m.chord.root.length)}`));   // by pitch: A♭m is G♯m
-  const step = (m: (typeof steps)[number]): MoveData => ({ dir: 'out', other: otherOf(m.chord), badge: m.dir > 0 ? '↑' : '↓',
+  // (a chord on the same root keeps this chord's spelling: D♭7 → D♭7sus4, not C♯7sus4: RSA19)
+  const own = (x: TypedChord) => pcOf(x.root) === pcOf(c.root) && x.root !== c.root ? chordOf(c.root + x.name.slice(x.root.length)) ?? x : x;
+  const step = (m: (typeof steps)[number]): MoveData => ({ dir: 'out', other: otherOf(own(m.chord)), badge: m.dir > 0 ? '↑' : '↓',
     ...(mid ? { nums: `${m.from} → ${m.to}` } : {}), term: m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind,
-    why: m.use?.about, held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)), moves: [{ from: m.from, to: m.to, frets: m.dir }] });
+    why: m.use?.about, held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)),
+    moves: [{ from: m.from, to: own(m.chord).notes.find(n => pcOf(n) === pcOf(m.to)) ?? m.to, frets: m.dir }] });
   // a triad's P and L are its half-step moves already: its other ones from Intermediate; any other chord's at every level
-  const common = ctx.triad && beginner ? [] : steps.filter(m => m.use).map(step);
+  // (a chord already under "Where it goes" is not listed again here: Csus4 → C once, RSA19)
+  const inGoes = (m: (typeof steps)[number]) => goes.some(g => pcOf(g.other.root) === pcOf(m.chord.root) && g.other.name.slice(g.other.root.length) === m.chord.name.slice(m.chord.root.length));
+  const common = ctx.triad && beginner ? [] : steps.filter(m => m.use && !inGoes(m)).map(step);
   const rare = adv ? steps.filter(m => !m.use).map(step) : [];
 
   // ---- chromatic moves: a triad's mediants (Intermediate), its slide and hexatonic pole (Advanced)
