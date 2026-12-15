@@ -15,6 +15,10 @@ export interface PanZoom {
   hold(on: boolean): void;
   /** whether the user has zoomed or panned since the last fit */
   moved(): boolean;
+  /** whether a camera move of the app's own is under way (hold) */
+  busy(): boolean;
+  /** ⤢: glide to show `focus` (else the box) whole, clear of what lies over the map; it becomes the last fit */
+  reset(box: [number, number, number, number], focus?: [number, number, number, number]): void;
   /** move the view by (dx, dy) map units, at the same zoom: the last fit moves with it */
   shift(dx: number, dy: number): void;
   tween(box: [number, number, number, number], t: number, focus?: [number, number, number, number]): void;
@@ -145,6 +149,8 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     refit() { if (touched || raf || held) return; vb = fitted(last); home = [...vb]; set(); },
     hold(on) { held = on; from = null; },
     moved: () => touched,
+    busy: () => held,
+    reset(box, focus) { last = focus ?? box; wholeW = fitted(box)[2]; this.zoom(0); },
     shift(dx, dy) {
       stop(); vb = [vb[0] + dx, vb[1] + dy, vb[2], vb[3]]; home = [home[0] + dx, home[1] + dy, home[2], home[3]];
       last = [last[0] + dx, last[1] + dy, last[2], last[3]]; set();

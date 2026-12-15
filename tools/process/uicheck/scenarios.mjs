@@ -800,6 +800,44 @@ export const SCENARIOS = [
       await pg.click('header button[data-r="9"][data-k="m"]'); await pg.waitForTimeout(300);
       if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`A minor: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'reset-zoom', finding: 'F26', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the key\'s region comes back as the map opened, every note of G major whole on screen. Turn the circle on, zoom in twice with +, press ⤢: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space.',
+    async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]', bad = [];
+      const w = () => pg.evaluate(() => +(document.querySelector('.mapwrap svg').getAttribute('viewBox') ?? '0 0 0').split(' ')[2]);
+      const at = (name) => pg.evaluate(name => { const g = [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(name));
+        const r = g?.getBoundingClientRect(); return r ? [r.left, r.top] : null; }, name);
+      const settle = (label) => pg.waitForFunction(label => !document.querySelector('.mapwrap svg.circling') && (document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? '').startsWith(label), label, { timeout: 9000 }).then(() => true, () => false);
+      // the map's free space: right of the legend, above the neck
+      const free = () => pg.evaluate(() => { const svg = document.querySelector('svg.map').getBoundingClientRect(), dock = document.querySelector('.dock')?.getBoundingClientRect();
+        const side = document.querySelector('.mapside .legend')?.getBoundingClientRect();
+        return { l: side && side.width ? Math.max(svg.left, side.right) : svg.left, r: svg.right, t: svg.top, b: dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom }; });
+      const w0 = await w();
+      await pg.click(btn); if (!(await settle('Circle'))) bad.push('the circle never settles');
+      await pg.click(btn); if (!(await settle('Neighborhood'))) bad.push('the map never comes back');
+      await pg.waitForTimeout(300);
+      const w1 = await w(), c = await at('C (I)');
+      await pg.click('header button[data-r="7"][data-k=""]'); await pg.waitForTimeout(300);
+      if (Math.abs(await w() - w1) > w1 * 0.01) bad.push(`G major after the circle: the view is ${(await w()).toFixed(2)} wide, it was ${w1.toFixed(2)}`);
+      const g = await at('G (I)');
+      if (!c || !g || Math.hypot(g[0] - c[0], g[1] - c[1]) > 3) bad.push(`G (I) is at ${g?.map(Math.round)}, C (I) was at ${c?.map(Math.round)}`);
+      const fit = pg.locator('.zoom button[data-z="0"]').first(), plus = pg.locator('.zoom button[data-z="1.4"]').first();
+      await fit.click(); await pg.waitForTimeout(450);
+      if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`⤢ on the map: the view is ${(await w()).toFixed(2)} wide, the key's region opened at ${w0.toFixed(2)}`);
+      const fr = await free();
+      const whole = await pg.evaluate(fr => [...document.querySelectorAll('svg.map g.note:not(.rep)')].filter(g => /\([1-7]\)/.test(g.textContent))
+        .filter(g => { const r = g.querySelector('circle').getBoundingClientRect(); return r.top >= fr.t - 0.5 && r.bottom <= fr.b + 0.5 && r.left >= fr.l - 0.5 && r.right <= fr.r + 0.5; })
+        .map(g => g.textContent.match(/\(([1-7])\)/)[1]), fr);
+      const missing = ['1', '2', '3', '4', '5', '6', '7'].filter(d => !whole.includes(d));
+      if (missing.length) bad.push(`⤢ on the map: no whole copy of degree ${missing.join(', ')}`);
+      await pg.click(btn); if (!(await settle('Circle'))) bad.push('the circle never settles');
+      await plus.click(); await pg.waitForTimeout(350); await plus.click(); await pg.waitForTimeout(350);
+      await fit.click(); await pg.waitForTimeout(450);
+      const ring = await pg.evaluate(fr => { const rs = [...document.querySelectorAll('svg.map g.note circle')].map(c => c.getBoundingClientRect());
+        const l = Math.min(...rs.map(r => r.left)), r = Math.max(...rs.map(r => r.right)), t = Math.min(...rs.map(r => r.top)), b = Math.max(...rs.map(r => r.bottom));
+        return { l, r, t, b, inside: l >= fr.l - 0.5 && r <= fr.r + 0.5 && t >= fr.t - 0.5 && b <= fr.b + 0.5 }; }, await free());
+      const f2 = await free(), dx = (ring.l + ring.r) / 2 - (f2.l + f2.r) / 2, dy = (ring.t + ring.b) / 2 - (f2.t + f2.b) / 2;
+      if (!ring.inside) bad.push(`⤢ on the circle: the circle (${[ring.l, ring.t, ring.r, ring.b].map(Math.round)}) is not whole in the free space (${[f2.l, f2.t, f2.r, f2.b].map(Math.round)})`);
+      if (Math.hypot(dx, dy) > 0.04 * (f2.r - f2.l)) bad.push(`⤢ on the circle: its center is ${Math.round(dx)}, ${Math.round(dy)} px from the middle of the free space`);
+      check(!bad.length, bad.join(' · ')); } },
   { name: 'opening-fit', finding: 'F16, F17', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck. Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
     async run(t) { const bad = [];
       const key = await t.open('/'); await key.waitForTimeout(400);

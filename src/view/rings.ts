@@ -57,6 +57,11 @@ function radii(box: [number, number, number, number]) {
   const Ro = Math.min(bh, bw) / 2 - NR * 1.7, R = Ro / 1.6, Ri = 1 / (2 * Math.cos(Math.PI / 12) / R - 1 / Ro);
   return { ccx, ccy, R, Ro, Ri };
 }
+/** the whole circle, its outer notes whole, centered on the rings' center: what ⤢ shows on the circle of fifths */
+export function ringBox(g: RingGeo): [number, number, number, number] {
+  const r = g.Ro + NR * 1.7;
+  return [g.ccx - r, g.ccy - r, 2 * r, 2 * r];
+}
 export function ringGeometry(box: [number, number, number, number], tk: number, grow = 1): RingGeo {
   const { ccx, ccy, R, Ro, Ri } = radii(box);
   const radius = (b: number) => b > 0 ? R + (Ro - R) * b : b < 0 ? R + (R - Ri) * grow * b : R;

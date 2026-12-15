@@ -190,8 +190,9 @@ Aliases (files in `tests/`):
 | MAP-3 | Zoom, pan and Back work with the mouse, the trackpad and touch, and a drag never picks a chord. | G5, G9 | S | ✅ | manual: zoom, pan, then Back |
 | MAP-4 | Each mark on the map is a layer the user shows or hides, and the legend lists only what is shown. | G5, G6 | S | ✅ | manual: toggle each layer |
 | MAP-5 | Turning on the circle of fifths shows how it comes from the map: the key's row of chords stays, the rows above and below slide one major third (four fifths: the same notes) onto its ends, making one strip of the 24 major and minor triads along the line of fifths, which rolls into the ring; turning it off runs the same way back. One step at a time; the view eases out once to hold the whole map and the whole circle, then stays still to the end, with no jolt; it runs smoothly (F23). | G8, G7 | S | ✅ | `ui-check: circle` |
-| MAP-6 | Picking another key keeps the zoom the user has set: the view moves so that the new key's region sits where the old one's was (F24). | G5, G9 | S | ✅ | `ui-check: key-keeps-zoom` |
+| MAP-6 | Picking another key never resets the zoom, before or after the way to the circle of fifths: the view moves so that the new key's region sits where the old one's was (F24, F26). | G5, G9 | S | ✅ | `ui-check: key-keeps-zoom`, `ui-check: reset-zoom` |
 | MAP-7 | The map continues from bottom to top: every row, the faded lowest one too, is drawn at its true distances, so each lowest note's line of minor thirds and line of major thirds run straight to the top row (F25). | G8 | S | ✅ | `home: F25: the lowest row continues the map from bottom to top` |
+| MAP-8 | ⤢ resets the view: on the map, to the key's region, whole and in the middle of the map's free space, as the map opened; on the circle of fifths, to the whole circle, in the middle (F26). | G5, G9 | S | ✅ | `ui-check: reset-zoom` |
 
 ## G6: Every screen used well
 

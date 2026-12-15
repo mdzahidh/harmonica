@@ -29,7 +29,7 @@ import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
-import { carriedFrom, mapBox, ringGeometry, ringModel, stripGeometry, stripModel, tonicK, type RingGeo } from './rings';
+import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, stripGeometry, stripModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
 import './style.css';
 import './themes.css';
@@ -406,7 +406,7 @@ const pz = panZoom(svg, () => wide.matches
   ? { left: mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 + stepRoom() }
   : { left: 0, bottom: stepRoom() });
 const stepRoom = () => firstStep.hidden ? 0 : firstStep.offsetHeight + (wide.matches ? 8 : 0);
-let lastHome = '', lastFocus: [number, number, number, number] | null = null;
+let lastHome = '', lastKind = '', lastFocus: [number, number, number, number] | null = null;
 // the help floats just left of the map's top-left corner and goes with it as the map moves, kept inside the
 // map's free space: right of the legend, left of the zoom buttons, above the dock
 function placeHelp() {
@@ -421,7 +421,16 @@ function placeHelp() {
 }
 new MutationObserver(() => requestAnimationFrame(placeHelp)).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
 new ResizeObserver(() => requestAnimationFrame(placeHelp)).observe(mapwrap);
-zoomBar.addEventListener('click', e => { const z = (e.target as HTMLElement).dataset.z; if (z) pz.zoom(+z, +z ? handle.focus() : null); });
+// ⤢ (Zahid, F26): on the map, the key's region, whole and in the middle; on the circle of fifths, the whole circle
+zoomBar.addEventListener('click', e => {
+  const z = (e.target as HTMLElement).dataset.z;
+  if (!z) return;
+  if (+z) { pz.zoom(+z, handle.focus()); return; }
+  if (pz.busy()) return;                                        // on the way to or from the circle: its own camera
+  if (settings.mode !== 'key') pz.zoom(0);
+  else if (ringMode && ringGeo && ringT === 2) pz.reset(ringBox(ringGeo));
+  else pz.reset(handle.box, handle.keyBox);
+});
 
 function draw() {
   const isBlues = settings.mode === 'blues';
@@ -511,15 +520,15 @@ const samePlace = (u: MapTriangle['place'], v: MapTriangle['place']) => u[0] ===
 /** fit the view when the map itself changes (a new home, or the other view) */
 function fitOnce(box: [number, number, number, number], focus: [number, number, number, number] = handle.keyBox) {
   const key = settings.mode + mapRoot(...home);     // a key and its relative minor: one map, no refit
+  const kind = settings.mode + (ringMode ? (ringT === 2 ? 'rings' : 'strip') : 'map');
+  // the map opens on the key's own region (the Key view: its seven notes and chords; the Blues: its chords and
+  // leads), each note whole, as large as fits (U1, F16); ⤢ comes back here, and zooming out reaches the whole map.
+  // Another key in the same view never refits, before or after the way to the circle: the zoom stays and the view
+  // moves by as much as the key's region did, so the new key sits where the old one was (Zahid, F24, F26)
   if (key !== lastHome) {
-    // the map opens on the key's own region (the Key view: its seven notes and chords; the Blues: its chords and
-    // leads), each note whole, as large as fits (U1, F16); ⤢ comes back here, and zooming out reaches the whole map.
-    // Another key in the same view, once the user has zoomed or panned, keeps that zoom: the view moves by as much as
-    // the key's region did, so the new key sits where the old one was (Zahid, F24)
-    const same = lastFocus && lastHome.startsWith(settings.mode) && pz.moved();
-    if (same) pz.shift(focus[0] - lastFocus![0], focus[1] - lastFocus![1]); else pz.fit(box, focus);
-    lastHome = key; lastFocus = focus;
+    if (lastFocus && lastKind === kind) pz.shift(focus[0] - lastFocus[0], focus[1] - lastFocus[1]); else pz.fit(box, focus);
   }
+  lastHome = key; lastKind = kind; lastFocus = focus;
 }
 
 // ---------------------------------------------------------------- the blues view
@@ -1032,7 +1041,7 @@ const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': 
 circleBtn.addEventListener('click', () => {
   settings.circle = !settings.circle; save(); syncLayers(); select(null);
   cancelAnimationFrame(growRaf);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); if (!ringMode) pz.fit(handle.box, handle.keyBox); else pz.fit(handle.box); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ringMode = settings.circle; ringT = 2; syncFirstStep(); draw(); if (!ringMode) pz.fit(handle.box, handle.keyBox); else pz.fit(ringBox(ringGeo!)); return; }
   pz.hold(true); syncFirstStep(); cameraOut();
   const again = () => { draw(); pz.hold(false); };
   if (settings.circle) {
