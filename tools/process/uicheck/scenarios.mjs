@@ -844,6 +844,20 @@ export const SCENARIOS = [
       if (!ring.inside) bad.push(`⤢ on the circle: the circle (${[ring.l, ring.t, ring.r, ring.b].map(Math.round)}) is not whole in the free space (${[f2.l, f2.t, f2.r, f2.b].map(Math.round)})`);
       if (Math.hypot(dx, dy) > 0.04 * (f2.r - f2.l)) bad.push(`⤢ on the circle: its center is ${Math.round(dx)}, ${Math.round(dy)} px from the middle of the free space`);
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'view-switch-reset', finding: 'F28', does: 'In C major, zoom in twice with +, then switch to the Blues view: it opens as its ⤢ shows it (pressing ⤢ does not move it). Zoom in twice, switch back to the Key view: it opens as its ⤢ shows it, on the map and, with the circle of fifths on, on the circle.',
+    async run(t) { const pg = await t.open('/'), bad = [];
+      const vb = () => pg.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
+      const plus = pg.locator('.zoom button[data-z="1.4"]').first(), fit = pg.locator('.zoom button[data-z="0"]').first();
+      const zoomIn = async () => { await plus.click(); await pg.waitForTimeout(350); await plus.click(); await pg.waitForTimeout(350); };
+      const same = async (label) => { const v0 = await vb(); await fit.click(); await pg.waitForTimeout(450); const v1 = await vb();
+        const off = Math.max(...v1.map((x, i) => Math.abs(x - v0[i]))) / v0[2]; if (off > 0.002) bad.push(`${label}: ⤢ moves the view (by ${(off * 100).toFixed(1)}% of its width), so the switch did not open on it`); };
+      await zoomIn(); await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await same('Key → Blues');
+      await zoomIn(); await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (map)');
+      await pg.click('button.toggle[data-circle]');
+      await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && /^Circle/.test(document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? ''), null, { timeout: 9000 }).catch(() => bad.push('the circle never settles'));
+      await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
+      await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
+      check(!bad.length, bad.join(' · ')); } },
   { name: 'opening-fit', finding: 'F16, F17', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck. Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
     async run(t) { const bad = [];
       const key = await t.open('/'); await key.waitForTimeout(400);

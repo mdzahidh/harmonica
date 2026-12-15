@@ -193,6 +193,7 @@ Aliases (files in `tests/`):
 | MAP-6 | Picking another key never resets the zoom, before or after the way to the circle of fifths: the view moves so that the new key's region sits where the old one's was (F24, F26). | G5, G9 | S | ✅ | `ui-check: key-keeps-zoom`, `ui-check: reset-zoom` |
 | MAP-7 | The map continues from bottom to top: every row, the faded lowest one too, is drawn at its true distances, so each lowest note's line of minor thirds and line of major thirds run straight to the top row (F25). | G8 | S | ✅ | `home: F25: the lowest row continues the map from bottom to top` |
 | MAP-8 | ⤢ resets the view: on the map, to the top three rows of chords and their notes, whole, centered on where the home chord meets its relative (C (I) and Am (vi)), so a key and its relative minor reset to the same view and switching between them never moves the map; on the circle of fifths, to the whole circle, in the middle (F26, F27). | G5, G9 | S | ✅ | `ui-check: reset-zoom` |
+| MAP-9 | Switching between the Key and Blues views opens the other view as its ⤢ shows it, never at a zoom of its own (F28). | G5, G9 | S | ✅ | `ui-check: view-switch-reset` |
 
 ## G6: Every screen used well
 

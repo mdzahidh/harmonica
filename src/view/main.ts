@@ -427,10 +427,15 @@ zoomBar.addEventListener('click', e => {
   if (!z) return;
   if (+z) { pz.zoom(+z, handle.focus()); return; }
   if (pz.busy()) return;                                        // on the way to or from the circle: its own camera
-  if (settings.mode !== 'key') pz.zoom(0);
-  else if (ringMode && ringGeo && ringT === 2) pz.reset(ringBox(ringGeo));
-  else pz.reset(handle.box, mapHomeView());
+  pz.reset(...resetView());
 });
+/** what ⤢ shows, and what switching between the Key and Blues views opens on (F28): in the Blues, its chords and
+ *  leads; on the circle, the whole circle; on the map, its top three rows (F27) */
+function resetView(): [[number, number, number, number], [number, number, number, number]?] {
+  if (settings.mode !== 'key') return [handle.box, bluesFit ?? undefined];
+  if (ringMode && ringGeo && ringT === 2) return [ringBox(ringGeo)];
+  return [handle.box, mapHomeView()];
+}
 /** ⤢ on the map (F27): the top three rows of chords and their notes, whole, centered on the middle of the home chord's
  *  major-third edge, which it shares with its relative (C (I) and Am (vi): C–E), so a key and its relative minor
  *  reset to the same view */
@@ -538,9 +543,12 @@ function fitOnce(box: [number, number, number, number], focus: [number, number, 
   // the map opens on the key's own region (the Key view: its seven notes and chords; the Blues: its chords and
   // leads), each note whole, as large as fits (U1, F16); ⤢ comes back here, and zooming out reaches the whole map.
   // Another key in the same view never refits, before or after the way to the circle: the zoom stays and the view
-  // moves by as much as the key's region did, so the new key sits where the old one was (Zahid, F24, F26)
+  // moves by as much as the key's region did, so the new key sits where the old one was (Zahid, F24, F26). The other
+  // view (Key, Blues) opens as its ⤢ would show it (F28)
   if (key !== lastHome) {
-    if (lastFocus && lastKind === kind) pz.shift(focus[0] - lastFocus[0], focus[1] - lastFocus[1]); else pz.fit(box, focus);
+    if (!lastFocus) pz.fit(box, focus);
+    else if (lastKind === kind) pz.shift(focus[0] - lastFocus[0], focus[1] - lastFocus[1]);
+    else pz.fit(...resetView());
   }
   lastHome = key; lastKind = kind; lastFocus = focus;
 }
