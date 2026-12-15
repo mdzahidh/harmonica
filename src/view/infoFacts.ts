@@ -113,6 +113,8 @@ export const INFO: Record<string, Entry> = {
       if (k) return `${c.keyName} is the arc ${arc.join(' ')}: four fifths below the tonic to two above. One step clockwise is ${keyAs(spellUp(h, 4, 7), 'm')}, one step back ${keyAs(spellUp(h, 3, 5), 'm')}: each keeps six of these notes.`;
       return `${c.keyName} is the arc ${arc.join(' ')}: a fifth below the tonic to five above. One step clockwise, ${keyAs(spellUp(tonic, 4, 7), '')}, keeps six of them and sharpens ${arc[0]}.`;
     },
+    // (Beginner reads "home" for the tonic everywhere else: RSB11)
+    plain: { fact: c => INFO.circle.fact(c).replace(/the tonic/g, 'home') },
   },
   color: {
     fact: c => {

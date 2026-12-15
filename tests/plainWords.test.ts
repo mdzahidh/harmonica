@@ -135,6 +135,14 @@ describe('Beginner’s ⓘ popups (RR5.4, H4)', () => {
     // the ♭3 curl: a half step, from the ♭3 to the chord's 3rd
     expect(INFO.bends.fact(ctx([9, 'm']))).toContain('in the half step between the ♭3 and the chord’s 3rd');
   });
+  it('RSB11: Beginner’s circle popup says "home", as the rest of its screen does, and is otherwise the standard fact', () => {
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const f = INFO.circle.plain!.fact!(ctx([r, k]));
+      expect(f).not.toMatch(/tonic/);
+      expect(f).toMatch(k ? /four fifths below home to two above/ : /a fifth below home to five above/);
+      expect(hard(f), f).toEqual([]);
+    }
+  });
   it('the pentatonic’s plain fact names the two notes the minor scale loses, and what is left has no half step', () => {
     for (let r = 0; r < 12; r++) {
       const c = ctx([r, 'm']), f = INFO.pentatonic.plain!.fact!(c), m = f.match(/scale, (\S+) and (\S+), and the pentatonic/)!;

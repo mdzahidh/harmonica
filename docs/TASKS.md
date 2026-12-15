@@ -699,11 +699,12 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Test:** the `beginner-popups` scenario extended (guide tone, harmonic, mode, All boxes); the tips test.
 - **Evidence:** audits/review-rr5-b.md.
 
-### RR5.8 · RSB6, RSB11 · "resolve" only where a note that rubs lands on a chord tone
-**Tier:** theory · **Status:** todo
+### RR5.8 · RSB6 · "resolve" only where a note that rubs lands on a chord tone
+**Tier:** theory · **Status:** done 2026-12-14 RR5.8
 - **Outcome:** a move tagged "resolve" starts on a note that does not fit the chord; a move from one chord tone to
   another is an "arrival" or carries no tag; the definition's examples are moves that start on a rub.
 - **Test:** unit, all 12 roots: every "resolve" starts on a note `markOver` does not call a fit.
+- **Note:** RSB11 (Low) was taken in part here and in RR5.6 (see its row in the register); what is left of it stays open.
 - **Evidence:** audits/review-rr5-b.md.
 
 ### RR5.9 · RSA4, RSA17 · One name for a chord at Beginner: on the map, in the panel's head and in its rows

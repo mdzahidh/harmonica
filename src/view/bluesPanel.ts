@@ -232,7 +232,7 @@ function betweenFrets(root: string, I: BluesChord) {
       li('blue 3rd', 'The scale has the ♭3, the chord the 3: curl, bend or slide ♭3 → 3, or hover between ', info('blue3')),
       li('blue 5th', 'The ♭5 fret and the pitches around it. Mostly passed: slide 4 → ♭5 → 5; sometimes bent up from the 4 and held for the tension'),
       li('blue 7th', 'The ♭7 is often placed low. One explanation: the 7th harmonic, 31¢ under the fret (the ring). Play the ♭7, which the band plays, or bend up from the 6 ', info('harmonic7')),
-      li('resolve', 'A note that rubs glides onto a chord tone: 4 → 5, ♭7 → 1'),
+      li('resolve', 'A note that rubs glides onto a chord tone: 4 → 5 over the I, ♭7 → 1 over the IV'),
       li('tension', 'The reverse: bend onto a note that rubs, then let go')));
 }
 

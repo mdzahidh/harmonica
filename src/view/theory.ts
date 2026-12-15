@@ -268,11 +268,13 @@ export interface PracticeMove {
   outside: boolean;
   /** the same move counted from the chord's root (over IV7 and V7, where it differs from the key's count) */
   chordI: { from: Interval; to: Interval; via: Interval[] } | null;
-  reason: Reason | null;   // null: a chord tone held at its fret, nothing to tag
+  reason: Reason | null;   // null: a chord tone held at its fret, or moved to another chord tone: nothing to tag
   why: string;
 }
 /** the one main reason a move exists: one of the three blue areas between the frets, or the plain
- *  pull of a note that rubs onto a chord tone (resolve), or the reverse (tension) */
+ *  pull of a note that rubs onto a chord tone (resolve), or the reverse (tension). "resolve" is said only of a move
+ *  that starts on a note that rubs over the chord; a move from one chord tone to another (the ♭7 up to the root, the
+ *  root up to the 9th) carries no tag: its line says where it lands (finding RSB6) */
 export const REASONS = ['blue 3rd', 'blue 5th', 'blue 7th', 'resolve', 'tension'] as const;
 export type Reason = typeof REASONS[number];
 type Spec = [kind: PracticeMove['kind'], from: Interval, to: Interval, reason: Reason | null, why: string, opt?: { stop?: 'blue3' | 'low7'; via?: Interval[]; down?: boolean }];
@@ -281,9 +283,9 @@ const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
   I7: [
     ['curl', '♭3', '3', 'blue 3rd', 'Curl a quarter tone and hold, or bend, slide or hammer all the way into {c}’s 3rd. The most recommended blues move: the 3rd, with the ♭7, is what makes the I a dominant 7th', { stop: 'blue3' }],
     ['bend', '4', '5', 'resolve', 'From a note that rubs onto {c}’s 5th, gliding across the blue 5th; played everywhere'],
-    ['bend', '♭7', '1', 'resolve', 'Lands on the root, the strongest arrival'],
+    ['bend', '♭7', '1', null, 'From {c}’s ♭7 up to its root, the strongest arrival'],
     ['slide', '4', '5', 'blue 5th', 'The blues scale’s signature chromatic run, stepping on the ♭5; also played back down', { via: ['♭5'] }],
-    ['slide', '♭7', '1', 'resolve', 'A position shift: slide up the string into the next box and land on the root'],
+    ['slide', '♭7', '1', null, 'A position shift: slide up the string into the next box and land on the root'],
     ['bend', '6', '♭7', 'blue 7th', 'Borrowed from the major pentatonic, B.B. King style | Usually to about the fret; stopped short of it, the ♭7 sits low, where the 7th harmonic lies (the ring)', { stop: 'low7' }],
     ['bend', '2', '3', 'blue 3rd', 'B.B. King’s box: a whole-step bend from the 9th to {c}’s 3rd, crossing the blue 3rd; the 2 is borrowed from the major pentatonic'],
     ['bend', '♭3', '4', 'tension', 'A whole-step bend onto a note that rubs, released back down; Albert King bent wider still'],
@@ -291,13 +293,13 @@ const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
   IV7: [
     ['bend', '♭7', '1', 'resolve', 'Lands on {c}’s 5th, so it still resolves'],
     ['hold', '♭3', '♭3', null, '{c}’s own ♭7: land on it and leave it; don’t carry over the curl from the I | At the fret it is what the band plays'],
-    ['bend', '4', '5', 'resolve', 'Lands on {c}’s 9th: fine, but softer'],
+    ['bend', '4', '5', null, 'From {c}’s root up to its 2 (the 9th): fine, but softer'],
     ['slide', '♭6', '6', 'blue 3rd', '{c}’s own blue-third move, slid all the way: it says the chord changed. The start is in neither of the key’s pentatonics: a grace note, slid off at once, not held'],
     ['bend', '2', '♭3', 'blue 7th', 'The bend from the 6 toward the ♭7, moved to the IV: {c}’s 6th up toward its ♭7 | Usually to about the fret', { stop: 'low7' }],
   ],
   V7: [
     ['curl', '♭7', '7', 'blue 3rd', '{c}’s own blue 3rd: the ♭3 curl of the I, moved to the V', { stop: 'blue3' }],
-    ['bend', '4', '5', 'resolve', 'Lands on {c}’s root'],
+    ['bend', '4', '5', null, 'From {c}’s ♭7 up to its root'],
     ['bend', '♭3', '4', 'resolve', 'Lands on {c}’s ♭7'],
     ['slide', '♭6', '5', 'resolve', 'Slide into {c}’s root from a half step above (or below, ♭5 → 5): the turnaround cliché of bar 12', { down: true }],
     ['bend', '♭7', '1', 'tension', 'Lands on a note that rubs over {c}, mostly in turnarounds'],

@@ -134,7 +134,7 @@ describe('the 12-bar blues in A: its chords, form and scale', () => {
   });
 });
 
-import { practiceMoves } from '../src/view/theory';
+import { markOf, practiceMoves } from '../src/view/theory';
 // The moves players use over each chord, in the app's order. The moves themselves follow from the bends above (each
 // lands on a chord tone) plus holds and slides; the order is a convention drawn from common blues teaching, not a
 // count from a corpus, and this test only keeps it stable.
@@ -161,8 +161,8 @@ describe('practiceMoves: the main reason for each move', () => {
   const rs = (k: number) => practiceMoves('A', blues('A').chords[k]).map(m => m.reason);
   // RR4.7 (RRB3): the area is the blue 7th (its standard name); the 7th harmonic is one explanation of it, not a
   // reason a player bends. A chord tone held at its fret (the IV's ♭7) has nothing between the frets: no tag
-  it('over A7', () => expect(rs(0)).toEqual(['blue 3rd', 'resolve', 'resolve', 'blue 5th', 'resolve', 'blue 7th', 'blue 3rd', 'tension']));
-  it('over D7', () => expect(rs(1)).toEqual(['resolve', null, 'resolve', 'blue 3rd', 'blue 7th']));
+  it('over A7', () => expect(rs(0)).toEqual(['blue 3rd', 'resolve', null, 'blue 5th', null, 'blue 7th', 'blue 3rd', 'tension']));
+  it('over D7', () => expect(rs(1)).toEqual(['resolve', null, null, 'blue 3rd', 'blue 7th']));
   it('in every key: no move is tagged "7th harmonic", a held chord tone has no tag, and no Beginner line names a harmonic', () => {
     for (const root of ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭']) for (const c of blues(root).chords) for (const m of practiceMoves(root, c)) {
       expect(m.reason, `${root} ${c.name}`).not.toBe('7th harmonic');
@@ -170,7 +170,19 @@ describe('practiceMoves: the main reason for each move', () => {
       expect(m.why.split(' | ')[0], `${root} ${c.name}`).not.toMatch(/harmonic/);
     }
   });
-  it('over E7', () => expect(rs(2)).toEqual(['blue 3rd', 'resolve', 'resolve', 'resolve', 'tension']));
+  it('over E7', () => expect(rs(2)).toEqual(['blue 3rd', null, 'resolve', 'resolve', 'tension']));
+  // RR5.8 (RSB6): a note fits a chord when it is its root, 3rd, 5th, ♭7 or 9th (markOf). Over A7 the bend G → A
+  // starts on the ♭7; over D7 the bend D → E starts on the root; over E7 the bend D → E starts on the ♭7: none rubs,
+  // so none "resolves". A7's 4 → 5 (D, the 4th), D7's ♭7 → 1 (G, its 4th), E7's ♭3 → 4 (C, its ♭6) do.
+  it('in all 12 roots a move tagged "resolve" starts on a note that does not fit the chord and lands on one that does; "tension" lands on one that does not', () => {
+    let n = 0;
+    for (const root of ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭']) for (const c of blues(root).chords) for (const m of practiceMoves(root, c)) {
+      const start = markOf(m.fromPc - pcOf(c.root)), end = markOf(m.fromPc + m.frets - pcOf(c.root)), at = `${root} ${c.name} ${m.fromI} → ${m.toI}`;
+      if (m.reason === 'resolve') { n++; expect(start, at).not.toBe('fit'); expect(end, at).toBe('fit'); }
+      if (m.reason === 'tension') expect(end, at).toBe('rub');
+    }
+    expect(n).toBe(12 * 4);   // A7's 4 → 5; D7's ♭7 → 1; E7's ♭3 → 4 and ♭6 → 5
+  });
 });
 
 describe('key tonics as the map spells them', () => {
