@@ -30,13 +30,13 @@ export function applyTheme(id: ThemeId, onChange?: () => void) {
   try { localStorage.setItem(KEY, id); } catch { /* no storage */ }
 }
 
-/** set the theme at start; with the switcher on, return it (a small segmented control, fixed at the bottom right) */
+/** set the theme at start, before anything is drawn (the map reads its tokens' values as it draws); with the switcher
+ *  on, return it (a small segmented control, fixed at the bottom right). redraw: called after a pick, never at start */
 export function initThemes(dev: boolean, redraw: () => void): HTMLElement | null {
   let stored: string | null = null;
   try { stored = localStorage.getItem(KEY); } catch { /* no storage */ }
   const on = themesOn(dev, location.search), cur = startTheme(on, stored, new URLSearchParams(location.search).get('theme'));
-  document.documentElement.dataset.theme = cur;
-  if (cur !== 'studio') { forgetTokens(); redraw(); }   // (the map was drawn before the theme was known)
+  document.documentElement.dataset.theme = cur; forgetTokens();
   if (!on) return null;
   const btns = THEMES.map(t => {
     const b = H('button', { type: 'button', 'data-theme-id': t.id, 'aria-pressed': String(t.id === cur), title: t.about }, t.name);

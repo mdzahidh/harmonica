@@ -708,6 +708,10 @@ export const SCENARIOS = [
   { name: 'themes', finding: 'F15', does: 'With ?themes in the address the theme switcher shows (and without it, it does not). Pick each theme in turn: the page takes its surfaces, the map\'s major and minor triangles keep their colors, and the map, the panel and the neck keep their sizes.',
     async run(t) { const bad = [];
       const plain = await t.open('/'); if (await plain.locator('.theme-switch').count()) bad.push('the switcher shows without ?themes');
+      // (a theme named in the address, or remembered, opens with the whole app drawn: it once stopped the page at start)
+      const named = await t.open('/?theme=nouveau');
+      if (await named.evaluate(() => document.documentElement.dataset.theme) !== 'nouveau' || (await named.$$eval('svg.map g.tri', e => e.length)) < 20
+        || !(await named.locator('header .tabs button').count())) bad.push('?theme=nouveau does not open a drawn app');
       const pg = await t.open('/?themes&chord=G'); await pg.waitForSelector('.theme-switch');
       const look = () => pg.evaluate(() => { const box = s => { const r = document.querySelector(s)?.getBoundingClientRect(); return r ? [r.width, r.height].map(Math.round).join('×') : ''; };
         return { bg: getComputedStyle(document.body).backgroundColor, sizes: [box('svg.map'), box('aside.panel'), box('.dock-body')].join(' '),

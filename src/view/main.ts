@@ -34,6 +34,9 @@ import { H, S, HOME } from './svg';
 import './style.css';
 import './themes.css';
 
+// the theme, set before anything is drawn (F15); its switcher redraws through draw(), defined below
+const themeSwitch = initThemes(import.meta.env.DEV, () => draw());
+
 type Home = [number, '' | 'm'];
 
 // ---------------------------------------------------------------- state (remembered per browser)
@@ -330,7 +333,7 @@ app.append(
     H('div', { class: 'hd-tools' }, levelSeg, kbButton(), levelHint)),
   stage);
 // the theme candidates' switcher, in development only (F15)
-{ const ts = initThemes(import.meta.env.DEV, () => draw()); if (ts) document.body.append(ts); }
+if (themeSwitch) document.body.append(themeSwitch);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
