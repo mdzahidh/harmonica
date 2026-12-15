@@ -556,9 +556,10 @@ export const SCENARIOS = [
 
   { name: 'circle', does: 'Turn on the circle of fifths: the map is redrawn as rings; turn it off: the flat map is back.',
     async run(t) { const pg = await t.open('/'), btn = 'button.toggle[data-circle]';
-      await pg.click(btn); await pg.waitForTimeout(250); check(await pg.$('.mapwrap svg.circling'), 'no rings drawn');
+      await pg.click(btn); check(await pg.waitForSelector('.mapwrap svg.circling', { timeout: 2000 }).then(() => true, () => false), 'no rings drawn');
       check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, 'the rings hold fewer than 20 chords');
-      await pg.click(btn); await pg.waitForTimeout(250); check(!(await pg.$('.mapwrap svg.circling')), 'the rings stay after turning it off'); } },
+      await pg.click(btn);   // (the rings fold away in an animation: wait for it, up to 2s, as a user does, not a fixed time)
+      check(await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling'), null, { timeout: 2000 }).then(() => true, () => false), 'the rings stay after turning it off'); } },
 
   { name: 'phone', finding: 'U3', does: 'On a phone (390 × 844): the page does not scroll sideways, and after picking a chord its panel is on screen.',
     async run(t) { const pg = await t.open('/?chord=G', { viewport: PHONE, mobile: true }); await pg.waitForTimeout(300);
