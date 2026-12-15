@@ -25,6 +25,11 @@ describe('the role every model inherits', () => {
   it('opens every prompt the nightly run gives a model', () => {
     for (const f of readdirSync('tools/process/nightly_prompts')) expect(readFileSync(`tools/process/nightly_prompts/${f}`, 'utf8').startsWith('Your role, before anything else'), f).toBe(true);
   });
+  it('every night prompt starts its judgments from the musician’s brief; the feedback step reads it first', () => {
+    // (every night step can weigh theory, playing or teaching: each starts from the brief and its settled decisions)
+    for (const f of readdirSync('tools/process/nightly_prompts')) expect(readFileSync(`tools/process/nightly_prompts/${f}`, 'utf8'), f).toContain('docs/MUSICIAN_BRIEF.md');
+    expect(readFileSync('tools/process/nightly_prompts/inbox.md', 'utf8')).toMatch(/Read docs\/MUSICIAN_BRIEF\.md first/);
+  });
 });
 
 describe('the map from goals to tests', () => {
