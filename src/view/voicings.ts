@@ -284,9 +284,19 @@ const PLAIN: Voice = { upper: [], tension: [], guide: [] };
 export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false) => {
   const more: Voicing[] = [];
   const order = (a: Voicing, z: Voicing) => misvoiced(a, voice) - misvoiced(z, voice)
-    || +wholeG(a) - +wholeG(z) || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers;
+    || +wholeG(a) - +wholeG(z) || standardness(z.frets) - standardness(a.frets) || +oddSplit(a) - +oddSplit(z) || z.midi.length - a.midi.length || a.fingers - z.fingers;
   const main = boxVoicings(tones, bass, optional, b, voice, shells, more).filter(v => !misvoiced(v, voice) || standardness(v.frets) > 0).sort(order);
   return [...main, ...more.sort(order)];
+};
+
+/** a shape no chart gives that splits the hand: fretted notes on both sides of two or more open strings ringing
+ *  between them (F6/9 100011: the index on the 6th string, the middle and ring on the top two; A♭mMaj7 421003). It
+ *  comes after a shape that keeps the hand together (F6/9 xx3233), however many strings that one has (RR2F15). A
+ *  taught grip is never one (G 320003, D/F♯ 200232) */
+export const oddSplit = (v: Voicing) => {
+  if (standardness(v.frets)) return false;
+  const fretted = v.frets.flatMap((f, s) => (f !== null && f > 0 ? [s] : []));
+  return fretted.some((s, i) => i > 0 && v.frets.slice(fretted[i - 1] + 1, s).filter(f => f === 0).length >= 2);
 };
 
 /** the whole G-form barre, the 6th string three frets past the barre with the 1st string played too (C7 875556, C6

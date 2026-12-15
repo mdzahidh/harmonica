@@ -320,6 +320,7 @@ describe('RR2F1: a grip is named by its form, never by the box it sits in', () =
 });
 
 import { MOVABLE_GRIPS } from '../src/view/grips';
+import { oddSplit } from '../src/view/voicings';
 describe('RR2F2, RR2F3, RR2F5–RR2F8, RR2F15: the chart grips are offered, and fingered as charts finger them', () => {
   /** the shapes offered for a chord in a key's box (by its shape name), from Intermediate (shells on) or at Beginner */
   const inBox = (name: string, k: number, minor: boolean, box: string, shells = true) => {
@@ -395,6 +396,19 @@ describe('RR2F2, RR2F3, RR2F5–RR2F8, RR2F15: the chart grips are offered, and 
   it('RR2F8: the G-family open chords and E7♭9 are fingered as taught', () => {
     for (const [g, want] of [['320002', '21---3'], ['320203', '21-3-4'], ['320202', '21-3-4'], ['320200', '21-3--'], ['020101', '-2-1-3']])
       expect(fingers(g), g).toBe(want);
+  });
+  it('RR2F15: a shape that splits the hand round open strings comes after one that keeps it together: F6/9 xx3233 before 100011', () => {
+    expect(inBox('F6/9', 0, false, 'C')[0]).toBe('xx3233');
+    expect(fingersFor(chart('100011'))).not.toBeNull();              // (still offered, after it)
+    const wins = new Map<string, ReturnType<typeof boxes>[0]>();
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const b of boxes(k, m)) wins.set(`${b.lo}-${b.hi}`, b);
+    const bad: string[] = [];
+    for (const b of wins.values()) for (const root of ROOT_NAMES) for (const t of CHORD_TYPES) {
+      const r = readChord(root + t.sym); if (!r.ok) continue;
+      const p = partsOf(r.chord), vs = boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true);
+      if (vs.length && oddSplit(vs[0]) && vs.some(v => !oddSplit(v) && !mis_(v, p.voice))) bad.push(`${root}${t.sym} ${fs_(vs[0])} in ${b.lo}–${b.hi}`);
+    }
+    expect(bad).toEqual([]);
   });
   it('RR2F15: the diminished 7th with its root on the 6th string, the 5th string muted (G°7 3x232x), from Intermediate', () => {
     expect(inBox('G°7', 0, false, 'C')).toContain('3x232x');
