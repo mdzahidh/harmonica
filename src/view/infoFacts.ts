@@ -146,7 +146,7 @@ export const INFO: Record<string, Entry> = {
     },
   },
   bluesScale: {
-    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in ${c.homeName.replace('m', '')}, the ♭3 and ♭7 are on the frets of the 7th harmonics of the IV and the I (a fret, not the same pitch: 31¢ apart).`,
+    fact: c => `The "minor" notes of the blues are not foreign to its major-sounding chords: in a blues in ${c.homeName.replace('m', '')}, the ♭3 and ♭7 are the frets nearest the 7th harmonics of the IV and the I (31¢ above them).`,
   },
   twelveBar: {
     fact: () => OPEN_ROOTS,
@@ -170,7 +170,7 @@ export const INFO: Record<string, Entry> = {
   },
   harmonic7: {
     // F♯ is 900¢ above A; 7/4 is 968.8¢: 69¢ up, and 31¢ under the fretted ♭7 (G, 1000¢)
-    fact: () => 'Bend the 6th (F♯ over A7) up about 69¢, two thirds of a fret, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).',
+    fact: () => 'Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).',
   },
   keyFundamentals: {
     fact: c => {

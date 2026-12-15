@@ -14,6 +14,6 @@ The blue third is a pitch area, not a ratio: it has no fixed edges. Points of re
 - 300¢, the ♭3 fret
 - 6/5 = 316¢, the grid’s minor 3rd
 - ≈ 350¢, the held quarter-tone curl, near the "neutral third" 11/9 (347¢)
-- 400¢, the 4th fret (fret 3 is the ♭3); 5/4 = 386¢, the I chord’s 3rd (harmonic 5)
+- 400¢, four frets above the root (three frets above it is the ♭3); 5/4 = 386¢, the I chord’s 3rd (harmonic 5)
 
 The 350¢ mark is the usual target, not a measured standard: recorded players and singers spread over the whole area.

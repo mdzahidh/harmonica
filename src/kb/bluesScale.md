@@ -8,10 +8,10 @@ A blues in A rests on three bass notes, A, D and E (I, IV, V). The lead plays A 
 
 ## The math
 
-Each chord is a dominant 7th: A C♯ E G, D F♯ A C, E G♯ B D. One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled. On the frets, the pentatonic is the three roots plus the frets of their 7th harmonics:
+Each chord is a dominant 7th: A C♯ E G, D F♯ A C, E G♯ B D. One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled. The pentatonic is the three roots plus the ♭7s of their chords:
 
 - A (I) → G
 - D (IV) → C
 - E (V) → D, already a root
 
-A, D, E with G, C, D gives A C D E G: nothing missing, nothing extra. They share a fret, not a pitch: measured from A, the 7th harmonic of E is 21/16 (471¢) and the root D is 4/3 (498¢); each 7th harmonic lies 31¢ under its ♭7 fret. The numbers count letters from the root on A major, so C is ♭3 (a minor 3rd above A), not "3".
+A, D, E with G, C, D gives A C D E G: nothing missing, nothing extra. One explanation ties this to the harmonic series: each ♭7 is the fret nearest its root’s 7th harmonic. E’s 7th harmonic and the root D share a fret, not a pitch: measured from A, the 7th harmonic of E is 21/16 (471¢) and the root D is 4/3 (498¢). The numbers count letters from the root on A major, so C is ♭3 (a minor 3rd above A), not "3".

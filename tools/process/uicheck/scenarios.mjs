@@ -380,7 +380,7 @@ export const SCENARIOS = [
       if (/by ear|to the ear|what the ear hears/i.test(pop)) bad.push('the page says what the ear hears');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'blues-harmonics', finding: 'S1, B9, KB-harmonic7, KB-bluesScale', does: 'In the Blues view, the article Blues basics gives the harmonic series as one explanation ("One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root …", "The fretted ♭7 is 31¢ above harmonic 7", "Singers, slides and bends can reach the lower pitch") and never call the 7th harmonic "the true ♭7"; the picture of the blue areas between the frets prints no ratio (a blue note is an area, not a ratio).',
+  { name: 'blues-harmonics', finding: 'S1, B9, KB-harmonic7, KB-bluesScale, RRB3, RRB4, RRB5', does: 'In the Blues view, the picture of the blue areas names them blue 3rd, blue 5th and blue 7th (never "7th harmonic" as an area\'s name) and its key says "blue areas"; the chord table gives each root with its 3rd, 5th and ♭7 and, on its own row, the nearest harmonic; with A7 picked at Advanced the lead line says the pentatonic notes "fit A7", not that they "are harmonics of A", and no move is tagged "7th harmonic". Also: in the Blues view, the article Blues basics gives the harmonic series as one explanation ("One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root …", "The fretted ♭7 is 31¢ above harmonic 7", "Singers, slides and bends can reach the lower pitch") and never call the 7th harmonic "the true ♭7"; the picture of the blue areas between the frets prints no ratio (a blue note is an area, not a ratio).',
     async run(t) { const bad = [], pg = await t.open('/?view=blues&kb=bluesBasics'); await pg.waitForTimeout(250);
       const all = ((await pg.textContent('body')) ?? '').replace(/\s+/g, ' ');
       for (const w of ['One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root', 'The fretted ♭7 is 31¢ above harmonic 7', 'Singers, slides and bends can reach the lower pitch'])
@@ -388,6 +388,14 @@ export const SCENARIOS = [
       if (/the true ♭7/i.test(all)) bad.push('"the true ♭7" is shown');
       const between = await pg.$$eval('svg.between text', ts => ts.map(t => t.textContent ?? ''));
       if (!between.length) bad.push('no picture of the blue areas'); else if (between.some(x => /\d\/\d/.test(x))) bad.push(`a ratio in the blue areas: ${between.filter(x => /\d\/\d/.test(x)).join(', ')}`);
+      if (!between.includes('blue 7th') || between.includes('7th harmonic') || between.includes('between frets') || !between.includes('blue areas')) bad.push(`the picture's labels: ${between.filter(x => /blue|harmonic|frets/.test(x)).join(', ')}`);
+      if (/Each root with its harmonics/.test(all) || !/Each root with its 3rd, 5th and ♭7: a dominant 7th/.test(all) || !/nearest harmonic/.test(all)) bad.push('the chord table states the chord as harmonics');
+      await pg.keyboard.press('Escape'); await pg.click('button[data-level=advanced]').catch(() => {}); await pg.click('button.root[data-r="9"]').catch(() => {});
+      await pg.locator('button.bar').first().click(); await pg.waitForTimeout(150);
+      const pt = await panelText(pg);
+      if (/are harmonics of/.test(pt) || !/pentatonic notes fit A7/.test(pt)) bad.push('Advanced: the lead line calls fretted notes harmonics');
+      const tags = await pg.$$eval('aside.panel .moves-r .mline', ls => ls.map(l => l.textContent ?? ''));
+      if (tags.some(x => /7th harmonic/.test(x))) bad.push('a move is tagged "7th harmonic"'); if (!tags.some(x => /blue 7th/.test(x))) bad.push('no move is tagged "blue 7th"');
       check(!bad.length, some(bad, 6)); } },
 
   { name: 'one-name', finding: 'S3, KB-kingdoms', does: 'In C major the neck names its five places "boxes" ("C (3) box"); type G and they name the shape G takes in each ("D (2) shape"). Pick the note F♯: it is "Outside C major". The legend\'s distance is in half steps, not frets. In the Blues view the legend and the blues basics call A, D and E "the three roots", never "the fundamentals" or a parent and a child, and nothing on screen says "the Blues Bend", "clashes" or "semitone".',

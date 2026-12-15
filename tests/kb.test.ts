@@ -168,6 +168,13 @@ describe('every number in an article that the app can compute agrees with it', (
     // E's 7th harmonic measured from A: 3/2 · 7/4 = 21/8, down an octave 21/16; the root D is 4/3
     expect(ARTICLES.get('bluesScale')!.body).toContain(`the 7th harmonic of E is 21/16 (${c(21 / 16).toFixed(0)}¢) and the root D is 4/3 (${c(4 / 3).toFixed(0)}¢)`);
     for (const id of ['bluesScale', 'pentatonic']) expect(ARTICLES.get(id)!.body, id).toMatch(/share a fret, not a pitch/);
+    // RR4.7 (RRB2, RRB7, RRB8, RRB10): the pentatonic's extra notes are the chords' ♭7s (a fact), the harmonic reading
+    // the one explanation; the right G; the 6 → 7/4 bend is 69¢; no unhedged "the dominant 7th the blues lives on"
+    for (const id of ['bluesScale', 'pentatonic']) { expect(ARTICLES.get(id)!.body, id).toMatch(/♭7s of their chords/); expect(ARTICLES.get(id)!.body, id).not.toMatch(/frets of their 7th harmonics/); }
+    expect(ARTICLES.get('harmonic7')!.body).toMatch(/16\/9 = 996\.1¢, two 4ths up: the G two steps left of A, on the row of the three roots/);
+    expect(ARTICLES.get('harmonic7')!.body).toMatch(/9\/5 = 1017\.6¢[^\n]*the ringed G on the row below/);
+    expect(ARTICLES.get('bends')!.body).toContain(`about two thirds of a half step (${(h7 - 900).toFixed(0)}¢)`);
+    expect(ARTICLES.get('harmonics')!.body).toMatch(/you are close to a dominant 7th, 31¢ low on its 7th: one explanation/);
     for (const a of ARTICLES.values()) {
       expect(a.body, a.id).not.toMatch(/the true ♭7|true 7\/4|exactly the three (fundamentals|bass notes)[^.]*7th harmonics|Every grid G/);
       expect(a.body, a.id).not.toMatch(/area runs from about \d+¢ to \d+¢/);   // a blue note has no ratio for an edge

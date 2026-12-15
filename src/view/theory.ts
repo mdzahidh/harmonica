@@ -268,14 +268,14 @@ export interface PracticeMove {
   outside: boolean;
   /** the same move counted from the chord's root (over IV7 and V7, where it differs from the key's count) */
   chordI: { from: Interval; to: Interval; via: Interval[] } | null;
-  reason: Reason;
+  reason: Reason | null;   // null: a chord tone held at its fret, nothing to tag
   why: string;
 }
 /** the one main reason a move exists: one of the three blue areas between the frets, or the plain
  *  pull of a note that rubs onto a chord tone (resolve), or the reverse (tension) */
-export const REASONS = ['blue 3rd', 'blue 5th', '7th harmonic', 'resolve', 'tension'] as const;
+export const REASONS = ['blue 3rd', 'blue 5th', 'blue 7th', 'resolve', 'tension'] as const;
 export type Reason = typeof REASONS[number];
-type Spec = [kind: PracticeMove['kind'], from: Interval, to: Interval, reason: Reason, why: string, opt?: { stop?: 'blue3' | 'low7'; via?: Interval[]; down?: boolean }];
+type Spec = [kind: PracticeMove['kind'], from: Interval, to: Interval, reason: Reason | null, why: string, opt?: { stop?: 'blue3' | 'low7'; via?: Interval[]; down?: boolean }];
 // {c} = the chord's name
 const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
   I7: [
@@ -284,16 +284,16 @@ const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
     ['bend', '♭7', '1', 'resolve', 'Lands on the root, the strongest arrival'],
     ['slide', '4', '5', 'blue 5th', 'The blues scale’s signature chromatic run, stepping on the ♭5; also played back down', { via: ['♭5'] }],
     ['slide', '♭7', '1', 'resolve', 'A position shift: slide up the string into the next box and land on the root'],
-    ['bend', '6', '♭7', '7th harmonic', 'Borrowed from the major pentatonic, B.B. King style | Usually to about the fret, or a little short of it, toward the 7th harmonic', { stop: 'low7' }],
+    ['bend', '6', '♭7', 'blue 7th', 'Borrowed from the major pentatonic, B.B. King style | Usually to about the fret; stopped short of it, the ♭7 sits low, where the 7th harmonic lies (the ring)', { stop: 'low7' }],
     ['bend', '2', '3', 'blue 3rd', 'B.B. King’s box: a whole-step bend from the 9th to {c}’s 3rd, crossing the blue 3rd; the 2 is borrowed from the major pentatonic'],
     ['bend', '♭3', '4', 'tension', 'A whole-step bend onto a note that rubs, released back down; Albert King bent wider still'],
   ],
   IV7: [
     ['bend', '♭7', '1', 'resolve', 'Lands on {c}’s 5th, so it still resolves'],
-    ['hold', '♭3', '♭3', '7th harmonic', '{c}’s own ♭7: land on it and leave it; don’t carry over the curl from the I | At the fret it is 31¢ sharp of its 7th harmonic: close enough, and what the band plays'],
+    ['hold', '♭3', '♭3', null, '{c}’s own ♭7: land on it and leave it; don’t carry over the curl from the I | At the fret it is what the band plays'],
     ['bend', '4', '5', 'resolve', 'Lands on {c}’s 9th: fine, but softer'],
     ['slide', '♭6', '6', 'blue 3rd', '{c}’s own blue-third move, slid all the way: it says the chord changed. The start is in neither of the key’s pentatonics: a grace note, slid off at once, not held'],
-    ['bend', '2', '♭3', '7th harmonic', 'The bend from the 6 toward the ♭7, moved to the IV: {c}’s 6th up toward its ♭7 | Usually to about the fret, toward the 7th harmonic', { stop: 'low7' }],
+    ['bend', '2', '♭3', 'blue 7th', 'The bend from the 6 toward the ♭7, moved to the IV: {c}’s 6th up toward its ♭7 | Usually to about the fret', { stop: 'low7' }],
   ],
   V7: [
     ['curl', '♭7', '7', 'blue 3rd', '{c}’s own blue 3rd: the ♭3 curl of the I, moved to the V', { stop: 'blue3' }],

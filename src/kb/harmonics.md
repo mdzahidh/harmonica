@@ -16,7 +16,7 @@ Over a low C, folded down into one octave:
 | 5 | E | major 3rd | 5/4 | −14¢ |
 | 7 | B♭ | minor 7th | 7/4 | −31¢ |
 
-Harmonics 4 : 5 : 6 are C E G, a major triad: why a major chord sounds like one rich note ([[keyTriads]]). Add 7 and you have the dominant 7th the blues lives on ([[harmonic7]]).
+Harmonics 4 : 5 : 6 are C E G, a major triad: one reason a major chord sounds like one rich note ([[keyTriads]]). Add 7 and you are close to a dominant 7th, 31¢ low on its 7th: one explanation of the blues’ home chord ([[harmonic7]]).
 
 ## On the map
 

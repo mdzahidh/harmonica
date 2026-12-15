@@ -159,8 +159,17 @@ describe('practiceMoves: intervals from the chord', () => {
 
 describe('practiceMoves: the main reason for each move', () => {
   const rs = (k: number) => practiceMoves('A', blues('A').chords[k]).map(m => m.reason);
-  it('over A7', () => expect(rs(0)).toEqual(['blue 3rd', 'resolve', 'resolve', 'blue 5th', 'resolve', '7th harmonic', 'blue 3rd', 'tension']));
-  it('over D7', () => expect(rs(1)).toEqual(['resolve', '7th harmonic', 'resolve', 'blue 3rd', '7th harmonic']));
+  // RR4.7 (RRB3): the area is the blue 7th (its standard name); the 7th harmonic is one explanation of it, not a
+  // reason a player bends. A chord tone held at its fret (the IV's ♭7) has nothing between the frets: no tag
+  it('over A7', () => expect(rs(0)).toEqual(['blue 3rd', 'resolve', 'resolve', 'blue 5th', 'resolve', 'blue 7th', 'blue 3rd', 'tension']));
+  it('over D7', () => expect(rs(1)).toEqual(['resolve', null, 'resolve', 'blue 3rd', 'blue 7th']));
+  it('in every key: no move is tagged "7th harmonic", a held chord tone has no tag, and no Beginner line names a harmonic', () => {
+    for (const root of ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭']) for (const c of blues(root).chords) for (const m of practiceMoves(root, c)) {
+      expect(m.reason, `${root} ${c.name}`).not.toBe('7th harmonic');
+      if (m.kind === 'hold') { expect(m.reason).toBeNull(); expect(c.tones).toContain(m.to); }
+      expect(m.why.split(' | ')[0], `${root} ${c.name}`).not.toMatch(/harmonic/);
+    }
+  });
   it('over E7', () => expect(rs(2)).toEqual(['blue 3rd', 'resolve', 'resolve', 'resolve', 'tension']));
 });
 

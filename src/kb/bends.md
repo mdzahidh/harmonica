@@ -8,10 +8,10 @@ A bend pushes the string sideways to raise the pitch; it can only go up. Nearly 
 
 ## The math
 
-Only two stops between frets matter in practice:
+Two stops between frets matter in practice (the blue 5th is mostly played at its fret):
 
-- the blue third, a quarter tone above the ♭3, between minor and major
-- the 7th harmonic (7/4), 31¢ under the ♭7 fret: reached by a bend from the 6 toward the ♭7, a little short of a half step. Players mostly bend to about the fret. Singers, slides and bends can reach the lower pitch.
+- the blue third, about a quarter tone above the ♭3, between minor and major
+- the 7th harmonic (7/4), 31¢ under the ♭7 fret: reached by a bend from the 6 of about two thirds of a half step (69¢). Players mostly bend on to about the fret.
 
 The other chord tones sit close to their frets (the 3rd, harmonic 5, 14¢ under; the 5th, harmonic 3, 2¢ over), too close for anyone to bend for.
 

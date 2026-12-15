@@ -599,7 +599,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr4-a.md (RRA1, RRA5, RRA6, RRA11).
 
 ### RR4.7 · RRB2, RRB3, RRB4, RRB5, RRB7, RRB8, RRB9, RRB10, RRB11, RRA13 · The blue 7th, and the harmonic account kept as one explanation
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR4.7
 - **Outcome:** the third blue area and the moves' reason tag read "blue 7th" (the ring stays the one mark for
   7/4, with its hedge); "hold ♭3" over IV carries no between-frets tag. "Each root with its 3rd, 5th and ♭7: a
   dominant 7th", the harmonics following as the one explanation; at Advanced "3 of 5 pentatonic notes fit A7".
@@ -608,6 +608,7 @@ The app's own model called its own, one explanation called one explanation, stan
   ringed G, where the dotted line lands). The Low wording items of the same articles with them.
 - **Test:** unit tests on the tags and the strings in all 12 roots; ui-check `blues-harmonics` updated.
 - **Evidence:** audits/review-rr4-b.md.
+- **Batch note (2026-12-14):** decision 5's sentence stays word for word where it was agreed; each article now leads up to it instead of opening on it. A chord tone held at its fret (the IV's ♭7) carries no tag. The picture is titled "Blue notes are areas, not frets". Kept as it is: the legend's "home: A, drawn on A minor's map" beside the panel's "the map is C major's" (the same map; the legend's wording was settled in B11).
 
 ### RR4.8 · RRA2 · A number belongs to a box, never to a shape
 **Tier:** any · **Status:** todo

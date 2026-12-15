@@ -113,21 +113,22 @@ export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root'
     H('div', { class: 'fund' }, node(IV, `${I.root} is its 3rd harmonic`), arrow(), node(I, 'home'), arrow(), node(V, `${I.root}’s 3rd harmonic`))));
 
   side.append(sec('Their 7th chords', 'harmonic7',
-    H('p', { class: 'ex' }, 'Each root with its harmonics 5, 3 and 7: a dominant 7th. One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled.'),
+    H('p', { class: 'ex' }, 'Each root with its 3rd, 5th and ♭7: a dominant 7th. One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root, which is why it can sound settled.'),
     miniMap(st.root, st.chord === null ? null : b.chords[st.chord]),
     H('table', { class: 'harm' },
-      H('thead', {}, H('tr', {}, H('th', {}, ''), ...['1', '3 (h5)', '5 (h3)', '♭7 (h7)'].map(h => H('th', {}, h)))),
+      H('thead', {}, H('tr', {}, H('th', {}, ''), ...['1', '3', '5', '♭7'].map(h => H('th', {}, h)))),
       H('tbody', {},
         ...order.map(c => H('tr', { class: st.chord !== null && b.chords[st.chord] === c ? 'cur' : '' },
           H('td', {}, H('b', {}, c.name), ' ', H('small', {}, c.numeral)), ...c.tones.map((t, i) => H('td', { class: i === 3 ? 'h7' : '' }, t)))),
-        H('tr', { class: 'cents' }, H('td', {}, 'vs the fret'), ...CENTS.map((c, i) => H('td', { class: i === 3 ? 'h7' : '' }, cents(c)))))),
+        H('tr', { class: 'cents' }, H('td', {}, 'nearest harmonic'), ...[4, 5, 6, 7].map((h, i) => H('td', { class: i === 3 ? 'h7' : '' }, String(h)))),
+        H('tr', { class: 'cents' }, H('td', {}, 'it, vs the fret'), ...CENTS.map((c, i) => H('td', { class: i === 3 ? 'h7' : '' }, cents(c)))))),
     H('p', { class: 'psub ex' }, 'The dotted line is the map’s minor 3rd, as everywhere: it reaches the grid’s ♭7, 9/5. The 7th harmonic, 7/4, has no grid point. The fretted ♭7 is 31¢ above harmonic 7, the widest gap of any chord tone. Singers, slides and bends can reach the lower pitch. ', info('harmonic7'))));
 
   const pent = ['1', '♭3', '4', '5', '♭7'] as const;
   side.append(sec(`The ${st.root} minor pentatonic`, 'pentatonic',
     miniMap(st.root, st.chord === null ? null : b.chords[st.chord], 'minor'),
     H('p', {}, H('b', {}, pent.map(d => b.note(d).name).join(' ')), ` (ringed blue): the three roots and their three ♭7s. It holds the 5ths of ${I.name} and ${IV.name}, which are roots too.`),
-    H('p', { class: 'psub ex' }, `It has none of the 3rds, ${order.map(c => c.tones[1]).join(' ')}, nor ${V.name}’s 5th, ${V.tones[2]}. The missing 3rds are why the blues bends.`)));
+    H('p', { class: 'psub ex' }, `It has none of the 3rds, ${order.map(c => c.tones[1]).join(' ')}, nor ${V.name}’s 5th, ${V.tones[2]}. The missing 3rds are one reason the blues bends.`)));
 
   // the major pentatonic: the 3rds the minor lacks (two of them), none of its ♭7s; borrowed over the I
   const n = (k: number) => intervalNote(st.root, k), maj = [0, 2, 4, 7, 9].map(n);
@@ -137,7 +138,7 @@ export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root'
     H('p', {}, `Borrowed mostly over ${I.name}, most played first:`),
     H('ol', { class: 'borrows' },
       H('li', {}, H('b', {}, `3 (${n(4)})`), ` ${I.name}’s own 3rd, reached by the ♭3 → 3 hammer-on, slide or curl, or played outright (Chuck Berry’s double stops).`),
-      H('li', {}, H('b', {}, `6 (${n(9)})`), ' the sweet note, and the 6 → ♭7 bend toward the 7th harmonic (B.B. King).'),
+      H('li', {}, H('b', {}, `6 (${n(9)})`), ' the sweet note, and the 6 → ♭7 bend (B.B. King).'),
       H('li', {}, H('b', {}, `2 (${n(2)})`), ` the 9th; B.B. King’s box bends it a whole step to the 3 (${n(2)} → ${n(4)}).`)),
     H('p', { class: 'psub ex' }, `Over ${IV.name} its ${n(4)} rubs, a half step over the chord’s ♭7, so players switch back to the minor; its ${n(9)} is ${IV.name}’s 3rd.`)));
 }
@@ -190,14 +191,15 @@ function betweenFrets(root: string, I: BluesChord) {
   const W = 290, Y = 40, x = (c: number) => 14 + c * 0.218;
   const s = S('svg', { class: 'between', viewBox: `0 0 ${W} 100`, width: W, height: 100, role: 'img', 'aria-label': 'The frets against the blue areas' });
   // blue notes are pitch areas, not ratios (decision 5): each area fades out at both ends, so no edge is a
-  // ratio; the 7th harmonic itself, a pitch, is the hollow ring under the ♭7 fret
+  // ratio. The third is the blue 7th (a low ♭7); the 7th harmonic itself, one pitch, is the hollow ring under the
+  // ♭7 fret: one explanation of the area, not its name (RRB3). It fades past the fret like the others (RRB5)
   const H7 = 1200 * Math.log2(7 / 4);
-  const AREAS: [number, number, string][] = [[300, 400, 'blue 3rd'], [500, 700, 'blue 5th'], [900, 1000, '7th harmonic']];
+  const AREAS: [number, number, string][] = [[300, 400, 'blue 3rd'], [500, 700, 'blue 5th'], [900, 1040, 'blue 7th']];
   const defs = S('defs', {});
   s.append(defs);
   AREAS.forEach(([lo, hi, l], i) => {
     const id = `blueArea${i}`, g = S('linearGradient', { id, x1: 0, x2: 1, y1: 0, y2: 0 });
-    for (const [o, a] of (i === 2 ? [[0, 0], [0.55, 0.38], [1, 0.38]] : [[0, 0], [0.3, 0.38], [0.7, 0.38], [1, 0]]) as [number, number][]) g.append(S('stop', { offset: o, 'stop-color': BEND, 'stop-opacity': a }));
+    for (const [o, a] of (i === 2 ? [[0, 0], [0.4, 0.38], [0.7, 0.38], [1, 0]] : [[0, 0], [0.3, 0.38], [0.7, 0.38], [1, 0]]) as [number, number][]) g.append(S('stop', { offset: o, 'stop-color': BEND, 'stop-opacity': a }));
     defs.append(g);
     s.append(S('rect', { x: x(lo), y: Y - 13, width: x(hi) - x(lo), height: 26, fill: `url(#${id})` }),
       S('text', { x: (x(lo) + x(hi)) / 2, y: Y - 18, 'font-size': 10.5, 'font-weight': 700, 'text-anchor': 'middle', fill: BEND }, l));
@@ -221,15 +223,15 @@ function betweenFrets(root: string, I: BluesChord) {
   };
   s.append(key(S('circle', { r: 4, fill: PENT }), 'blues scale', 10),
     key(S('rect', { x: -4, y: -4, width: 8, height: 8, transform: 'rotate(45)', fill: FIT }), `${I.name}’s 3rd`, 92),
-    key(S('rect', { x: -5, y: -6, width: 10, height: 12, rx: 2, fill: BEND, 'fill-opacity': 0.22 }), 'between frets', 170));
+    key(S('rect', { x: -5, y: -6, width: 10, height: 12, rx: 2, fill: BEND, 'fill-opacity': 0.22 }), 'blue areas', 170));
   const li = (r: Reason, ...body: (Node | string)[]) => H('li', {}, tag(r), ' ', ...body);
   return H('section', { class: 'psec between' },
-    H('h3', {}, 'The blues lives between the frets'),
+    H('h3', {}, 'Blue notes are areas, not frets'),
     s,
     H('ul', { class: 'reasons' },
       li('blue 3rd', 'The scale has the ♭3, the chord the 3: curl, bend or slide ♭3 → 3, or hover between ', info('blue3')),
-      li('blue 5th', 'Mostly passed: slide 4 → ♭5 → 5; sometimes bent up from the 4 and held for the tension'),
-      li('7th harmonic', '31¢ under the ♭7 fret: play the ♭7 (close, and the band plays it) or bend up from the 6 ', info('harmonic7')),
+      li('blue 5th', 'The ♭5 fret and the pitches around it. Mostly passed: slide 4 → ♭5 → 5; sometimes bent up from the 4 and held for the tension'),
+      li('blue 7th', 'The ♭7 is often placed low. One explanation: the 7th harmonic, 31¢ under the fret (the ring). Play the ♭7, which the band plays, or bend up from the 6 ', info('harmonic7')),
       li('resolve', 'A note that rubs glides onto a chord tone: 4 → 5, ♭7 → 1'),
       li('tension', 'The reverse: bend onto a note that rubs, then let go')));
 }
@@ -246,7 +248,7 @@ function leadSection(root: string, c: BluesChord, b: ReturnType<typeof blues>, l
   const mv = practiceMoves(root, c);
   return H('section', { class: 'psec' },
     H('h3', {}, `The lead over ${c.name}`, info('fit')),
-    H('p', {}, H('b', {}, `${fits} of 5`), adv ? ` pentatonic notes are harmonics of ${c.root} (the number)` : ` notes of the minor pentatonic fit over ${c.name} (✓)`,
+    H('p', {}, H('b', {}, `${fits} of 5`), adv ? ` pentatonic notes fit ${c.name} (the number: the harmonic of ${c.root} whose fret it is)` : ` notes of the minor pentatonic fit over ${c.name} (✓)`,
       blue ? `; ${blue.name} is the blue note (~), ${c.name}’s ♭3 against its 3: rub it on purpose, curl it or slide it to ${intervalNote(c.root, 4)}` : '',
       adv ? '; the rest rub (X).' : '; the rest rub (X): bend or slide them onto a note that fits.'),
     chips,
@@ -276,8 +278,7 @@ function moveLine(m: PracticeMove, root: string, c: BluesChord, lv: Lv = 'interm
   const notes = seq(m.from, m.via.map(v => v.name), m.to);
   const ints = seq(m.fromI, m.via.map(v => v.i), m.toI);
   return H('div', { class: 'mline' }, H('span', { class: 'rank' }, String(m.rank)), H('span', { class: `kind ${m.kind}` }, m.kind),
-    // (no "7th harmonic" at Beginner, where the harmonics are not taught: B11)
-    H('b', {}, notes), ...(lv === 'beginner' && m.reason === '7th harmonic' ? [] : [tag(m.reason)]),
+    H('b', {}, notes), ...(m.reason ? [tag(m.reason)] : []),
     ...(m.stop?.label === '7/4' && lv !== 'beginner' ? [info('harmonic7')] : []),
     H('span', { class: 'ints' }, ...(m.chordI ? [`${ints} in ${root}`, H('span', { class: 'sep' }, '·'),
       H('span', { class: 'chord' }, `${seq(m.chordI.from, m.chordI.via, m.chordI.to)} of ${c.name}`)] : [ints])));
