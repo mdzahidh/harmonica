@@ -99,7 +99,7 @@ sits beside, it carries its own title and one line, and no "More" (`info.ts`, `I
 | `bin/release-check` | Says how far the current release is: its decisions, its tasks, the findings it must close, the last results | `docs/TASKS.md`, `audits/FINDINGS.md`, the results above | |
 | `bin/shot` | Opens an address of the app in WebKit and Chromium, light and dark (`--type` types a chord in the Chord box first), and saves the four pictures | | `.ui-check/shots/` |
 | `bin/nightly` | The night: inbox, night queue, full checks, fixes, docs review, report, tag; each model step's prompt (`tools/process/nightly_prompts/`) opens with the role and starts its judgments from `docs/MUSICIAN_BRIEF.md` (tested) | `docs/NIGHT_QUEUE.md`, `docs/FEEDBACK_INBOX.md` | `docs/NIGHTLY_LOG.md`, `reports/` |
-| `bin/deploy` | Checks everything, then fast-forwards `main` and pushes; GitHub Actions publishes `main` | | |
+| `bin/deploy` | Checks everything (`--quick`: the ui-check's smoke set), then fast-forwards `main` and pushes; GitHub Actions publishes `main`. A check that passed on exactly this code is not run again (`tools/process/passed.mjs`: bin/test, bin/ui-check and bin/audit note each pass, on committed code only, in `.passed.json`) | | |
 | `bin/run` | The dev server, or the production build served locally | | |
 | `bin/tidy` | Removes the temporary files an agent names (`tests/zz-*`, `./zz-*`), in place of `rm`, which always asks for permission | | |
 | `changes.mjs` | Not a `bin/` script: sorts changed files into pure code, wiring, drawing, articles, and picks the checks each needs | `audit.json` (`ui_smoke`) | |

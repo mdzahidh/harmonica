@@ -11,3 +11,4 @@ out/
 .goal-health/
 .nightly/
 reports/
+.passed.json

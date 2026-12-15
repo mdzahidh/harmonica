@@ -44,3 +44,18 @@ describe('the map from goals to tests', () => {
     for (const s of SCENARIOS) expect(s.does.length, s.name).toBeGreaterThan(30);
   });
 });
+
+describe('a deploy runs only the checks that have not passed on its code (tools/process/passed.mjs)', () => {
+  const src = (p: string) => readFileSync(p, 'utf8');
+  it('every pass a deploy asks for is one that bin/test, bin/ui-check or bin/audit notes', () => {
+    const deploy = src('bin/deploy'), noted = [src('bin/test'), src('tools/process/uicheck/run.mjs'), src('tools/process/audit.mjs')].join('\n');
+    expect(noted).toMatch(/passed\.mjs note test/);
+    expect(noted).toMatch(/note\(`ui:\$\{target\}:\$\{smokeOnly \? 'smoke' : full \? 'full' : 'sample'\}`\)/);
+    expect(noted).toMatch(/note\('audit'\)/);
+    for (const k of ['done_on test', 'done_on audit', 'done_on "ui:$b:full"']) expect(deploy).toContain(k);
+  });
+  it('a pass is noted only on committed code, never on uncommitted changes', () => {
+    expect(src('tools/process/passed.mjs')).toMatch(/git\('status', '--porcelain'\) \? null/);
+    expect(src('.gitignore')).toMatch(/^\.passed\.json$/m);
+  });
+});

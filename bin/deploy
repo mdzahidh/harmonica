@@ -2,22 +2,39 @@
 # Deploy: the working branch → main. Everything must pass first: the tests, ui-check in both browsers, and the
 # audit (no High finding open). Then main fast-forwards to the working branch and both are pushed; GitHub
 # Actions builds main and publishes it to GitHub Pages (.github/workflows/deploy.yml). Only when Zahid says so.
-#   bin/deploy            check, then deploy
-#   bin/deploy --check    check only: say whether a deploy would go through
+# A check that has already passed on exactly this code is not run again (it says so): run the checks, then deploy.
+#   bin/deploy            check, then deploy: the full ui-check (every scenario, all 24 keys) in both browsers
+#   bin/deploy --quick    check, then deploy: the ui-check's smoke set only (the main paths a user takes), in both
+#                         browsers; the tests and the audit are the same. For a small change; the nightly runs the rest
+#   bin/deploy --check    check only (the full ui-check): say whether a deploy would go through
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mode=${1:-}
+case "$mode" in ""|--quick|--check) ;; *) echo "error: bin/deploy [--quick|--check]" >&2; exit 2 ;; esac
+ui=--full; [ "$mode" != --quick ] || ui=--smoke
 branch=$(git rev-parse --abbrev-ref HEAD)
 [ "$branch" != main ] || { echo "error: on main. Work and deploy from the working branch" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "error: uncommitted changes on $branch: commit or stash first" >&2; exit 1; }
 git merge-base --is-ancestor main "$branch" || { echo "error: main has commits $branch lacks: a fast-forward is impossible" >&2; exit 1; }
 if [ "$(git rev-parse main)" = "$(git rev-parse "$branch")" ]; then echo "main is already at $branch ($(git rev-parse --short "$branch"))"; exit 0; fi
-echo "== tests";    bash bin/test
-echo "== ui-check"; bash bin/ui-check --full || { echo "error: a ui-check scenario fails that no open finding explains" >&2; exit 1; }
+# a check that has already passed on exactly this code (committed, nothing uncommitted) is not run again
+# (tools/process/passed.mjs: bin/test, bin/ui-check and bin/audit note each pass)
+done_on() { node tools/process/passed.mjs has "$@"; }
+echo "== tests"
+done_on test || bash bin/test
+echo "== ui-check ($ui)"
+ok=()
+for b in webkit chromium; do
+  if [ "$ui" = --full ]; then done_on "ui:$b:full" || ok+=("$b"); else done_on "ui:$b:full" "ui:$b:sample" "ui:$b:smoke" || ok+=("$b"); fi
+done
+if [ ${#ok[@]} -eq 2 ]; then bash bin/ui-check $ui || { echo "error: a ui-check scenario fails that no open finding explains" >&2; exit 1; }
+elif [ ${#ok[@]} -eq 1 ]; then bash bin/ui-check $ui "--${ok[0]}" || { echo "error: a ui-check scenario fails that no open finding explains" >&2; exit 1; }
+fi
+# (the audit skips what bin/test has passed; its size check is the production build)
 echo "== audit (AUDIT.md)"
-bash bin/audit || { echo "error: the audit has High findings: fix them before deploying (AUDIT.md §2)" >&2; exit 1; }
-echo "== build";    npm run -s build
+done_on audit || bash bin/audit --after-test || { echo "error: the audit has High findings: fix them before deploying (AUDIT.md §2)" >&2; exit 1; }
 echo "== would deploy:"; git --no-pager log --oneline "main..$branch"
-[ "${1:-}" != --check ] || { echo "== check only: nothing deployed"; exit 0; }
+[ "$mode" != --check ] || { echo "== check only: nothing deployed"; exit 0; }
 git branch -f main "$branch"
 git push -q origin "$branch" main
 echo "== main is now at $(git rev-parse --short main); GitHub Actions publishes it"

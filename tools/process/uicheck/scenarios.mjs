@@ -33,9 +33,19 @@ export { pcOf, rootOf };
 
 /** Every chord panel of the swept keys, at the three levels: what the sweep scenarios read. */
 export async function sweep(t) {
-  const pg = await t.open('/'), out = [];
-  const keys = await pg.$$eval('header button[data-r][data-k]', els => els.map(e => ({ r: e.dataset.r, k: e.dataset.k, label: e.textContent.trim() })));
-  for (const key of keys.filter(k => t.full || t.cfg.sweep_keys_sample.includes(k.label))) {
+  const first = await t.open('/');
+  const keys = (await first.$$eval('header button[data-r][data-k]', els => els.map(e => ({ r: e.dataset.r, k: e.dataset.k, label: e.textContent.trim() }))))
+    .filter(k => t.full || t.cfg.sweep_keys_sample.includes(k.label));
+  // the keys in four groups, each walked on its own page at once; the panels read are joined back in key order
+  const parts = [0, 1, 2, 3].map(j => keys.filter((_, i) => i % 4 === j)).filter(g => g.length);
+  const read = await Promise.all(parts.map(async (g, j) => walk(j ? await t.open('/') : first, g)));
+  const byKey = new Map(read.flat().map(x => [x.key, []])); for (const x of read.flat()) byKey.get(x.key).push(x);
+  const out = keys.flatMap(k => byKey.get(k.label) ?? []);
+  check(out.length > 0, 'the sweep read no panel'); return out;
+}
+async function walk(pg, keys) {
+  const out = [];
+  for (const key of keys) {
     await pg.click(`header button[data-r="${key.r}"][data-k="${key.k}"]`);
     const tonic = key.k === 'm' ? key.label.slice(0, -1) : key.label;
     for (const lv of LEVELS) {
@@ -49,7 +59,7 @@ export async function sweep(t) {
       }
     }
   }
-  check(out.length > 0, 'the sweep read no panel'); return out;
+  return out;
 }
 
 export const SCENARIOS = [

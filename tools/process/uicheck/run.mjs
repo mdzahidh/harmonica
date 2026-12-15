@@ -4,6 +4,7 @@
 //   bin/ui-check --webkit        one browser only (or --chromium)
 //   bin/ui-check --only a,b      only these scenarios
 //   bin/ui-check --full          sweep all 24 keys (the default sweeps the sample in audit.json; the nightly run uses --full)
+//   bin/ui-check --smoke         the smoke set only (audit.json, ui_smoke), in both browsers: what a quick deploy runs
 //   bin/ui-check --jobs N        run N scenarios at once (default 4; 1: one by one); the timed ones run alone, at the end
 //   bin/ui-check --dev           walk the dev server instead of the production build (quicker while working)
 //   bin/ui-check --list          the scenarios, in plain words
@@ -20,11 +21,14 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { FILES, OUT, ROOT, TARGETS, commit, loadMap, now, readJson, write } from '../lib.mjs';
 import { DESKTOP, SCENARIOS, sweep } from './scenarios.mjs';
+import { note } from '../passed.mjs';
 
 const args = process.argv.slice(2), has = a => args.includes(a), val = a => { const i = args.indexOf(a); return i >= 0 ? args[i + 1] : null; };
-if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--changed [ref]] [--full] [--jobs N] [--dev] [--list] [--examples: a words sweep prints the lines it found]'); process.exit(0); }
+if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--changed [ref]] [--full] [--smoke] [--jobs N] [--dev] [--list] [--examples: a words sweep prints the lines it found]'); process.exit(0); }
 if (has('--list')) { for (const s of SCENARIOS) console.log(`${s.name.padEnd(22)} ${s.does}${s.finding ? `  [${s.finding}]` : ''}`); process.exit(0); }
 let only = val('--only')?.split(','), full = has('--full'), plan = null;
+// (--smoke: the smoke set in audit.json, the main paths a user takes, in both browsers; a quick deploy runs it)
+if (has('--smoke')) only = [...new Set([...(only ?? []), ...(readJson(FILES.config).ui_smoke?.scenarios ?? [])])];
 if (has('--changed')) {
   const { changedFiles, uiPlan } = await import('../changes.mjs'), ref = val('--changed');
   plan = uiPlan(changedFiles(ref && !ref.startsWith('--') ? ref : 'HEAD'), readJson(FILES.config));
@@ -106,6 +110,9 @@ for (const target of targets) {
   for (const s of timed) await one(s);
   for (const s of list) console.log(lines.get(s.name));
   const v = Object.values(tr.scenarios), n = f => v.filter(f).length;
+  // (a whole walk, or the smoke set, with no unexplained failure: noted, so bin/deploy need not walk it again on this code)
+  const smokeOnly = has('--smoke') && !val('--only') && !plan, whole = !only && !plan;
+  if (!stepping && (whole || smokeOnly) && !list.some(s => !tr.scenarios[s.name]?.ok && !tr.scenarios[s.name]?.known)) note(`ui:${target}:${smokeOnly ? 'smoke' : full ? 'full' : 'sample'}`);
   console.log(`  ${n(x => x.ok)} passed · ${n(x => !x.ok && x.known)} known (an open finding) · ${n(x => !x.ok && !x.known)} failed · ${tr.rules.length} UI-rule finding(s) · ${offsite} request(s) to another site · ${Math.round((Date.now() - started) / 1000)}s`);
   await browser.close();
 }

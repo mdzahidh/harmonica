@@ -7,8 +7,12 @@ cd "$(dirname "$0")/.."
 # --changed [ref]: only the checks the change since ref (default: the last commit) needs (tools/process/test-changed.mjs)
 if [ "${1:-}" = "--changed" ]; then shift; exec node tools/process/test-changed.mjs "$@"; fi
 echo "== types";  npx tsc --noEmit
-echo "== unit tests"; npx vitest run "$@"
+echo "== unit tests"
+# (the whole run also keeps its results for the dashboard, bin/goal-health: the audit after it need not run them again)
+if [ $# -eq 0 ]; then mkdir -p .goal-health; npx vitest run --reporter=default --reporter=json --outputFile.json=.goal-health/vitest.json
+else npx vitest run "$@"; fi
 if [ $# -eq 0 ]; then
   echo "== golden (locked numbers)"; npm run -s check
   echo "== story (physics port)";   npm run -s check:story
+  node tools/process/passed.mjs note test    # (all passed: bin/deploy need not run them again on this code)
 fi

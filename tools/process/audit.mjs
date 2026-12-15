@@ -4,6 +4,7 @@
 //
 //   bin/audit            every check
 //   bin/audit --quick    skip the slow ones (type check, unit tests, package scan)
+//   bin/audit --after-test  skip what bin/test has just run and passed (golden, story, types, unit tests): bin/deploy
 //   bin/audit --json     print .audit/audit.json
 //
 // Exit code 1 while a High finding is open: bin/deploy refuses to deploy.
@@ -15,6 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { transformSync } from 'esbuild';
 import { FILES, OUT, ROOT, TARGETS, commit, git, loadMap, mapProblems, now, read, readJson, write } from './lib.mjs';
 import { SCENARIOS } from './uicheck/scenarios.mjs';
+import { note } from './passed.mjs';
 
 const run = (cmd, args) => { const r = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8' }); return { ok: r.status === 0, out: (r.stdout || '') + (r.stderr || '') }; };
 const tail = (s, n = 3) => s.trim().split('\n').slice(-n).join(' / ').slice(0, 300);
@@ -45,16 +47,16 @@ const CHECKS = [
     const s = git('status', '--porcelain', '--', 'reference', 'golden');
     return s ? s.split('\n').map(l => ({ sev: 'High', what: `A locked file changed: \`${l.trim()}\` (CLAUDE.md: reference/ and golden/ are read-only)` })) : [];
   } },
-  { id: 'golden', title: 'the locked numbers agree with golden/ (npm run check)', run() {
+  { id: 'golden', tested: true, title: 'the locked numbers agree with golden/ (npm run check)', run() {
     const r = run('npm', ['run', '-s', 'check']); return r.ok ? [] : [{ sev: 'High', what: 'The core no longer agrees with golden/: ' + tail(r.out) }];
   } },
-  { id: 'story', title: 'the physics port passes the reference check (npm run check:story)', run() {
+  { id: 'story', tested: true, title: 'the physics port passes the reference check (npm run check:story)', run() {
     const r = run('npm', ['run', '-s', 'check:story']); return r.ok ? [] : [{ sev: 'High', what: 'src/core/physics.ts fails reference/key-story/check.mjs: ' + tail(r.out) }];
   } },
-  { id: 'types', title: 'the code type-checks (tsc --noEmit)', slow: true, run() {
+  { id: 'types', title: 'the code type-checks (tsc --noEmit)', slow: true, tested: true, run() {
     const r = run('npx', ['tsc', '--noEmit']); return r.ok ? [] : [{ sev: 'High', what: 'The type check fails, so the app does not build: ' + tail(r.out) }];
   } },
-  { id: 'tests', title: 'the unit tests pass', slow: true, run() {
+  { id: 'tests', title: 'the unit tests pass', slow: true, tested: true, run() {
     write(OUT.unit, '{}'); run('npx', ['vitest', 'run', '--reporter=json', `--outputFile=${OUT.unit}`]);
     const u = readJson(OUT.unit, {}), fails = (u.testResults || []).flatMap(f => f.assertionResults.filter(a => a.status === 'failed').map(a => a.fullName));
     if (!u.testResults) return [{ sev: 'Medium', what: 'The unit tests did not run (no result file).' }];
@@ -142,32 +144,34 @@ const CHECKS = [
 ];
 export const CHECK_IDS = CHECKS.map(c => c.id);
 
-export function audit({ quick = false } = {}) {
+export function audit({ quick = false, afterTest = false } = {}) {
   const cfg = readJson(FILES.config), map = loadMap(), checks = {}, findings = [];
   for (const c of CHECKS) {
-    if (quick && c.slow) { checks[c.id] = { title: c.title, skipped: true }; continue; }
+    if ((quick && c.slow) || (afterTest && c.tested)) { checks[c.id] = { title: c.title, skipped: true, ...(afterTest && c.tested ? { byTest: true } : {}) }; continue; }
     const t = Date.now(); let found;
     try { found = c.run(cfg, map); } catch (e) { found = [{ sev: 'Medium', what: `The check itself failed: ${String(e.message || e).slice(0, 200)}` }]; }
     checks[c.id] = { title: c.title, ok: !found.some(f => f.sev !== 'Low'), n: found.length, ms: Date.now() - t };
     findings.push(...found.map(f => ({ check: c.id, ...f })));
   }
   const rank = { High: 0, Medium: 1, Low: 2 }; findings.sort((a, b) => rank[a.sev] - rank[b.sev]);
-  const result = { when: now(), commit: commit(), quick, checks, findings };
+  const result = { when: now(), commit: commit(), quick, afterTest, checks, findings };
   write(OUT.audit, JSON.stringify(result, null, 1));
   return result;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = new Set(process.argv.slice(2));
-  if (args.has('--help')) { console.log('bin/audit [--quick] [--json]   (policy: AUDIT.md)'); process.exit(0); }
-  const r = audit({ quick: args.has('--quick') });
+  if (args.has('--help')) { console.log('bin/audit [--quick] [--after-test] [--json]   (policy: AUDIT.md)'); process.exit(0); }
+  const r = audit({ quick: args.has('--quick'), afterTest: args.has('--after-test') });
   if (args.has('--json')) console.log(JSON.stringify(r, null, 1));
   else {
     console.log(`Audit · ${r.when} · ${r.commit}${r.quick ? ' · quick' : ''}\n`);
-    for (const [id, c] of Object.entries(r.checks)) console.log(`  ${c.skipped ? '–' : c.ok ? '✓' : '✗'} ${id.padEnd(12)} ${c.title}${c.skipped ? ' (skipped)' : c.n ? `  → ${c.n}` : ''}`);
+    for (const [id, c] of Object.entries(r.checks)) console.log(`  ${c.skipped ? '–' : c.ok ? '✓' : '✗'} ${id.padEnd(12)} ${c.title}${c.skipped ? (c.byTest ? ' (passed in bin/test)' : ' (skipped)') : c.n ? `  → ${c.n}` : ''}`);
     for (const s of ['High', 'Medium', 'Low']) { const l = r.findings.filter(f => f.sev === s); if (l.length) console.log(`\n${s} (${l.length})\n` + l.map(f => `  [${f.check}] ${f.what}`).join('\n')); }
     const n = s => r.findings.filter(f => f.sev === s).length;
     console.log(`\n${n('High')} High · ${n('Medium')} Medium · ${n('Low')} Low   →  ${OUT.audit}` + (n('High') ? '\nA High finding is open: it is fixed before other work, and bin/deploy refuses (AUDIT.md §2).' : ''));
   }
-  process.exit(r.findings.some(f => f.sev === 'High') ? 1 : 0);
+  const high = r.findings.some(f => f.sev === 'High');
+  if (!high && !r.quick) note('audit');   // (bin/deploy need not audit this code again)
+  process.exit(high ? 1 : 0);
 }
