@@ -297,3 +297,19 @@ export function triadsOver(c: TypedChord, sc: ChordScale): OverTriad[] {
     }];
   });
 }
+
+/** the triads inside a chord, each rising from its root (G7: G B D and B D F); a triad that is no stack of the
+ *  scale's 3rds (a sus chord) is its own */
+export function triadsIn(c: TypedChord, sc: ChordScale) {
+  const r = pcOf(c.root), own = triadsOver(c, sc).filter(t => t.inside).map(t => ({ name: t.name, pcs: t.notes.map(pcOf) }));
+  const pcs = [...new Set(c.notes.map(pcOf))];
+  if (!own.length && pcs.length === 3) own.push({ name: c.name, pcs: pcs.sort((a, b) => mod(a - r, 12) - mod(b - r, 12)) });
+  // with no seven-note scale to stack (C°7, 7♭9), the triads its own notes hold: C°7 holds four diminished triads,
+  // C°, E♭°, G♭° and A° (R7F2)
+  if (!own.length) for (const n of [...c.notes].sort((a, b) => mod(pcOf(a) - r, 12) - mod(pcOf(b) - r, 12)))
+    for (const [t, f, q] of [[4, 7, ''], [3, 7, 'm'], [3, 6, '°'], [4, 8, '+']] as const) {
+      const p = pcOf(n), tri = [p, mod(p + t, 12), mod(p + f, 12)];
+      if (tri.every(x => pcs.includes(x))) own.push({ name: pretty(n) + q, pcs: tri });
+    }
+  return own;
+}

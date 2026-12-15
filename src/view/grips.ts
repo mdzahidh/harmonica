@@ -33,6 +33,9 @@ const MOVABLE: Frets[] = [
   [0, x, 0, 1, 0, x], [0, x, 1, 1, 0, x], [0, x, 0, 0, 0, x], [0, x, 0, 0, -1, x],
   // the E shape's top four strings: major (xx3211), minor (xx3111)
   [x, x, 0, -1, -2, -2], [x, x, 0, -2, -2, -2],
+  // grips taught on their own (R7F12): the C7 form (x3231x), the m6 without its 5th (x3121x), the maj7 on the top four
+  // strings, root on the 4th (xx5432 for Gmaj7)
+  [x, 0, -1, 0, -2, x], [x, 0, -2, -1, -2, x], [x, x, 0, -1, -2, -3],
 ];
 const chartOf = (fr: Frets) => {
   const xs = fr.map(f => (f === null ? 'x' : String(f)));

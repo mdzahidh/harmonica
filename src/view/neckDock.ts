@@ -8,7 +8,7 @@
 import { saysLess } from './chordRead';
 import { mod } from '../core/cd';
 import { isStandard } from './grips';
-import { bluesChordScale, chordScale, triadsOver, type ChordScale } from './chordScale';
+import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } from './chordScale';
 import { parts } from './chordShapes';
 import type { TypedChord } from './chordText';
 import { info } from './info';
@@ -16,16 +16,9 @@ import { bandX, boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S, warnIcon } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
-import { boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, shapeOf, TUNING, type Voicing } from './voicings';
+import { boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, playedTwice, shapeOf, TUNING, type Voicing } from './voicings';
 
-/** the triads inside a chord, each rising from its root (G7: G B D and B D F); a triad that is no stack of the
- *  scale's 3rds (a sus chord) is its own */
-function triadsIn(c: TypedChord, sc: ChordScale) {
-  const r = pcOf(c.root), own = triadsOver(c, sc).filter(t => t.inside).map(t => ({ name: t.name, pcs: t.notes.map(pcOf) }));
-  const pcs = [...new Set(c.notes.map(pcOf))];
-  if (!own.length && pcs.length === 3) own.push({ name: c.name, pcs: pcs.sort((a, b) => mod(a - r, 12) - mod(b - r, 12)) });
-  return own;
-}
+
 
 // ---------------------------------------------------------------- what the dock remembers
 type View = 'scale' | 'chord';
@@ -80,6 +73,16 @@ export function degree(root: string, n: string, tension = false) {
 const SETS = ['6–4', '5–3', '4–2', '3–1'];
 /** a close triad by its bass: the root, the 3rd or the 5th lowest */
 const INV = ['root position', '1st inversion', '2nd inversion'], INV_TAG = ['R', '1st', '2nd'];
+/** a close triad's tag and its title, by the note in the bass: R, 1st, 2nd; a sus triad, with no 3rd to invert on,
+ *  names its bass note, 4th (or 2nd) and 5th (R7F10) */
+export function invTag(pcs: number[], inv: number): [string, string] {
+  const third = mod(pcs[1] - pcs[0], 12), sus = third === 5 ? '4th' : third === 2 ? '2nd' : null;
+  if (!sus || !inv) return [INV_TAG[inv], INV[inv]];
+  const tag = inv === 1 ? sus : '5th';
+  return [tag, `the ${tag} in the bass`];
+}
+/** a chord tone's label as a word: 1 the root, 5 the 5th, ♭7 the ♭7th, 11 the 11th */
+const ordinal = (l: string) => l === '1' ? 'root' : l.replace(/\d+$/, n => n + (/1\d$/.test(n) ? 'th' : n.endsWith('1') ? 'st' : n.endsWith('2') ? 'nd' : n.endsWith('3') ? 'rd' : 'th'));
 
 // ---------------------------------------------------------------- small controls
 function seg<T extends string>(label: string, opts: readonly (readonly [T, string, string?])[], now: T, pick: (v: T) => void) {
@@ -268,7 +271,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the E-shape barre 799777)
       // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
       // with all boxes on, never a pick left from another chord or box, G12)
-      chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => (shapesIn?.[i]?.length && shapeOf(shownIn(i)!, onePc, minorChord))
+      chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => (shapesIn?.[i]?.length && shapeOf(shownIn(i)!, onePc, minorChord, chordShapeIn(b, onePc, minorChord)))
         || chordShapeIn(b, onePc, minorChord)) } : undefined,
       none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
@@ -286,7 +289,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (v === 'scale') {
     for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
       const pc = pcAt(s, f);
-      if (showPcs.includes(pc) && (allOn || inside(f))) bold.set(`${s},${f}`, pc);
+      // (in the box at the nut a pitch is played once: the B on the G string's 4th fret is the open B string, so the
+      // open E box is 0-3, 0-2, 0-2, 0-2, 0-3, 0-3, two notes a string, as taught: R7F15)
+      const twice = !allOn && playedTwice(s, f, bx);
+      if (showPcs.includes(pc) && (allOn || inside(f)) && !twice) bold.set(`${s},${f}`, pc);
     }
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
@@ -412,8 +418,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       const clear = ([dx, dy]: [number, number]) => mx + dx < x(0) - 6 ? -Infinity : Math.min(...obst.map(([ox, oy, r]) => Math.hypot(mx + dx - ox, my + dy - oy) - r),
         ...segs.map(sg => segDist(mx + dx, my + dy, sg))) - R;
       const [dx, dy] = OFFS.reduce((b, o) => (clear(o) > clear(b) + 0.5 ? o : b), OFFS[0]);
-      const t = S('text', { x: mx + dx, y: my + dy + 4, class: 'inv-tag', 'text-anchor': 'middle' }, INV_TAG[tr.inv]);
-      t.append(S('title', {}, `${INV[tr.inv]}: ${tr.frets.map((f, i) => pretty(nameOf(pcAt(tr.set + i, f)))).join(' ')} from the bass`));
+      // (a sus triad has no 3rd to invert on: its tag names the note in the bass, the 4th or the 2nd, R7F10)
+      const [tag, long] = invTag(triT?.pcs ?? [0, 4, 7], tr.inv);
+      const t = S('text', { x: mx + dx, y: my + dy + 4, class: 'inv-tag', 'text-anchor': 'middle' }, tag);
+      t.append(S('title', {}, `${long}: ${tr.frets.map((f, i) => pretty(nameOf(pcAt(tr.set + i, f)))).join(' ')} from the bass`));
       invTags.push(t); obst.push([mx + dx, my + dy, R]);
     }
     // the home stars, at the corner of their dot clearest of the rest (the dot itself aside)
@@ -443,7 +451,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       ...(avoidSeen ? [item(sw(S('circle', { cx: 14, cy: 8, r: 6.5, class: 'key-avoid' })),
         `avoid note: a half step above a chord tone, it rubs if held over ${c!.name}`)] : []),
       ...(invTags.length ? [item(sw(S('text', { x: 14, y: 12.5, class: 'inv-tag', 'text-anchor': 'middle' }, 'R')),
-        'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []),
+        triT && [2, 5].includes(mod(triT.pcs[1] - triT.pcs[0], 12)) ? 'R, 4th or 2nd, 5th: the triad’s note in the bass (a sus triad has no 3rd)'
+          : 'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []),
     ];
     // as the map's legend: a round button that opens or folds a card, in the gutter under the neck's help mark;
     // the card floats beside it, so it takes no room of its own; folded at first, remembered
@@ -534,7 +543,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     pairEl = H('span', { class: 'pair', role: 'group', 'aria-label': 'The move’s two chords on the neck' }, bs[0], arrow, bs[1]);
   }
   // the grip drawn, and whether players are taught it or it is only a shape that fits (RNA4)
-  const grip = gripNow ? [' · ', H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}`)] : [];
+  // (and the chord's notes it leaves out, said: C11 without its 3rd, Cm13 without its 5th and 11: decision 24)
+  const sounded = gripNow ? new Set(gripNow.frets.flatMap((f, s) => (f === null ? [] : [pcAt(s, f)]))) : new Set<number>();
+  const left = gripNow && c ? c.formula.filter((_, i) => !sounded.has(pcOf(c.notes[i]))) : [];
+  const grip = gripNow ? [' · ', H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)] : [];
   const sub = v === 'chord' && beginner
     // Beginner: the chord, its notes, and its place in the key in plain words
     ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]), ...grip, ` · ${c!.notes.map(pretty).join(' ')}`,

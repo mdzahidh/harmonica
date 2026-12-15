@@ -67,9 +67,13 @@ export function voicings(tones: number[], bass: number, optional: number[] = [])
 /** the chord's pitch classes, its bass, what a guitarist may leave out (the 5th of a four-note chord, the 9 of a 13th),
  *  and its added notes */
 export function partsOf(c: TypedChord): { pcs: number[]; bass: number; optional: number[]; voice: Voice } {
-  const r = pcOf(c.root), pcs = [...new Set(c.notes.map(pcOf))], rel = pcs.map(p => mod(p - r, 12));
+  // an 11th chord with a major 3rd is played without it, the 3rd a ♭9 under the 11 (C11 as B♭/C, x3x3 4…), and a minor
+  // 13th may leave out its 11 as well as its 5th (decision 24, R7F9)
+  const r = pcOf(c.root), eleven = c.formula.includes('11') && c.formula.includes('3');
+  const pcs = [...new Set(c.notes.map(pcOf))].filter(p => !(eleven && mod(p - r, 12) === 4)), rel = pcs.map(p => mod(p - r, 12));
   const optional = pcs.length >= 4 && rel.includes(7) ? [mod(r + 7, 12)] : [];
   if (rel.includes(9) && rel.includes(10) && rel.includes(2) && pcs.length >= 6) optional.push(mod(r + 2, 12));
+  if (rel.includes(9) && rel.includes(3) && rel.includes(5) && rel.includes(10)) optional.push(mod(r + 5, 12));
   // the added notes (2, 4, 6, 9, 11, 13), which a good voicing keeps off the note above the bass
   // the added notes (2, 4, 6, 9, 11, 13), the tensions among them (9, 11, 13) and the guide tones (3rd, 7th): what a
   // good voicing keeps off the note above the bass, and above the 3rd and 7th
@@ -80,13 +84,19 @@ export function partsOf(c: TypedChord): { pcs: number[]; bass: number; optional:
 
 // ---------------------------------------------------------------- the key's five boxes (CAGED)
 /** a box: one of the key's five scale positions, named by the open-chord shape its tonic chord takes there */
-export interface Box { shape: string; lo: number; hi: number }
+/** a box: its shape's name and frets; `up`, where the shape's window would start below the nut, the frets an octave
+ *  up where the home chord can take that shape (R7F3) */
+export interface Box { shape: string; lo: number; hi: number; up?: [number, number] }
 // each box's frets from the fret e of the major tonic on the low E string (C major, e = 8: E 7–10, D 9–13,
 // C 0–3 (12–15), A 2–6, G 4–8). Each holds an unbroken run of the scale, string to string: the A box takes the
 // one-fret stretch it needs (in C, F on the B string's 6th fret, between E and G)
 const MAJOR_BOXES: [string, number, number][] = [['E', -1, 2], ['D', 1, 5], ['C', 4, 7], ['A', 6, 10], ['G', 8, 12]];
 // the same boxes in the relative minor, named by the minor tonic chord's shape (Am in C's C box is the open Am)
 const MINOR_NAME: Record<string, string> = { E: 'D', D: 'C', C: 'A', A: 'G', G: 'E' };
+/** each shape's lowest root string (0 the low E) and its lowest fret from that root, major and minor alike: E 022100
+ *  and Em 022000 on the 6th, from 0; A x02220 on the 5th; D xx0232 on the 4th; C x32010 on the 5th, 3 below its root;
+ *  G 320003 on the 6th, 3 below */
+const SHAPE_ROOT: Record<string, [number, number]> = { E: [0, 0], A: [1, 0], D: [2, 0], C: [1, -3], G: [0, -3] };
 
 /** the key's five boxes up the neck, each at its lowest place. A box that would start at fret −1 is the open
  *  position, frets 0–4: the notes it would have at fret −1 are there 4 frets up on the string below (E major's
@@ -95,7 +105,11 @@ export function boxes(tonic: number, minor: boolean): Box[] {
   const e = mod((minor ? tonic + 3 : tonic) - 4, 12);
   return MAJOR_BOXES.map(([n, a, b]) => {
     const lo = mod(e + a + 1, 12) - 1, hi = lo + b - a;
-    return { shape: minor ? MINOR_NAME[n] : n, lo: Math.max(0, lo), hi: lo < 0 ? Math.max(hi, 4) : hi };
+    const shape = minor ? MINOR_NAME[n] : n, top = lo < 0 ? Math.max(hi, 4) : hi;
+    // at the nut, the home chord takes the box's shape only where the shape's root lies in the box and its lowest
+    // fret is not below the nut: the open D in D's D box (xx0232), not B's C shape (it would need fret −1)
+    const [rs, off] = SHAPE_ROOT[shape], r = mod(tonic - TUNING[rs], 12), plays = lo >= 0 || (r <= top && r + off >= 0);
+    return { shape, lo: Math.max(0, lo), hi: top, ...(plays ? {} : { up: [lo + 12, hi + 12] as [number, number] }) };
   }).sort((x, y) => x.lo - y.lo);
 }
 /** the shape a chord takes in one of the key's boxes: the chord's own five shapes lie in the windows boxes() gives
@@ -118,12 +132,15 @@ const ROOTS: Record<string, Record<number, number>> = {
  *  2nd). A partial grip takes the name of the full shape it is part of. Where its roots fit two shapes (a root on
  *  the 4th string alone: E or D), or none (no root, or the bass of a slash chord alone), the one whose window, among
  *  the chord's own five, holds most of its notes. Null when no root is played */
-export function shapeOf(v: Voicing, root: number, minor = false): string | null {
+export function shapeOf(v: Voicing, root: number, minor = false, prefer?: string): string | null {
   const rs = v.frets.flatMap((f, s) => (f !== null && mod(TUNING[s] + f, 12) === mod(root, 12) ? [[s, f]] : []));
   if (!rs.length) return null;
   const fits = Object.keys(ROOTS).filter(n => rs.every(([s]) => s in ROOTS[n]) &&
     new Set(rs.map(([s, f]) => mod(f - ROOTS[n][s], 12))).size === 1);
   if (fits.length === 1) return fits[0];
+  // (two: the box's own shape where it is one of them, so a hybrid grip is named for the position it is played in:
+  // C6 87798x in the E box is its E shape, not a G shape: R7F11)
+  if (prefer && fits.includes(prefer)) return prefer;
   // two shapes share the roots played: the hand decides, which way it reaches from the lowest root (RNA1). From a
   // root on the 6th string, up the neck is E (022100), down G (320003); on the 5th, up A (x02220, x24242), down C
   // (x32010); on the 4th, up D (xx0232, xx2433), down E's top (xx3211); on the 3rd, up G, down A; on the 2nd, up C,
@@ -138,6 +155,14 @@ export function shapeOf(v: Voicing, root: number, minor = false): string | null 
   const own = boxes(root, minor), within = (f: number, b: Box) => (f === 0 ? b.lo === 0 : [0, 12, -12].some(d => f + d >= b.lo && f + d <= b.hi));
   const score = (n: string) => { const b = own.find(x => x.shape === n); return b ? v.frets.filter(f => f !== null && within(f, b)).length : -1; };
   return (fits.length ? fits : Object.keys(ROOTS)).reduce((p, q) => (score(q) > score(p) ? q : p));
+}
+/** in the box at the nut a pitch is played once: a note that the next string up has within the box is left to it
+ *  (the B on the G string's 4th fret is the open B string), so the open boxes hold two pentatonic notes a string, as
+ *  taught (R7F15) */
+export function playedTwice(s: number, f: number, b: Box): boolean {
+  if (b.lo !== 0 || s >= 5 || f === 0) return false;
+  const g = TUNING[s] + f - TUNING[s + 1];
+  return g >= 0 && g <= b.hi;
 }
 /** a shape lies in the box: its fretted notes inside it, open strings only in a box at the nut */
 export const inBox = (frets: (number | null)[], b: Box) =>

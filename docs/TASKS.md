@@ -835,7 +835,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
 ### RR6.11 · R7F2, R7F3, R7F9, R7F10, R7F11, R7F12, R7F15 · The neck: triads, the box at the nut, grips
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-15 RR6.11
 - **Outcome:** a °7 shows its triads; the box at the nut names a shape the home chord can take there; standard grips of 11th and m13 chords (3rd left out) are offered, or the decision says why not.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.

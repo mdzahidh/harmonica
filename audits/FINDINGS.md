@@ -22,19 +22,12 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| R7F2 | High | Under the neck: "C°7 holds no triad." A °7 chord holds four diminished triads. Shown for any chord whose scale in the key is not seven notes: 885 chord × key combinations of the 6,144 tried (°7, 7♭9, 7♯9, 7♯5, maj7♯5). | SAY-3 | rr7-f | open |
-| R7F3 | High | The box at the nut in five keys (B major, B minor, C♯ minor, F♯ minor, G♯ minor) says "frets 0–4, where its home chord takes the C shape" (D, G, A): the home chord cannot take that shape there, and the neck itself draws it in another. | NECK-2 | rr7-f | open |
 | R7E11 | Medium | Function color legend: "dominant: tension: pulls home" is painted on the minor key's v and VII, while the note panel says the subtonic has "no leading-tone pull" and the scale fact says "for a real pull home, minor keys raise the 7th". 12 minor keys, every level. | THEORY-2 | rr7-e | open |
 | R7F5 | Medium | Blues note panel: "It fits in N of the 12 bars" contradicts the table above it for the 2, the 3 and the 6 (F♯ in A: "fits" on all three rows, then "fits in 5 of the 12 bars"). 108 panels. | BLUES-2 | rr7-f | open |
 | R7F6 | Medium | Blues note panel: the ♭6 has "no job in the blues", and the 7 is "only a leading tone … in passing", while the lead panel ranks moves on both (F → F♯ over IV7, F → E over V7, G → G♯ over V7) and the 7 is V7's 3rd. 72 panels. | BLUES-2 | rr7-f | open |
-| R7F9 | Medium | Dominant 11th and minor 13th chords get no shape in any box ("no G11 shape … fits" in all five): the grips players use (3rd left out of an 11th) are refused. | VOIC-2 | rr7-f | open |
 | R7C14 | Low | "Restful: home, or a stand-in for it" under iii, vi and III, which are never home; iii as tonic is one convention | SAY-4 | rr7-c | open |
 | R7D17 | Low | Function labels stated without saying they are one school's: iii "tonic"; a minor key's III "tonic", VI "subdominant", VII "dominant". "♭vii°" for the diminished triad on the subtonic. | SAY-4 | rr7-d | open |
 | R7D18 | Low | "Close by: TD₁₂ 4.74 from C, as low as some of the key's own chords" gives the app's own measure as a reason without calling it the app's; the label is only behind the ⓘ. | MODEL-5 | rr7-d | open |
-| R7F10 | Low | A sus4 triad's inversion with the 4th in the bass is tagged "1st inversion" while the legend says "root, 3rd or 5th in the bass". 12 chords. | VOIC-4 | rr7-f | open |
-| R7F11 | Low | Shape names of a few hybrid voicings contradict the position they are in: C6 87798x "G shape" in the E position, C6 x32253 "C shape" in the A position. 70 shapes, 65 of them the box's label. | NECK-2 | rr7-f | open |
-| R7F12 | Low | Widely taught movable grips are captioned "a shape that fits", not "a standard grip": the C7 form x3231x (first shape in 260 cells), m6 x3121x, the maj7 top four xx(4)(3)(2)(1). Understated, not false. | VOIC-2 | rr7-f | open |
-| R7F15 | Low | Open-position boxes (0–4): one string carries a third pentatonic note, a pitch the next string already has, against "two notes on every string"; the article says so only for the major pentatonic. | KB-2 | rr7-f | open |
 | R7B14 | Low | The key-basics box in a minor home calls the diminished chord vii° with no word that it is the relative major's (its articles fixed in 760db6d) | THEORY-1 | rr7-b | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
@@ -71,6 +64,13 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| R7F2 | High | Under the neck: "C°7 holds no triad." A °7 chord holds four diminished triads. Shown for any chord whose scale in the key is not seven notes: 885 chord × key combinations of the 6,144 tried (°7, 7♭9, 7♯9, 7♯5, maj7♯5). | SAY-3 | rr7-f | fixed 2026-12-15 RR6.11 |
+| R7F3 | High | The box at the nut in five keys (B major, B minor, C♯ minor, F♯ minor, G♯ minor) says "frets 0–4, where its home chord takes the C shape" (D, G, A): the home chord cannot take that shape there, and the neck itself draws it in another. | NECK-2 | rr7-f | fixed 2026-12-15 RR6.11 |
+| R7F9 | Medium | Dominant 11th and minor 13th chords get no shape in any box ("no G11 shape … fits" in all five): the grips players use (3rd left out of an 11th) are refused. | VOIC-2 | rr7-f | fixed 2026-12-15 RR6.11 |
+| R7F10 | Low | A sus4 triad's inversion with the 4th in the bass is tagged "1st inversion" while the legend says "root, 3rd or 5th in the bass". 12 chords. | VOIC-4 | rr7-f | fixed 2026-12-15 RR6.11 |
+| R7F11 | Low | Shape names of a few hybrid voicings contradict the position they are in: C6 87798x "G shape" in the E position, C6 x32253 "C shape" in the A position. 70 shapes, 65 of them the box's label. | NECK-2 | rr7-f | fixed 2026-12-15 RR6.11 |
+| R7F12 | Low | Widely taught movable grips are captioned "a shape that fits", not "a standard grip": the C7 form x3231x (first shape in 260 cells), m6 x3121x, the maj7 top four xx(4)(3)(2)(1). Understated, not false. | VOIC-2 | rr7-f | fixed 2026-12-15 RR6.11 |
+| R7F15 | Low | Open-position boxes (0–4): one string carries a third pentatonic note, a pitch the next string already has, against "two notes on every string"; the article says so only for the major pentatonic. | KB-2 | rr7-f | fixed 2026-12-15 RR6.11 |
 | R7D15 | Medium | Lines written for a triad stand on rows where they are false or misleading: "The 5th rises a half step and two notes stay" on i → VImaj7 (three stay, no voice rises); "none is held" on vii°7 → i9; "no note is shared" on Cadd4 → Dm; DmMaj7 → G as "ii(maj7) → V: The ii–V". | SAY-3 | rr7-d | fixed 2026-12-15 RR6.10 |
 | R7C5 | Medium | The tonic chord with a color note from outside (Am6 in A minor) is headed "Outside A minor", while its rows call it home | SAY-3 | rr7-c | fixed 2026-12-15 RR6.10 |
 | R7C6 | Medium | "Borrowed from A major" said of D7 in A minor, "Borrowed from C minor" of B♭maj7 and Gm6 in C: the chord is not a chord of that scale | SAY-3 | rr7-c | fixed 2026-12-15 RR6.10 |

@@ -205,3 +205,45 @@ describe('RNA5, RNA6, RNA8: grips and fingerings, as methods teach them', () => 
   const F: [string, string][] = [['3x333x', '2-333-'], ['x32333', '-21333'], ['8-10-8-9-8-9', '131214'], ['320202', '31-2-4']];
   for (const [fr, want] of F) it(`${fr} is fingered ${want}`, () => expect(fingers(fr)).toBe(want));
 });
+
+import { playedTwice } from '../src/view/voicings';
+import { readChord as rc11 } from '../src/view/chordText';
+import { chordScale as cs11, triadsIn } from '../src/view/chordScale';
+import { isStandard } from '../src/view/grips';
+import { NAMES as N11 } from '../src/core/cd';
+describe('the neck: triads, the box at the nut, grips (RR6.11)', () => {
+  const get = (s: string) => { const r = rc11(s); if (!r.ok) throw new Error(s); return r.chord; };
+  it('R7F3: only where the home chord’s shape would need frets below the nut is it sent an octave up: B, Bm, C♯m, F♯m, G♯m', () => {
+    const up: string[] = [];
+    for (let r = 0; r < 12; r++) for (const m of [false, true]) for (const b of boxes(r, m)) if (b.up) up.push(N11[r] + (m ? 'm' : ''));
+    expect(up.sort()).toEqual(['A♭m', 'B', 'Bm', 'C♯m', 'F♯m'].sort());
+    expect(boxes(2, false).find(b => b.shape === 'D')!.up).toBeUndefined();          // the open D, xx0232
+  });
+  it('R7F15: in the box at the nut, the G string’s 4th fret is left to the open B string', () => {
+    const nut = boxes(4, true).find(b => b.lo === 0)!;
+    expect(playedTwice(3, 4, nut)).toBe(true);
+    expect(playedTwice(3, 2, nut)).toBe(false);
+    expect(playedTwice(0, 3, nut)).toBe(false);
+  });
+  it('R7F9 (decision 24): an 11th is voiced without its 3rd, and a minor 13th may leave out its 11', () => {
+    expect(partsOf(get('C11')).pcs).not.toContain(4);
+    expect(partsOf(get('Cm13')).optional).toContain(5);
+    for (const name of ['G11', 'Cm13', 'A11', 'Dm13']) {
+      const c = get(name), p = partsOf(c);
+      const any = boxes(0, false).some(b => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true).length > 0);
+      expect(any, name).toBe(true);
+    }
+  });
+  it('R7F11: a grip whose roots fit two shapes is named for the box it is played in (C6 87798x in the E box: E)', () => {
+    expect(shapeOf({ frets: [8, 7, 7, 9, 8, null] } as never, 0, false, 'E')).toBe('E');
+  });
+  it('R7F12: the taught movable grips are standard: C7 x3231x, Cm6 x3121x, Gmaj7 xx5432', () => {
+    expect(isStandard([null, 3, 2, 3, 1, null])).toBe(true);
+    expect(isStandard([null, 3, 1, 2, 1, null])).toBe(true);
+    expect(isStandard([null, null, 5, 4, 3, 2])).toBe(true);
+  });
+  it('R7F2: a chord with no seven-note scale still holds its triads: C°7 holds four diminished triads', () => {
+    const c = get('Cdim7');
+    expect(triadsIn(c, cs11(c, { tonic: 'C', kind: '' })).map(t => t.name)).toEqual(['C°', 'E♭°', 'G♭°', 'B𝄫°']);
+  });
+});

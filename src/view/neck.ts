@@ -99,6 +99,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
         : `The ${b.shape} box (${no}), frets ${b.lo} to ${b.hi}` });
     g.append(S('title', {}, why ?? (o.chord
       ? `${o.chord.name} in its ${sh} shape, in ${keyName}’s ${b.shape} box (box ${shapeNo(b.shape)}), frets ${b.lo}–${b.hi}`
+      : b.up ? `The ${b.shape} box of ${keyName} at the nut, frets ${b.lo}–${b.hi}: its notes, with open strings; the home chord’s ${b.shape} shape would need frets below the nut, so it is played an octave up, frets ${b.up[0]}–${b.up[1]}: box ${no}, numbered from the E box (root on the 6th string)`
       : `The ${b.shape} box of ${keyName}, frets ${b.lo}–${b.hi}, where its home chord takes the ${b.shape} shape: box ${no}, numbered from the E box (root on the 6th string)`
         + (minor ? `; the same as minor pentatonic box ${no}` : '')) + '. Click to pick it'),
       S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
