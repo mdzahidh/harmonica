@@ -18,9 +18,6 @@ import { S, HOME } from './svg';
 import { keyDegree } from './homeMap';
 
 const NR = 0.4, FS = 0.2;
-/** the flat map's lowest row, all repeats, is drawn at this fraction of a row's height (Zahid's OK, 2026-12-12); so is
- *  the strip's inner row, which it becomes on the way to the circle (F23) */
-export const LOW_ROW = 0.5;
 const flatXY = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
 
 /** the flat map's bounds (lattice units, y down), as its renderer frames them */
@@ -79,9 +76,8 @@ export function ringGeometry(box: [number, number, number, number], tk: number, 
 export function stripGeometry(box: [number, number, number, number], tk: number, bend: number, fill = 1, carried?: Set<string>): RingGeo {
   const { ccx, ccy, R, Ro, Ri } = radii(box), v = Math.max(0, Math.min(1, bend));
   const [xT] = flatXY([tk, 0]), H = -flatXY([0, 1])[1], L3 = flatXY([1, 0])[0];
-  // the strip's scale, on the way: along it to the ring's spacing, across it outward to the outer ring, inward (from the
-  // map's half-height lowest row) to the inner
-  const along = 1 + ((Math.PI / 6) * R / L3 - 1) * v, out = 1 + ((Ro - R) / H - 1) * v, inw = LOW_ROW + ((R - Ri) / H - LOW_ROW) * v;
+  // the strip's scale, on the way: along it to the ring's spacing, across it outward to the outer ring, inward to the inner
+  const along = 1 + ((Math.PI / 6) * R / L3 - 1) * v, out = 1 + ((Ro - R) / H - 1) * v, inw = 1 + ((R - Ri) / H - 1) * v;
   const ax = xT + (ccx - xT) * v, ay = (ccy - R) * v;                                       // where the tonic is (row 0: y 0)
   const P = (p: Pt): Pt => {
     const [x, y] = flatXY(p), s = (x - xT) * along, h = -y * (y < 0 ? out : inw);

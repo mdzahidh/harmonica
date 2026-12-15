@@ -5,7 +5,7 @@ import { fret, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
-import { LOW_ROW, mapBox, type RingGeo } from './rings';
+import { mapBox, type RingGeo } from './rings';
 import { S, HOME } from './svg';
 import { drawn, keyNameIn, keyOwn, oneNoteName, ordered } from './homeMap';
 import { functionOf, stepRatio, type Mark } from './theory';
@@ -49,7 +49,7 @@ export const distText = (vl: number, td: number, L: Layers) =>
 const FS = 0.2, NR = 0.4;                       // font size and note radius, lattice units
 /** the slide of the rows onto the key's row, one at a time, on the way to the circle of fifths (F23), in seconds */
 export const SLIDE_S = 3.2;
-const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
+export const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
 const idf = (p: Pt) => p[0] + ',' + p[1];
 let patSeq = 0;
 /** a link to draw once the map is redrawn (a click on a repeat can redraw it, in the Blues view) */
@@ -133,12 +133,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   svg.replaceChildren();
   // the geometry: the flat lattice, or the three rings (src/view/rings.ts), where a point's id is its copy in the
   // drawn window (twelve fifths along is the same place), and notes and names scale with the room they have
-  // The flat map's lowest row is there only to show the lattice wrapping round (every triangle on it a faded
-  // repeat): its notes sit higher, so its triangles take half the height. An exception to the true distances,
-  // with Zahid's OK (2026-12-12); every other edge keeps its true length
-  const b0 = Math.min(...m.notes.map(n => n.b)), rowH = xy([0, 1])[1];
-  const squash = !geo && m.triangles.filter(t => tri(...t.place).some(p => p[1] === b0)).every(t => t.faded) ? LOW_ROW : 1;
-  const Pmap = (p: Pt): Pt => { const [x, y] = Pflat(p); return p[1] <= b0 && squash < 1 ? [x, y - (1 - squash) * rowH * (b0 + 1 - p[1])] : [x, y]; };
+  // Every row, the faded lowest one too, is drawn at its true distances: each lowest note then lies on both of its
+  // lines up the map, the minor thirds (↖) and the major thirds (↗), each running straight to the same note on the
+  // top row, so the map is seen to continue from bottom to top (F25)
+  const Pmap = Pflat;
   const P = geo ? geo.P : Pmap, id = geo ? (p: Pt) => idf(geo.wrap(p)) : idf;
   const pts = (q: Pt[]) => q.map(p => P(p).join(',')).join(' ');
   const nr = (p: Pt) => NR * (geo ? geo.noteScale(geo.wrap(p)) : 1);
@@ -392,7 +390,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // a curved arrow from the repeat to the original: bowed away from the map's middle, drawn in as it appears
   function drawLink(from: Pt[], to: Pt[], kind: 'tri' | 'note') {
     gLink.replaceChildren();
-    // each end at its shape's middle on screen (a squashed row is not a straight map of the lattice)
+    // each end at its shape's middle on screen
     const mid = (ps: Pt[]) => ps.map(P).reduce(([x, y], [u, v]) => [x + u / ps.length, y + v / ps.length], [0, 0]);
     const [x1, y1] = mid(from), [x2, y2] = mid(to), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
     if (len < 1e-6) return;
@@ -414,7 +412,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   }
 
   // bounds, as in the reference's viewBox
-  const box: [number, number, number, number] = geo ? geo.box : (([x, y, w, h]) => [x, y, w, h - (1 - squash) * rowH] as [number, number, number, number])(mapBox(m));
+  const box: [number, number, number, number] = geo ? geo.box : mapBox(m);
 
   // ---- the selected chord
   const defs = svg.querySelector('defs')!;

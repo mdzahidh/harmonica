@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { NAMES, fret, tri } from '../src/core/cd';
+import { stripGeometry } from '../src/view/rings';
 import { buildMap } from '../src/core/map';
 import { homeMap } from '../src/view/homeMap';
 
@@ -271,5 +272,34 @@ describe('function colors and words in a minor key (decision 22, RR6.13)', () =>
   it('a Beginner tonic stand-in is not called home (R7C14)', async () => {
     const { PLAIN_FN } = await import('../src/view/plainWords');
     expect(PLAIN_FN.tonic).not.toMatch(/home, or/);
+  });
+});
+
+describe('F25: the lowest row continues the map from bottom to top', () => {
+  for (const k0 of ['', 'm'] as const) for (let r = 0; r < 12; r++) it(`${NAMES[r]}${k0}: each bottom note's minor-third and major-third lines run straight to the top row`, async () => {
+    const { Pflat } = await import('../src/view/mapView');
+    const m = homeMap(r, k0, 1), bs = m.notes.map(n => n.b), b0 = Math.min(...bs), bTop = Math.max(...bs), up = bTop - b0;
+    const has = new Set(m.notes.map(n => `${n.a},${n.b}`));
+    let lines = 0;
+    for (const n of m.notes.filter(n => n.b === b0)) for (const da of [-1, 0]) {      // ↖ minor thirds, ↗ major thirds
+      const top: [number, number] = [n.a + da * up, bTop];
+      if (!has.has(top.join(','))) continue;
+      // four minor thirds are 12 half steps (the same note: E♭ to D♯ in A); four major thirds 16 (a major third up: E♭ to F𝄪/G)
+      expect((fret(top) - fret([n.a, n.b]) + 12) % 12).toBe(da ? 0 : 4);
+      const p0 = Pflat([n.a, b0]), p1 = Pflat(top);
+      for (let k = 1; k < up; k++) {
+        const q = Pflat([n.a + da * k, b0 + k]);
+        expect(Math.abs((p1[0] - p0[0]) * (q[1] - p0[1]) - (p1[1] - p0[1]) * (q[0] - p0[0]))).toBeLessThan(1e-9);
+      }
+      lines++;
+    }
+    expect(lines).toBeGreaterThan(1);
+  });
+  it('the strip starts exactly where the slide leaves the lowest row', async () => {
+    const { Pflat } = await import('../src/view/mapView');
+    const m = homeMap(9, '', 1), b0 = Math.min(...m.notes.map(n => n.b)), g = stripGeometry(mapBox(m), tonicK(m), 0);
+    const d = (a: number, b: number) => { const p = Pflat([a, b]), q = g.P([a - 4, b + 1]); return [q[0] - p[0], q[1] - p[1]]; };
+    const ref = d(5, b0);
+    for (const [a, b] of [[3, b0], [7, b0], [4, b0 + 1], [6, b0 + 1]]) d(a, b).forEach((v, i) => expect(v).toBeCloseTo(ref[i], 9));
   });
 });
