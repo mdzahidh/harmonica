@@ -113,14 +113,17 @@ export const SCENARIOS = [
       await pg.click('.dock-bar'); await measure('with the neck open again');
       check(!bad.length, some(bad, 4)); } },
 
-  { name: 'pick-key', does: 'Click each of the 24 keys: the map, the neck and the address follow, with no error.',
+  { name: 'pick-key', does: 'Click each of the 24 keys: the map, the neck, the address and the map’s screen-reader name (spelled as the key) follow, with no error.',
     async run(t) { const pg = await t.open('/');
       for (const k of await pg.$$eval('header button[data-r][data-k]', els => els.map(e => ({ r: e.dataset.r, k: e.dataset.k, label: e.textContent.trim() })))) {
         await pg.click(`header button[data-r="${k.r}"][data-k="${k.k}"]`);
         check(await pg.evaluate(() => location.hash) === `#${k.r}${k.k}`, `${k.label}: the address did not follow`);
         check(await pg.$$eval('.mapwrap svg g.tri', e => e.length) >= 20, `${k.label}: the map is not drawn`);
         const bar = await pg.textContent('.dock-bar'), tonic = k.k === 'm' ? k.label.slice(0, -1) : k.label;
-        check(bar.includes(`${tonic} ${k.k === 'm' ? 'minor' : 'major'}`), `${k.label}: the neck is titled "${bar.trim()}"`); } } },
+        check(bar.includes(`${tonic} ${k.k === 'm' ? 'minor' : 'major'}`), `${k.label}: the neck is titled "${bar.trim()}"`);
+        // (the map's accessible name spells the key as the key list does: D♭ major, not C♯: M7)
+        const aria = await pg.getAttribute('svg.map', 'aria-label');
+        check(aria?.endsWith(`of ${tonic} ${k.k === 'm' ? 'minor' : 'major'}`), `${k.label}: the map is named "${aria}"`); } } },
 
   { name: 'pick-chord', does: 'Click the G chord on the map of C major: the panel opens on G with where it goes and what leads here; click a move and it is drawn on the map.',
     async run(t) { const pg = await t.open('/');

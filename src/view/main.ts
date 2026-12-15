@@ -420,7 +420,7 @@ function draw() {
   drawScale();
   dockChrome();
   const m = drawKeyMap();
-  svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${m.name}`);
+  svg.setAttribute('aria-label', `${ringMode ? 'Circle of fifths' : 'Neighborhood map'} of ${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`);   // (the key's own name: D♭ major, not C♯; M7)
   const box = handle.box;
   // keep the selection across a redraw (a layer toggled): the same place on the new map
   selected = selected && m.triangles.find(t => t.place.join() === selected!.place.join()) || null;
