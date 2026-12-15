@@ -16,7 +16,7 @@ import { bandX, boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
-import { boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, playedTwice, shapeOf, TUNING, type Voicing } from './voicings';
+import { bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, scaleInBox, shapeOf, TUNING, type Voicing } from './voicings';
 
 
 
@@ -266,8 +266,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the E-shape barre 799777)
       // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
       // with all boxes on, never a pick left from another chord or box, G12)
-      chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => (shapesIn?.[i]?.length && shapeOf(shownIn(i)!, onePc, minorChord, chordShapeIn(b, onePc, minorChord)))
-        || chordShapeIn(b, onePc, minorChord)) } : undefined,
+      // (a box where no shape of the chord fits names none: RR2F9)
+      chord: v === 'chord' ? { name: c!.name, shapes: all.map((b, i) => !shapesIn ? chordShapeIn(b, onePc, minorChord)
+        : shapesIn[i].length ? shapeOf(shownIn(i)!, onePc, minorChord, chordShapeIn(b, onePc, minorChord)) || chordShapeIn(b, onePc, minorChord) : '') } : undefined,
       none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
   const bold = new Map<string, number>();       // "string,fret" → pitch class
@@ -285,11 +286,12 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // (in the box at the nut a pitch is played once: the B on the G string's 4th fret is the open B string, so the
     // open E box is 0-3, 0-2, 0-2, 0-2, 0-3, 0-3, two notes a string, as taught: R7F15; but a string keeps two notes,
     // so A major pentatonic's G string keeps its B: 0-2, 0-2-4, 2-4, 2-4, 0-2, 0-2)
-    for (let s = 0; s < 6; s++) {
-      const on = [...Array(16).keys()].filter(f => showPcs.includes(pcAt(s, f)) && (allOn || inside(f)));
-      const twice = allOn ? [] : on.filter(f => playedTwice(s, f, bx));
-      for (const f of on) if (!(twice.includes(f) && on.length - twice.length >= 2)) bold.set(`${s},${f}`, pcAt(s, f));
-    }
+    // (the blues scale in one box: the box's minor pentatonic and each ♭5 once, beside the 4 below it, as players
+    // learn its boxes: RR2F4)
+    const notes: [number, number][] = allOn
+      ? [0, 1, 2, 3, 4, 5].flatMap(s => [...Array(16).keys()].filter(f => showPcs.includes(pcAt(s, f))).map(f => [s, f] as [number, number]))
+      : bl && BLUES_SCALES[bluesPick][0] === 'blues scale' ? bluesInBox(pcOf(modeRoot), bx) : scaleInBox(showPcs, bx);
+    for (const [s, f] of notes) bold.set(`${s},${f}`, pcAt(s, f));
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
   let gripNow: Voicing | null = null;                     // the one shape drawn, said under the neck (RNA4)

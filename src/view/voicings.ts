@@ -199,6 +199,29 @@ export function playedTwice(s: number, f: number, b: Box): boolean {
   const g = TUNING[s] + f - TUNING[s + 1];
   return g >= 0 && g <= b.hi;
 }
+/** a scale's notes in a box, as [string, fret] (0 the low E), up to fret 15: those inside the box, each pitch once
+ *  at the nut (playedTwice), a string keeping two notes */
+export function scaleInBox(pcs: number[], b: Box): [number, number][] {
+  const out: [number, number][] = [];
+  for (let s = 0; s < 6; s++) {
+    const on = [...Array(16).keys()].filter(f => pcs.includes(mod(TUNING[s] + f, 12)) && (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
+    const twice = on.filter(f => playedTwice(s, f, b));
+    for (const f of on) if (!(twice.includes(f) && on.length - twice.length >= 2)) out.push([s, f]);
+  }
+  return out;
+}
+/** the blues scale in a box as players learn it (RR2F4): the box's minor pentatonic, and each ♭5 once, on the string
+ *  of the 4 just below it, a fret past the box where the box ends there (A blues, box 1 at frets 5–8: the 5th string
+ *  5 6 7, the 3rd string 5 7 8; box 2 at 7–10: the 6th and 1st strings 8 10 11), never the 7-note box's own band,
+ *  which drew E♭ twice in box 1 and none in box 2 */
+export function bluesInBox(root: number, b: Box): [number, number][] {
+  const pent = scaleInBox([0, 3, 5, 7, 10].map(i => mod(root + i, 12)), b);
+  // (at the nut a 4 the box keeps twice, on a string and as the next open string, gets one ♭5, the lower fret: F♯
+  // blues, the 2nd string's 1st fret, not the 3rd string's 5th)
+  const flat5 = pent.filter(([s, f]) => mod(TUNING[s] + f - root, 12) === 5 && f + 1 <= 15).map(([s, f]) => [s, f + 1] as [number, number])
+    .sort((x, y) => x[1] - y[1]).filter((n, i, xs) => xs.findIndex(m => TUNING[m[0]] + m[1] === TUNING[n[0]] + n[1]) === i);
+  return [...pent, ...flat5];
+}
 /** a shape lies in the box: its fretted notes inside it, open strings only in a box at the nut */
 export const inBox = (frets: (number | null)[], b: Box) =>
   frets.every(f => f === null || (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
