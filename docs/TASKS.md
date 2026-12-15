@@ -624,7 +624,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr4-a.md (RRA3).
 
 ### RR4.10 · RRA4, RRA10 · Five more move lines hidden; "Departure" renamed
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR4.10
 - **Outcome:** lines with "backdoor" on the plain triad, "half cadence" for iv → V, "the passing step",
   "widens", "the chain", "hands over" are not shown (the app's own label and reason cover each move). The app's
   own label "Departure" becomes what the move is ("Tonic to subdominant", "Tonic to predominant").

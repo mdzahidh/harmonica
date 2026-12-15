@@ -45,7 +45,7 @@ const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Tritone substitute/, 'A jazz pull from a half step above', 'A jazz pull from a half step above'],
   [/^The ii–V|^Predominant to dominant|^Minor ii–V/, 'The run-up to the tension chord', 'The run-up to the tension chord'],
   [/^Descending fifth|^Down a 5th/, 'Falls a 5th: a strong, natural step', 'Falls a 5th: a strong, natural step'],
-  [/^Departure/, 'Leaving home', 'Leaving home'],
+  [/^Tonic to (subdominant|predominant|minor dominant)/, 'Leaving home', 'Leaving home'],
   [/^Relative (major|minor)$/, 'Its relative: most notes shared, other mood', 'Its relative: most notes shared, other mood'],
   [/^Relative step/, 'A close neighbor: two notes shared', 'A close neighbor: two notes shared'],
   [/^Suspension|^Sus dominant/, 'A held note settles', 'A held note settles'],

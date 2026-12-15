@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { NAMES, POS } from '../src/core/cd';
 import { triadAt, type Triad } from '../src/view/theory';
-import { METAPHOR, standardLine, degreeIn, inKey, interpretation, movesIn, outsideReadings, movesOut, movesToAnyKey, numeralOf, sameAsAnyKey, voiceMoves, type Key } from '../src/view/transitions';
+import { METAPHOR, NONSTANDARD, standardLine, degreeIn, inKey, interpretation, movesIn, outsideReadings, movesOut, movesToAnyKey, numeralOf, sameAsAnyKey, voiceMoves, type Key } from '../src/view/transitions';
 import notes from '../reference/key-story/data/transitions.json';
 
 /** a triad with its root on row 0 at the root's line-of-fifths place: a major chord is the up-triangle there;
@@ -248,6 +248,25 @@ describe('RR4.4 (K33, decision 3): the notes\' metaphors are not shown, in any k
       }
     }
     expect(bad).toEqual([]);
+  });
+  it('RR4.10 (RRA4, RRA10): no quoted line names a move by a non-standard term, and the app labels no move "Departure"', () => {
+    const bad: string[] = [], labels = new Set<string>();
+    for (const tonic of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) for (const kind of ['', 'm'] as const) {
+      const key = { tonic: kind ? spellUp(tonic, 5, 9) : tonic, kind } as Key;
+      for (let r = 0; r < 12; r++) for (const t of [major(r), minor(r)]) {
+        for (const o of movesOut(key, t)) for (const l of [o.story, o.backStory]) if (l && NONSTANDARD.test(l)) bad.push(l);
+        for (const i of movesIn(key, t)) { if (i.story && NONSTANDARD.test(i.story)) bad.push(i.story); labels.add(i.term); }
+      }
+    }
+    expect([...new Set(bad)]).toEqual([]);
+    expect(labels.size).toBeGreaterThan(20);
+    expect([...labels].filter(l => /Departure/.test(l))).toEqual([]);
+    expect([...labels]).toEqual(expect.arrayContaining(['Tonic to subdominant', 'Tonic to minor dominant']));   // (i → ii°, 'Tonic to predominant', leads into a diminished chord)
+    // the five lines the fresh read of RR4 named, as the notes give them
+    for (const l of ['the backdoor: ♭7 climbs a whole tone to 1, and 4 falls to 3', 'the predominant hands over: the minor half cadence', 'the passing step darkens: 2 falls to ♭2',
+      'two notes stay, 2 falls to 1: the predominant widens', 'down a fifth: one link along the chain']) expect(standardLine(l), l).toBeUndefined();
+    // the backdoor cadence keeps its name where it is true: ♭VII7 → I, in the app's own reason
+    expect(standardLine('two notes stay, 5 rises to 6')).toBe('two notes stay, 5 rises to 6');
   });
   it('a plain line is kept, in the app\'s words', () => {
     expect(standardLine('the Andalusian descent begins: home steps down a tone')).toBe('the Andalusian descent begins: home steps down a whole step');

@@ -73,7 +73,11 @@ interface NoteMove { key: 'major' | 'minor'; kind: 'in' | 'out'; from: string; t
 /** the notes' private metaphors (decision 3, K33): a line that uses one is not shown until it is restated in standard
  *  terms (ERRATA); the rest are said in the app's words: half step, whole step, American spelling (decision 7) */
 export const METAPHOR = /\b(parent|parent's|sibling|sibling's|engine|engines|house|furniture|shadow|world|tonic shade|deeper shade|dull|dimmer|tilts|departure|dissolved|doorknob|doorbell|dynasty|pedigree|caste|ancestor)\b/i;
-export const standardLine = (l?: string) => !l || METAPHOR.test(l) ? undefined
+/** Quoted lines that name a move by a term that is not standard, or not standard for this move (RRA4): "the backdoor"
+ *  for the plain ♭VII triad (the backdoor cadence is ♭VII7 → I), "the minor half cadence" for iv → V, "the passing
+ *  step", "widens", "the chain". Hidden like the metaphors; the app's own label and reason cover each move. */
+export const NONSTANDARD = /\bthe backdoor\b|half cadence|passing step|\bwidens\b|along the chain|hands over/i;
+export const standardLine = (l?: string) => !l || METAPHOR.test(l) || NONSTANDARD.test(l) ? undefined
   : l.replace(/\bsemitone\b/g, 'half step').replace(/\b(a )?whole tone\b/g, (_, a) => `${a ?? ''}whole step`).replace(/\ba tone\b/g, 'a whole step').replace(/colour/g, 'color');
 const LINES = (transitionsJson as unknown as { moves: NoteMove[] }).moves.map(m => ({ ...m, line: standardLine(m.line) }));
 const kindName = (k: '' | 'm') => (k ? 'minor' : 'major');
@@ -231,7 +235,7 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   ':IV': [
-    r(0, 0, '', 'Departure', 'Home to the subdominant: the first move of I–IV–V–I.'),
+    r(0, 0, '', 'Tonic to subdominant', 'Home to the subdominant: the first move of I–IV–V–I.'),
     DOM,
     r(5, 9, 'm', 'Relative step', 'vi and IV share two notes: the turn in I–V–vi–IV.'),
     r(4, 7, '', 'Rock cadence (V–IV–I)', 'V–IV runs against the classical flow, on the way home in V–IV–I: the standard move in rock; in a 12-bar blues it is bars 9–10.'),
@@ -282,7 +286,7 @@ const IN: Record<string, Rule[]> = {
   'm:ii°': [
     r(3, 5, 'm', 'Within the predominant', 'iv–ii°: they share two notes and the same job before V.'),
     r(5, 8, '', 'Descending fifth', 'VI–ii°: one step of the circle of fifths toward V.'),
-    r(0, 0, 'm', 'Departure', 'Home to the predominant, on the way to V.'),
+    r(0, 0, 'm', 'Tonic to predominant', 'Home to the predominant, on the way to V.'),
   ],
   'm:i': [
     { from: 'dom', term: 'Authentic cadence', why: 'Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close.' },
@@ -300,14 +304,14 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   'm:iv': [
-    r(0, 0, 'm', 'Departure', 'Home to the subdominant.'),
+    r(0, 0, 'm', 'Tonic to subdominant', 'Home to the subdominant.'),
     DOM,
     r(5, 8, '', 'Relative step', 'VI and iv share two notes: both lean away from home.'),
     SUB,
   ],
   'm:v': [
     r(3, 5, 'm', 'Step up', 'iv–v: predominant to the natural-minor dominant.'),
-    r(0, 0, 'm', 'Departure', 'Home to v; without a leading tone v will not pull back strongly.'),
+    r(0, 0, 'm', 'Tonic to minor dominant', 'Home to v; without a leading tone v will not pull back strongly.'),
     DOM, SUB,
   ],
   'm:V': [
