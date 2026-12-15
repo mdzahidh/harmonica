@@ -282,7 +282,7 @@ type Spec = [kind: PracticeMove['kind'], from: Interval, to: Interval, reason: R
 const PRACTICE: Record<BluesChord['numeral'], Spec[]> = {
   I7: [
     ['curl', '♭3', '3', 'blue 3rd', 'Curl a quarter tone and hold, or bend, slide or hammer all the way into {c}’s 3rd. The most recommended blues move: the 3rd, with the ♭7, is what makes the I a dominant 7th', { stop: 'blue3' }],
-    ['bend', '4', '5', 'resolve', 'From a note that rubs onto {c}’s 5th, gliding across the blue 5th; played everywhere'],
+    ['bend', '4', '5', 'resolve', 'From a note that rubs onto {c}’s 5th, gliding across the ♭5, the blues’ “blue 5th”; played everywhere'],
     ['bend', '♭7', '1', null, 'From {c}’s ♭7 up to its root, the strongest arrival'],
     ['slide', '4', '5', 'blue 5th', 'The blues scale’s signature chromatic run, stepping on the ♭5; also played back down', { via: ['♭5'] }],
     ['slide', '♭7', '1', null, 'A position shift: slide up the string into the next box and land on the root'],

@@ -320,7 +320,9 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // cadence, RA9)
   const dom7 = has(c, '3') && has(c, '♭7');
   const leads: MoveData[] = !known || triadQ(c) === null || restingV || (isDim7(c) && !inKey(key, c.notes)) ? [] : movesIn(key, bareTriad(c.root, cq))
-    .filter(i => !same(i, i.quality, c, fq) && !(dom7 && /cadence/i.test(i.term))).flatMap(i => {
+    // (a tritone substitute is jazz harmony, past a first-year player: at Advanced, as where it goes and the
+    // substitutes are, RSA16)
+    .filter(i => !same(i, i.quality, c, fq) && !(dom7 && /cadence/i.test(i.term)) && !(!adv && /^Tritone substitute/.test(i.term))).flatMap(i => {
     const vm = voiceMoves(chordNotes(i.root, i.quality), c.notes), oc = chordOf(i.chord);
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);
     return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm, landsHome: isHome,

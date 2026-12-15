@@ -84,7 +84,6 @@ B♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 B♭ → C (+2), D → E (+2), F → G (+2)
-1 more in Advanced
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -245,12 +244,6 @@ C♯
 G
 D
 F
-E♭7
-subV7 of ii → ii
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 2
-E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -391,12 +384,6 @@ D♯
 A
 E
 G
-F7
-subV7 of iii → iii
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 3
-F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -560,12 +547,6 @@ Pachelbel step
 iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 E → F (+1), G → A (+2), B → C (+1)
-G♭7
-subV7 of IV → IV
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -727,12 +708,6 @@ F♯
 C
 G
 B
-A♭7
-subV7 of V → V
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 5
-A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -889,12 +864,6 @@ G♯
 D
 A
 C
-B♭7
-subV7 of vi → vi
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 6
-B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -1129,7 +1098,6 @@ B♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 B♭ → B (+1), D → C (−2), F → E (−1)
-1 more in Advanced
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -1223,12 +1191,6 @@ C♯
 G
 D
 F
-E♭7
-subV7 of ii → ii7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 2
-E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1324,12 +1286,6 @@ D♯
 A
 E
 G
-F7
-subV7 of iii → iii7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 3
-F → E (−1), A → G (−2), C → B (−1), E♭ → D (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1456,12 +1412,6 @@ Pachelbel step
 iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 keeps E · G → F (−2), B → C (+1)
-G♭7
-subV7 of IV → IVmaj7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-keeps F♭ · G♭ → F (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -1557,12 +1507,6 @@ F♯
 C
 G
 B
-A♭7
-subV7 of V → V7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 5
-A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1673,12 +1617,6 @@ G♯
 D
 A
 C
-B♭7
-subV7 of vi → vi7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 6
-B♭ → A (−1), D → C (−2), F → E (−1), A♭ → G (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1850,11 +1788,6 @@ V → i
 Authentic cadence (V, no 7th)
 The leading tone rises to the root and the bass falls a fifth: the dominant triad closes into either mode.
 keeps G · B → C (+1), D → E♭ (+1)
-D♭7
-♭II7 → i
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
-D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -1991,11 +1924,6 @@ E
 B♭
 F
 A♭
-G♭7
-subV7 of iv → iv
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2142,11 +2070,6 @@ G
 D♭
 A♭
 C
-A7
-subV7 of ♭VI → ♭VI
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → A♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2286,11 +2209,6 @@ iv → ♭VII
 Descending fifth
 iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I.
 keeps F · A♭ → B♭ (+2), C → D (+2)
-B7
-subV7 of ♭VII → ♭VII
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2413,11 +2331,6 @@ B♭
 Descending fifth
 ♭VII–♭III: the circle of fifths in the parallel minor.
 keeps B♭ · D → E♭ (+1), F → G (+2)
-E7
-subV7 of ♭III → ♭III
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2542,11 +2455,6 @@ C
 G♭
 D♭
 F
-D7
-subV7 of ♭II → ♭II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2675,11 +2583,6 @@ C♯
 G
 D
 F♯
-E♭7
-subV7 of II → II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2810,11 +2713,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of III → III
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2940,11 +2838,6 @@ G♯
 D
 A
 C♯
-B♭7
-subV7 of VI → VI
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -3074,11 +2967,6 @@ A♯
 E
 B
 D♯
-C7
-subV7 of VII → VII
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -3214,11 +3102,6 @@ F♯
 C
 G
 B♭
-A♭7
-subV7 of v → v
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -3340,11 +3223,6 @@ C♯
 G
 D
 F♯
-E♭7
-subV7 of II → II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -3435,11 +3313,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of III → III7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -3525,11 +3398,6 @@ G♯
 D
 A
 C♯
-B♭7
-subV7 of VI → VI7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → G (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -3613,11 +3481,6 @@ vii° → I7
 Leading-tone chord
 Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic.
 B → C (+1), D → C (−2), F → E (−1)
-D♭7
-♭II7 → I7
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -3702,11 +3565,6 @@ C
 G♭
 D♭
 F
-D7
-subV7 of ♭II → ♭II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → C♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -3801,11 +3659,6 @@ G
 D♭
 A♭
 C
-A7
-subV7 of ♭VI → ♭VI7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → G♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -4008,7 +3861,6 @@ B♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 B♭ → A (−1), D → C (−2), F → E (−1)
-1 more in Advanced
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -4138,12 +3990,6 @@ Pachelbel step
 iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 E → F (+1), G → F (−2), B → C (+1)
-G♭7
-subV7 of IV → IV6
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → D (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -4281,7 +4127,6 @@ B♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 keeps D · B♭ → C (+2), F → E (−1)
-1 more in Advanced
 Stands in for
 Chords that can do the same job: swap one in for variety.
 Em
@@ -4510,7 +4355,6 @@ D♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 D♭ → E♭ (+2), F → G (+2), A♭ → B♭ (+2)
-1 more in Advanced
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -4671,12 +4515,6 @@ E
 B♭
 F
 A♭
-G♭7
-subV7 of ii → ii
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 2
-G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -4817,12 +4655,6 @@ F♯
 C
 G
 B♭
-A♭7
-subV7 of iii → iii
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 3
-A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -4986,12 +4818,6 @@ Pachelbel step
 iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 G → A♭ (+1), B♭ → C (+2), D → E♭ (+1)
-A7
-subV7 of IV → IV
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → A♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -5153,12 +4979,6 @@ A
 E♭
 B♭
 D
-B7
-subV7 of V → V
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 5
-B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -5315,12 +5135,6 @@ B
 F
 C
 E♭
-D♭7
-subV7 of vi → vi
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 6
-D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -5555,7 +5369,6 @@ D♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 D♭ → D (+1), F → E♭ (−2), A♭ → G (−1)
-1 more in Advanced
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -5649,12 +5462,6 @@ E
 B♭
 F
 A♭
-G♭7
-subV7 of ii → ii7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 2
-G♭ → F (−1), B♭ → A♭ (−2), D♭ → C (−1), F♭ → E♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -5750,12 +5557,6 @@ F♯
 C
 G
 B♭
-A♭7
-subV7 of iii → iii7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 3
-A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -5882,12 +5683,6 @@ Pachelbel step
 iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 keeps G · B♭ → A♭ (−2), D → E♭ (+1)
-A7
-subV7 of IV → IVmaj7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-keeps G · A → A♭ (−1), C♯ → C (−1), E → E♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -5983,12 +5778,6 @@ A
 E♭
 B♭
 D
-B7
-subV7 of V → V7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 5
-B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → A♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -6099,12 +5888,6 @@ B
 F
 C
 E♭
-D♭7
-subV7 of vi → vi7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 6
-D♭ → C (−1), F → E♭ (−2), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -6276,11 +6059,6 @@ V → i
 Authentic cadence (V, no 7th)
 The leading tone rises to the root and the bass falls a fifth: the dominant triad closes into either mode.
 keeps B♭ · D → E♭ (+1), F → G♭ (+1)
-E7
-♭II7 → i
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
-E → E♭ (−1), G♯ → G♭ (−2), B → B♭ (−1), D → E♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -6417,11 +6195,6 @@ G
 D♭
 A♭
 C♭
-A7
-subV7 of iv → iv
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A → A♭ (−1), C♯ → C♭ (−2), E → E♭ (−1), G → A♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -6562,11 +6335,6 @@ A♯
 E
 B
 D♯
-C7
-subV7 of ♭VI → ♭VI
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -6680,11 +6448,6 @@ iv → ♭VII
 Descending fifth
 iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I.
 keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
-D7
-subV7 of ♭VII → ♭VII
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -6807,11 +6570,6 @@ D♭
 Descending fifth
 ♭VII–♭III: the circle of fifths in the parallel minor.
 keeps D♭ · F → G♭ (+1), A♭ → B♭ (+2)
-G7
-subV7 of ♭III → ♭III
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G → G♭ (−1), B → B♭ (−1), D → D♭ (−1), F → G♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -6932,11 +6690,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of ♭II → ♭II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -7041,11 +6794,6 @@ E
 B♭
 F
 A
-G♭7
-subV7 of II → II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -7176,11 +6924,6 @@ F♯
 C
 G
 B
-A♭7
-subV7 of III → III
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -7306,11 +7049,6 @@ B
 F
 C
 E
-D♭7
-subV7 of VI → VI
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -7440,11 +7178,6 @@ C♯
 G
 D
 F♯
-E♭7
-subV7 of VII → VII
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -7580,11 +7313,6 @@ A
 E♭
 B♭
 D♭
-B7
-subV7 of v → v
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-B → B♭ (−1), D♯ → D♭ (−2), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -7706,11 +7434,6 @@ E
 B♭
 F
 A
-G♭7
-subV7 of II → II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → E♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -7801,11 +7524,6 @@ F♯
 C
 G
 B
-A♭7
-subV7 of III → III7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -7891,11 +7609,6 @@ B
 F
 C
 E
-D♭7
-subV7 of VI → VI7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → B♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -7979,11 +7692,6 @@ vii° → I7
 Leading-tone chord
 Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic.
 D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
-E7
-♭II7 → I7
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.
-E → E♭ (−1), G♯ → G (−1), B → B♭ (−1), D → D♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -8068,11 +7776,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of ♭II → ♭II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -8167,11 +7870,6 @@ A♯
 E
 B
 D♯
-C7
-subV7 of ♭VI → ♭VI7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -8374,7 +8072,6 @@ D♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 D♭ → C (−1), F → E♭ (−2), A♭ → G (−1)
-1 more in Advanced
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -8504,12 +8201,6 @@ Pachelbel step
 iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 G → A♭ (+1), B♭ → A♭ (−2), D → E♭ (+1)
-A7
-subV7 of IV → IV6
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-A → A♭ (−1), C♯ → C (−1), E → E♭ (−1), G → F (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -8647,7 +8338,6 @@ D♭
 Mixolydian cadence
 From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.
 keeps F · D♭ → E♭ (+2), A♭ → G (−1)
-1 more in Advanced
 Stands in for
 Chords that can do the same job: swap one in for variety.
 Gm
@@ -8876,13 +8566,12 @@ vii°7 → i
 Leading-tone seventh
 V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.
 E♯ → F♯ (+1), G♯ → A (+1), B → A (−2), D → C♯ (−1)
-G7
-♭II7 → i
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root.
-the tritone substitute: ♭2 slides down to 1
-G → F♯ (−1), B → A (−2), D → C♯ (−1), F → F♯ (+1)
-1 more in Advanced
+C♯m
+v → i
+Natural-minor v
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
+natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
+keeps C♯ · E → F♯ (+2), G♯ → A (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9083,11 +8772,6 @@ D
 Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps A · D → C♯ (−1), F♯ → E (−2)
-B♭7
-subV7 of ♭III → ♭III
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9255,12 +8939,6 @@ Relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps D–F♯ · A → B (+2)
-C7
-subV7 of iv → iv
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-C → B (−1), E → D (−2), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9406,12 +9084,6 @@ B♯
 F♯
 C♯
 E
-D7
-subV7 of v → v
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 5
-D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9568,12 +9240,6 @@ B♯
 F♯
 C♯
 E♯
-D7
-subV7 of V → V
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: ♭6 slides down to 5
-D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9732,11 +9398,6 @@ A
 Descending fifth
 ♭III–♭VI in the circle of fifths.
 keeps A · C♯ → D (+1), E → F♯ (+2)
-E♭7
-subV7 of ♭VI → ♭VI
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9905,12 +9566,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of ♭VII → ♭VII
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to ♭7
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -10071,13 +9726,12 @@ vii°7 → i7
 Leading-tone seventh
 V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.
 E♯ → E (−1), G♯ → F♯ (−2), B → A (−2), D → C♯ (−1)
-G7
-♭II7 → i7
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root.
-the tritone substitute: ♭2 slides down to 1
-G → F♯ (−1), B → A (−2), D → C♯ (−1), F → E (−1)
-1 more in Advanced
+C♯m
+v → i7
+Natural-minor v
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
+natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
+keeps C♯–E · G♯ → A (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -10269,11 +9923,6 @@ D
 Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps A · D → C♯ (−1), F♯ → E (−2)
-B♭7
-subV7 of ♭III → ♭IIImaj7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-keeps A♭ · B♭ → A (−1), D → C♯ (−1), F → E (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -10364,12 +10013,6 @@ D
 Relative step
 ♭VI and iv share two notes: both lean away from home.
 keeps D–F♯–A
-C7
-subV7 of iv → iv7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-C → B (−1), E → D (−2), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -10491,12 +10134,6 @@ B♯
 F♯
 C♯
 E♯
-D7
-subV7 of V → V7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: ♭6 slides down to 5
-D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → B (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -10627,11 +10264,6 @@ A
 Descending fifth
 ♭III–♭VI in the circle of fifths.
 keeps A–C♯ · E → D (−2)
-E♭7
-subV7 of ♭VI → ♭VImaj7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-keeps D♭ · E♭ → D (−1), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -10730,12 +10362,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of ♭VII → ♭VII7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to ♭7
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -10889,11 +10515,6 @@ V → I
 Authentic cadence (V, no 7th)
 The leading tone rises to the root and the bass falls a fifth: the dominant triad closes into either mode.
 keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
-G7
-♭II7 → I
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
-G → F♯ (−1), B → A♯ (−1), D → C♯ (−1), F → F♯ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -11039,11 +10660,6 @@ A♯
 E
 B
 D♯
-C7
-subV7 of IV → IV
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -11177,11 +10793,6 @@ F♯
 C
 G
 B
-G♯7
-subV7 of ♭II → ♭II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -11314,11 +10925,6 @@ F𝄪
 C♯
 G♯
 B♯
-A7
-subV7 of II → II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → G♯ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -11449,11 +11055,6 @@ F𝄪
 C♯
 G♯
 B♯
-A7
-subV7 of II → II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A → G♯ (−1), C♯ → B♯ (−1), E → D♯ (−1), G → F♯ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -11548,11 +11149,6 @@ A
 Descending fifth
 ♭III–♭VI in the circle of fifths.
 keeps A · C♯ → D (+1), E → D (−2)
-E♭7
-subV7 of ♭VI → ♭VI7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -11638,11 +11234,6 @@ F♯
 C
 G
 B
-G♯7
-subV7 of ♭II → ♭II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G♯ → G (−1), B♯ → B (−1), D♯ → D (−1), F♯ → F (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -11776,13 +11367,12 @@ vii°7 → i6
 Leading-tone seventh
 V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.
 E♯ → F♯ (+1), G♯ → A (+1), B → C♯ (+2), D → D♯ (+1)
-G7
-♭II7 → i6
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root.
-the tritone substitute: ♭2 slides down to 1
-G → A (+2), B → C♯ (+2), D → D♯ (+1), F → F♯ (+1)
-1 more in Advanced
+C♯m
+v → i6
+Natural-minor v
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
+natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
+keeps C♯ · E → D♯ (−1), G♯ → A (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -11916,10 +11506,6 @@ D♯
 A
 E
 G
-F7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12079,13 +11665,12 @@ vii°7 → i
 Leading-tone seventh
 V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.
 G♯ → A (+1), B → C (+1), D → C (−2), F → E (−1)
-B♭7
-♭II7 → i
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root.
-the tritone substitute: ♭2 slides down to 1
-B♭ → A (−1), D → C (−2), F → E (−1), A♭ → A (+1)
-1 more in Advanced
+Em
+v → i
+Natural-minor v
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
+natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
+keeps E · G → A (+2), B → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12286,11 +11871,6 @@ F
 Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps C · F → E (−1), A → G (−2)
-D♭7
-subV7 of ♭III → ♭III
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12458,12 +12038,6 @@ Relative step
 ♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps F–A · C → D (+2)
-E♭7
-subV7 of iv → iv
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12609,12 +12183,6 @@ D♯
 A
 E
 G
-F7
-subV7 of v → v
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 5
-F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12771,12 +12339,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of V → V
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: ♭6 slides down to 5
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12935,11 +12497,6 @@ C
 Descending fifth
 ♭III–♭VI in the circle of fifths.
 keeps C · E → F (+1), G → A (+2)
-G♭7
-subV7 of ♭VI → ♭VI
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -13108,12 +12665,6 @@ F♯
 C
 G
 B
-A♭7
-subV7 of ♭VII → ♭VII
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to ♭7
-A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -13274,13 +12825,12 @@ vii°7 → i7
 Leading-tone seventh
 V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.
 G♯ → G (−1), B → A (−2), D → C (−2), F → E (−1)
-B♭7
-♭II7 → i7
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root.
-the tritone substitute: ♭2 slides down to 1
-B♭ → A (−1), D → C (−2), F → E (−1), A♭ → G (−1)
-1 more in Advanced
+Em
+v → i7
+Natural-minor v
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
+natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
+keeps E–G · B → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -13472,11 +13022,6 @@ F
 Plagal motion
 ♭VI–♭III is IV–I of the relative major.
 keeps C · F → E (−1), A → G (−2)
-D♭7
-subV7 of ♭III → ♭IIImaj7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-keeps C♭ · D♭ → C (−1), F → E (−1), A♭ → G (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -13567,12 +13112,6 @@ F
 Relative step
 ♭VI and iv share two notes: both lean away from home.
 keeps F–A–C
-E♭7
-subV7 of iv → iv7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to 4
-E♭ → D (−1), G → F (−2), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -13694,12 +13233,6 @@ D♯
 A
 E
 G♯
-F7
-subV7 of V → V7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: ♭6 slides down to 5
-F → E (−1), A → G♯ (−1), C → B (−1), E♭ → D (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -13830,11 +13363,6 @@ C
 Descending fifth
 ♭III–♭VI in the circle of fifths.
 keeps C–E · G → F (−2)
-G♭7
-subV7 of ♭VI → ♭VImaj7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-keeps F♭ · G♭ → F (−1), B♭ → A (−1), D♭ → C (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -13933,12 +13461,6 @@ F♯
 C
 G
 B
-A♭7
-subV7 of ♭VII → ♭VII7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-the tritone substitute: its root slides down a half step to ♭7
-A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -14092,11 +13614,6 @@ V → I
 Authentic cadence (V, no 7th)
 The leading tone rises to the root and the bass falls a fifth: the dominant triad closes into either mode.
 keeps E · G♯ → A (+1), B → C♯ (+2)
-B♭7
-♭II7 → I
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.
-B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -14242,11 +13759,6 @@ C♯
 G
 D
 F♯
-E♭7
-subV7 of IV → IV
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -14380,11 +13892,6 @@ A
 E♭
 B♭
 D
-B7
-subV7 of ♭II → ♭II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → B♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -14517,11 +14024,6 @@ A♯
 E
 B
 D♯
-C7
-subV7 of II → II
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -14652,11 +14154,6 @@ A♯
 E
 B
 D♯
-C7
-subV7 of II → II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → A (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -14751,11 +14248,6 @@ C
 Descending fifth
 ♭III–♭VI in the circle of fifths.
 keeps C · E → F (+1), G → F (−2)
-G♭7
-subV7 of ♭VI → ♭VI7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → E♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -14841,11 +14333,6 @@ A
 E♭
 B♭
 D
-B7
-subV7 of ♭II → ♭II7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-B → B♭ (−1), D♯ → D (−1), F♯ → F (−1), A → A♭ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -14979,13 +14466,12 @@ vii°7 → i6
 Leading-tone seventh
 V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.
 G♯ → A (+1), B → C (+1), D → E (+2), F → F♯ (+1)
-B♭7
-♭II7 → i6
-Tritone substitute
-The dominant’s tritone over a bass a half step above the root.
-the tritone substitute: ♭2 slides down to 1
-B♭ → C (+2), D → E (+2), F → F♯ (+1), A♭ → A (+1)
-1 more in Advanced
+Em
+v → i6
+Natural-minor v
+No leading tone, so its pull home is weak and modal: a succession more than a cadence.
+natural minor's own v: its ♭7 is a whole step below 1, so it moves without pulling
+keeps E · G → F♯ (−1), B → C (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -15119,10 +14605,6 @@ F♯
 C
 G
 B♭
-A♭7
-Tritone substitute
-The same tritone as the dominant 7th, with the bass a half step above the target.
-A♭ → G (−1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P

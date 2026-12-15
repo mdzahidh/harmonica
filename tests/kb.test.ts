@@ -294,3 +294,12 @@ describe('draft articles are hidden', () => {
     }
   });
 });
+
+describe('N6: one name for the scale, "natural minor"', () => {
+  it('no app text or article says "plain minor"', async () => {
+    const { readdirSync } = await import('node:fs');
+    const view = readdirSync('src/view').filter(f => f.endsWith('.ts')).map(f => readFileSync(`src/view/${f}`, 'utf8').replace(/\/\/.*$/gm, '')).join('\n');
+    expect(view).not.toMatch(/plain minor/i);
+    for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/plain minor/i);
+  });
+});

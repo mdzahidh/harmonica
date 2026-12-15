@@ -1072,7 +1072,7 @@ function showLegend(ends: [string, string]) {
   if (L.scale) items.push(item(swatch(S('line', { x1: 3, y1: 8, x2: 25, y2: 8, stroke: SCALE_INK, 'stroke-width': 3, 'stroke-linecap': 'round' })), 'the scale boundary: the key’s chords'));
   // (Beginner: the band is the key's seventh chord, said plainly; its name on the map opens it)
   if (L.scale && L.level === 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' })),
-    `${ends[0]}°, the key’s one diminished chord: tense and unstable`));
+    `${ends[0]}°, the scale’s diminished chord: tense and unstable`));
   if (L.scale && L.level !== 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));

@@ -24,11 +24,13 @@ interface Entry { fact(c: InfoContext): string;
   plain?: { lead?: string; fact?(c: InfoContext): string } }
 
 const triads = (c: InfoContext) => c.rows.filter(r => r.kind !== '°' && !r.home);
+/** the key's own chord: one of its seven, or a minor key's major V, its dominant (decision 22; RRA7) */
+const own = (c: InfoContext, r: Row) => r.order === 0 || (c.home[1] === 'm' && r.kind === '' && r.root === (c.home[0] + 7) % 12);
 /** a row's chord as the panels name it (R7E8): a key chord by the key's spelling, any other by its plain name, so no
  *  sentence lists B♭♭ or F♯♯m where the map and the panel say A and Gm */
 const rowName = (c: InfoContext, r: Row) => {
-  const own = r.order === 0 ? keySpelled(...c.home).find(n => pcOf(n) === r.root) : undefined;
-  return (own ?? plainName(r.chord.replace(/m$/, ''))) + (r.kind === 'm' ? 'm' : '');
+  const spelt = own(c, r) ? keySpelled(...c.home).find(n => pcOf(n) === r.root) : undefined;
+  return (spelt ?? plainName(r.chord.replace(/m$/, ''))) + (r.kind === 'm' ? 'm' : '');
 };
 /** a chord named in a sentence without a double sharp or flat: B𝄫 is written A, as the map draws it (R7E8) */
 const drawnChord = (n: string) => n.replace(/^([A-G](?:𝄪|𝄫|♯♯|♭♭))/, (_, r: string) => plainName(r.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭')));
@@ -108,7 +110,7 @@ const RAW: Record<string, Entry> = {
   vl: {
     fact: c => {
       const ts = triads(c), smooth = ts.filter(r => r.vl <= 2).sort((a, b) => a.vl - b.vl);
-      const outside = smooth.filter(r => r.order > 0), far = ts.filter(r => r.order === 0).sort((a, b) => b.vl - a.vl)[0];
+      const outside = smooth.filter(r => !own(c, r)), far = ts.filter(r => r.order === 0).sort((a, b) => b.vl - a.vl)[0];
       return `From ${c.homeName}, ${smooth.length} chords are within 2 half steps: ${list(smooth.map(r => rowName(c, r)))}.`
         + (outside.length && far ? ` ${outside.length === 1 ? 'One is' : `${outside.length} of them are`} outside the key (${list(outside.map(r => rowName(c, r)))}), while ${rowName(c, far)} (${far.key}), inside it, is ${far.vl} half steps away. Close for the hand is not the same as close in the key.` : '');
     },
@@ -116,7 +118,7 @@ const RAW: Record<string, Entry> = {
   td: {
     fact: c => {
       const ts = triads(c), near = [...ts].sort((a, b) => a.td12 - b.td12)[0];
-      const twist = ts.filter(r => r.vl <= 2).sort((a, b) => b.td12 - a.td12)[0];
+      const twist = ts.filter(r => r.vl <= 2 && !own(c, r)).sort((a, b) => b.td12 - a.td12)[0];
       return `The chord with the lowest TD₁₂ from ${c.homeName} is ${rowName(c, near)}${near.key ? ` (${near.key})` : ''}, at ${near.td12.toFixed(2)}.`
         + (twist ? ` ${c.homeName} → ${rowName(c, twist)} moves only ${twist.vl} half step${twist.vl === 1 ? '' : 's'}, yet its TD₁₂ is ${twist.td12.toFixed(2)}: near for the hand, far in tonal distance.` : '');
     },
@@ -129,7 +131,7 @@ const RAW: Record<string, Entry> = {
         : `${c.keyName} (natural minor) has its relative major’s tritone, ${lt}–${four}, in ii°; for a real pull home, minor keys raise the 7th: ${spellUp(h, 4, 7)}7 → ${c.homeName}. `;
       return tt + slideLine(c);
     },
-    plain: { lead: 'The scale boundary outlines the key’s chords on the map, all in one place; the red band marks its one diminished chord.', fact: c => slideLine(c) },
+    plain: { lead: 'The scale boundary outlines the key’s chords on the map, all in one place; the red band marks the scale’s diminished chord.', fact: c => slideLine(c) },
   },
   circle: {
     fact: c => {
@@ -146,7 +148,7 @@ const RAW: Record<string, Entry> = {
   },
   color: {
     fact: c => {
-      const ts = triads(c), near = ts.filter(r => r.td12 < 5.5), out = near.filter(r => r.order > 0);
+      const ts = triads(c), near = ts.filter(r => r.td12 < 5.5), out = near.filter(r => !own(c, r));
       return `${near.length} of the 23 other triads are near ${c.homeName} (TD₁₂ < 5.5)${out.length ? `, and ${out.length} of those are outside the key: ${list(out.map(r => rowName(c, r)))}. By the app’s own measure, they are the outside chords nearest home.` : '.'}`;
     },
     plain: { lead: 'The color code paints each chord by its job in the key (home, away from home, tension) or by whether it is major or minor.', fact: () => '' },
@@ -232,8 +234,10 @@ const RAW: Record<string, Entry> = {
   },
   function: {
     fact: c => {
-      const ts = c.rows.filter(r => r.order === 0 && r.kind !== '°');
-      return `In ${c.keyName}: ${ts.map(r => `${rowName(c, r)} (${r.key})`).join(', ')}.`;
+      // (a minor key's V, its dominant, beside its v: decision 22, RRA7)
+      const ts = c.rows.filter(r => r.order === 0 && r.kind !== '°'), V = c.rows.find(r => r.order > 0 && own(c, r));
+      const named = ts.flatMap(r => [`${rowName(c, r)} (${r.key})`, ...(V && r.key === 'v' ? [`${rowName(c, V)} (V)`] : [])]);
+      return `In ${c.keyName}: ${named.join(', ')}.`;
     },
   },
   bluesScale: {

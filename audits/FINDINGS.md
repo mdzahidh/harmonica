@@ -30,7 +30,6 @@ caught it.
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
 | KB-layers | Medium | `readingMap.md` is the Beginner's first article and puts lattice vectors, a determinant and a torus in its main body | DEEP-1 | b §9 | open |
 | M7 | Low | Smaller items on the map | INFO-5 | b §5 | open |
-| N6 | Low | "Plain minor" here is "natural minor" elsewhere (its first half, which scale the degrees count against, fixed in RR2.6) | THEORY-9, UXC-1 | b §6 | open |
 | H10 | Low | Tooltips that are unclear or wrong at their level: the list under "Tooltips" in b §10 ("Back to nothing picked", an empty A7sus4 description, two shapes named in one line, the level switch's tooltips, "lattice" and "comma" at Beginner); split from H9 when its tips were fixed | INFO-5 | b §10 | open |
 | U9 | Low | Smaller usability items | UXC-3 | b §12 | open |
 | KB-low | Low | Smaller items in eleven articles, 28 articles with no way onward, and `readings` unreachable from the app | KB-5, DEEP-3 | b §9 | open |
@@ -38,15 +37,16 @@ caught it.
 | RNA9 | Low | x32333 and other ring-finger barres are listed but never offered (only the index barres) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA10 | Low | Gaps in the taught list let odd shapes lead (Fadd9 1030xx before xx3213) | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA11 | Low | Small fingering departures from charts (xxx557 1 2 3, the D-form 6 1 3 2 4, x2323x 1 2 1 3, Esus4 1 2 3, Dsus2 2 3) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
-| RRA7 | Low | The ⓘ fact for TD picks i → V as its "far" example in every minor key, and the VL fact calls V "outside the key" there | INFO-2 | fresh read of RR4 (audits/review-rr4-a.md) | open |
-| RSB11 | Low | Small inconsistencies in Beginner’s lead list and popups ("1 → 2 of D7" beside "D7’s 9th"; "F → F♯ over D7" in bold when no listed move uses it; "blue 5th" unexplained; a minor key’s scale popup lands "in G major (relative of E minor)"; "tonic" for "home") **Done in RR5.6 to RR5.8 (2026-12-14):** "the 2 (the 9th)" in the IV’s row; a minor key’s scale popup lands on a minor key; "resolve" only from a note that rubs. "home" for "tonic" in Beginner’s circle popup. **Left:** the bold F → F♯ pair with D7 picked; "blue 5th" unexplained in a Beginner row; the legend of kinds over IV7; the blank faded triangle | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | open |
-| RSA16 | Low | Every chord from outside the key lists a tritone substitute as one of two "chords that lead nicely into" it at Beginner: true, but past a first-year student | LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | open |
-| RSA18 | Low | Legend and panel in minor keys: "the key’s one diminished chord" against the panel’s vii°; red for v and VII is "pulls home" in the legend and "leans" in the panel; the band’s two red rings are not in Beginner’s legend | UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
+| RSB11 | Low | Small inconsistencies in Beginner’s lead list and popups ("1 → 2 of D7" beside "D7’s 9th"; "F → F♯ over D7" in bold when no listed move uses it; "blue 5th" unexplained; a minor key’s scale popup lands "in G major (relative of E minor)"; "tonic" for "home") **Done in RR5.6 to RR5.8 (2026-12-14):** "the 2 (the 9th)" in the IV’s row; a minor key’s scale popup lands on a minor key; "resolve" only from a note that rubs. "home" for "tonic" in Beginner’s circle popup. **Left (UI):** the bold F → F♯ pair with D7 picked; the legend of kinds over IV7; the blank faded triangle ("blue 5th" said as the ♭5 in its row, RR6.15) | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | open |
+| RSA18 | Low | Legend and panel in minor keys: "the key’s one diminished chord" against the panel’s vii°; red for v and VII is "pulls home" in the legend and "leans" in the panel; the band’s two red rings are not in Beginner’s legend. **Theory done (decisions 22 and 26, RR6.15):** the band is "the scale’s diminished chord"; v and ♭VII are a gentler pull in the legend and the panel. **Left (UI):** the band’s two rings in Beginner’s legend | UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RRA7 | Low | The ⓘ fact for TD picks i → V as its "far" example in every minor key, and the VL fact calls V "outside the key" there | INFO-2 | fresh read of RR4 (audits/review-rr4-a.md) | fixed 2026-12-15 RR6.15 |
+| N6 | Low | "Plain minor" here is "natural minor" elsewhere (its first half, which scale the degrees count against, fixed in RR2.6) | THEORY-9, UXC-1 | b §6 | fixed 2026-12-15 RR6.15 |
+| RSA16 | Low | Every chord from outside the key lists a tritone substitute as one of two "chords that lead nicely into" it at Beginner: true, but past a first-year student | LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | fixed 2026-12-15 RR6.15 |
 | RA21 | Low | v and VII contradict themselves ("weak, modal pull home" beside "does not pull home") | THEORY-2 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-15 RR6.14 |
 | RA22 | Low | Major-key wording in minor-key rows ("♭VI" where the numeral says VI) | THEORY-1 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-15 RR6.14 |
 | RA24 | Low | Generic root-motion rows under "what the ear expects" for outside chords; C° → F at Beginner "the run-up to the tension chord" | THEORY-3 | fresh read of RR2 (audits/review-rr2-a.md) | fixed 2026-12-15 RR6.14 |

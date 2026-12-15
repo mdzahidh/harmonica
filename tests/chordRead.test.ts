@@ -374,7 +374,7 @@ describe('SPELL-2: a minor key’s raised 7th names only its leading-tone chords
   it('in every minor key subV7/VII, leading into VII, sits a letter above it (A♭7 → G in A minor), as players write it', () => {
     for (const t of MINORS) {
       const k = ctx(t, 'm'), VII = spellUp(t, 6, 10), want = plainName(spellUp(VII, 1, 1));
-      const sub = readIn(read(VII), k, 'intermediate').leads.find(m => m.nums?.startsWith('subV7/'));
+      const sub = readIn(read(VII), k, 'advanced').leads.find(m => m.nums?.startsWith('subV7/'));
       expect(sub?.other.root, `subV7/VII in ${t} minor`).toBe(want);
     }
   });

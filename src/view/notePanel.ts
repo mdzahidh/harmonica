@@ -76,7 +76,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
     return H('li', {}, shows(b, { name: pretty(name), root: pcOf(root), shape: chordOn(root, t).shape }, ev));
   };
   const keyBody: Node[] = [];
-  if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not in the plain minor scale: raised a half step, it is the leading tone, used in the key’s V and V7.' : k.off ?? ''));
+  if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not in the natural minor scale: raised a half step, it is the leading tone, used in the key’s V and V7.' : k.off ?? ''));
   else if (!k.onScale) keyBody.push(H('div', { class: 'outside' },
     H('p', {}, beginner ? 'It is not one of the key’s seven notes.' : k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
   else if (k.name && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, k.name[0].toUpperCase() + k.name.slice(1)), `: ${k.tendency}.`));

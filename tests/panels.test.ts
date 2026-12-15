@@ -82,6 +82,11 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
     expect(out.length).toBeGreaterThan(0);
     expect(some(out.filter(p => !/Where it can go next/.test(p.text) || /What the ear expects/.test(p.text)).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
   });
+  it('RSA16: a tritone substitute leads into a chord only at Advanced (a chord that is one still says where it goes)', () => {
+    const leads = (p: SweptPanel) => p.text.split('\nWhat leads here\n')[1]?.split('\nSmoothest moves\n')[0] ?? '';
+    expect(some(panels.filter(p => p.lv !== 'advanced' && /Tritone substitute|A jazz pull from a half step above/.test(leads(p))).map(p => `${p.key} ${p.lv} ${p.chord}`))).toBe('');
+    expect(panels.some(p => p.lv === 'advanced' && /\nTritone substitute\n/.test(leads(p)))).toBe(true);
+  });
   it('sweep-beginner-words (K35): no Beginner panel uses a listed term', () => {
     const j = jargonIn(panels, JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words);
     expect(j.panels, Object.entries(j.examples).map(([w, ls]) => `${w}: ${[...ls].slice(0, 3).join(' | ')}`).join(' ; ')).toBe(0);

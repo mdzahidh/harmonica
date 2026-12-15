@@ -275,9 +275,23 @@ describe('the VL and color facts count and call things what they are (R7E9, R7E1
       const m = homeMap(r, k), tonic = tonicName(r, k);
       const c: InfoContext = { home: [r, k], homeName: tonic + k, keyName: `${tonic} ${k ? 'minor' : 'major'}`, rows: m.neighbourhood, sel: null, selRow: null };
       const vl = INFO.vl.fact(c), color = INFO.color.fact(c);
-      const outs = m.neighbourhood.filter(x => x.kind !== '°' && !x.home && x.vl <= 2 && x.order > 0).length;
+      const outs = m.neighbourhood.filter(x => x.kind !== '°' && !x.home && x.vl <= 2 && x.order > 0
+        && !(k === 'm' && x.kind === '' && x.root === (r + 7) % 12)).length;   // (a minor key's V is its own: RRA7)
       if (outs) expect(vl, vl).toMatch(new RegExp(outs === 1 ? 'One is outside' : `${outs} of them are outside`));
       expect(color).not.toMatch(/easiest|to borrow/);
+    }
+  });
+});
+
+describe('RRA7: a minor key’s V is its own in the ⓘ facts (decision 22)', () => {
+  it('in all 12 minor keys the VL fact never calls V outside, the TD fact never takes i → V as far, and the function fact lists V beside v', () => {
+    for (let r = 0; r < 12; r++) {
+      const m = homeMap(r, 'm'), tonic = tonicName(r, 'm'), V = spellUp(tonic, 4, 7);
+      const c: InfoContext = { home: [r, 'm'], homeName: tonic + 'm', keyName: `${tonic} minor`, rows: m.neighbourhood, sel: null, selRow: null };
+      const outside = INFO.vl.fact(c).match(/outside the key \(([^)]*)\)/)?.[1] ?? '';
+      expect(outside.split(/, | and /), `${tonic} minor`).not.toContain(V);
+      expect(INFO.td.fact(c), `${tonic} minor`).not.toContain(`→ ${V} moves`);
+      expect(INFO.function.fact(c), `${tonic} minor`).toContain(`${V}m (v), ${V} (V)`);
     }
   });
 });
