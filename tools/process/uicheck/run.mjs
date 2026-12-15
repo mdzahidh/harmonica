@@ -4,6 +4,7 @@
 //   bin/ui-check --webkit        one browser only (or --chromium)
 //   bin/ui-check --only a,b      only these scenarios
 //   bin/ui-check --full          sweep all 24 keys (the default sweeps the sample in audit.json; the nightly run uses --full)
+//   bin/ui-check --jobs N        run N scenarios at once (default 4; 1: one by one); the timed ones run alone, at the end
 //   bin/ui-check --dev           walk the dev server instead of the production build (quicker while working)
 //   bin/ui-check --list          the scenarios, in plain words
 //   bin/ui-check --bisect s ref  the commit that broke scenario s since ref (where it passed): git steps through the
@@ -21,7 +22,7 @@ import { FILES, OUT, ROOT, TARGETS, commit, loadMap, now, readJson, write } from
 import { DESKTOP, SCENARIOS, sweep } from './scenarios.mjs';
 
 const args = process.argv.slice(2), has = a => args.includes(a), val = a => { const i = args.indexOf(a); return i >= 0 ? args[i + 1] : null; };
-if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--changed [ref]] [--full] [--dev] [--list] [--examples: a words sweep prints the lines it found]'); process.exit(0); }
+if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--changed [ref]] [--full] [--jobs N] [--dev] [--list] [--examples: a words sweep prints the lines it found]'); process.exit(0); }
 if (has('--list')) { for (const s of SCENARIOS) console.log(`${s.name.padEnd(22)} ${s.does}${s.finding ? `  [${s.finding}]` : ''}`); process.exit(0); }
 let only = val('--only')?.split(','), full = has('--full'), plan = null;
 if (has('--changed')) {
@@ -54,6 +55,9 @@ if (has('--bisect')) {
 }
 // (stepping: one commit of a bisect; a build that fails, or a scenario this commit cannot run, is skipped, not blamed)
 const stepping = has('--stepping');
+// how many scenarios run at once (--jobs N; 1 runs them one by one), and those that are timed, so run alone
+const JOBS = Math.max(1, Number(val('--jobs') ?? 4) || 4);
+const TIMED = new Set(['speed-first-view', 'speed-response', 'idle-quiet', 'smooth-pan-zoom', 'no-growth']);
 
 const freePort = () => new Promise(res => { const s = createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); });
 const port = await freePort(), base = `http://127.0.0.1:${port}`;
@@ -74,7 +78,8 @@ for (const target of targets) {
   const tr = results.targets[target] = { ...(results.targets[target] || {}), when: now(), commit: commit(), version: browser.version(), full, build: !has('--dev'), scenarios: only ? results.targets[target]?.scenarios || {} : {}, rules: only ? results.targets[target]?.rules || [] : [] };
   let swept = null, offsite = 0;
   console.log(`\n${target} ${browser.version()}`);
-  for (const s of list) {
+  const lines = new Map();
+  const one = async s => {
     const pages = [], errors = [], rules = [], t0 = Date.now();
     const t = { cfg, full, target, rule: r => rules.push(r), sweep: () => swept ??= sweep(t),
       // cpu: slow the processor down that many times (Chromium only; the caller checks t.target). init: a function run in the page before the app starts.
@@ -93,8 +98,13 @@ for (const target of targets) {
     tr.scenarios[s.name] = { ok, known, finding: s.finding || '', ms: Date.now() - t0, detail };
     if (s.name === 'ui-rules') tr.rules = rules;
     if (!ok && (!known || stepping)) failed++;   // (stepping: any failure is a bad commit)
-    console.log(`  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? '' : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, 220)}`}`);
-  }
+    lines.set(s.name, `  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? '' : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, 220)}`}`);
+  };
+  // several scenarios at once (each in its own browser context); the timed ones after, alone, so their timings hold
+  const timed = list.filter(s => TIMED.has(s.name)), rest = list.filter(s => !TIMED.has(s.name)), queue = [...rest];
+  await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, async () => { for (let s; (s = queue.shift());) await one(s); }));
+  for (const s of timed) await one(s);
+  for (const s of list) console.log(lines.get(s.name));
   const v = Object.values(tr.scenarios), n = f => v.filter(f).length;
   console.log(`  ${n(x => x.ok)} passed · ${n(x => !x.ok && x.known)} known (an open finding) · ${n(x => !x.ok && !x.known)} failed · ${tr.rules.length} UI-rule finding(s) · ${offsite} request(s) to another site · ${Math.round((Date.now() - started) / 1000)}s`);
   await browser.close();

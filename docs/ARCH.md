@@ -116,7 +116,9 @@ git.
 **A ui-check scenario** is a few lines in `scenarios.mjs`: its name, what a user does and sees in plain
 words, the finding it is known to fail on (if any), and the walk itself. The sweep scenarios open every chord
 of every swept key at the three levels once and then read that one pass: all 24 keys with `--full`, the
-sample in `audit.json` otherwise.
+sample in `audit.json` otherwise. Four scenarios run at once by default (`--jobs N`), each in its own browser
+context; the timed ones (`speed-*`, `idle-quiet`, `smooth-pan-zoom`, `no-growth`) run after them, alone, so their
+timings are not shared with other work.
 
 ## 6. Branches and deploy
 
