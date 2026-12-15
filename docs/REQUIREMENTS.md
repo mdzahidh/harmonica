@@ -105,7 +105,7 @@ Aliases (files in `tests/`):
 | DO-1 | Clicking any chord or note answers at once, in the home key: what it is, its job, where it goes. | G2, G5 | M | ✅ | `ui-check: pick-chord` |
 | DO-2 | A move picked in the panel is drawn on the map and on the neck. | G2, G6 | M | ✅ | `ui-check: pick-chord` |
 | DO-3 | Any chord can be typed, as a symbol or as its notes from the bottom. | G2, G5 | M | ✅ | `ui-check: type-chord`, `chord-text: chord symbols`, `chord-text: notes listed from the bottom` |
-| DO-4 | On a first visit a user sees what to do first, without clicking anything. | G2, G6 | M | 🟡 | `ui-check: first-step` |
+| DO-4 | On a first visit a user sees what to do first, without clicking anything: a line under the map names two of the key's chords as the map marks them and says to click one, until a chord is picked or the panel is opened; neither it nor the level hint covers a control. | G2, G6 | M | 🟡 | `ui-check: first-step`, `home: only the key's chords carry a numeral on the map` |
 | DO-5 | A chord, a move and a progression can be heard. | G2, G5 | S | ⬜ | |
 | DO-6 | A user can put chords in a row, hear and see the progression, and keep it. | G2, G5 | S | ⬜ | |
 | DO-7 | The address carries the whole state (view, key, chord or note, level), so a teacher can share or project exactly what is on screen. | G2 | S | 🟡 | manual: open a copied address in a new window |

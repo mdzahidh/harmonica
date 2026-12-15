@@ -761,16 +761,18 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** b §12.
 
 ### RR6.2 · U2 · A first step, without a click
-**Tier:** with Zahid · **Status:** todo
+**Tier:** with Zahid · **Status:** done 2026-12-14 RR6.2
 - **Outcome (requirement DO-4):** a line over the empty map ("The chords of C major. Click one.") and a
   first-visit hint that covers no control. (The name and its subtitle are RR1.11.)
-- **Test:** ui-check `first-step` passes.
+- **Test:** ui-check `first-step` passes. (The phone: RR6.3; the line and the hint fall off a page that is already too wide there.)
 - **Evidence:** b §12.
 
 ### RR6.3 · U3 · The phone, at the minimum
 **Tier:** any · **Waits on:** decision 12 · **Status:** todo
 - **Outcome (requirement LAYOUT-2):** at 390 × 844 the page does not scroll sideways, a tapped chord's panel
   is on screen at once, and names on the map are readable.
+- **Also (from RR6.1, RR6.2):** the first-step line and the level hint must show on the phone; the old phone-only
+  extra zoom went with RR6.1's fit to the key, so check the map's names there too.
 - **Test:** ui-check `phone` passes.
 - **Evidence:** b §12, §14.
 

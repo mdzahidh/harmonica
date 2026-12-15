@@ -63,12 +63,44 @@ export const SCENARIOS = [
       check((await pg.textContent('header .tagline')).trim() === 'a map of harmony for guitar', 'no subtitle beside the name');
       check(!/\bHarmonica\b/.test(await pg.textContent('body')), 'the old name "Harmonica" is on screen'); } },
 
-  { name: 'first-step', finding: 'U2', does: 'On a first visit, without clicking anything, a user can see what to do first.',
-    async run(t) { const pg = await t.open('/');
-      const r = await pg.evaluate(() => { const p = document.querySelector('aside.panel'), b = p.getBoundingClientRect();
-        return { text: p.innerText.trim(), shown: b.width > 150 && b.height > 30 && b.left < innerWidth && b.top < innerHeight && getComputedStyle(p).visibility !== 'hidden' && !document.querySelector('.rightcol').classList.contains('folded') }; });
-      check(r.shown && /click/i.test(r.text), `the first instruction is not on screen (the details panel is ${r.shown ? 'shown but says nothing to do' : 'folded away'})`); } },
-
+  { name: 'first-step', finding: 'U2', does: 'On a first visit, without clicking anything, a line under the map says what the marks mean and what to do: "Chords marked like C (I) and F (IV) are in C major. Click one." (at Beginner the same, under the one names; in A minor "Am (i) and Dm (iv) … A minor"). It covers no control and none of the key\'s chords, and the hint "New to theory? Try Beginner." covers no control either. A click on a chord, or opening the panel, takes the line away; the map\'s names stay readable with it shown.',
+    async run(t) { const pg = await t.open('/'), bad = [];
+      // what lies under a box: the controls it would cover (its own close button aside), and the key's chords
+      const covers = sel => pg.evaluate(sel => { const el = document.querySelector(sel); if (!el || el.hidden || !el.offsetWidth) return null;
+        const r = el.getBoundingClientRect(), hit = b => b.width && b.height && b.left < r.right - 1 && b.right > r.left + 1 && b.top < r.bottom - 1 && b.bottom > r.top + 1;
+        const ctl = [...document.querySelectorAll('button, input, select, a[href], [role=button], [role=separator]')].filter(c => !el.contains(c) && c.offsetWidth && hit(c.getBoundingClientRect()))
+          .map(c => c.getAttribute('aria-label') || c.textContent.trim().slice(0, 20) || c.className);
+        const tris = [...document.querySelectorAll('.mapwrap svg g.tri')].filter(g => / \([ivIV°]+\)$/.test(g.textContent.trim()) && hit(g.getBoundingClientRect())).map(g => g.textContent.trim());
+        return { text: el.textContent.trim(), ctl, tris }; }, sel);
+      const line = async () => (await covers('.first-step'));
+      let l = await line();
+      if (!l) bad.push('no first line under the map on a first visit');
+      else { if (l.text !== 'Chords marked like C (I) and F (IV) are in C major. Click one.') bad.push(`the line reads "${l.text}"`);
+        if (l.ctl.length) bad.push(`the line covers ${l.ctl.join(', ')}`); if (l.tris.length) bad.push(`the line covers ${l.tris.join(', ')}`); }
+      const h = await covers('.level-hint');
+      if (!h) bad.push('no level hint on a first visit'); else if (h.ctl.length) bad.push(`the level hint covers ${h.ctl.join(', ')}`);
+      // the names under it stay readable (the map's fit leaves the line its room)
+      const small = await pg.evaluate(() => { const r = document.querySelector('.mapwrap svg').getBoundingClientRect(), s = document.querySelector('.first-step').getBoundingClientRect();
+        let m = 99; for (const x of document.querySelectorAll('.mapwrap svg g.tri text')) { const b = x.getBoundingClientRect();
+          if (b.height && b.top >= r.top && b.bottom <= s.top && x.textContent.includes('(')) m = Math.min(m, b.height); } return m; });
+      if (small < 11) bad.push(`with the line shown a key chord's name is ${small.toFixed(1)}px high (at least 11)`);
+      // in a minor key: its own marks
+      await pg.click('header button[data-r="9"][data-k="m"]'); await pg.waitForTimeout(150);
+      l = await line(); if (l?.text !== 'Chords marked like Am (i) and Dm (iv) are in A minor. Click one.') bad.push(`in A minor the line reads "${l?.text}"`);
+      await pg.click('header button[data-r="0"][data-k=""]'); await pg.waitForTimeout(150);
+      // Beginner: the one names (C and F have one already); picking the level drops the hint
+      await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150);
+      l = await line(); if (l?.text !== 'Chords marked like C (I) and F (IV) are in C major. Click one.') bad.push(`at Beginner the line reads "${l?.text}"`);
+      if (await covers('.level-hint')) bad.push('the level hint stays after a level is picked');
+      // opening the panel, which says the same, takes the line away; folding it brings it back
+      await pg.click('.rightcol .rc-fold'); await pg.waitForTimeout(200);
+      if (await line()) bad.push('the line stays with the panel open');
+      await pg.click('.rightcol .rc-fold'); await pg.waitForTimeout(200);
+      if (!(await line())) bad.push('the line does not come back when the panel folds with nothing picked');
+      // a chord picked: the line goes
+      await pg.locator('.mapwrap svg g.tri', { hasText: /^G \(V\)$/ }).first().click(); await pg.waitForTimeout(200);
+      if (await line()) bad.push('the line stays after a chord is picked');
+      check(!bad.length, bad.join(' · ')); } },
   { name: 'map-readable', finding: 'U1', does: 'At the default view on a desktop screen (1440 × 900) the map opens on the key, and every chord name and note name on it is large enough to read; it stays so with the details panel open, and with the neck folded and opened again.',
     async run(t) { const pg = await t.open('/'), want = t.cfg.readable, bad = [];
       const measure = async where => { await pg.waitForTimeout(450);

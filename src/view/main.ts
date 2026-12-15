@@ -102,6 +102,8 @@ const bluesBar = H('div', { class: 'layers', role: 'group', 'aria-label': 'Blues
 const modeSeg = H('div', { class: 'tabs', role: 'tablist', 'aria-label': 'View' });
 const svg = S('svg', { class: 'map', role: 'img' });
 const lineSlot = H('div', { class: 'line-slot' });
+// a first step, while nothing is picked and the panel is folded: what the marks mean and what to do (U2)
+const firstStep = H('p', { class: 'first-step', role: 'status' }); firstStep.hidden = true;
 const zoomBar = H('div', { class: 'zoom' },
   H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, '+'),
   H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
@@ -210,6 +212,7 @@ function setPanel(open: boolean) {
   rcFold.replaceChildren(chevronH(open));
   rcFold.setAttribute('aria-expanded', String(open));
   rcFold.title = open ? 'Fold the panel' : 'Open the panel';
+  if (handle) syncFirstStep();
   sizePanel();
 }
 const sizePanel = () => {
@@ -278,7 +281,7 @@ const drawBluesNeck = () => {
 // the key's box, picked under the map or in the chord shapes: both redraw
 onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
 const homePick = H('span', { class: 'k' }, 'Home');
-const mapwrap = H('div', { class: 'mapwrap' }, svg, mapSide, guideCard.el, navBar, zoomBar, lineSlot);
+const mapwrap = H('div', { class: 'mapwrap' }, svg, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
 const stage = H('div', { class: 'stage three' },
   H('section', { class: 'diagram' }, layerBar, bluesBar, mapwrap),
   rightCol, dock);
@@ -295,7 +298,7 @@ for (const lv of LEVELS) {
   b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); });
   levelSeg.append(b);
 }
-// a first visit: one line by the switch, until a level is picked or the line is closed
+// a first visit: one line at the end of the switch's row, until a level is picked or the line is closed
 const HINT = 'harmonica-level-hint';
 const closeIcon = () => { const g = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
   g.append(S('path', { d: 'M4 4 L12 12 M12 4 L4 12', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' })); return g; };
@@ -318,7 +321,7 @@ syncLevel();
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
-    H('div', { class: 'hd-tools' }, H('div', { class: 'level-wrap' }, levelSeg, levelHint), kbButton())),
+    H('div', { class: 'hd-tools' }, levelSeg, kbButton(), levelHint)),
   stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
@@ -384,8 +387,9 @@ requestAnimationFrame(fitPanels);
 // ---------------------------------------------------------------- the map
 // a fit keeps the map clear of what lies over it (wide screens): the legend at its left, the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 }
-  : { left: 0, bottom: 0 });
+  ? { left: mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 + stepRoom() }
+  : { left: 0, bottom: stepRoom() });
+const stepRoom = () => firstStep.hidden ? 0 : firstStep.offsetHeight + (wide.matches ? 8 : 0);
 let lastHome = '';
 // the help floats just left of the map's top-left corner and goes with it as the map moves, kept inside the
 // map's free space: right of the legend, left of the zoom buttons, above the dock
@@ -408,7 +412,7 @@ function draw() {
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
-  if (isBlues) { drawBlues(); drawBluesNeck(); dockChrome(); return; }
+  if (isBlues) { syncFirstStep(); drawBlues(); drawBluesNeck(); dockChrome(); return; }
   drawScale();
   dockChrome();
   const m = drawKeyMap();
@@ -595,6 +599,16 @@ function setHome(h: Home) {
 // row says D♯ and G♯; everything on a blues screen is spelled from the blues' root (findings RSB1, RSA3)
 const homeTonic = () => settings.mode === 'blues' ? NAMES[home[0]] : tonicName(...home);
 const keyName = () => `${homeTonic()} ${home[1] ? 'minor' : 'major'}`;
+/** the first step shows while the key's map has nothing picked and the panel, which says the same, is folded.
+ *  Only the key's chords carry a numeral on the map, so the marks are what the eye can find; two of them, as
+ *  the map draws them at this level, stand for the rest. Shown or gone, the map is fitted again around it */
+function syncFirstStep() {
+  const on = settings.mode !== 'blues' && !ringMode && !selected && !selNote && !typed && !(panelOpen && wide.matches) && !!handle?.keyMarks[1];
+  if (on) firstStep.replaceChildren('Chords marked like ', H('b', {}, handle.keyMarks[0]), ' and ', H('b', {}, handle.keyMarks[1]),
+    ` are in ${keyName()}. Click one.`);
+  if (firstStep.hidden === !on) return;
+  firstStep.hidden = !on; requestAnimationFrame(fitPanels);
+}
 const keyOf = () => ({ tonic: homeTonic(), kind: home[1] });
 const homeName = () => homeTonic() + home[1];
 const triadOf = (t: MapTriangle): Triad => triadAt(t.place[0], t.place[1], t.place[2]);
@@ -822,6 +836,7 @@ function paintSelection() {
   if (shownPv) paintMove(shownPv);
 }
 function showSelection() {
+  syncFirstStep();
   lineSlot.replaceChildren(); shownPv = null; noteChord = null; neckPair = null;
   const t = selected, tr = t ? triadOf(t) : null;
   // a new chord, note or key starts at the top of the panel; a redraw of the same one keeps its scroll

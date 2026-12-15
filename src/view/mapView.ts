@@ -92,6 +92,8 @@ export interface MapHandle {
   box: [number, number, number, number];
   /** the key's own region (its chords and its diminished chord, with their notes): where the map opens (U1) */
   keyBox: [number, number, number, number];
+  /** two of the key's chords as the map labels them, the home chord's and the IV's (iv's): a first visit's examples */
+  keyMarks: [string, string];
   select(s: Selection | null): void;
   transition(t: TransitionView | null): void;
   /** a selected note (its lattice point), instead of a chord */
@@ -157,6 +159,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // a minor 3rd on the lattice: the ↘ step (+1, −1) either way
   const isThird = (u: Pt, w: Pt) => Math.abs(w[0] - u[0]) === 1 && w[1] - u[1] === -(w[0] - u[0]);
   // 1. triangles: fill, dots, star, name, VL | TD, then the fade overlay for copies outside the tile
+  const keyMarks: [string, string] = ['', ''];
   for (const t of m.triangles) {
     const r = t.row, q = tri(...t.place), c = q.map(P), ts = geo ? geo.triScale(q) : 1;
     const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3;
@@ -180,6 +183,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const cn = (beginner && L.oneName ? [L.oneName(t.names)] : t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${t.numeral})` : '');
+    if (!t.faded && t.numeral) { if (t.home) keyMarks[0] = txt; else if (/^iv$/i.test(t.numeral)) keyMarks[1] = txt; }
     // the reference's size, shrunk only when the name would spill out of the triangle (≈ 1.0 wide at the centroid)
     const fsName = Math.min(cn.includes('/') ? FS * 0.9 : FS, 1.0 / (0.62 * [...txt].length)) * ts;
     const showDist = (L.vl || L.td) && !t.faded;
@@ -743,5 +747,5 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     [dx + dimW, dy] as [number, number]], pad = NR * 0.7;   // (a ring's outer edge may be clipped: the names' size comes first)
   const kx = kp.map(p => p[0]), ky = kp.map(p => p[1]), x0 = Math.min(...kx) - pad, y0 = Math.min(...ky) - pad;
   const keyBox: [number, number, number, number] = kp.length ? [x0, y0, Math.max(...kx) + pad - x0, Math.max(...ky) + pad - y0] : box;
-  return { box, keyBox, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };
+  return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };
 }

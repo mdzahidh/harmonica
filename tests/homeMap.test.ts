@@ -206,3 +206,17 @@ describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
     expect(eb.filter(n => /^(D♯|G♯|A♯|E♯)/.test(n))).toEqual([]);
   });
 });
+
+// The first visit's line (DO-4, U2) says "Chords marked like C (I) and F (IV) are in C major": true only if the
+// map gives a numeral to the key's own chords and to no other, in every key, with the home chord and IV (iv) among them.
+// (In minor the key's chords are the natural minor's six and the major V, from the raised 7th: the common-practice
+// dominant of a minor key, as the textbooks count it)
+describe('only the key\'s chords carry a numeral on the map', () => {
+  for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) it(`${NAMES[r]}${k}`, () => {
+    const m = homeMap(r, k), marked = m.triangles.filter(t => t.numeral && !t.faded);
+    expect(marked.filter(t => t.order !== 0).map(t => t.numeral)).toEqual(k ? ['V'] : []);
+    expect(new Set(marked.map(t => t.chord)).size).toBe(k ? 7 : 6);
+    expect(marked.some(t => t.home)).toBe(true);
+    expect(marked.some(t => /^iv$/i.test(t.numeral))).toBe(true);
+  });
+});

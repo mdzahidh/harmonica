@@ -327,6 +327,10 @@ svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; over
 
 /* the line diagram of a picked move: a card in the map's lower right, over the faded edge of the map */
 .line-slot { position: absolute; right: 10px; bottom: 10px; pointer-events: none; }
+/* the first step: one line under the map, in room the map's fit leaves for it (U2) */
+.first-step { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: 15px; line-height: 1.35;
+  color: var(--ink); pointer-events: none; padding: 5px 0; background: rgba(255, 255, 255, .94); }
+.first-step[hidden] { display: none; }
 .line-card { pointer-events: auto; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); border-radius: 10px;
   box-shadow: 0 4px 16px rgba(17, 24, 39, 0.12); padding: 6px 10px 4px; }
 .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
@@ -545,6 +549,7 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
   .mapside > .legend .ckey { flex-direction: column; gap: 10px; }
   .mapside > .legend .cb { width: 100%; }
   .line-slot { bottom: var(--dock-cover, 10px); }
+  .first-step { bottom: calc(var(--dock-cover, 10px) + 8px); }   /* clear of the neck's grip, 7px above it */
   /* a fixed height (main.ts sets it from the dock's width), so switching what the dock shows never resizes the map */
   .dock-body { height: var(--dock-body-h, 36dvh); overflow-y: auto; overscroll-behavior: contain; }
 }
@@ -844,9 +849,8 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .fd .sc-dot.dim.avoid { stroke: #dc2626; stroke-width: 1.8; }
 /* Advanced: a triad's inversion, tagged beside it on the neck (R, 1st, 2nd) */
 .fd.neck .inv-tag { font-size: 12px; font-weight: 700; fill: #1d4ed8; stroke: #fff; stroke-width: 3px; paint-order: stroke; cursor: default; }
-/* the first visit's hint under the level switch */
-.level-wrap { position: relative; }
-.level-hint { position: absolute; top: calc(100% + 6px); right: 0; z-index: 9; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+/* the first visit's hint, at the end of the header's row: it covers nothing (U2) */
+.level-hint { display: flex; align-items: center; gap: 8px; white-space: nowrap;
   font-size: 13px; color: var(--ink); background: #fff8e6; border: 1px solid #f0d58c; border-radius: 8px; padding: 5px 6px 5px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .level-hint[hidden] { display: none; }
 .lh-close { display: grid; place-items: center; width: 22px; height: 22px; border: 0; background: transparent; color: var(--ink); border-radius: 6px; cursor: pointer; }
