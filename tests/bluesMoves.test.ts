@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { bluesMoves } from '../src/view/bluesMoves';
-import { blues, practiceMoves } from '../src/view/theory';
+import { blues, pcOf, practiceMoves } from '../src/view/theory';
 
 // the guide tones (3 and ♭7) of each change in the 12-bar form, in A: computed from the chords, checked by hand
 describe('the blues moves', () => {
@@ -17,7 +17,21 @@ describe('the blues moves', () => {
     expect(line('D7', 'A7')).toBe('C+1C♯ F♯+1G');
     expect(line('A7', 'E7')).toBe('C♯+1D G+1G♯');
     expect(line('E7', 'D7')).toBe('D-2C G♯-2F♯');
-    expect(line('E7', 'A7')).toBe('D-1C♯ G♯+1A');   // the tritone closing in
+    expect(line('E7', 'A7')).toBe('D-1C♯ G♯-1G');   // RR2A1: onto A7's own guide tones, 3 ↔ ♭7, as in A7 → D7
+  });
+  it('RR2A1: in all 12 roots every change lands on the next chord’s guide tones (its 3 and ♭7), never on its root', () => {
+    for (const r of ['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭']) for (const m of bluesMoves(r).moves) {
+      const guideTones = [m.to.tones[1], m.to.tones[3]].map(pcOf).sort();
+      expect(m.voices.map(v => pcOf(v.to)).sort(), `${r}: ${m.from.name} → ${m.to.name}`).toEqual(guideTones);
+    }
+  });
+  it('RR2A1: the article’s table gives the same guide tones as the app, row by row', () => {
+    const table = readFileSync('src/kb/bluesMoves.md', 'utf8');
+    for (const m of moves) {
+      const row = table.split('\n').find(l => l.startsWith(`| ${m.from.name} → ${m.to.name} |`))!;
+      const cells = row.split('|')[3].split(',').map(x => x.trim().replace(/ → /, '>')).sort();
+      expect(cells, `${m.from.name} → ${m.to.name}`).toEqual(m.voices.map(v => `${v.from}>${v.to}`).sort());
+    }
   });
   it('keeps the shared notes', () => {
     expect(get('A7', 'D7').held).toEqual(['A']);

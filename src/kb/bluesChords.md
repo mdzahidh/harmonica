@@ -20,4 +20,4 @@ The 12-bar form needs only three chords. Each style adds a few more, and each on
 | ♭II7 | B♭7 | the tritone substitute for V7, sliding into A7 from above |
 | II7 | B7 | the V of V: B7 → E7 in a turnaround |
 
-A chord the table leaves out has no standard job in the blues. Its notes can still be read against the two pentatonics: the more of them it shares with the minor pentatonic, the more the lead sounds at home over it.
+A chord the table leaves out has no standard job in the blues. Its notes can still be read against the two pentatonics.

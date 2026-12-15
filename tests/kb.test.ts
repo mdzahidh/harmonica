@@ -309,3 +309,91 @@ describe('KB-low: one count in the articles too (decision 26)', () => {
     for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/̂/);
   });
 });
+
+// RR6.21 (RR2A1–RR2A12, RR2B1–RR2B8, RR2E5, RR2F11): the second fresh read of the articles and tips. Each claim the
+// app can compute is checked against it; each wrong phrase stays gone.
+describe('RR6.21: the articles and tips, second fresh read', () => {
+  const art = (id: string) => ARTICLES.get(id)!;
+  const body = (id: string) => `${art(id).summary}\n${art(id).body}`;
+  it('RR2A3, RR2F11: the fit count is not called the form’s tension and release, and its numbers are the app’s', async () => {
+    expect(body('fit')).not.toMatch(/That count is|smoothest|tension and release/);
+    // A minor pentatonic against harmonics 1 3 5 7 9 of A7, D7, E7 (fret classes): 3, 4 and 2 fit
+    const pent = [9, 0, 2, 4, 7], fits = (r: number) => pent.filter(p => [0, 7, 4, 10, 2].some(h => (r + h) % 12 === p)).length;
+    expect([fits(9), fits(2), fits(4)]).toEqual([3, 4, 2]);
+    expect(body('fit')).toContain('3 of 5 on I, 4 of 5 on IV, 2 of 5 on V');
+    expect(readFileSync('src/view/tips.ts', 'utf8')).not.toMatch(/most relaxed stretch/);
+  });
+  it('RR2A4: a root-position diminished triad is a five-fret stretch on the low sets, which the app does not draw', async () => {
+    const { closeTriads } = await import('../src/view/voicings');
+    const roots = closeTriads([11, 2, 5]).filter(t => t.inv === 0);
+    expect(roots.some(t => t.set < 2)).toBe(false);
+    expect(roots.some(t => t.set === 2) && roots.some(t => t.set === 3)).toBe(true);
+    expect(body('closeTriads')).not.toMatch(/does not fit a hand/);
+    expect(body('closeTriads')).toContain('is a five-fret stretch on the two lowest sets (B–D–F at 7–5–3)');
+  });
+  it('RR2A5: a triad’s half-step moves are the five the app lists, P and L among them', async () => {
+    const { readChord } = await import('../src/view/chordText');
+    const { halfSteps } = await import('../src/view/halfSteps');
+    const r = readChord('C'); if (!r.ok) throw new Error('C');
+    const names = halfSteps(r.chord).map(m => m.chord.name);
+    expect(names.length).toBe(5);
+    expect(body('halfSteps')).toContain('A major or minor triad has five.');
+    expect(names.sort()).toEqual(['C+', 'Cm', 'Csus4', 'C♯°', 'Em']);
+    for (const n of ['C → Cm', 'C → Em', 'Csus4 (E up to F)', 'C+ (G up to G♯)', 'C♯° (C up to C♯)']) expect(body('halfSteps')).toContain(n);
+  });
+  it('RR2A6–RR2A9, RR2A12: examples name their key, the count is said plainly, no repeated clause, letters kept, no unsourced figure', () => {
+    expect(body('bends')).toContain('In A, the staples over the I chord are 4 → 5 (D up to E)');
+    expect(body('bluesScale')).not.toMatch(/count letters from the root/);
+    expect(body('bluesScale')).toContain('counted against the A major scale: its 3 is C♯, so C, a half step lower, is ♭3');
+    expect(body('avoidNote')).not.toMatch(/cancels what the chord is/);
+    expect(art('avoidNote').summary).toMatch(/^An avoid note is, by the usual rule,/);
+    expect(body('avoidNote')).toContain('the 13 over a minor 7th acting as ii (B over Dm7)');
+    // C → A♭m: C's C falls to C♭ (A♭ C♭ E♭), three moves P, L, P: C → Cm → A♭ → A♭m
+    expect(body('chromatic')).toContain('(C → C♭, E → E♭, G → A♭)');
+    expect(body('chromatic')).toContain('three steps away on the map (P, L, P)');
+    expect(body('chromatic')).not.toMatch(/P–L steps/);
+    expect(body('cents')).not.toMatch(/5 to 10¢/);
+  });
+  it('RR2A10, RR2A11: no unhedged rule of shared notes, and voice-leading distance is not called a distance for the hand', () => {
+    expect(body('bluesChords')).not.toMatch(/the more of them it shares/);
+    for (const id of ['color', 'halfSteps', 'moves']) expect(body(id), id).not.toMatch(/under the fingers|hand barely moves|fingers stay/);
+  });
+  it('RR2B2: a minor key’s V is its own dominant, never borrowed; the outline, which leaves it out, says so', () => {
+    for (const id of ['keyRelative', 'scale']) expect(body(id), id).not.toMatch(/borrow (a real )?V\b/);
+    expect(readFileSync('src/view/keyBasics.ts', 'utf8')).not.toMatch(/borrow V/);
+    expect(body('scale')).toContain('A minor key also has its V on the raised 7th (E in A minor): the key’s own dominant, just outside the outline');
+    const m = homeMap(9, 'm'), inKey = new Set(m.keyPlaces.map(p => p.join()));
+    expect(m.triangles.filter(t => !t.faded && t.row.root === 4 && t.row.kind === '').some(t => inKey.has(t.place.join()))).toBe(false);
+  });
+  it('RR2B3: a pure major 3rd is 14¢ narrower than the fretted one; against their frets A and B are 16¢ and 12¢ low', () => {
+    const c = (r: number) => 1200 * Math.log2(r);
+    expect(Math.round(400 - c(5 / 4))).toBe(14);
+    expect([Math.round(c(5 / 3) - 900), Math.round(c(15 / 8) - 1100)]).toEqual([-16, -12]);
+    const src = readFileSync('src/view/keyBasics.ts', 'utf8');
+    expect(src).not.toMatch(/Every major 3rd sits/);
+    expect(src).toContain('Each pure major 3rd is ${Math.round(-c5)}¢ narrower than the fretted one.');
+  });
+  it('RR2B4–RR2B6: octaves set aside, the modes’ colors in full, and the G form’s two grips as they are', () => {
+    expect(body('readingMap')).toContain('Octaves aside, every note on the map is 3ᵃ·5ᵇ times home');
+    expect(body('modes')).toContain('which of the 2nd, 3rd, 4th, 5th, 6th and 7th above home are raised or lowered');
+    // C7 875556: its top, xxx556 (C E B♭), is part of it; 8785xx (C E B♭ C) has B♭ where the full shape has G
+    const STD = [40, 45, 50, 55, 59, 64], at = (fr: (number | null)[]) => fr.map((f, s) => (f === null ? null : (STD[s] + f) % 12));
+    expect(at([8, 7, 5, 5, 5, 6])).toEqual([0, 4, 7, 0, 4, 10]);
+    expect(at([8, 7, 8, 5, null, null])).toEqual([0, 4, 10, 0, null, null]);
+    expect(body('voicings')).not.toMatch(/two halves/);
+    expect(body('voicings')).toContain('two smaller grips (8785xx on the low strings, xxx556 on the top)');
+  });
+  it('RR2B1, RR2E5: every figure on screen is TD₁₂ (decision 17): the tips, the color key and the color popup', async () => {
+    const { MAP_TIPS } = await import('../src/view/tips');
+    for (const t of MAP_TIPS.filter(x => x.kind === 'app')) expect(t.text).not.toMatch(/\bTD\b(?!₁₂)/);
+    const { levelText } = await import('../src/core/colour');
+    expect(levelText({ ...(await import('../src/core/colour')).DEFAULT_ENCODING, colour_by: 'vl' }).join(' ')).not.toMatch(/\bTD\b(?!₁₂)/);
+    expect(art('color').summary).toContain('(TD₁₂ or VL)');
+  });
+  it('RR2B7, RR2B8: the Dorian tip counts one way, and the start page does not overclaim', () => {
+    const tips = readFileSync('src/view/tips.ts', 'utf8');
+    expect(tips).not.toMatch(/raised 6th|sounding sad/);
+    expect(readFileSync('src/view/kb.ts', 'utf8')).not.toMatch(/Every term and idea/);
+    expect(readFileSync('src/view/main.ts', 'utf8')).not.toMatch(/Every term and idea/);
+  });
+});

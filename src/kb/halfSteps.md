@@ -5,9 +5,9 @@ group: Moving between chords
 see: moves, vl, v7, tritone
 ---
 
-Pick a chord and move just one of its notes up or down a half step (one fret). The other notes stay where they are, so the hand barely moves: the voice-leading distance is 1, the smallest there is. Where the new notes make a chord with a name, that is a half-step move.
+Pick a chord and move just one of its notes up or down a half step (one fret). The other notes stay where they are, so the change is as smooth as it can be: the voice-leading distance is 1, the smallest there is. Where the new notes make a chord with a name, that is a half-step move.
 
-For a major or minor triad these are two of the map's one-step moves: P (C → Cm, E moves down to E♭) and L (C → Em, C moves down to B). R moves a note by a whole step, so it is not among them.
+A major or minor triad has five. Two of them are the map's one-step moves: P (C → Cm, E moves down to E♭) and L (C → Em, C moves down to B). R moves a note by a whole step, so it is not among them. The others leave the major and minor triads: Csus4 (E up to F), C+ (G up to G♯) and the rare C♯° (C up to C♯).
 
 Four-note chords have more. G7 (G B D F) has seven:
 

@@ -23,4 +23,4 @@ A key's seven notes can take any of them as home. Each choice is a mode, named b
 
 ## The math
 
-A mode is a rotation of the scale's steps. The major scale's steps are W W H W W W H (W a whole step, H a half step). Dorian starts on the second: W H W W W H W. Rotating moves the two half steps, and where they fall against home decides the mode's color: the 3rd above home major or minor, the 6th and 7th raised or lowered. On the lattice the notes stay put and only the star moves.
+A mode is a rotation of the scale's steps. The major scale's steps are W W H W W W H (W a whole step, H a half step). Dorian starts on the second: W H W W W H W. Rotating moves the two half steps, and where they fall against home decides the mode's color: which of the 2nd, 3rd, 4th, 5th, 6th and 7th above home are raised or lowered against the major scale. On the lattice the notes stay put and only the star moves.

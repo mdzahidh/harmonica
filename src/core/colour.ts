@@ -41,6 +41,6 @@ export const relLum = (h: string) => {
 };
 export const levelText = (enc: Encoding) => enc.colour_by === 'td'
   ? [`0–${PALETTE.smoothMax}`, ...PALETTE.vlDots.slice(PALETTE.smoothMax + 1).map((_, i) => String(PALETTE.smoothMax + 1 + i))]
-  : ['near (TD < 5.5)', 'far (TD 5.5–7.5)', 'remote (TD ≥ 7.5)'];
+  : ['near (TD₁₂ < 5.5)', 'far (TD₁₂ 5.5–7.5)', 'remote (TD₁₂ ≥ 7.5)'];
 export const levelsShown = (enc: Encoding) => enc.colour_by === 'td' ? PALETTE.vlDots.slice(PALETTE.smoothMax) : [0, 3, 6];
 export const ORDER = ['key', '1st order: shares an edge', '2nd order: shares a note', '3rd order: shares no note'];

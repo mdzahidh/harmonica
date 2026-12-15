@@ -4,7 +4,7 @@ summary: In this app a lead note fits a chord when its fret is that of harmonic 
 group: The blues
 ---
 
-The melody stays put while the bass moves, so each chord change re-scores every lead note. Over each chord the lead notes carry one of three marks: a green ✓ fits (at Advanced the badge shows which harmonic of the chord’s root it is: 1, 3, 5, 7 or 9); a blue ~ is the blue note, the chord’s ♭3 against its 3; an orange X rubs. Count the fits: 3 of 5 on I, 4 of 5 on IV (the smoothest), 2 of 5 on V (the most tense), then back. That count is the 12-bar’s tension and release.
+The melody stays put while the bass moves, so each chord change re-scores every lead note. Over each chord the lead notes carry one of three marks: a green ✓ fits (at Advanced the badge shows which harmonic of the chord’s root it is: 1, 3, 5, 7 or 9); a blue ~ is the blue note, the chord’s ♭3 against its 3; an orange X rubs. Count the fits: 3 of 5 on I, 4 of 5 on IV, 2 of 5 on V. The lead has the most notes that fit over IV and the fewest over V, where the harmony is at its most tense too.
 
 ## The math
 

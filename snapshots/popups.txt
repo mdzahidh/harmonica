@@ -35,7 +35,7 @@ majorPentatonic: The major pentatonic is 1 2 3 5 6: the major scale without its 
 chordText: Writing a chord: type a chord symbol or its notes, and the map draws it and the neck shows its shapes in the key.
 bluesMoves: The 12 bars change chord five ways. Each change here says where it happens in the form and what it does.
 chordScale: A chord's scale in the key is its chord tones filled in with the key's other notes; it shows which notes are tensions over the chord and which to avoid.
-avoidNote: An avoid note is a scale note a half step above a chord tone that rubs when held with the chord (on a dominant 7th, only the 11).
+avoidNote: An avoid note is, by the usual rule, a scale note a half step above a chord tone that rubs when held with the chord (on a dominant 7th, only the 11).
 pentatonic: The minor pentatonic is 1 ♭3 4 5 ♭7: five notes of the minor scale.
 ### answers (intermediate)
 intervals: Degrees and intervals are two ways to name a note against home: its place in the scale (3) and its distance above home (M3).
@@ -48,7 +48,7 @@ vl: Voice-leading distance (VL) counts the fewest half steps the notes can move 
 td: Tonal distance is this app's own measure of how far apart two notes or chords are, from the simplicity of the ratios between them; the figure on screen is its version on the frets, TD₁₂.
 scale: The scale boundary outlines the key's chords on the map, all in one place, and marks its one tritone.
 circle: The map rolled into the circle of fifths: the key’s row of chords stays, the rows above and below slide onto its ends, and the one strip of all 24 major and minor chords, with their repeats under it, closes into the rings.
-color: The color code paints each chord by its function, its quality (major or minor), or its distance from home (TD or VL).
+color: The color code paints each chord by its function, its quality (major or minor), or its distance from home (TD₁₂ or VL).
 moves: The P, R and L moves flip a triad's triangle over one of its edges: two notes stay, one moves.
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
@@ -74,7 +74,7 @@ majorPentatonic: The major pentatonic is 1 2 3 5 6: the major scale without its 
 chordText: Writing a chord: type a chord symbol or its notes, and the map draws it and the neck shows its shapes and triads in the key.
 bluesMoves: The moves between the blues' chords: the 12-bar form changes chord five ways, and in each the two guide tones (3 and ♭7) move by half steps, or (V → IV) by whole steps together.
 chordScale: A chord's scale in the key is its chord tones filled in with the key's other notes; it shows which notes are tensions over the chord and which to avoid.
-avoidNote: An avoid note is a scale note a half step above a chord tone that rubs when held with the chord (on a dominant 7th, only the 11).
+avoidNote: An avoid note is, by the usual rule, a scale note a half step above a chord tone that rubs when held with the chord (on a dominant 7th, only the 11).
 pentatonic: The minor pentatonic is 1 ♭3 4 5 ♭7: five notes of the minor scale.
 ### answers (advanced)
 intervals: Degrees and intervals are two ways to name a note against home: its place in the scale (3) and its distance above home (M3).
@@ -87,7 +87,7 @@ vl: Voice-leading distance (VL) counts the fewest half steps the notes can move 
 td: Tonal distance is this app's own measure of how far apart two notes or chords are, from the simplicity of the ratios between them; the figure on screen is its version on the frets, TD₁₂.
 scale: The scale boundary outlines the key's chords on the map, all in one place, and marks its one tritone.
 circle: The map rolled into the circle of fifths: the key’s row of chords stays, the rows above and below slide onto its ends, and the one strip of all 24 major and minor chords, with their repeats under it, closes into the rings.
-color: The color code paints each chord by its function, its quality (major or minor), or its distance from home (TD or VL).
+color: The color code paints each chord by its function, its quality (major or minor), or its distance from home (TD₁₂ or VL).
 moves: The P, R and L moves flip a triad's triangle over one of its edges: two notes stay, one moves.
 v7: A dominant 7th (V7) is a major triad with a minor 7th; built a 5th above a chord, it leads to that chord.
 toAny: The moves that lead to a chord whatever the home key, by what the chords are: its own dominant 7th first.
@@ -113,7 +113,7 @@ majorPentatonic: The major pentatonic is 1 2 3 5 6: the major scale without its 
 chordText: Writing a chord: type a chord symbol or its notes, and the map draws it and the neck shows its shapes and triads in the key.
 bluesMoves: The moves between the blues' chords: the 12-bar form changes chord five ways, and in each the two guide tones (3 and ♭7) move by half steps, or (V → IV) by whole steps together.
 chordScale: A chord's scale in the key is its chord tones filled in with the key's other notes; it shows which notes are tensions over the chord and which to avoid.
-avoidNote: An avoid note is a scale note a half step above a chord tone that rubs when held with the chord (on a dominant 7th, only the 11).
+avoidNote: An avoid note is, by the usual rule, a scale note a half step above a chord tone that rubs when held with the chord (on a dominant 7th, only the 11).
 pentatonic: The minor pentatonic is 1 ♭3 4 5 ♭7: five notes of the minor scale.
 ### C major (beginner)
 vl: From C, 7 chords are within 2 half steps: Em, Cm, Am, E, Fm, A♭ and C♯m. 5 of them are outside the key (Cm, E, Fm, A♭ and C♯m), while Dm (ii), inside it, is 5 half steps away. Close for the hand is not the same as close in the key.

@@ -1220,7 +1220,7 @@ function colorKey() {
 
 /** the knowledge base: every term and idea in full, a drawer over the app */
 function kbButton() {
-  const b = H('button', { type: 'button', class: 'kb-open', title: 'Every term and idea in full (opens over the app)' }, bookIcon(18), 'Knowledge base');
+  const b = H('button', { type: 'button', class: 'kb-open', title: 'The terms and ideas the app uses, in full (opens over the app)' }, bookIcon(18), 'Knowledge base');
   b.addEventListener('click', () => openKB());
   return b;
 }

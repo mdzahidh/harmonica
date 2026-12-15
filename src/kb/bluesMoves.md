@@ -13,7 +13,7 @@ All three blues chords are dominant 7ths, so each holds a [[tritone|tritone]] be
 | D7 → A7 | 6 → 7, 10 → 11 | F♯ → G, C → C♯ | the plagal return |
 | A7 → E7 | 8 → 9, 11 → 12 | G → G♯, C♯ → D | up to V; in bar 11 → 12, the turnaround |
 | E7 → D7 | 9 → 10 | G♯ → F♯, D → C | the blues retrogression |
-| E7 → A7 | 12 → 1 | G♯ → A, D → C♯ | the dominant resolution |
+| E7 → A7 | 12 → 1 | G♯ → G, D → C♯ | the dominant resolution |
 
 ## Why these work
 
@@ -23,6 +23,6 @@ All three blues chords are dominant 7ths, so each holds a [[tritone|tritone]] be
 
 **V7 → IV7.** Classical harmony avoids V going to IV (a retrogression). The blues makes it its own in bar 10: both guide tones fall a whole step together, and the tension of V is let down gently before home.
 
-**V7 → I7.** The textbook resolution: the tritone G♯–D closes in, the leading tone G♯ to A and D to C♯. Blues players just as often let G♯ fall to G, A7's ♭7, keeping the dominant sound going.
+**V7 → I7.** The guide tones each fall a half step, as in I7 → IV7: G♯ to G, A7's ♭7, and D to C♯. In the textbook resolution to a plain triad the leading tone G♯ rises to A instead; blues players do either.
 
 A quick-change blues goes to IV in bar 2 and back in bar 3: the same two moves, earlier.

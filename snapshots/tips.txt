@@ -15,7 +15,7 @@ blues app: Click a bar of the 12-bar blues to see how the lead notes change mean
 blues app: Pick the blues’ root above the map: the whole map moves to that key.
 blues lore: One explanation of why blues singers often place the ♭7 a little low: a low A string also sounds, faintly, a note just under G, its 7th harmonic.
 blues lore: The “quick change”: many blues go to IV in bar 2 and back to I for bars 3 and 4.
-blues lore: Over the IV chord, four of the five pentatonic notes fit: the most relaxed stretch of the twelve bars.
+blues lore: Over the IV chord, four of the five pentatonic notes fit, more than over I or V.
 key app: On the neck a red star marks the key’s home note, wherever it falls.
 key app: Drag the neck’s top edge to make it taller or shorter; double-click it for the height it needs.
 key app: Click a box’s name over the neck to see the key, and the chord, under the hand there.
@@ -36,8 +36,8 @@ key app: Click a chord on the map to see its role in the key: at rest, moving aw
 key app: Click a chord, then a P, R or L badge on one of its edges, to step to the neighbor across that edge.
 key app: Type a chord, like G7 or Fmaj7, into the Chord box: the map marks its notes and its triangle.
 key app: Turn on VL: every chord shows how many half steps its notes move, in all, to reach it from home.
-key app: Turn on TD: every chord shows its tonal distance from home, the app’s own measure of how far it lies.
-key app: Color by TD or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
+key app: Turn on TD₁₂: every chord shows its tonal distance from home on the frets, the app’s own measure.
+key app: Color by TD₁₂ or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
 key app: Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
 key app: A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps around, as the neck repeats every 12 frets.
@@ -57,7 +57,7 @@ blues app: Pick the blues’ root above the map: the whole map moves to that key
 blues lore: The 7th harmonic lies about 31¢ below the ♭7 fret: one explanation of why singers often place the blues ♭7 low.
 blues lore: The “quick change”: many blues go to IV in bar 2 and back to I for bars 3 and 4.
 blues lore: The “Hendrix chord”, E7♯9, holds both G♯ (the 3rd) and the ♯9, the note players call G (F𝄪 by letter): the blue third’s two sides at once.
-blues lore: Over the IV chord, four of the five pentatonic notes fit: the most relaxed stretch of the twelve bars.
+blues lore: Over the IV chord, four of the five pentatonic notes fit, more than over I or V.
 key app: Every number on the neck counts from the 1 of what is shown, filled red; a red star marks the key’s home.
 key app: Drag the neck’s top edge to make it taller or shorter; double-click it for the height it needs.
 key app: Click a box’s name over the neck to see the key, and the chord, under the hand there. All boxes shows the whole neck.
@@ -69,7 +69,7 @@ key app: Pick another mode beside the neck: the same seven notes, counted from a
 key lore: The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.
 key lore: Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.
 key lore: Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.
-key lore: “Scarborough Fair” is a classic Dorian tune: minor, but with a raised 6th that keeps it from sounding sad.
+key lore: “Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.
 key lore: “Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.
 key lore: Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.
 key lore: In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.
@@ -85,8 +85,8 @@ key app: Click a chord on the map to see its role in the key: at rest, moving aw
 key app: Click a chord, then a P, R or L badge on one of its edges, to step to the neighbor across that edge.
 key app: Type a chord, like G7 or Fmaj7, into the Chord box: the map marks its notes and its triangle.
 key app: Turn on VL: every chord shows how many half steps its notes move, in all, to reach it from home.
-key app: Turn on TD: every chord shows its tonal distance from home, the app’s own measure of how far it lies.
-key app: Color by TD or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
+key app: Turn on TD₁₂: every chord shows its tonal distance from home on the frets, the app’s own measure.
+key app: Color by TD₁₂ or VL to paint every chord by its distance from home: dark blue is close, yellow is far.
 key app: Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.
 key app: Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.
 key app: A faded chord or note is a repeat: click it, and an arrow shows the same frets on the map. The map wraps around, as the neck repeats every 12 frets.
@@ -106,7 +106,7 @@ blues app: Pick the blues’ root above the map: the whole map moves to that key
 blues lore: The 7th harmonic lies about 31¢ below the ♭7 fret: one explanation of why singers often place the blues ♭7 low.
 blues lore: The “quick change”: many blues go to IV in bar 2 and back to I for bars 3 and 4.
 blues lore: The “Hendrix chord”, E7♯9, holds both G♯ (the 3rd) and the ♯9, the note players call G (F𝄪 by letter): the blue third’s two sides at once.
-blues lore: Over the IV chord, four of the five pentatonic notes fit: the most relaxed stretch of the twelve bars.
+blues lore: Over the IV chord, four of the five pentatonic notes fit, more than over I or V.
 key app: Every number on the neck counts from the 1 of what is shown, filled red; a red star marks the key’s home.
 key app: Drag the neck’s top edge to make it taller or shorter; double-click it for the height it needs.
 key app: Click a box’s name over the neck to see the key, and the chord, under the hand there. All boxes shows the whole neck.
@@ -118,7 +118,7 @@ key app: Pick another mode beside the neck: the same seven notes, counted from a
 key lore: The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.
 key lore: Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.
 key lore: Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.
-key lore: “Scarborough Fair” is a classic Dorian tune: minor, but with a raised 6th that keeps it from sounding sad.
+key lore: “Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.
 key lore: “Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.
 key lore: Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.
 key lore: In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.

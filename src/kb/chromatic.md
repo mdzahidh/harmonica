@@ -17,7 +17,7 @@ The 3rd is kept and the root and 5th both slide a half step: C → C♯m, or Am 
 
 ## The hexatonic pole
 
-C → A♭m: no note kept, yet every voice moves only a half step (C → B, E → E♭, G → A♭). It lies three P–L steps away on the map, far for so small a move, and film composers use it for the uncanny.
+C → A♭m: no note kept, yet every voice moves only a half step (C → C♭, E → E♭, G → A♭). It lies three steps away on the map (P, L, P), far for so small a move, and film composers use it for the uncanny.
 
 ## Two classical predominants
 

@@ -21,8 +21,8 @@ export const MAP_TIPS: Tip[] = [
     { text: 'Click a chord, then a P, R or L badge on one of its edges, to step to the neighbor across that edge.', kb: 'moves' },
     { text: 'Type a chord, like G7 or Fmaj7, into the Chord box: the map marks its notes and its triangle.', kb: 'chordText' },
     { text: 'Turn on VL: every chord shows how many half steps its notes move, in all, to reach it from home.', kb: 'vl' },
-    { text: 'Turn on TD: every chord shows its tonal distance from home, the app’s own measure of how far it lies.', kb: 'td' },
-    { text: 'Color by TD or VL to paint every chord by its distance from home: dark blue is close, yellow is far.', kb: 'color' },
+    { text: 'Turn on TD₁₂: every chord shows its tonal distance from home on the frets, the app’s own measure.', kb: 'td' },
+    { text: 'Color by TD₁₂ or VL to paint every chord by its distance from home: dark blue is close, yellow is far.', kb: 'color' },
     { text: 'Scale boundary rings the key’s six chords; the red band inside is the key’s tritone.', kb: 'scale',
       plain: 'Scale boundary rings the key’s six chords; the red band marks the one left over, its diminished chord: click its name.' },
     { text: 'Circle of 5ths folds the map into the familiar circle: the key’s chords gather together at the top.', kb: 'circle' },
@@ -52,7 +52,7 @@ export const MAP_TIPS: Tip[] = [
       plain: 'One explanation of why blues singers often place the ♭7 a little low: a low A string also sounds, faintly, a note just under G, its 7th harmonic.' },
     { text: 'The “quick change”: many blues go to IV in bar 2 and back to I for bars 3 and 4.', kb: 'twelveBar' },
     { text: 'The “Hendrix chord”, E7♯9, holds both G♯ (the 3rd) and the ♯9, the note players call G (F𝄪 by letter): the blue third’s two sides at once.', kb: 'blue3', min: 'intermediate' },
-    { text: 'Over the IV chord, four of the five pentatonic notes fit: the most relaxed stretch of the twelve bars.', kb: 'fit' },
+    { text: 'Over the IV chord, four of the five pentatonic notes fit, more than over I or V.', kb: 'fit' },
   ]),
 ];
 export const NECK_TIPS: Tip[] = [
@@ -72,7 +72,7 @@ export const NECK_TIPS: Tip[] = [
     { text: 'The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.', kb: 'boxes' },
     { text: 'Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.', kb: 'boxes' },
     { text: 'Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.', kb: 'modes', min: 'intermediate' },
-    { text: '“Scarborough Fair” is a classic Dorian tune: minor, but with a raised 6th that keeps it from sounding sad.', kb: 'modes', min: 'intermediate' },
+    { text: '“Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.', kb: 'modes', min: 'intermediate' },
     { text: '“Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.', kb: 'modes', min: 'intermediate' },
     { text: 'Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.', kb: 'closeTriads' },
     { text: 'In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.', kb: 'inversion' },

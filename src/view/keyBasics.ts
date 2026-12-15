@@ -132,7 +132,7 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
       H('tbody', {},
         ...rows.map(([num, root, r]) => H('tr', {}, H('td', {}, H('b', {}, root), ' ', H('small', {}, num)), ...tri(r).map(t => H('td', {}, t)))),
         H('tr', { class: 'cents' }, H('td', {}, 'vs the fret'), ...[0, c5, c3].map(c => H('td', {}, signed(c)))))),
-    H('p', { class: 'psub ex' }, `The new notes: ${nm([2, 0])}, ${G}’s 5th, and the three major 3rds ${[[-1, 1], [0, 1], [1, 1]].map(p => nm(p as Pt)).join(' ')}, a row above. Every major 3rd sits 14¢ under its fret.`),
+    H('p', { class: 'psub ex' }, `The new notes: ${nm([2, 0])}, ${G}’s 5th, and the three major 3rds ${[[-1, 1], [0, 1], [1, 1]].map(p => nm(p as Pt)).join(' ')}, a row above. Each pure major 3rd is ${Math.round(-c5)}¢ narrower than the fretted one.`),
     H('p', {}, H('b', {}, 'These 7 notes form the scale.'))));
 
   // 3. the seven notes, in just intonation, against the frets
@@ -157,7 +157,7 @@ export function renderKeyBasics(side: HTMLElement, T: string, home: { name: stri
   const A = nm([-1, 1]);
   side.append(sec(`5 · ${home.minor ? `Home on ${A}` : `The relative minor, ${A}m`}`, 'keyRelative',
     H('p', { class: 'ex' }, `The same seven notes with home on ${A}, the root of vi, make ${A} minor (natural minor): ${[A, ...['7', '1', '2', '3', '4', '5'].map(d => nm(NOTES.find(n => n.deg === d)!.at))].join(' ')}. Its i, iv and v are the three minor triads ${A}m, ${Dlow}m and ${nm([0, 1])}m; its ♭III, ♭VI and ♭VII the three major ones.`),
-    H('p', { class: 'psub ex' }, `Its 7th, ${G}, is a whole step under home and does not pull there; raised to ${spellUp(A, 6, 11)} it becomes a leading tone, which is why minor keys borrow V (${nm([0, 1])}) and V7.`)));
+    H('p', { class: 'psub ex' }, `Its 7th, ${G}, is a whole step under home and does not pull there; raised to ${spellUp(A, 6, 11)} it becomes a leading tone, the 3rd of the key’s V (${nm([0, 1])}) and V7.`)));
 }
 /** ii's root: a 5th under vi's root (10/9 = 5/3 ÷ 3/2), a comma (81/80) under the 9/8 that V needs (its 5th). Every
  *  interval named and every number is computed from the lattice points, never typed */

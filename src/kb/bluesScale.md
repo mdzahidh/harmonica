@@ -16,4 +16,4 @@ Each chord is a dominant 7th: A C♯ E G, D F♯ A C, E G♯ B D. One explanatio
 - D (IV) → C
 - E (V) → D, already a root
 
-A, D, E with G, C, D gives A C D E G: nothing missing, nothing extra. One explanation ties this to the harmonic series: each ♭7 is the fret nearest its root’s 7th harmonic. E’s 7th harmonic and the root D share a fret, not a pitch: measured from A, the 7th harmonic of E is 21/16 (471¢) and the root D is 4/3 (498¢). The numbers count letters from the root on A major, so C is ♭3 (a minor 3rd above A), not "3".
+A, D, E with G, C, D gives A C D E G: nothing missing, nothing extra. One explanation ties this to the harmonic series: each ♭7 is the fret nearest its root’s 7th harmonic. E’s 7th harmonic and the root D share a fret, not a pitch: measured from A, the 7th harmonic of E is 21/16 (471¢) and the root D is 4/3 (498¢). The numbers are counted against the A major scale: its 3 is C♯, so C, a half step lower, is ♭3 (a minor 3rd above A).

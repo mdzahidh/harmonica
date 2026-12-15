@@ -16,4 +16,4 @@ An interval between frequencies f₁ and f₂ is **1200 · log₂(f₂/f₁) cen
 | harmonic 7th | 7/4 | 968.8 | 1000 |
 | syntonic comma | 81/80 | 21.5 | none |
 
-In a held chord, most listeners hear a difference of about 5 to 10¢; in a melody, rather more. The 14¢ of a major 3rd is audible as beating in a sustained chord, and the 31¢ of the harmonic 7th is plain.
+In a held chord even a few cents can be heard, as slow beating; in a melody, listeners forgive more. The 14¢ of a major 3rd is audible as beating in a sustained chord, and the 31¢ of the harmonic 7th is plain.

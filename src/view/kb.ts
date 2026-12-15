@@ -162,7 +162,7 @@ function drawStart() {
     b.addEventListener('click', () => open(a.id)); return b; };
   page.replaceChildren(
     H('h2', { tabindex: '-1' }, 'Start here'),
-    H('p', { class: 'kb-summary' }, 'Every term and idea the app uses, one page each. Pick one from the list or search for it, or begin here:'),
+    H('p', { class: 'kb-summary' }, 'The terms and ideas the app uses, a page each. Pick one from the list or search for it, or begin here:'),
     H('div', { class: 'kb-start' }, ...first.map(row)));
 }
 function drawPage(a: Article) {

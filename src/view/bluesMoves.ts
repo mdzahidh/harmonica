@@ -35,8 +35,8 @@ export function bluesMoves(root: string) {
   const at = (c: BluesChord) => b.chords.indexOf(c);
   const barsOf = (f: BluesChord, t: BluesChord) => b.form.flatMap((c, i) => (c === f && b.form[(i + 1) % 12] === t ? [[i + 1, (i + 1) % 12 + 1] as [number, number]] : []));
   const shared = (f: BluesChord, t: BluesChord) => f.tones.filter(n => t.tones.some(m => pcOf(m) === pcOf(n))).map(P);
-  const mk = (f: BluesChord, t: BluesChord, term: string, why: string, plain: [string, string], targets?: [string, string]): BluesMove =>
-    ({ from: f, to: t, bars: barsOf(f, t), term, why, plain: { term: plain[0], why: plain[1] }, voices: guide(f, targets ?? [t.tones[1], t.tones[3]]), held: shared(f, t) });
+  const mk = (f: BluesChord, t: BluesChord, term: string, why: string, plain: [string, string]): BluesMove =>
+    ({ from: f, to: t, bars: barsOf(f, t), term, why, plain: { term: plain[0], why: plain[1] }, voices: guide(f, [t.tones[1], t.tones[3]]), held: shared(f, t) });
   const moves: BluesMove[] = [
     mk(I, IV, `${I.name} as the V7 of ${P(IV.root)}`,
       `${I.name} is the dominant 7th of ${P(IV.root)}: its guide tones each fall a half step onto ${IV.name}’s. A quick-change blues makes this move in bar 1 → 2 too.`,
@@ -51,9 +51,8 @@ export function bluesMoves(root: string) {
       `V steps back to IV instead of resolving, a move classical harmony avoids and the blues makes its own: the guide tones fall a whole step together.`,
       ['down to the IV', `${V.name} steps down to ${IV.name} instead of going straight home: a move the blues made its own.`]),
     mk(V, I, 'the dominant resolution (V → I)',
-      `The tritone closes in: ${P(V.tones[1])}, the leading tone, rises to ${P(I.root)}, and ${P(V.tones[3])} falls to ${P(I.tones[1])}. Players also let ${P(V.tones[1])} fall to ${P(I.tones[3])}, the blues’ ♭7.`,
-      ['home from the V', `The strongest pull in the blues: ${V.name}, the tension chord, goes home to ${I.name}.`],
-      [I.root, I.tones[1]]),
+      `The guide tones each fall a half step, as in I → IV: ${P(V.tones[1])} to ${P(I.tones[3])}, ${I.name}’s ♭7, and ${P(V.tones[3])} to ${P(I.tones[1])}. In the textbook resolution to a plain triad the leading tone ${P(V.tones[1])} rises to ${P(I.root)} instead; blues players do either.`,
+      ['home from the V', `The strongest pull in the blues: ${V.name}, the tension chord, goes home to ${I.name}.`]),
   ];
   const n = (s: number, f: number, q: string) => plainName(spellUp(root, s, f)) + q;
   const src = (s: number, f: number, q: Quality) => ({ name: n(s, f, q), root: plainName(spellUp(root, s, f)), quality: q });
