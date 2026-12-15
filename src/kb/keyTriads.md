@@ -4,7 +4,7 @@ summary: Harmonics 4, 5 and 6 of a low note are a major triad, so each of a key'
 group: How a key is built
 ---
 
-Pluck a low C and the string also sounds C, G, C, E, G… (harmonics 2 to 6). Harmonics 4, 5 and 6 are C E G, the C major chord, which is why a major chord sounds like one rich note. Do it for F, C and G and you have IV, I and V, and between them all seven notes of the scale.
+Pluck a low C and the string also sounds C, G, C, E, G… (harmonics 2 to 6). Harmonics 4, 5 and 6 are C E G, the C major chord, one reason a major chord can sound like one rich note. Do it for F, C and G and you have IV, I and V, and between them all seven notes of the scale.
 
 ## The math
 

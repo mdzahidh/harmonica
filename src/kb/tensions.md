@@ -9,7 +9,7 @@ Stack 3rds past the 7th and you reach the **tensions**: the 9, 11 and 13. They a
 
 **Altered tensions:** ♭9, ♯9, ♯11, ♭13. They are standard on dominant 7ths, which are tense already (G7♭9, G7♯11).
 
-**Avoid notes.** A tension a half step above a chord tone makes a minor 9th against it and pulls the chord somewhere else: the 11 over a major chord (C over G), the ♭13 over a minor 7th. These are [[avoidNote|avoid notes]]. On a dominant 7th only the 11 is avoided.
+**Avoid notes.** A tension a half step above a chord tone makes a minor 9th against it and pulls the chord somewhere else: the 11 over a major chord (C over G), the ♭13 over a minor 7th. These are [[avoidNote|avoid notes]]. On a dominant 7th only the 11 is avoided. One more is a matter of school: over a minor 7th that is the key’s ii (Dorian), the 13 is a half step above no chord tone, yet it makes a tritone with the 3rd (B against F over Dm7) and so hints at the dominant; Berklee’s texts list it as an avoid note, others use it freely.
 
 **Which ones a chord takes** comes from its [[chordScale|chord scale]] in the key. Playing a triad of the scale over the root voices several tensions at once ([[upperTriads]]).
 

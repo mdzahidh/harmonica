@@ -5,14 +5,14 @@ group: On the guitar
 see: boxes, closeTriads
 ---
 
-For a chord in the box picked, the app lists the shapes you can actually play there: well voiced first (an added note such as a sus 4, a 6 or a 9 sits higher up, not right above the bass: Esus4 is 022200, not 002200; a 9th, 11th or 13th sits above the 3rd and the 7th: C9 is x3233x), then a grip guitarists are taught (an open chord such as B7 x21202, then the movable E, A and D forms, and the half-diminished x2323x), then fullest (most strings), then fewest fingers. A badly voiced shape that is not a taught grip is not offered at all: where it is all the box holds, the box says no shape fits. The whole G-form barre (C7 875556) plays but comes after its parts. A shape off that list still plays; it is offered as a shape that fits, not as the one players use.
+For a chord in the box picked, the app lists the shapes you can actually play there: well voiced first (an added note such as a sus 4, a 6 or a 9 sits higher up, not right above the bass: Esus4 is 022200, not 002200; a 9th, 11th or 13th sits above the 3rd and the 7th: C9 is x3233x), then a grip guitarists are taught (an open chord such as B7 x21202, then the movable E, A and D forms, and the half-diminished x2323x), then fullest (most strings), then fewest fingers. A badly voiced shape that is not a taught grip is not offered at all: where it is all the box holds, the box says no shape fits. The whole G-form shape (C7 875556) is a stretch few hands make, so the box offers its two halves (8785xx, xxx556). A shape off that list still plays; it is offered as a shape that fits, not as the one players use.
 
 **A playable shape:**
 
 - one note per string; strings not played are marked x
 - the bass (lowest note) is the chord's root, or the bass a slash chord names (C/G)
 - the strings played are adjacent; from Intermediate also the drop-3 voicings (root, 7th, 3rd, 5th), the 5th string muted by the finger on the root: 3x343x (G7), 3x443x (Gmaj7), 3x333x (Gm7, a ring-finger barre: 2 x 3 3 3), 7x776x (Bø7)
-- the fretted notes span at most 3 frets, for at most 4 fingers; one finger can bar several strings at the same fret
+- the fretted notes lie within four frets (at most 3 frets from the lowest to the highest), for at most 4 fingers; one finger can bar several strings at the same fret
 - open strings may ring between fretted notes (A7 x02020), but never under a barre
 - a chord with many notes may leave out its 5th (or the 9 of a 13th), as guitarists do
 

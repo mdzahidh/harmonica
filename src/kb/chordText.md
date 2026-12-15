@@ -10,7 +10,7 @@ The root first: a letter A–G, then # for sharp or b for flat (F#, Bb; ## and b
 - C7 · Cmaj7 (CM7, CΔ) · Cm7 · CmM7 (Cm(maj7)) · C6 · Cm6 · C6/9
 - Cdim (C°, Co) · Cdim7 (C°7) · Cm7b5 (Cø) · Caug (C+) · C+7
 - Csus4 (Csus) · Csus2 · C7sus4
-- C9 · Cmaj9 · Cm9 · C11 · C13: the 7th and the lower extensions come with them (C13 leaves out the 11, Cm13 keeps it)
+- C9 · Cmaj9 · Cm9 · C11 · C13: the 7th and the lower extensions come with them (C13 leaves out the 11, Cm13 keeps it; over C11 players usually leave out the 3rd, which the 11 rubs against)
 - After it, in any order: b5 #5 b9 #9 #11 b13 to alter, add9 add11 add13 to add, no3 no5 to leave out. Brackets and commas are optional: C7(b9, #11) is C7b9#11.
 - A bass note after a slash: C/E, Am7/G. One that is not in the chord is added to it.
 

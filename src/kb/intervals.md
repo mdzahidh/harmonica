@@ -9,7 +9,7 @@ see: modes, keyScale
 
 **Interval:** its distance above home, in two notations.
 
-- **The classical name:** a quality and a number. R is the root; P perfect, M major, m minor, A augmented, d diminished. M3 is a major 3rd, 4 half steps.
+- **The classical name:** a quality and a number. P1 (the perfect unison) is the root itself, often written R; P perfect, M major, m minor, A augmented, d diminished. M3 is a major 3rd, 4 half steps.
 - **The formula:** the degree against the major scale on home, with ♭ or ♯ where it differs. ♭3 is the major scale's 3rd lowered a half step.
 
 The app writes both: M3 (3), m3 (♭3), A4 (♯4), d5 (♭5).

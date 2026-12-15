@@ -12,4 +12,4 @@ The rule the app applies: a note fits when its fret is that of harmonic 1, 3, 5,
 
 **Watch the numbers:** badge 3 is the chord’s 5th, and badge 5 its 3rd. A harmonic counts multiples of the root’s frequency; a chord member counts steps up the scale.
 
-Fit is judged by the fret (12-TET pitch class): the ♭7 fret is 31¢ above 7/4, and still counts as harmonic 7. The rule stops at 9 on purpose: every fret lies near some higher harmonic (19/16 is 2.5¢ from the ♭3 fret), so a rule with no limit would let every note fit.
+Fit is judged by the fret (12-TET pitch class): the ♭7 fret is 31¢ above 7/4, and still counts as harmonic 7. The rule stops at 9 on purpose: every fret lies near some higher harmonic (19/16 is 2.5¢ from the ♭3 fret), so a rule with no limit would let every note fit. One note outside it is still welcome: the chord’s 6, its 13th (F♯ over A7), is a color tone, as in A13 and B.B. King’s sixths. It never comes up among the minor pentatonic’s notes over I, IV and V, so the marks there stay three; a note’s own panel says so when it does.

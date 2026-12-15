@@ -8,4 +8,4 @@ These are the smoothest changes between major and minor chords: two fingers stay
 
 ## The math
 
-These are the neo-Riemannian transformations (after Hugo Riemann; developed by Richard Cohn). Each reflects the triangle across one edge, so each is its own inverse. P keeps the perfect fifth; R keeps the major third the two chords share (C–E in C and Am); L keeps the minor third they share (E–G in C and Em).
+These are the neo-Riemannian transformations (after Hugo Riemann; developed by David Lewin, Brian Hyer and Richard Cohn). Each reflects the triangle across one edge, so each is its own inverse. P keeps the perfect fifth; R keeps the major third the two chords share (C–E in C and Am); L keeps the minor third they share (E–G in C and Em).

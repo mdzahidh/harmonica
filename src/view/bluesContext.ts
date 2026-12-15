@@ -61,7 +61,7 @@ const CHORD_ROLE: Record<string, string> = {
   '♭III': 'The ♭III of blues rock: its notes are the minor pentatonic’s ♭3, 5 and ♭7, the lead’s own notes as a chord (riffs like I → ♭III → IV).',
   '♭VI': 'As ♭VI7: bar 9 of a minor blues (♭VI7 → V7), and in a turnaround it slides a half step down onto V7.',
   VI: 'As VI7, the V of ii: bar 8 of a jazz blues, I7 → VI7 → ii7 → V7.',
-  '♭VII': 'The ♭VII of blues rock: the ♭7, 2 and 4 from the root; ♭VII → IV → I is the rock ending.',
+  '♭VII': 'The ♭VII of blues rock: the ♭7, 2 and 4 from the root; ♭VII → IV → I, the double plagal cadence, is a classic rock ending.',
 };
 export interface ChordInBlues { numeral: string; role: string; tones: { name: string; interval: Interval; minor: boolean; major: boolean }[] }
 /** a triad (root, kind, its three notes) in the blues on `root` */

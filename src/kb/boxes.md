@@ -23,4 +23,4 @@ This is one common numbering, and the usual one for the minor pentatonic's five 
 
 **Written with the word:** "the E shape" is a chord's form and "the E box" a place on the neck, never a bare E, so neither is read as the note E or the E chord.
 
-**Details:** each box holds an unbroken run of the scale from the low string to the high one. The A, G and D boxes need a one-fret stretch for that: each spans five frets. A box that would start behind the nut becomes the open position, frets 0–4.
+**Details:** each box holds an unbroken run of the scale from the low string to the high one. Three of the five boxes need a one-fret stretch for that and span five frets (in a major key, the A, G and D boxes). A box that would start behind the nut becomes the open position, frets 0–4.

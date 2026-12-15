@@ -20,4 +20,4 @@ It is the same chord, with the same name and function, but a different sound: ro
 
 ## An interval's inversion
 
-Move the lower note up an octave (or the upper one down). The numbers add to 9 and the quality flips: a major 3rd becomes a minor 6th, a perfect 4th a perfect 5th, and a tritone stays a tritone. In ratios, the inversion of r is 2/r: 3/2 ↔ 4/3, 5/4 ↔ 8/5. On the map, reading an edge right to left gives its inversion.
+Move the lower note up an octave (or the upper one down). The numbers add to 9; major and minor swap, augmented and diminished swap, and perfect stays perfect: a major 3rd becomes a minor 6th, a perfect 4th a perfect 5th, and a tritone stays a tritone. In ratios, the inversion of r is 2/r: 3/2 ↔ 4/3, 5/4 ↔ 8/5. On the map, reading an edge right to left gives its inversion.

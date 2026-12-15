@@ -11,7 +11,7 @@ see: modes, avoidNote, closeTriads, upperTriads, voicings
 - A chord from outside the key brings its own notes in. In A minor, E7's G♯ makes E Phrygian dominant. In C, A7's C♯ makes A Mixolydian ♭13, and the borrowed B♭ makes B♭ Lydian (B♭7: B♭ Lydian dominant).
 - A chord borrowed from the parallel minor keeps the key's own notes wherever they make a scale players use, as the ♭VII above does: E♭ in C is E♭ F G A B♭ C D, **E♭ Lydian** (the key's A; C minor's A♭ is in neither the chord nor the key), and Gm is **G Dorian** (the key's E). Only where the key's notes make no such scale does the chord take the minor key's: A♭ in C is A♭ Lydian, Fm is C minor from F. Cm, the minor key's own home chord, takes C minor's scale.
 - **This is a convention, and there is another.** The one above, the chord's notes plus the home key's, is common in jazz chord-scale teaching: you keep soloing in the key and change only the notes the chord itself brings. The other takes every borrowed chord's whole scale from the key it was borrowed from: E♭ Ionian and G Phrygian in C, with C minor's A♭ and E♭, the sound of the minor key carried over. Both are sound; the app uses the first throughout, so one rule holds for every borrowed chord.
-- A dominant 7th off the key a half step above one of its roots takes Lydian dominant, the scale players use over a tritone substitute (D♭7 in C: as one, it stands for G7 and resolves a half step down to C).
+- A dominant 7th off the key a half step above the root of the chord it resolves to takes Lydian dominant, the scale players use over a tritone substitute (D♭7 in C: as one, it stands for G7 and resolves a half step down to C).
 
 The chips show it: chord tones outlined, tensions plain, [[avoidNote|avoid notes]] dashed.
 

@@ -5,7 +5,7 @@ group: On the guitar
 see: chordScale, upperTriads
 ---
 
-Held over the chord it rubs against that tone (a minor 9th) and cancels what the chord is: C over G (G B D) sits on B, the 3rd, and turns G into Gsus4. In a melody it is fine as a passing note; the rule is for notes held or voiced with the chord.
+Held over the chord it rubs against that tone (a minor 9th) and cancels what the chord is: C over G (G B D) sits a half step above B, the 3rd, and blurs what the chord is. In a melody it is fine as a passing note; the rule is for notes held or voiced with the chord.
 
 **On a dominant 7th** the ♭9 and ♭13 are tensions in common use, not avoid notes (G7♭9, G7♭13): the chord is tense already. Its avoid note is the 11, a half step above the 3rd (C over G7).
 

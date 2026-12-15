@@ -27,7 +27,7 @@ Read right to left, each edge gives its [[inversion|inversion]]: a perfect 4th, 
 
 ## The key
 
-With **Scale boundary** on, the six triangles inside it are the key's chords (I ii iii IV V vi). The red band is the scale's [[tritone|tritone]], the two ends of its diminished chord vii°. A note can appear twice, a [[comma|comma]] apart: on a guitar they are the same fret.
+With **Scale boundary** on, the six triangles inside it are the key's chords (I ii iii IV V vi in a major key; i III iv v VI VII in its relative minor). The red band is the scale's [[tritone|tritone]], the two ends of its diminished chord (vii° in major, ii° in minor). A note can appear twice, a [[comma|comma]] apart: on a guitar they are the same fret.
 
 ## The map wraps around
 
@@ -40,7 +40,7 @@ Glue the grid along those two steps and it closes into a ring with a hole: a tor
 
 ## Two distances
 
-- **[[vl|Voice-leading distance]] (VL)** counts the half steps the notes move in all, each to its nearest note in the next chord.
+- **[[vl|Voice-leading distance]] (VL)** counts the fewest half steps the notes can move in all, each to a different note of the next chord.
 - **[[td|Tonal distance]] (TD₁₂ on screen)** is this app's own measure of how simple the ratios between the notes are: a model, not a standard unit.
 
 A move can be near for the hand and far in the model, or the reverse: C → Fm is VL 2 but TD₁₂ 8.07, while C → G is VL 3 and TD₁₂ 4.77.

@@ -1,6 +1,6 @@
 ---
 title: Voice-leading distance (VL)
-summary: Voice-leading distance (VL) counts the half steps the notes move in all, each to its nearest note in the next chord.
+summary: Voice-leading distance (VL) counts the fewest half steps the notes can move in all, each to a different note of the next chord.
 group: The map
 ---
 

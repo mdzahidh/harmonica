@@ -6,7 +6,7 @@ group: The map
 
 TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, a notion from Harry Partch; for two chords it adds that up over the voices. It is a model, not a standard unit.
 
-**The figure on screen is TD₁₂**, the same measure on the frets. A fret cannot tell G♯ from A♭, so each move is priced by its fret step, not by one pure ratio. Mostly the two agree closely (C → G: 4.75 pure, 4.77 on the frets). Where a fret step can stand for a simpler ratio than the spelling says, they part: C → E is TD 6.97 but TD₁₂ 4.74, because G → G♯ is 25/16 as spelled (log₂25 = 4.64) while its fret step, 8 frets, is priced with the simpler 8/5 in view (2.37). In this article plain TD is the pure measure.
+**The figure on screen is TD₁₂**, the same measure on the frets. A fret cannot tell G♯ from A♭, so each move is priced by its fret step, not by one pure ratio. Mostly the two agree closely (C → G: 4.75 pure, 4.77 on the frets). Where a fret step can stand for a simpler ratio than the spelling says, they part: C → E is TD 6.97 but TD₁₂ 4.74, because C → G♯ is 25/16 as spelled (log₂25 = 4.64) while its fret step, 8 frets, is priced with the simpler 8/5 in view (2.37). In this article plain TD is the pure measure.
 
 **Between two notes:** how simple the ratio between them is. Notes that sit low in one harmonic series have a small TD: C and G (a 5th), C and E (a major 3rd). A half step or a tritone has a large TD, even though it is a short reach on the neck.
 

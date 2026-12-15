@@ -76,7 +76,13 @@ describe('the guitar facts in the articles agree with the voicing code', () => {
     expect(body).toContain(`box 1 is the E box, where Am takes its E shape, at frets ${am1.lo}–${am1.hi}`);
     const wide = C.filter(b => b.hi - b.lo === 4).map(b => b.shape).sort().join('');
     expect(wide).toBe('ADG');
-    expect(body).toContain('The A, G and D boxes need a one-fret stretch');
+    expect(body).toContain('Three of the five boxes need a one-fret stretch for that and span five frets (in a major key, the A, G and D boxes)');
+    // in every key, major or minor (a minor key names the same places by its own shapes: R7A1), three boxes stretch,
+    // or two do and the third has become the open position, frets 0–4, where the open strings take the stretch
+    for (let r = 0; r < 12; r++) for (const m of [false, true]) {
+      const bs = boxes(r, m), stretch = bs.filter(b => b.lo > 0 && b.hi - b.lo === 4).length, open = bs.some(b => b.lo === 0 && b.hi === 4);
+      expect(stretch === 3 || (stretch === 2 && open), `${r} ${m}`).toBe(true);
+    }
   });
   it('the wrong phrases are gone', () => {
     const gone: [string, RegExp][] = [
