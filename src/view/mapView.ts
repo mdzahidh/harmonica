@@ -28,7 +28,9 @@ export interface Layers {
   pickDim?: () => void;
 }
 /** function in the key, Riemann's three: home (and its stand-ins) at rest, away, the tension that pulls home */
-export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4' };
+export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4', softer: '#fdeaea' };
+/** a minor key's v and VII: dominants with no leading tone, a softer tint of the dominant's (decision 22) */
+export const fnFill = (numeral: string, minor: boolean) => minor && (numeral === 'v' || numeral === 'VII') ? FN_FILL.softer : FN_FILL[functionOf(numeral)];
 export const FN_WORD: Record<string, string> = { tonic: 'home: at rest', subdominant: 'away from home', dominant: 'tension: pulls home' };
 export const BARE_FILL = '#f1f3f6';
 /** major / minor: a light red ▲, a light blue ▼ */
@@ -176,7 +178,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     });
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl';
     const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL)
-      : L.color === 'fn' ? FN_FILL[t.numeral ? functionOf(t.numeral) : ''] ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
+      : L.color === 'fn' ? (t.numeral ? fnFill(t.numeral, L.home?.[1] === 'm') : undefined) ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
     g.append(S('polygon', { points: pts(q), fill, class: 'fill' }));
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box

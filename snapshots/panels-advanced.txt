@@ -3331,7 +3331,7 @@ Outside C major
 Parallel minor
 : i, borrowed from the parallel minor: home turns dark without the root moving.
 Close by
-: TD₁₂ 4.04 from C, as low as some of the key’s own chords.
+: On the app’s own measure of tonal distance, TD₁₂ 4.04 from C, as low as some of the key’s own chords.
 From C:
 VL 1
 ·
@@ -3849,7 +3849,7 @@ Outside C major
 Borrowed ♭VI
 : From the parallel minor: ♭VI–♭VII–I is the Aeolian cadence of film and rock.
 Close by
-: TD₁₂ 4.74 from C, as low as some of the key’s own chords.
+: On the app’s own measure of tonal distance, TD₁₂ 4.74 from C, as low as some of the key’s own chords.
 From C:
 VL 2
 ·
@@ -5177,7 +5177,7 @@ Outside C major
 V of vi
 : A secondary dominant: its 3rd, G♯, is a leading tone to A, so for a moment Am sounds like home (E → Am, V/vi → vi).
 Close by
-: TD₁₂ 4.74 from C, as low as some of the key’s own chords.
+: On the app’s own measure of tonal distance, TD₁₂ 4.74 from C, as low as some of the key’s own chords.
 From C:
 VL 2
 ·
@@ -11998,7 +11998,7 @@ Outside E♭ major
 Parallel minor
 : i, borrowed from the parallel minor: home turns dark without the root moving.
 Close by
-: TD₁₂ 4.04 from E♭, as low as some of the key’s own chords.
+: On the app’s own measure of tonal distance, TD₁₂ 4.04 from E♭, as low as some of the key’s own chords.
 From E♭:
 VL 1
 ·
@@ -13770,7 +13770,7 @@ Outside E♭ major
 V of vi
 : A secondary dominant: its 3rd, B, is a leading tone to C, so for a moment Cm sounds like home (G → Cm, V/vi → vi).
 Close by
-: TD₁₂ 4.74 from E♭, as low as some of the key’s own chords.
+: On the app’s own measure of tonal distance, TD₁₂ 4.74 from E♭, as low as some of the key’s own chords.
 From E♭:
 VL 2
 ·
@@ -21079,7 +21079,7 @@ Picardy third
 V of iv
 : A secondary dominant: its 3rd, A♯, is a leading tone to B, so for a moment Bm sounds like home (F♯ → Bm, V/iv → iv).
 Close by
-: TD₁₂ 4.04 from F♯m, as low as some of the key’s own chords.
+: On the app’s own measure of tonal distance, TD₁₂ 4.04 from F♯m, as low as some of the key’s own chords.
 From F♯m:
 VL 1
 ·
@@ -27149,7 +27149,7 @@ Picardy third
 V of iv
 : A secondary dominant: its 3rd, C♯, is a leading tone to D, so for a moment Dm sounds like home (A → Dm, V/iv → iv).
 Close by
-: TD₁₂ 4.04 from Am, as low as some of the key’s own chords.
+: On the app’s own measure of tonal distance, TD₁₂ 4.04 from Am, as low as some of the key’s own chords.
 From Am:
 VL 1
 ·

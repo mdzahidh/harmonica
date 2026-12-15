@@ -1076,9 +1076,17 @@ function showLegend(ends: [string, string]) {
   if (L.scale && L.level !== 'beginner') items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#e53e3e', 'stroke-opacity': 0.32, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: '#fff', stroke: '#e53e3e', 'stroke-width': 1.6 })),
     `the scale’s tritone ${ends[0]}–${ends[1]} and its diminished chord`));
+  // (a minor key: V full dominant, v and ♭VII a softer tint, worded per level: decision 22)
+  const minorKey = home[1] === 'm', lvl = L.level ?? 'intermediate';
+  const DOM: Record<string, [string, string]> = {
+    beginner: ['tension: pulls home', 'a gentler pull home'],
+    intermediate: ['dominant (V): tension, pulls home', 'v, ♭VII: a softer pull, no leading tone'],
+    advanced: ['dominant (V): leading tone 7 → 1', 'minor dominant v, subtonic ♭VII: no leading tone'] };
+  const sw = (f: string) => swatch(S('rect', { x: 4, y: 2, width: 20, height: 12, rx: 3, fill: FN_FILL[f], stroke: '#2d3748', 'stroke-width': 1.2 }));
   if (L.color === 'fn') items.push(...(['tonic', 'subdominant', 'dominant'] as const).map(f =>
-    item(swatch(S('rect', { x: 4, y: 2, width: 20, height: 12, rx: 3, fill: FN_FILL[f], stroke: '#2d3748', 'stroke-width': 1.2 })),
-      H('b', {}, f), `: ${FN_WORD[f]}`)));
+    minorKey && f === 'dominant' ? item(sw(f), ...(lvl === 'beginner' ? [H('b', {}, f), `: ${DOM.beginner[0]}`] : [DOM[lvl][0]]))
+      : item(sw(f), H('b', {}, f), `: ${FN_WORD[f]}`)),
+    ...(minorKey ? [item(sw('softer'), DOM[lvl][1])] : []));
   if (L.color === 'mm') items.push(
     item(swatch(S('polygon', { points: '6,14 14,2 22,14', fill: MAJOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'major'),
     item(swatch(S('polygon', { points: '6,2 22,2 14,14', fill: MINOR_FILL, stroke: '#2d3748', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'minor'));

@@ -7,7 +7,7 @@ import { pcOf, spellUp } from './theory';
 import { borrowsLine, type Key } from './transitions';
 
 export const PLAIN_FN: Record<string, string> = {
-  tonic: 'Restful: home, or a stand-in for it.', subdominant: 'Moves away from home.',
+  tonic: 'Restful: it shares two notes with home and can stand in for it.', subdominant: 'Moves away from home.',
   dominant: 'The tension chord: it pulls you home.',
 };
 /** a move's standard name in a beginner's words: [the term, said when it lands on home, said when it lands elsewhere];

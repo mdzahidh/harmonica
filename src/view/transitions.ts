@@ -221,7 +221,7 @@ export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number,
       out.push({ head: `V of ${num}`, why: `A secondary dominant: its 3rd, ${t.names[1]}, is a leading tone to ${root}, so for a moment ${tgt} sounds like home (${triadNameOf(t)} → ${tgt}, V/${num} → ${num}).` });
     }
   }
-  if (near) out.push({ head: 'Close by', why: `TD₁₂ ${td12.toFixed(2)} from ${home}, as low as some of the key’s own chords.` });
+  if (near) out.push({ head: 'Close by', why: `On the app’s own measure of tonal distance, TD₁₂ ${td12.toFixed(2)} from ${home}, as low as some of the key’s own chords.` });
   return out;
 }
 const triadNameOf = (t: Triad) => t.names[0] + t.kind;

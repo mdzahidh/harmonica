@@ -251,3 +251,18 @@ describe('one name for a note in a key (RR6.6)', () => {
     }
   });
 });
+
+describe('function colors and words in a minor key (decision 22, RR6.13)', () => {
+  it('V is the full dominant, a minor key’s v and VII the softer tint; a major key is unchanged', async () => {
+    const { fnFill, FN_FILL } = await import('../src/view/mapView');
+    expect(fnFill('V', true)).toBe(FN_FILL.dominant);
+    expect(fnFill('v', true)).toBe(FN_FILL.softer);
+    expect(fnFill('VII', true)).toBe(FN_FILL.softer);
+    expect(fnFill('V', false)).toBe(FN_FILL.dominant);
+    expect(fnFill('vi', false)).toBe(FN_FILL.tonic);
+  });
+  it('a Beginner tonic stand-in is not called home (R7C14)', async () => {
+    const { PLAIN_FN } = await import('../src/view/plainWords');
+    expect(PLAIN_FN.tonic).not.toMatch(/home, or/);
+  });
+});

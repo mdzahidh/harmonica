@@ -170,6 +170,15 @@ export const SCENARIOS = [
       for (const r of roots) { await pg.click(`button.root[data-r="${r}"]`); await clickAll(pg, `blues ${(await pg.textContent(`button.root[data-r="${r}"]`)).trim()}`); }
       check(!bad.length, some([...new Set(bad)], 4)); } },
 
+  { name: 'minor-function-colors', finding: 'R7E11', does: 'In A minor, color by function: the legend gives V the full dominant color and v, ♭VII a softer pull with no leading tone; in C major the legend keeps its three rows.',
+    async run(t) { const pg = await t.open('/#9m'); await pg.click('button[data-level=intermediate]'); await pg.click('button[data-c=fn]');
+      const txt = await pg.evaluate(() => document.querySelector('.legend')?.textContent ?? '');
+      check(/dominant \(V\): tension, pulls home/.test(txt), `A minor legend: ${txt.slice(0, 200)}`);
+      check(/v, ♭VII: a softer pull, no leading tone/.test(txt), `A minor legend lacks the softer row: ${txt.slice(0, 200)}`);
+      const pc = await t.open('/#0'); await pc.click('button[data-level=intermediate]'); await pc.click('button[data-c=fn]');
+      const c = await pc.evaluate(() => document.querySelector('.legend')?.textContent ?? '');
+      check(/dominant: tension: pulls home/.test(c) && !/softer/.test(c), `C major legend: ${c.slice(0, 200)}`); } },
+
   { name: 'levels', does: 'Switch between Beginner, Intermediate and Advanced with G7 open in C major: the panel changes, and Beginner reads shortest.',
     async run(t) { const pg = await t.open('/?chord=G'); await type(pg, 'G7'); const len = {};
       for (const lv of LEVELS) { await pg.click(`button[data-level=${lv}]`); check(await pg.evaluate(() => document.body.dataset.level) === lv, `${lv}: not applied`); len[lv] = (await panelText(pg)).length; }

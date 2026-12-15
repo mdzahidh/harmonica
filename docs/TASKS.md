@@ -847,7 +847,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
 ### RR6.13 · R7E11, R7D17, R7C14, R7D18, R7B14, R7E7 · Conventions said as conventions
-**Tier:** with Zahid · **Status:** todo
+**Tier:** with Zahid · **Status:** done 2026-12-15 RR6.13
 - **Outcome:** the minor key's function colors, function labels for iii and the minor key's chords, and the app's own measure as a reason, each said as one school's or the app's; the map's two-name labels (locked) decided.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.

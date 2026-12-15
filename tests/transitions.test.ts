@@ -160,7 +160,7 @@ describe('in the key: only what the key adds', () => {
     const heads = (k: Key, t: Triad) => outsideReadings(k, t, false, 0, '').map(r => r.head);
     // RR4.6 (RRA1, RRA5): the Close-by line names its figure TD₁₂ and carries no definition
     const near = outsideReadings(C, minor(0), true, 4.04, 'C').find(r => r.head === 'Close by')!;
-    expect(near.why).toBe('TD₁₂ 4.04 from C, as low as some of the key’s own chords.');
+    expect(near.why).toBe('On the app’s own measure of tonal distance, TD₁₂ 4.04 from C, as low as some of the key’s own chords.');   // (the app's measure, said so: R7D18)
     expect(heads(Am, major(4))).toEqual(['The minor key’s dominant']);    // E in A minor
     expect(heads(Am, major(9))).toEqual(['Picardy third', 'V of iv']);     // A in A minor
     expect(heads(C, major(2))).toEqual(['V of V']);

@@ -107,7 +107,7 @@ G
 B
 The darker twin: the chord a minor key is built on.
 In C major: the 3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Em likes to move to, the most natural first.
 Am
@@ -254,7 +254,7 @@ C
 E
 The darker twin: the chord a minor key is built on.
 In C major: the 6 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Am likes to move to, the most natural first.
 Dm
@@ -430,7 +430,7 @@ B
 D
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Em7 likes to move to, the most natural first.
 Am
@@ -565,7 +565,7 @@ E
 G
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In C major: the 6 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Am7 likes to move to, the most natural first.
 Dm
@@ -1700,7 +1700,7 @@ B♭
 D
 The darker twin: the chord a minor key is built on.
 In E♭ major: the 3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Gm likes to move to, the most natural first.
 Cm
@@ -1847,7 +1847,7 @@ E♭
 G
 The darker twin: the chord a minor key is built on.
 In E♭ major: the 6 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Cm likes to move to, the most natural first.
 Fm
@@ -2023,7 +2023,7 @@ D
 F
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Gm7 likes to move to, the most natural first.
 Cm
@@ -2158,7 +2158,7 @@ G
 B♭
 Mellow: a softer minor chord, at home in jazz, funk and soul.
 In E♭ major: the 6 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Cm7 likes to move to, the most natural first.
 Fm
@@ -3274,7 +3274,7 @@ C♯
 E
 Bright and stable: the chord a major key is built on.
 In F♯ minor: the ♭3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords A likes to move to, the most natural first.
 D
@@ -3662,7 +3662,7 @@ E
 G♯
 Soft and open: a gentle, jazzy major chord.
 In F♯ minor: the ♭3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Amaj7 likes to move to, the most natural first.
 D
@@ -4430,7 +4430,7 @@ E
 G
 Bright and stable: the chord a major key is built on.
 In A minor: the ♭3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords C likes to move to, the most natural first.
 F
@@ -4818,7 +4818,7 @@ G
 B
 Soft and open: a gentle, jazzy major chord.
 In A minor: the ♭3 chord
-Restful: home, or a stand-in for it.
+Restful: it shares two notes with home and can stand in for it.
 Where it goes
 The chords Cmaj7 likes to move to, the most natural first.
 F
