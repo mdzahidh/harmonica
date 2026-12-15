@@ -38,7 +38,7 @@ Aliases (files in `tests/`):
 | book | tests/book.test.ts | | |
 | sweep | tests/panels.test.ts | shapes | tests/chordShapes.test.ts |
 | themes | tests/themes.test.ts | rr2 | tests/chordPanelRR2.test.ts |
-| note-panel | tests/notePanel.test.ts | | |
+| note-panel | tests/notePanel.test.ts | blues-panel | tests/bluesPanel.test.ts |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -138,7 +138,7 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| BLUES-1 | The 12-bar form and its three dominant 7ths, in all 12 roots. | G3, G2 | M | ✅ | `theory: the 12-bar blues in A: its chords, form and scale`, `ui-check: blues` |
+| BLUES-1 | The 12-bar form and its three dominant 7ths, in all 12 roots, named by their numerals (I7 IV7 V7) at every level, Beginner too (decision 27: "one, four, five" is how the blues is taught). | G3, G2 | M | ✅ | `theory: the 12-bar blues in A: its chords, form and scale`, `blues-panel: decision 27 (RR2F12): the Blues view keeps I7 IV7 V7 at Beginner, decision 25’s written exception`, `ui-check: blues` |
 | BLUES-2 | A note in the blues is counted from the root (1 ♭3 4 5 ♭7), with how it fits over each of the three chords. | G3, G1 | M | ✅ | `blues-ctx: a note in the blues`, `blues-ctx: a chord in the blues`, `blues-ctx: the blues note panel agrees with its table (R7F5, R7F6)` |
 | BLUES-3 | The bends, curls and slides are the ones players use over each chord, the commonest first. | G3 | M | ✅ | `theory: moves as played over each chord of a blues in A, in the app’s order (a convention)`, `theory: practiceMoves: intervals from the chord`, `theory: practiceMoves: the main reason for each move`, `facts: ⓘ facts and tips: the small errors are gone` |
 | BLUES-4 | The guide tones' moves between the three chords are shown: by half steps, or V → IV by whole steps. | G3, G1 | S | ✅ | `blues-moves: the blues moves` |

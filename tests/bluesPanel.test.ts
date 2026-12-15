@@ -72,3 +72,15 @@ describe('RR2F14: the harmonics account names the 7th harmonic one way', () => {
     expect(seen).toBeGreaterThan(0);
   });
 });
+
+describe('decision 27 (RR2F12): the Blues view keeps I7 IV7 V7 at Beginner, decision 25’s written exception', () => {
+  it('in all 12 roots, Beginner’s 12-bar form and moves carry the numerals', () => {
+    for (const root of NAMES) {
+      const el = document.createElement('div');
+      renderBlues(el, { root, relMajor: spellUp(root, 2, 3), chord: 0, bar: null, lead: true, level: 'beginner' }, { bar() {}, preview() {} });
+      const t = text(el);
+      for (const n of ['I7', 'IV7', 'V7']) expect(t, `${root}: ${n}`).toContain(n);
+      expect(t, root).toContain('(I7 → IV7)');
+    }
+  });
+});

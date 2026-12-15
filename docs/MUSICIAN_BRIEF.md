@@ -23,7 +23,9 @@ Read all of `docs/GOALS.md`. In short:
 ## 3. The levels
 - **Beginner:** plain words, none of the listed theory terms (`audit.json`, `beginner_jargon`); degrees counted from
   the root against the major scale, as guitarists count (1 ♭3 4 5 ♭7); one name per chord; no Roman numerals in the
-  panel (decision 25); the map keeps its numerals as marks, exactly as every level shows them (decision 26).
+  Key view's panel (decision 25); the map keeps its numerals as marks, exactly as every level shows them (decision 26).
+  The Blues view is the exception: it keeps I7 IV7 V7 at Beginner, since "one, four, five" is how the blues is
+  taught from the first lesson and the counts agree in a blues (decision 27).
 - **Intermediate:** the standard terms, with a short reason; numerals.
 - **Advanced:** the standard terms and numbers, without the learner's explanations.
 - A higher level only adds.
