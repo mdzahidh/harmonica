@@ -17,7 +17,7 @@ import { FILES, OUT, ROOT, TARGETS, commit, loadMap, now, readJson, write } from
 import { DESKTOP, SCENARIOS, sweep } from './scenarios.mjs';
 
 const args = process.argv.slice(2), has = a => args.includes(a), val = a => { const i = args.indexOf(a); return i >= 0 ? args[i + 1] : null; };
-if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--full] [--dev] [--list]'); process.exit(0); }
+if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--full] [--dev] [--list] [--examples: a words sweep prints the lines it found]'); process.exit(0); }
 if (has('--list')) { for (const s of SCENARIOS) console.log(`${s.name.padEnd(22)} ${s.does}${s.finding ? `  [${s.finding}]` : ''}`); process.exit(0); }
 const only = val('--only')?.split(','), full = has('--full');
 const targets = TARGETS.filter(t => (!has('--webkit') && !has('--chromium')) || has('--' + t));

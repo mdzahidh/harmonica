@@ -33,6 +33,7 @@ Aliases (files in `tests/`):
 | blues-ctx | tests/bluesContext.test.ts | blues-moves | tests/bluesMoves.test.ts |
 | kb | tests/kb.test.ts | process | tests/process.test.ts |
 | facts | tests/infoFacts.test.ts | read | tests/chordRead.test.ts |
+| plain | tests/plainWords.test.ts | guard | tests/guard.test.ts |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -93,7 +94,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | LVL-1 | One switch sets the level everywhere (Beginner, Intermediate, Advanced), and the app starts at Intermediate. | G2, G9 | M | ✅ | `ui-check: first-load`, `ui-check: levels` |
 | LVL-2 | A higher level only adds: every move listed at one level is listed at the next. | G2 | M | ✅ | `ui-check: sweep-superset`, `panel: ofNumeral: applied numerals by level` |
-| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words` |
+| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words`, `plain: Beginner’s chord panel in plain, true words (RR5.1, K35)` |
 | LVL-4 | Advanced serves the player who knows the terms: the standard terms and numbers, without the explanations written for a learner. | G2, G5 | S | ⬜ | |
 | LVL-5 | Every key works at every level: each of its chords is read, and its tonic is called home. | G2 | M | ✅ | `ui-check: sweep-no-errors`, `ui-check: sweep-home`, `ui-check: pick-key` |
 

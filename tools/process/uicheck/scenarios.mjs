@@ -185,9 +185,11 @@ export const SCENARIOS = [
       check(!bad.length, some([...new Set(bad)])); } },
 
   { name: 'sweep-beginner-words', finding: 'K35', does: 'A Beginner panel uses none of the listed theory terms (audit.json, beginner_jargon).',
-    async run(t) { const words = t.cfg.beginner_jargon.words, hits = {}; let n = 0;
+    async run(t) { const words = t.cfg.beginner_jargon.words, hits = {}, eg = {}; let n = 0;
       const panels = (await t.sweep()).filter(p => p.lv === 'beginner');
-      for (const p of panels) { const found = words.filter(w => new RegExp(`\\b${w}`, 'i').test(p.text)); if (found.length) n++; for (const w of found) hits[w] = (hits[w] || 0) + 1; }
+      for (const p of panels) { const found = words.filter(w => new RegExp(`\\b${w}`, 'i').test(p.text)); if (found.length) n++;
+        for (const w of found) { hits[w] = (hits[w] || 0) + 1; const line = p.text.split('\n').find(l => new RegExp(`\\b${w}`, 'i').test(l)) ?? ''; (eg[w] ??= new Set()).add(line.trim().slice(0, 110)); } }
+      if (process.argv.includes('--examples')) for (const [w, ls] of Object.entries(eg)) console.log(`    ${w}:\n` + [...ls].slice(0, 12).map(l => `      ${l}`).join('\n'));
       check(!n, `${n} of ${panels.length} Beginner panels: ` + Object.entries(hits).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} ×${c}`).join(', ')); } },
 
   { name: 'info-popups', does: 'Click every ⓘ on screen (G open in C major): each opens a popup with a one-line answer and, where an article fits, a way into the knowledge base, and Esc closes it. "More" opens the article.',

@@ -64,6 +64,7 @@ Three rules hold the structure together:
 |---|---|
 | `main.ts` | The shell: header (view, key, level), layers, the stage, settings kept in the browser, the address |
 | `mapView.ts`, `rings.ts`, `panzoom.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines |
+| `plainWords.ts` | The chord panel's Beginner wording, no DOM: a chord type, a chord's job, a move's name and an outside chord's heading in words a first-year student has, each still true. Swept over every chord type, root and key by `tests/plainWords.test.ts` against `audit.json`'s `beginner_jargon` |
 | `chordPanel.ts`, `panel.ts`, `chordShapes.ts`, `notePanel.ts` | The right panel for a chord or a note |
 | `bluesPanel.ts` | The Blues view's panel |
 | `neckDock.ts`, `neck.ts` | The fretboard under the map |

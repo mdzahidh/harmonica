@@ -24,7 +24,7 @@ export interface ChordType { sym: string; name: string; group: string; tones: To
 const ct = (sym: string, name: string, group: string, f: string, use: string): ChordType =>
   ({ sym, name, group, tones: f.split(' ').map(k => T[k]), use });
 export const CHORD_TYPES: ChordType[] = [
-  ct('', 'major', 'Triads', '1 3 5', 'Bright and stable: home in a major key, and the I, IV and V of every song.'),
+  ct('', 'major', 'Triads', '1 3 5', 'Bright and stable: home in a major key, and its I, IV and V.'),
   ct('m', 'minor', 'Triads', '1 ♭3 5', 'The darker twin: home in a minor key, and ii, iii, vi in a major one.'),
   ct('7', 'dominant 7th', 'Sevenths', '1 3 5 ♭7', 'Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.'),
   ct('maj7', 'major 7th', 'Sevenths', '1 3 5 7', 'Soft and open: I and IV in jazz, ballads and bossa nova.'),

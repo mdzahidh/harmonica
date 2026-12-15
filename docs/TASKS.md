@@ -642,7 +642,7 @@ The app's own model called its own, one explanation called one explanation, stan
 ## RR5 · Each level clean
 
 ### RR5.1 · K35 · Beginner's chord panel in plain, true words
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.1
 - **Outcome (requirement LVL-3):** the chord type's line, the half-step rows and the outside-chord headings
   are either in plain words that are still true, or not shown. A plain line that cannot be made true is left
   out. No P, R, L letters with nothing to explain them.
