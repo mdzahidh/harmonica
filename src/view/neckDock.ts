@@ -287,12 +287,13 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   let caption: Node[] = [];
 
   if (v === 'scale') {
-    for (let s = 0; s < 6; s++) for (let f = 0; f <= 15; f++) {
-      const pc = pcAt(s, f);
-      // (in the box at the nut a pitch is played once: the B on the G string's 4th fret is the open B string, so the
-      // open E box is 0-3, 0-2, 0-2, 0-2, 0-3, 0-3, two notes a string, as taught: R7F15)
-      const twice = !allOn && playedTwice(s, f, bx);
-      if (showPcs.includes(pc) && (allOn || inside(f)) && !twice) bold.set(`${s},${f}`, pc);
+    // (in the box at the nut a pitch is played once: the B on the G string's 4th fret is the open B string, so the
+    // open E box is 0-3, 0-2, 0-2, 0-2, 0-3, 0-3, two notes a string, as taught: R7F15; but a string keeps two notes,
+    // so A major pentatonic's G string keeps its B: 0-2, 0-2-4, 2-4, 2-4, 0-2, 0-2)
+    for (let s = 0; s < 6; s++) {
+      const on = [...Array(16).keys()].filter(f => showPcs.includes(pcAt(s, f)) && (allOn || inside(f)));
+      const twice = allOn ? [] : on.filter(f => playedTwice(s, f, bx));
+      for (const f of on) if (!(twice.includes(f) && on.length - twice.length >= 2)) bold.set(`${s},${f}`, pcAt(s, f));
     }
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
