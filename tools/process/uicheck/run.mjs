@@ -42,9 +42,11 @@ if (has('--bisect')) {
   if (g('status', '--porcelain').stdout.trim()) { console.error('the tree has uncommitted changes: commit or stash them first'); process.exit(2); }
   const { cpSync, rmSync } = await import('node:fs'), copy = `${ROOT}/.ui-check/stepper`;
   rmSync(copy, { recursive: true, force: true }); cpSync(`${ROOT}/tools/process`, `${copy}/tools/process`, { recursive: true });
+  const step = ['node', `${copy}/tools/process/uicheck/run.mjs`, '--only', name, '--chromium', '--stepping'], env = { ...process.env, UI_CHECK_ROOT: ROOT };
+  // (git takes the newest commit as broken without walking it: walk it first)
+  if (spawnSync(step[0], step.slice(1), { cwd: ROOT, encoding: 'utf8', env }).status === 0) { console.log(`${name} passes at ${g('rev-parse', '--short', 'HEAD').stdout.trim()}: nothing to find`); process.exit(0); }
   g('bisect', 'start', 'HEAD', good);
-  const r = spawnSync('git', ['bisect', 'run', 'node', `${copy}/tools/process/uicheck/run.mjs`, '--only', name, '--chromium', '--stepping'],
-    { cwd: ROOT, encoding: 'utf8', env: { ...process.env, UI_CHECK_ROOT: ROOT } });
+  const r = spawnSync('git', ['bisect', 'run', ...step], { cwd: ROOT, encoding: 'utf8', env });
   const first = (r.stdout.match(/^([0-9a-f]{7,}) is the first bad commit[\s\S]*?\n\n\s+(.+)/m) ?? []);
   g('bisect', 'reset');
   console.log(first[1] ? `${name} first fails at ${first[1].slice(0, 7)}: ${first[2]}` : `no single commit found:\n${(r.stdout + r.stderr).split('\n').slice(-8).join('\n')}`);
