@@ -13,7 +13,7 @@ import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Previe
 import { H, warnIcon } from './svg';
 import { keysOf } from './theory';
 import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
-import { ofNumeral, voiceMoves, type VoiceMove } from './transitions';
+import { countMinor, ofNumeral, voiceMoves, type VoiceMove } from './transitions';
 
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
 /** how many rows a list shows at each level (Advanced: all) */
@@ -84,12 +84,9 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 2. its job in the key
   const job = H('div', { class: 'cjob' });
   if (j.inside) {
-    // Beginner: the plain degree, no numeral; Intermediate, in a minor key, where the two counts differ (III, VI, VII):
-    // the numeral, then the guitarist's count beside it (decision 25, R7C11)
-    const bridge = mid && !adv && ctx.key.kind === 'm' && /^(III|VI|VII)(?![IV])/.test(j.num);
+    // Beginner: the plain degree, no numeral (decision 25); one count at every level (decision 26)
     job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num, c.root, ctx.key)}`
-      : bridge ? `${j.num}, ${plainDegree(j.num, c.root, ctx.key)}, in ${ctx.keyName}` : `${j.num} in ${ctx.keyName}`,
-      ...(bridge ? [info('keyRelative')] : []),
+      : `${j.num} in ${ctx.keyName}`,
       ...(j.fn && !beginner ? [' · ', H('span', { class: 'fn' }, j.fn), info('function')] : [])));
     const line = beginner ? plainJob(j, c, ctx.key) : '';
     if (line) job.append(H('p', { class: 'plain' }, line));
@@ -145,7 +142,7 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   // ---- 8. keys with this chord (a plain triad)
   if (mid && ctx.triad) {
     const k = keysOf(ctx.triad), fmt = (xs: { key: string; numeral: string }[], q: string) =>
-      xs.map((x, i) => [...(i ? [' · '] : []), H('b', {}, `${x.key} ${q}`), ` (${x.numeral})`]).flat();
+      xs.map((x, i) => [...(i ? [' · '] : []), H('b', {}, `${x.key} ${q}`), ` (${q === 'minor' ? countMinor(x.numeral) : x.numeral})`]).flat();
     box.append(section('Keys with this chord', 'keys', H('p', { class: 'keys' }, ...fmt(k.major, 'major')), H('p', { class: 'keys' }, ...fmt(k.minor, 'minor'))));
   }
 

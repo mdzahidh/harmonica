@@ -11,7 +11,7 @@ import { halfSteps } from './halfSteps';
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
 import { functionOf, pcOf, plainName, pretty, spellUp, triadName, type Triad } from './theory';
 import { chordNotes, numeralFor, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
-  applied, type Key, type Quality, type Reading, type VoiceMove } from './transitions';
+  applied, countMinor, shownNumeral, type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 export const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced'];
@@ -158,7 +158,10 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
     && c.notes.every(n => ltn.some(x => pcOf(x) === pcOf(n)));
   const note = same7 ? `Spelled from ${c.root}, these are the notes of the key’s leading-tone 7th, ${pretty(ltc)}°7 (${ltn.map(pretty).join(' ')})${key.kind ? '' : ', borrowed from the parallel minor'}: it leads home as that chord does.`
     : known ? minorDominant(c, key, core) : undefined;
-  return { inside, isHome, num, core, fn, why, ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: r.line } } : {}), ...(note ? { note } : {}) };
+  // (shown in the one count; core stays the classical address the tables use: decision 26)
+  const sh = (t: string) => shownNumeral(t, key);
+  return { inside, isHome, num: sh(num), core, fn, why: why.map(w => ({ ...w, head: sh(w.head), why: sh(w.why) })),
+    ...(r?.role && r.line && !isHome ? { role: { role: r.role, line: sh(r.line) } } : {}), ...(note ? { note: sh(note) } : {}) };
 }
 
 /** the readings written for a triad alone (RA8) */
@@ -366,7 +369,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m).map(trueCounts).map(wholePair);
+  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m).map(trueCounts).map(wholePair).map(m => key.kind === 'm' ? minorShown(m) : m);
   return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
 }
 
@@ -442,6 +445,11 @@ function trueCounts(m: MoveData): MoveData {
   const keep = (t?: string) => t === undefined ? t : t.split(/(?<=[.!?])\s+/).filter(x => heldClaimsHold(x, m.held.length)).join(' ');
   const why = keep(m.why), story = keep(m.story);
   return why === m.why && story === m.story ? m : { ...m, why: why || undefined, story: story || undefined };
+}
+/** a minor key's row as shown: its numerals and sentences in the one count (decision 26) */
+function minorShown(m: MoveData): MoveData {
+  const f = (t?: string) => t === undefined ? t : countMinor(t);
+  return { ...m, ...(m.nums !== undefined ? { nums: f(m.nums) } : {}), ...(m.why !== undefined ? { why: f(m.why) } : {}), ...(m.story !== undefined ? { story: f(m.story) } : {}), term: countMinor(m.term) };
 }
 /** a row's numerals stand as a pair or not at all: where one end has none (decision 23), "V → " would read as a slip */
 function wholePair(m: MoveData): MoveData {

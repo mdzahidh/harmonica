@@ -23,11 +23,15 @@ Read all of `docs/GOALS.md`. In short:
 ## 3. The levels
 - **Beginner:** plain words, none of the listed theory terms (`audit.json`, `beginner_jargon`); degrees counted from
   the root against the major scale, as guitarists count (1 ♭3 4 5 ♭7); one name per chord; no Roman numerals in the
-  panel (decision 25); whether the map keeps its numerals as marks, with a one-click bridge, is being decided.
-- **Intermediate:** the standard terms, with a short reason; numerals, with the guitarist's count beside III, VI, VII
-  in minor keys.
+  panel (decision 25); the map keeps its numerals as marks, exactly as every level shows them (decision 26).
+- **Intermediate:** the standard terms, with a short reason; numerals.
 - **Advanced:** the standard terms and numbers, without the learner's explanations.
 - A higher level only adds.
+
+- **One count everywhere** (decision 26): notes and chords against the major scale on the tonic, 1 ♭3 4 5 ♭7 and
+  i ii° ♭III iv v ♭VI ♭VII in minor. Other counts are for the knowledge base. No text on screen bridges two counts
+  or two levels: if one seems needed, the inconsistency is the thing to fix.
+- **The main screen is for use**, over and over; explanations are read once, in the knowledge base.
 
 ## 4. What counts as correct
 Read CLAUDE.md **What counts as correct**. Established theory and playing practice decide (common-practice harmony as

@@ -6,7 +6,7 @@ group: How a key is built
 
 Move home from the major tonic down to its 6th and the same notes make a natural minor key: A minor from C major’s notes. The map is the same; only the star moves. Its 7th is a whole step below home, so minor keys usually raise it (G♯ in A minor) to borrow a real V and V7.
 
-**Numerals in a minor key** count the minor scale's own steps: i ii° III iv v VI VII, with V and vii° on the raised 7th. So III, VI and VII stand on the ♭3, the ♭6 and the ♭7 counted from home against the major scale, the way guitarists number notes. Jazz and pop charts write the same chords ♭III, ♭VI, ♭VII. Both are conventions; this app writes III, VI, VII and, at Intermediate, adds the guitarist's count beside them ("VII, the chord on the ♭7").
+**Numerals in a minor key** are counted, like its notes, against the major scale on its tonic: i ii° ♭III iv v ♭VI ♭VII, with V and vii° on the raised 7th. The flat says where the chord stands: C in A minor is on the ♭3, as the note C is. Classical textbooks count the minor scale's own steps instead and write III, VI, VII for the same chords; it is the same harmony, counted another way.
 
 ## The math
 

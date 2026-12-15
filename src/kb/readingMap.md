@@ -27,7 +27,7 @@ Read right to left, each edge gives its [[inversion|inversion]]: a perfect 4th, 
 
 ## The key
 
-With **Scale boundary** on, the six triangles inside it are the key's chords (I ii iii IV V vi in a major key; i III iv v VI VII in its relative minor). The red band is the scale's [[tritone|tritone]], the two ends of its diminished chord (vii° in major, ii° in minor). A note can appear twice, a [[comma|comma]] apart: on a guitar they are the same fret.
+With **Scale boundary** on, the six triangles inside it are the key's chords (I ii iii IV V vi in a major key; i ♭III iv v ♭VI ♭VII in its relative minor). The red band is the scale's [[tritone|tritone]], the two ends of its diminished chord (vii° in major, ii° in minor). A note can appear twice, a [[comma|comma]] apart: on a guitar they are the same fret.
 
 ## The map wraps around
 

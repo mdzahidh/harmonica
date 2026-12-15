@@ -5,7 +5,7 @@ import { mapRoot, tonicName } from './homeMap';
 import { beginnerChordName, chordOf, readIn } from './chordRead';
 import { plainMove } from './plainWords';
 import { blues, cycle, dominantOf, keysOf, markOver, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
-import { interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
+import { countMinor, interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
 
 export interface InfoContext {
   home: [number, '' | 'm'];
@@ -75,7 +75,7 @@ export function loopPL(c: InfoContext, t: Triad): string[] {
   return out;
 }
 const none = { fact: () => '' };
-export const INFO: Record<string, Entry> = {
+const RAW: Record<string, Entry> = {
   intervals: none, modes: none, boxes: none, voicings: none, closeTriads: none, upperTriads: none,
   vl: {
     fact: c => {
@@ -295,3 +295,8 @@ export const INFO: Record<string, Entry> = {
     } },
   },
 };
+
+/** every fact in a minor home passes through the one count (decision 26): its chords on ♭3, ♭6, ♭7 read ♭III ♭VI ♭VII */
+const counted = (f: (c: InfoContext) => string) => (c: InfoContext) => { const t = f(c); return c.home[1] === 'm' ? countMinor(t) : t; };
+export const INFO: Record<string, Entry> = Object.fromEntries(Object.entries(RAW).map(([k, e]) => [k, {
+  ...e, fact: counted(e.fact), ...(e.plain ? { plain: { ...e.plain, ...(e.plain.fact ? { fact: counted(e.plain.fact) } : {}) } } : {}) }]));

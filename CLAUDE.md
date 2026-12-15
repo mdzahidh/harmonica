@@ -166,6 +166,10 @@ The policy and the log are `AUDIT.md`. In short:
 
 ## Zahid's preferences
 
+- **One way of counting on screen, and no bridge text.** Notes and chords are counted one way everywhere, the modern guitarist's and jazz count against the major scale (1 ♭3 4 5 ♭7; i ii° ♭III iv v ♭VI ♭VII); other conventions live in the knowledge base. A dose of a higher level at a lower one appears exactly as that level shows it. If two levels or two conventions seem to need a sentence to reconcile them, fix the inconsistency instead (decision 26).
+- **Consistency is Claude's call.** Where standard practice or the app's own consistency settles a point, make the change and tell him why; push back on any request or past decision that would need a band-aid. Ask him only about goals, real teaching choices, locked items not yet freed, and outward-facing steps.
+- **The main screen is for use; explanations are read once.** Keep the panels functional and short; depth goes in `src/kb`, linked by ⓘ.
+
 - He is technical (maths, signal processing, graphics). Show the derivation, not just the claim: the music theory, the maths, the measurements. Not the code.
 - He likes elegant, uncluttered design: one convention used everywhere, no redundant marks.
 - He converges by reacting to working prototypes, so show a running build early.

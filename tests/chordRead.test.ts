@@ -203,7 +203,7 @@ describe('K37, K34: a minor key’s dominants, treated one way (decision 4), in 
       }
       const v = jobIn(read(up(t, 4, 7) + 'm'), k, 'intermediate')!, VII = jobIn(read(up(t, 6, 10)), k, 'intermediate')!;
       expect(v.note, `${t} minor v`).toMatch(/^No leading tone: a weak, modal pull home/);
-      expect(VII.note, `${t} minor VII`).toBe(`No leading tone: a weak, modal pull home. It is also V of III (${up(t, 6, 10)} → ${up(t, 2, 3)}).`);
+      expect(VII.note, `${t} minor VII`).toBe(`No leading tone: a weak, modal pull home. It is also V of ♭III (${up(t, 6, 10)} → ${up(t, 2, 3)}).`);
     }
   });
   it('VI stands in for i (two notes shared), which is why V → VI is the deceptive cadence', () => {
@@ -464,7 +464,7 @@ describe('THEORY-1, THEORY-4: numerals, voice lines and words after a respelling
   it('RA12: a tritone substitute is numbered by its target: subV7/III for VII7’s in a minor key, ♭II7 onto the tonic', () => {
     for (const t of ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D']) {
       const VII = spellUp(t, 6, 10), k = ctx(t, 'm');
-      expect(sub((inKey(k.key, [VII]) ? VII : plainName(VII)) + '7', k), `VII7 in ${t} minor`).toBe('subV7/III');
+      expect(sub((inKey(k.key, [VII]) ? VII : plainName(VII)) + '7', k), `VII7 in ${t} minor`).toBe('subV7/♭III');   // (one count: decision 26)
     }
     expect(sub('G7', ctx('C', ''))).toBe('♭II7');
     expect(sub('E7', ctx('A', 'm'))).toBe('♭II7');

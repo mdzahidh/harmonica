@@ -75,4 +75,4 @@ export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', no
 
 /** the Blues view counts degrees against the major scale (1 ♭3 4 5 ♭7), so its map writes the minor key's III, VI and
  *  VII as ♭III, ♭VI and ♭VII, as its panel does (R7F7) */
-export const bluesNumeral = (n: string) => n.replace(/^(III|VI|VII)(?![IV])/, '♭$1');
+export { countMinor as bluesNumeral } from './transitions';

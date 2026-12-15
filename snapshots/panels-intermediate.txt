@@ -169,13 +169,13 @@ G major
 F major
 (V)
 A minor
-(III)
+(♭III)
 ·
 E minor
-(VI)
+(♭VI)
 ·
 D minor
-(VII)
+(♭VII)
 ·
 F minor
 (V)
@@ -645,13 +645,13 @@ C major
 B♭ major
 (V)
 D minor
-(III)
+(♭III)
 ·
 A minor
-(VI)
+(♭VI)
 ·
 G minor
-(VII)
+(♭VII)
 ·
 B♭ minor
 (V)
@@ -811,13 +811,13 @@ D major
 C major
 (V)
 E minor
-(III)
+(♭III)
 ·
 B minor
-(VI)
+(♭VI)
 ·
 A minor
-(VII)
+(♭VII)
 ·
 C minor
 (V)
@@ -2220,13 +2220,13 @@ E♭ major
 D♭ major
 (V)
 F minor
-(III)
+(♭III)
 ·
 C minor
-(VI)
+(♭VI)
 ·
 B♭ minor
-(VII)
+(♭VII)
 ·
 C♯ minor
 (V)
@@ -2363,13 +2363,13 @@ F major
 E♭ major
 (V)
 G minor
-(III)
+(♭III)
 ·
 D minor
-(VI)
+(♭VI)
 ·
 C minor
-(VII)
+(♭VII)
 ·
 E♭ minor
 (V)
@@ -2490,13 +2490,13 @@ B♭ major
 A♭ major
 (V)
 C minor
-(III)
+(♭III)
 ·
 G minor
-(VI)
+(♭VI)
 ·
 F minor
-(VII)
+(♭VII)
 ·
 A♭ minor
 (V)
@@ -2618,13 +2618,13 @@ A♭ major
 G♭ major
 (V)
 B♭ minor
-(III)
+(♭III)
 ·
 F minor
-(VI)
+(♭VI)
 ·
 E♭ minor
-(VII)
+(♭VII)
 ·
 F♯ minor
 (V)
@@ -2751,13 +2751,13 @@ A major
 G major
 (V)
 B minor
-(III)
+(♭III)
 ·
 F♯ minor
-(VI)
+(♭VI)
 ·
 E minor
-(VII)
+(♭VII)
 ·
 G minor
 (V)
@@ -2888,13 +2888,13 @@ B major
 A major
 (V)
 C♯ minor
-(III)
+(♭III)
 ·
 G♯ minor
-(VI)
+(♭VI)
 ·
 F♯ minor
-(VII)
+(♭VII)
 ·
 A minor
 (V)
@@ -3016,13 +3016,13 @@ E major
 D major
 (V)
 F♯ minor
-(III)
+(♭III)
 ·
 C♯ minor
-(VI)
+(♭VI)
 ·
 B minor
-(VII)
+(♭VII)
 ·
 D minor
 (V)
@@ -3151,13 +3151,13 @@ F♯ major
 E major
 (V)
 G♯ minor
-(III)
+(♭III)
 ·
 D♯ minor
-(VI)
+(♭VI)
 ·
 C♯ minor
-(VII)
+(♭VII)
 ·
 E minor
 (V)
@@ -4595,13 +4595,13 @@ B♭ major
 A♭ major
 (V)
 C minor
-(III)
+(♭III)
 ·
 G minor
-(VI)
+(♭VI)
 ·
 F minor
-(VII)
+(♭VII)
 ·
 A♭ minor
 (V)
@@ -5071,13 +5071,13 @@ E♭ major
 D♭ major
 (V)
 F minor
-(III)
+(♭III)
 ·
 C minor
-(VI)
+(♭VI)
 ·
 B♭ minor
-(VII)
+(♭VII)
 ·
 C♯ minor
 (V)
@@ -5237,13 +5237,13 @@ F major
 E♭ major
 (V)
 G minor
-(III)
+(♭III)
 ·
 D minor
-(VI)
+(♭VI)
 ·
 C minor
-(VII)
+(♭VII)
 ·
 E♭ minor
 (V)
@@ -6757,13 +6757,13 @@ A♭ major
 G♭ major
 (V)
 B♭ minor
-(III)
+(♭III)
 ·
 F minor
-(VI)
+(♭VI)
 ·
 E♭ minor
-(VII)
+(♭VII)
 ·
 F♯ minor
 (V)
@@ -6884,13 +6884,13 @@ D♭ major
 C♭ major
 (V)
 E♭ minor
-(III)
+(♭III)
 ·
 B♭ minor
-(VI)
+(♭VI)
 ·
 A♭ minor
-(VII)
+(♭VII)
 ·
 B minor
 (V)
@@ -7117,13 +7117,13 @@ C major
 B♭ major
 (V)
 D minor
-(III)
+(♭III)
 ·
 A minor
-(VI)
+(♭VI)
 ·
 G minor
-(VII)
+(♭VII)
 ·
 B♭ minor
 (V)
@@ -7254,13 +7254,13 @@ D major
 C major
 (V)
 E minor
-(III)
+(♭III)
 ·
 B minor
-(VI)
+(♭VI)
 ·
 A minor
-(VII)
+(♭VII)
 ·
 C minor
 (V)
@@ -7382,13 +7382,13 @@ G major
 F major
 (V)
 A minor
-(III)
+(♭III)
 ·
 E minor
-(VI)
+(♭VI)
 ·
 D minor
-(VII)
+(♭VII)
 ·
 F minor
 (V)
@@ -7517,13 +7517,13 @@ A major
 G major
 (V)
 B minor
-(III)
+(♭III)
 ·
 F♯ minor
-(VI)
+(♭VI)
 ·
 E minor
-(VII)
+(♭VII)
 ·
 G minor
 (V)
@@ -8818,18 +8818,18 @@ To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
 D
-i → VI
+i → ♭VI
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps F♯–A · C♯ → D (+1)
 E
-i → VII
+i → ♭VII
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 A
-i → III
+i → ♭III
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
@@ -8866,9 +8866,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps F♯ · B → A (−2), D → C♯ (−1)
 E
-VII → i
+♭VII → i
 Subtonic cadence
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
 E♯°7
@@ -8894,14 +8894,14 @@ the ♭3 rises a half step: the same root, suddenly bright (the Picardy third)
 keeps F♯–C♯ · A → A♯ (+1)
 R
 A
-i → III
+i → ♭III
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 brightening: ♭3 and 5 stay, 1 falls to ♭7
 keeps A–C♯ · F♯ → E (−2)
 L
 D
-i → VI
+i → ♭VI
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
 keeps F♯–A · C♯ → D (+1)
@@ -8938,13 +8938,13 @@ keeps F♯ · A → A♯ (+1), C♯ → D♯ (+2)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 A
-III
+♭III
 Also tonic, 2 notes shared
 keeps A–C♯ · F♯ → E (−2)
 D
-VI
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps F♯–A · C♯ → D (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -8993,7 +8993,7 @@ Predominant to dominant
 ii°–V: the minor-key ii–V. D → E♯ is an augmented 2nd. In part-writing D falls to C♯ and the leading tone is reached from above.
 keeps G♯ · B → C♯ (+2), D → E♯ (+3)
 A
-ii° → III
+ii° → ♭III
 Leading-tone triad
 Its root, the leading tone, rises a half step to the root of the chord it leads to.
 G♯ → A (+1), B → C♯ (+2), D → E (+2)
@@ -9005,9 +9005,9 @@ Within the predominant
 iv–ii°: they share two notes and the same job before V.
 keeps B–D · F♯ → G♯ (+2)
 D
-VI → ii°
+♭VI → ii°
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps D · F♯ → G♯ (+2), A → B (+2)
 F♯m
 i → ii°
@@ -9041,7 +9041,7 @@ C♯
 E
 5
 Bright and stable: home in a major key, and its I, IV and V.
-III, the ♭3 chord, in F♯ minor
+♭III in F♯ minor
 ·
 tonic
 From F♯m:
@@ -9051,40 +9051,40 @@ TD₁₂ 3.17
 Where it goes
 What the ear expects next, the strongest and commonest first.
 D
-III → VI
+♭III → ♭VI
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps A · C♯ → D (+1), E → F♯ (+2)
 Bm
-III → iv
+♭III → iv
 Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 A → B (+2), C♯ → D (+1), E → F♯ (+2)
 E
-III → VII
+♭III → ♭VII
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps E · A → G♯ (−1), C♯ → B (−2)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 E
-VII → III
+♭VII → ♭III
 Descending fifth
-VII is the dominant of the relative major.
+♭VII is the dominant of the relative major.
 keeps E · G♯ → A (+1), B → C♯ (+2)
 F♯m
-i → III
+i → ♭III
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
 keeps A–C♯ · F♯ → E (−2)
 D
-VI → III
+♭VI → ♭III
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps A · D → C♯ (−1), F♯ → E (−2)
 B♭7
-subV7 of III → III
+subV7 of ♭III → ♭III
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 B♭ → A (−1), D → C♯ (−1), F → E (−1), A♭ → A (+1)
@@ -9097,14 +9097,14 @@ Same root, the 3rd drops a half step: major turns minor.
 keeps A–E · C♯ → C (−1)
 R
 F♯m
-III → i
+♭III → i
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 two notes stay, ♭7 rises to 1: back home
 keeps A–C♯ · E → F♯ (+2)
 L
 C♯m
-III → v
+♭III → v
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps C♯–E · A → G♯ (−1)
@@ -9165,13 +9165,13 @@ E major
 D major
 (V)
 F♯ minor
-(III)
+(♭III)
 ·
 C♯ minor
-(VI)
+(♭VI)
 ·
 B minor
-(VII)
+(♭VII)
 ·
 D minor
 (V)
@@ -9210,9 +9210,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps F♯ · B → A (−2), D → C♯ (−1)
 E
-iv → VII
+iv → ♭VII
 Descending fifth
-iv–VII–III: the circle of fifths toward the relative major.
+iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps B · D → E (+2), F♯ → G♯ (+2)
 G♯°
 iv → ii°
@@ -9250,9 +9250,9 @@ E
 B
 D
 D
-VI → iv
+♭VI → iv
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps D–F♯ · A → B (+2)
 C7
@@ -9271,7 +9271,7 @@ Same root, the 3rd rises a half step: minor turns major. Taking a chord from the
 keeps B–F♯ · D → D♯ (+1)
 R
 D
-iv → VI
+iv → ♭VI
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 keeps D–F♯ · B → A (−2)
@@ -9320,7 +9320,7 @@ ii°
 Also subdominant, 2 notes shared
 keeps B–D · F♯ → G♯ (+2)
 D
-VI
+♭VI
 Also subdominant, 2 notes shared
 keeps D–F♯ · B → A (−2)
 Color it
@@ -9422,13 +9422,13 @@ Same root, the 3rd rises a half step: minor turns major. Here it lands back in t
 keeps C♯–G♯ · E → E♯ (+1)
 R
 E
-v → VII
+v → ♭VII
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 keeps E–G♯ · C♯ → B (−2)
 L
 A
-v → III
+v → ♭III
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
 keeps C♯–E · G♯ → A (+1)
@@ -9469,7 +9469,7 @@ V
 Also dominant, 2 notes shared
 keeps C♯–G♯ · E → E♯ (+1)
 E
-VII
+♭VII
 Also dominant, 2 notes shared
 keeps E–G♯ · C♯ → B (−2)
 Color it
@@ -9525,9 +9525,9 @@ home
 The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s.
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1)
 D
-V → VI
+V → ♭VI
 Deceptive cadence
-Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → VI).
+Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
 F♯
 V → I
@@ -9542,9 +9542,9 @@ Predominant to dominant
 iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
 D
-VI → V
+♭VI → V
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 G♯°
 ii° → V
@@ -9611,12 +9611,12 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps E♯ · C♯ → C (−1), G♯ → A (+1)
 A
-III
+♭III
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps C♯ · E♯ → E (−1), G♯ → A (+1)
 E
-VII
+♭VII
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps G♯ · C♯ → B (−2), E♯ → E (−1)
@@ -9649,13 +9649,13 @@ A♭ major
 F♯ major
 (V)
 A♯ minor
-(III)
+(♭III)
 ·
 F minor
-(VI)
+(♭VI)
 ·
 D♯ minor
-(VII)
+(♭VII)
 ·
 F♯ minor
 (V)
@@ -9672,7 +9672,7 @@ F♯
 A
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VI, the ♭6 chord, in F♯ minor
+♭VI in F♯ minor
 ·
 subdominant
 From F♯m:
@@ -9682,58 +9682,58 @@ TD₁₂ 4.04
 Where it goes
 What the ear expects next, the strongest and commonest first.
 E
-VI → VII
+♭VI → ♭VII
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 C♯
-VI → V
+♭VI → V
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 Bm
-VI → iv
+♭VI → iv
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps D–F♯ · A → B (+2)
 G♯°
-VI → ii°
+♭VI → ii°
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps D · F♯ → G♯ (+2), A → B (+2)
 A
-VI → III
+♭VI → ♭III
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps A · D → C♯ (−1), F♯ → E (−2)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 F♯m
-i → VI
+i → ♭VI
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps F♯–A · C♯ → D (+1)
 C♯7
-V7 → VI
+V7 → ♭VI
 Deceptive cadence
-The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: VI in place of i.
+The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 E
-VII → VI
+♭VII → ♭VI
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 E → D (−2), G♯ → F♯ (−2), B → A (−2)
 A
-III → VI
+♭III → ♭VI
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps A · C♯ → D (+1), E → F♯ (+2)
 E♭7
-subV7 of VI → VI
+subV7 of ♭VI → ♭VI
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
@@ -9746,13 +9746,13 @@ Same root, the 3rd drops a half step: major turns minor.
 keeps D–A · F♯ → F (−1)
 R
 Bm
-VI → iv
+♭VI → iv
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps D–F♯ · A → B (+2)
 L
 F♯m
-VI → i
+♭VI → i
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps F♯–A · D → C♯ (−1)
@@ -9792,8 +9792,8 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
 F♯m
 i
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps F♯–A · D → C♯ (−1)
 Bm
 iv
@@ -9818,13 +9818,13 @@ A major
 G major
 (V)
 B minor
-(III)
+(♭III)
 ·
 F♯ minor
-(VI)
+(♭VI)
 ·
 E minor
-(VII)
+(♭VII)
 ·
 G minor
 (V)
@@ -9841,10 +9841,10 @@ G♯
 B
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VII, the chord on the ♭7, in F♯ minor
+♭VII in F♯ minor
 ·
 dominant
-No leading tone: a weak, modal pull home. It is also V of III (E → A).
+No leading tone: a weak, modal pull home. It is also V of ♭III (E → A).
 From F♯m:
 VL 5
 ·
@@ -9852,49 +9852,49 @@ TD₁₂ 7.95
 Where it goes
 What the ear expects next, the strongest and commonest first.
 A
-VII → III
+♭VII → ♭III
 Descending fifth
-VII is the dominant of the relative major.
+♭VII is the dominant of the relative major.
 keeps E · G♯ → A (+1), B → C♯ (+2)
 F♯m
-VII → i
+♭VII → i
 Subtonic cadence
 home
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 E → F♯ (+2), G♯ → A (+1), B → C♯ (+2)
 D
-VII → VI
+♭VII → ♭VI
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 E → D (−2), G♯ → F♯ (−2), B → A (−2)
 F♯
-VII → I
+♭VII → I
 Mixolydian cadence
 The rock close: up a whole step to home, as in ♭VI → ♭VII → I.
 E → F♯ (+2), G♯ → A♯ (+2), B → C♯ (+2)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 F♯m
-i → VII
+i → ♭VII
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 D
-VI → VII
+♭VI → ♭VII
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 Bm
-iv → VII
+iv → ♭VII
 Descending fifth
-iv–VII–III: the circle of fifths toward the relative major.
+iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps B · D → E (+2), F♯ → G♯ (+2)
 B7
-V7 of VII → VII
+V7 of ♭VII → ♭VII
 Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
@@ -9906,7 +9906,7 @@ A
 E
 G♯
 F7
-subV7 of VII → VII
+subV7 of ♭VII → ♭VII
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to ♭7
@@ -9920,13 +9920,13 @@ Same root, the 3rd drops a half step: major turns minor.
 keeps E–B · G♯ → G (−1)
 R
 C♯m
-VII → v
+♭VII → v
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps E–G♯ · B → C♯ (+2)
 L
 G♯m
-VII → ii
+♭VII → ii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 two notes stay, ♭7 falls to 6, the Dorian 6th (ii here is minor, not the diatonic ii°)
@@ -9989,13 +9989,13 @@ B major
 A major
 (V)
 C♯ minor
-(III)
+(♭III)
 ·
 G♯ minor
-(VI)
+(♭VI)
 ·
 F♯ minor
-(VII)
+(♭VII)
 ·
 A minor
 (V)
@@ -10061,9 +10061,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps F♯ · B → A (−2), D → C♯ (−1)
 E
-VII → i7
+♭VII → i7
 Subtonic cadence
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 keeps E · G♯ → A (+1), B → A (−2)
 E♯°7
@@ -10113,13 +10113,13 @@ keeps F♯–A–C♯ · E → D♯ (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 A
-III
+♭III
 Also tonic, 3 notes shared
 keeps A–C♯–E · F♯ → E (−2)
 D
-VI
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps F♯–A · C♯ → D (+1), E → D (−2)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -10159,7 +10159,7 @@ Minor ii–V
 The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone.
 keeps G♯–B · D → C♯ (−1), F♯ → E♯ (−1)
 A
-iiø7 → III
+iiø7 → ♭III
 Leading-tone 7th
 A dominant 9th without its root: every note steps into the major chord a half step up.
 G♯ → A (+1), B → A (−2), D → C♯ (−1), F♯ → E (−2)
@@ -10171,9 +10171,9 @@ Within the predominant
 iv–ii°: they share two notes and the same job before V.
 keeps B–D–F♯
 D
-VI → iiø7
+♭VI → iiø7
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps D–F♯ · A → G♯ (−1)
 F♯m
 i → iiø7
@@ -10207,7 +10207,7 @@ iv
 Also subdominant, 3 notes shared
 keeps B–D–F♯ · G♯ → F♯ (−2)
 D
-VI
+♭VI
 Also subdominant, 2 notes shared
 keeps D–F♯ · G♯ → A (+1), B → A (−2)
 
@@ -10226,51 +10226,51 @@ E
 G♯
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-IIImaj7, the ♭3 chord, in F♯ minor
+♭IIImaj7 in F♯ minor
 ·
 tonic
 Where it goes
 What the ear expects next, the strongest and commonest first.
 D
-IIImaj7 → VI
+♭IIImaj7 → ♭VI
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps A · C♯ → D (+1), E → F♯ (+2), G♯ → A (+1)
 E
-IIImaj7 → VII
+♭IIImaj7 → ♭VII
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps E–G♯ · A → G♯ (−1), C♯ → B (−2)
 Dmaj7
-IIImaj7 → VImaj7
+♭IIImaj7 → ♭VImaj7
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A–C♯ · E → D (−2), G♯ → F♯ (−2)
 F♯m7
-IIImaj7 → i7
+♭IIImaj7 → i7
 Relative minor
 To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root.
 keeps A–C♯–E · G♯ → F♯ (−2)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 E
-VII → IIImaj7
+♭VII → ♭IIImaj7
 Descending fifth
-VII is the dominant of the relative major.
+♭VII is the dominant of the relative major.
 keeps E–G♯ · B → A (−2)
 F♯m
-i → IIImaj7
+i → ♭IIImaj7
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
 keeps A–C♯ · F♯ → E (−2)
 D
-VI → IIImaj7
+♭VI → ♭IIImaj7
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps A · D → C♯ (−1), F♯ → E (−2)
 B♭7
-subV7 of III → IIImaj7
+subV7 of ♭III → ♭IIImaj7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps A♭ · B♭ → A (−1), D → C♯ (−1), F → E (−1)
@@ -10331,7 +10331,7 @@ home
 In a minor key, iv falls back to i: the minor “Amen”.
 keeps F♯–A · B → A (−2), D → C♯ (−1)
 E7
-iv7 → VII7
+iv7 → ♭VII7
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B–D · F♯ → E (−2), A → G♯ (−1)
@@ -10360,9 +10360,9 @@ E
 B
 D
 D
-VI → iv7
+♭VI → iv7
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 keeps D–F♯–A
 C7
 subV7 of iv → iv7
@@ -10409,7 +10409,7 @@ ii°
 Also subdominant, 2 notes shared
 keeps B–D · F♯ → G♯ (+2), A → G♯ (−1)
 D
-VI
+♭VI
 Also subdominant, 3 notes shared
 keeps D–F♯–A · B → A (−2)
 Color it
@@ -10447,9 +10447,9 @@ home
 Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close.
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 D
-V7 → VI
+V7 → ♭VI
 Deceptive cadence
-The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: VI in place of i.
+The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 F♯
@@ -10465,9 +10465,9 @@ Predominant to dominant
 iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
 keeps B · D → C♯ (−1), F♯ → E♯ (−1)
 D
-VI → V7
+♭VI → V7
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 G♯°
 ii° → V7
@@ -10542,7 +10542,7 @@ v
 Also dominant, 2 notes shared
 keeps C♯–G♯ · E♯ → E (−1), B → C♯ (+2)
 E
-VII
+♭VII
 Also dominant, 2 notes shared
 keeps G♯–B · C♯ → B (−2), E♯ → E (−1)
 Color it
@@ -10567,68 +10567,68 @@ A
 C♯
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-VImaj7, the ♭6 chord, in F♯ minor
+♭VImaj7 in F♯ minor
 ·
 subdominant
 Where it goes
 What the ear expects next, the strongest and commonest first.
 E
-VImaj7 → VII
+♭VImaj7 → ♭VII
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 C♯
-VImaj7 → V
+♭VImaj7 → V
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 keeps C♯ · D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
 Bm
-VImaj7 → iv
+♭VImaj7 → iv
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps D–F♯ · A → B (+2), C♯ → D (+1)
 Bm7
-VImaj7 → iv7
+♭VImaj7 → iv7
 Relative minor
 To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root.
 keeps D–F♯–A · C♯ → B (−2)
 G♯°
-VImaj7 → ii°
+♭VImaj7 → ii°
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps D · F♯ → G♯ (+2), A → G♯ (−1), C♯ → B (−2)
 A
-VImaj7 → III
+♭VImaj7 → ♭III
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps A–C♯ · D → C♯ (−1), F♯ → E (−2)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 F♯m
-i → VImaj7
+i → ♭VImaj7
 Leading-tone exchange
 keeps F♯–A–C♯
 C♯7
-V7 → VImaj7
+V7 → ♭VImaj7
 Deceptive cadence
-The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: VI in place of i.
+The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 keeps C♯ · E♯ → F♯ (+1), G♯ → A (+1), B → D (+3)
 E
-VII → VImaj7
+♭VII → ♭VImaj7
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 E → D (−2), G♯ → A (+1), B → A (−2)
 A
-III → VImaj7
+♭III → ♭VImaj7
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps A–C♯ · E → D (−2)
 E♭7
-subV7 of VI → VImaj7
+subV7 of ♭VI → ♭VImaj7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps D♭ · E♭ → D (−1), G → F♯ (−1), B♭ → A (−1)
@@ -10650,8 +10650,8 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
 F♯m
 i
-VI stands in for i, 3 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI stands in for i, 3 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps F♯–A–C♯ · D → C♯ (−1)
 Bm
 iv
@@ -10682,19 +10682,19 @@ B
 D
 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-VII7, the chord on the ♭7, in F♯ minor
+♭VII7 in F♯ minor
 ·
 dominant
-No leading tone: a weak, modal pull home. It is also V of III (E → A).
+No leading tone: a weak, modal pull home. It is also V of ♭III (E → A).
 Where it goes
 What the ear expects next, the strongest and commonest first.
 A
-VII7 → III
+♭VII7 → ♭III
 Secondary dominant
 Its 3rd rises a half step to A, its 7th falls to A’s 3rd: for a moment A sounds like home.
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 F♯m
-VII7 → i
+♭VII7 → i
 Deceptive resolution
 home
 It points at the chord a 5th below, but the bass steps up to F♯m instead.
@@ -10702,24 +10702,24 @@ E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 F♯m
-i → VII7
+i → ♭VII7
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → D (+1)
 D
-VI → VII7
+♭VI → ♭VII7
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 keeps D · F♯ → E (−2), A → G♯ (−1)
 Bm
-iv → VII7
+iv → ♭VII7
 Descending fifth
-iv–VII–III: the circle of fifths toward the relative major.
+iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps B–D · F♯ → E (−2)
 B7
-V7 of VII → VII7
+V7 of ♭VII → ♭VII7
 Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
@@ -10731,7 +10731,7 @@ A
 E
 G♯
 F7
-subV7 of VII → VII7
+subV7 of ♭VII → ♭VII7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to ♭7
@@ -10830,7 +10830,7 @@ V
 Also dominant, 2 notes shared
 keeps E♯–G♯ · B → C♯ (+2)
 E
-VII
+♭VII
 Also dominant, 2 notes shared
 keeps G♯–B · E♯ → E (−1)
 
@@ -10932,12 +10932,12 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps A♯ · F♯ → E♯ (−1), C♯ → C𝄪 (+1)
 D
-VI
+♭VI
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps F♯ · A♯ → A (−1), C♯ → D (+1)
 A
-III
+♭III
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps C♯ · F♯ → E (−2), A♯ → A (−1)
@@ -10964,13 +10964,13 @@ C♯ major
 B major
 (V)
 D♯ minor
-(III)
+(♭III)
 ·
 A♯ minor
-(VI)
+(♭VI)
 ·
 G♯ minor
-(VII)
+(♭VII)
 ·
 B minor
 (V)
@@ -10991,8 +10991,8 @@ Outside F♯ minor
 · IV
 Dorian IV
 : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
-V of VII
-: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E sounds like home (B → E, V of VII → VII).
+V of ♭VII
+: A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment E sounds like home (B → E, V of ♭VII → ♭VII).
 From F♯m:
 VL 4
 ·
@@ -11006,7 +11006,7 @@ home
 The i–IV vamp of Dorian rock and soul, run back home: F♯ is held, and the raised 6th, D♯, falls back to 5.
 keeps F♯ · B → A (−2), D♯ → C♯ (−2)
 E
-IV → VII
+IV → ♭VII
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B · D♯ → E (+1), F♯ → G♯ (+2)
@@ -11087,7 +11087,7 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B · D♯ → D (−1), F♯ → G (+1)
 D
-VI
+♭VI
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps F♯ · B → A (−2), D♯ → D (−1)
@@ -11115,13 +11115,13 @@ F♯ major
 E major
 (V)
 G♯ minor
-(III)
+(♭III)
 ·
 D♯ minor
-(VI)
+(♭VI)
 ·
 C♯ minor
-(VII)
+(♭VII)
 ·
 E minor
 (V)
@@ -11154,12 +11154,12 @@ Neapolitan to dominant
 A predominant a half step above home, usually in first inversion: its ♭2 (G) falls to the leading tone (E♯) and its ♭6 to 5 (C♯). Dark and dramatic, mostly in minor keys.
 G → E♯ (−2), B → G♯ (−3), D → C♯ (−1)
 D
-♭II → VI
+♭II → ♭VI
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps D · G → F♯ (−1), B → A (−2)
 A
-♭II → III
+♭II → ♭III
 Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 G → A (+2), B → C♯ (+2), D → E (+2)
@@ -11229,7 +11229,7 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D · G → F (−2), B → B♭ (−1)
 E
-VII
+♭VII
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps B · G → G♯ (+1), D → E (+2)
@@ -11252,13 +11252,13 @@ D major
 C major
 (V)
 E minor
-(III)
+(♭III)
 ·
 B minor
-(VI)
+(♭VI)
 ·
 A minor
-(VII)
+(♭VII)
 ·
 C minor
 (V)
@@ -11296,7 +11296,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1)
 A
-II → III
+II → ♭III
 Up a half step
 The root rises a half step.
 G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1)
@@ -11356,7 +11356,7 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B♯ · G♯ → G (−1), D♯ → E (+1)
 E
-VII
+♭VII
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps G♯ · B♯ → B (−1), D♯ → E (+1)
@@ -11388,13 +11388,13 @@ E♭ major
 C♯ major
 (V)
 F minor
-(III)
+(♭III)
 ·
 C minor
-(VI)
+(♭VI)
 ·
 A♯ minor
-(VII)
+(♭VII)
 ·
 C♯ minor
 (V)
@@ -11431,7 +11431,7 @@ Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 A
-II7 → III
+II7 → ♭III
 Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to A instead.
 G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
@@ -11515,17 +11515,17 @@ C
 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside F♯ minor
-· VI7
+· ♭VI7
 Where it goes
 What the ear expects next, the strongest and commonest first.
 C♯
-VI7 → V
+♭VI7 → V
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: ♭6 slides down to 5
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1), C → C♯ (+1)
 C♯m
-VI7 → v
+♭VI7 → v
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 5
@@ -11533,23 +11533,23 @@ D → C♯ (−1), F♯ → E (−2), A → G♯ (−1), C → C♯ (+1)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 F♯m
-i → VI7
+i → ♭VI7
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps F♯–A · C♯ → D (+1)
 E
-VII → VI7
+♭VII → ♭VI7
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 E → D (−2), G♯ → A (+1), B → C (+1)
 A
-III → VI7
+♭III → ♭VI7
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps A · C♯ → D (+1), E → D (−2)
 E♭7
-subV7 of VI → VI7
+subV7 of ♭VI → ♭VI7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → C (−1)
@@ -11718,18 +11718,18 @@ To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1), D♯ → C♯ (−2)
 D
-i6 → VI
+i6 → ♭VI
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps F♯–A · C♯ → D (+1), D♯ → D (−1)
 E
-i6 → VII
+i6 → ♭VII
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → B (−2), D♯ → E (+1)
 A
-i6 → III
+i6 → ♭III
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
@@ -11766,9 +11766,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps F♯ · B → A (−2), D → C♯ (−1)
 E
-VII → i6
+♭VII → i6
 Subtonic cadence
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 E → D♯ (−1), G♯ → A (+1), B → A (−2)
 E♯°7
@@ -11861,13 +11861,13 @@ keeps F♯–A–C♯ · E♯ → E (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 A
-III
+♭III
 Also tonic, 2 notes shared
 keeps A–C♯ · F♯ → E (−2), E♯ → E (−1)
 D
-VI
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps F♯–A · C♯ → D (+1), E♯ → F♯ (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -12021,18 +12021,18 @@ To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps E · A → G♯ (−1), C → B (−1)
 F
-i → VI
+i → ♭VI
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps A–C · E → F (+1)
 G
-i → VII
+i → ♭VII
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 A → G (−2), C → B (−1), E → D (−2)
 C
-i → III
+i → ♭III
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
@@ -12069,9 +12069,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps A · D → C (−2), F → E (−1)
 G
-VII → i
+♭VII → i
 Subtonic cadence
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 G → A (+2), B → C (+1), D → E (+2)
 G♯°7
@@ -12097,14 +12097,14 @@ the ♭3 rises a half step: the same root, suddenly bright (the Picardy third)
 keeps A–E · C → C♯ (+1)
 R
 C
-i → III
+i → ♭III
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 brightening: ♭3 and 5 stay, 1 falls to ♭7
 keeps C–E · A → G (−2)
 L
 F
-i → VI
+i → ♭VI
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
 keeps A–C · E → F (+1)
@@ -12141,13 +12141,13 @@ keeps A · C → C♯ (+1), E → F♯ (+2)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 C
-III
+♭III
 Also tonic, 2 notes shared
 keeps C–E · A → G (−2)
 F
-VI
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps A–C · E → F (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -12196,7 +12196,7 @@ Predominant to dominant
 ii°–V: the minor-key ii–V. F → G♯ is an augmented 2nd. In part-writing F falls to E and the leading tone is reached from above.
 keeps B · D → E (+2), F → G♯ (+3)
 C
-ii° → III
+ii° → ♭III
 Leading-tone triad
 Its root, the leading tone, rises a half step to the root of the chord it leads to.
 B → C (+1), D → E (+2), F → G (+2)
@@ -12208,9 +12208,9 @@ Within the predominant
 iv–ii°: they share two notes and the same job before V.
 keeps D–F · A → B (+2)
 F
-VI → ii°
+♭VI → ii°
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps F · A → B (+2), C → D (+2)
 Am
 i → ii°
@@ -12244,7 +12244,7 @@ E
 G
 5
 Bright and stable: home in a major key, and its I, IV and V.
-III, the ♭3 chord, in A minor
+♭III in A minor
 ·
 tonic
 From Am:
@@ -12254,40 +12254,40 @@ TD₁₂ 3.17
 Where it goes
 What the ear expects next, the strongest and commonest first.
 F
-III → VI
+♭III → ♭VI
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps C · E → F (+1), G → A (+2)
 Dm
-III → iv
+♭III → iv
 Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 C → D (+2), E → F (+1), G → A (+2)
 G
-III → VII
+♭III → ♭VII
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps G · C → B (−1), E → D (−2)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 G
-VII → III
+♭VII → ♭III
 Descending fifth
-VII is the dominant of the relative major.
+♭VII is the dominant of the relative major.
 keeps G · B → C (+1), D → E (+2)
 Am
-i → III
+i → ♭III
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
 keeps C–E · A → G (−2)
 F
-VI → III
+♭VI → ♭III
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps C · F → E (−1), A → G (−2)
 D♭7
-subV7 of III → III
+subV7 of ♭III → ♭III
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 D♭ → C (−1), F → E (−1), A♭ → G (−1), C♭ → C (+1)
@@ -12300,14 +12300,14 @@ Same root, the 3rd drops a half step: major turns minor.
 keeps C–G · E → E♭ (−1)
 R
 Am
-III → i
+♭III → i
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 two notes stay, ♭7 rises to 1: back home
 keeps C–E · G → A (+2)
 L
 Em
-III → v
+♭III → v
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps E–G · C → B (−1)
@@ -12368,13 +12368,13 @@ G major
 F major
 (V)
 A minor
-(III)
+(♭III)
 ·
 E minor
-(VI)
+(♭VI)
 ·
 D minor
-(VII)
+(♭VII)
 ·
 F minor
 (V)
@@ -12413,9 +12413,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps A · D → C (−2), F → E (−1)
 G
-iv → VII
+iv → ♭VII
 Descending fifth
-iv–VII–III: the circle of fifths toward the relative major.
+iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps D · F → G (+2), A → B (+2)
 B°
 iv → ii°
@@ -12453,9 +12453,9 @@ G
 D
 F
 F
-VI → iv
+♭VI → iv
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps F–A · C → D (+2)
 E♭7
@@ -12474,7 +12474,7 @@ Same root, the 3rd rises a half step: minor turns major. Taking a chord from the
 keeps D–A · F → F♯ (+1)
 R
 F
-iv → VI
+iv → ♭VI
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 keeps F–A · D → C (−2)
@@ -12523,7 +12523,7 @@ ii°
 Also subdominant, 2 notes shared
 keeps D–F · A → B (+2)
 F
-VI
+♭VI
 Also subdominant, 2 notes shared
 keeps F–A · D → C (−2)
 Color it
@@ -12625,13 +12625,13 @@ Same root, the 3rd rises a half step: minor turns major. Here it lands back in t
 keeps E–B · G → G♯ (+1)
 R
 G
-v → VII
+v → ♭VII
 Relative major
 Two notes shared, same key signature: the root falls a whole step. The usual way to turn to the brighter side of the same key.
 keeps G–B · E → D (−2)
 L
 C
-v → III
+v → ♭III
 Leading-tone exchange
 Two notes shared: the 5th rises a half step to become the root of a major chord a major 3rd down.
 keeps E–G · B → C (+1)
@@ -12672,7 +12672,7 @@ V
 Also dominant, 2 notes shared
 keeps E–B · G → G♯ (+1)
 G
-VII
+♭VII
 Also dominant, 2 notes shared
 keeps G–B · E → D (−2)
 Color it
@@ -12728,9 +12728,9 @@ home
 The raised 7th still rises to the root and the bass falls a fifth; without the 7th there is no tritone, so the pull is plainer than V7’s.
 keeps E · G♯ → A (+1), B → C (+1)
 F
-V → VI
+V → ♭VI
 Deceptive cadence
-Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → VI).
+Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).
 E → F (+1), G♯ → A (+1), B → C (+1)
 A
 V → I
@@ -12745,9 +12745,9 @@ Predominant to dominant
 iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
 D → B (−3), F → E (−1), A → G♯ (−1)
 F
-VI → V
+♭VI → V
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 F → E (−1), A → G♯ (−1), C → B (−1)
 B°
 ii° → V
@@ -12814,12 +12814,12 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps G♯ · E → D♯ (−1), B → B♯ (+1)
 C
-III
+♭III
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps E · G♯ → G (−1), B → C (+1)
 G
-VII
+♭VII
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps B · E → D (−2), G♯ → G (−1)
@@ -12852,13 +12852,13 @@ B major
 A major
 (V)
 C♯ minor
-(III)
+(♭III)
 ·
 G♯ minor
-(VI)
+(♭VI)
 ·
 F♯ minor
-(VII)
+(♭VII)
 ·
 A minor
 (V)
@@ -12875,7 +12875,7 @@ A
 C
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VI, the ♭6 chord, in A minor
+♭VI in A minor
 ·
 subdominant
 From Am:
@@ -12885,58 +12885,58 @@ TD₁₂ 4.04
 Where it goes
 What the ear expects next, the strongest and commonest first.
 G
-VI → VII
+♭VI → ♭VII
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 F → G (+2), A → B (+2), C → D (+2)
 E
-VI → V
+♭VI → V
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 F → E (−1), A → G♯ (−1), C → B (−1)
 Dm
-VI → iv
+♭VI → iv
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps F–A · C → D (+2)
 B°
-VI → ii°
+♭VI → ii°
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps F · A → B (+2), C → D (+2)
 C
-VI → III
+♭VI → ♭III
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps C · F → E (−1), A → G (−2)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 Am
-i → VI
+i → ♭VI
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps A–C · E → F (+1)
 E7
-V7 → VI
+V7 → ♭VI
 Deceptive cadence
-The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: VI in place of i.
+The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 G
-VII → VI
+♭VII → ♭VI
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 G → F (−2), B → A (−2), D → C (−2)
 C
-III → VI
+♭III → ♭VI
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps C · E → F (+1), G → A (+2)
 G♭7
-subV7 of VI → VI
+subV7 of ♭VI → ♭VI
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → F (+1)
@@ -12949,13 +12949,13 @@ Same root, the 3rd drops a half step: major turns minor.
 keeps F–C · A → A♭ (−1)
 R
 Dm
-VI → iv
+♭VI → iv
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps F–A · C → D (+2)
 L
 Am
-VI → i
+♭VI → i
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps A–C · F → E (−1)
@@ -12995,8 +12995,8 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
 Am
 i
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps A–C · F → E (−1)
 Dm
 iv
@@ -13021,13 +13021,13 @@ C major
 B♭ major
 (V)
 D minor
-(III)
+(♭III)
 ·
 A minor
-(VI)
+(♭VI)
 ·
 G minor
-(VII)
+(♭VII)
 ·
 B♭ minor
 (V)
@@ -13044,10 +13044,10 @@ B
 D
 5
 Bright and stable: home in a major key, and its I, IV and V.
-VII, the chord on the ♭7, in A minor
+♭VII in A minor
 ·
 dominant
-No leading tone: a weak, modal pull home. It is also V of III (G → C).
+No leading tone: a weak, modal pull home. It is also V of ♭III (G → C).
 From Am:
 VL 5
 ·
@@ -13055,49 +13055,49 @@ TD₁₂ 7.95
 Where it goes
 What the ear expects next, the strongest and commonest first.
 C
-VII → III
+♭VII → ♭III
 Descending fifth
-VII is the dominant of the relative major.
+♭VII is the dominant of the relative major.
 keeps G · B → C (+1), D → E (+2)
 Am
-VII → i
+♭VII → i
 Subtonic cadence
 home
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 G → A (+2), B → C (+1), D → E (+2)
 F
-VII → VI
+♭VII → ♭VI
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 G → F (−2), B → A (−2), D → C (−2)
 A
-VII → I
+♭VII → I
 Mixolydian cadence
 The rock close: up a whole step to home, as in ♭VI → ♭VII → I.
 G → A (+2), B → C♯ (+2), D → E (+2)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 Am
-i → VII
+i → ♭VII
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 A → G (−2), C → B (−1), E → D (−2)
 F
-VI → VII
+♭VI → ♭VII
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 F → G (+2), A → B (+2), C → D (+2)
 Dm
-iv → VII
+iv → ♭VII
 Descending fifth
-iv–VII–III: the circle of fifths toward the relative major.
+iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps D · F → G (+2), A → B (+2)
 D7
-V7 of VII → VII
+V7 of ♭VII → ♭VII
 Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
@@ -13109,7 +13109,7 @@ C
 G
 B
 A♭7
-subV7 of VII → VII
+subV7 of ♭VII → ♭VII
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to ♭7
@@ -13123,13 +13123,13 @@ Same root, the 3rd drops a half step: major turns minor.
 keeps G–D · B → B♭ (−1)
 R
 Em
-VII → v
+♭VII → v
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps G–B · D → E (+2)
 L
 Bm
-VII → ii
+♭VII → ii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 two notes stay, ♭7 falls to 6, the Dorian 6th (ii here is minor, not the diatonic ii°)
@@ -13192,13 +13192,13 @@ D major
 C major
 (V)
 E minor
-(III)
+(♭III)
 ·
 B minor
-(VI)
+(♭VI)
 ·
 A minor
-(VII)
+(♭VII)
 ·
 C minor
 (V)
@@ -13264,9 +13264,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps A · D → C (−2), F → E (−1)
 G
-VII → i7
+♭VII → i7
 Subtonic cadence
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 keeps G · B → C (+1), D → C (−2)
 G♯°7
@@ -13316,13 +13316,13 @@ keeps A–C–E · G → F♯ (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 C
-III
+♭III
 Also tonic, 3 notes shared
 keeps C–E–G · A → G (−2)
 F
-VI
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps A–C · E → F (+1), G → F (−2)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.
@@ -13362,7 +13362,7 @@ Minor ii–V
 The ii–V of a minor key (iiø7 → V7 → i). The root falls a 5th; the ♭5, the key’s ♭6, falls a half step to the dominant’s root, and the 7th falls to its 3rd, the leading tone.
 keeps B–D · F → E (−1), A → G♯ (−1)
 C
-iiø7 → III
+iiø7 → ♭III
 Leading-tone 7th
 A dominant 9th without its root: every note steps into the major chord a half step up.
 B → C (+1), D → C (−2), F → E (−1), A → G (−2)
@@ -13374,9 +13374,9 @@ Within the predominant
 iv–ii°: they share two notes and the same job before V.
 keeps D–F–A
 F
-VI → iiø7
+♭VI → iiø7
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps F–A · C → B (−1)
 Am
 i → iiø7
@@ -13410,7 +13410,7 @@ iv
 Also subdominant, 3 notes shared
 keeps D–F–A · B → A (−2)
 F
-VI
+♭VI
 Also subdominant, 2 notes shared
 keeps F–A · B → C (+1), D → C (−2)
 
@@ -13429,51 +13429,51 @@ G
 B
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-IIImaj7, the ♭3 chord, in A minor
+♭IIImaj7 in A minor
 ·
 tonic
 Where it goes
 What the ear expects next, the strongest and commonest first.
 F
-IIImaj7 → VI
+♭IIImaj7 → ♭VI
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps C · E → F (+1), G → A (+2), B → C (+1)
 G
-IIImaj7 → VII
+♭IIImaj7 → ♭VII
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps G–B · C → B (−1), E → D (−2)
 Fmaj7
-IIImaj7 → VImaj7
+♭IIImaj7 → ♭VImaj7
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps C–E · G → F (−2), B → A (−2)
 Am7
-IIImaj7 → i7
+♭IIImaj7 → i7
 Relative minor
 To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root.
 keeps C–E–G · B → A (−2)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 G
-VII → IIImaj7
+♭VII → ♭IIImaj7
 Descending fifth
-VII is the dominant of the relative major.
+♭VII is the dominant of the relative major.
 keeps G–B · D → C (−2)
 Am
-i → IIImaj7
+i → ♭IIImaj7
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
 keeps C–E · A → G (−2)
 F
-VI → IIImaj7
+♭VI → ♭IIImaj7
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps C · F → E (−1), A → G (−2)
 D♭7
-subV7 of III → IIImaj7
+subV7 of ♭III → ♭IIImaj7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps C♭ · D♭ → C (−1), F → E (−1), A♭ → G (−1)
@@ -13534,7 +13534,7 @@ home
 In a minor key, iv falls back to i: the minor “Amen”.
 keeps A–C · D → C (−2), F → E (−1)
 G7
-iv7 → VII7
+iv7 → ♭VII7
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps D–F · A → G (−2), C → B (−1)
@@ -13563,9 +13563,9 @@ G
 D
 F
 F
-VI → iv7
+♭VI → iv7
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 keeps F–A–C
 E♭7
 subV7 of iv → iv7
@@ -13612,7 +13612,7 @@ ii°
 Also subdominant, 2 notes shared
 keeps D–F · A → B (+2), C → B (−1)
 F
-VI
+♭VI
 Also subdominant, 3 notes shared
 keeps F–A–C · D → C (−2)
 Color it
@@ -13650,9 +13650,9 @@ home
 Harmonic minor raises the 7th to make a leading tone; V7–i is the strongest close.
 keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 F
-V7 → VI
+V7 → ♭VI
 Deceptive cadence
-The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: VI in place of i.
+The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 A
@@ -13668,9 +13668,9 @@ Predominant to dominant
 iv–V: the minor key’s main approach to its dominant, V, which takes the raised 7th.
 keeps D · F → E (−1), A → G♯ (−1)
 F
-VI → V7
+♭VI → V7
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 F → E (−1), A → G♯ (−1), C → B (−1)
 B°
 ii° → V7
@@ -13745,7 +13745,7 @@ v
 Also dominant, 2 notes shared
 keeps E–B · G♯ → G (−1), D → E (+2)
 G
-VII
+♭VII
 Also dominant, 2 notes shared
 keeps B–D · E → D (−2), G♯ → G (−1)
 Color it
@@ -13770,68 +13770,68 @@ C
 E
 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-VImaj7, the ♭6 chord, in A minor
+♭VImaj7 in A minor
 ·
 subdominant
 Where it goes
 What the ear expects next, the strongest and commonest first.
 G
-VImaj7 → VII
+♭VImaj7 → ♭VII
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 F → G (+2), A → G (−2), C → B (−1), E → D (−2)
 E
-VImaj7 → V
+♭VImaj7 → V
 Down a half step
-VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–VII–VI–V.
+♭VI–V: the bass falls a half step onto the dominant, the last step of the Andalusian cadence i–♭VII–♭VI–V.
 keeps E · F → E (−1), A → G♯ (−1), C → B (−1)
 Dm
-VImaj7 → iv
+♭VImaj7 → iv
 Relative step
-VI and iv share two notes: both lean away from home.
+♭VI and iv share two notes: both lean away from home.
 two notes stay, ♭3 rises to 4
 keeps F–A · C → D (+2), E → F (+1)
 Dm7
-VImaj7 → iv7
+♭VImaj7 → iv7
 Relative minor
 To its relative minor, a quiet change of mood. Note by note: three notes stay; the 7th steps down to the new root.
 keeps F–A–C · E → D (−2)
 B°
-VImaj7 → ii°
+♭VImaj7 → ii°
 Descending fifth
-VI–ii°: one step of the circle of fifths toward V.
+♭VI–ii°: one step of the circle of fifths toward V.
 keeps F · A → B (+2), C → B (−1), E → D (−2)
 C
-VImaj7 → III
+♭VImaj7 → ♭III
 Plagal motion
-VI–III is IV–I of the relative major.
+♭VI–♭III is IV–I of the relative major.
 keeps C–E · F → E (−1), A → G (−2)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 Am
-i → VImaj7
+i → ♭VImaj7
 Leading-tone exchange
 keeps A–C–E
 E7
-V7 → VImaj7
+V7 → ♭VImaj7
 Deceptive cadence
-The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: VI in place of i.
+The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6: ♭VI in place of i.
 the deceptive cadence: the raised 7 still rises to 1, but 5 rises to ♭6
 keeps E · G♯ → A (+1), B → C (+1), D → F (+3)
 G
-VII → VImaj7
+♭VII → ♭VImaj7
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 G → F (−2), B → C (+1), D → C (−2)
 C
-III → VImaj7
+♭III → ♭VImaj7
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps C–E · G → F (−2)
 G♭7
-subV7 of VI → VImaj7
+subV7 of ♭VI → ♭VImaj7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 keeps F♭ · G♭ → F (−1), B♭ → A (−1), D♭ → C (−1)
@@ -13853,8 +13853,8 @@ Stands in for
 Chords that can do the same job: swap one in for variety.
 Am
 i
-VI stands in for i, 3 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI stands in for i, 3 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps A–C–E · F → E (−1)
 Dm
 iv
@@ -13885,19 +13885,19 @@ D
 F
 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-VII7, the chord on the ♭7, in A minor
+♭VII7 in A minor
 ·
 dominant
-No leading tone: a weak, modal pull home. It is also V of III (G → C).
+No leading tone: a weak, modal pull home. It is also V of ♭III (G → C).
 Where it goes
 What the ear expects next, the strongest and commonest first.
 C
-VII7 → III
+♭VII7 → ♭III
 Secondary dominant
 Its 3rd rises a half step to C, its 7th falls to C’s 3rd: for a moment C sounds like home.
 keeps G · B → C (+1), D → C (−2), F → E (−1)
 Am
-VII7 → i
+♭VII7 → i
 Deceptive resolution
 home
 It points at the chord a 5th below, but the bass steps up to Am instead.
@@ -13905,24 +13905,24 @@ G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 Am
-i → VII7
+i → ♭VII7
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 A → G (−2), C → B (−1), E → F (+1)
 F
-VI → VII7
+♭VI → ♭VII7
 Aeolian rise
-VI–VII, on the way back to i without a leading tone.
+♭VI–♭VII, on the way back to i without a leading tone.
 the Aeolian rise: up a whole step, on toward home
 keeps F · A → G (−2), C → B (−1)
 Dm
-iv → VII7
+iv → ♭VII7
 Descending fifth
-iv–VII–III: the circle of fifths toward the relative major.
+iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps D–F · A → G (−2)
 D7
-V7 of VII → VII7
+V7 of ♭VII → ♭VII7
 Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
@@ -13934,7 +13934,7 @@ C
 G
 B
 A♭7
-subV7 of VII → VII7
+subV7 of ♭VII → ♭VII7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to ♭7
@@ -14033,7 +14033,7 @@ V
 Also dominant, 2 notes shared
 keeps G♯–B · D → E (+2)
 G
-VII
+♭VII
 Also dominant, 2 notes shared
 keeps B–D · G♯ → G (−1)
 
@@ -14135,12 +14135,12 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps C♯ · A → G♯ (−1), E → E♯ (+1)
 F
-VI
+♭VI
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps A · C♯ → C (−1), E → F (+1)
 C
-III
+♭III
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps E · A → G (−2), C♯ → C (−1)
@@ -14167,13 +14167,13 @@ E major
 D major
 (V)
 F♯ minor
-(III)
+(♭III)
 ·
 C♯ minor
-(VI)
+(♭VI)
 ·
 B minor
-(VII)
+(♭VII)
 ·
 D minor
 (V)
@@ -14194,8 +14194,8 @@ Outside A minor
 · IV
 Dorian IV
 : The raised 6th of melodic minor and Dorian turns iv major: the bright i–IV of folk, soul and rock.
-V of VII
-: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G sounds like home (D → G, V of VII → VII).
+V of ♭VII
+: A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment G sounds like home (D → G, V of ♭VII → ♭VII).
 From Am:
 VL 4
 ·
@@ -14209,7 +14209,7 @@ home
 The i–IV vamp of Dorian rock and soul, run back home: A is held, and the raised 6th, F♯, falls back to 5.
 keeps A · D → C (−2), F♯ → E (−2)
 G
-IV → VII
+IV → ♭VII
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps D · F♯ → G (+1), A → B (+2)
@@ -14290,7 +14290,7 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D · F♯ → F (−1), A → B♭ (+1)
 F
-VI
+♭VI
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps A · D → C (−2), F♯ → F (−1)
@@ -14318,13 +14318,13 @@ A major
 G major
 (V)
 B minor
-(III)
+(♭III)
 ·
 F♯ minor
-(VI)
+(♭VI)
 ·
 E minor
-(VII)
+(♭VII)
 ·
 G minor
 (V)
@@ -14357,12 +14357,12 @@ Neapolitan to dominant
 A predominant a half step above home, usually in first inversion: its ♭2 (B♭) falls to the leading tone (G♯) and its ♭6 to 5 (E). Dark and dramatic, mostly in minor keys.
 B♭ → G♯ (−2), D → B (−3), F → E (−1)
 F
-♭II → VI
+♭II → ♭VI
 Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps F · B♭ → A (−1), D → C (−2)
 C
-♭II → III
+♭II → ♭III
 Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 B♭ → C (+2), D → E (+2), F → G (+2)
@@ -14432,7 +14432,7 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps F · B♭ → A♭ (−2), D → D♭ (−1)
 G
-VII
+♭VII
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps D · B♭ → B (+1), F → G (+2)
@@ -14455,13 +14455,13 @@ F major
 E♭ major
 (V)
 G minor
-(III)
+(♭III)
 ·
 D minor
-(VI)
+(♭VI)
 ·
 C minor
-(VII)
+(♭VII)
 ·
 E♭ minor
 (V)
@@ -14499,7 +14499,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B · D♯ → E (+1), F♯ → G (+1)
 C
-II → III
+II → ♭III
 Up a half step
 The root rises a half step.
 B → C (+1), D♯ → E (+1), F♯ → G (+1)
@@ -14559,7 +14559,7 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D♯ · B → A♯ (−1), F♯ → F𝄪 (+1)
 G
-VII
+♭VII
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps B · D♯ → D (−1), F♯ → G (+1)
@@ -14591,13 +14591,13 @@ F♯ major
 E major
 (V)
 G♯ minor
-(III)
+(♭III)
 ·
 D♯ minor
-(VI)
+(♭VI)
 ·
 C♯ minor
-(VII)
+(♭VII)
 ·
 E minor
 (V)
@@ -14634,7 +14634,7 @@ Secondary dominant
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 C
-II7 → III
+II7 → ♭III
 Deceptive resolution
 It points at the chord a 5th below, but the bass steps up to C instead.
 B → C (+1), D♯ → E (+1), F♯ → G (+1), A → G (−2)
@@ -14718,17 +14718,17 @@ E♭
 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
 Outside A minor
-· VI7
+· ♭VI7
 Where it goes
 What the ear expects next, the strongest and commonest first.
 E
-VI7 → V
+♭VI7 → V
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: ♭6 slides down to 5
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Em
-VI7 → v
+♭VI7 → v
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 the tritone substitute: its root slides down a half step to 5
@@ -14736,23 +14736,23 @@ F → E (−1), A → G (−2), C → B (−1), E♭ → E (+1)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 Am
-i → VI7
+i → ♭VI7
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps A–C · E → F (+1)
 G
-VII → VI7
+♭VII → ♭VI7
 Down a whole step
-VII–VI: the bass keeps falling, the middle of the Andalusian cadence i–VII–VI–V.
+♭VII–♭VI: the bass keeps falling, the middle of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian step: down a whole step
 G → F (−2), B → C (+1), D → E♭ (+1)
 C
-III → VI7
+♭III → ♭VI7
 Descending fifth
-III–VI in the circle of fifths.
+♭III–♭VI in the circle of fifths.
 keeps C · E → F (+1), G → F (−2)
 G♭7
-subV7 of VI → VI7
+subV7 of ♭VI → ♭VI7
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 G♭ → F (−1), B♭ → A (−1), D♭ → C (−1), F♭ → E♭ (−1)
@@ -14921,18 +14921,18 @@ To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps E · A → G♯ (−1), C → B (−1), F♯ → E (−2)
 F
-i6 → VI
+i6 → ♭VI
 Leading-tone exchange
 The 5th rises a half step and two notes stay.
 keeps A–C · E → F (+1), F♯ → F (−1)
 G
-i6 → VII
+i6 → ♭VII
 Down a whole step
-The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.
+The bass steps down a whole step: the first step of the Andalusian cadence i–♭VII–♭VI–V.
 the Andalusian descent begins: home steps down a whole step
 A → G (−2), C → B (−1), E → D (−2), F♯ → G (+1)
 C
-i6 → III
+i6 → ♭III
 Relative major
 The same seven notes, re-rooted on the brighter chord.
 brightening: same seven notes, re-rooted
@@ -14969,9 +14969,9 @@ The root is held as a common tone: a soft close.
 soft, plagal: ♭6 falls to 5
 keeps A · D → C (−2), F → E (−1)
 G
-VII → i6
+♭VII → i6
 Subtonic cadence
-From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.
+From a whole step below with no leading tone; as ♭VI–♭VII–i it is the Aeolian cadence, common in rock and film.
 the subtonic cadence: ♭7 climbs a whole step to 1, with no leading tone
 G → F♯ (−1), B → C (+1), D → C (−2)
 G♯°7
@@ -15064,13 +15064,13 @@ keeps A–C–E · G♯ → G (−1)
 Stands in for
 Chords that can do the same job: swap one in for variety.
 C
-III
+♭III
 Also tonic, 2 notes shared
 keeps C–E · A → G (−2), G♯ → G (−1)
 F
-VI
-VI stands in for i, 2 notes shared
-That is why V → VI is the deceptive cadence: the ear expects i and hears VI.
+♭VI
+♭VI stands in for i, 2 notes shared
+That is why V → ♭VI is the deceptive cadence: the ear expects i and hears ♭VI.
 keeps A–C · E → F (+1), G♯ → A (+1)
 Color it
 The same root, other colors: add a 6th, a 7th, a 9th, or suspend the 3rd.

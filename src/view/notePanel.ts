@@ -4,7 +4,7 @@ import { mod, xy, type Pt } from '../core/cd';
 import { CHORD_TYPES, chordOn, noteInKey, type ChordType } from './notes';
 import { H, S, warnIcon } from './svg';
 import { pcOf, pretty } from './theory';
-import type { Key } from './transitions';
+import { shownNumeral, type Key } from './transitions';
 
 export interface ChordShape { name: string; root: number; shape: Pt[] }
 export interface NotePanelEvents { chord(c: ChordShape | null): void; close(): void }
@@ -72,7 +72,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   const chordRow = (name: string, numeral: string, root: string, sym: string, what: string) => {
     const t = typeOf(sym === '7' || sym === 'maj7' || sym === 'm7' || sym === 'ø7' || sym === '°' || sym === 'm' ? sym : '');
     const b = H('button', { type: 'button', class: 'irow' }, H('span', { class: 'itxt' },
-      H('span', { class: 'ihead' }, H('b', {}, pretty(name)), H('span', { class: 'rn' }, `(${numeral})`), H('span', { class: 'term' }, what))));
+      H('span', { class: 'ihead' }, H('b', {}, pretty(name)), H('span', { class: 'rn' }, `(${shownNumeral(numeral, key)})`), H('span', { class: 'term' }, what))));
     return H('li', {}, shows(b, { name: pretty(name), root: pcOf(root), shape: chordOn(root, t).shape }, ev));
   };
   const keyBody: Node[] = [];
@@ -83,13 +83,12 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   if (k.inChords.length) keyBody.push(sec(beginner ? `Chords in ${keyName} with ${n} in them` : `The key’s chords that hold ${n}`, H('ol', { class: 'into plain' },
     ...k.inChords.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, beginner ? '' : `its ${c.part}`)))));
   if (k.onIt.length && !beginner) keyBody.push(sec(`The key’s chords on ${n}`, H('ol', { class: 'into plain' },
-    ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, c.quality === '7' && key.kind === 'm' ? 'with the raised 7th (harmonic minor)' : '')))));
+    ...k.onIt.map(c => chordRow(c.chord, c.numeral, c.root, c.quality, c.quality === '7' && key.kind === 'm' && (pcOf(c.root) - pcOf(key.tonic) + 12) % 12 === 7 ? 'with the raised 7th (harmonic minor)' : ''   /* only V7 holds it (R7E1) */)))));
   if (k.facts.length && !beginner) keyBody.push(sec('Worth knowing', H('ul', { class: 'facts' }, ...k.facts.map(f => H('li', {}, f)))));
   // its pure pitch: Advanced only, from the lattice point clicked (N5)
   if (adv && pure?.length) keyBody.push(sec('Pure pitch', H('ul', { class: 'facts' }, ...pure.map(f => H('li', {}, f)))));
-  // one numbering for notes, said once (decision 2); a minor key's chord numerals are the classical convention
-  const counts = `Degrees count from the tonic, ${pretty(key.tonic)}, against the major scale.`
-    + (key.kind && !beginner ? ` Chord numerals follow the key’s own scale (i, ii°, III, iv, v, VI, VII, and V for the major dominant): a convention.` : '');
+  // one count for notes and chords, said once (decisions 2, 26)
+  const counts = `Degrees count from the tonic, ${pretty(key.tonic)}, against the major scale.`;
   box.append(group(beginner ? `${n} in ${keyName}` : `Note ${n}: in the context of the key of ${keyName}`, counts, ...keyBody));
 
   // ---- chords built on it, in any key (Beginner: the major and minor chords only)

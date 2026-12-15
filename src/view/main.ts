@@ -78,6 +78,8 @@ function layersNow(): Layers {
   const L = settings.layers, b = settings.level === 'beginner';
   return { ...L, vl: b ? false : L.vl, td: b ? false : L.td, color: b ? settings.colorB : L.color, level: settings.level,
     oneName: ns => beginnerChordName(ns[0], keyOf()),
+    // a minor home's chords in the one count, ♭III ♭VI ♭VII (decision 26)
+    ...(home[1] ? { numeralAs: bluesNumeral } : {}),
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
     pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
 }

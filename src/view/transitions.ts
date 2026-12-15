@@ -51,6 +51,12 @@ export function numeralOf(key: Key, root: string, q: Quality): string {
   if (!n) return '';
   return q === '7' || q === 'm7' ? n + '7' : q === '°7' ? n + '7' : n;
 }
+/** Decision 26: one count on screen, the guitarist's and jazz count, against the major scale. A minor key's chords on
+ *  its ♭3, ♭6 and ♭7 are written ♭III, ♭VI, ♭VII, as its notes read ♭3, ♭6, ♭7 (i ii° ♭III iv v ♭VI ♭VII; V and
+ *  vii° on the raised 7th). The tables and the notes' data stay on the classical count, as addresses; every numeral
+ *  shown in a minor key passes through here, in a numeral or in a sentence. */
+export const countMinor = (s: string) => s.replace(/(^|[^♭♯A-Za-z])(VII|VI|III)(?![IVX])/g, '$1♭$2');
+export const shownNumeral = (s: string, key: Key) => key.kind === 'm' ? countMinor(s) : s;
 /** an applied numeral ("V7/ii"), or '' when the chord it points at has no numeral of its own */
 export const applied = (head: string, target: string) => target ? `${head}/${target}` : '';
 /** its Roman numeral in the key: the core triad's numeral, then the rest of its symbol (V7, Imaj7, iiø7, Vsus4) */

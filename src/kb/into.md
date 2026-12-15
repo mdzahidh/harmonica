@@ -4,7 +4,7 @@ summary: Moves that lead into a chord in the home key: the chords that lead here
 group: Moving between chords
 ---
 
-What leads into a chord depends on its job in the key. Home is reached by cadences: V7 → I (authentic), IV → I (plagal), and their relatives. Other chords are reached by the usual flow of harmony, from home to the predominant chords (IV, ii) to the dominant (V) and back, and by their own dominant 7th (a secondary dominant), which makes them sound like home for a moment. So the same G is approached differently in G major (as home), in C major (as V) and in A minor (as VII).
+What leads into a chord depends on its job in the key. Home is reached by cadences: V7 → I (authentic), IV → I (plagal), and their relatives. Other chords are reached by the usual flow of harmony, from home to the predominant chords (IV, ii) to the dominant (V) and back, and by their own dominant 7th (a secondary dominant), which makes them sound like home for a moment. So the same G is approached differently in G major (as home), in C major (as V) and in A minor (as ♭VII).
 
 ## The math
 
