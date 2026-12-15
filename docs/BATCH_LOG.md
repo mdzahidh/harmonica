@@ -5,6 +5,28 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-14 · RR5, Each level clean (batch, Claude Fable 5.2)
+
+**Done, one commit each, each with unit tests over every key and a ui-check scenario:**
+
+| Task | Commit | What a Beginner now reads |
+|---|---|---|
+| RR5.1 K35 | 63514ea | The chord panel in plain, true words. A chord type's line has no term the level lacks: G7 is "Restless: it wants to move on, most often to the chord a 5th below. The three chords of a blues."; B° "Tense and unstable: it does not rest, it leads on to another chord"; m7♭5 is called "minor 7th flat 5 (m7♭5)". A half-step row reads "One note moves a half step" (true of every such row: one note, one fret). A chord from outside is headed by what it is: "Borrowed from C minor", "Home, turned major", "A half step above home". No P, R, L letters in the rows; a tritone substitute keeps its plain name and loses its "subV7 of III" numeral. **0 of 768 Beginner panels carry a listed term (444 before), in both browsers.** One line changed at every level: a major chord was "the I, IV and V of every song"; it is now "home in a major key, and its I, IV and V". |
+| RR5.2 B8 | abcf1a1 | The five chord changes of the blues, each as what it is in the 12 bars: "to the IV: the first change", "back home", "up to the V" (it opens the last line and, at the end, is the turnaround), "down to the IV", "home from the V". No guide tones, plagal return, retrogression or leading tone. |
+| RR5.3 M3, M6 | 70783b3 | The map gives each chord one name: the key's own spelling for the key's chords (E♭, never "E♭ / D♯"), the name players write for the others (E, not F♭). With Scale boundary on, the legend says what the red band is ("D°, the key's one diminished chord: tense and unstable") and the map no longer says "tritone" at Beginner. The diminished chord can be clicked by its name, at every level. |
+| RR5.4 H4, H5 | ff101eb | An ⓘ popup uses no listed term and no TD or VL at Beginner (four had: the scale boundary, the color code, the one-step moves, the minor pentatonic; each now has a plain answer). A tip is offered only at a level that has the control it points at: six tips wait for Intermediate (the lead marks, both pentatonics, the triads, the chord's scale button, the modes, the scale choice), and two have a Beginner wording. |
+
+**Decisions taken on your behalf (please check):**
+- *The list of terms a Beginner must not meet is unchanged* (`audit.json`; it is yours). The Blues rows are also held clear of "guide tone", "retrogression" and "leading tone" by their own test.
+- *A tritone substitute stays in Beginner's rows* where it is among the first three, as "A jazz pull from a half step above", without its numeral. Dropping the row was the other choice; it is true as it stands and the higher levels explain it.
+- *Beginner's popup for the color code gives no "Here" fact:* the fact is about tonal distance, which Beginner does not see.
+- *Beginner's tips stay how-to tips only* (no "Did you know?"). Your premise (F14) may want a few of those facts at Beginner; that is part of the question F14 asks, so nothing was changed.
+
+**Shelved, for you:** nothing new. Still waiting: **decision 16** (RR3.10, borrowed chords other than ♭VII) and **F14** (the premise, as a goal).
+
+**End checks:** `bin/test`: 439 unit tests, golden 38832/38832, story 657/657. `bin/ui-check --full`: 42 passed, 5 known, 0 failed in WebKit and in Chromium (the five known are RR6's and U5, U6). `bin/audit`: 3 High (U1–U3, RR6's, with you), 2 Medium (7 open Medium findings, 13 before; NECK-3, LAYOUT-4, LAYOUT-5 untested), 4 Low. `bin/release-check`: RR0–RR5 done but for RR3.10; what remains is RR6 (with you) and RR7 (the gate).
+
+
 ## 2026-12-14 · The fresh read of RR4 (review on Fable 5.2; fixes by Claude Fable 5.2)
 
 Two independent passes read RR4's changes without seeing our logs: 25 findings, **1 High, 10 Medium, 14 Low**
