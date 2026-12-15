@@ -140,7 +140,11 @@ export function keysOf(t: Triad) {
   const R = t.names[0];
   const maj: [number, number, string][] = t.kind ? [[6, 10, 'ii'], [5, 8, 'iii'], [2, 3, 'vi']] : [[0, 0, 'I'], [4, 7, 'IV'], [3, 5, 'V']];
   const min: [number, number, string][] = t.kind ? [[0, 0, 'i'], [4, 7, 'iv'], [3, 5, 'v']] : [[5, 9, 'III'], [2, 4, 'VI'], [1, 2, 'VII'], [3, 5, 'V']];
-  const fmt = (list: string[], rows: [number, number, string][]) => rows.map(([s, f, rn]) => ({ key: practical(spellUp(R, s, f), list), numeral: rn }));
+  // (a key written under its other name spells the chord on another letter: A♭ is V of C♯ minor written G♯, RR2D17)
+  const fmt = (list: string[], rows: [number, number, string][]) => rows.map(([s, f, rn]) => {
+    const key = practical(spellUp(R, s, f), list), there = pretty(spellUp(key, mod(7 - s, 7), mod(12 - f, 12)));
+    return { key, numeral: rn, ...(there !== pretty(R) ? { written: there + t.kind } : {}) };
+  });
   return { major: fmt(MAJOR_KEYS, maj), minor: fmt(MINOR_KEYS, min) };
 }
 

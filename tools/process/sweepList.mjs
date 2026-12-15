@@ -42,7 +42,8 @@ const where = p => `${p.chord} in ${p.key} (${p.lv})`;
 export const notHome = panels => panels.filter(p => p.tonic && !/home chord/i.test(p.text)).map(where);
 /** a higher level only adds: the rows, compared by pitch and type (Beginner reads G♯m where Intermediate reads A♭m) */
 export function lostAtHigher(panels) {
-  const byPitch = n => { const r = rootOf(n); return r ? `${pcOf(r[0])}${r[1]}` : n; }, by = {}, bad = [];
+  // (a °7 or + is one chord from any of its notes: G♯°7 is B♯°7, so it is matched by its notes, not its root)
+  const byPitch = n => { const r = rootOf(n); return !r ? n : r[1] === '°7' ? `${pcOf(r[0]) % 3}°7` : r[1] === '+' ? `${pcOf(r[0]) % 4}+` : `${pcOf(r[0])}${r[1]}`; }, by = {}, bad = [];
   for (const p of panels) (by[p.key + '|' + p.chord] ??= {})[p.lv] = new Set(p.rows.map(r => byPitch(r.name)));
   for (const [k, v] of Object.entries(by)) for (const [lo, hi] of [['beginner', 'intermediate'], ['intermediate', 'advanced']]) {
     if (!v[lo] || !v[hi]) continue;
@@ -57,11 +58,25 @@ export function duplicates(panels) {
       if (seen[k] && seen[k] !== r.name) bad.push(`${where(p)}: ${seen[k]} and ${r.name} under "${r.sec}"`); seen[k] ??= r.name; } }
   return bad;
 }
-/** no row names a chord on a root players do not write, unless the key has that note (F♭7 in E♭ is wrong; C♭ in G♭ is its IV) */
+/** the key's own letter for a flat degree it numbers (♭II ♭III ♭VI ♭VII of a major key, ♭II of a minor one): C♭ is ♭VII
+ *  of D♭, F♭ ♭II of E♭ (RR2D3) */
+const onFlatDegree = (root, tonic, minor) => {
+  const s = ((pcOf(root) - pcOf(tonic)) % 12 + 12) % 12, d = ((LETTERS.indexOf(root[0]) - LETTERS.indexOf(tonic[0])) % 7 + 7) % 7;
+  return (minor ? { 1: 1 } : { 1: 1, 3: 2, 8: 5, 10: 6 })[s] === d;
+};
+/** the chord's notes above its root take no double sharp or flat (C♭ E♭ G♭ does; F♭7, with E𝄫, does not) */
+const TONES = { '': [[2, 4], [4, 7]], m: [[2, 3], [4, 7]], '7': [[2, 4], [4, 7], [6, 10]], maj7: [[2, 4], [4, 7], [6, 11]], m7: [[2, 3], [4, 7], [6, 10]],
+  '6': [[2, 4], [4, 7], [5, 9]], m6: [[2, 3], [4, 7], [5, 9]], add9: [[2, 4], [4, 7], [1, 2]], sus4: [[3, 5], [4, 7]], sus2: [[1, 2], [4, 7]],
+  maj9: [[2, 4], [4, 7], [6, 11], [1, 2]], '9': [[2, 4], [4, 7], [6, 10], [1, 2]], m9: [[2, 3], [4, 7], [6, 10], [1, 2]], mMaj7: [[2, 3], [4, 7], [6, 11]],
+  '13': [[2, 4], [4, 7], [6, 10], [1, 2], [5, 9]], '7♭9': [[2, 4], [4, 7], [6, 10], [1, 1]], '7sus4': [[3, 5], [4, 7], [6, 10]],
+  '+': [[2, 4], [4, 8]], '+7': [[2, 4], [4, 8], [6, 10]], '+maj7': [[2, 4], [4, 8], [6, 11]], '7♭5': [[2, 4], [4, 6], [6, 10]], '°': [[2, 3], [4, 6]], 'ø7': [[2, 3], [4, 6], [6, 10]] };
+const clean = (root, sym) => !!TONES[sym] && !/[𝄪𝄫]/.test(root) && TONES[sym].every(([st, f]) => !/[𝄪𝄫]|♯♯|♭♭/.test(up(root, st, f)));
+/** no row names a chord on a root players do not write, unless the key has that note (F♭7 in E♭ is wrong; C♭ in G♭ is
+ *  its IV) or it is the key's letter for a flat degree, with no double sharp or flat in the chord's name (C♭ in D♭) */
 export function oddSpellings(panels) {
   const bad = new Set();
-  for (const p of panels) { const minor = p.key.endsWith('m'), own = keyNotes(minor ? p.key.slice(0, -1) : p.key, minor);
-    for (const r of p.rows) { const c = rootOf(r.name); if (c && played(c[0]) !== c[0] && !own.includes(c[0])) bad.add(`${where(p)}: ${r.name}`); } }
+  for (const p of panels) { const minor = p.key.endsWith('m'), tonic = minor ? p.key.slice(0, -1) : p.key, own = keyNotes(tonic, minor);
+    for (const r of p.rows) { const c = rootOf(r.name); if (c && played(c[0]) !== c[0] && !own.includes(c[0]) && !(onFlatDegree(c[0], tonic, minor) && clean(c[0], c[1]))) bad.add(`${where(p)}: ${r.name}`); } }
   return [...bad];
 }
 /** the Beginner panels that use a listed term: { panels: n, hits: { word: count }, examples: { word: [lines] } } */

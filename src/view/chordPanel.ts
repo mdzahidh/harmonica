@@ -22,19 +22,17 @@ export interface ChordEvents extends PanelEvents { upper: ShapeEvents }
 
 // ---------------------------------------------------------------- plain words for Beginner
 // ---------------------------------------------------------------- one move: a row
-const voiceText = (held: string[], mv: VoiceMove[]) =>
-  [...(held.length ? [`keeps ${held.join('–')}`] : []), ...(mv.length ? [mv.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
+const voiceText = (held: string[], mv: VoiceMove[], noKeeps?: boolean) =>
+  [...(held.length && !noKeeps ? [`keeps ${held.join('–')}`] : []), ...(mv.length ? [mv.map(v => `${v.from} → ${v.to} (${v.frets > 0 ? '+' : '−'}${Math.abs(v.frets)})`).join(', ')] : [])].join(' · ');
 
 /** the panel's chord, at the near end of every row, and the key's tonic */
 interface Here { name: string; root: string; notes: string[]; tonic: string }
 function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
   const beginner = lv === 'beginner', of = (t: string) => ofNumeral(t, lv === 'advanced');
-  // Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret
-  // (A♭ and G♯m): the row says the two names are one note, where it says "same root"
-  const out = m.dir === 'out', plain = (t: string, home?: boolean) => {
-    const p = plainMove(t, !!home, { dir: m.dir, from: out ? here.name : m.other.name, to: out ? m.other.name : here.name,
-      fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic });
-    return here.root !== m.other.root && p.startsWith('Same root') ? p.replace('Same root', `Same root (${here.root} = ${m.other.root})`) : p; };
+  // (Beginner names each chord as players write it, so a chord and its other mood can differ in name on one fret, A♭
+  // and G♯m: no text bridges the two names, decision 26; the row names no note kept where they spell it two ways)
+  const out = m.dir === 'out', plain = (t: string, home?: boolean) => plainMove(t, !!home, { dir: m.dir, from: out ? here.name : m.other.name,
+    to: out ? m.other.name : here.name, fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic });
   const b = H('button', { type: 'button', class: 'mrow' },
     // (P, R, L at every level: the row carries the letter of the map's badge, and its words explain it: decision 20;
     // a half-step row's arrow is Intermediate's)
@@ -46,7 +44,7 @@ function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
       ...(!beginner && m.why ? [H('span', { class: 'about' }, m.why)] : []),
       // shown when the row is picked: the notes' line, the voices, any diagram
       H('span', { class: 'more' }, ...(!beginner && m.story ? [H('q', { class: 'story' }, m.story)] : []),
-        H('small', { class: 'vl' }, voiceText(m.held, m.moves)), ...(beginner || !m.tritone ? [] : [tritoneDiagram(m.tritone)]))));
+        ...(m.noLine ? [] : [H('small', { class: 'vl' }, voiceText(m.held, m.moves, m.noKeeps))]), ...(beginner || !m.tritone ? [] : [tritoneDiagram(m.tritone)]))));
   b.title = ev.go ? 'Click to show this move on the map and the neck; double-click to go there' : 'Click to show this move on the map and the neck';
   // one of the six move shapes by its quality; any other chord by its own tones on the lattice
   const q = m.other.q;
@@ -54,6 +52,15 @@ function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
     dir: m.dir, held: m.held, moves: m.moves };
   return previews(b, p, ev);
 }
+/** the type's name for a chord with no card of its own, by its formula, as lead sheets name it; '' where none is usual */
+const TYPE_NAMES: Record<string, string> = {
+  '1 4 5 ♭7': 'dominant 7th sus4', '1 ♭3 5 7': 'minor-major 7th', '1 5': 'power chord: root and 5th', '1 3 5 6 9': 'six-nine',
+  '1 ♭3 5 6 9': 'minor six-nine', '1 3 5 ♭7 9 11': 'dominant 11th', '1 ♭3 5 ♭7 9 11': 'minor 11th', '1 ♭3 5 ♭7 9 11 13': 'minor 13th',
+  '1 3 5 7 9 13': 'major 13th', '1 3 ♯5 ♭7': 'augmented 7th', '1 3 ♭5 ♭7': 'dominant 7th ♭5', '1 3 5 ♭7 ♯9': 'dominant 7th ♯9',
+  '1 3 5 ♭7 ♯11': 'dominant 7th ♯11', '1 3 5 ♭7 ♭13': 'dominant 7th ♭13', '1 3 5 7 ♯11': 'major 7th ♯11', '1 2 4 5': 'sus2 sus4',
+  '1 4 5 ♭7 9': 'dominant 9th sus4', '1 ♭3 5 9': 'minor added 9th',
+};
+const typeName = (c: TypedChord) => c.bass ? '' : TYPE_NAMES[c.formula.join(' ')] ?? '';
 const section = (title: string, kb: string | null, ...body: (Node | null)[]) =>
   H('section', { class: 'psec csec' }, H('h3', {}, title, ...(kb ? [info(kb)] : [])), ...body.filter((x): x is Node => !!x));
 const list = (rows: HTMLElement[], lv: Level, more?: string) => {
@@ -66,7 +73,7 @@ const list = (rows: HTMLElement[], lv: Level, more?: string) => {
 export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: ChordCtx, lv: Level, events: ChordEvents) {
   box.replaceChildren();
   // (typed under the other name of the key's notes, C♯ in D♭ major: headed as typed, read as the key writes it, R7D4)
-  const ks = keySpelling(typed, ctx.key), c = ks ?? typed;
+  const ks = keySpelling(typed, ctx.key, lv), c = ks ?? typed;
   const here = { name: c.name, root: c.root, quality: ctx.triad?.kind ?? '' };
   const ev: PanelEvents = { ...events, preview: p => events.preview(p && { ...p, here }), ...(events.go ? { go: (p: Preview) => events.go!({ ...p, here }) } : {}) };
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
@@ -76,8 +83,10 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 
   // ---- 1. what it is (notes the app cannot name: the notes and their intervals, at every level, and nothing more)
   // (a slash chord read as the chord it makes, C/A: headed as written, its name and type beside it, R7C3)
-  const kind = c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : 'chord';
-  box.append(H('div', { class: 'phead' }, H('h2', {}, typed.written ?? typed.name, H('span', { class: 'sub' }, typed.written ? `${c.name}, ${kind}` : kind))),
+  // (a chord with no card of its own still gets its type's name where players have one, C7sus4 a dominant 7th sus4;
+  // else none: the bare word "chord" reads as a gap, RR2C10, RR2D18)
+  const kind = c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : typeName(c);
+  box.append(H('div', { class: 'phead' }, H('h2', {}, typed.written ?? typed.name, H('span', { class: 'sub' }, typed.written ? [c.name, kind].filter(Boolean).join(', ') : kind))),
     H('div', { class: 'typed' }, glyph(c.shape), H('div', {},
       H('p', { class: 'pnotes' }, ...typed.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ...(beginner && !less ? [] : [` ${typed.formula[i]}`])]),
         ...(typed.bass ? [` · bass ${typed.bass}`] : [])),
@@ -154,15 +163,17 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 
   // ---- 8. keys with this chord (a plain triad)
   if (mid && ctx.triad) {
-    const k = keysOf(ctx.triad), fmt = (xs: { key: string; numeral: string }[], q: string) =>
-      xs.map((x, i) => [...(i ? [' · '] : []), H('b', {}, `${x.key} ${q}`), ` (${q === 'minor' ? countMinor(x.numeral) : x.numeral})`]).flat();
+    const k = keysOf(ctx.triad), fmt = (xs: { key: string; numeral: string; written?: string }[], q: string) =>
+      xs.map((x, i) => [...(i ? [' · '] : []), H('b', {}, `${x.key} ${q}`), ` (${q === 'minor' ? countMinor(x.numeral) : x.numeral}${x.written ? `, written ${x.written}` : ''})`]).flat();
     box.append(section('Keys with this chord', 'keys', H('p', { class: 'keys' }, ...fmt(k.major, 'major')), H('p', { class: 'keys' }, ...fmt(k.minor, 'minor'))));
   }
 
   // ---- Advanced: the chord scale and upper triads; the chord read from its own root
   if (adv) {
     box.append(upperGroup(c, ctx.key, ctx.keyName, events.upper));
-    const own = resolveSection(c, ev);
+    // (a bass from outside the chord is not the plain chord its resolutions are written for: G/C is no V, F/G no V of
+    // B♭; withheld as the key's moves are, RR2D11)
+    const own = c.foreignBass ? null : resolveSection(c, ev);
     if (own) box.append(H('details', { class: 'own' }, H('summary', {}, `${c.name} on its own, in any key`), own));
   }
 }

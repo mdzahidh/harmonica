@@ -14,7 +14,7 @@ The root first: a letter A–G, then # for sharp or b for flat (F#, Bb; ## and b
 - After it, in any order: b5 #5 b9 #9 #11 b13 to alter, add9 add11 add13 to add, no3 no5 to leave out. Brackets and commas are optional: C7(b9, #11) is C7b9#11.
 - A bass note after a slash: C/E, Am7/G. One that is not in the chord is added to it.
 
-Or list the notes from the bottom, separated by spaces or commas: C E G Bb. If they spell a chord in any inversion it is named (E G C is C/E); otherwise the first note is the root.
+Or list the notes from the bottom, separated by spaces or commas: C E G Bb. If they spell a chord in any inversion it is named (E G C is C/E); otherwise the first note is the root. The root is the note the letters stack in 3rds from, so a diminished 7th or an augmented triad, which sounds the same from any of its notes, is named by its spelling: D F A♭ B is B°7/D (B D F A♭), and E G♯ C is C+/E.
 
 ## The math
 

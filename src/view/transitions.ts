@@ -49,6 +49,9 @@ export function numeralOf(key: Key, root: string, q: Quality): string {
   const tri: '' | 'm' | '°' = q === 'm' || q === 'm7' ? 'm' : q === '°' || q === '°7' ? '°' : '';
   const n = NUMERALS[key.kind][mod(pcOf(root) - pcOf(key.tonic), 12)]?.[tri];
   if (!n) return '';
+  // a fully diminished 7th is numbered only as a leading-tone 7th, the key's vii°7 or an applied ♯x°7: B D F A♭ in A
+  // minor is G♯°7 respelled, not a "ii°7", which no analysis writes (RR2D14)
+  if (q === '°7' && !/^(♯|vii°)/.test(n)) return '';
   return q === '7' || q === 'm7' ? n + '7' : q === '°7' ? n + '7' : n;
 }
 /** Decision 26: one count on screen, the guitarist's and jazz count, against the major scale. A minor key's chords on
@@ -249,7 +252,7 @@ const IN: Record<string, Rule[]> = {
     r(6, 11, '°', 'Leading-tone chord', 'Dominant function without the dominant’s root: its root, the leading tone, rises a half step to the tonic.'),
     r(3, 5, 'm', 'Minor plagal cadence', 'The iv borrowed from the parallel minor: its ♭6 sinks a half step to the 5th.'),
     r(6, 10, '', 'Mixolydian cadence', 'From a whole step below, as in rock (♭VII–I, or I–♭VII–IV–I): a gentler close with no leading tone. With a 7th, ♭VII7–I (often iv–♭VII7–I), it is jazz’s backdoor cadence.'),
-    { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the root: the jazz alternative to V7.' },
+    { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the tonic: the jazz alternative to V7.' },
   ],
   ':ii': [
     r(5, 9, 'm', 'Descending fifth', 'The circle-of-fifths motion that drives vi–ii–V–I.'),
@@ -277,7 +280,7 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   ':vi': [
-    r(4, 7, '7', 'Deceptive cadence', 'The ear expects I; vi keeps two of its notes and swaps the root.'),
+    r(4, 7, '7', 'Deceptive cadence', 'The ear expects I; vi holds two of its notes, its root and 3rd, and the bass steps up to 6 instead of falling to 1.'),
     r(0, 0, '', 'Relative minor', 'The same key turned to its darker side.'),
     r(2, 4, 'm', 'Descending fifth', 'iii–vi in the circle of fifths.'),
     DOM, SUB,
@@ -286,7 +289,7 @@ const IN: Record<string, Rule[]> = {
   ':vii°': [
     r(3, 5, '', 'Predominant to dominant', 'IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi.'),
     r(1, 2, 'm', 'Predominant to dominant', 'ii–vii°: two notes stay; vii° is V7 without its root.'),
-    r(0, 0, '', 'Passing chord', 'I–vii°⁶–I⁶: a passing chord between two positions of home, the bass walking up by step.'),
+    r(0, 0, '', 'Passing chord', 'A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.'),
   ],
   // the major key's chords borrowed from its parallel minor (modal mixture)
   ':iv': [
@@ -322,7 +325,7 @@ const IN: Record<string, Rule[]> = {
     r(3, 5, 'm', 'Plagal cadence', 'The root is held as a common tone: a soft close.'),
     r(6, 10, '', 'Subtonic cadence', 'From a whole step below with no leading tone; as VI–VII–i it is the Aeolian cadence, common in rock and film.'),
     r(6, 11, '°7', 'Leading-tone seventh', 'V7♭9 without its root: two interlocking tritones, 7–4 and 2–♭6, each closing inward by step, so every voice moves into i and none is held.'),
-    { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the root.' },
+    { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the tonic.' },
     r(4, 7, 'm', 'Natural-minor v', 'No leading tone, so its pull home is weak and modal: a succession more than a cadence.'),   // (as the chord’s own line says: RA21)
   ],
   'm:III': [
@@ -369,7 +372,7 @@ const OUTSIDE: Rule[] = [DOM, SUB];
 const OTHER_MODE_TONIC: Rule[] = [
   { from: 'dom', term: 'Authentic cadence', why: 'The dominant fits either mode: its leading tone rises to the root and its 7th falls to the 3rd, a half step into major, a whole step into minor.' },
   r(4, 7, '', 'Authentic cadence (V, no 7th)', 'The leading tone rises to the root and the bass falls a fifth: the dominant triad closes into either mode.'),
-  { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the root; like V7 it resolves into either mode.' },
+  { from: 'sub', term: 'Tritone substitute', why: 'The dominant’s tritone over a bass a half step above the tonic; like V7 it resolves into either mode.' },
 ];
 
 export interface VoiceMove { from: string; to: string; frets: number }
@@ -452,10 +455,12 @@ export interface AnyIn { kind: AnyKind; chord: string; root: string; quality: Qu
 export const outsideNotes = (key: Key, names: string[]) => names.filter(n => !inKey(key, [n]));
 const COUNT = ['no notes', 'a note', 'two notes', 'three notes', 'four notes'];
 /** "it borrows two notes from outside the key", counted */
-// (counted by pitch, as the hand plays them: C♯ in C borrows two, C♯ and G♯; its E♯ is the key's F. R7C13)
+// (counted by pitch, as the hand plays them: C♯ in C borrows two, C♯ and G♯; its E♯ is the key's F. R7C13. A minor
+// key's raised 7th counts as its own only spelled as the 7th: A♭ in Fm is outside A minor, though G♯ is not, RR2C2)
 export const borrowsLine = (key: Key, names: string[]) => {
-  const own = [...(key.kind ? [0, 2, 3, 5, 7, 8, 10, 11] : [0, 2, 4, 5, 7, 9, 11])].map(x => (pcOf(key.tonic) + x) % 12);
-  return `it borrows ${COUNT[new Set(names.map(pcOf).filter(p => !own.includes(p))).size] ?? 'notes'} from outside the key`;
+  const own = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(x => (pcOf(key.tonic) + x) % 12);
+  const out = names.filter(n => !own.includes(pcOf(n)) && !(key.kind && inKey(key, [n])));
+  return `it borrows ${COUNT[new Set(out.map(pcOf)).size] ?? 'notes'} from outside the key`;
 };
 export function movesToAnyKey(t: Triad): AnyIn[] {
   const X = t.names[0], third = t.names[1], name = triadNameOf(t);

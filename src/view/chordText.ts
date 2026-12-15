@@ -91,20 +91,30 @@ export function readChord(text: string): ReadResult {
   return fromSymbol(toks.join(''));
 }
 
-/** notes from the bottom: a chord they spell in any inversion is named (E G C is C/E); otherwise the first is the root */
+/** notes from the bottom: a chord they spell in any inversion is named from the root their letters stack in 3rds from
+ *  (E G C is C/E; D F A♭ B is B°7/D); otherwise the first is the root */
 function fromNotes(ns: string[]): ReadResult {
   const seen = new Set<number>(), uniq = ns.filter(n => !seen.has(pcOf(n)) && seen.add(pcOf(n)));
   if (uniq.length < 2) return fail('Two different notes at least.');
-  for (const root of uniq) {
+  // the root is the note the letters stack in 3rds from: a diminished 7th or an augmented triad fits its type from every
+  // one of its notes by fret, but by letter from one only (D F A♭ B is B°7 over D, 1 ♭3 ♭5 𝄫7, not D°7 with a 6;
+  // E G♯ C is C+/E, not E+ with a ♭6: RR2A2). Where no root fits by letter, the first that fits by fret
+  const fits = uniq.flatMap(root => {
     const type = typeOf(uniq.map(n => pcOf(n) - pcOf(root)));
-    if (!type) continue;
+    if (!type) return [];
     // its tones in the type's order and labels, each spelled as typed
+    let byLetter = true;
     const tones = type.tones.map(([lab, s, f]) => {
       const n = uniq.find(x => mod(pcOf(x) - pcOf(root), 12) === f)!;
       const [s2, f2] = interval(root, n);
+      if (s2 !== s) byLetter = false;
       return [s2 === s ? lab : DEGREE[`${s2},${f2}`] ?? lab, s2, f2] as [string, number, number];
     });
-    const low = uniq[0] === root ? undefined : uniq[0];
+    return [{ root, type, tones, byLetter }];
+  });
+  const fit = fits.find(x => x.byLetter) ?? fits[0];
+  if (fit) {
+    const { root, type, tones } = fit, low = uniq[0] === root ? undefined : uniq[0];
     return { ok: true, chord: build(pretty(root) + type.sym + (low ? '/' + pretty(low) : ''), root, tones, low) };
   }
   const root = uniq[0];
@@ -162,7 +172,8 @@ function fromSymbol(s: string): ReadResult {
   // then suspensions, additions, alterations and omissions, in any order
   let m: RegExpMatchArray | null;
   while (q) {
-    if ((m = eat(/^sus(2|4)?/))) { third = m[1] === '2' ? '2' : '4'; continue; }
+    // (both suspensions, Csus2sus4, keep both: C D F G; the second does not replace the first, RR2D12)
+    if ((m = eat(/^sus(2|4)?/))) { const d = m[1] === '2' ? '2' : '4'; if (third === '2' || third === '4') ext.add(d); else third = d; continue; }
     if ((m = eat(/^add(b|#)?(2|4|6|9|11|13)/))) { ext.add((m[1] ?? '') + m[2]); continue; }
     if ((m = eat(/^(b|#|\+|-)(5|9|11|13)/))) {
       const lab = (m[1] === '+' ? '#' : m[1] === '-' ? 'b' : m[1]) + m[2];

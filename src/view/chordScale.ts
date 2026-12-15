@@ -71,7 +71,9 @@ function otherName(t: string): string | undefined {
 /** a major triad outside the key that is the V of one of the key's major or minor chords: its dominant 7th */
 function readSeven(c: TypedChord, key: Key): TypedChord | null {
   const target = mod(pcOf(c.root) + 5, 12), own = key.kind ? [0, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9];
-  if (!own.some(x => (pcOf(key.tonic) + x) % 12 === target)) return null;
+  const t = own.map(x => spellUp(key.tonic, DEGREE_LETTER[x], x)).find(n => pcOf(n) === target);
+  // (spelled as the V of that chord: E is V of Am in C; F♭, the same fret, is no V of anything A: RR2D20)
+  if (!t || steps(t, c.root) !== 4) return null;
   const r = readChord(pretty(c.root) + '7');
   return r.ok ? r.chord : null;
 }
@@ -80,16 +82,23 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
   // where its letter is the degree's (♭VI of C♯ minor's parallel): the same borrowed chord takes the same scale in every
   // key (R7D8)
   const deg = mod(pcOf(c.root) - pcOf(key.tonic), 12), alt = otherName(key.tonic);
-  const plainKey = alt && keyScale({ tonic: alt, kind: key.kind }).every(n => !/𝄪|𝄫|♯♯|♭♭/.test(pretty(n)));
   const onLetter = pretty(spellUp(key.tonic, DEGREE_LETTER[deg], deg)), odd = /𝄪|𝄫|♯♯|♭♭|^(E♯|B♯|F♭|C♭)$/.test(onLetter);
-  if (!again && alt && plainKey && odd && steps(key.tonic, c.root) !== DEGREE_LETTER[deg] && steps(alt, c.root) === DEGREE_LETTER[deg])
-    return chordScale(c, { tonic: alt, kind: key.kind }, true);
+  // (the key's other name may itself take a double sharp, G♯ for A♭, and still give the chord's scale without one:
+  // A, the ♭II of A♭, takes A Lydian from G♯ minor's notes, as C♭ in E♭ takes C♭ Lydian: RR2D4)
+  if (!again && alt && odd && steps(key.tonic, c.root) !== DEGREE_LETTER[deg] && steps(alt, c.root) === DEGREE_LETTER[deg]) {
+    const weak = (x: ChordScale) => /no scale|not a scale|the usual one/.test(x.how), here = chordScale(c, key, true);
+    if (!weak(here)) return here;
+    const r = chordScale(c, { tonic: alt, kind: key.kind }, true);
+    if (r.notes.every(n => !/𝄪|𝄫|♯♯|♭♭/.test(pretty(n.name))) && !/𝄪|𝄫|♯♯|♭♭/.test(r.how) && !weak(r)) return r;
+    return here;
+  }
   // a major triad outside the key that is the V of one of its chords (A in C, V of ii) takes its V7's scale, as A7
   // does (A Mixolydian ♭13), its ♭7 an available tension: the triad and the 7th chord agree (R7D9)
-  const seven = c.type?.sym === '' && !c.bass ? readSeven(c, key) : null;
+  // (in any inversion, A/C♯ as A: the bass changes no note and no job; and with an added 9th its scale holds, RR2D5)
+  const seven = (c.type?.sym === '' || c.type?.sym === 'add9') && !c.foreignBass ? readSeven(c, key) : null;
   if (seven) {
     const v7 = chordScale(seven, key), tones = new Set(c.notes.map(pcOf));
-    if (v7.notes.length === 7 && !c.notes.every(n => keyScale(key).some(x => pcOf(x) === pcOf(n))))
+    if (v7.notes.length === 7 && c.notes.every(n => v7.notes.some(x => pcOf(x.name) === pcOf(n))) && !c.notes.every(n => keyScale(key).some(x => pcOf(x) === pcOf(n))))
       return { ...v7, notes: v7.notes.map(n => tones.has(pcOf(n.name)) ? n : { ...n, tone: false, label: tensionName(n.steps, n.frets) }) };
   }
   const root = c.root, ks = keyScale(key);
