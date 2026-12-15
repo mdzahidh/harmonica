@@ -803,7 +803,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** b §12. (The rest of U4, U6 and U7 stays open, after the review.)
 
 ### RR6.18 · RR2A2, RR2C1, RR2C2, RR2C3, RR2C4, RR2C5, RR2C6, RR2C7, RR2D1, RR2D2, RR2D3, RR2D4, RR2D5, RR2D6, RR2D7, RR2D8, RR2D9, RR2D10, RR2D11, RR2D12 · The chord panel, second fresh read
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-15 RR6.18
 - **Outcome:** every statement of the chord panel at every level true of its chord in all 24 keys, as the reports
   (audits/review-rr7r2-c.md, -d.md) derive: one spelling per chord on a row, no "outside" beside "borrows no notes",
   the authentic cadence for V7 with an outside tension, numerals per decisions 23 and 26.
