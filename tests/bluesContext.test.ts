@@ -66,3 +66,21 @@ describe('the Blues map counts as its panel does', () => {
     expect(['i', 'III', 'iv', 'v', 'VI', 'VII', 'V', 'ii°', 'VII7'].map(bluesNumeral)).toEqual(['i', '♭III', 'iv', 'v', '♭VI', '♭VII', 'V', 'ii°', '♭VII7']);
   });
 });
+
+import { blues, markOf } from '../src/view/theory';
+describe('the blues note panel agrees with its table (R7F5, R7F6)', () => {
+  it('in all 12 roots, "fits in N of the 12 bars" counts the bars whose chord the table marks as fitting', () => {
+    for (const root of NAMES) for (let k = 0; k < 12; k++) {
+      const note = spellUp(root, [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6][k], k), n = noteInBlues(root, note);
+      const fits = new Set(n.over.filter(o => o.harmonic !== null || o.mark === 'color').map(o => o.chord.name));
+      expect(n.bars, `${note} in ${root}`).toBe(blues(root).form.filter(c => fits.has(c.name)).length);
+    }
+  });
+  it('the ♭6 has a job, IV7’s blue third, and the 7 is V7’s 3rd', () => {
+    const b6 = noteInBlues('A', 'F'), seven = noteInBlues('A', 'G♯');
+    expect(b6.over.some(o => o.mark === 'blue' && o.chord.name === 'D7')).toBe(true);
+    expect(b6.name).toMatch(/IV7/);
+    expect(seven.role).toMatch(/V7’s own 3rd/);
+    expect(markOf(0)).toBeDefined();
+  });
+});

@@ -17,10 +17,10 @@ const NOTE_ROLE: Record<Interval, [string, string]> = {
   '4': ['the 4th', 'In the minor pentatonic and IV7’s root; often bent a whole step to the 5.'],
   '♭5': ['the blue fifth', 'The blues scale’s one added note: a passing tone between the 4 and the 5.'],
   '5': ['the 5th', 'In both pentatonics, and V7’s root.'],
-  '♭6': ['a chromatic note', 'In neither pentatonic: a passing note that falls to the 5.'],
+  '♭6': ['IV7’s blue third', 'In neither pentatonic, but over IV7 it is that chord’s ♭3: curl it up to IV7’s 3rd. Over I7 it is a passing note that falls to the 5.'],
   '6': ['the 6th', 'The major pentatonic’s sweet note; bent a half step to the ♭7.'],
   '♭7': ['the blue seventh', 'In the minor pentatonic and I7’s own 7th; bent up to the root.'],
-  '7': ['the major 7th', 'It rubs against I7’s ♭7: only a leading tone into the root, in passing.'],
+  '7': ['the major 7th', 'V7’s own 3rd, the leading tone that rises to the root; over I7 it rubs against the ♭7, so there it only passes.'],
 };
 
 export interface Over { chord: BluesChord; interval: Interval; harmonic: number | null; mark: Mark;
@@ -43,7 +43,9 @@ export function noteInBlues(root: string, note: string): NoteInBlues {
     }
     return { chord: c, interval: INTERVALS[mod(pc - pcOf(c.root), 12)], harmonic: h, mark, bend };
   });
-  const bars = b.form.filter(c => harmonicOf(pc - pcOf(c.root)) !== null).length;
+  // (the bars where the table says it fits: a chord tone near a harmonic, or a color tone such as the 13th, R7F5)
+  const fitsOver = (c: BluesChord) => harmonicOf(pc - pcOf(c.root)) !== null || markOf(pc - pcOf(c.root)) === 'color';
+  const bars = b.form.filter(fitsOver).length;
   return { interval, name: NOTE_ROLE[interval][0], role: NOTE_ROLE[interval][1], scales, over, bars };
 }
 

@@ -841,7 +841,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.
 
 ### RR6.12 · R7F5, R7F6 · The Blues note panel agrees with its table
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-15 RR6.12
 - **Outcome:** the count of bars a note fits matches the table above it; the ♭6 and the 7 are described as the lead panel uses them.
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.

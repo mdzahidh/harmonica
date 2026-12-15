@@ -333,7 +333,8 @@ const head = (title: string, sub: string, _close: () => void) =>
 export function renderBluesNote(box: HTMLElement, root: string, note: string, alt: string | undefined, close: () => void, lv: Lv = 'intermediate') {
   const n = noteInBlues(root, note), N = pretty(note), t = TERM[n.interval];
   box.replaceChildren(head(N, alt ? `note · also ${pretty(alt)}` : 'note', close));
-  if (!n.scales.length && !n.bars) {
+  // (no job: in neither pentatonic, fitting no chord and the blue note of none: R7F6)
+  if (!n.scales.length && !n.bars && !n.over.some(o => o.mark === 'blue')) {
     box.append(H('p', { class: 'pkey' }, `${n.interval} from ${root}: no job in the blues. It is in neither pentatonic and fits none of the three chords.`));
     return;
   }

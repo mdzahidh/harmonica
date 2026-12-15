@@ -23,8 +23,6 @@ caught it.
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
 | R7E11 | Medium | Function color legend: "dominant: tension: pulls home" is painted on the minor key's v and VII, while the note panel says the subtonic has "no leading-tone pull" and the scale fact says "for a real pull home, minor keys raise the 7th". 12 minor keys, every level. | THEORY-2 | rr7-e | open |
-| R7F5 | Medium | Blues note panel: "It fits in N of the 12 bars" contradicts the table above it for the 2, the 3 and the 6 (F♯ in A: "fits" on all three rows, then "fits in 5 of the 12 bars"). 108 panels. | BLUES-2 | rr7-f | open |
-| R7F6 | Medium | Blues note panel: the ♭6 has "no job in the blues", and the 7 is "only a leading tone … in passing", while the lead panel ranks moves on both (F → F♯ over IV7, F → E over V7, G → G♯ over V7) and the 7 is V7's 3rd. 72 panels. | BLUES-2 | rr7-f | open |
 | R7C14 | Low | "Restful: home, or a stand-in for it" under iii, vi and III, which are never home; iii as tonic is one convention | SAY-4 | rr7-c | open |
 | R7D17 | Low | Function labels stated without saying they are one school's: iii "tonic"; a minor key's III "tonic", VI "subdominant", VII "dominant". "♭vii°" for the diminished triad on the subtonic. | SAY-4 | rr7-d | open |
 | R7D18 | Low | "Close by: TD₁₂ 4.74 from C, as low as some of the key's own chords" gives the app's own measure as a reason without calling it the app's; the label is only behind the ⓘ. | MODEL-5 | rr7-d | open |
@@ -64,6 +62,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| R7F5 | Medium | Blues note panel: "It fits in N of the 12 bars" contradicts the table above it for the 2, the 3 and the 6 (F♯ in A: "fits" on all three rows, then "fits in 5 of the 12 bars"). 108 panels. | BLUES-2 | rr7-f | fixed 2026-12-15 RR6.12 |
+| R7F6 | Medium | Blues note panel: the ♭6 has "no job in the blues", and the 7 is "only a leading tone … in passing", while the lead panel ranks moves on both (F → F♯ over IV7, F → E over V7, G → G♯ over V7) and the 7 is V7's 3rd. 72 panels. | BLUES-2 | rr7-f | fixed 2026-12-15 RR6.12 |
 | R7F2 | High | Under the neck: "C°7 holds no triad." A °7 chord holds four diminished triads. Shown for any chord whose scale in the key is not seven notes: 885 chord × key combinations of the 6,144 tried (°7, 7♭9, 7♯9, 7♯5, maj7♯5). | SAY-3 | rr7-f | fixed 2026-12-15 RR6.11 |
 | R7F3 | High | The box at the nut in five keys (B major, B minor, C♯ minor, F♯ minor, G♯ minor) says "frets 0–4, where its home chord takes the C shape" (D, G, A): the home chord cannot take that shape there, and the neck itself draws it in another. | NECK-2 | rr7-f | fixed 2026-12-15 RR6.11 |
 | R7F9 | Medium | Dominant 11th and minor 13th chords get no shape in any box ("no G11 shape … fits" in all five): the grips players use (3rd left out of an 11th) are refused. | VOIC-2 | rr7-f | fixed 2026-12-15 RR6.11 |
