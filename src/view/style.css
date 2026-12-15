@@ -50,6 +50,9 @@ h1 { margin: 0; font-size: 22px; }
 .btn.icon { width: 32px; height: 32px; padding: 0; font-size: 18px; line-height: 1; }
 
 .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-left: 14px; }   /* in the top bar, after the views */
+/* as tall in the Blues (one row of roots) as in the Key view (majors over minors: two rows of 1lh + 10px, a 1px rule,
+   a 1px border each side), so the level switch below stays in one place across the two views (RR6.5) */
+.pick { min-height: calc(2lh + 23px); }
 .k { color: var(--mute); font-size: 13px; }
 .roots { display: flex; flex-wrap: wrap; border: 1px solid var(--card-border); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); }
 .roots button, .seg button { border: 0; background: transparent; padding: 6px 9px; min-width: 38px; cursor: pointer; }
@@ -126,8 +129,6 @@ svg.map .badge { cursor: pointer; }
 .phead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .phead h2 { margin: 0; font-size: 24px; line-height: 1.1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .phead h2 .sub { font-size: 14px; font-weight: 500; color: var(--mute); }
-.info-close { border: 0; background: transparent; color: var(--ink); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; cursor: pointer; flex: none; }
-.info-close:hover { background: var(--soft); }
 .pkey { margin: 6px 0 2px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .pkey .fn { font-weight: 600; }
 .pnotes { margin: 2px 0; color: var(--mute); }
@@ -355,8 +356,6 @@ svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; over
 .line-card { pointer-events: auto; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); border-radius: 10px;
   box-shadow: 0 4px 16px rgba(17, 24, 39, 0.12); padding: 6px 10px 4px; }
 .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
-.lc-close { display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
-.lc-close:hover { background: var(--soft); }
 svg.line-diagram { display: block; overflow: visible; }
 .line-diagram .ax { stroke: var(--mute); stroke-width: 1; }
 .line-diagram .cn { font-size: 14px; font-weight: 700; }
@@ -566,9 +565,11 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
   .stage.three > .rightcol { grid-column: 2; grid-row: 1; }
   .stage.three > .dock { grid-column: 1; grid-row: 1; }   /* in the map's cell, over its lower part */
   /* the legend in the white space at the map's left: its button, and under it its card (open at first) */
-  .mapwrap > .mapside { position: absolute; left: 10px; top: 10px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; }
+  .mapwrap > .mapside { position: absolute; left: 10px; top: 10px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1;
+    max-height: calc(100% - 20px - var(--dock-cover, 0px)); }   /* never under the neck: the card scrolls instead (RR6.5) */
   .mapwrap > .mapside.folded { width: auto; }
   .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
+    flex: 0 1 auto; min-height: 0; overflow-y: auto;
     border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(16, 24, 40, .06); }
   .mapside > .legend .keys { flex-direction: column; gap: 7px; }
   .mapside > .legend .ckey { flex-direction: column; gap: 10px; }
@@ -669,6 +670,9 @@ html.kb-on { overflow: hidden; }
 .kb-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; white-space: nowrap; }
 .kb-search { flex: 1; min-width: 0; font: inherit; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
 .kb-search:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+/* the one close button (RR6.5): every card and drawer */
+.x-close { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; }
+.x-close:hover { background: var(--soft); }
 .kb-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); cursor: pointer; }
 .kb-icon:hover { background: var(--soft); }
 .kb-icon[hidden] { display: none; }
@@ -699,6 +703,12 @@ html.kb-on { overflow: hidden; }
 .kb-see > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .kb-chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; cursor: pointer; }
 .kb-chip:hover { background: var(--soft); border-color: var(--line-strong); }
+/* the start page's places to begin: one card each, its title over its summary */
+.kb-start { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.kb-start-item { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 1px solid var(--line); background: var(--card);
+  border-radius: 10px; padding: 12px 14px; cursor: pointer; font: inherit; color: var(--ink); }
+.kb-start-item:hover { background: var(--soft); border-color: var(--line-strong); }
+.kb-start-item span { color: var(--mute); font-size: 14px; }
 .info-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border: 0; background: none; padding: 4px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
 .info-more:hover { text-decoration: underline; }
 @media (max-width: 720px) {
@@ -878,8 +888,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .level-hint { display: flex; align-items: center; gap: 8px; white-space: nowrap;
   font-size: 13px; color: var(--ink); background: #fff8e6; border: 1px solid #f0d58c; border-radius: var(--radius-sm); padding: 5px 6px 5px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .level-hint[hidden] { display: none; }
-.lh-close { display: grid; place-items: center; width: 22px; height: 22px; border: 0; background: transparent; color: var(--ink); border-radius: 6px; cursor: pointer; }
-.lh-close:hover { background: rgba(0,0,0,.06); }
+.level-hint .x-close { margin: -4px -6px -4px 0; }   /* the full target, within the hint's own height */
 
 /* a move on show: its two chords over the neck, source first, each in its color on the map (the selection
    near-black, the other chord the moves' blue); the one on the neck filled */

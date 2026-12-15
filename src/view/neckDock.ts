@@ -13,7 +13,7 @@ import { parts } from './chordShapes';
 import type { TypedChord } from './chordText';
 import { info } from './info';
 import { bandX, boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
-import { H, S, warnIcon } from './svg';
+import { H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
 import { boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, playedTwice, shapeOf, TUNING, type Voicing } from './voicings';
@@ -130,11 +130,6 @@ const legendIcon = () => {
     S('path', { d: 'M3.2 16 H7.2 M10 4.8 H17 M10 10.4 H17 M10 16 H17', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
   return g;
 };
-/** a five-pointed star (the map's home mark) as a path, centred on (cx, cy), r its outer radius */
-const starPath = (cx: number, cy: number, r: number) => Array.from({ length: 10 }, (_, i) => {
-  const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * 0.45 : r;
-  return `${i ? 'L' : 'M'}${(cx + k * Math.cos(a)).toFixed(2)} ${(cy + k * Math.sin(a)).toFixed(2)}`;
-}).join('') + 'Z';
 
 /** a chart as written ('x32010', 'x-10-12-12-12-10') back to frets */
 const chartFrets = (c: string) => (c.includes('-') ? c.split('-') : [...c]).map(x => (x === 'x' ? null : Number(x)));

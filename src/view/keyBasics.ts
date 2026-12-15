@@ -7,7 +7,7 @@
 import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
 import { term } from './kb';
-import { H, S, HOME } from './svg';
+import { H, S, HOME, homeStar } from './svg';
 import { spellUp, stepInterval, stepRatio } from './theory';
 
 const sec = (title: string, key: Parameters<typeof info>[0], ...body: Node[]) =>
@@ -68,7 +68,7 @@ function miniLattice(T: string, o: { notes: Pt[]; fresh?: Pt[]; up?: Pt[]; dn?: 
     const [x, y] = at(p), f = fret(p), nm = spellUp(T, ...STEP[f]);
     s.append(S('circle', { cx: x, cy: y, r: R, fill: 'var(--map-note)', stroke: fresh.has(id(p)) ? 'var(--map-ink)' : 'var(--mute)', 'stroke-width': fresh.has(id(p)) ? 2.8 : 1.4 }),
       S('text', { x, y: y + 4, 'font-size': 11, 'font-weight': 600, 'text-anchor': 'middle', fill: 'var(--map-ink)' }, nm));
-    if (o.home && id(o.home) === id(p)) s.append(S('text', { x, y: y - R - 3, 'font-size': 13, 'text-anchor': 'middle', fill: HOME }, '★'));
+    if (o.home && id(o.home) === id(p)) s.append(homeStar(x, y - R - 3, 13));
   }
   return s;
 }

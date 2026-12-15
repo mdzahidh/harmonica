@@ -2,7 +2,7 @@
 // or the chord selected; infoFacts.ts), and a link to its full article in the knowledge base (kb.ts, src/kb/<term>.md).
 import { article, open as openKB, setFacts } from './kb';
 import { INFO, type InfoContext } from './infoFacts';
-import { H, S } from './svg';
+import { H, S, closeButton } from './svg';
 export type { InfoContext } from './infoFacts';
 
 // ---------------------------------------------------------------- the ⓘ button and its popup
@@ -24,11 +24,6 @@ function icon() {
   s.append(S('circle', { cx: 8, cy: 8, r: 6.6, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5 }),
     S('circle', { cx: 8, cy: 4.9, r: 1.05, fill: 'currentColor' }),
     S('path', { d: 'M8 7.2v4.6', stroke: 'currentColor', 'stroke-width': 1.7, 'stroke-linecap': 'round' }));
-  return s;
-}
-function closeIcon() {
-  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
-  s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
   return s;
 }
 
@@ -62,8 +57,7 @@ setFacts(factOf);
 
 function show(key: string | InlineInfo, b: HTMLElement) {
   const kb = typeof key === 'string' ? key : null, a = kb ? article(kb)! : key as InlineInfo, fact = kb ? factOf(kb) : '';
-  const x = H('button', { type: 'button', class: 'info-close', 'aria-label': 'Close' });
-  x.append(closeIcon());
+  const x = closeButton('Close');
   x.addEventListener('click', close);
   const more = H('button', { type: 'button', class: 'info-more' }, 'More in the knowledge base', arrow());
   more.addEventListener('click', () => { close(); if (kb) openKB(kb); });

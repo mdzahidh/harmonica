@@ -6,7 +6,7 @@ import { colourOf, inkOf, level, relLum, type Encoding } from '../core/colour';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
 import { mapBox, type RingGeo } from './rings';
-import { S, HOME } from './svg';
+import { S, HOME, homeStar } from './svg';
 import { drawn, keyNameIn, keyOwn, oneNoteName, ordered } from './homeMap';
 import { functionOf, stepRatio, type Mark } from './theory';
 
@@ -201,7 +201,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box
     // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : 'var(--map-ink)', 'text-anchor': 'middle', 'pointer-events': 'none' };
-    if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME, 'pointer-events': 'none' }, '★'));
+    if (t.star) g.append(homeStar(cx, cy - FS * 1.1 * ts, FS * 1.4 * ts));
     // (a root spelled with a double sharp or flat, or as E♯, B♯, F♭ or C♭, comes second, after the fret's plain name, as the notes' do: RB8)
     // (a key's own chord: the key's spelling alone, at every level: decision 21, R7E7)
     const ownName = L.home && t.numeral && !t.faded ? keyNameIn(t.names, ...L.home) : null;
@@ -333,7 +333,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
-    if (n.root) g.append(S('text', { x, y: y + NR * (y0 - 0.36), 'font-size': FS * 0.95, 'text-anchor': 'middle', fill: HOME }, '★'));
+    if (n.root) g.append(homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));
     // A spelling with a double sharp or flat (F♯♯, where the lattice reaches G a comma off, by another chain of
     // 5ths and 3rds) comes second, in italics, under the fret's plain name (G): the guitar's name first, the
     // lattice's kept. Single sharps and flats keep the lattice's order (C♯ / D♭)

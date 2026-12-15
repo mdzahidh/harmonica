@@ -30,7 +30,7 @@ import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom, type Limit } from './panzoom';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, stripGeometry, stripModel, tonicK, type RingGeo } from './rings';
-import { H, S, HOME } from './svg';
+import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
 import './themes.css';
 
@@ -115,10 +115,14 @@ const svg = S('svg', { class: 'map', role: 'img' });
 const lineSlot = H('div', { class: 'line-slot' });
 // a first step, while nothing is picked and the panel is folded: what the marks mean and what to do (U2)
 const firstStep = H('p', { class: 'first-step', role: 'status' }); firstStep.hidden = true;
+// the zoom buttons' icons, drawn in the text's color (the rules for small controls: no text glyphs): plus, minus, and
+// Fit as four corners framing the view
+const zoomIcon = (d: string) => { const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  g.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); return g; };
 const zoomBar = H('div', { class: 'zoom' },
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, '+'),
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', title: 'Zoom out' }, '−'),
-  H('button', { class: 'btn icon', type: 'button', 'data-z': '0', title: 'Fit' }, '⤢'));
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '1.4', 'aria-label': 'Zoom in', title: `Zoom in (or ${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl'} + scroll, or pinch; scroll to move)` }, zoomIcon('M8 3v10M3 8h10')),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '0.714', 'aria-label': 'Zoom out', title: 'Zoom out' }, zoomIcon('M3 8h10')),
+  H('button', { class: 'btn icon', type: 'button', 'data-z': '0', 'aria-label': 'Fit', title: 'Fit: back to the key (on the circle, the whole circle)' }, zoomIcon('M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10')));
 // back and forward through the chords picked (the trail: see remember())
 const navIcon = (back: boolean) => {
   const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
@@ -311,11 +315,9 @@ for (const lv of LEVELS) {
 }
 // a first visit: one line at the end of the switch's row, until a level is picked or the line is closed
 const HINT = 'harmonica-level-hint';
-const closeIcon = () => { const g = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, 'aria-hidden': 'true' });
-  g.append(S('path', { d: 'M4 4 L12 12 M12 4 L4 12', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' })); return g; };
 const levelHint = H('div', { class: 'level-hint', role: 'note' }, H('span', {}, 'New to theory? Try ', H('b', {}, 'Beginner'), '.'));
 {
-  const x = H('button', { type: 'button', class: 'lh-close', 'aria-label': 'Close the hint', title: 'Close' }, closeIcon());
+  const x = closeButton('Close the hint');
   x.addEventListener('click', () => dropHint());
   levelHint.append(x);
   try { if (localStorage.getItem(HINT)) levelHint.hidden = true; } catch { /* no storage */ }
@@ -423,7 +425,7 @@ new MutationObserver(() => requestAnimationFrame(placeHelp)).observe(svg, { attr
 new ResizeObserver(() => requestAnimationFrame(placeHelp)).observe(mapwrap);
 // ⤢ (Zahid, F26, F27): on the map, the top three rows, centered between the key and its relative; on the circle of fifths, the whole circle
 zoomBar.addEventListener('click', e => {
-  const z = (e.target as HTMLElement).dataset.z;
+  const z = (e.target as Element).closest<HTMLElement>('button[data-z]')?.dataset.z;   // (the click may land on the icon)
   if (!z) return;
   if (+z) { pz.zoom(+z, handle.focus()); return; }
   if (pz.busy()) return;                                        // on the way to or from the circle: its own camera
@@ -667,7 +669,7 @@ function syncBluesBar() {
 function showBluesLegend() {
   const r = bluesRoot(), b = blues(r), items: Node[] = [
     // (a blues in A is not in A minor: its home is A, drawn on A minor's map; B11)
-    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), `home: ${r}, drawn on ${r} minor’s map`),
+    item(swatch(homeStar(14, 13, 15)), `home: ${r}, drawn on ${r} minor’s map`),
     // (the ♭7's line as the map draws it: dotted, the minor 3rd's mark, except at Beginner, where every line is solid)
     item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: '#fdf3e1', stroke: 'var(--map-ink)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
       S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: 'var(--map-ink)', 'stroke-width': 2.6, 'stroke-linecap': 'round', ...(settings.level === 'beginner' ? {} : { 'stroke-dasharray': '0 4.5' }) })),
@@ -1167,7 +1169,7 @@ function edgeSwatch([x1, y1, x2, y2, dot]: typeof EDGES[number]) {
 function showLegend(ends: [string, string]) {
   const L = layersNow();
   const items: Node[] = [
-    item(swatch(S('text', { x: 14, y: 13, 'font-size': 15, 'text-anchor': 'middle', fill: HOME }, '★')), 'home chord and root'),
+    item(swatch(homeStar(14, 13, 15)), 'home chord and root'),
     // (Beginner: the edges' intervals are for later)
     ...(L.level === 'beginner' ? [] : EDGES.map(e => item(edgeSwatch(e), e[5]))),
     item(H('b', { class: 'eg faded' }, L.level === 'beginner' ? '' : 'Gm'), 'faded: a repeat of a chord shown elsewhere'),

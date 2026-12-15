@@ -2,7 +2,7 @@
 // The app keeps its own text short and links here ("More" in an ⓘ popup, a [[link]] inside an article). It opens
 // as a drawer over the app, so a look-up never loses what is on screen: search on top, the articles by group on
 // the left, the article on the right; links inside it keep a back history.
-import { H, S } from './svg';
+import { H, S, closeButton } from './svg';
 
 import { ARTICLES, GROUPS, type Article } from './kbData';
 export { ARTICLES, GROUPS, article, type Article } from './kbData';
@@ -82,7 +82,7 @@ export const setFacts = (f: (id: string) => string) => { factFor = f; };
 
 const search = H('input', { type: 'search', class: 'kb-search', placeholder: 'Search the knowledge base', 'aria-label': 'Search the knowledge base' }) as HTMLInputElement;
 const backBtn = H('button', { type: 'button', class: 'kb-icon', 'aria-label': 'Back', title: 'Back' }, svgIcon('M10 3 L5 8 L10 13'));
-const closeBtn = H('button', { type: 'button', class: 'kb-icon', 'aria-label': 'Close the knowledge base', title: 'Close (Esc)' }, svgIcon('M4 4l8 8M12 4l-8 8'));
+const closeBtn = closeButton('Close the knowledge base', 'Close (Esc)');
 const list = H('nav', { class: 'kb-list', 'aria-label': 'Articles' });
 const page = H('article', { class: 'kb-page' });
 const drawer = H('aside', { class: 'kb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Knowledge base', hidden: '' },
@@ -94,15 +94,16 @@ document.body.append(scrim, drawer);
 let history: string[] = [], current = '', opener: Element | null = null;
 export const kbOpen = () => !drawer.hidden;
 
-/** open the knowledge base at an article (none: the first one, with the index) */
+/** open the knowledge base at an article (none, or one not there: its start page, with the index) */
 export function open(id?: string, push = true) {
-  if (drawer.hidden) { opener = document.activeElement; history = []; current = ''; }
-  const a = (id && ARTICLES.get(id)) || ARTICLES.get(current) || ordered()[0];
-  if (push && current && current !== a.id) history.push(current);
-  current = a.id;
+  const fresh = drawer.hidden;
+  if (fresh) { opener = document.activeElement; history = []; current = START; }
+  const a = (id && ARTICLES.get(id)) || null, next = a ? a.id : START;
+  if (push && !fresh && current !== next) history.push(current);
+  current = next;
   drawer.hidden = false; scrim.hidden = false;
   document.documentElement.classList.add('kb-on');
-  drawList(); drawPage(a);
+  drawList(); if (a) drawPage(a); else drawStart();
   backBtn.hidden = !history.length;
   page.scrollTop = 0;
   (drawer.querySelector('.kb-page h2') as HTMLElement | null)?.focus({ preventScroll: true });
@@ -112,7 +113,7 @@ export function close() {
   document.documentElement.classList.remove('kb-on');
   (opener as HTMLElement | null)?.focus?.();
 }
-backBtn.addEventListener('click', () => { const id = history.pop(); if (id) open(id, false); });
+backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
 closeBtn.addEventListener('click', close);
 scrim.addEventListener('click', close);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && kbOpen()) { e.stopImmediatePropagation(); close(); } }, true);
@@ -150,6 +151,19 @@ function drawList() {
   }
   const groups = [...new Set(ordered().map(a => a.group))];
   list.replaceChildren(...groups.map(g => H('div', { class: 'kb-group' }, H('h4', {}, g), ...ordered().filter(a => a.group === g).map(item))));
+}
+/** the start page (RR6.5): what the knowledge base is, and three places to begin; the list beside it has the rest */
+const START = '', FIRST = ['readingMap', 'keyBasics', 'bluesBasics'];
+/** a summary without its opening "Title:" (the title is beside it) */
+const lead = (t: string) => { const s = t.replace(/^[^:]{1,40}:\s*/, ''); return s.charAt(0).toUpperCase() + s.slice(1); };
+function drawStart() {
+  const first = FIRST.map(id => ARTICLES.get(id)).filter((x): x is Article => !!x);
+  const row = (a: Article) => { const b = H('button', { type: 'button', class: 'kb-start-item' }, H('b', {}, a.title), H('span', {}, lead(a.summary)));
+    b.addEventListener('click', () => open(a.id)); return b; };
+  page.replaceChildren(
+    H('h2', { tabindex: '-1' }, 'Start here'),
+    H('p', { class: 'kb-summary' }, 'Every term and idea the app uses, one page each. Pick one from the list or search for it, or begin here:'),
+    H('div', { class: 'kb-start' }, ...first.map(row)));
 }
 function drawPage(a: Article) {
   const fact = factFor(a.id);

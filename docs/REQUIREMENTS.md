@@ -162,7 +162,7 @@ Aliases (files in `tests/`):
 | KB-2 | Every statement in an article holds against standard theory and playing practice. | G1, G4 | M | 🟡 | `kb: the guitar facts in the articles agree with the voicing code`, `kb: every number in an article that the app can compute agrees with it`, `voic: the neck: triads, the box at the nut, grips (RR6.11)`, manual: review audit |
 | KB-3 | Every number in an article that the app can compute (cents, ratios, frets, TD) is checked against the core. | G1, G8 | S | ✅ | `kb: every number in an article that the app can compute agrees with it` |
 | KB-4 | A draft article is hidden until it is finished: not listed, not linked from a help card, a tip, an ⓘ or another article at any level, and not opened by its address (decision 13). | G4, G2 | S | ✅ | `audit: kb`, `kb: draft articles are hidden`, `ui-check: kb-articles` |
-| KB-5 | Every article can be reached from the app, and leads on to another. | G4 | C | 🟡 | `kb: KB-low: one count in the articles too (decision 26)`, manual: review audit |
+| KB-5 | Every article can be reached from the app, and leads on to another; the knowledge base opens on a start page with places to begin (RR6.5). | G4 | C | 🟡 | `kb: KB-low: one count in the articles too (decision 26)`, `ui-check: kb-articles`, manual: review audit |
 
 ## G5: A clean tool for the working musician
 
@@ -206,6 +206,7 @@ Aliases (files in `tests/`):
 | LAYOUT-3 | On a tablet the layout uses the screen in both orientations. | G6 | C | ⬜ | |
 | LAYOUT-4 | What is being looked at is bold; everything else is dimmed or hidden (the key's notes behind a chord on the neck). | G6, G7 | M | ✅ | manual: a chord on the neck in one box |
 | LAYOUT-5 | On the neck a player reads at once which chord, which notes, which strings, which box, which intervals and which fingers, with none hiding another. | G6, G3 | M | 🟡 | manual: review audit |
+| LAYOUT-7 | Nothing the map carries lies under the neck: the legend card ends above it and scrolls where the window is too short (RR6.5). | G6 | S | ✅ | `ui-check: layout-steady` |
 | LAYOUT-6 | The neck keeps its size and its place on screen as chords are picked one after another: only what is drawn on it changes, and the lines under it stay whole (F20). | G6, G3 | M | ✅ | `ui-check: neck-steady` |
 
 ## G7: Artful and elegant
@@ -238,7 +239,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | UXC-1 | One name for each concept, everywhere: on the map, in the panels, in the tooltips and in the knowledge base. | G9, G1 | M | 🟡 | `ui-check: one-name`, `audit: never-shown`, `plain: Beginner’s move names, each true of its row (RR5.11)`, `plain: Beginner’s degree words match the map’s note numbers (decision 19, RSA11)`, `ui-check: beginner-prl`, manual: review audit |
 | UXC-2 | One color for each meaning, everywhere: home, each function, each kind of fit. | G9, G7 | M | ✅ | `home: the major triad on the 5th has the numeral V and the dominant color, in all 12 minor keys; v keeps its own`, manual: review audit |
-| UXC-3 | The same kind of control looks and behaves the same everywhere (every fold, every close, every picked row). | G9 | S | 🟡 | `ui-check: opening-fit`, manual: review audit |
+| UXC-3 | The same kind of control looks and behaves the same everywhere (every fold, every close, every picked row): one close button, one size; the level switch in one place in both views. | G9 | S | 🟡 | `ui-check: opening-fit`, `ui-check: layout-steady`, `ui-check: ui-rules`, manual: review audit |
 
 ### FAM — Familiar
 

@@ -62,6 +62,10 @@ async function walk(pg, keys) {
   return out;
 }
 
+/** the close buttons on screen: shared or not, their width and their icon's */
+const closes = pg => pg.evaluate(() => [...document.querySelectorAll('button[aria-label^="Close"]')].filter(e => e.getClientRects().length)
+  .map(e => ({ label: e.getAttribute('aria-label'), shared: e.classList.contains('x-close'), w: Math.round(e.getBoundingClientRect().width), icon: Math.round(e.querySelector('svg')?.getBoundingClientRect().width ?? 0) })));
+
 export const SCENARIOS = [
   { name: 'first-load', does: 'Open the app: it is named Tonnetz, "a map of harmony for guitar"; the map of C major is drawn, the 24 keys and three levels are offered, nothing errors, and nothing is loaded from another site.',
     async run(t) { const pg = await t.open('/');
@@ -230,8 +234,13 @@ export const SCENARIOS = [
       await pg.locator('button.info:visible').first().click(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(150);
       check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },
 
-  { name: 'kb-articles', does: 'Open the knowledge base and every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
+  { name: 'kb-articles', finding: 'U7', does: 'Open the knowledge base: it opens on its start page, which offers places to begin, and one of them opens its article (Back returns to the start). Open every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
     async run(t) { const pg = await t.open('/'); await pg.click('button.kb-open');
+      check((await pg.textContent('.kb-page h2')).trim() === 'Start here', `it opens on "${(await pg.textContent('.kb-page h2')).trim()}", not its start page`);
+      const starts = pg.locator('.kb-start-item'); check(await starts.count() >= 3, `the start page offers ${await starts.count()} places to begin`);
+      const first = (await starts.first().locator('b').textContent()).trim(); await starts.first().click();
+      check((await pg.textContent('.kb-page h2')).trim() === first, `a place to begin, "${first}", opens "${(await pg.textContent('.kb-page h2')).trim()}"`);
+      await pg.click('aside.kb button[aria-label=Back]'); check((await pg.textContent('.kb-page h2')).trim() === 'Start here', 'Back does not return to the start page');
       const n = await pg.$$eval('.kb-item', e => e.length); check(n >= 50, `only ${n} articles listed`);
       for (let i = 0; i < n; i++) { const it = pg.locator('.kb-item').nth(i), name = (await it.textContent()).trim(); await it.click();
         check((await pg.textContent('.kb-page h2')).trim() === name, `${name}: the page is titled otherwise`);
@@ -609,6 +618,23 @@ export const SCENARIOS = [
           for (const e of document.querySelectorAll('details > summary')) if (getComputedStyle(e).listStyleType !== 'none') say(e, 'uses the browser\'s default disclosure marker');
           return out; }, [min, path])); }
       for (const r of all) t.rule(r); check(!all.length, `${all.length} findings: ` + some(all, 3)); } },
+
+  { name: 'layout-steady', finding: 'U4, U6', does: 'Switch between the Key and Blues views: the level switch stays in the same place. In E♭ major at Advanced with Scale boundary on (the longest legend), the legend card ends above the neck. Open an ⓘ and the knowledge base: every close button is the same drawn ✕, the same size.',
+    async run(t) { const pg = await t.open('/#3'), bad = [];
+      const lv = () => pg.evaluate(() => { const r = document.querySelector('.seg.level').getBoundingClientRect(); return [r.left, r.top]; });
+      const k = await lv(); await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(250); const b = await lv();
+      if (Math.hypot(b[0] - k[0], b[1] - k[1]) > 1) bad.push(`the level switch moves from ${k.map(Math.round)} (Key) to ${b.map(Math.round)} (Blues)`);
+      await pg.click('button[data-m="key"]'); await pg.waitForTimeout(250);
+      await pg.click('button[data-level=advanced]'); await pg.click('button.toggle[data-l=scale]'); await pg.waitForTimeout(300);
+      const lg = await pg.evaluate(() => { const l = document.querySelector('.mapside .legend')?.getBoundingClientRect(), d = document.querySelector('.dock')?.getBoundingClientRect();
+        return l && d && l.height && d.height ? [l.bottom, d.top] : null; });
+      if (lg && lg[0] > lg[1] + 0.5) bad.push(`the legend runs ${Math.round(lg[0] - lg[1])}px under the neck`);
+      await pg.locator('button.info').first().click(); await pg.waitForTimeout(150);
+      const pop = await closes(pg);
+      await pg.keyboard.press('Escape'); await pg.click('button.kb-open'); await pg.waitForTimeout(150); const kb = await closes(pg);
+      for (const c of [...pop, ...kb]) if (!c.shared || c.w !== 28 || c.icon !== 16) bad.push(`"${c.label}": ${c.shared ? '' : 'not the shared close button, '}${c.w}px with a ${c.icon}px icon`);
+      if (!pop.length || !kb.length) bad.push(`close buttons found: ${pop.length} on the ⓘ, ${kb.length} on the knowledge base`);
+      check(!bad.length, bad.join(' · ')); } },
 
   // ---- fast and light (GOALS G10): timed on the production build; the budgets are in audit.json, `budgets`
   { name: 'speed-first-view', does: 'Open the app: the map is drawn within the budget, also on a processor four times slower (the slow run in Chromium only).',

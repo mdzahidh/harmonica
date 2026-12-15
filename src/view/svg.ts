@@ -40,3 +40,21 @@ export const warnIcon = (size = 15) => {
     S('path', { d: 'M8 6.2 V9.6 M8 11.9 V12', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
   return s;
 };
+
+/** the one close button (RR6.5): a drawn ✕, 16px in the text's color, on a 28px target; every card and drawer uses it */
+export function closeButton(label: string, title = 'Close'): HTMLButtonElement {
+  const g = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+  g.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+  const b = H('button', { type: 'button', class: 'x-close', 'aria-label': label, title });
+  b.append(g);
+  return b;
+}
+
+/** a five-pointed star (the home mark) as a path, centered on (cx, cy), r its outer radius */
+export const starPath = (cx: number, cy: number, r: number) => Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * 0.45 : r;
+  return `${i ? 'L' : 'M'}${(cx + k * Math.cos(a)).toFixed(2)} ${(cy + k * Math.sin(a)).toFixed(2)}`;
+}).join('') + 'Z';
+/** the home star, drawn (not the ★ glyph, which each font draws its own way): where a ★ of type size `fs` would sit
+ *  with its baseline at y */
+export const homeStar = (x: number, y: number, fs: number) => S('path', { d: starPath(x, y - fs * 0.36, fs * 0.44), fill: HOME, 'pointer-events': 'none', class: 'map-star' });

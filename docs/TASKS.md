@@ -795,7 +795,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** the audit check of step 3; the design review with Zahid from screenshots (ART-2).
 
 ### RR6.5 · — · Layout and small marks (U4, U6, U7 on the screens the reviewer meets)
-**Tier:** any · **Status:** todo
+**Tier:** any · **Status:** done 2026-12-15 RR6.5
 - **Outcome:** the level switch stays in one place across the two views; the legend is not under the neck;
   the zoom and Fit buttons and the home star are drawn icons, 14px or more; the knowledge base opens on a
   start page; one close button, one size.

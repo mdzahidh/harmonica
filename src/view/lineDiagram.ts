@@ -3,7 +3,7 @@
 // as in the panel. The scale is to scale, so a +1 is visibly half a −2. Shown on the map, next to the move
 // it draws there, when a row in the panel is picked.
 import { mod } from '../core/cd';
-import { H, S } from './svg';
+import { H, S, closeButton } from './svg';
 import { pcOf } from './theory';
 import type { Quality, VoiceMove } from './transitions';
 
@@ -88,10 +88,7 @@ export function lineDiagram(m: LineMove) {
 
 /** the card on the map that holds the diagram: a grip to drag it by, a title, the diagram, a close button */
 export function lineCard(m: LineMove, close: () => void, go?: { name: string; act: () => void }) {
-  const x = H('button', { type: 'button', class: 'lc-close', 'aria-label': 'Close' });
-  const s = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
-  s.append(S('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
-  x.append(s);
+  const x = closeButton('Close');
   x.addEventListener('click', close);
   // a grip: the head drags the card around the map
   const g = S('svg', { viewBox: '0 0 10 16', width: 10, height: 16, class: 'lc-grip', 'aria-hidden': 'true' });

@@ -70,8 +70,8 @@ Three rules hold the structure together:
 | `bluesPanel.ts` | The Blues view's panel |
 | `neckDock.ts`, `neck.ts` | The fretboard under the map |
 | `info.ts`, `guide.ts` | The ⓘ popups (their facts are `infoFacts.ts`); the help cards and tips |
-| `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge-base drawer, its articles, the live Key basics |
-| `svg.ts`, `style.css` | Shared SVG helpers and the one stylesheet. Its first blocks are the design tokens (colors, type, corners, shadow): a theme is a set of values for them, and the SVG helper sets a `var(--…)` value as a style, so the map's neutral marks follow the theme. Colors with meaning (the colour code, the major/minor and function fills, home's red, the warnings) are not tokens (F15, ART-3) |
+| `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge-base drawer (opening on its start page), its articles, the live Key basics |
+| `svg.ts`, `style.css` | Shared SVG helpers (among them the one close button and the drawn home star) and the one stylesheet. Its first blocks are the design tokens (colors, type, corners, shadow): a theme is a set of values for them, and the SVG helper sets a `var(--…)` value as a style, so the map's neutral marks follow the theme. Colors with meaning (the colour code, the major/minor and function fills, home's red, the warnings) are not tokens (F15, ART-3) |
 | `themes.ts` | The theme candidates and their switcher, shown in development or with `?themes`; the ui-check runs the default only |
 
 ## 3. State and the address

@@ -14,7 +14,7 @@
 // twelve fifths apart, meet at the bottom. Then the inner ring grows out of the circle of fifths (grow).
 import { fret, mod, names, pcTD, spell, tri, xy, type Pt, type TriKind } from '../core/cd';
 import type { MapModel, MapNote, MapTriangle } from '../core/map';
-import { S, HOME } from './svg';
+import { S, HOME, homeStar } from './svg';
 import { keyDegree } from './homeMap';
 
 const NR = 0.4, FS = 0.2;
@@ -175,7 +175,7 @@ export function plainCircle(g: { ccx: number; ccy: number; R: number; tk: number
     grp.append(S('circle', { cx: x, cy: y, r: NC, fill: 'var(--map-note)', stroke: inKey ? 'var(--map-ink)' : 'var(--faint)', 'stroke-width': NC * (inKey ? 0.09 : 0.06) }));
     nm.forEach((t, i) => grp.append(S('text', { x, y: y + FS * (nm.length > 1 ? (i ? 0.75 : -0.08) : home ? 0.6 : 0.38), 'font-size': FS * (nm.length > 1 ? 0.75 : 1.05),
       'font-weight': 700, fill: inKey ? 'var(--map-ink)' : 'var(--mute)', 'text-anchor': 'middle' }, t)));
-    if (home) grp.append(S('text', { x, y: y - NC * 0.25, 'font-size': FS * 0.9, 'text-anchor': 'middle', fill: HOME }, '★'));
+    if (home) grp.append(homeStar(x, y - NC * 0.25, FS * 0.9));
   }
   return grp;
 }

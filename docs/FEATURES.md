@@ -118,7 +118,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| kb-drawer | The knowledge base: a drawer over the app with search and groups (`kb.ts`, `kbData.ts`) | KB-1, KB-5 |
+| kb-drawer | The knowledge base: a drawer over the app with a start page, search and groups (`kb.ts`, `kbData.ts`) | KB-1, KB-5 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
 
@@ -142,7 +142,7 @@ these tables, so keep the format exactly.
 | key-map | The key's map, shared with its relative minor (`mapView.ts`, `homeMap.ts`) | MAP-1, MAP-2, MAP-7 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; ⤢ back to the top three rows (centered between the key and its relative) or the whole circle (`panzoom.ts`) | MAP-3, MAP-6, MAP-8, MAP-9 |
-| layers-legend | Layers to show or hide, and the legend of what is shown (`main.ts`) | MAP-4 |
+| layers-legend | Layers to show or hide, and the legend of what is shown, kept above the neck (`main.ts`) | MAP-4, LAYOUT-7 |
 
 ### LAYOUT — Layout and readability
 
@@ -176,7 +176,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | one-name | One name per concept | UXC-1 |
 | one-color | One color per meaning | UXC-2 |
-| one-control | One look and behavior per kind of control | UXC-3 |
+| one-control | One look and behavior per kind of control: one close button (`svg.ts`), drawn icons for the zoom | UXC-3 |
 
 ### FAM — Familiar
 
