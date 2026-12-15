@@ -340,6 +340,7 @@ if (themeSwitch) document.body.append(themeSwitch);
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
 const wide = matchMedia('(min-width: 1101px)');
+const FOOT_H = 44;   // two lines under the neck (12px type), the room kept for them whatever they say (F20)
 function fitPanels() {
   // Wide screens: the map fills the window under the page's header (its box's controls over it measured), and
   // the dock floats over the map's lower part, folded to its bar or open: it never resizes the map. Open, it is as
@@ -368,16 +369,18 @@ function fitPanels() {
     const floor = stacked ? 160 : Math.max(160, text + 26);
     root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(floor, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
-    // the neck as wide as lets it, the row over it and the lines under it fill the dock's height, ending 18px from
-    // its bottom (its drawing keeps its proportions; its column's width caps it). A wider neck may wrap its lines
-    // differently, so a second pass settles it
-    for (let pass = 0; pass < 2 && !stacked; pass++) {
-      const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg');
-      if (!nk || !ns) { root.removeProperty('--neck-w'); break; }
-      const r = ns.getBoundingClientRect(); if (!r.height) break;
-      const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
-      const h = dockBody.clientHeight - 18 - top - (nk.offsetHeight - r.height);
-      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
+    // the neck as wide as lets it, the row over it and its lines under it fill the dock's height, ending 18px from
+    // its bottom (its drawing keeps its proportions; its column's width caps it). The lines under it are counted as
+    // two, whatever they say: the neck keeps its size as chords are picked (a third line takes the 18px; F20)
+    if (!stacked) {
+      const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg'), ft = nk?.querySelector<HTMLElement>('.ds-foot');
+      const r = ns?.getBoundingClientRect();
+      if (!nk || !ns || !r?.height) root.removeProperty('--neck-w');
+      else {
+        const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
+        const h = dockBody.clientHeight - 18 - top - (nk.getBoundingClientRect().height - r.height - (ft?.getBoundingClientRect().height ?? 0) + FOOT_H);
+        root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
+      }
     }
     if (stacked) root.removeProperty('--neck-w');
   } else { root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); root.removeProperty('--neck-w'); }

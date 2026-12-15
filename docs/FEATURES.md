@@ -151,7 +151,7 @@ these tables, so keep the format exactly.
 | desktop-layout | Map, panel and neck on one desktop screen, each readable (`main.ts`, `style.css`) | LAYOUT-1, LAYOUT-4 |
 | phone-layout | The same on a phone | LAYOUT-2 |
 | tablet-layout | The same on a tablet | LAYOUT-3 |
-| neck-readability | Chord, notes, strings, box, intervals and fingers readable together on the neck | LAYOUT-5 |
+| neck-readability | Chord, notes, strings, box, intervals and fingers readable together on the neck | LAYOUT-5, LAYOUT-6 |
 
 ### ART — The look
 

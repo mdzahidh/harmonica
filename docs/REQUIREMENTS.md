@@ -201,6 +201,7 @@ Aliases (files in `tests/`):
 | LAYOUT-3 | On a tablet the layout uses the screen in both orientations. | G6 | C | ⬜ | |
 | LAYOUT-4 | What is being looked at is bold; everything else is dimmed or hidden (the key's notes behind a chord on the neck). | G6, G7 | M | ✅ | manual: a chord on the neck in one box |
 | LAYOUT-5 | On the neck a player reads at once which chord, which notes, which strings, which box, which intervals and which fingers, with none hiding another. | G6, G3 | M | 🟡 | manual: review audit |
+| LAYOUT-6 | The neck keeps its size and its place on screen as chords are picked one after another: only what is drawn on it changes, and the lines under it stay whole (F20). | G6, G3 | M | ✅ | `ui-check: neck-steady` |
 
 ## G7: Artful and elegant
 

@@ -730,6 +730,20 @@ export const SCENARIOS = [
         if (b.fills !== a.fills) bad.push(`${id}: the map's major/minor colors changed`);
         if (b.sizes !== a.sizes) bad.push(`${id}: sizes ${a.sizes} became ${b.sizes}`); }
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'neck-steady', finding: 'F20', does: 'In C major and in E♭ major, at Intermediate, type one chord after another (C, Dm, G7, E7, A♭, F♯m7♭5, B♭, Cmaj7): the neck keeps its size and its place on screen, to the pixel, whatever the lines under it say, and those lines stay whole in the dock (none hidden under its edge); after the first pick (which opens the chord panel and so narrows the map once) the map does not move or zoom.',
+    async run(t) { const bad = [];
+      for (const k of ['C', '3']) { const pg = await t.open('/#' + k); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
+        let first = null, vb0 = null;
+        for (const c of ['C', 'Dm', 'G7', 'E7', 'Ab', 'F#m7b5', 'Bb', 'Cmaj7']) { await type(pg, c); await pg.waitForTimeout(200);
+          const m = await pg.evaluate(() => { const sv = document.querySelector('.dock-body .ds-neck svg'), body = document.querySelector('.dock-body'), ft = document.querySelector('.dock-body .ds-foot');
+            if (!sv || !body) return null; const r = sv.getBoundingClientRect(), b = body.getBoundingClientRect(), f = ft?.getBoundingClientRect();
+            return { at: [r.x, r.y, r.width, r.height].map(Math.round).join(','), cut: f ? Math.round(f.bottom - b.bottom) : 0, vb: document.querySelector('.mapwrap svg')?.getAttribute('viewBox') }; });
+          if (!m) { bad.push(`${k}: no neck with ${c}`); continue; }
+          if (first === null) first = m.at; else if (Math.abs(+m.at.split(',')[2] - +first.split(',')[2]) > 1 || m.at.split(',').some((v, i) => Math.abs(+v - +first.split(',')[i]) > 1)) bad.push(`${k}: the neck moved or resized with ${c}: ${first} → ${m.at}`);
+          if (c === 'C') {} else if (vb0 === null) vb0 = m.vb; else if (m.vb !== vb0) bad.push(`${k}: the map moved or zoomed with ${c}: ${vb0} → ${m.vb}`);
+          if (m.cut > 1) bad.push(`${k}: with ${c} the lines under the neck run ${m.cut}px past the dock`); }
+        await pg.close().catch(() => {}); }
+      check(!bad.length, some(bad, 6)); } },
   { name: 'opening-fit', finding: 'F16, F17', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck. Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
     async run(t) { const bad = [];
       const key = await t.open('/'); await key.waitForTimeout(400);

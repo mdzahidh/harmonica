@@ -60,8 +60,9 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   // room past fret 15 for a muted string's mark at that end
   // (the box names in one line on the wide neck, so the frame starts higher; two lines on the narrow one)
   // (the top string's notes, and the home star above them, clear of the box names by a few pixels: F18)
-  // (with a chord, a line more under the box names: the chord's shape in each box, F19)
-  const Y0 = (narrow ? 58 : 46) + (o.chord ? 13 : 0), SP = o.sp ?? 15, W = X0 + FW * N + 20, Ht = Y0 + 5 * SP + 30;
+  // (a line under the box names for the chord's shape in each box, F19: kept with or without a chord, so the
+  // neck keeps its size and place as chords and scales are picked, F20)
+  const Y0 = (narrow ? 58 : 46) + 13, SP = o.sp ?? 15, W = X0 + FW * N + 20, Ht = Y0 + 5 * SP + 30;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
   if (shade) svg.append(band(bx, y(5) - 9, y(0) + 9, fw));
