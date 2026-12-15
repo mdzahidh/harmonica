@@ -22,7 +22,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
+| U3 | Medium | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide). (High until 2026-12-15: Zahid took the phone out of this version, desktop first; back to High when phone work starts) | LAYOUT-2 | b §12 | open |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
 | U6 | Medium | Small marks, against the rule for small controls | FAM-1 | b §12 | open |

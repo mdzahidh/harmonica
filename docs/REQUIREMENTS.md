@@ -197,7 +197,7 @@ Aliases (files in `tests/`):
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
 | LAYOUT-1 | On a desktop screen (1440 × 900) the map, the panel and the neck are all in view, and every chord and note name on the map is large enough to read (`audit.json`, `readable`). | G6 | M | 🟡 | `ui-check: map-readable`, `ui-check: opening-fit` |
-| LAYOUT-2 | On a phone the page does not scroll sideways, and what a tap opens is on screen. | G6, G9 | M | 🟡 | `ui-check: phone` |
+| LAYOUT-2 | On a phone the page does not scroll sideways, and what a tap opens is on screen. (Not in this version: Zahid, 2026-12-15, desktop first.) | G6, G9 | M | 🟡 | `ui-check: phone` |
 | LAYOUT-3 | On a tablet the layout uses the screen in both orientations. | G6 | C | ⬜ | |
 | LAYOUT-4 | What is being looked at is bold; everything else is dimmed or hidden (the key's notes behind a chord on the neck). | G6, G7 | M | ✅ | manual: a chord on the neck in one box |
 | LAYOUT-5 | On the neck a player reads at once which chord, which notes, which strings, which box, which intervals and which fingers, with none hiding another. | G6, G3 | M | 🟡 | manual: review audit |
