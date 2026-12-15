@@ -35,6 +35,53 @@ caught it.
 | G18 | Low | G16's items left after RR3.6. **Theory done (RR6.10, RR6.14, RR6.16):** 7♭9 half-whole, 7♯5 whole-tone, V of minor takes V7's scale, the 13 over ii m7 an available tension (the modern jazz convention); an upper-triad chart that leaves out the chord's 3rd says so. **Left (UI):** the box's names and wording ("the C box", "C shape box", "C (3) shape"); two neighboring "A (4) shape" labels at the nut in five keys | VOIC-4, THEORY-8, NECK-2 | b §7, re-filed from G16 by RR3.6 | open |
 | RSB11 | Low | Small inconsistencies in Beginner’s lead list and popups ("1 → 2 of D7" beside "D7’s 9th"; "F → F♯ over D7" in bold when no listed move uses it; "blue 5th" unexplained; a minor key’s scale popup lands "in G major (relative of E minor)"; "tonic" for "home") **Done in RR5.6 to RR5.8 (2026-12-14):** "the 2 (the 9th)" in the IV’s row; a minor key’s scale popup lands on a minor key; "resolve" only from a note that rubs. "home" for "tonic" in Beginner’s circle popup. **Left (UI):** the bold F → F♯ pair with D7 picked; the legend of kinds over IV7; the blank faded triangle ("blue 5th" said as the ♭5 in its row, RR6.15) | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | open |
 | RSA18 | Low | Legend and panel in minor keys: "the key’s one diminished chord" against the panel’s vii°; red for v and VII is "pulls home" in the legend and "leans" in the panel; the band’s two red rings are not in Beginner’s legend. **Theory done (decisions 22 and 26, RR6.15):** the band is "the scale’s diminished chord"; v and ♭VII are a gentler pull in the legend and the panel. **Left (UI):** the band’s two rings in Beginner’s legend | UXC-1 | fresh read of RR5 (audits/review-rr5-a.md) | open |
+| RR2A1 | Medium | bluesMoves: the V7 → I7 row's guide tones land on A7's root and 3rd, not its guide tones | BLUES-4 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | open |
+| RR2A2 | Medium | chordText: "named in any inversion" fails for °7 and + (D F A♭ B named D°7 with 6; E G♯ C named E+ with ♭6) | THEORY-5 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | open |
+| RR2A3 | Medium | fit: the app's fit count is called the 12-bar's tension and release | MODEL-5 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | open |
+| RR2A4 | Medium | closeTriads: a five-fret root-position diminished triad "does not fit a hand" | VOIC-4 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | open |
+| RR2B1 | Medium | Tips call the on-screen figure "TD" where it is TD₁₂ (decision 17) | MODEL-5 | fresh review RR7.1, second round (audits/review-rr7r2-b.md) | open |
+| RR2B2 | Medium | A minor key's V is called "borrowed" (keyRelative, scale, Key basics step 5), and outside the outline "color" | THEORY-2 | fresh review RR7.1, second round (audits/review-rr7r2-b.md) | open |
+| RR2B3 | Medium | Key basics: "every major 3rd sits 14¢ under its fret" contradicts the figure (A −16¢, B −12¢) | DEEP-2 | fresh review RR7.1, second round (audits/review-rr7r2-b.md) | open |
+| RR2C1 | High | Beginner rows name a note the chord does not have, against the panel's own header (sharp and flat keys) | SPELL-1 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2C2 | High | "Outside A minor · It borrows no notes from outside the key" for the minor ♭6 chord, all 12 minor keys | SAY-3 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2C3 | High | "It shares two notes with home" said of chords that hold all three (Am7 in C; the home chord over another bass) | SAY-3 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2C4 | High | A pull chord named from the flat side of a sharp-side chord (E♭7 for D♯7) | SPELL-1 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2C5 | Medium | A renamed chord keeps the other spelling for its notes on the same row (and "(G♭ = F♯)" bridge text) | SPELL-1 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2C6 | Medium | The minor v is "the tension chord" in a row (decision 22) | THEORY-2 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2C7 | Medium | A typed C° "likes to move" down a 5th: "a strong, natural move" | THEORY-3 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2D1 | High | V7 with an outside tension (G7♭9 in C) read as "Secondary dominant" of the tonic, not the authentic cadence | THEORY-3 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D2 | High | "It leaves the key behind" said of moves landing on the key's own chords, home included | SAY-3 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D3 | High | Flat keys: a borrowed chord under the players' name (B in E♭) gets the key's notes misspelled, the tonic included | SPELL-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D4 | Medium | One borrowed chord, two chord scales by its name (♭VI, ♭III, ♭II Ionian in some flat keys) | THEORY-8 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D5 | Medium | A secondary dominant in first inversion loses its scale (A/C♯ in C: "no scale fits") | THEORY-8 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D6 | Medium | A row says the leading tone rises while its voice-move line shows it held or falling | THEORY-4 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D7 | Medium | "(V7 → VI)" in a row headed "V7 → ♭VI" (decision 26) | THEORY-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D8 | Medium | Sharp-named chords carry flat numerals (G♯m · ♭vi in C) | THEORY-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D9 | Medium | ♭iii and ♭vi shown at Intermediate (decision 23: Advanced) | THEORY-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D10 | Medium | A minor-major 7th "on its own" given ii → V and vi → ii | THEORY-3 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D11 | Medium | Slash chord over a foreign bass: "Resolves to" still reads the upper chord; F/G, Dm7/G not seen as sus dominants | SAY-3 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2D12 | Medium | "Csus2sus4" shown under that name with the notes of Csus4 | THEORY-5 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2E1 | Medium | Beginner's note panel carries Roman numerals (decision 25) | LVL-3 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2E2 | Medium | Beginner's map gives one fret two names with one degree (B♯ (7) and C (7)) in four minor keys | SPELL-1 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2E3 | Medium | Degrees nobody uses on the map and note panel: ♭1, 𝄫7, ♭4 | THEORY-9 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2E4 | Medium | Beginner names F "E♯" and Fm "E♯m" in F♯ major and D♯ minor | SPELL-2 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2E5 | Medium | "TD" in the color key, tips and the color popup where the figure is TD₁₂ | MODEL-5 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2E6 | Medium | The into popup: "secondary dominant" of a chord the key has no place for; V7/VII; A♯7 (V7/♭iii) | INFO-2 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2E7 | Medium | Advanced: the lower "G♯ (7)" of a minor key is A♭ (48/25) in its tooltip, not the leading tone's 15/8 | INFO-2 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2F1 | High | Neck: a grip is named by the box it sits in, not by its form (F♯m7 242222 "G shape") | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F2 | High | The open Csus4 (x33011) and Gsus4 (3x0013) are refused: "no shape fits" | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F3 | High | x35555 (C6) is on the standard list and never drawn; C6 shows x32253 | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F4 | Medium | Blues scale boxes: an extra ♭5 in box 1, none in boxes 2 and 4 | BLUES-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F5 | Medium | 11th chords: one strained grip in one box; x3333x filtered out (decision 24) | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F6 | Medium | Cadd11 drawn as Csus4, its 3rd removed | VOIC-1 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F7 | Medium | 13th's everyday grip 3x345x never offered; two boxes say no G13 fits | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F8 | Medium | Fingers on the G-family open chords are not the taught ones (Gmaj7 320002 as 3 1 – – – 2) | VOIC-3 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2A-low | Low | Pass A's eight Low points (RR2A5–RR2A12): wording and unhedged rules of thumb in the articles | KB-2 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | open |
+| RR2B-low | Low | Pass B's five Low points (RR2B4–RR2B8) | KB-2 | fresh review RR7.1, second round (audits/review-rr7r2-b.md) | open |
+| RR2C-low | Low | Pass C's three Low points (RR2C8–RR2C10) | SAY-3 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
+| RR2D-low | Low | Pass D's nine Low points (RR2D13–RR2D21) | THEORY-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
+| RR2E-low | Low | Pass E's nine Low points (RR2E8–RR2E16) | SPELL-1 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
+| RR2F-low | Low | Pass F's nine Low points (RR2F9–RR2F17) | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
 
 ## Closed
 

@@ -802,6 +802,43 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** ui-check `ui-rules` passes; `kb-articles` checks the start page.
 - **Evidence:** b §12. (The rest of U4, U6 and U7 stays open, after the review.)
 
+### RR6.18 · RR2C1, RR2C2, RR2C3, RR2C4, RR2C5, RR2C6, RR2C7, RR2D1, RR2D2, RR2D3, RR2D4, RR2D5, RR2D6, RR2D7, RR2D8, RR2D9, RR2D10, RR2D11, RR2D12 · The chord panel, second fresh read
+**Tier:** theory · **Status:** todo
+- **Outcome:** every statement of the chord panel at every level true of its chord in all 24 keys, as the reports
+  (audits/review-rr7r2-c.md, -d.md) derive: one spelling per chord on a row, no "outside" beside "borrows no notes",
+  the authentic cadence for V7 with an outside tension, numerals per decisions 23 and 26.
+- **Test:** in-process sweeps in `tests/` for each finding, the text snapshot.
+
+### RR6.19 · RR2E1, RR2E2, RR2E3, RR2E4, RR2E5, RR2E6, RR2E7 · The map, the note panel and the ⓘ, second fresh read
+**Tier:** theory · **Status:** todo
+- **Outcome:** as audits/review-rr7r2-e.md derives: no numerals in Beginner's note panel, one name a fret, no ♭1 or
+  𝄫7, F not E♯ at Beginner, TD₁₂ where the figure is TD₁₂, the into popup's numerals per decision 23, the raised 7th's
+  pure pitch.
+- **Test:** sweeps in `tests/`, the popups snapshot, a note-panel snapshot.
+
+### RR6.20 · RR2F1, RR2F2, RR2F3, RR2F4, RR2F5, RR2F6, RR2F7, RR2F8 · The neck, second fresh read
+**Tier:** theory · **Status:** todo
+- **Outcome:** as audits/review-rr7r2-f.md derives: a grip named by its form, the chart grips for sus4, 6, 11, 13
+  offered, add11 keeps its 3rd, the blues-scale boxes as players learn them, the taught fingers.
+- **Test:** voicing and neck tests in `tests/`.
+
+### RR6.21 · RR2A1, RR2A2, RR2A3, RR2A4, RR2B1, RR2B2, RR2B3 · The articles and tips, second fresh read
+**Tier:** theory · **Status:** todo
+- **Outcome:** as audits/review-rr7r2-a.md and -b.md derive; the app's code changed where an article describes it
+  (the blues moves' guide tones, chord naming of symmetric chords).
+- **Test:** kb tests, the tips snapshot.
+
+### RR6.17 · — · The knowledge base reads like a book (F30)
+**Tier:** with Zahid · **Status:** todo
+- **Outcome:** the articles read as short narratives, inviting to a player at the level they are for: a question,
+  the idea shown on a figure, a worked example on the guitar, the next step. Figures (map pieces, chord grids, the
+  neck, moves) are drawn by the app's own code; examples are in the key on screen (C major as the fallback); a
+  reading order in chapters from the start page, the list kept for look-ups. The facts do not change; every claim
+  is checked as before.
+- **Order:** one sample chapter first (Reading the map), for Zahid's reaction; then the rest in its pattern.
+- **Test:** the kb unit tests (every figure renders in all 24 keys, every link resolves); the text snapshot of the
+  articles; `kb-articles`; the fresh review (RR7.1) reads the new text.
+
 <!-- RR6.6–RR6.13: the fixes of the fresh correctness review (RR7.1 run early, 2026-12-14, at Zahid's word: correctness before UI) -->
 
 ### RR6.6 · R7E3, R7E4, R7E5, R7E6, R7E8, R7C10, R7D4, R7D12, R7D13, R7F1, R7F8, R7A11, R7F13, R7E13 · One name for a pitch in a key
