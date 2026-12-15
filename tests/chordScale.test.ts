@@ -29,11 +29,26 @@ describe('the chord scale', () => {
     expect(scaleOf('A7', K('C')).name).toBe('A Mixolydian ♭13');     // V7/ii: 9 and ♭13 from the key
     expect(scaleOf('C7', K('C')).name).toBe('C Mixolydian');         // V7/IV
   });
-  it('a chord borrowed from the parallel minor takes its scale', () => {
-    expect(scaleOf('A♭', K('C')).name).toBe('A♭ Lydian');             // ♭VI, not "Lydian ♯2"
-    expect(scaleOf('E♭', K('C')).name).toBe('E♭ Ionian (major)');     // ♭III
-    // (♭VII is not: decision 8, below)
+  // decision 16 (RNB3): one derivation for every borrowed chord, as decision 8 gave the ♭VII. The chord's notes with
+  // the key's own make a scale players use: E♭ in C is E♭ F G A B♭ C D, E♭ Lydian (C minor's A♭ is in neither the
+  // chord nor the key); Gm in C is G A B♭ C D E F, G Dorian (the key's E, not C minor's E♭: G Phrygian). Only where
+  // they make none does the chord take the parallel key's scale: A♭ in C (A♭ B C D E♭ F G is no one's) is A♭ Lydian;
+  // Fm in C, C minor from F. Cm, the parallel key's own home chord, borrows that key itself.
+  it('a borrowed chord keeps the key’s notes where they make a scale, else takes the parallel key’s (decision 16)', () => {
+    expect(scaleOf('E♭', K('C')).name).toBe('E♭ Lydian');               // ♭III
+    expect(scaleOf('E♭maj7', K('C')).name).toBe('E♭ Lydian');
+    expect(scaleOf('Gm', K('C')).name).toBe('G Dorian');                 // v
+    expect(scaleOf('Gm7', K('C')).name).toBe('G Dorian');
+    expect(scaleOf('B♭', K('C')).name).toBe('B♭ Lydian');               // ♭VII, decision 8
+    expect(scaleOf('A♭', K('C')).name).toBe('A♭ Lydian');               // ♭VI, not "Lydian ♯2"
     expect(scaleOf('Fm', K('C')).how).toBe('the C minor scale from F (borrowed from the parallel key)');
+    expect(scaleOf('Cm', K('C')).name).toBe('C Aeolian (natural minor)');   // the parallel key's home
+    expect(scaleOf('Cm7', K('C')).name).toBe('C Aeolian (natural minor)');
+    // in every major key, the same for its ♭III and v
+    for (const t of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) {
+      expect(scaleOf(spellUp(t, 2, 3), K(t)).name, `♭III in ${t}`).toMatch(/ Lydian$/);
+      expect(scaleOf(spellUp(t, 4, 7) + 'm', K(t)).name, `v in ${t}`).toMatch(/ Dorian$/);
+    }
   });
   it('far from the key: the usual scale for the chord, said so', () => {
     const g = scaleOf('G♯m', K('C'));

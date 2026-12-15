@@ -46,7 +46,6 @@ caught it.
 | RB9 | Low | Pure-pitch wording: "1178.5¢ above C … fret 0¢" a comma from the tonic; "the 225th harmonic" | DEEP-2 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | RB10 | Low | Test comments that overstate (D → E "reaches every note", every bend "lands on a chord tone") | THEORY-4 | fresh read of RR2 (audits/review-rr2-b.md) | open |
 | G18 | Low | G16's items left after RR3.6: no scale name for G7♭9 in C (Mixolydian ♭9) or a 7♯5 (whole-tone); a major triad on V of a minor key marks ♭9 and ♭13 as avoid notes; the 13 over a ii m7 (one line at Advanced); upper-triad charts over the bare root ("Am over D" fingered as a chord with no 3rd); the box's names and wording ("the C box", "C shape box", "C (3) shape"); two neighboring "A (4) shape" labels at the nut in five keys | VOIC-4, THEORY-8, NECK-2 | b §7, re-filed from G16 by RR3.6 | open |
-| RNB3 | Medium | Borrowed chords are uneven: ♭VII takes the key's notes (decision 8) while E♭ in C takes E♭ Ionian and Gm in C G Phrygian, though the key's notes make E♭ Lydian and G Dorian; the article's "where the key's notes make no scale" is not what the code does | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | open |
 | RNA9 | Low | x32333 and other ring-finger barres are listed but never offered (only the index barres) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA10 | Low | Gaps in the taught list let odd shapes lead (Fadd9 1030xx before xx3213) | VOIC-2 | fresh read of RR3 (audits/review-rr3-a.md) | open |
 | RNA11 | Low | Small fingering departures from charts (xxx557 1 2 3, the D-form 6 1 3 2 4, x2323x 1 2 1 3, Esus4 1 2 3, Dsus2 2 3) | VOIC-3 | fresh read of RR3 (audits/review-rr3-a.md) | open |
@@ -60,6 +59,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RNB3 | Medium | Borrowed chords are uneven: ♭VII takes the key's notes (decision 8) while E♭ in C takes E♭ Ionian and Gm in C G Phrygian, though the key's notes make E♭ Lydian and G Dorian; the article's "where the key's notes make no scale" is not what the code does | THEORY-8 | fresh read of RR3 (audits/review-rr3-b.md) | fixed 2026-12-14 RR3.10 |
 | RSB12 | Low | P, R and L at Beginner: the map’s badges, a tip, a help-card link and a popup use the letters; the panel’s rows drop them, so a badge cannot be matched to its row (a teaching choice for Zahid) | UXC-1 | fresh read of RR5 (audits/review-rr5-b.md) | fixed 2026-12-14 RR5.13 |
 | RSA11 | Medium | In minor keys Beginner’s panel says "the 3 chord", "the 6 chord", "the chord on the 7th degree" for roots the map labels ♭3, ♭6, ♭7; the last names both G and G♯° (a teaching judgment for Zahid) | UXC-1, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | fixed 2026-12-14 RR5.12 |
 | RSA5 | Medium | "A held note settles" is shown for the move into a sus chord (C7 → C7sus4), where the 3rd leaves and nothing settles: 288 rows | THEORY-4, LVL-3 | fresh read of RR5 (audits/review-rr5-a.md) | fixed 2026-12-14 RR5.11 |

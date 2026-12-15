@@ -266,7 +266,7 @@ export const SCENARIOS = [
       if (f !== '134') bad.push(`Dsus4 xx0233 fingered ${f || 'not shown'}, not 1 3 4`);
       check(!bad.length, some(bad, 8)); } },
 
-  { name: 'neck-choices', finding: 'G11, G15, G16', does: 'In C major at Intermediate type G7 and pick the box at frets 2–6: the shell 3x343x is among its shapes; at Beginner it is not. Turn on Triads: they open on strings 3–1. B♭ on the neck is B♭ Lydian, B♭7 B♭ Lydian dominant, D♭7 a tritone substitute. At Beginner the neck\'s caption names the C major scale, with no mode and no word of numbers.',
+  { name: 'neck-choices', finding: 'G11, G15, G16', does: 'In C major at Intermediate type G7 and pick the box at frets 2–6: the shell 3x343x is among its shapes; at Beginner it is not. Turn on Triads: they open on strings 3–1. B♭ on the neck is B♭ Lydian, B♭7 B♭ Lydian dominant, E♭ E♭ Lydian and Gm G Dorian (decision 16), D♭7 a tritone substitute. At Beginner the neck\'s caption names the C major scale, with no mode and no word of numbers.',
     async run(t) { const bad = [];
       const shapesOf = async pg => pg.$$eval('.dock-body button[title^="Shape "]', e => e.map(b => b.title));
       for (const lv of ['intermediate', 'beginner']) {
@@ -278,7 +278,7 @@ export const SCENARIOS = [
           await pg.locator('.dock-body button', { hasText: /^Triads$/ }).first().click(); await pg.waitForTimeout(120);
           const on = await pg.$$eval('.dock-body [aria-label="Triads"] button[aria-pressed="true"]', e => e.map(b => b.textContent.trim()));
           if (!on.includes('3–1')) bad.push(`triads open on ${on.join(', ') || 'nothing'}, not 3–1`);
-          for (const [c, want] of [['Bb', 'B♭ Lydian'], ['Bb7', 'B♭ Lydian dominant'], ['Db7', 'tritone substitute']]) { await type(pg, c); await pg.waitForTimeout(150);
+          for (const [c, want] of [['Bb', 'B♭ Lydian'], ['Bb7', 'B♭ Lydian dominant'], ['Eb', 'E♭ Lydian'], ['Gm', 'G Dorian'], ['Db7', 'tritone substitute']]) { await type(pg, c); await pg.waitForTimeout(150);
             const w = ((await pg.textContent('.dock-body .ds-what')) ?? '').replace(/\s+/g, ' ');
             if (!w.includes(want) || /borrowed/.test(w)) bad.push(`${c}: "${w.slice(0, 110)}"`); }
         } else {

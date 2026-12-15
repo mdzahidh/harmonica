@@ -102,10 +102,9 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
   // the key's notes with the chord's in their place hold only where they make a scale players use over this kind of
   // chord (A♭ in C: A♭ B C D E♭ F G, "Lydian ♯2", is no one's; G♯m in C: G♯ A B C D♯ E F, no scale at all)
   if (changed.length && !suits(mode, toneFrets, changed.length)) mode = undefined;
-  // a chord borrowed from the parallel key takes that key's scale (A♭ in C: C minor's, A♭ Lydian; E♭, ♭III, E♭
-  // Ionian: modal mixture borrows from the parallel minor into a major key, while a minor
-  // key's raised 6th and 7th are its own, so E7 in A minor stays its V7); a chord nearer the parallel key than the
-  // key, where the key makes no scale
+  // a chord borrowed from the parallel key takes that key's scale only where the key's notes make none (A♭ in C:
+  // C minor's, A♭ Lydian; E♭ keeps the key's A, E♭ Lydian: decision 16). A minor key's raised 6th and 7th are its own,
+  // so E7 in A minor stays its V7
   // a major key's ♭VII (B♭, B♭maj7, B♭7 in C) takes the chord's notes with the key's, the standard chord-scale
   // derivation: B♭ Lydian, or B♭ Lydian dominant for B♭7; borrowing C minor's would bring an E♭ that neither the
   // chord nor the key has (decision 8). A minor key's own VII is its Mixolydian, the key's scale from it
@@ -129,9 +128,13 @@ export function chordScale(c: TypedChord, key: Key): ChordScale {
     const pch = c.notes.filter(n => pcOf(pl.get(steps(root, n))!) !== pcOf(n));
     for (const n of c.notes) pl.set(steps(root, n), n);
     const pn = build(pl), pm = modeOf(pn), parName = `${pretty(par.tonic)} ${par.kind ? 'minor' : 'major'}`;
-    // (a dominant 7sus4 keeps the key's scale where it makes one: C7sus4 in C is C Mixolydian, not C minor's Aeolian; RA16)
-    const sus7 = sus && toneFrets.includes(10);
-    if (pm && suits(pm, toneFrets, pch.length) && ((!pch.length && !key.kind && !(sus7 && mode)) || (!mode && pch.length < changed.length))) {
+    // (so a dominant 7sus4 keeps the key's scale where it makes one: C7sus4 in C is C Mixolydian, not C minor's Aeolian; RA16)
+    // (decision 16: in a major key a borrowed chord keeps the key's notes where they make a scale players use, as the
+    // ♭VII does: E♭ in C is E♭ Lydian, Gm G Dorian; the parallel key's scale only where the key makes none, A♭ in C,
+    // A♭ Lydian. The other convention, the source key's scale throughout, is in the chordScale article)
+    // (the parallel key's own home chord, Cm in C, borrows that key itself: C minor's scale, whatever the key makes)
+    const parHome = pcOf(root) === pcOf(key.tonic) && toneFrets.includes(3);   // (a minor chord: C7sus4 is not, RA16)
+    if (pm && suits(pm, toneFrets, pch.length) && ((!pch.length && !key.kind && (!mode || parHome)) || (!mode && pch.length < changed.length))) {
       notes = pn; mode = pm;
       // ("borrowed" only where the parallel key holds every note of the chord: G°7 in C keeps D♭ and F♭ from neither
       // key, and is not borrowed. Finding G17)
