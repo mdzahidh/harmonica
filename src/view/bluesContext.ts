@@ -26,7 +26,9 @@ const NOTE_ROLE: Record<Interval, [string, string]> = {
 export interface Over { chord: BluesChord; interval: Interval; harmonic: number | null; mark: Mark;
   /** a rubbing note: the nearest fit a half or whole step up, the bend */
   bend: { frets: number; to: string; harmonic: number } | null }
-export interface NoteInBlues { interval: Interval; name: string; role: string; scales: string[]; over: Over[]; bars: number }
+export interface NoteInBlues { interval: Interval; name: string; role: string; scales: string[]; over: Over[]; bars: number;
+  /** the bars where it is the chord's blue note, counted apart from those where it fits (RR2F10) */
+  blueBars: number }
 
 /** a note (any spelling) in the blues on `root` */
 export function noteInBlues(root: string, note: string): NoteInBlues {
@@ -45,8 +47,8 @@ export function noteInBlues(root: string, note: string): NoteInBlues {
   });
   // (the bars where the table says it fits: a chord tone near a harmonic, or a color tone such as the 13th, R7F5)
   const fitsOver = (c: BluesChord) => harmonicOf(pc - pcOf(c.root)) !== null || markOf(pc - pcOf(c.root)) === 'color';
-  const bars = b.form.filter(fitsOver).length;
-  return { interval, name: NOTE_ROLE[interval][0], role: NOTE_ROLE[interval][1], scales, over, bars };
+  const bars = b.form.filter(fitsOver).length, blueBars = b.form.filter(c => markOf(pc - pcOf(c.root)) === 'blue').length;
+  return { interval, name: NOTE_ROLE[interval][0], role: NOTE_ROLE[interval][1], scales, over, bars, blueBars };
 }
 
 const ROMAN = ['I', '♭II', 'II', '♭III', 'III', 'IV', '♭V', 'V', '♭VI', 'VI', '♭VII', 'VII'];
@@ -75,15 +77,18 @@ export function bluesTriadNames(root: string, pc: number, kind: '' | 'm'): [stri
   const r = /𝄪|𝄫|♯♯|♭♭/.test(at) ? plainName(at) : at;
   return [r, pretty(spellUp(r, 2, kind ? 3 : 4)), pretty(spellUp(r, 4, 7))];
 }
-/** a note's interval above the root, named by its letter: D♯ over A is ♯4 (the 3rd of B), E♭ is ♭5 */
-const BY_LETTER: Record<string, string> = { '0,0': '1', '1,1': '♭2', '1,2': '2', '1,3': '♯2', '2,3': '♭3', '2,4': '3', '3,5': '4', '3,6': '♯4', '4,6': '♭5', '4,7': '5', '4,8': '♯5', '5,8': '♭6', '5,9': '6', '6,10': '♭7', '6,11': '7' };
+/** a note's interval above the root, named by its letter: D♯ over A is ♯4 (the 3rd of B), E♭ is ♭5, A♯ ♯1 (the 3rd
+ *  of F♯, RR2F13) */
+const BY_LETTER: Record<string, string> = { '0,0': '1', '0,1': '♯1', '1,1': '♭2', '1,2': '2', '1,3': '♯2', '2,3': '♭3', '2,4': '3', '3,5': '4', '3,6': '♯4', '4,6': '♭5', '4,7': '5', '4,8': '♯5', '5,8': '♭6', '5,9': '6', '6,10': '♭7', '6,11': '7' };
 const byLetter = (root: string, n: string) => BY_LETTER[`${mod('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(root[0]), 7)},${mod(pcOf(n) - pcOf(root), 12)}`] ?? INTERVALS[mod(pcOf(n) - pcOf(root), 12)];
 /** a triad (root, kind, its three notes) in the blues on `root` */
 export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', notes: string[]): ChordInBlues {
   const k = mod(pcOf(chordRoot) - pcOf(root), 12), numeral = kind ? ROMAN[k].replace(/[IV]+/, s => s.toLowerCase()) : ROMAN[k];
+  // (a chord whose root took its plain name, A for A♭'s ♭II B𝄫, is counted by sound, as its numeral is: A ♭2, not ♯1)
+  const plain = mod('CDEFGAB'.indexOf(chordRoot[0]) - 'CDEFGAB'.indexOf(root[0]), 7) !== LETTER[k];
   return {
     numeral, role: CHORD_ROLE[numeral] ?? '',
-    tones: notes.map(n => { const i = mod(pcOf(n) - pcOf(root), 12); return { name: n, interval: byLetter(root, n), minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
+    tones: notes.map(n => { const i = mod(pcOf(n) - pcOf(root), 12); return { name: n, interval: plain ? INTERVALS[i] : byLetter(root, n), minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
   };
 }
 
