@@ -373,9 +373,14 @@ export const SCENARIOS = [
       if (await mv.count()) { await mv.click(); await pg.waitForTimeout(150);
         if (!(await pg.$('.dock-body .pair'))) bad.push('a move shows no pair under the neck'); }
       const notes = pg.locator('.mapwrap svg g.note circle'), n = await notes.count(); let rub = '';
+      // the first note a user can click: on screen, not under the neck's dock (the map opens zoomed in: F16)
+      const seen = await pg.evaluate(() => [...document.querySelectorAll('.mapwrap svg g.note circle')].findIndex(c => {
+        const r = c.getBoundingClientRect(); return c.parentNode.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
+      if (seen < 0) bad.push('no note on the map can be clicked');
+      else { await notes.nth(seen).click(); await pg.waitForTimeout(60);
+        if (await pg.$('.dock-body .pair')) bad.push('after a note is picked the move’s two chords stay under the neck'); }
       for (let i = 0; i < n && !rub; i++) { await notes.nth(i).click({ force: true }).catch(() => {}); await pg.waitForTimeout(60);
-        const txt = await panelText(pg); if (/rubs: bend/.test(txt)) rub = txt.match(/rubs: bend[^\n]*/)[0];
-        if (i === 0 && await pg.$('.dock-body .pair')) bad.push('after a note is picked the move’s two chords stay under the neck'); }
+        const txt = await panelText(pg); if (/rubs: bend/.test(txt)) rub = txt.match(/rubs: bend[^\n]*/)[0]; }
       if (!rub) bad.push('no note that rubs found'); else if (!/bend up \d frets? to/.test(rub) || /\+\d/.test(rub)) bad.push(`"${rub}"`);
       check(!bad.length, some(bad, 6)); } },
 
