@@ -67,17 +67,22 @@ export function voicings(tones: number[], bass: number, optional: number[] = [])
 /** the chord's pitch classes, its bass, what a guitarist may leave out (the 5th of a four-note chord, the 9 of a 13th),
  *  and its added notes */
 export function partsOf(c: TypedChord): { pcs: number[]; bass: number; optional: number[]; voice: Voice } {
-  // an 11th chord with a major 3rd is played without it, the 3rd a ♭9 under the 11 (C11 as B♭/C, x3x3 4…), and a minor
-  // 13th may leave out its 11 as well as its 5th (decision 24, R7F9)
-  const r = pcOf(c.root), eleven = c.formula.includes('11') && c.formula.includes('3');
+  // an 11th chord with a major 3rd is played without it, the 3rd a ♭9 under the 11 (C11 as B♭/C, x3333x), and a minor
+  // 13th may leave out its 11 as well as its 5th (decision 24, R7F9). Only a chord with a 7th: an add11 keeps its 3rd,
+  // which is what makes it an add chord and not a sus4 (Cadd11 x32011, RR2F6)
+  const r = pcOf(c.root), eleven = c.formula.includes('11') && c.formula.includes('3') && c.formula.some(f => /^[♭𝄫]?7$/.test(f));
   const pcs = [...new Set(c.notes.map(pcOf))].filter(p => !(eleven && mod(p - r, 12) === 4)), rel = pcs.map(p => mod(p - r, 12));
   const optional = pcs.length >= 4 && rel.includes(7) ? [mod(r + 7, 12)] : [];
   if (rel.includes(9) && rel.includes(10) && rel.includes(2) && pcs.length >= 6) optional.push(mod(r + 2, 12));
   if (rel.includes(9) && rel.includes(3) && rel.includes(5) && rel.includes(10)) optional.push(mod(r + 5, 12));
-  // the added notes (2, 4, 6, 9, 11, 13), which a good voicing keeps off the note above the bass
   // the added notes (2, 4, 6, 9, 11, 13), the tensions among them (9, 11, 13) and the guide tones (3rd, 7th): what a
-  // good voicing keeps off the note above the bass, and above the 3rd and 7th
-  const by = (re: RegExp) => [...new Set(c.notes.filter((_, i) => re.test(c.formula[i])).map(pcOf))];
+  // good voicing keeps off the note above the bass, and above the 3rd and 7th. A suspended note is none of these: it
+  // stands in the 3rd's place, so it may lie right above the bass and below the 7th, as in the open Csus4 x33011,
+  // Gsus4 330013 and the 11th's x3333x (RR2F2, RR2F5): the 4 or 2 of a chord with no 3rd, the 11 of an 11th played
+  // without its 3rd
+  const third = c.formula.some(f => f === '3' || f === '♭3');
+  const sus = new Set(c.notes.filter((_, i) => (!third && /^(2|4)$/.test(c.formula[i])) || (eleven && c.formula[i] === '11')).map(pcOf));
+  const by = (re: RegExp) => [...new Set(c.notes.filter((_, i) => re.test(c.formula[i])).map(pcOf))].filter(p => !sus.has(p));
   const voice = { upper: by(/^[♭♯]?(2|4|6|9|11|13)$/), tension: by(/^[♭♯]?(9|11|13)$/), guide: by(/^(♭?3|[♭𝄫]?7)$/) };
   return { pcs, bass: c.bass ? pcOf(c.bass) : r, optional, voice };
 }
@@ -199,20 +204,22 @@ export const inBox = (frets: (number | null)[], b: Box) =>
   frets.every(f => f === null || (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
 
 /** the drop-3 voicings (decision 9): the root on the 6th string, the 5th string muted by the finger on it, then 7th,
- *  3rd and 5th (or the ♭5): G7 3x343x, Gmaj7 3x443x, Gm7 3x333x, Bø7 7x776x. (A shell is root, 3rd and 7th alone,
- *  3x34xx; RNA7.) Frets from the root's */
-const SHELLS: (number | null)[][] = [[0, null, 0, 1, 0, null], [0, null, 1, 1, 0, null], [0, null, 0, 0, 0, null], [0, null, 0, 0, -1, null]];
+ *  3rd and 5th (or the ♭5): G7 3x343x, Gmaj7 3x443x, Gm7 3x333x, Bø7 7x776x; and by the same hand the 13th (G13
+ *  3x345x, the 13 in the 5th's place: RR2F7) and the diminished 7th (G°7 3x232x: RR2F15). (A shell is root, 3rd and
+ *  7th alone, 3x34xx; RNA7.) Frets from the root's */
+const SHELLS: (number | null)[][] = [[0, null, 0, 1, 0, null], [0, null, 1, 1, 0, null], [0, null, 0, 0, 0, null], [0, null, 0, 0, -1, null],
+  [0, null, 0, 1, 2, null], [0, null, -1, 0, -1, null]];
 
 /** the chord's shapes inside a box (the rules of voicings(), the hand still within four frets): the fullest,
  *  easiest one for each string the bass can sit on, low E first; with shells, the drop-3 voicings that fit as well */
-export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false): Voicing[] {
+export function boxVoicings(tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false, alsoStandard?: Voicing[]): Voicing[] {
   const pcs = [...new Set(tones.map(t => mod(t, 12)))], need = pcs.filter(p => !optional.includes(p));
   const opts = TUNING.map(t => {
     const o: number[] = [];
     for (let f = b.lo === 0 ? 0 : b.lo; f <= b.hi; f++) if (pcs.includes(mod(t + f, 12))) o.push(f);
     return o;
   });
-  const best = new Map<number, [number, Voicing]>();
+  const best = new Map<number, [number, Voicing]>(), std = new Map<string, Voicing>();
   const consider = (fr: (number | null)[], shell = false) => {
     const played = fr.flatMap((f, s) => (f === null ? [] : [[s, f]]));
     if (played.length < 3) return;
@@ -228,13 +235,16 @@ export function boxVoicings(tones: number[], bass: number, optional: number[], b
     const score = played.length * 10 - fg.fingers * 3 + got.size * 4 - span / 2 - v.midi[v.midi.length - 1] / 100 - misvoiced(v, voice) * 100 + standardness(fr) * 40 - (wholeG(v) ? 30 : 0);
     const low = played[0][0] + (shell ? 6 : 0), had = best.get(low);
     if (!had || score > had[0]) best.set(low, [score, v]);
+    if (standardness(fr) && !misvoiced(v, voice)) std.set(fretString(v), v);
   };
   blocks(opts, bass, fr => consider(fr));
   if (shells) for (const t of SHELLS) for (let r = Math.max(1, b.lo); r <= b.hi; r++) {
     const fr = t.map(o => (o === null ? null : r + o));
     if (mod(TUNING[0] + r, 12) === mod(bass, 12) && inBox(fr, b) && fr.every((f, s) => f === null || pcs.includes(mod(TUNING[s] + f, 12)))) consider(fr, true);
   }
-  return [...best.entries()].sort((x, y) => x[0] - y[0]).map(x => x[1][1]);
+  const out = [...best.entries()].sort((x, y) => x[0] - y[0]).map(x => x[1][1]);
+  if (alsoStandard) alsoStandard.push(...[...std.values()].filter(v => !out.some(o => fretString(o) === fretString(v))));
+  return out;
 }
 
 /** what a voicing must know of the chord's notes, as pitch classes: its added notes (2, 4, 6, 9, 11, 13), of those its
@@ -243,12 +253,18 @@ export interface Voice { upper: number[]; tension: number[]; guide: number[] }
 const PLAIN: Voice = { upper: [], tension: [], guide: [] };
 
 /** the chord's shapes in a box as the neck offers them: well voiced first, then a grip players are taught (an open
- *  chord, then the E, A and D forms), then the fullest (one note per string), then the fewest fingers */
+ *  chord, then the E, A and D forms), then the fullest (one note per string), then the fewest fingers; after them,
+ *  any other taught grip the box holds, which lost its bass string to another shape (Cadd9 x32033 beside x32030, G
+ *  320033 beside 320003, C9 x32333 beside x3233x: RR2F7) */
 // (a shape that breaks the rules of voicing is not offered at all unless players are taught it: in the box where
 // C13 has only 857556, its 9 on the bass and its 13 under the 3rd and 7th, the box says no shape fits; RNA2, RNA3)
-export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false) =>
-  boxVoicings(tones, bass, optional, b, voice, shells).filter(v => !misvoiced(v, voice) || standardness(v.frets) > 0).sort((a, z) => misvoiced(a, voice) - misvoiced(z, voice)
-    || +wholeG(a) - +wholeG(z) || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers);
+export const boxShapes = (tones: number[], bass: number, optional: number[], b: Box, voice: Voice = PLAIN, shells = false) => {
+  const more: Voicing[] = [];
+  const order = (a: Voicing, z: Voicing) => misvoiced(a, voice) - misvoiced(z, voice)
+    || +wholeG(a) - +wholeG(z) || standardness(z.frets) - standardness(a.frets) || z.midi.length - a.midi.length || a.fingers - z.fingers;
+  const main = boxVoicings(tones, bass, optional, b, voice, shells, more).filter(v => !misvoiced(v, voice) || standardness(v.frets) > 0).sort(order);
+  return [...main, ...more.sort(order)];
+};
 
 /** the whole G-form barre, the 6th string three frets past the barre with the 1st string played too (C7 875556, C6
  *  875555) or more notes past it (Cadd9 87575x): it plays, but players take its parts (8-7-5-5-5-x, x-x-5-5-5-8), so
@@ -260,8 +276,8 @@ export const wholeG = (v: Voicing) => {
 };
 
 /** how far a voicing breaks the rules of voicing (G8):
- *  - an added note sits higher up, never right above the bass, where it muddies the chord (Esus4 022200, not 002200;
- *    Em6 022020, not 042000; Cadd9 x32030, not x30010);
+ *  - an added note sits higher up, never right above the bass, where it muddies the chord (Em6 022020, not 042000;
+ *    Cadd9 x32030, not x30010); a suspended 4th or 2nd is no added note (Csus4 x33011, partsOf);
  *  - a tension sits above the 3rd and the 7th, the chord's guide tones (C9 x3233x, its D over E and B♭; not
  *    x30310; A13 with its F♯ over the G, not x04020) */
 export const misvoiced = (v: Voicing, voice: Voice) => {
@@ -292,6 +308,13 @@ function fingering(fr: (number | null)[]): { fingers: number; barre: number | nu
   const played = fr.flatMap((f, s) => (f === null ? [] : [[s, f]])), fretted = played.filter(([, f]) => f > 0);
   if (!fretted.length) return { fingers: 0, barre: null };
   const minF = Math.min(...fretted.map(x => x[1])), on = fretted.filter(x => x[1] === minF).map(x => x[0]);
+  // a grip with a taught fingering is held as taught, a barre by another finger included (C6 x35555: 1 3 3 3 3, the
+  // ring across the top four strings, RR2F3; C9 x32333: 2 1 3 3 3)
+  const t = taught(fr);
+  if (t) {
+    const used = t.filter((g): g is number => g !== null);
+    return { fingers: new Set(used).size, barre: used.filter(g => g === 1).length > 1 ? minF : null };
+  }
   // up to four fretted notes take a finger each, open strings ringing between them (A7 x02020, D°7 xx0101); only a
   // barre, needed for more, would lie across an open string (G4). But between two notes on the lowest fret, an open
   // string and a note further up cannot both lie: the hand arched over the one would deaden the other (F 10321x,
