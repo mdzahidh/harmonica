@@ -6,7 +6,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+// (UI_CHECK_ROOT: the commit stepper runs today's tools from a copy, against the repository as git checks it out)
+export const ROOT = process.env.UI_CHECK_ROOT ?? join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const FILES = {
   goals: 'docs/GOALS.md', features: 'docs/FEATURES.md', reqs: 'docs/REQUIREMENTS.md', findings: 'audits/FINDINGS.md',
   inbox: 'docs/FEEDBACK_INBOX.md', feedback: 'docs/FEEDBACK_LOG.md', queue: 'docs/NIGHT_QUEUE.md',

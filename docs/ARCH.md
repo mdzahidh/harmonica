@@ -91,9 +91,9 @@ sits beside, it carries its own title and one line, and no "More" (`info.ts`, `I
 
 | Script | What it does | Reads | Writes |
 |---|---|---|---|
-| `bin/test` | Type check, unit tests, golden check, story check | | |
+| `bin/test` | Type check, unit tests, golden check, story check; `--changed [ref]` runs only what the change since ref needs (`changes.mjs`, `test-changed.mjs`) | | |
 | `bin/audit` | The automated audit (AUDIT.md) | `audit.json`, the docs, the last ui-check | `.audit/audit.json` |
-| `bin/ui-check` | Builds the app as a deploy would, serves that build, and walks its features in WebKit and Chromium like a user; times its speed and weight (`--dev` walks the dev server instead) | `tools/process/uicheck/scenarios.mjs`, `audit.json` | `.ui-check/results.json` |
+| `bin/ui-check` | Builds the app as a deploy would, serves that build, and walks its features in WebKit and Chromium like a user; times its speed and weight (`--dev` walks the dev server instead; `--changed [ref]` walks only the smoke set a change to the page's wiring or drawing needs; `--bisect <scenario> <ref>` finds the commit that broke a scenario, walking each with today's tools) | `tools/process/uicheck/scenarios.mjs`, `audit.json` | `.ui-check/results.json` |
 | `bin/goal-health` | Scores each goal and feature; builds the dashboard | `docs/`, `audits/FINDINGS.md`, the three results above | `.goal-health/index.html` |
 | `bin/release-check` | Says how far the current release is: its decisions, its tasks, the findings it must close, the last results | `docs/TASKS.md`, `audits/FINDINGS.md`, the results above | |
 | `bin/shot` | Opens an address of the app in WebKit and Chromium, light and dark (`--type` types a chord in the Chord box first), and saves the four pictures | | `.ui-check/shots/` |
@@ -101,12 +101,16 @@ sits beside, it carries its own title and one line, and no "More" (`info.ts`, `I
 | `bin/deploy` | Checks everything, then fast-forwards `main` and pushes; GitHub Actions publishes `main` | | |
 | `bin/run` | The dev server, or the production build served locally | | |
 | `bin/tidy` | Removes the temporary files an agent names (`tests/zz-*`, `./zz-*`), in place of `rm`, which always asks for permission | | |
+| `changes.mjs` | Not a `bin/` script: sorts changed files into pure code, wiring, drawing, articles, and picks the checks each needs | `audit.json` (`ui_smoke`) | |
+| `caught.mjs` | Counts the commits' `Caught-by:` lines: what caught each fix | git log | |
 | `guard-bash.mjs` | Not a `bin/` script: the PreToolUse hook on Bash (`.claude/settings.json`). It refuses, with the reason, a command that would stop a batch run to ask Zahid: the sandbox turned off, `rm`, a browser tool chained to another command (CLAUDE.md, *Running commands*). Tested in `tests/guard.test.ts` | | |
 
 `tools/process/lib.mjs` defines the docs' table formats in one place: the audit, the health score and the
 unit test of the map (`tests/process.test.ts`) all read the docs through it. The result folders
 (`.audit/`, `.ui-check/`, `.goal-health/`, `.nightly/`, `reports/`) are rebuilt by the tools and not kept in
 git.
+
+**The in-process checks.** What the app says is checked without a browser: `tests/panels.test.ts` renders the real chord panel (happy-dom, a dev dependency) for every swept chord of all 24 keys at three levels and runs the sweep checks (`sweepList.mjs`, shared with the browser sweep); `tests/panels.test.ts` and `tests/textsnap.test.ts` keep the text snapshot (`snapshots/`, in git): what the panels, popups and tips say in sample keys, which a change to the words must update on purpose.
 
 **A ui-check scenario** is a few lines in `scenarios.mjs`: its name, what a user does and sees in plain
 words, the finding it is known to fail on (if any), and the walk itself. The sweep scenarios open every chord

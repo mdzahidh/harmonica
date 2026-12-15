@@ -71,6 +71,16 @@ Newton (Zahid's Music agent, in a sandbox) owns the vault and produces `referenc
 
 Checks: `bin/test` (type check, unit tests, golden, story). UI check: `bin/ui-check` walks the app's features in WebKit (Safari's engine) and Chromium like a user (`tools/process/uicheck/`, `docs/ARCH.md` §5). **Every feature adds or updates its scenario in the same change.** Zahid reviews the scenarios on the dashboard and asks for new ones in the chat, in plain words (what a user does and sees): turn each into a scenario under the requirement it checks.
 
+## Running the checks (Zahid, 2026-12-14: fast, and no going back and forth)
+
+Each check has one job, and a task runs only the checks its change can fail. Deciding that is code (`tools/process/changes.mjs`), not a model's reading.
+- **What the app says** (names, numbers, wording, levels) is tested on the pure code, in unit tests: the in-process panel sweep (`tests/panels.test.ts`, the real panel in all 24 keys at three levels, in seconds) and the module tests. **The browser** (`bin/ui-check`) checks only what needs a page: wiring between views, what a click lands on, drawing in Safari and Chrome, speed, the built app.
+- **The text snapshot** (`snapshots/`): what the panels, popups and tips say, as files. A change to the words fails until it is accepted on purpose (`npx vitest run -u tests/panels.test.ts tests/textsnap.test.ts`); the files' diff, in the commit, is the change users will read. Accept only the changes the task meant; anything else is a regression to fix.
+- **Per task:** `bash bin/test --changed` (types, the unit tests related to the files changed, golden only for `src/core/`, story only for `physics.ts`). It says whether a browser walk is needed; if so, `bash bin/ui-check --changed` (the smoke set in `audit.json`, Chromium; WebKit too for styles and drawing). A scenario you add or change: run it alone with `--only`, once.
+- **After a series of tasks** (before reporting to Zahid, at the end of a batch, nightly, before a deploy): `bash bin/test`, then `bash bin/ui-check` in both browsers (`--full` nightly and before a deploy). A failure there: `bash bin/ui-check --bisect <scenario> <ref where it passed>` finds the commit (clean tree needed).
+- **Caught-by:** a commit that fixes a bug ends with a `Caught-by:` line naming what caught it (`review`, `unit`, `snapshot`, `ui-check:<scenario>`, `nightly`, `Zahid`). `node tools/process/caught.mjs` counts them; a check that never catches anything is a candidate to trim, and the nightly report shows the counts.
+- Read a check's verdict, not its whole output: a passing run needs no more than its summary line.
+
 ## Running commands (so nothing waits for a permission)
 
 Batch runs stall when a command asks for permission. Every command that stays inside the sandbox runs without asking; these habits keep it so:
@@ -87,14 +97,14 @@ Zahid says which mode a session is in ("batch mode: F12–F15, then nightly"); w
 **Interactive mode**: Zahid is here, working back and forth.
 - Questions, answers and clarification; small tasks at a time; quick iterations. He converges by reacting to a running build, so show one early.
 - **Everything he asks for is feedback** and follows **Feedback** below, at once and in miniature: log it, weigh it, agree it if it needs agreeing, build it with its requirement and test, close it.
-- Keep testing light: the unit tests the change touches; `npm run check` after any change to `src/core/`; a ui-check scenario (`--only`) when a change is risky to the UI and hard to see by hand. Still add or update the feature's scenario, for the nightly run. Look at every UI change (a screenshot, in WebKit as well as Chromium) before calling it done. Ask first before heavy testing.
+- Keep testing light (*Running the checks*): `bash bin/test --changed` per task, and `bash bin/ui-check --changed` when it says so. Still add or update the feature's scenario, for the batched and nightly runs. Look at every UI change (a screenshot, in WebKit as well as Chromium) before calling it done. Ask first before heavy testing.
 - Before a batch, settle every decision its tasks will need, and record them where the tasks are (FEEDBACK_LOG, the register, the docs).
 
 **Batch mode**: Zahid is away; nobody can answer.
 - Work through the agreed tasks in order; one commit per task.
 - A decision that comes up: take the best recommended path, note it, and carry on.
 - A decision only Zahid can make blocks that task: shelve it (note why) and move on. Those are: anything outward-facing or hard to undo (deploy, push, sending an errata round to Newton); any change to a locked item, to `reference/` or to `golden/`; a teaching judgment not yet agreed (what a level shows, which convention to follow, how a finding marked `decision N` is settled); declining a piece of feedback (recommend it, with the derivation; he decides); a new or changed top-level goal.
-- Testing: each task's own tests as it is done; at the end, the nightly-style run: `bin/test`, the full `bin/ui-check --full`, `bin/audit`, then `bin/goal-health --last`. A failure is fixed if it is the batch's own, else noted.
+- Testing: each task's `bash bin/test --changed` (and `bash bin/ui-check --changed` when it says so) as it is done; at the end, the batched run: `bin/test`, `bin/ui-check` in both browsers, `bin/audit`, then `bin/goal-health --last`. A failure is fixed if it is the batch's own (`--bisect` finds the commit), else noted.
 - At the end, write the batch's summary at the top of `docs/BATCH_LOG.md`: tasks done (with commits), decisions taken and why, tasks shelved and the question each waits on, anything recommended for declining, test results.
 
 **Automatic nights**: `bin/nightly` runs the night by code (`tools/process/nightly.mjs`; a launchd job at 03:30 once `bin/nightly --install` has been run). It does nothing when nothing changed; logs the inbox, weighing each item as the musician (Opus); builds the tasks in `docs/NIGHT_QUEUE.md` in batch mode (Sonnet, Opus once for one left unfinished); then the nightly run below. It runs on the Claude subscription, with a usage cap per step and for the night, and with uncommitted changes in the tree it runs the code steps only. Queue only tasks whose decisions are settled.

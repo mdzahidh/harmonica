@@ -106,11 +106,12 @@ remove a temporary `tests/zz-*` file by name with `bash bin/tidy <file>`; never 
    "fix" what you have not seen.
 4. **Fix it**, in the smallest change that makes the outcome true in every key and at every level.
 5. **Check:**
-   - `npx tsc --noEmit`, and the unit tests the change touches (`npx vitest run tests/<file>`);
-   - `npm run export-golden && npm run check` after any change under `src/core/` (must agree 100 %);
-   - `npm run check:story` after any change to `src/core/physics.ts`;
-   - the task's ui-check scenario: `bash bin/ui-check --only <name>` (both browsers; the full walk,
-     `--full`, takes about two minutes a browser and is for the end of a batch);
+   - `bash bin/test --changed`: the type check, the unit tests related to the files you changed, the golden
+     check if you touched `src/core/`, the story check if `physics.ts`. It ends by saying whether a browser
+     walk is needed; if so, `bash bin/ui-check --changed`. A scenario you added or changed: `--only <name>`.
+   - a change to what the app says fails the text snapshot (`snapshots/`): read the diff, and accept only
+     what the task meant (`npx vitest run -u tests/panels.test.ts tests/textsnap.test.ts`);
+   - the full walk in both browsers is for after a series of tasks (CLAUDE.md, *Running the checks*);
    - for anything on screen, **look at it**: `bash bin/shot '/?chord=G7#9m' --level beginner` saves four
      pictures (WebKit and Chromium, light and dark) under `.ui-check/shots/`. The address takes `#<root
      0–11><m for minor>` for the key, `?chord=`, `?note=`, `?view=blues`, `?kb=`; `--phone` and

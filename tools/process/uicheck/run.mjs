@@ -6,6 +6,10 @@
 //   bin/ui-check --full          sweep all 24 keys (the default sweeps the sample in audit.json; the nightly run uses --full)
 //   bin/ui-check --dev           walk the dev server instead of the production build (quicker while working)
 //   bin/ui-check --list          the scenarios, in plain words
+//   bin/ui-check --bisect s ref  the commit that broke scenario s since ref (where it passed): git steps through the
+//                                commits between, today's scenario walks each in Chromium (the tree must be clean)
+//   bin/ui-check --changed [ref] only what the change since ref needs (changes.mjs): the smoke scenarios for a change to
+//                                the page's wiring, in Chromium, and in WebKit too for styles and drawing; nothing for pure code
 //
 // It builds the app as a deploy would (into .ui-check/dist), serves that build on a free port, and stops the
 // server when done: what is walked, and timed, is what users get. Results are kept per browser in
@@ -17,18 +21,43 @@ import { FILES, OUT, ROOT, TARGETS, commit, loadMap, now, readJson, write } from
 import { DESKTOP, SCENARIOS, sweep } from './scenarios.mjs';
 
 const args = process.argv.slice(2), has = a => args.includes(a), val = a => { const i = args.indexOf(a); return i >= 0 ? args[i + 1] : null; };
-if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--full] [--dev] [--list] [--examples: a words sweep prints the lines it found]'); process.exit(0); }
+if (has('--help')) { console.log('bin/ui-check [--webkit|--chromium] [--only a,b] [--changed [ref]] [--full] [--dev] [--list] [--examples: a words sweep prints the lines it found]'); process.exit(0); }
 if (has('--list')) { for (const s of SCENARIOS) console.log(`${s.name.padEnd(22)} ${s.does}${s.finding ? `  [${s.finding}]` : ''}`); process.exit(0); }
-const only = val('--only')?.split(','), full = has('--full');
-const targets = TARGETS.filter(t => (!has('--webkit') && !has('--chromium')) || has('--' + t));
+let only = val('--only')?.split(','), full = has('--full'), plan = null;
+if (has('--changed')) {
+  const { changedFiles, uiPlan } = await import('../changes.mjs'), ref = val('--changed');
+  plan = uiPlan(changedFiles(ref && !ref.startsWith('--') ? ref : 'HEAD'), { ui_smoke: readJson(FILES.config).ui_smoke?.scenarios });
+  if (!plan.scenarios.length) { console.log('nothing to walk in a browser for this change (its unit tests hold it)'); process.exit(0); }
+  only = [...new Set([...(only ?? []), ...plan.scenarios])];
+}
+const targets = TARGETS.filter(t => plan && !has('--webkit') && !has('--chromium') ? plan.browsers.includes(t) : (!has('--webkit') && !has('--chromium')) || has('--' + t));
 const list = SCENARIOS.filter(s => !only || only.includes(s.name));
 if (only) for (const n of only) if (!SCENARIOS.some(s => s.name === n)) { console.error(`no scenario "${n}" (bin/ui-check --list)`); process.exit(2); }
+
+// ---- the commit stepper: today's tools, copied aside, walk each commit git checks out (an old commit has old tools)
+if (has('--bisect')) {
+  const name = val('--bisect'), good = args[args.indexOf('--bisect') + 2];
+  if (!name || !good || !SCENARIOS.some(s => s.name === name)) { console.error('bin/ui-check --bisect <scenario> <ref where it passed>'); process.exit(2); }
+  const g = (...a) => spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' });
+  if (g('status', '--porcelain').stdout.trim()) { console.error('the tree has uncommitted changes: commit or stash them first'); process.exit(2); }
+  const { cpSync, rmSync } = await import('node:fs'), copy = `${ROOT}/.ui-check/stepper`;
+  rmSync(copy, { recursive: true, force: true }); cpSync(`${ROOT}/tools/process`, `${copy}/tools/process`, { recursive: true });
+  g('bisect', 'start', 'HEAD', good);
+  const r = spawnSync('git', ['bisect', 'run', 'node', `${copy}/tools/process/uicheck/run.mjs`, '--only', name, '--chromium', '--stepping'],
+    { cwd: ROOT, encoding: 'utf8', env: { ...process.env, UI_CHECK_ROOT: ROOT } });
+  const first = (r.stdout.match(/^([0-9a-f]{7,}) is the first bad commit[\s\S]*?\n\n\s+(.+)/m) ?? []);
+  g('bisect', 'reset');
+  console.log(first[1] ? `${name} first fails at ${first[1].slice(0, 7)}: ${first[2]}` : `no single commit found:\n${(r.stdout + r.stderr).split('\n').slice(-8).join('\n')}`);
+  process.exit(first[1] ? 0 : 1);
+}
+// (stepping: one commit of a bisect; a build that fails, or a scenario this commit cannot run, is skipped, not blamed)
+const stepping = has('--stepping');
 
 const freePort = () => new Promise(res => { const s = createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); });
 const port = await freePort(), base = `http://127.0.0.1:${port}`;
 const DIST = '.ui-check/dist', where = ['--port', String(port), '--strictPort', '--host', '127.0.0.1'];
 if (!has('--dev')) { const b = spawnSync('npx', ['vite', 'build', '--outDir', DIST, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, encoding: 'utf8' });
-  if (b.status !== 0) { console.error('the build failed:\n' + b.stdout + b.stderr); process.exit(2); } }
+  if (b.status !== 0) { console.error('the build failed:\n' + b.stdout + b.stderr); process.exit(stepping ? 125 : 2); } }
 const server = spawn('npx', has('--dev') ? ['vite', ...where] : ['vite', 'preview', '--outDir', DIST, ...where], { cwd: ROOT, stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { /* already gone */ } };
 process.on('exit', stop); process.on('SIGINT', () => process.exit(130));
@@ -61,13 +90,13 @@ for (const target of targets) {
     const known = !ok && !!s.finding && openIds.has(s.finding);
     tr.scenarios[s.name] = { ok, known, finding: s.finding || '', ms: Date.now() - t0, detail };
     if (s.name === 'ui-rules') tr.rules = rules;
-    if (!ok && !known) failed++;
+    if (!ok && (!known || stepping)) failed++;   // (stepping: any failure is a bad commit)
     console.log(`  ${ok ? '✓' : known ? '○' : '✗'} ${s.name.padEnd(22)} ${String(Date.now() - t0).padStart(6)}ms${ok ? '' : `  ${known ? `known (${s.finding}): ` : ''}${detail.slice(0, 220)}`}`);
   }
   const v = Object.values(tr.scenarios), n = f => v.filter(f).length;
   console.log(`  ${n(x => x.ok)} passed · ${n(x => !x.ok && x.known)} known (an open finding) · ${n(x => !x.ok && !x.known)} failed · ${tr.rules.length} UI-rule finding(s) · ${offsite} request(s) to another site · ${Math.round((Date.now() - started) / 1000)}s`);
   await browser.close();
 }
-write(OUT.ui, JSON.stringify(results, null, 1));
+if (!stepping) write(OUT.ui, JSON.stringify(results, null, 1));
 stop();
 process.exit(failed ? 1 : 0);

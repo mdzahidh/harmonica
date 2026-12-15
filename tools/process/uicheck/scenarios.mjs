@@ -21,32 +21,15 @@ const neckShape = async (t, key, typed, box) => {
     return fr.map(f => (f === null ? 'x' : String(f))).join(fr.some(f => f > 9) ? '-' : ''); });
 };
 const type = async (pg, s) => { await pg.fill('#chord-in', ''); await pg.fill('#chord-in', s); await pg.waitForTimeout(40); };
-const LEVELS = ['beginner', 'intermediate', 'advanced'];
 /** runs in the page before the app starts: counts redraws and timers, and notes when the map is first drawn */
 const COUNT = () => { window.__p = { raf: 0, timers: 0, drawn: 0 };
   const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => raf(now => { window.__p.raf++; f(now); });
   for (const n of ['setTimeout', 'setInterval']) { const o = window[n].bind(window); window[n] = (f, ...a) => o((...x) => { window.__p.timers++; return typeof f === 'function' ? f(...x) : undefined; }, ...a); }
   new MutationObserver((_, o) => { if (document.querySelector('svg.map g.tri')) { window.__p.drawn = performance.now(); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); };
 
-// ---- spelling helpers for the sweep (letters and half steps, as theory spells a chord on a scale degree)
-const LETTERS = 'CDEFGAB', PC = [0, 2, 4, 5, 7, 9, 11], ACC = { '♯': 1, '♭': -1, '𝄪': 2, '𝄫': -2 };
-export const pcOf = n => ((PC[LETTERS.indexOf(n[0])] + [...n.slice(1)].reduce((s, c) => s + (ACC[c] ?? 0), 0)) % 12 + 12) % 12;
-const up = (n, steps, semis) => { const li = (LETTERS.indexOf(n[0]) + steps) % 7, acc = ((pcOf(n) + semis - PC[li] + 6) % 12 + 12) % 12 - 6;
-  return LETTERS[li] + ({ 2: '𝄪', '-2': '𝄫' }[acc] ?? (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc))); };
-const NAT = { 0: 'C', 2: 'D', 4: 'E', 5: 'F', 7: 'G', 9: 'A', 11: 'B' };
-/** a root as players write it: no double sharp or flat, no E♯ B♯ F♭ C♭ */
-const played = n => !/[𝄪𝄫]/.test(n) && !['E♯', 'B♯', 'F♭', 'C♭'].includes(n) ? n
-  : NAT[pcOf(n)] ?? (/[♯𝄪]/.test(n) ? NAT[(pcOf(n) + 11) % 12] + '♯' : NAT[(pcOf(n) + 1) % 12] + '♭');
-/** a chord name → [root name, the rest of the symbol] */
-export const rootOf = name => { const m = name.match(/^([A-G][♯♭𝄪𝄫]*)(.*)$/); return m ? [m[1], m[2]] : null; };
-// [letter steps, half steps, symbol] from the tonic: the key's chords and 7ths, then the usual chords from outside
-const MAJ = [[0, 0, ''], [1, 2, 'm'], [2, 4, 'm'], [3, 5, ''], [4, 7, ''], [5, 9, 'm'], [6, 11, '°'],
-  [0, 0, 'maj7'], [1, 2, 'm7'], [2, 4, 'm7'], [3, 5, 'maj7'], [4, 7, '7'], [5, 9, 'm7'], [6, 11, 'ø7'],
-  [0, 0, 'm'], [3, 5, 'm'], [5, 8, ''], [6, 10, ''], [2, 3, ''], [1, 1, ''], [1, 2, ''], [2, 4, ''], [5, 9, ''], [6, 11, ''], [4, 7, 'm'],
-  [1, 2, '7'], [2, 4, '7'], [5, 9, '7'], [0, 0, '7'], [1, 1, '7'], [5, 8, '7'], [3, 6, '°7'], [0, 0, '6'], [3, 5, '6'], [0, 0, 'add9'], [4, 7, 'sus4'], [4, 7, '7sus4'], [4, 7, '+']];
-const MIN = [[0, 0, 'm'], [1, 2, '°'], [2, 3, ''], [3, 5, 'm'], [4, 7, 'm'], [4, 7, ''], [5, 8, ''], [6, 10, ''],
-  [0, 0, 'm7'], [1, 2, 'ø7'], [2, 3, 'maj7'], [3, 5, 'm7'], [4, 7, '7'], [5, 8, 'maj7'], [6, 10, '7'], [6, 11, '°'],
-  [0, 0, ''], [3, 5, ''], [1, 1, ''], [1, 2, ''], [1, 2, '7'], [5, 8, '7'], [1, 1, '7'], [0, 0, 'm6'], [0, 0, 'mMaj7'], [6, 10, 'm']];
+// the sweep's chords, spelling helpers and checks are shared with the in-process sweep (tests/panels.test.ts)
+import { LEVELS, MAJ, MIN, duplicates, jargonIn, lostAtHigher, notHome, oddSpellings, panelWhere as where, pcOf, played, rootOf, up } from '../sweepList.mjs';
+export { pcOf, rootOf };
 
 /** Every chord panel of the swept keys, at the three levels: what the sweep scenarios read. */
 export async function sweep(t) {
@@ -68,7 +51,6 @@ export async function sweep(t) {
   }
   check(out.length > 0, 'the sweep read no panel'); return out;
 }
-const where = p => `${p.chord} in ${p.key} (${p.lv})`;
 
 export const SCENARIOS = [
   { name: 'first-load', does: 'Open the app: it is named Tonnetz, "a map of harmony for guitar"; the map of C major is drawn, the 24 keys and three levels are offered, nothing errors, and nothing is loaded from another site.',
@@ -159,42 +141,21 @@ export const SCENARIOS = [
     async run(t) { const bad = (await t.sweep()).filter(p => p.err); check(!bad.length, 'not read: ' + some(bad.map(where))); } },
 
   { name: 'sweep-home', does: 'In every swept key, at every level, the key\'s own tonic chord is called the home chord.',
-    async run(t) { const bad = (await t.sweep()).filter(p => p.tonic && !/home chord/i.test(p.text)); check(!bad.length, 'not called home: ' + some(bad.map(where))); } },
+    async run(t) { const bad = notHome(await t.sweep()); check(!bad.length, 'not called home: ' + some(bad)); } },
 
-  { name: 'sweep-superset', does: 'A higher level only adds: every move a chord\'s panel lists at Beginner is listed at Intermediate, and every Intermediate one at Advanced.',
-    async run(t) { const by = {}, bad = [];
-      // a chord is the same chord under either name: Beginner reads the one name players write (G♯m), the higher levels
-      // the spelling the harmony gives it (A♭m), so the rows are compared by pitch and type
-      const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, byPitch = n => { const m = n.match(/^([A-G])([♯♭𝄪𝄫]*)(.*)$/); if (!m) return n;
-        const acc = [...m[2]].reduce((a, ch) => a + ({ '♯': 1, '♭': -1, '𝄪': 2, '𝄫': -2 }[ch] ?? 0), 0); return `${(PC[m[1]] + acc + 24) % 12}${m[3]}`; };
-      for (const p of await t.sweep()) (by[p.key + '|' + p.chord] ??= {})[p.lv] = new Set(p.rows.map(r => byPitch(r.name)));
-      for (const [k, v] of Object.entries(by)) for (const [lo, hi] of [['beginner', 'intermediate'], ['intermediate', 'advanced']]) {
-        const lost = [...v[lo]].filter(x => !v[hi].has(x)); if (lost.length) bad.push(`${k.replace('|', ': ')} loses ${lost.join(', ')} at ${hi}`); }
-      check(!bad.length, some(bad)); } },
+  { name: 'sweep-superset', does: 'A higher level only adds: every move a chord\'s panel lists at Beginner is listed at Intermediate, and every Intermediate one at Advanced (compared by pitch and type: Beginner reads G♯m where Intermediate reads A♭m).',
+    async run(t) { const bad = lostAtHigher(await t.sweep()); check(!bad.length, some(bad)); } },
 
   { name: 'sweep-duplicates', finding: 'K29', does: 'No panel section lists the same chord twice under two spellings (A♭m and G♯m).',
-    async run(t) { const bad = [];
-      for (const p of await t.sweep()) { const seen = {};
-        for (const r of p.rows) { const c = rootOf(r.name); if (!c) continue; const k = `${r.sec}|${pcOf(c[0])}|${c[1]}`;
-          if (seen[k] && seen[k] !== r.name) bad.push(`${where(p)}: ${seen[k]} and ${r.name} under "${r.sec}"`); seen[k] ??= r.name; } }
-      check(!bad.length, some(bad)); } },
+    async run(t) { const bad = duplicates(await t.sweep()); check(!bad.length, some(bad)); } },
 
   { name: 'sweep-spelling', finding: 'K30', does: 'No panel names a chord on a root players do not write: a double flat or sharp (B𝄫7, E𝄫7), or an F♭, C♭, E♯ or B♯ the key does not have (F♭7 in E♭). Players write A7, D7, E7.',
-    async run(t) { const bad = [];
-      const scale = p => { const minor = p.key.endsWith('m'), tonic = minor ? p.key.slice(0, -1) : p.key;
-        const s = (minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, i) => up(tonic, i, f));
-        return minor ? [...s, up(tonic, 6, 11)] : s; };
-      for (const p of await t.sweep()) { const own = scale(p);
-        for (const r of p.rows) { const c = rootOf(r.name); if (c && played(c[0]) !== c[0] && !own.includes(c[0])) bad.push(`${where(p)}: ${r.name}`); } }
-      check(!bad.length, some([...new Set(bad)])); } },
+    async run(t) { const bad = oddSpellings(await t.sweep()); check(!bad.length, some(bad)); } },
 
   { name: 'sweep-beginner-words', finding: 'K35', does: 'A Beginner panel uses none of the listed theory terms (audit.json, beginner_jargon).',
-    async run(t) { const words = t.cfg.beginner_jargon.words, hits = {}, eg = {}; let n = 0;
-      const panels = (await t.sweep()).filter(p => p.lv === 'beginner');
-      for (const p of panels) { const found = words.filter(w => new RegExp(`\\b${w}`, 'i').test(p.text)); if (found.length) n++;
-        for (const w of found) { hits[w] = (hits[w] || 0) + 1; const line = p.text.split('\n').find(l => new RegExp(`\\b${w}`, 'i').test(l)) ?? ''; (eg[w] ??= new Set()).add(line.trim().slice(0, 110)); } }
-      if (process.argv.includes('--examples')) for (const [w, ls] of Object.entries(eg)) console.log(`    ${w}:\n` + [...ls].slice(0, 12).map(l => `      ${l}`).join('\n'));
-      check(!n, `${n} of ${panels.length} Beginner panels: ` + Object.entries(hits).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} ×${c}`).join(', ')); } },
+    async run(t) { const panels = await t.sweep(), j = jargonIn(panels, t.cfg.beginner_jargon.words);
+      if (process.argv.includes('--examples')) for (const [w, ls] of Object.entries(j.examples)) console.log(`    ${w}:\n` + [...ls].slice(0, 12).map(l => `      ${l}`).join('\n'));
+      check(!j.panels, `${j.panels} of ${panels.filter(p => p.lv === 'beginner').length} Beginner panels: ` + Object.entries(j.hits).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${w} ×${c}`).join(', ')); } },
 
   { name: 'info-popups', does: 'Click every ⓘ on screen (G open in C major): each opens a popup with a one-line answer and, where an article fits, a way into the knowledge base, and Esc closes it. "More" opens the article.',
     async run(t) { const pg = await t.open('/?chord=G'), n = await pg.$$eval('button.info', e => e.filter(x => x.getClientRects().length).length);

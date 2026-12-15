@@ -4,6 +4,8 @@
 # type check; the two locked checks run when no argument is given).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# --changed [ref]: only the checks the change since ref (default: the last commit) needs (tools/process/test-changed.mjs)
+if [ "${1:-}" = "--changed" ]; then shift; exec node tools/process/test-changed.mjs "$@"; fi
 echo "== types";  npx tsc --noEmit
 echo "== unit tests"; npx vitest run "$@"
 if [ $# -eq 0 ]; then

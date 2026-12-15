@@ -1,0 +1,83 @@
+// @vitest-environment happy-dom
+// The panel sweep, in-process: every swept chord of all 24 keys at the three levels, rendered by the real chord panel
+// (renderChordPanel) with the context the app gives it (a typed major or minor triad is its nearest copy on the map,
+// as readTyped picks it). The checks on what the panels say run here, in seconds; the browser sweep (bin/ui-check)
+// keeps what only a page can show: that the panels open without an error, through the real clicks and keys.
+import { describe, expect, it } from 'vitest';
+import { Window } from 'happy-dom';
+import { readFileSync } from 'node:fs';
+import { renderChordPanel } from '../src/view/chordPanel';
+import { readChord } from '../src/view/chordText';
+import { homeMap, tonicName } from '../src/view/homeMap';
+import { pcOf, pretty, triadAt, triadName } from '../src/view/theory';
+import { LEVELS, duplicates, jargonIn, lostAtHigher, notHome, oddSpellings, sweptChords, type SweptPanel } from '../tools/process/sweepList.mjs';
+
+const ev = { preview() {}, close() {}, upper: { chord() {} } };
+/** every panel of the sweep: the real panel's text (one text node a line) and its rows, by section */
+async function sweep(): Promise<SweptPanel[]> {
+  const out: SweptPanel[] = [], page = globalThis.document;
+  for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+    const tonic = tonicName(r, k), label = tonic + k, model = homeMap(r, k);
+    const ctxBase = { key: { tonic, kind: k }, keyName: `${tonic} ${k ? 'minor' : 'major'}`, homeName: label };
+    const [, ha, hb] = model.triangles.find(t => t.home)?.place ?? ['up', 0, 0];
+    for (const { chord, tonic: isTonic } of sweptChords(tonic, k === 'm')) {
+      const read = readChord(chord);
+      if (!read.ok) { out.push({ key: label, lv: 'all', chord, tonic: isTonic, text: `NOT READ: ${read.ok === false ? read.error : ''}`, rows: [] }); continue; }
+      // as readTyped: a plain major or minor triad opens as its nearest copy on the map that is spelled as typed
+      let c = read.chord, triad = null, row = null;
+      const f = c.formula.join(' ');
+      if ((f === '1 3 5' || f === '1 ♭3 5') && (!c.bass || pcOf(c.bass) === pcOf(c.root))) {
+        const kind = f === '1 3 5' ? '' : 'm', ok = (t: (typeof model.triangles)[number]) => t.row.root === pcOf(c.root) && t.row.kind === kind
+          && triadAt(...t.place).names[0] === pretty(c.root);
+        const same = model.triangles.filter(t => ok(t) && !t.faded), all = same.length ? same : model.triangles.filter(ok);
+        const t = all.sort((u, w) => Math.hypot(u.place[1] - ha, u.place[2] - hb) - Math.hypot(w.place[1] - ha, w.place[2] - hb))[0];
+        if (t) { triad = triadAt(...t.place); row = t.row; const rc = readChord(triadName(triad)); if (rc.ok) c = rc.chord; }
+      }
+      // (a fresh page for each chord, closed and awaited: otherwise the pages pile up, ~13 MB a chord, and the worker
+      // runs out of memory)
+      const win = new Window(); (globalThis as { document: Document }).document = win.document as unknown as Document;
+      const box = document.createElement('aside');
+      for (const lv of LEVELS) {
+        renderChordPanel(box, c, { ...ctxBase, triad, row }, lv, ev);
+        const lines: string[] = [], walk = (n: Node) => { if (n.nodeType === 3) { const s = n.textContent!.trim(); if (s) lines.push(s); } else n.childNodes.forEach(walk); };
+        walk(box);
+        const rows = [...box.querySelectorAll('section')].flatMap(s => {
+          const sec = s.querySelector('h3')?.textContent!.trim() ?? '';
+          return [...s.querySelectorAll('.mrow, .mchip')].map(x => ({ sec, name: (x.querySelector('.mhead b') ?? x).textContent!.trim() })); });
+        out.push({ key: label, lv, chord, tonic: isTonic, text: lines.join('\n'), rows });
+      }
+      await win.happyDOM.close();
+    }
+  }
+  (globalThis as { document: Document }).document = page;
+  return out;
+}
+const panels = await sweep();
+const some = (xs: string[], n = 6) => xs.slice(0, n).join(' · ') + (xs.length > n ? ` … (${xs.length})` : '');
+
+describe('the panel sweep, all 24 keys at the three levels (in-process)', () => {
+  it('every swept chord is read, and the sweep is the size it should be', () => {
+    expect(panels.filter(p => p.text.startsWith('NOT READ')).map(p => `${p.chord} in ${p.key}`)).toEqual([]);
+    expect(panels.length).toBeGreaterThan(2000);
+  });
+  it('sweep-home: the key’s own tonic chord is called the home chord', () => expect(some(notHome(panels))).toBe(''));
+  it('sweep-superset: a higher level only adds', () => expect(some(lostAtHigher(panels))).toBe(''));
+  it('sweep-duplicates (K29): no section lists one chord twice under two spellings', () => expect(some(duplicates(panels))).toBe(''));
+  it('sweep-spelling (K30): no row names a chord on a root players do not write', () => expect(some(oddSpellings(panels))).toBe(''));
+  it('sweep-beginner-words (K35): no Beginner panel uses a listed term', () => {
+    const j = jargonIn(panels, JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words);
+    expect(j.panels, Object.entries(j.examples).map(([w, ls]) => `${w}: ${[...ls].slice(0, 3).join(' | ')}`).join(' ; ')).toBe(0);
+  });
+});
+
+// The text snapshot: what the panels say, in four keys that cover major and minor, sharps and flats (C, A minor,
+// E♭, F♯ minor), at each level, one file a level under snapshots/. Any change to the words fails here until it is
+// accepted on purpose (npx vitest run -u tests/panels.test.ts): the diff of the file is the change in what users
+// read, reviewed in the commit, so a fix that changes other text by accident is seen at once.
+const SNAP = new Set(['C', 'Am', 'E♭', 'F♯m']);
+describe('the text snapshot: what the panels say', () => {
+  for (const lv of LEVELS) it(`${lv}: unchanged, or changed on purpose`, async () => {
+    const txt = panels.filter(p => p.lv === lv && SNAP.has(p.key)).map(p => `### ${p.chord} in ${p.key}\n${p.text}\n`).join('\n');
+    await expect(txt).toMatchFileSnapshot(`../snapshots/panels-${lv}.txt`);
+  });
+});
