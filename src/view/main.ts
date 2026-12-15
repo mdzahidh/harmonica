@@ -4,7 +4,7 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { drawn, homeMap, keyDegree, keyOwn, mapRoot, oneNoteName, shownNames, shownTriad, tonicName } from './homeMap';
+import { drawn, homeMap, keyDegree, keyNameIn, keyOwn, mapRoot, oneNoteName, shownNames, shownTriad, tonicName } from './homeMap';
 import { beginnerChordName } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
@@ -633,8 +633,11 @@ function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = n
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
 // (Beginner: the one name the map draws, the key's or the fret's plain one: R7E6; the Blues view keeps its own)
 const noteNames = (p: Pt) => {
-  const ns = model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? names(p);
+  const n = model.notes.find(x => x.a === p[0] && x.b === p[1]), ns = n?.names ?? names(p);
   if (settings.level === 'beginner' && settings.mode !== 'blues') return { name: oneNoteName(ns, fret(p), home[0], home[1]).replace(/ \(.*\)$/, '') };
+  // (a key's own note is titled as the map draws it, by the key's spelling: G♯ in A minor, not A♭; decision 21)
+  const kn = settings.mode !== 'blues' && n?.used ? keyNameIn(ns, home[0], home[1]) : null;
+  if (kn) { const name = drawn(kn.replace(/ \(.*\)$/, '')), alt = ns.map(x => drawn(x.replace(/ \(.*\)$/, ''))).find(x => x !== name); return alt ? { name, alt } : { name }; }
   return shownNames(ns);
 };
 function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
