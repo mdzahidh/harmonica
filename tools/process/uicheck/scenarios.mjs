@@ -480,6 +480,15 @@ export const SCENARIOS = [
           await b.keyboard.press('Escape'); } }
       check(seen >= 15, `only ${seen} popups opened`); check(!bad.size, some([...bad], 8)); } },
 
+  { name: 'beginner-prl', finding: 'RSB12', does: 'In C major at Beginner pick Am on the map: the map shows a P, an R and an L badge on its edges, and each of the panel\'s three "Smoothest moves" rows carries one of those letters beside its plain words, so a badge can be matched to its row.',
+    async run(t) { const pg = await t.open('/?chord=Am'); await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(250);
+      const map = (await pg.$$eval('.mapwrap svg g.badge', e => e.map(x => (x.querySelector('text')?.textContent ?? '').trim()))).filter(x => /^[PRL]$/.test(x)).sort();
+      const rows = await pg.locator('section.csec', { hasText: 'Smoothest moves' }).locator('button.mrow').evaluateAll(e => e.map(x => ({ b: (x.querySelector('.mbadge')?.textContent ?? '').trim(), t: (x.querySelector('.term')?.textContent ?? '').trim() })));
+      const letters = rows.map(r => r.b).filter(x => /^[PRL]$/.test(x)).sort();
+      check(map.join() === 'L,P,R', `the map shows the badges ${map.join() || 'none'}`);
+      check(letters.join() === 'L,P,R', `the rows carry ${letters.join() || 'no letter'}: ${rows.map(r => `${r.b} ${r.t}`).join(' · ')}`);
+      check(rows.every(r => r.t.length > 5), 'a row lost its plain words'); } },
+
   { name: 'beginner-tips', finding: 'H5', does: 'At Beginner the controls a tip may not point at are indeed not offered: no VL or TD layer, no Triads and no modes on the neck, and in the Blues view no "Lead over the chord" and no scale choice beside the neck; the ones Beginner\'s tips do point at are there (Scale boundary, Circle of 5ths, the Chord box, Chord Shape, Fingers, the box names, the 12 bars). The tip each help card shows points at none of the missing ones (nor at All boxes).',
     async run(t) { const bad = [];
       const labels = async pg => pg.$$eval('button, summary, label', e => e.filter(x => x.getClientRects().length).map(x => (x.textContent ?? '').replace(/\s+/g, ' ').trim()).filter(Boolean));

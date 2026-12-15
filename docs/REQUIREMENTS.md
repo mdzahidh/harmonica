@@ -94,7 +94,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | LVL-1 | One switch sets the level everywhere (Beginner, Intermediate, Advanced), and the app starts at Intermediate. | G2, G9 | M | ✅ | `ui-check: first-load`, `ui-check: levels` |
 | LVL-2 | A higher level only adds: every move listed at one level is listed at the next. | G2 | M | ✅ | `ui-check: sweep-superset`, `panel: ofNumeral: applied numerals by level` |
-| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words`, `plain: Beginner’s chord panel in plain, true words (RR5.1, K35)`, `blues-moves: the blues moves in a beginner’s words (B8)`, `ui-check: beginner-map`, `home: LVL-3, SPELL-1: one name per chord at Beginner`, `ui-check: beginner-popups`, `plain: Beginner’s ⓘ popups (RR5.4, H4)`, `facts: ⓘ facts: popups name chords and keys as the screen does (RR5.6)`, `plain: Beginner’s move names, each true of its row (RR5.11)`, `plain: Beginner’s degree words match the map’s note numbers (decision 19, RSA11)` |
+| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words`, `plain: Beginner’s chord panel in plain, true words (RR5.1, K35)`, `blues-moves: the blues moves in a beginner’s words (B8)`, `ui-check: beginner-map`, `home: LVL-3, SPELL-1: one name per chord at Beginner`, `ui-check: beginner-popups`, `plain: Beginner’s ⓘ popups (RR5.4, H4)`, `facts: ⓘ facts: popups name chords and keys as the screen does (RR5.6)`, `plain: Beginner’s move names, each true of its row (RR5.11)`, `plain: Beginner’s degree words match the map’s note numbers (decision 19, RSA11)`, `ui-check: beginner-prl` |
 | LVL-4 | Advanced serves the player who knows the terms: the standard terms and numbers, without the explanations written for a learner. | G2, G5 | S | ⬜ | |
 | LVL-5 | Every key works at every level: each of its chords is read, and its tonic is called home. | G2 | M | ✅ | `ui-check: sweep-no-errors`, `ui-check: sweep-home`, `ui-check: pick-key` |
 
@@ -225,7 +225,7 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| UXC-1 | One name for each concept, everywhere: on the map, in the panels, in the tooltips and in the knowledge base. | G9, G1 | M | 🟡 | `ui-check: one-name`, `audit: never-shown`, `plain: Beginner’s move names, each true of its row (RR5.11)`, `plain: Beginner’s degree words match the map’s note numbers (decision 19, RSA11)`, manual: review audit |
+| UXC-1 | One name for each concept, everywhere: on the map, in the panels, in the tooltips and in the knowledge base. | G9, G1 | M | 🟡 | `ui-check: one-name`, `audit: never-shown`, `plain: Beginner’s move names, each true of its row (RR5.11)`, `plain: Beginner’s degree words match the map’s note numbers (decision 19, RSA11)`, `ui-check: beginner-prl`, manual: review audit |
 | UXC-2 | One color for each meaning, everywhere: home, each function, each kind of fit. | G9, G7 | M | ✅ | `home: the major triad on the 5th has the numeral V and the dominant color, in all 12 minor keys; v keeps its own`, manual: review audit |
 | UXC-3 | The same kind of control looks and behaves the same everywhere (every fold, every close, every picked row). | G9 | S | 🟡 | manual: review audit |
 

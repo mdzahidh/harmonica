@@ -742,7 +742,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** audits/review-rr5-a.md.
 
 ### RR5.13 · RSB12 · P, R and L on Beginner's rows
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.13
 - **Outcome:** as decision 20: a "Smoothest moves" row shows its letter at Beginner too ("P · Same root, other
   mood"), so the map's badge, the tip and the popup match a row on screen.
 - **Test:** ui-check: at Beginner each of a picked triad's three rows carries P, R or L, matching the map's badges.

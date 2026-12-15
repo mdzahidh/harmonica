@@ -36,7 +36,9 @@ function moveRow(m: MoveData, lv: Level, ev: PanelEvents, here: Here) {
       fromNotes: out ? here.notes : m.other.notes, toNotes: out ? m.other.notes : here.notes, tonic: here.tonic });
     return here.root !== m.other.root && p.startsWith('Same root') ? p.replace('Same root', `Same root (${here.root} = ${m.other.root})`) : p; };
   const b = H('button', { type: 'button', class: 'mrow' },
-    ...(m.badge && !beginner ? [H('span', { class: 'mbadge' }, m.badge)] : []),   // (P, R, L: letters a beginner has no key to)
+    // (P, R, L at every level: the row carries the letter of the map's badge, and its words explain it: decision 20;
+    // a half-step row's arrow is Intermediate's)
+    ...(m.badge && (!beginner || /^[PRL]$/.test(m.badge)) ? [H('span', { class: 'mbadge' }, m.badge)] : []),
     H('span', { class: 'mtxt' },
       H('span', { class: 'mhead' }, H('b', {}, m.other.name), ...(m.nums && !(beginner && /subV|\+6/.test(m.nums)) ? [H('span', { class: 'nums' }, of(m.nums))] : []),
         H('span', { class: 'term' }, beginner ? plain(m.term, m.landsHome ?? m.home) : of(m.term)),
