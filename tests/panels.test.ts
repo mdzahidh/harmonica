@@ -81,6 +81,37 @@ describe('the panel sweep, all 24 keys at the three levels (in-process)', () => 
 // E♭, F♯ minor), at each level, one file a level under snapshots/. Any change to the words fails here until it is
 // accepted on purpose (npx vitest run -u tests/panels.test.ts): the diff of the file is the change in what users
 // read, reviewed in the commit, so a fix that changes other text by accident is seen at once.
+describe('R7D4: a chord typed under the other name of the key’s notes is the key’s chord', () => {
+  const panel = (name: string, tonic: string, k: '' | 'm', lv: (typeof LEVELS)[number]) => {
+    const box = document.createElement('aside'), r = readChord(name);
+    if (!r.ok) throw new Error(name);
+    renderChordPanel(box, r.chord, { key: { tonic, kind: k }, keyName: `${tonic} ${k ? 'minor' : 'major'}`, homeName: tonic + k, triad: null, row: null }, lv, ev);
+    return box.textContent!;
+  };
+  it('C♯ in D♭ major is its home chord, G♭ in F♯ major too, Fdim in F♯ major its vii°: headed as typed', () => {
+    for (const lv of LEVELS) {
+      expect(panel('C#', 'D♭', '', lv)).toMatch(/^C♯.*In D♭ major it is written D♭ \(D♭ F A♭\)\.Home chord/);
+      expect(panel('Gb', 'F♯', '', lv)).toMatch(/In F♯ major it is written F♯ \(F♯ A♯ C♯\)\.Home chord/);
+      expect(panel('Fdim', 'F♯', '', lv)).not.toMatch(/Outside/);
+    }
+    expect(panel('Fdim', 'F♯', '', 'intermediate')).toMatch(/written E♯dim \(E♯ G♯ B\)\.vii° in F♯ major/);
+  });
+  it('in all 24 keys, each of the key’s triads typed by its other name is never called outside', () => {
+    const bad: string[] = [];
+    let n = 0;
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const tonic = tonicName(r, k), m = homeMap(r, k);
+      for (const t of m.triangles.filter(x => x.numeral && !x.faded)) {
+        const own = triadAt(...t.place), other = t.names.map(n => n.replace(/[()]/g, '')).find(n => n !== triadName(own) && !/𝄪|𝄫|♯♯|♭♭/.test(n));
+        if (other) n++;
+        if (other && /Outside/.test(panel(other, tonic, k, 'intermediate'))) bad.push(`${other} in ${tonic}${k}`);
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(n).toBeGreaterThan(40);
+  });
+});
+
 const SNAP = new Set(['C', 'Am', 'E♭', 'F♯m']);
 describe('the text snapshot: what the panels say', () => {
   for (const lv of LEVELS) it(`${lv}: unchanged, or changed on purpose`, async () => {

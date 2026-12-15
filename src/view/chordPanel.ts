@@ -5,7 +5,7 @@
 // (what the hand does cheaply). Each move is listed once, in the section of the question it answers, with its
 // numerals in the home key. A row shows its move on the map and the neck; the card's Go goes there.
 import { upperGroup, type ShapeEvents } from './chordShapes';
-import { atLeast, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
+import { atLeast, keySpelling, readIn, saysLess, type ChordCtx, type Level, type MoveData } from './chordRead';
 import { type TypedChord } from './chordText';
 import { info } from './info';
 import { glyph } from './notePanel';
@@ -63,8 +63,10 @@ const list = (rows: HTMLElement[], lv: Level, more?: string) => {
 };
 
 // ---------------------------------------------------------------- the panel
-export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx, lv: Level, events: ChordEvents) {
+export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: ChordCtx, lv: Level, events: ChordEvents) {
   box.replaceChildren();
+  // (typed under the other name of the key's notes, C♯ in D♭ major: headed as typed, read as the key writes it, R7D4)
+  const ks = keySpelling(typed, ctx.key), c = ks ?? typed;
   const here = { name: c.name, root: c.root, quality: ctx.triad?.kind ?? '' };
   const ev: PanelEvents = { ...events, preview: p => events.preview(p && { ...p, here }), ...(events.go ? { go: (p: Preview) => events.go!({ ...p, here }) } : {}) };
   const beginner = lv === 'beginner', adv = atLeast(lv, 'advanced'), mid = atLeast(lv, 'intermediate');
@@ -73,16 +75,17 @@ export function renderChordPanel(box: HTMLElement, c: TypedChord, ctx: ChordCtx,
   const near = { name: c.name, root: c.root, notes: c.notes, tonic: ctx.key.tonic };   // (each row's near end)
 
   // ---- 1. what it is (notes the app cannot name: the notes and their intervals, at every level, and nothing more)
-  box.append(H('div', { class: 'phead' }, H('h2', {}, c.name, H('span', { class: 'sub' }, c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : 'chord'))),
+  box.append(H('div', { class: 'phead' }, H('h2', {}, typed.name, H('span', { class: 'sub' }, c.type ? (beginner && PLAIN_NAME[c.type.sym]) || c.type.name : less ? 'notes' : 'chord'))),
     H('div', { class: 'typed' }, glyph(c.shape), H('div', {},
-      H('p', { class: 'pnotes' }, ...c.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ...(beginner && !less ? [] : [` ${c.formula[i]}`])]),
-        ...(c.bass ? [` · bass ${c.bass}`] : [])),
+      H('p', { class: 'pnotes' }, ...typed.notes.flatMap((n, i) => [...(i ? [' · '] : []), H('b', {}, n), ...(beginner && !less ? [] : [` ${typed.formula[i]}`])]),
+        ...(typed.bass ? [` · bass ${typed.bass}`] : [])),
       ...(c.type ? [H('p', { class: 'about' }, beginner ? PLAIN_USE[c.type.sym] ?? '' : c.type.use)] : []))));
   const j = rd.job;
   if (!j) return;
 
   // ---- 2. its job in the key
   const job = H('div', { class: 'cjob' });
+  if (ks) job.append(H('p', { class: 'plain' }, `In ${ctx.keyName} it is written ${ks.name} (${ks.notes.join(' ')}).`));
   if (j.inside) {
     // Beginner: the plain degree, no numeral (decision 25); one count at every level (decision 26)
     job.append(H('p', { class: 'pkey' }, j.isHome ? 'Home chord' : !j.num ? `In ${ctx.keyName}` : beginner ? `In ${ctx.keyName}: ${plainDegree(j.num, c.root, ctx.key)}`

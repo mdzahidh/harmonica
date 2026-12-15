@@ -7005,13 +7005,13 @@ A °7 is a 7♭9 without its root: one note of it moves, and a dominant 7th stan
 keeps F–A♭–C♭ · D♭ → D (+1)
 ↑
 D♭7sus4
-F → F♯
+F → G♭
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps D♭–A♭–C♭ · F → G♭ (+1)
 ↓
 D♭m7
-F → E
+F → F♭
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps D♭–A♭–C♭ · F → F♭ (−1)
@@ -7023,7 +7023,7 @@ The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps D♭–F–C♭ · A♭ → A (+1)
 ↓
 D♭7♭5
-A♭ → G
+A♭ → A𝄫
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps D♭–F–C♭ · A♭ → A𝄫 (−1)
@@ -7217,7 +7217,7 @@ A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up 
 keeps A♭–E♭–G♭ · C → D♭ (+1)
 ↓
 A♭m7
-C → B
+C → C♭
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps A♭–E♭–G♭ · C → C♭ (−1)
@@ -7229,7 +7229,7 @@ The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps A♭–C–G♭ · E♭ → E (+1)
 ↓
 A♭7♭5
-E♭ → D
+E♭ → E𝄫
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps A♭–C–G♭ · E♭ → E𝄫 (−1)
@@ -12135,7 +12135,7 @@ A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up 
 keeps E♭–B♭ · G♭ → F (−1)
 ↓
 E♭°
-B♭ → A
+B♭ → B𝄫
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
 keeps E♭–G♭ · B♭ → B𝄫 (−1)
@@ -12399,7 +12399,7 @@ A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up 
 keeps A♭–E♭ · C♭ → B♭ (−1)
 ↓
 A♭°
-E♭ → D
+E♭ → E𝄫
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
 keeps A♭–C♭ · E♭ → E𝄫 (−1)
@@ -12634,7 +12634,7 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 E♭m
-B → A♯
+B → B♭
 L (leading-tone exchange)
 The root of a major chord falls a half step: the minor chord a 3rd above (C → Em).
 keeps D♯–F♯ · B → B♭ (−1)
@@ -13150,7 +13150,7 @@ Two notes shared: the root falls a half step to become the 5th of a minor chord 
 keeps B♭–D♭ · G♭ → F (−1)
 ↑
 G♭sus4
-B♭ → B
+B♭ → C♭
 Suspension
 A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up to the 4th, down to the 2nd).
 keeps G♭–D♭ · B♭ → C♭ (+1)
@@ -13377,7 +13377,7 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
 A♭m
-E → D♯
+E → E♭
 L (leading-tone exchange)
 The root of a major chord falls a half step: the minor chord a 3rd above (C → Em).
 keeps G♯–B · E → E♭ (−1)
@@ -13898,7 +13898,7 @@ keeps G–B · D → D♯ (+1)
 Rarely used
 ↑
 A♭°
-G → G♯
+G → A♭
 diminished
 keeps B–D · G → A♭ (+1)
 Chromatic moves
@@ -14400,7 +14400,7 @@ keeps D–F♯ · A → A♯ (+1)
 Rarely used
 ↑
 E♭°
-D → D♯
+D → E♭
 diminished
 keeps F♯–A · D → E♭ (+1)
 Chromatic moves
@@ -14649,7 +14649,7 @@ A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up 
 keeps B♭–F · D♭ → C (−1)
 ↓
 B♭°
-F → E
+F → F♭
 Diminished ↔ minor
 The 5th falls a half step: the minor chord darkens to diminished, and wants to move on.
 keeps B♭–D♭ · F → F♭ (−1)
@@ -15075,7 +15075,7 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 A♭°7
-G → G♯
+G → A♭
 Diminished 7th ↔ dominant 7th
 A °7 is a 7♭9 without its root: one note of it moves, and a dominant 7th stands in its place.
 keeps B–D–F · G → A♭ (+1)
@@ -17223,7 +17223,7 @@ minor
 keeps D–F♯ · B♭ → B (+1)
 ↑
 E♭m
-D → D♯
+D → E♭
 minor
 keeps B♭–F♯ · D → E♭ (+1)
 ↑
@@ -18711,7 +18711,7 @@ A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up 
 keeps C♯–G♯ · E♯ → F♯ (+1)
 ↑
 C♯+
-G♯ → A
+G♯ → G𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
 keeps C♯–E♯ · G♯ → G𝄪 (+1)
@@ -19298,7 +19298,7 @@ keeps E–G♯ · B → B♯ (+1)
 Rarely used
 ↑
 E♯°
-E → F
+E → E♯
 diminished
 keeps G♯–B · E → E♯ (+1)
 Chromatic moves
@@ -20421,7 +20421,7 @@ The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps C♯–G♯–B · E♯ → E (−1)
 ↑
 C♯+7
-G♯ → A
+G♯ → G𝄪
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps C♯–E♯–B · G♯ → G𝄪 (+1)
@@ -20433,13 +20433,13 @@ The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps C♯–E♯–B · G♯ → G (−1)
 ↑
 C♯maj7
-B → C
+B → B♯
 Major 7th ↔ dominant
 The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.
 keeps C♯–E♯–G♯ · B → B♯ (+1)
 ↓
 C♯6
-B → B♭
+B → A♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
 keeps C♯–E♯–G♯ · B → A♯ (−1)
@@ -20858,7 +20858,7 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 E♯°7
-E → F
+E → E♯
 Diminished 7th ↔ dominant 7th
 A °7 is a 7♭9 without its root: one note of it moves, and a dominant 7th stands in its place.
 keeps G♯–B–D · E → E♯ (+1)
@@ -21259,7 +21259,7 @@ A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up 
 keeps F♯–C♯ · A♯ → B (+1)
 ↑
 F♯+
-C♯ → D
+C♯ → C𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
 keeps F♯–A♯ · C♯ → C𝄪 (+1)
@@ -22036,7 +22036,7 @@ A suspended note settles onto the 3rd, or the 3rd moves off to a suspension (up 
 keeps G♯–D♯ · B♯ → C♯ (+1)
 ↑
 G♯+
-D♯ → E
+D♯ → D𝄪
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
 keeps G♯–B♯ · D♯ → D𝄪 (+1)
@@ -22294,7 +22294,7 @@ The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps G♯–D♯–F♯ · B♯ → B (−1)
 ↑
 G♯+7
-D♯ → E
+D♯ → D𝄪
 Altered 5th
 The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps G♯–B♯–F♯ · D♯ → D𝄪 (+1)
@@ -22306,13 +22306,13 @@ The dominant’s 5th bends up or down a half step toward the next chord: jazz.
 keeps G♯–B♯–F♯ · D♯ → D (−1)
 ↑
 G♯maj7
-F♯ → G
+F♯ → F𝄪
 Major 7th ↔ dominant
 The ♭7 rises a half step to the major 7th: the dominant loses its pull and comes to rest.
 keeps G♯–B♯–D♯ · F♯ → F𝄪 (+1)
 ↓
 G♯6
-F♯ → F
+F♯ → E♯
 Line cliché
 One voice walks by half steps inside a held chord: 5 ♯5 6 ♭7 over major, 1 7 ♭7 6 over minor.
 keeps G♯–B♯–D♯ · F♯ → E♯ (−1)
@@ -22958,7 +22958,7 @@ augmented 7th
 keeps A–C♯–D♯ · F♯ → F (−1)
 ↓
 G♯7sus4
-A → A♭
+A → G♯
 dominant 7th sus4
 keeps F♯–C♯–D♯ · A → G♯ (−1)
 ↓
@@ -23113,7 +23113,7 @@ Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
 F♯maj7
-A → B♭
+A → A♯
 Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps F♯–C♯–E♯ · A → A♯ (+1)

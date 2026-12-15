@@ -3,7 +3,7 @@
 import { mod, xy, type Pt } from '../core/cd';
 import { CHORD_TYPES, chordOn, noteInKey, type ChordType } from './notes';
 import { H, S, warnIcon } from './svg';
-import { pcOf, pretty } from './theory';
+import { pcOf, plainName, pretty } from './theory';
 import { shownNumeral, type Key } from './transitions';
 
 export interface ChordShape { name: string; root: number; shape: Pt[] }
@@ -94,7 +94,9 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   // ---- chords built on it, in any key (Beginner: the major and minor chords only)
   const groups = [...new Set(CHORD_TYPES.map(c => c.group))].filter(g => !beginner || g === 'Triads');
   const row = (c: ChordType) => {
-    const on = chordOn(note, c);
+    // (a chord whose spelling from this name takes a triple sharp or flat, C♭°7's B𝄫♭, is named from the plain
+    // root, B°7: R7E13)
+    const on0 = chordOn(note, c), on = on0.notes.some(x => /[♭𝄫]{2,}|[♯𝄪]{2,}/u.test(x)) ? chordOn(plainName(note), c) : on0;
     const b = H('button', { type: 'button', class: 'move crow' }, glyph(on.shape),
       H('span', { class: 'mtxt' },
         H('span', { class: 'ihead' }, H('b', {}, on.name), H('span', { class: 'term' }, c.name)),

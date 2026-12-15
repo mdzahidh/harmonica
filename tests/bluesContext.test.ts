@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { bluesNumeral, chordInBlues, noteInBlues } from '../src/view/bluesContext';
+import { bluesNumeral, bluesTriadNames, chordInBlues, noteInBlues } from '../src/view/bluesContext';
+import { NAMES } from '../src/core/cd';
+import { pcOf, spellUp } from '../src/view/theory';
 
 describe('a note in the blues', () => {
   it('C in A: the blue third, fits only over D7 as its ♭7', () => {
@@ -34,6 +36,27 @@ describe('a chord in the blues', () => {
     const c = chordInBlues('A', 'C', '', ['C', 'E', 'G']);
     expect(c.tones.map(t => `${t.name} ${t.interval}`)).toEqual(['C ♭3', 'E 5', 'G ♭7']);
     expect(c.tones.every(t => t.minor)).toBe(true);
+  });
+});
+
+// R7F1: a triad in the Blues view is spelled from the blues' root, so its name, numeral and notes agree by letter
+describe('a triad named from the blues’ root (R7F1)', () => {
+  it('in A the VI is F♯, the ♭VI F, the II B with D♯ its ♯4; in E♭ the i is E♭m and the ♭VI C♭', () => {
+    expect(bluesTriadNames('A', 6, '')).toEqual(['F♯', 'A♯', 'C♯']);
+    expect(bluesTriadNames('A', 5, '')).toEqual(['F', 'A', 'C']);
+    expect(bluesTriadNames('E♭', 3, 'm')).toEqual(['E♭', 'G♭', 'B♭']);
+    expect(bluesTriadNames('E♭', 11, '')[0]).toBe('C♭');
+    expect(chordInBlues('A', 'B', '', bluesTriadNames('A', 11, '')).tones.map(t => `${t.name} ${t.interval}`)).toEqual(['B 2', 'D♯ ♯4', 'F♯ 6']);
+  });
+  it('in all 12 roots, every triad’s root letter is the one its numeral counts, and its tones are named by letter', () => {
+    const L = 'CDEFGAB', STEP = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+    for (const root of NAMES) for (let pc = 0; pc < 12; pc++) for (const k of ['', 'm'] as const) {
+      const ns = bluesTriadNames(root, pc, k), d = (pc - pcOf(root) + 12) % 12;
+      expect(pcOf(ns[0]), `${root} ${pc}`).toBe(pc);
+      // (a root that would take a double flat, the ♭V of E♭ (B𝄫), is written plainly: A)
+      if (!/𝄪|𝄫|♯♯|♭♭/.test(spellUp(root, STEP[d], d))) expect((L.indexOf(ns[0][0]) - L.indexOf(root[0]) + 7) % 7, `${root}: ${ns}`).toBe(STEP[d]);
+      for (const t of chordInBlues(root, ns[0], k, ns).tones) expect(t.interval, `${root}: ${ns}`).toMatch(/^[♭♯]?[1-7]$/);
+    }
   });
 });
 

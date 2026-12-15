@@ -25,7 +25,7 @@ import { renderKeyBasics } from './keyBasics';
 import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
-import { bluesNumeral } from './bluesContext';
+import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
@@ -481,13 +481,16 @@ function drawBlues() {
   const m = model = { ...base, notes: base.notes.map(n => {
     const k = mod(fret([n.a, n.b]) - home[0], 12);
     return { ...n, names: [`${intervalNote(NAMES[home[0]], k)} (${INTERVALS[k]})`] };
-  }) };
+  }),
+  // (each chord by one name, spelled from the root as its notes and its panel are: F♯ is the VI in A, E♭m the i in
+  // E♭, not D♯m: R7F1)
+  triangles: base.triangles.map(t => ({ ...t, names: [bluesTriadNames(NAMES[home[0]], t.row.root, t.row.kind === 'm' ? 'm' : '')[0] + (t.row.kind === 'm' ? 'm' : '')] })) };
   svg.setAttribute('aria-label', `Blues in ${bluesRoot()} on the map`);
   const b = blues(bluesRoot()), n = m.notes.find(x => x.root)!, R: Pt = [n.a, n.b];
   const at = (step: number): Pt => [R[0] + step, R[1]], sev = (p: Pt): Pt => [p[0] + 2, p[1] - 1];
   // a click on one of the three chords picks it out (its panel: the form, its moves); any other chord or a note
   // gets the Key view's panel, read in the blues' minor key, with what it is in the blues on top
-  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => beginnerChordName(ns[0], keyOf()), numeralAs: bluesNumeral }, t => {
+  handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
     bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
@@ -538,10 +541,11 @@ function showBluesSelection() {
   }
   const t = selected = model.triangles.find(x => samePlace(x.place, selected!.place)) ?? null;
   if (!t) { draw(); return; }
-  const tr = triadOf(t);
-  renderBluesTriad(panel, root, triadName(tr), qualityName(tr), tr.names[0], tr.kind, tr.names, () => select(null));
+  // (named from the blues' root, as the map's notes are: F♯ is the VI in A, not G♭: R7F1)
+  const tr = triadOf(t), bn = bluesTriadNames(root, t.row.root, tr.kind), nm = bn[0] + tr.kind;
+  renderBluesTriad(panel, root, nm, qualityName(tr), bn[0], tr.kind, bn, () => select(null));
   handle.select({ place: t.place, edges: [] });
-  showCard(triadName(tr));
+  showCard(nm);
 }
 const pentaBtn = H('button', { type: 'button', class: 'toggle' }, H('i', { 'aria-hidden': 'true' }), 'Minor pentatonic');
 pentaBtn.addEventListener('click', () => { settings.penta = !settings.penta; save(); draw(); });

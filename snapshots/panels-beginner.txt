@@ -755,9 +755,9 @@ keeps A♭–C · F → E♭ (−2)
 Smoothest moves
 One note moves; the others stay.
 P
-G♯m
-Same root (A♭ = G♯), other mood
-keeps A♭–E♭ · C → B (−1)
+A♭m
+Same root, other mood
+keeps A♭–E♭ · C → C♭ (−1)
 R
 Fm
 Its relative: most notes shared, other mood
@@ -878,9 +878,9 @@ D → D♭ (−1), F♯ → F (−1), A → A♭ (−1), C → D♭ (+1)
 Smoothest moves
 One note moves; the others stay.
 P
-C♯m
-Same root (D♭ = C♯), other mood
-keeps D♭–A♭ · F → E (−1)
+D♭m
+Same root, other mood
+keeps D♭–A♭ · F → F♭ (−1)
 R
 B♭m
 Its relative: most notes shared, other mood
@@ -1052,9 +1052,9 @@ G♯m
 Its relative: most notes shared, other mood
 keeps B–D♯ · F♯ → G♯ (+2)
 L
-E♭m
+D♯m
 Swap one note: a close neighbor
-keeps D♯–F♯ · B → B♭ (−1)
+keeps D♯–F♯ · B → A♯ (−1)
 
 ### Gm in C
 Gm
@@ -1292,12 +1292,12 @@ One note moves; the others stay.
 D°7
 One note moves a half step
 keeps F–A♭–C♭ · D♭ → D (+1)
-C♯7sus4
+D♭7sus4
 The 3rd lifts: a note left hanging
-keeps D♭–A♭–C♭ · F → F♯ (+1)
-C♯m7
+keeps D♭–A♭–C♭ · F → G♭ (+1)
+D♭m7
 One note moves a half step
-keeps D♭–A♭–C♭ · F → E (−1)
+keeps D♭–A♭–C♭ · F → F♭ (−1)
 
 ### A♭7 in C
 A♭7
@@ -1337,9 +1337,9 @@ keeps C–E♭–G♭ · A♭ → A (+1)
 A♭7sus4
 The 3rd lifts: a note left hanging
 keeps A♭–E♭–G♭ · C → D♭ (+1)
-G♯m7
+A♭m7
 One note moves a half step
-keeps A♭–E♭–G♭ · C → B (−1)
+keeps A♭–E♭–G♭ · C → C♭ (−1)
 
 ### F♯°7 in C
 F♯°7
@@ -2342,9 +2342,9 @@ keeps C♭–E♭ · A♭ → F♯ (−2)
 2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
-E♭m
+D♯m
 Swap one note: a close neighbor
-keeps D♯–F♯ · B → B♭ (−1)
+keeps D♯–F♯ · B → A♯ (−1)
 Bsus4
 The 3rd lifts: a note left hanging
 keeps B–F♯ · D♯ → E (+1)
@@ -2387,9 +2387,9 @@ keeps A♭ · C♭ → D♭ (+2), E♭ → F (+2)
 Smoothest moves
 One note moves; the others stay.
 P
-C♯m
-Same root (D♭ = C♯), other mood
-keeps D♭–A♭ · F → E (−1)
+D♭m
+Same root, other mood
+keeps D♭–A♭ · F → F♭ (−1)
 R
 B♭m
 Its relative: most notes shared, other mood
@@ -2462,9 +2462,9 @@ A jazz pull from a half step above
 F → E (−1), A → G♯ (−1), C → B (−1), E♭ → E (+1)
 Smoothest moves
 One note moves; the others stay.
-A♭m
+G♯m
 Swap one note: a close neighbor
-keeps G♯–B · E → E♭ (−1)
+keeps G♯–B · E → D♯ (−1)
 Esus4
 The 3rd lifts: a note left hanging
 keeps E–B · G♯ → A (+1)
@@ -2753,9 +2753,9 @@ A jazz pull from a half step above
 A♭ → G (−1), C → B (−1), E♭ → D (−1), G♭ → F (−1)
 Smoothest moves
 One note moves; the others stay.
-A♭°7
+G♯°7
 One note moves a half step
-keeps B–D–F · G → A♭ (+1)
+keeps B–D–F · G → G♯ (+1)
 G7sus4
 The 3rd lifts: a note left hanging
 keeps G–D–F · B → C (+1)
@@ -3437,9 +3437,9 @@ C♯m
 Same root, other mood
 keeps C♯–G♯ · E♯ → E (−1)
 R
-B♭m
+A♯m
 Its relative: most notes shared, other mood
-keeps C♯–E♯ · G♯ → B♭ (+2)
+keeps C♯–E♯ · G♯ → A♯ (+2)
 L
 Fm
 Swap one note: a close neighbor
@@ -3934,9 +3934,9 @@ D♯m
 Its relative: most notes shared, other mood
 keeps F♯–A♯ · C♯ → D♯ (+2)
 L
-B♭m
+A♯m
 Swap one note: a close neighbor
-keeps A♯–C♯ · F♯ → F (−1)
+keeps A♯–C♯ · F♯ → E♯ (−1)
 
 ### B in F♯m
 B
@@ -5219,9 +5219,9 @@ G♯m
 Its relative: most notes shared, other mood
 keeps B–D♯ · F♯ → G♯ (+2)
 L
-E♭m
+D♯m
 Swap one note: a close neighbor
-keeps D♯–F♯ · B → B♭ (−1)
+keeps D♯–F♯ · B → A♯ (−1)
 
 ### B7 in Am
 B7

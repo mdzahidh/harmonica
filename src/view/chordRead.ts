@@ -131,6 +131,19 @@ function minorDominant(c: TypedChord, key: Key, core: string) {
 
 /** the chord's job in the home key: its numeral, function, role, and why a chord from outside is there; null for notes
  *  the app cannot name */
+/** a chord typed under the other name of the key's own notes (C♯ in D♭ major, G♭ in F♯, Fdim in F♯): the same
+ *  chord spelled as the key spells it (D♭, F♯, E♯dim), so it is read as the key's chord it is, not by its letters as
+ *  a chord from outside (R7D4). Null where the chord is spelled as the key spells it, or its notes are not the key's */
+export function keySpelling(c: TypedChord, key: ChordCtx['key']): TypedChord | null {
+  if (c.foreignBass || inKey(key, c.notes)) return null;
+  const steps = key.kind ? [0, 2, 3, 5, 7, 8, 10, 9, 11] : [0, 2, 4, 5, 7, 9, 11], deg = key.kind ? [0, 1, 2, 3, 4, 5, 6, 5, 6] : [0, 1, 2, 3, 4, 5, 6];
+  const scale = steps.map((f, i) => pretty(spellUp(key.tonic, deg[i], f)));
+  const as = (n: string) => scale.find(x => pcOf(x) === pcOf(n));
+  const root = as(c.root), [sym, bass] = c.name.slice(c.root.length).split('/');
+  if (!root || (bass && !as(bass))) return null;
+  const k = chordOf(root + sym + (bass ? '/' + as(bass) : ''));
+  return k && inKey(key, k.notes) && k.notes.every((n, i) => pcOf(n) === pcOf(c.notes[i])) ? k : null;
+}
 export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
   if (saysLess(c)) return null;
   const { key } = ctx, inside = inKey(key, c.notes);
@@ -324,10 +337,12 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   const steps = halfSteps(c).filter(m => !shown.has(`${pcOf(m.chord.root)}|${m.chord.name.slice(m.chord.root.length)}`));   // by pitch: A♭m is G♯m
   // (a chord on the same root keeps this chord's spelling: D♭7 → D♭7sus4, not C♯7sus4: RSA19)
   const own = (x: TypedChord) => pcOf(x.root) === pcOf(c.root) && x.root !== c.root ? chordOf(c.root + x.name.slice(x.root.length)) ?? x : x;
+  // (the label spelled as its voice line is, from the chord it lands on: F → G♭ into D♭7sus4, not F → F♯: R7D12)
+  const landed = (m: (typeof steps)[number]) => own(m.chord).notes.find(n => pcOf(n) === pcOf(m.to)) ?? m.to;
   const step = (m: (typeof steps)[number]): MoveData => ({ dir: 'out', other: otherOf(own(m.chord)), badge: m.dir > 0 ? '↑' : '↓',
-    ...(mid ? { nums: `${m.from} → ${m.to}` } : {}), term: m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind,
+    ...(mid ? { nums: `${m.from} → ${landed(m)}` } : {}), term: m.use ? m.use.name + (m.use.as ? ` (${m.use.as})` : '') : m.kind,
     why: m.use?.about, held: c.notes.filter(n => pcOf(n) !== pcOf(m.from)),
-    moves: [{ from: m.from, to: own(m.chord).notes.find(n => pcOf(n) === pcOf(m.to)) ?? m.to, frets: m.dir }] });
+    moves: [{ from: m.from, to: landed(m), frets: m.dir }] });
   // a triad's P and L are its half-step moves already: its other ones from Intermediate; any other chord's at every level
   // (a chord already under "Where it goes" is not listed again here: Csus4 → C once, RSA19)
   const inGoes = (m: (typeof steps)[number]) => goes.some(g => pcOf(g.other.root) === pcOf(m.chord.root) && g.other.name.slice(g.other.root.length) === m.chord.name.slice(m.chord.root.length));
@@ -402,14 +417,18 @@ export function asPlayed(m: MoveData, key: ChordCtx['key'], beginner = false, c?
   // (a minor key's raised 7th is a root's letter only for the leading-tone chords, vii°, vii°7, viiø7: A♭7, the
   // tritone substitute of V7/III in A minor, is not G♯7, nor F's mediant G♯: finding RA3)
   if (key.kind && /^[°ø]/.test(m.other.name.slice(r.length))) scale.push(spellUp(key.tonic, 6, 11));
-  // (Beginner: the one name the map draws for this chord)
-  // (a dominant and the chord it pulls into are spelled from one side: C♯7 → F♯m, not D♭7 → F♯m: finding R7E8)
+  // One spelling on a row (R7C10, R7E8): a chord on the picked chord's root keeps its name (D♭7 → D♭7sus4, not
+  // C♯7sus4), a dominant and the chord it pulls into are spelled from one side (C♯7 → F♯m, not D♭7), and at Beginner
+  // a chord that shares notes with the picked one names them as it does (B → D♯m keeps D♯–F♯; not E♭m). Never with a
+  // root on E♯, B♯, F♭ or C♭, nor a double sharp or flat (D♯7 has F𝄪): then, as for any chord, the key's spelling,
+  // and at Beginner the one name the map draws (C♯7's E♯ is its 3rd, as players write it)
   const q = m.other.name.slice(r.length), up = c ? mod(pcOf(r) - pcOf(c.root), 12) : -1;
-  const pair = !c ? undefined : q === '7' && up === 7 ? spellUp(c.root, 4, 7) : c.name.slice(c.root.length) === '7' && up === 5 ? spellUp(c.root, 3, 5) : undefined;
-  // (unless that spelling roots it on E♯, B♯, F♭ or C♭ or needs a double sharp or flat (D♯7 has F𝄪): then the plain
-  // name, as for any chord; C♯7's E♯ is its 3rd, as players write it)
-  const plainPair = pair && !/^(E♯|B♯|F♭|C♭)$/.test(pair) && chordOf(pair + q)?.notes.every(n => !/♯♯|♭♭|𝄪|𝄫/.test(n));
-  const b = beginner ? plainPair ? pair : chordOf(beginnerChordName(m.other.name, key))?.root : undefined;
+  const fine = (n: string | undefined): n is string => !!n && !/^(E♯|B♯|F♭|C♭)$/.test(n) && !!chordOf(n + q)?.notes.every(x => !/♯♯|♭♭|𝄪|𝄫/.test(x));
+  const pair = !c ? undefined : up === 0 ? c.root : q === '7' && up === 7 ? spellUp(c.root, 4, 7) : c.name.slice(c.root.length) === '7' && up === 5 ? spellUp(c.root, 3, 5) : undefined;
+  const odd = (n: string) => chordOf(n + q)!.notes.filter(x => c!.notes.some(y => pcOf(y) === pcOf(x) && y !== x)).length;
+  const mapName = beginner ? chordOf(beginnerChordName(m.other.name, key))?.root : undefined;
+  const shares = beginner && c && mapName ? [mapName, r, plainName(r)].filter(fine).sort((u, w) => odd(u) - odd(w))[0] : undefined;
+  const b = fine(pair) ? pair : shares && odd(shares) < odd(mapName!) ? shares : mapName;
   const p = b ?? scale.find(n => pcOf(n) === pcOf(r)) ?? plainName(r);
   if (p === r) return m;
   const was = chordOf(m.other.name), oc = chordOf(p + m.other.name.slice(r.length));
@@ -420,8 +439,10 @@ export function asPlayed(m: MoveData, key: ChordCtx['key'], beginner = false, c?
   const at = parts?.length === 1 ? 0 : m.dir === 'out' ? 1 : 0;   // (a chromatic or substitute row names only it)
   if (parts && parts[at] === n0) parts[at] = n1;
   // (its notes are where a move out lands, and where a move in starts)
-  return { ...m, other: otherOf(oc), ...(parts ? { nums: parts.join(' → ') } : {}),
-    moves: m.moves.map(v => m.dir === 'out' ? { ...v, to: to(v.to) } : { ...v, from: to(v.from) }) };
+  const moves = m.moves.map(v => m.dir === 'out' ? { ...v, to: to(v.to) } : { ...v, from: to(v.from) });
+  // (a half-step row's label is its one voice move, spelled as the line is: R7D12)
+  const label = (m.badge === '↑' || m.badge === '↓') && moves.length === 1 && m.nums ? `${moves[0].from} → ${moves[0].to}` : parts?.join(' → ');
+  return { ...m, other: otherOf(oc), ...(label ? { nums: label } : {}), moves };
 }
 /** Decision 1 (K16). The shortest motion can take a voice by an augmented 2nd (ii° → V in A minor: F → G♯, three
  *  frets written as a step), which part-writing avoids as a melodic line. The row keeps the motion (the VL measure is

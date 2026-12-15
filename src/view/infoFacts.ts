@@ -1,10 +1,10 @@
 // The ⓘ popups' facts: for each term, a sentence about what is on screen (the home key or the chord selected).
 // Pure: no DOM, so each fact can be tested in every key (info.ts draws the popup).
 import { NAMES, type Row } from '../core/cd';
-import { keySpelled, mapRoot, tonicName } from './homeMap';
+import { homeMap, keySpelled, mapRoot, shownTriad, tonicName } from './homeMap';
 import { beginnerChordName, chordOf, readIn } from './chordRead';
 import { plainMove } from './plainWords';
-import { blues, cycle, dominantOf, keysOf, markOver, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
+import { blues, dominantOf, keysOf, markOver, pcOf, plainName, spellUp, triadName, type Triad } from './theory';
 import { countMinor, interpretation, movesIn, movesOut, movesToAnyKey } from './transitions';
 
 export interface InfoContext {
@@ -34,6 +34,17 @@ const rowName = (c: InfoContext, r: Row) => {
 const drawnChord = (n: string) => n.replace(/^([A-G](?:𝄪|𝄫|♯♯|♭♭))/, (_, r: string) => plainName(r.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭')));
 /** the blues root as the Blues tab names it (C♯ in D♭ major, E♭ in D♯ minor), so a fact and the tab agree */
 const bluesRoot = (c: InfoContext) => NAMES[c.home[0]];
+/** a term in mid-sentence: lower case, but a mode's or a nation's name keeps its capital (Aeolian rise, Neapolitan) */
+const lowerTerm = (t: string) => /^(Aeolian|Dorian|Phrygian|Lydian|Mixolydian|Ionian|Locrian|Neapolitan|Picardy|German|French|Italian)\b/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+/** the home chord, as the map names it: what a fact about a chord is about while none is picked */
+const HOMES = new Map<string, Triad>();
+const homeTriad = (c: InfoContext) => {
+  const id = c.home.join(''), got = HOMES.get(id);
+  if (got) return got;
+  const m = homeMap(...c.home), t = shownTriad(m.triangles.find(x => x.home)!, ...c.home);
+  HOMES.set(id, t);
+  return t;
+};
 const list = (xs: string[]) => xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 
 // the open strings E A D G B E: in A the roots A D E are all open bass strings; in E, E and A are, and B is not
@@ -142,13 +153,13 @@ const RAW: Record<string, Entry> = {
   },
   moves: {
     fact: c => {
-      const t = c.sel;
-      if (!t) return 'Alternate L and R from C and you walk the line of fifths: C, Em, G, Bm, D… Alternate P and L and after six chords you are home again: C, Cm, A♭, A♭m, E, Em (the hexatonic cycle, a favorite of film composers).';
+      // (no chord picked: the home chord, so the example is the key on screen: R7E13)
+      const t = c.sel ?? homeTriad(c);
       const hex = loopPL(c, t);
       return `Alternate P and L from ${hex[0]} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This hexatonic cycle is a favorite of film composers.`;
     },
     plain: { fact: c => {
-      const t = c.sel, hex = t ? loopPL(c, t) : cycle(0, '', ['P', 'L']);
+      const hex = loopPL(c, c.sel ?? homeTriad(c));
       return `Alternate P and L from ${hex[0]} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. Film composers love this loop of six chords.`;
     } },
   },
@@ -180,7 +191,7 @@ const RAW: Record<string, Entry> = {
       const t = c.sel;
       if (!t) return 'Click a chord to see which of its moves the key gives a meaning to.';
       const key = { tonic: tonicName(...c.home), kind: c.home[1] }, os = movesOut(key, t), n = os.filter(o => interpretation(o)).length;
-      return `${n} of ${triadName(t)}’s three moves ${n === 1 ? 'reads' : 'read'} differently in ${c.keyName}.`;
+      return `${['None', 'One', 'Two', 'All three'][n]} of ${triadName(t)}’s ${n === 3 ? '' : 'three '}moves ${n < 2 ? 'reads' : 'read'} differently in ${c.keyName}.`;
     },
   },
   into: {
@@ -189,7 +200,7 @@ const RAW: Record<string, Entry> = {
       if (!t) return '';                    // a typed chord is on show, not one picked on the map: nothing to add
       const key = { tonic: tonicName(...c.home), kind: c.home[1] }, ins = movesIn(key, t);
       // ("leads to", not "pulls toward": in a deceptive cadence G7 pulls toward C and lands on Am, finding RSB2)
-      return ins.length ? `In ${c.keyName}, the first move that leads to ${triadName(t)} is ${drawnChord(ins[0].chord)}${ins[0].numeral ? ` (${ins[0].numeral})` : ''}: ${ins[0].term[0].toLowerCase() + ins[0].term.slice(1)}.` : '';
+      return ins.length ? `In ${c.keyName}, the first move that leads to ${triadName(t)} is ${drawnChord(ins[0].chord)}${ins[0].numeral ? ` (${ins[0].numeral})` : ''}: ${lowerTerm(ins[0].term)}.` : '';
     },
     // Beginner: the panel's own first row, in its words and with the map's chord names, and no numeral (RSB2)
     plain: { fact: c => {
@@ -202,8 +213,7 @@ const RAW: Record<string, Entry> = {
   },
   sub: {
     fact: c => {
-      const t = c.sel;
-      if (!t) return 'ii–V–I in C is Dm7 → G7 → C. With the substitute it becomes Dm7 → D♭7 → C, and the bass walks down D, D♭, C.';
+      const t = c.sel ?? homeTriad(c);
       const d = dominantOf(t), two = spellUp(t.names[0], 1, 2);
       return `ii–V–I into ${triadName(t)}: ${two}${t.kind ? 'ø7' : 'm7'} → ${d.v7} → ${triadName(t)}. With the substitute: ${two}${t.kind ? 'ø7' : 'm7'} → ${d.sub} → ${triadName(t)}, and the bass walks down by half steps, ${two}, ${d.subNotes[0]}, ${t.names[0]}.`;
     },

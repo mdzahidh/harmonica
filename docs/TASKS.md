@@ -805,7 +805,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 <!-- RR6.6–RR6.13: the fixes of the fresh correctness review (RR7.1 run early, 2026-12-14, at Zahid's word: correctness before UI) -->
 
 ### RR6.6 · R7E3, R7E4, R7E5, R7E6, R7E8, R7C10, R7D4, R7D12, R7D13, R7F1, R7F8, R7A11, R7F13, R7E13 · One name for a pitch in a key
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR6.6
 - **Outcome:** a note or chord in a key has one spelling everywhere it is shown: the chord, its notes, its corners on the map, its rows, its facts, the keys that hold it, the Blues view; a typed enharmonic of a key chord is read as that chord. (The map's two-name labels at Intermediate are locked: R7E7 waits on Zahid.)
 - **Test:** each fix with a unit test over all 24 keys and three levels that would have caught it; the text snapshot's diff is the change.
 - **Evidence:** the fresh review, audits/review-rr7-*.md.

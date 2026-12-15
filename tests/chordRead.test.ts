@@ -2,9 +2,10 @@
 // key and level, so a statement is checked wherever it can be shown.
 import { describe, expect, it } from 'vitest';
 import { readChord, type TypedChord } from '../src/view/chordText';
-import { LEVELS, jobIn, readIn, saysLess, type ChordCtx } from '../src/view/chordRead';
+import { LEVELS, jobIn, keySpelling, readIn, saysLess, type ChordCtx } from '../src/view/chordRead';
 import { pcOf, plainName, spellUp, triadAt } from '../src/view/theory';
 import { inKey } from '../src/view/transitions';
+import { homeMap } from '../src/view/homeMap';
 
 const read = (s: string): TypedChord => { const r = readChord(s); if (!r.ok) throw new Error(`${s}: ${r.error}`); return r.chord; };
 const ctx = (tonic: string, kind: '' | 'm'): ChordCtx => ({ key: { tonic, kind }, keyName: `${tonic} ${kind ? 'minor' : 'major'}`, homeName: tonic + kind, triad: null, row: null });
@@ -517,4 +518,37 @@ describe('numerals as analysis writes them (RR6.7)', () => {
     expect([...new Set(bad)].slice(0, 10)).toEqual([]);
   }, 60000);
 
+});
+
+describe('one spelling on a row (R7C10, R7D12, R7D4)', () => {
+  const rows = (r: ReturnType<typeof readIn>) => [...r.goes, ...r.leads, ...r.smooth, ...r.steps, ...r.rare, ...r.chroma, ...r.subs];
+  it('B in C major, Beginner: its L is D♯m, keeping D♯–F♯ while B falls to A♯ (not E♭m and B → B♭)', () => {
+    const t = homeMap(0, '').triangles.find(x => !x.faded && x.row.root === 11 && x.row.kind === '')!;
+    const l = readIn(read('B'), { ...ctx('C', ''), triad: triadAt(...t.place), row: t.row }, 'beginner').smooth.find(m => pcOf(m.other.root) === 3)!;
+    expect(l.other.name).toBe('D♯m');
+    expect(l.moves.map(v => `${v.from} → ${v.to}`)).toEqual(['B → A♯']);
+  });
+  it('R7D4: a chord typed under the other name of the key’s notes is the key’s chord (C♯ in D♭ is I, Fdim in F♯ vii°)', () => {
+    expect(keySpelling(read('C#'), { tonic: 'D♭', kind: '' })?.name).toBe('D♭');
+    expect(keySpelling(read('Gb'), { tonic: 'F♯', kind: '' })?.name).toBe('F♯');
+    expect(keySpelling(read('Fdim'), { tonic: 'F♯', kind: '' })?.name).toBe('E♯dim');
+    expect(keySpelling(read('Db'), { tonic: 'D♭', kind: '' })).toBeNull();      // spelled as the key spells it
+    expect(keySpelling(read('C#'), { tonic: 'C', kind: '' })).toBeNull();       // not the key's notes
+    expect(jobIn(keySpelling(read('C#'), { tonic: 'D♭', kind: '' })!, ctx('D♭', ''), 'intermediate')?.isHome).toBe(true);
+  });
+  it('a chord on the root keeps its name, at every level: D♭7 → D♭7sus4, A♭ → A♭m', () => {
+    for (const lv of LEVELS) {
+      expect(rows(readIn(read('Db7'), ctx('C', ''), lv)).map(m => m.other.name)).not.toContain('C♯7sus4');
+      expect(rows(readIn(read('Ab'), ctx('C', ''), lv)).some(m => /^G♯m/.test(m.other.name))).toBe(false);
+    }
+  });
+  it('in all 24 keys a half-step row’s label is spelled as its voice line is (D♭7 → D♭7sus4: F → G♭)', () => {
+    const bad: string[] = [];
+    for (const t of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) for (const k of ['', 'm'] as const)
+      for (const name of [t + '7', t + 'm7', t + 'maj7', t, t + 'm', t + 'sus4']) {
+        const c = readChord(name); if (!c.ok) continue;
+        for (const m of readIn(c.chord, ctx(t, k), 'intermediate').steps) if (m.nums && m.moves.length === 1 && m.nums !== `${m.moves[0].from} → ${m.moves[0].to}`) bad.push(`${name} in ${t}${k}: ${m.other.name} ${m.nums} / ${m.moves[0].from} → ${m.moves[0].to}`);
+      }
+    expect(bad.slice(0, 5)).toEqual([]);
+  }, 60000);
 });

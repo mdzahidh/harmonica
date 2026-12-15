@@ -3,7 +3,7 @@
 // the three chords is computed (its harmonic number in that root's series, as in the lead layer); the roles are
 // the standard ones of blues and jazz-blues practice.
 import { mod } from '../core/cd';
-import { INTERVALS, blues, harmonicOf, intervalNote, markOf, pcOf, pretty, type BluesChord, type Interval, type Mark } from './theory';
+import { INTERVALS, blues, harmonicOf, intervalNote, markOf, pcOf, plainName, pretty, spellUp, type BluesChord, type Interval, type Mark } from './theory';
 
 const MINOR_PENTA = [0, 3, 5, 7, 10], BLUES_SCALE = [0, 3, 5, 6, 7, 10], MAJOR_PENTA = [0, 2, 4, 7, 9];
 
@@ -63,13 +63,25 @@ const CHORD_ROLE: Record<string, string> = {
   VI: 'As VI7, the V of ii: bar 8 of a jazz blues, I7 → VI7 → ii7 → V7.',
   '♭VII': 'The ♭VII of blues rock: the ♭7, 2 and 4 from the root; ♭VII → IV → I, the double plagal cadence, is a classic rock ending.',
 };
-export interface ChordInBlues { numeral: string; role: string; tones: { name: string; interval: Interval; minor: boolean; major: boolean }[] }
+export interface ChordInBlues { numeral: string; role: string; tones: { name: string; interval: string; minor: boolean; major: boolean }[] }
+/** a triad of the Blues map spelled from the blues' root, as its numeral counts it (R7F1): in A the VI is F♯, the
+ *  ♭VI F, the ♭III C; in E♭ the i is E♭m and the ♭VI C♭. A root that would be E♯, B♯, F♭ or C♭ off the key's letters
+ *  or need a double sharp or flat takes its plain name */
+const LETTER = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+export function bluesTriadNames(root: string, pc: number, kind: '' | 'm'): [string, string, string] {
+  const k = mod(pc - pcOf(root), 12), at = pretty(spellUp(root, LETTER[k], k));
+  const r = /𝄪|𝄫|♯♯|♭♭/.test(at) ? plainName(at) : at;
+  return [r, pretty(spellUp(r, 2, kind ? 3 : 4)), pretty(spellUp(r, 4, 7))];
+}
+/** a note's interval above the root, named by its letter: D♯ over A is ♯4 (the 3rd of B), E♭ is ♭5 */
+const BY_LETTER: Record<string, string> = { '0,0': '1', '1,1': '♭2', '1,2': '2', '1,3': '♯2', '2,3': '♭3', '2,4': '3', '3,5': '4', '3,6': '♯4', '4,6': '♭5', '4,7': '5', '4,8': '♯5', '5,8': '♭6', '5,9': '6', '6,10': '♭7', '6,11': '7' };
+const byLetter = (root: string, n: string) => BY_LETTER[`${mod('CDEFGAB'.indexOf(n[0]) - 'CDEFGAB'.indexOf(root[0]), 7)},${mod(pcOf(n) - pcOf(root), 12)}`] ?? INTERVALS[mod(pcOf(n) - pcOf(root), 12)];
 /** a triad (root, kind, its three notes) in the blues on `root` */
 export function chordInBlues(root: string, chordRoot: string, kind: '' | 'm', notes: string[]): ChordInBlues {
   const k = mod(pcOf(chordRoot) - pcOf(root), 12), numeral = kind ? ROMAN[k].replace(/[IV]+/, s => s.toLowerCase()) : ROMAN[k];
   return {
     numeral, role: CHORD_ROLE[numeral] ?? '',
-    tones: notes.map(n => { const i = mod(pcOf(n) - pcOf(root), 12); return { name: n, interval: INTERVALS[i], minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
+    tones: notes.map(n => { const i = mod(pcOf(n) - pcOf(root), 12); return { name: n, interval: byLetter(root, n), minor: MINOR_PENTA.includes(i), major: MAJOR_PENTA.includes(i) }; }),
   };
 }
 

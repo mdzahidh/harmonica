@@ -228,7 +228,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const nameOf = (pc: number) => pretty((v === 'chord' ? c!.notes.find(n => pcOf(n) === pc) ?? keyNote(pc) ?? sc!.notes.find(n => pcOf(n.name) === pc)?.name : undefined)
     ?? (bl ? spell(pc) : names.find(n => pcOf(n) === pc) ?? spell(pc)));
   const ivOf = (pc: number) => {
-    if (v === 'scale') return degree(one, nameOf(pc));
+    // (a blues scale's note by the blues' own count, as its table and panel give it: the added note is the ♭5, also
+    // where it is written A in E♭, not B𝄫: R7F8)
+    if (v === 'scale') return bl ? INTERVALS[mod(pc - onePc, 12)] : degree(one, nameOf(pc));
     const i = c!.notes.findIndex(n => pcOf(n) === pc);
     if (i >= 0) return c!.formula[i];
     return sc!.notes.find(n => pcOf(n.name) === pc)?.label ?? degree(one, nameOf(pc), true);
