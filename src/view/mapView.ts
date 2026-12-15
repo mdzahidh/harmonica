@@ -184,7 +184,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl';
     const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL)
       : L.color === 'fn' ? (t.numeral ? fnFill(t.numeral, L.home?.[1] === 'm') : undefined) ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
-    g.append(S('polygon', { points: pts(q), fill: fill === BARE_FILL ? 'var(--map-bare)' : fill, class: 'fill' }));   // (the bare gray is the theme's: F15)
+    g.append(S('polygon', { points: pts(q), fill: fill === BARE_FILL ? 'var(--map-bare)' : fill, class: fill === BARE_FILL ? 'fill bare' : 'fill' }));   // (the bare gray is the theme's: F15)
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box
     // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)

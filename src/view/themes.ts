@@ -1,12 +1,15 @@
-// The themes (F15): each a set of values for the design tokens in style.css. Studio is the default; the others are
+// The themes (F15): each a set of values for the design tokens in style.css (the candidates in themes.css). Studio is the default; the others are
 // candidates, offered by a small switcher in the development build (or with ?themes in the address) until one is
 // chosen, when the rest and the switcher go. A theme dresses the app; the colors that carry meaning are not its.
 import { H, forgetTokens } from './svg';
 
 export const THEMES = [
-  { id: 'studio', name: 'Studio', about: 'Cool white, navy ink, one blue' },
-  { id: 'paper', name: 'Paper', about: 'Warm ivory, serif titles, Prussian blue: an engraved score' },
-  { id: 'graphite', name: 'Graphite', about: 'Quiet grays, one indigo, tight type' },
+  { id: 'studio', name: 'Studio', about: 'The default: cool white, navy ink, one blue' },
+  { id: 'score', name: 'Score', about: 'An engraved score: ivory, sepia, Palatino titles, small capitals' },
+  { id: 'lamer', name: 'La Mer', about: 'Hokusai’s wave, on Debussy’s La Mer: washi paper, Prussian blue, Mincho titles' },
+  { id: 'bauhaus', name: 'Bauhaus', about: 'Kandinsky, who painted music: white, black, cobalt, Futura, square corners' },
+  { id: 'nouveau', name: 'Nouveau', about: 'Mucha’s Paris of Debussy and Satie: cream, sage, gold lines, Cochin italics' },
+  { id: 'bluenote', name: 'Blue Note', about: 'The jazz covers: cream stock, deep teal, heavy condensed capitals' },
 ] as const;
 export type ThemeId = (typeof THEMES)[number]['id'];
 const KEY = 'tonnetz-theme';

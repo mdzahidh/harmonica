@@ -1,7 +1,8 @@
 /* ---- design tokens (F15). Every neutral color, the accent, the type and the shapes come from here; a theme is a set
    of values for them. Colors that carry meaning (the colour code, major/minor and function fills, home's red, the
-   warnings) are not tokens a theme may change. Studio is the default; the others are candidates, picked with the
-   switcher in development (or ?themes), until one is chosen. */
+   warnings) are not tokens a theme may change. Studio, here, is the default; the candidates are in themes.css,
+   picked with the switcher in development (or ?themes), until one is chosen. The text's font (--font-ui) is the same
+   in every theme: the map fits its names to the triangles by their width, so a theme changes no size. */
 :root, [data-theme="studio"] {
   --bg: #fbfbfc; --card: #ffffff; --soft: #f6f7f9; --line: #e3e7ee; --line-strong: #c4ccd8;
   --ink: #111827; --ink-2: #3b4556; --mute: #5b6472; --faint: #9aa4b2; --on-ink: #ffffff;
@@ -10,30 +11,8 @@
   --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: var(--font-ui);
   --display-weight: 700; --display-track: -0.01em;
   --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 2px rgba(17, 24, 39, 0.08);
-  --selected: var(--ink); --head-case: uppercase; --head-caps: normal; --head-font: var(--font-ui); --head-track: .04em; --card-border: var(--line);
-}
-/* Paper: an engraved score. Warm ivory, ink near black, Prussian blue, serif titles. */
-[data-theme="paper"] {
-  --bg: #f6f2e9; --card: #fffdf8; --soft: #f2ecdf; --line: #e5dccb; --line-strong: #cbbfa8;
-  --ink: #26211c; --ink-2: #4a4037; --mute: #6e6457; --faint: #a89c8a; --on-ink: #fffdf8;
-  --accent: #1f4e79; --accent-strong: #163a5c; --accent-soft: #edf1f4; --accent-line: #d3dde6;
-  --map-bg: #fffdf8; --map-ink: #26211c; --map-line: #5a5046; --map-note: #fffdf8; --map-bare: #f1ebdf;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --display-weight: 600; --display-track: 0;
-  --radius: 10px; --radius-sm: 6px; --shadow: 0 1px 2px rgba(60, 45, 20, 0.08);
-  --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --selected: #1f4e79; --head-case: none; --head-caps: all-small-caps; --head-font: var(--font-display); --head-track: .06em; --card-border: var(--line);
-}
-/* Graphite: quiet and exact. Cool greys, one deep indigo, tight type, square-ish corners. */
-[data-theme="graphite"] {
-  --bg: #f3f4f6; --card: #ffffff; --soft: #f5f6f8; --line: #e4e6ea; --line-strong: #c9cdd4;
-  --ink: #0e1116; --ink-2: #353b45; --mute: #5d6470; --faint: #9ba1ab; --on-ink: #ffffff;
-  --accent: #3d4fc4; --accent-strong: #2f3ea3; --accent-soft: #eef0fb; --accent-line: #d8dcf5;
-  --map-bg: #ffffff; --map-ink: #0e1116; --map-line: #4a4f57; --map-note: #ffffff; --map-bare: #eff1f4;
-  --font-display: var(--font-ui); --display-weight: 650; --display-track: -0.02em;
-  --radius: 8px; --radius-sm: 6px; --shadow: none;
-  --font-ui: "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --selected: #0e1116; --head-case: uppercase; --head-caps: normal; --head-font: var(--font-ui); --head-track: .08em; --card-border: var(--line);
+  --display-style: normal; --display-case: none;
+  --selected: var(--ink); --head-case: uppercase; --head-caps: normal; --head-font: var(--font-ui); --head-track: .04em; --card-border: var(--line); --head-size: 13px;
 }
 :root {
   --gold: #d69e2e; --home: #c53030;
@@ -42,7 +21,10 @@
   font-size: 15px; line-height: 1.45;
 }
 body { background: var(--bg); }
-h1, .phead h2, .gtitle, .kb-page h2, .kb-page h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); }
+h1, .phead h2, .gtitle, .kb-page h2, .kb-page h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track);
+  font-style: var(--display-style); line-height: 1.15; }
+/* (a theme's capitals only on the brand: a heading with a chord name keeps its case, Gm is not GM) */
+h1 { text-transform: var(--display-case); }
 * { box-sizing: border-box; }
 body { margin: 0; }
 #app { margin: 0 auto; padding: 12px clamp(10px, 1.5vw, 28px) 40px; }
@@ -50,7 +32,7 @@ button, select { font: inherit; color: inherit; }
 
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 0 10px; }
 .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+h1 { margin: 0; font-size: 22px; }
 /* the name, and under it what it is: most guitarists will not know the word */
 .brand .name { display: flex; flex-direction: column; gap: 1px; }
 .brand .tagline { margin: 0; font-size: 13px; color: var(--mute); }
@@ -62,20 +44,20 @@ h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
 .tabs button:hover { border-color: var(--ink); background: var(--soft); }
 .tabs button[aria-selected="true"] { color: var(--on-ink); background: var(--selected); border-color: var(--selected); box-shadow: none; cursor: default; }
 
-.btn { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.btn { border: 1px solid var(--card-border); background: var(--card); border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; white-space: nowrap; }
 .btn:hover { border-color: var(--line-strong); }
 .btn.ghost { background: transparent; }
 .btn.icon { width: 32px; height: 32px; padding: 0; font-size: 18px; line-height: 1; }
 
 .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-left: 14px; }   /* in the top bar, after the views */
 .k { color: var(--mute); font-size: 13px; }
-.roots { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); }
+.roots { display: flex; flex-wrap: wrap; border: 1px solid var(--card-border); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); }
 .roots button, .seg button { border: 0; background: transparent; padding: 6px 9px; min-width: 38px; cursor: pointer; }
 .roots button + button { border-left: 1px solid var(--line); }
 .roots button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--selected); color: var(--on-ink); }
-.seg { display: flex; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); }
+.seg { display: flex; border: 1px solid var(--card-border); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); }
 
-.diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+.diagram { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); overflow: hidden; }
 .mapwrap { position: relative; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--map-bg); }
 svg.map { -webkit-tap-highlight-color: transparent; display: block; width: 100%; height: clamp(300px, calc(100dvh - var(--map-chrome, 240px)), 1600px); touch-action: none; user-select: none; cursor: grab; font-family: inherit; }
 svg.map.panning { cursor: grabbing; }
@@ -87,7 +69,7 @@ svg.map.panning { cursor: grabbing; }
 
 /* layers: a toggle per mark, a check box drawn in the text color */
 .layers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 10px 12px; }
-.toggle { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius-sm); padding: 5px 11px 5px 9px; cursor: pointer; }
+.toggle { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--card-border); background: var(--card); border-radius: var(--radius-sm); padding: 5px 11px 5px 9px; cursor: pointer; }
 .toggle:hover { border-color: var(--line-strong); }
 .toggle i { width: 15px; height: 15px; border: 2px solid var(--ink); border-radius: 4px; position: relative; flex: none; }
 .toggle[aria-pressed="true"] { background: var(--selected); color: var(--on-ink); border-color: var(--selected); }
@@ -133,7 +115,7 @@ svg.map.panning { cursor: grabbing; }
 svg.map .tri { cursor: pointer; }
 svg.map .tri:hover .fill { filter: brightness(0.96); }
 svg.map .badge { cursor: pointer; }
-.panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 14px 16px; position: sticky; top: 12px; }
+.panel { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); padding: 14px 16px; position: sticky; top: 12px; }
 /* side by side, each column stays in view: a panel no taller than the window scrolls by itself. The map is sized
    so that it and the dock fill the window (main.ts), so it needs no pinning, which would slide it over the dock
    once the page scrolls on to the how-to */
@@ -153,7 +135,7 @@ svg.map .badge { cursor: pointer; }
 .pdist { margin: 2px 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; color: var(--mute); }
 .pdist b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .psec { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
-.psec h3 { margin: 0 0 8px; font-size: 13px; text-transform: var(--head-case); font-variant-caps: var(--head-caps); font-family: var(--head-font); letter-spacing: var(--head-track); color: var(--mute); display: flex; align-items: center; gap: 6px; }
+.psec h3 { margin: 0 0 8px; font-size: var(--head-size); text-transform: var(--head-case); font-variant-caps: var(--head-caps); font-family: var(--head-font); letter-spacing: var(--head-track); color: var(--mute); display: flex; align-items: center; gap: 6px; }
 .psec p { margin: 6px 0; }
 .psec .psub { color: var(--ink); }
 .psec .psub b { display: inline-flex; align-items: center; }

@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { THEMES, startTheme, themesOn } from '../src/view/themes';
 
-const css = readFileSync('src/view/style.css', 'utf8');
-const blocks = [...css.matchAll(/((?::root|\[data-theme="[a-z]+"\])(?:, \[data-theme="[a-z]+"\])?)\s*\{([^}]*)\}/g)];
+const css = readFileSync('src/view/style.css', 'utf8'), themesCss = readFileSync('src/view/themes.css', 'utf8');
+const blocks = [...(css + themesCss).matchAll(/((?::root|\[data-theme="[a-z]+"\])(?:, \[data-theme="[a-z]+"\])?)\s*\{([^}]*)\}/g)];
 const tokens = (sel: RegExp) => new Set(blocks.filter(b => sel.test(b[1])).flatMap(b => [...b[2].matchAll(/(--[a-z0-9-]+):/g)].map(m => m[1])));
 
 describe('ART-3: themes are token sets, and the colors with meaning are no theme’s', () => {
@@ -21,6 +21,19 @@ describe('ART-3: themes are token sets, and the colors with meaning are no theme
     const used = [...new Set([...rest.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map(m => m[0].toLowerCase()))];
     expect(used.filter(h => !MEANING.includes(h))).toEqual([]);
   });
+  it('themes.css holds token blocks and comments only, so a new theme changes nothing else', () => {
+    const rest = themesCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\[data-theme="[a-z]+"\]\s*\{[^}]*\}/g, '').trim();
+    expect(rest).toBe('');
+    for (const b of themesCss.matchAll(/\[data-theme="[a-z]+"\]\s*\{([^}]*)\}/g)) expect(b[1].replace(/--[a-z0-9-]+:[^;]*;/g, '').trim()).toBe('');
+  });
+  it('the text keeps one font in every theme: the map fits its names by their width, so no theme changes a size', () => {
+    const ui = [...(css + themesCss).matchAll(/--font-ui:([^;]*);/g)].map(m => m[1].trim());
+    expect(new Set(ui).size).toBe(1);
+  });
+  it('every theme in the switcher has its token block, and every block its place in the switcher', () => {
+    const ids = [...(css + themesCss).matchAll(/\[data-theme="([a-z]+)"\]/g)].map(m => m[1]);
+    expect([...new Set(ids)].sort()).toEqual(THEMES.map(t => t.id).sort());
+  });
   it('no theme sets a token for the colour code, the major/minor or function fills, or home', () => {
     for (const t of THEMES) for (const k of tokens(new RegExp(`\\[data-theme="${t.id}"\\]`))) expect(k, t.id).not.toMatch(/home|major|minor|fn|td|vl|parula/);
   });
@@ -28,8 +41,8 @@ describe('ART-3: themes are token sets, and the colors with meaning are no theme
     expect(themesOn(true, '')).toBe(true);
     expect(themesOn(false, '?themes')).toBe(true);
     expect(themesOn(false, '?chord=G')).toBe(false);
-    expect(startTheme(false, 'paper')).toBe('studio');
-    expect(startTheme(true, 'paper')).toBe('paper');
+    expect(startTheme(false, 'score')).toBe('studio');
+    expect(startTheme(true, 'score')).toBe('score');
     expect(startTheme(true, 'nonsense')).toBe('studio');
   });
 });

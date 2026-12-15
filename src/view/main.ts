@@ -32,6 +32,7 @@ import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
 import './style.css';
+import './themes.css';
 
 type Home = [number, '' | 'm'];
 

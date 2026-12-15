@@ -6,6 +6,7 @@
 //   wiring    a module that builds the page (it touches document, or draws with H/S): the UI smoke scenarios
 //   drawing   styles and SVG drawing: the smoke scenarios in Safari's engine as well (WebKit draws differently)
 //   kb        an article: the knowledge-base tests and the article scenario
+//   theme     a theme candidate (themes.css, themes.ts): the theme tests and the themes scenario alone, in both browsers
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { ROOT } from './lib.mjs';
@@ -16,14 +17,16 @@ export function changedFiles(ref = 'HEAD') {
   const tracked = git('diff', '--name-only', ref).split('\n'), fresh = git('ls-files', '--others', '--exclude-standard').split('\n');
   return [...new Set([...tracked, ...fresh])].filter(f => f && existsSync(`${ROOT}/${f}`));
 }
-const DRAWING = /(^src\/style\.css$|^index\.html$|^src\/view\/(mapView|svg|neck\w*|chordShapes|diagram\w*)\.ts$)/;
+const THEME = /^src\/view\/themes\.(css|ts)$/;
+const DRAWING = /(^src\/view\/style\.css$|^index\.html$|^src\/view\/(mapView|svg|neck\w*|chordShapes|diagram\w*)\.ts$)/;
 const touchesPage = f => /\.ts$/.test(f) && /document\.|from '\.\/svg'|HTMLElement|SVGElement/.test(readFileSync(`${ROOT}/${f}`, 'utf8'));
 /** the kinds of change in a list of files */
 export function classify(files) {
-  const k = { pure: [], wiring: [], drawing: [], kb: [], core: false, physics: false, tests: [], process: [], other: [] };
+  const k = { pure: [], wiring: [], drawing: [], kb: [], theme: [], core: false, physics: false, tests: [], process: [], other: [] };
   for (const f of files) {
     if (f.startsWith('src/core/')) { k.pure.push(f); k.core = true; if (f === 'src/core/physics.ts') k.physics = true; }
     else if (f.startsWith('src/kb/')) k.kb.push(f);
+    else if (THEME.test(f)) k.theme.push(f);
     else if (DRAWING.test(f)) k.drawing.push(f);
     else if (f.startsWith('src/')) (touchesPage(f) ? k.wiring : k.pure).push(f);
     else if (f.startsWith('tests/')) k.tests.push(f);
@@ -40,6 +43,7 @@ export function uiPlan(files, cfg) {
   const scenarios = new Set();
   if (k.wiring.length || k.drawing.length) smoke.forEach(s => scenarios.add(s));
   if (k.kb.length) scenarios.add('kb-articles');
+  if (k.theme.length) scenarios.add('themes');
   // a scenario file changed: the scenarios it now holds are run where they changed (the caller names them with --only)
-  return { kinds: k, scenarios: [...scenarios], browsers: k.drawing.length ? ['webkit', 'chromium'] : ['chromium'] };
+  return { kinds: k, scenarios: [...scenarios], browsers: k.drawing.length || k.theme.length ? ['webkit', 'chromium'] : ['chromium'] };
 }
