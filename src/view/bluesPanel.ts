@@ -121,7 +121,7 @@ export function renderBluesBasics(side: HTMLElement, st: Pick<BluesState, 'root'
         ...order.map(c => H('tr', { class: st.chord !== null && b.chords[st.chord] === c ? 'cur' : '' },
           H('td', {}, H('b', {}, c.name), ' ', H('small', {}, c.numeral)), ...c.tones.map((t, i) => H('td', { class: i === 3 ? 'h7' : '' }, t)))),
         H('tr', { class: 'cents' }, H('td', {}, 'nearest harmonic'), ...[4, 5, 6, 7].map((h, i) => H('td', { class: i === 3 ? 'h7' : '' }, String(h)))),
-        H('tr', { class: 'cents' }, H('td', {}, 'it, vs the fret'), ...CENTS.map((c, i) => H('td', { class: i === 3 ? 'h7' : '' }, cents(c)))))),
+        H('tr', { class: 'cents' }, H('td', {}, 'harmonic vs fret'), ...CENTS.map((c, i) => H('td', { class: i === 3 ? 'h7' : '' }, cents(c)))))),
     H('p', { class: 'psub ex' }, 'The dotted line is the map’s minor 3rd, as everywhere: it reaches the grid’s ♭7, 9/5. The 7th harmonic, 7/4, has no grid point. The fretted ♭7 is 31¢ above harmonic 7, the widest gap of any chord tone. Singers, slides and bends can reach the lower pitch. ', info('harmonic7'))));
 
   const pent = ['1', '♭3', '4', '5', '♭7'] as const;
@@ -311,8 +311,13 @@ function ruler(m: PracticeMove, root: string) {
     s.append(S('path', { d: `M${x0},${Y - 4} Q${cx},${cy} ${bx},${by}`, fill: 'none', stroke: BEND, 'stroke-width': 2, 'stroke-linecap': 'round' }),
       S('polygon', { points: `${ex},${ey} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`, fill: BEND }));
   }
-  if (m.stop) s.append(S('circle', { cx: x(m.stop.cents), cy: Y, r: 4, fill: 'var(--map-note)', stroke: BEND, 'stroke-width': 1.6 }),
-    S('text', { x: x(m.stop.cents), y: Y + 17, 'font-size': 10, 'font-weight': 600, 'text-anchor': 'middle', fill: BEND }, m.stop.label));
+  // (the low stop of the 6 → ♭7 bend is the 7th harmonic, as every sentence around it calls it: "h7", not the ratio
+  // 7/4, RR2F14)
+  if (m.stop) {
+    const lab = m.stop.label === '7/4' ? 'h7' : m.stop.label, t = S('text', { x: x(m.stop.cents), y: Y + 17, 'font-size': 10, 'font-weight': 600, 'text-anchor': 'middle', fill: BEND }, lab);
+    if (lab === 'h7') t.append(S('title', {}, 'the chord’s 7th harmonic, 31¢ under the fret'));
+    s.append(S('circle', { cx: x(m.stop.cents), cy: Y, r: 4, fill: 'var(--map-note)', stroke: BEND, 'stroke-width': 1.6 }), t);
+  }
   // the start (blue: in the blues scale; hollow: outside it) and the target fret (green: fits the chord; orange: rubs)
   s.append(S('circle', { cx: x0, cy: Y, r: 4.5, fill: m.outside ? 'var(--map-note)' : PENT, stroke: PENT, 'stroke-width': 1.6 }),
     S('rect', { x: x1 - 4, y: Y - 4, width: 8, height: 8, transform: `rotate(45 ${x1} ${Y})`, fill: m.harmonic === null ? '#c2410c' : FIT }));
@@ -352,7 +357,9 @@ export function renderBluesNote(box: HTMLElement, root: string, note: string, al
         H('thead', {}, H('tr', {}, ...['Chord', `${N} is its`, 'Fit'].map(h => H('th', {}, h)))),
         H('tbody', {}, ...n.over.map(o => H('tr', {},
           H('td', {}, H('b', {}, o.chord.name), ' ', H('small', {}, o.chord.numeral)), H('td', {}, o.interval), H('td', {}, fit(o)))))),
-      H('p', { class: 'psub' }, `It fits in ${n.bars} of the 12 bars.`)));
+      // (the bars where it is a chord's blue note counted apart: the ♭3 fits in IV7's 3 bars and is I7's blue note in
+      // 7, not "a quarter of the form", RR2F10)
+      H('p', { class: 'psub' }, `It fits in ${n.bars ? `${n.bars} of the 12 bars` : 'none of the 12 bars'}${n.blueBars ? `, and is the blue note in ${n.blueBars}` : ''}.`)));
 }
 
 /** a triad other than the three: its numeral and job in the blues, and its notes against the two pentatonics;
@@ -361,7 +368,8 @@ export function renderBluesTriad(box: HTMLElement, root: string, name: string, q
   const c = chordInBlues(root, chordRoot, kind, notes);
   box.replaceChildren(head(name, quality, close));
   if (!c.role) {
-    box.append(H('p', { class: 'pkey' }, `${c.numeral} from ${root}: no standard job in the blues `, info('bluesChords')));
+    // (a plain name and no numeral for a chord with no standard job, as decision 23 has it: RR2F13)
+    box.append(H('p', { class: 'pkey' }, `${name}: no standard job in the blues `, info('bluesChords')));
     return;
   }
   const inMinor = c.tones.filter(x => x.minor), inMajor = c.tones.filter(x => x.major);

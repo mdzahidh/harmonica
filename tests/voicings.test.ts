@@ -144,7 +144,9 @@ const firstIn = (name: string, lo: number, hi: number) => {
 };
 describe('G8, G9, G10, G13: the grips and fingerings players use', () => {
   const GRIPS: [string, number, number, string][] = [
-    ['Cadd9', 0, 3, 'x32030'], ['Asus4', 0, 4, 'x02230'], ['Esus4', 0, 4, '022200'], ['C9', 0, 3, 'x3233x'], ['A13', 0, 4, 'x02022'],
+    // (C9: the full grip x32333, the ring finger across the top three strings, once it could be fingered (RR2F3, RR2F7);
+    // x3233x is the next shape in the box, below)
+    ['Cadd9', 0, 3, 'x32030'], ['Asus4', 0, 4, 'x02230'], ['Esus4', 0, 4, '022200'], ['C9', 0, 3, 'x32333'], ['A13', 0, 4, 'x02022'],
     ['B7', 0, 4, 'x21202'], ['E6', 0, 4, '022120'], ['A6', 0, 4, 'x02222'], ['Fmaj7', 0, 3, 'xx3210'],
     ['Bm7b5', 1, 4, 'x2323x'], ['Bm7b5', 2, 5, 'x2323x'], ['Cm7b5', 2, 6, 'x3434x'], ['Bm7b5', 6, 10, '7877xx'],
   ];
@@ -202,7 +204,8 @@ describe('RNA5, RNA6, RNA8: grips and fingerings, as methods teach them', () => 
   it('the whole G-form barre does not lead in C major’s box at frets 4–8 (C7 875556, C6 875555, Cadd9 87575x)', () => {
     expect(inG('C7')[0]).not.toBe('875556'); expect(inG('C6')[0]).not.toBe('875555'); expect(inG('Cadd9')[0]).not.toBe('87575x');
   });
-  const F: [string, string][] = [['3x333x', '2-333-'], ['x32333', '-21333'], ['8-10-8-9-8-9', '131214'], ['320202', '31-2-4'],
+  // (320202, Gmaj9: as the G family is held, middle, index, then ring and little on the treble side, RR2F8)
+  const F: [string, string][] = [['3x333x', '2-333-'], ['x32333', '-21333'], ['8-10-8-9-8-9', '131214'], ['320202', '21-3-4'],
     // RNA11: as the charts give them
     ['xxx557', '---113'], ['x-x-10-12-10-12', '--1314'], ['022200', '-234--'], ['xx0230', '---13-'], ['x32033', '-21-34']];
   for (const [fr, want] of F) it(`${fr} is fingered ${want}`, () => expect(fingers(fr)).toBe(want));
@@ -254,5 +257,162 @@ describe('the neck: triads, the box at the nut, grips (RR6.11)', () => {
   it('R7F2: a chord with no seven-note scale still holds its triads: C°7 holds four diminished triads', () => {
     const c = get('Cdim7');
     expect(triadsIn(c, cs11(c, { tonic: 'C', kind: '' })).map(t => t.name)).toEqual(['C°', 'E♭°', 'G♭°', 'B𝄫°']);
+  });
+});
+
+// RR6.20 (review RR7.1, second round, pass F): the neck, as a guitarist checks it
+const ROOT_NAMES = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+/** the diatonic triads and 7th chords of a key (and V, V7 in minor), by name */
+const diatonic = (k: number, minor: boolean) => {
+  const deg: [number, string][] = minor
+    ? [[0, 'm7'], [2, 'm7b5'], [3, 'maj7'], [5, 'm7'], [7, 'm7'], [8, 'maj7'], [10, '7'], [7, '7'], [0, 'm'], [3, ''], [5, 'm'], [7, ''], [8, ''], [10, '']]
+    : [[0, 'maj7'], [2, 'm7'], [4, 'm7'], [5, 'maj7'], [7, '7'], [9, 'm7'], [11, 'm7b5'], [0, ''], [2, 'm'], [4, 'm'], [5, ''], [7, ''], [9, 'm']];
+  return deg.map(([d, q]) => ROOT_NAMES[(k + d) % 12] + q);
+};
+/** the open E, A and D forms (major, minor, 7, m7, maj7, 6, m6, sus): a grip that is one of them moved up the neck,
+ *  whole or with strings muted (5x565x is E7 020100 at fret 5 without its 5th and 1st strings), is that form */
+const OPEN_FORMS: [string, string[]][] = [
+  ['E', ['022100', '022000', '020100', '020000', '021100', '022120', '022020', '022200', '020200']],
+  ['A', ['x02220', 'x02210', 'x02020', 'x02010', 'x02120', 'x02222', 'x02212', 'x02230', 'x02200']],
+  ['D', ['xx0232', 'xx0231', 'xx0212', 'xx0211', 'xx0222', 'xx0202', 'xx0201', 'xx0233', 'xx0230']],
+];
+const formOf = (fr: (number | null)[]) => {
+  for (const [form, ts] of OPEN_FORMS) for (const t of ts.map(chart)) {
+    const s0 = t.findIndex(f => f !== null), r = fr[s0];
+    if (r === null || r < 1 || fr.findIndex(f => f !== null) !== s0) continue;
+    if (fr.every((f, s) => f === null || (t[s] !== null && f === t[s]! + r))) return form;
+  }
+  return null;
+};
+import { shapeOf as shapeOfV } from '../src/view/voicings';
+import { pcOf } from '../src/view/theory';
+describe('RR2F1: a grip is named by its form, never by the box it sits in', () => {
+  const named = (name: string, k: number, minor: boolean) => {
+    const r = readChord(name); if (!r.ok) throw new Error(name);
+    const c = r.chord, p = partsOf(c), root = pcOf(c.root), mc = c.formula.includes('♭3') && !c.formula.includes('3');
+    return boxes(k, minor).flatMap(b => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true)
+      .map(v => [fs_(v), shapeOfV(v, root, mc, chordShapeIn(b, root, mc))!] as const));
+  };
+  it('the review’s cases: 242222 F♯m7 E, x24342 Bmaj7 A, 5x565x A7 E, 5x555x Am7 E, 7877xx Bm7♭5 E, x2323x A, xx2434 E7 D', () => {
+    const cases: [string, number, boolean, string, string][] = [
+      ['F♯m7', 9, false, '242222', 'E'], ['Bmaj7', 11, false, 'x24342', 'A'], ['A7', 2, true, '5x565x', 'E'], ['Am7', 0, false, '5x555x', 'E'],
+      ['Dm7', 0, false, '10-x-10-10-10-x', 'E'], ['Bm7b5', 0, false, 'x2323x', 'A'], ['Bm7b5', 0, false, '7877xx', 'E'], ['Bm7b5', 0, false, '7x776x', 'E'],
+      ['E7', 4, false, 'xx2434', 'D'], ['G9', 0, false, 'x-10-9-10-10-x', 'C'],
+    ];
+    for (const [name, k, m, grip, want] of cases) {
+      const got = named(name, k, m).filter(([g]) => g === grip);
+      expect(got.length, `${name} ${grip} offered`).toBeGreaterThan(0);
+      for (const [, n] of got) expect(n, `${name} ${grip}`).toBe(want);
+    }
+  });
+  it('in all 24 keys, every box: a diatonic chord’s grip has one name, and an E, A or D form moved up the neck is never called G or C', () => {
+    const names = new Map<string, Set<string>>(), wrong: string[] = [];
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const name of diatonic(k, m)) for (const [g, n] of named(name, k, m)) {
+      const id = `${name} ${g}`;
+      if (!names.has(id)) names.set(id, new Set());
+      names.get(id)!.add(n);
+      const f = formOf(chart(g));
+      if (f && f !== n) wrong.push(`${id}: ${n}, the ${f} form`);
+    }
+    expect(wrong).toEqual([]);
+    expect([...names].filter(([, s]) => s.size > 1).map(([id, s]) => `${id}: ${[...s].join('/')}`)).toEqual([]);
+  });
+});
+
+import { MOVABLE_GRIPS } from '../src/view/grips';
+import { oddSplit } from '../src/view/voicings';
+describe('RR2F2, RR2F3, RR2F5–RR2F8, RR2F15: the chart grips are offered, and fingered as charts finger them', () => {
+  /** the shapes offered for a chord in a key's box (by its shape name), from Intermediate (shells on) or at Beginner */
+  const inBox = (name: string, k: number, minor: boolean, box: string, shells = true) => {
+    const r = readChord(name); if (!r.ok) throw new Error(name);
+    const p = partsOf(r.chord), b = boxes(k, minor).find(x => x.shape === box)!;
+    return boxShapes(p.pcs, p.bass, p.optional, b, p.voice, shells).map(fs_);
+  };
+  it('RR2F2: the open Csus4 x33011 leads in C major’s C box, the open Gsus4 330013 in G major’s G box', () => {
+    expect(inBox('Csus4', 0, false, 'C')[0]).toBe('x33011');
+    expect(inBox('Gsus4', 7, false, 'G')[0]).toBe('330013');
+    expect(isStandard(chart('3x0013'))).toBe(true);
+    expect(fingers('x33011')).toBe('-34-11');
+    expect(fingers('330013')).toBe('23--14');
+  });
+  it('RR2F2: a suspended 4th or 2nd is no added note: on 12 roots, sus4, sus2, 7sus4 and 9sus4 keep it off the list a voicing must keep off the bass', () => {
+    for (const root of ROOT_NAMES) for (const [t, k] of [['sus4', 5], ['sus2', 2], ['7sus4', 5], ['9sus4', 5]] as [string, number][]) {
+      const r = readChord(root + t); if (!r.ok) throw new Error(root + t);
+      const p = partsOf(r.chord), sus = (pcOf(r.chord.root) + k) % 12;
+      expect(p.voice.upper, root + t).not.toContain(sus);
+      expect(p.voice.tension, root + t).not.toContain(sus);
+    }
+  });
+  it('RR2F3: every movable grip on the list can be held at some fret (none is listed and never drawn)', () => {
+    const never = MOVABLE_GRIPS.filter(t => ![...Array(12).keys()].some(i => {
+      const fr = t.map(o => (o === null ? null : i + 1 + o));
+      return fr.every(f => f === null || f >= 1) && fingersFor(fr) !== null;
+    }));
+    expect(never.map(t => chart(t.map(o => (o === null ? 'x' : String(o))).join('-')).join(','))).toEqual([]);
+  });
+  it('RR2F3: C6 in C major’s A box is x35555, the ring finger across the top four strings (1 3 3 3 3), not x32253', () => {
+    expect(inBox('C6', 0, false, 'A')[0]).toBe('x35555');
+    expect(fingers('x35555')).toBe('-13333');
+    expect(inBox('C6', 0, false, 'A')).not.toContain('x32253');
+  });
+  it('RR2F5 (decision 24): the 11th and the 9sus4 take the bar grip x3333x (B♭/C) on every root, first in a box that holds it', () => {
+    for (let k = 0; k < 12; k++) for (const t of ['11', '9sus4']) {
+      const name = ROOT_NAMES[k] + t, f = (k - 9 + 12) % 12 || 12;      // the root's fret on the 5th string
+      const grip = f > 9 ? `x-${f}-${f}-${f}-${f}-x` : `x${f}${f}${f}${f}x`;
+      const wins = [...new Map([false, true].flatMap(m => [...Array(12).keys()].flatMap(key => boxes(key, m))).map(b => [`${b.lo}-${b.hi}`, b])).values()]
+        .filter(b => b.lo >= 1 && b.lo <= f && b.hi >= f);
+      expect(wins.length, name).toBeGreaterThan(0);
+      const r = readChord(name); if (!r.ok) throw new Error(name);
+      const p = partsOf(r.chord);
+      for (const b of wins) expect(fs_(boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true)[0]), `${name} in frets ${b.lo}–${b.hi}`).toBe(grip);
+    }
+    expect(inBox('C11', 0, false, 'C')[0]).toBe('x3333x');
+  });
+  it('RR2F6: an add11 keeps its 3rd, as an add4 does: on 12 roots the same shapes; Cadd11 x32011, Gadd11 320013 at the nut', () => {
+    for (const root of ROOT_NAMES) {
+      const a = readChord(root + 'add11'), b = readChord(root + 'add4'); if (!a.ok || !b.ok) throw new Error(root);
+      expect(partsOf(a.chord).pcs, root).toContain((pcOf(a.chord.root) + 4) % 12);
+      for (const bx of boxes(0, false)) {
+        const pa = partsOf(a.chord), pb = partsOf(b.chord);
+        expect(boxShapes(pa.pcs, pa.bass, pa.optional, bx, pa.voice, true).map(fs_), root).toEqual(boxShapes(pb.pcs, pb.bass, pb.optional, bx, pb.voice, true).map(fs_));
+      }
+    }
+    expect(inBox('Cadd11', 0, false, 'C')[0]).toBe('x32011');
+    expect(inBox('Gadd11', 7, false, 'G')[0]).toBe('320013');
+    const c11 = readChord('C11'); if (!c11.ok) throw new Error('C11');
+    expect(partsOf(c11.chord).pcs).not.toContain(4);                 // the dominant 11th still leaves out its 3rd
+  });
+  it('RR2F7: the 13th with the 5th string muted (G13 3x345x, C13 8x8-9-10-x, B♭13 6x678x) leads its box from Intermediate', () => {
+    expect(inBox('G13', 0, false, 'A')[0]).toBe('3x345x');
+    expect(inBox('C13', 5, false, 'A')[0]).toBe('8-x-8-9-10-x');
+    expect(inBox('B♭13', 5, false, 'C')[0]).toBe('6x678x');
+    expect(inBox('G13', 0, false, 'A', false)).not.toContain('3x345x');
+  });
+  it('RR2F7: a taught grip that lost its bass string to another shape is offered after it: Cadd9 x32033, G 320033, C9 x3233x', () => {
+    expect(inBox('Cadd9', 0, false, 'C')).toEqual(expect.arrayContaining(['x32030', 'x32033']));
+    expect(inBox('G', 7, false, 'G')).toEqual(['320003', '320033']);
+    expect(inBox('C9', 0, false, 'C')).toEqual(expect.arrayContaining(['x32333', 'x3233x']));
+  });
+  it('RR2F8: the G-family open chords and E7♭9 are fingered as taught', () => {
+    for (const [g, want] of [['320002', '21---3'], ['320203', '21-3-4'], ['320202', '21-3-4'], ['320200', '21-3--'], ['020101', '-2-1-3']])
+      expect(fingers(g), g).toBe(want);
+  });
+  it('RR2F15: a shape that splits the hand round open strings comes after one that keeps it together: F6/9 xx3233 before 100011', () => {
+    expect(inBox('F6/9', 0, false, 'C')[0]).toBe('xx3233');
+    expect(fingersFor(chart('100011'))).not.toBeNull();              // (still offered, after it)
+    const wins = new Map<string, ReturnType<typeof boxes>[0]>();
+    for (let k = 0; k < 12; k++) for (const m of [false, true]) for (const b of boxes(k, m)) wins.set(`${b.lo}-${b.hi}`, b);
+    const bad: string[] = [];
+    for (const b of wins.values()) for (const root of ROOT_NAMES) for (const t of CHORD_TYPES) {
+      const r = readChord(root + t.sym); if (!r.ok) continue;
+      const p = partsOf(r.chord), vs = boxShapes(p.pcs, p.bass, p.optional, b, p.voice, true);
+      if (vs.length && oddSplit(vs[0]) && vs.some(v => !oddSplit(v) && !mis_(v, p.voice))) bad.push(`${root}${t.sym} ${fs_(vs[0])} in ${b.lo}–${b.hi}`);
+    }
+    expect(bad).toEqual([]);
+  });
+  it('RR2F15: the diminished 7th with its root on the 6th string, the 5th string muted (G°7 3x232x), from Intermediate', () => {
+    expect(inBox('G°7', 0, false, 'C')).toContain('3x232x');
+    expect(inBox('G°7', 0, false, 'C', false)).not.toContain('3x232x');
+    expect(isStandard(chart('3x232x'))).toBe(true);
   });
 });

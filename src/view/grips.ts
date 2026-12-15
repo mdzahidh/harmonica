@@ -10,14 +10,23 @@ const x = null;
 const OPEN: [string, string?][] = [
   ['x32010'], ['x02220'], ['320003'], ['320033'], ['022100'], ['xx0232'], ['x02210'], ['022000'], ['xx0231'],
   ['x32310'], ['320001'], ['x21202'], ['020100'], ['xx0212'], ['x02020'],
-  ['x32000'], ['xx3210'], ['320002'], ['x02120'], ['xx0222'], ['021100'],
+  ['x32000'], ['xx3210'], ['320002', '21---3'], ['x02120'], ['xx0222'], ['021100'],
   ['x02010'], ['020000'], ['022030'], ['xx0211'], ['x20202'],
   ['x02222'], ['022120'], ['xx0202'], ['320000'], ['x02212'], ['022020'],
   ['xx0233', '---134'], ['xx0230', '---13-'], ['x02230'], ['x02200'], ['022200', '-234--'], ['020200'], ['xx0213'],
-  ['x32030'], ['x30033'], ['xx0101'], ['320202', '31-2-4'], ['032010'], ['332010'], ['x20003'], ['200232'],
+  ['x32030'], ['x30033'], ['xx0101'], ['320202', '21-3-4'], ['032010'], ['332010'], ['x20003'], ['200232'],
   // the Cadd9 and C6 every chart has (RNA10)
   ['x32033', '-21-34'], ['x32210'],
+  // the open Csus4 and Gsus4 of every chart, the 4th right above the bass (RR2F2)
+  ['x33011', '-34-11'], ['330013', '23--14'], ['3x0013', '2---14'],
 ];
+/** the fingers taught for open shapes that are not on the list of grips (so not called standard), where the rules
+ *  below would give another: the G family as G 2 1 – – – 3 is held, the middle on the 6th string, the index on the
+ *  5th, the treble side after them (Gmaj7 320002, Gadd9 320203, G6/9 320200; RR2F8), and E7♭9 as E7 – 2 – 1 – – with
+ *  the ring on top */
+const OPEN_FINGERS = new Map<string, string>([
+  ['320002', '21---3'], ['320203', '21-3-4'], ['320200', '21-3--'], ['020101', '-2-1-3'],
+]);
 /** the movable shapes, frets from the first string played (its root): E-form on the 6th string, A-form on the 5th,
  *  D-form on the 4th, and the top-string forms of the E shape */
 const MOVABLE: Frets[] = [
@@ -41,7 +50,12 @@ const MOVABLE: Frets[] = [
   // and the standard grips the list missed (RNA10): the add9 root on the 4th (xx3213 for Fadd9), the maj9 (x3243x for
   // Cmaj9), the 13 with the 5th string muted (8x8-9-10-x for C13)
   [x, x, 0, -1, -2, 0], [x, 0, -1, 1, 0, x], [0, x, 0, 1, 2, x],
+  // the 11th and 9sus4 as players hold them, a bar on the 5th string's root (C11 x3333x: B♭/C; RR2F5); the
+  // diminished 7th, root on the 6th string, the 5th string muted (G°7 3x232x; RR2F15)
+  [x, 0, 0, 0, 0, x], [0, x, -1, 0, -1, x],
 ];
+/** the movable grips, as templates (frets from the first string played), for the tests */
+export const MOVABLE_GRIPS: readonly Frets[] = MOVABLE;
 const chartOf = (fr: Frets) => {
   const xs = fr.map(f => (f === null ? 'x' : String(f)));
   return xs.some(c => c.length > 1) ? xs.join('-') : xs.join('');
@@ -66,11 +80,15 @@ const MOVABLE_FINGERS: [Frets, string][] = [
   // the index across two strings where charts lay it (RNA11): the maj7 on the top strings (xxx557: 1 1 3), the D-form 6
   // (x-x-10-12-10-12: 1 3 1 4, as its m6 is 1 3 1 2)
   [[x, x, x, 0, 0, 2], '---113'], [[x, x, 0, 2, 0, 2], '--1314'],
+  // the A-form 6th, the ring (or little) finger across the top four strings: C6 x35555, 1 3 3 3 3 (RR2F3); and the
+  // two forms that lay the ring across two strings, the E-form 6th (A6 577675: 1 3 3 2 4 1) and the A-form m6 (Cm6
+  // x35545: 1 3 3 2 4), so that every grip on the list can be held
+  [[x, 0, 2, 2, 2, 2], '-13333'], [[0, 2, 2, 1, 2, 0], '133241'], [[x, 0, 2, 2, 1, 2], '-13324'],
 ];
 /** the fingers taught for a grip, where the list gives them ('---134'), else null */
 export function taught(fr: Frets): (number | null)[] | null {
   const parse = (g: string) => [...g].map(c => (c === '-' ? null : Number(c)));
-  const g = OPEN_SET.get(chartOf(fr));
+  const g = OPEN_SET.get(chartOf(fr)) ?? OPEN_FINGERS.get(chartOf(fr));
   if (g) return parse(g);
   const first = fr.findIndex(f => f !== null);
   if (first < 0) return null;
