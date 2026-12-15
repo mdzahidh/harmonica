@@ -25,8 +25,6 @@ caught it.
 | U1 | High | The map opens too small to read: chord names about 7px high and note names 4px at 1440×900 | LAYOUT-1 | b §12 | open |
 | U2 | High | A first-time user gets no first step: the details panel is folded and the hint covers the toolbar | DO-4 | b §12 | open |
 | U3 | High | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide) | LAYOUT-2 | b §12 | open |
-| H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | open |
-| H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | open |
 | U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
 | U6 | Medium | Small marks, against the rule for small controls | FAM-1 | b §12 | open |
@@ -59,6 +57,8 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| H4 | Medium | The ⓘ popups are the same at every level | LVL-3 | b §10 | fixed 2026-12-14 RR5.4 |
+| H5 | Medium | Beginner tips point at controls that Beginner hides | INFO-4 | b §10 | fixed 2026-12-14 RR5.4 |
 | M3 | Medium | The Beginner map is not Beginner yet | LVL-3 | b §5 | fixed 2026-12-14 RR5.3 |
 | M6 | Medium | With Scale boundary on, Beginner sees a red band, "B° (vii°)" and "tritone B–F" with no legend line; B° cannot be clicked on the map | LVL-3, MAP-2 | b §5 | fixed 2026-12-14 RR5.3 |
 | B8 | Medium | Beginner move rows in the Blues view keep the Intermediate wording | LVL-3 | b §8 | fixed 2026-12-14 RR5.2 |

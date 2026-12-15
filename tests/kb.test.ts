@@ -19,14 +19,14 @@ describe('the knowledge base', () => {
     }
   });
   it('every help card link and tip names an article, and no tip is said twice', () => {
-    const g = readFileSync('src/view/guide.ts', 'utf8');
+    const g = readFileSync('src/view/guide.ts', 'utf8') + readFileSync('src/view/tips.ts', 'utf8');
     for (const m of g.matchAll(/\[\s*'(\w+)',\s*'[^']*',\s*'(?:key|blues)'\]|kb: '(\w+)'/g)) expect(ids, m[1] ?? m[2]).toContain(m[1] ?? m[2]);
     const texts = [...g.matchAll(/text: '([^']*)'/g)].map(m => m[1]);
     expect(texts.length).toBeGreaterThan(30);
     expect(new Set(texts).size).toBe(texts.length);
   });
   it('every ⓘ and linked term in the app has its article', () => {
-    const src = ['info', 'infoFacts', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main', 'guide'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const src = ['info', 'infoFacts', 'panel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main', 'guide', 'tips'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     const keys = new Set([...src.matchAll(/(?:info|term)\('(\w+)'/g), ...src.matchAll(/sec\(\s*(?:'[^']*'|`[^`]*`)\s*,\s*'(\w+)'/g)].map(m => m[1]));
     const entries = [...readFileSync('src/view/infoFacts.ts', 'utf8').matchAll(/^ {2}(\w+): [{n]/gm)].map(m => m[1]);
     expect(entries.length).toBeGreaterThan(30);           // the facts are read (they moved out of info.ts once)
@@ -279,7 +279,7 @@ describe('draft articles are hidden', () => {
     expect([...ARTICLES.values()].some(a => a.draft)).toBe(false);
   });
   it('no help card, tip, ⓘ, see-also or [[link]] names a draft', () => {
-    const src = ['guide', 'info', 'infoFacts', 'panel', 'chordPanel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main']
+    const src = ['guide', 'tips', 'info', 'infoFacts', 'panel', 'chordPanel', 'notePanel', 'keyBasics', 'bluesPanel', 'chordShapes', 'neckDock', 'main']
       .map(f => readFileSync(`src/view/${f}.ts`, 'utf8').replace(/\/\/.*$/gm, '')).join('\n');
     for (const d of DRAFTS) expect(src, d).not.toMatch(new RegExp(`'${d}'`));
     for (const a of ARTICLES.values()) for (const d of DRAFTS) {

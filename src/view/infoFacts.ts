@@ -12,10 +12,14 @@ export interface InfoContext {
   rows: Row[];               // the home's whole neighborhood (all 24 triads and the key's diminished chord)
   sel: Triad | null;         // the chord selected on the map
   selRow: Row | null;
+  level?: 'beginner' | 'intermediate' | 'advanced';
 }
 /** each term's article is in the knowledge base (src/kb/<key>.md); here only its fact: a sentence about what is on
  *  screen, the home key or the chord selected */
-interface Entry { fact(c: InfoContext): string }
+interface Entry { fact(c: InfoContext): string;
+  /** what a Beginner's popup says where the standard answer uses a term or a measure the level has not got
+   *  (finding H4): another one-line answer, another fact, or none ('' says less) */
+  plain?: { lead?: string; fact?(c: InfoContext): string } }
 
 const triads = (c: InfoContext) => c.rows.filter(r => r.kind !== '°' && !r.home);
 const list = (xs: string[]) => xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
@@ -31,6 +35,11 @@ export function neighborKeys(t: Triad): [string, string] {
   return t.kind ? [at('vi'), at('ii')] : [at('I'), at('IV')];
 }
 
+/** one step along the row of fifths: the next key, and the one note that changes */
+const slideLine = (c: InfoContext) => {
+  const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
+  return `Slide the outline one step right and you are in ${spellUp(tonic, 4, 7)} major${k ? ` (relative of ${tonicName(r + 7, 'm')} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${spellUp(tonic, 3, 6)}. Neighboring keys on the circle of fifths are neighbors on the map.`;
+};
 const none = { fact: () => '' };
 export const INFO: Record<string, Entry> = {
   intervals: none, modes: none, boxes: none, voicings: none, closeTriads: none, upperTriads: none,
@@ -53,12 +62,12 @@ export const INFO: Record<string, Entry> = {
   scale: {
     fact: c => {
       const [r, k] = c.home, tonic = tonicName(mapRoot(r, k), '');
-      const up = spellUp(tonic, 4, 7), sharp = spellUp(tonic, 3, 6);
       const lt = spellUp(tonic, 6, 11), four = spellUp(tonic, 3, 5), v = spellUp(tonic, 4, 7), h = tonicName(r, k);
       const tt = !k ? `The tritone here is ${lt}–${four}; put ${v} under it and you get ${v}7, the dominant 7th that resolves to ${tonic}. `
         : `${c.keyName} (natural minor) has its relative major’s tritone, ${lt}–${four}, in ii°; for a real pull home, minor keys raise the 7th: ${spellUp(h, 4, 7)}7 → ${c.homeName}. `;
-      return tt + `Slide the outline one step right and you are in ${up} major${k ? ` (relative of ${tonicName(r + 7, 'm')} minor)` : ''}: only one note changes, ${spellUp(tonic, 3, 5)} becomes ${sharp}. Neighboring keys on the circle of fifths are neighbors on the map.`;
+      return tt + slideLine(c);
     },
+    plain: { lead: 'The scale boundary outlines the key’s chords on the map, all in one place; the red band marks its one diminished chord.', fact: c => slideLine(c) },
   },
   circle: {
     fact: c => {
@@ -73,8 +82,9 @@ export const INFO: Record<string, Entry> = {
   color: {
     fact: c => {
       const ts = triads(c), near = ts.filter(r => r.td12 < 5.5), out = near.filter(r => r.order > 0);
-      return `${near.length} of the 23 other triads are near ${c.homeName} (TD < 5.5)${out.length ? `, and ${out.length} of those are outside the key: ${list(out.map(r => r.chord))}. These are the easiest outside chords to borrow.` : '.'}`;
+      return `${near.length} of the 23 other triads are near ${c.homeName} (TD₁₂ < 5.5)${out.length ? `, and ${out.length} of those are outside the key: ${list(out.map(r => r.chord))}. These are the easiest outside chords to borrow.` : '.'}`;
     },
+    plain: { lead: 'The color code paints each chord by its job in the key (home, away from home, tension) or by whether it is major or minor.', fact: () => '' },
   },
   moves: {
     fact: c => {
@@ -83,6 +93,10 @@ export const INFO: Record<string, Entry> = {
       const hex = cycle(pcOf(t.names[0]), t.kind, ['P', 'L']);
       return `Alternate P and L from ${triadName(t)} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. This hexatonic cycle is a favorite of film composers.`;
     },
+    plain: { fact: c => {
+      const t = c.sel, hex = cycle(t ? pcOf(t.names[0]) : 0, t ? t.kind : '', ['P', 'L']);
+      return `Alternate P and L from ${hex[0]} and after six chords you are back where you started: ${hex.join(' → ')} → ${hex[0]}. Film composers love this loop of six chords.`;
+    } },
   },
   v7: {
     fact: c => {
@@ -222,5 +236,9 @@ export const INFO: Record<string, Entry> = {
       const r = c.homeName.replace('m', '');
       return `Drop the ${r} minor key’s tritone and the pentatonic is what is left: five notes with no half step and no tritone between any two of them.`;
     },
+    plain: { fact: c => {
+      const r = c.homeName.replace('m', '');
+      return `Leave out two notes of the ${r} minor scale, ${spellUp(r, 1, 2)} and ${spellUp(r, 5, 8)}, and the pentatonic is what is left: five notes with no half step between any two of them.`;
+    } },
   },
 };

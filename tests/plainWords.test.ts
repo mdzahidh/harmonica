@@ -10,6 +10,10 @@ import { PLAIN_FN, PLAIN_NAME, PLAIN_TERM, PLAIN_USE, plainHead, plainTerm } fro
 import { halfSteps } from '../src/view/halfSteps';
 import { pcOf, spellUp } from '../src/view/theory';
 import { borrowsLine } from '../src/view/transitions';
+import { MAP_TIPS, NECK_TIPS, tipFits, tipText } from '../src/view/tips';
+import { INFO, type InfoContext } from '../src/view/infoFacts';
+import { tonicName } from '../src/view/homeMap';
+import { triadAt } from '../src/view/theory';
 
 const JARGON: string[] = JSON.parse(readFileSync('audit.json', 'utf8')).beginner_jargon.words;
 const jargon = (s: string) => JARGON.filter(w => new RegExp(`\\b${w}`, 'i').test(s));
@@ -78,5 +82,62 @@ describe('Beginner’s chord panel in plain, true words (RR5.1, K35)', () => {
       if (p === 'Home, turned minor' || p === 'Home, turned major') expect(pcOf(c.root)).toBe(pcOf(k.key.tonic));
       if (p === 'A half step above home') expect((pcOf(c.root) - pcOf(k.key.tonic) + 12) % 12).toBe(1);
     }
+  });
+});
+
+// RR5.4 (H5): a tip is shown only at a level that has the control it points at
+describe('Beginner’s tips (RR5.4, H5)', () => {
+  // what Beginner's screen does not offer (the ui-check scenario `beginner-tips` holds that these are really absent)
+  const MISSING = /\bVL\b|\bTD\b|TD₁₂|Triads 6–4|\bmodes?\b|Lead over the chord|both pentatonics|Pick a scale|blues scale or major pentatonic|Every number on the neck/;
+  const ALL = [...MAP_TIPS, ...NECK_TIPS];
+  it('no tip Beginner is offered points at a control Beginner lacks, or uses a listed term', () => {
+    const offered = ALL.filter(t => tipFits(t, 'beginner'));
+    expect(offered.length).toBeGreaterThan(8);
+    for (const t of offered) { const x = tipText(t, 'beginner'); expect(x, x).not.toMatch(MISSING); expect(jargon(x), x).toEqual([]); }
+  });
+  it('each help card still has a tip at Beginner in each view, and the higher levels lose none', () => {
+    for (const tips of [MAP_TIPS, NECK_TIPS]) for (const view of ['key', 'blues'] as const)
+      expect(tips.filter(t => t.view === view && tipFits(t, 'beginner')).length, view).toBeGreaterThanOrEqual(1);
+    for (const t of ALL) { expect(tipFits(t, 'intermediate')).toBe(true); expect(tipFits(t, 'advanced')).toBe(true); expect(tipText(t, 'advanced')).toBe(t.text); }
+  });
+  it('the tips held back are the ones whose control Beginner lacks: the lead marks, both pentatonics, the triads, the modes, the scale choice', () => {
+    expect(ALL.filter(t => t.min === 'intermediate').map(t => t.text.slice(0, 22))).toEqual([
+      'Lead over the chord ma', 'Turn on both pentatoni', 'Triads 6–4 puts the ch', 'The chord’s scale, nam', 'Pick another mode besi', 'Pick a scale beside th']);
+  });
+});
+
+// RR5.4 (H4): a Beginner's ⓘ popup
+describe('Beginner’s ⓘ popups (RR5.4, H4)', () => {
+  const ctx = (home: [number, '' | 'm'], sel: InfoContext['sel'] = null): InfoContext => ({
+    home, homeName: tonicName(...home) + home[1], keyName: `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`, rows: [], sel, selRow: null, level: 'beginner' });
+  const hard = (x: string) => [...jargon(x), ...(/\bTD\b|TD₁₂|\bVL\b/.test(x) ? ['TD or VL'] : [])];
+  it('in all 24 keys the plain answers for the scale boundary, the color code, the moves and the pentatonic use no listed term and no TD or VL', () => {
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) for (const key of ['scale', 'color', 'moves', 'pentatonic']) {
+      const p = INFO[key].plain!;
+      for (const sel of [null, triadAt('up', 1, 0), triadAt('dn', -1, 0)]) {
+        const txt = `${p.lead ?? ''} ${p.fact ? p.fact(ctx([r, k], sel)) : ''}`;
+        expect(hard(txt), `${key} in ${tonicName(r, k)}${k}: ${txt}`).toEqual([]);
+      }
+    }
+  });
+  it('the pentatonic’s plain fact names the two notes the minor scale loses, and what is left has no half step', () => {
+    for (let r = 0; r < 12; r++) {
+      const c = ctx([r, 'm']), f = INFO.pentatonic.plain!.fact!(c), m = f.match(/scale, (\S+) and (\S+), and the pentatonic/)!;
+      const rel = [m[1], m[2]].map(n => (pcOf(n) - r + 12) % 12);
+      expect(rel).toEqual([2, 8]);                                               // the 2 and the ♭6
+      const left = [0, 2, 3, 5, 7, 8, 10].filter(x => !rel.includes(x));
+      expect(left).toEqual([0, 3, 5, 7, 10]);                                    // 1 ♭3 4 5 ♭7
+      for (let i = 0; i < 5; i++) expect((left[(i + 1) % 5] - left[i] + 12) % 12).toBeGreaterThan(1);
+    }
+  });
+  it('the moves’ plain fact is a true loop: six chords, P and L in turn, back to the start', () => {
+    const f = INFO.moves.plain!.fact!(ctx([0, ''], triadAt('up', 1, 0)));
+    expect(f).toMatch(/^Alternate P and L from G and after six chords you are back where you started: G → Gm → E♭ → E♭m → B → Bm → G\./);
+    expect(f).not.toMatch(/hexatonic/);
+  });
+  it('the standard answers keep their terms at the higher levels (the scale’s tritone, the hexatonic cycle), and the color fact names TD₁₂', () => {
+    expect(INFO.scale.fact({ ...ctx([0, '']), level: 'intermediate' })).toMatch(/The tritone here is B–F/);
+    expect(INFO.moves.fact({ ...ctx([0, '']), level: 'advanced' })).toMatch(/hexatonic cycle/);
+    expect(readFileSync('src/view/infoFacts.ts', 'utf8')).toMatch(/\(TD₁₂ < 5\.5\)/);
   });
 });

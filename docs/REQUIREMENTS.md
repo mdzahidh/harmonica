@@ -94,7 +94,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | LVL-1 | One switch sets the level everywhere (Beginner, Intermediate, Advanced), and the app starts at Intermediate. | G2, G9 | M | ✅ | `ui-check: first-load`, `ui-check: levels` |
 | LVL-2 | A higher level only adds: every move listed at one level is listed at the next. | G2 | M | ✅ | `ui-check: sweep-superset`, `panel: ofNumeral: applied numerals by level` |
-| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words`, `plain: Beginner’s chord panel in plain, true words (RR5.1, K35)`, `blues-moves: the blues moves in a beginner’s words (B8)`, `ui-check: beginner-map`, `home: LVL-3: one name per chord on Beginner’s map (M3)` |
+| LVL-3 | Beginner reads in plain words: none of the listed theory terms (`audit.json`) appears in the panel, on the map, in the Blues rows, in an ⓘ popup or in a tip. | G2 | M | 🟡 | `ui-check: sweep-beginner-words`, `ui-check: blues-words`, `plain: Beginner’s chord panel in plain, true words (RR5.1, K35)`, `blues-moves: the blues moves in a beginner’s words (B8)`, `ui-check: beginner-map`, `home: LVL-3: one name per chord on Beginner’s map (M3)`, `ui-check: beginner-popups`, `plain: Beginner’s ⓘ popups (RR5.4, H4)` |
 | LVL-4 | Advanced serves the player who knows the terms: the standard terms and numbers, without the explanations written for a learner. | G2, G5 | S | ⬜ | |
 | LVL-5 | Every key works at every level: each of its chords is read, and its tonic is called home. | G2 | M | ✅ | `ui-check: sweep-no-errors`, `ui-check: sweep-home`, `ui-check: pick-key` |
 
@@ -148,7 +148,7 @@ Aliases (files in `tests/`):
 | INFO-1 | Every term on screen has an ⓘ: a one-line answer, a fact drawn from what is on screen, and a way into its article. Esc closes it. | G4, G9 | M | ✅ | `ui-check: info-popups`, `kb: every ⓘ and linked term in the app has its article` |
 | INFO-2 | Every fact an ⓘ computes is true of the key and the chord on screen, in every key. | G1, G4 | M | ✅ | `facts: ⓘ facts: the keys a chord links`, `facts: ⓘ facts: open bass strings in the blues`, `facts: ⓘ facts: the circle of fifths in a minor key`, `facts: ⓘ facts and tips: the small errors are gone`, manual: review audit |
 | INFO-3 | Each ⓘ opens the article about its own term. | G4 | M | ✅ | `kb: every ⓘ and linked term in the app has its article`, `kb: summaries name their subject, and each ⓘ opens its own article` |
-| INFO-4 | Every tip is true, and points only at what the current level shows. | G4, G2 | S | 🟡 | `kb: every help card link and tip names an article, and no tip is said twice`, `facts: ⓘ facts and tips: the small errors are gone` |
+| INFO-4 | Every tip is true, and points only at what the current level shows. | G4, G2 | S | ✅ | `kb: every help card link and tip names an article, and no tip is said twice`, `facts: ⓘ facts and tips: the small errors are gone`, `ui-check: beginner-tips`, `plain: Beginner’s tips (RR5.4, H5)` |
 | INFO-5 | A tooltip says what the click will do, or what the mark means. | G4, G9 | S | 🟡 | `facts: the P, R and L badges say what each move is, from the move itself`, manual: review audit |
 
 ### KB — The knowledge base

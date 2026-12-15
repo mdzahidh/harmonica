@@ -664,7 +664,7 @@ The app's own model called its own, one explanation called one explanation, stan
 - **Evidence:** b §5.
 
 ### RR5.4 · H4, H5 · ⓘ popups and tips by level
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-14 RR5.4
 - **Outcome:** a Beginner popup uses none of the listed terms; a tip is shown only at a level that has the
   control it points at.
 - **Test:** the Beginner-words sweep extended to every popup and tip; each tip's control exists at its level.

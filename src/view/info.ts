@@ -42,6 +42,8 @@ export function info(key: keyof typeof INFO | InlineInfo) {
   const b = H('button', { type: 'button', class: 'info', 'aria-label': `About: ${a.title}`, 'aria-expanded': 'false', title: a.summary,
     ...(typeof key === 'string' ? { 'data-kb': key } : {}) });
   b.append(icon());
+  // (the hover says what the popup's first line will: read when the pointer arrives, since the level can change)
+  if (typeof key === 'string') b.addEventListener('pointerenter', () => { b.title = leadOf(key, a.summary); });
   b.addEventListener('click', ev => {
     ev.stopPropagation(); ev.preventDefault();
     if (anchor === b) { close(); return; }
@@ -50,8 +52,12 @@ export function info(key: keyof typeof INFO | InlineInfo) {
   return b;
 }
 
+/** the level's own wording for a term, where it has one (Beginner: infoFacts' `plain`) */
+const plainOf = (key: string) => { try { return (ctx as unknown) && ctx().level === 'beginner' ? INFO[key]?.plain : undefined; } catch { return undefined; } };
+/** a term's one-line answer at the present level */
+const leadOf = (key: string, summary: string) => plainOf(key)?.lead ?? summary;
 /** a term's fact about what is on screen now ('' when it has none, or no context yet) */
-const factOf = (key: string) => { try { return (ctx as unknown) && INFO[key] ? INFO[key].fact(ctx()) : ''; } catch { return ''; } };
+const factOf = (key: string) => { try { const p = plainOf(key); return p?.fact ? p.fact(ctx()) : (ctx as unknown) && INFO[key] ? INFO[key].fact(ctx()) : ''; } catch { return ''; } };
 setFacts(factOf);
 
 function show(key: string | InlineInfo, b: HTMLElement) {
@@ -63,7 +69,7 @@ function show(key: string | InlineInfo, b: HTMLElement) {
   more.addEventListener('click', () => { close(); if (kb) openKB(kb); });
   pop.replaceChildren(
     H('div', { class: 'info-head' }, H('h3', {}, a.title), x),
-    H('p', { class: 'info-lead' }, a.summary),
+    H('p', { class: 'info-lead' }, kb ? leadOf(kb, a.summary) : a.summary),
     ...(fact ? [H('div', { class: 'info-fact' }, H('b', {}, 'Here: '), fact)] : []),
     ...(kb ? [more] : []));
   pop.hidden = false;

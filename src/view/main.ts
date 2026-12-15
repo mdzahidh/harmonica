@@ -875,7 +875,7 @@ svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1]).neighbourhood;
-  return { home, homeName: homeName(), keyName: keyName(), rows, sel: selected ? triadOf(selected) : null, selRow: selected?.row ?? null };
+  return { home, homeName: homeName(), keyName: keyName(), rows, sel: selected ? triadOf(selected) : null, selRow: selected?.row ?? null, level: settings.level };
 });
 
 // ---------------------------------------------------------------- the view switch

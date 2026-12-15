@@ -123,7 +123,7 @@ describe('ⓘ facts and tips: the small errors are gone', () => {
     expect(INFO.into.fact(ctx([0, '']))).toBe('');
   });
   it('the comma is 21.5¢ in every fact and tip; the doubtful tips are fixed; VL is half steps, not fingers', () => {
-    const src = ['infoFacts', 'guide', 'main'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const src = ['infoFacts', 'guide', 'tips', 'main'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     expect(src).not.toMatch(/\b22¢/);
     expect(src).not.toMatch(/Simpsons|Every movable chord shape|green fits the chord|where players look first|how far the fingers move/);
     expect(src).toContain('Every movable major chord shape');

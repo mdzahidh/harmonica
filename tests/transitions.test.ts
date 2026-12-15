@@ -217,7 +217,7 @@ describe('the move tables say what the chords do', () => {
     expect(outsideNotes({ tonic: 'A', kind: 'm' }, ['E', 'G♯', 'B'])).toEqual([]);     // the raised 7th is minor's own
   });
   it('the wrong phrases are gone', () => {
-    const src = ['transitions', 'resolutions', 'chordPanel', 'guide', 'mapView'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
+    const src = ['transitions', 'resolutions', 'chordPanel', 'guide', 'tips', 'mapView'].map(f => readFileSync(`src/view/${f}.ts`, 'utf8')).join('\n');
     expect(src).not.toMatch(/onto VI instead of i|its borrowed dominant|The rock way back home|as its own home|\bround the circle|wraps round|written from \$\{sub\}/);
     expect(src).toMatch(/The leading tone rises to the tonic note as before, but the bass steps up a half step to ♭6/);
     expect(readFileSync('src/view/resolutions.ts', 'utf8')).not.toMatch(/that leaves the key behind/);
