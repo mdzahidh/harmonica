@@ -56,6 +56,7 @@ machine. You own the code and its tests.
 | 5 | The finding your task names, in [audits/AUDIT-2026-12-13b.md](audits/AUDIT-2026-12-13b.md) | What was seen, the derivation, the proposed fix, the place in the code. |
 | 6 | [docs/ARCH.md](docs/ARCH.md) | Where things live. |
 | 7 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md), the requirement your task names | What "done" must satisfy, and the tests linked to it. |
+| — | [docs/MUSICIAN_BRIEF.md](docs/MUSICIAN_BRIEF.md) | When you are asked to judge theory, playing or teaching (a review pass, a check of a decision): read it first. It is the shared ground every such judgment starts from. |
 
 The Harmonic Grid book was removed on 2026-12-14 (Zahid's decision): do not restore or consult it. The errata
 loop with Newton is paused: log nothing in `ERRATA.md`.
