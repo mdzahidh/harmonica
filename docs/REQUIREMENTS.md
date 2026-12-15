@@ -36,6 +36,7 @@ Aliases (files in `tests/`):
 | plain | tests/plainWords.test.ts | guard | tests/guard.test.ts |
 | moves | tests/moveLines.test.ts | changes | tests/changes.test.ts |
 | sweep | tests/panels.test.ts | shapes | tests/chordShapes.test.ts |
+| themes | tests/themes.test.ts | | |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -209,6 +210,7 @@ Aliases (files in `tests/`):
 |---|---|---|---|---|---|
 | ART-1 | One visual language: color, type and spacing come from a single set of design values, in light and in dark. | G7, G9 | S | 🟡 | manual: design review |
 | ART-2 | The whole reads as made for people who love music: reviewed with Zahid from screenshots at each milestone. | G7 | S | ⬜ | manual: design review |
+| ART-3 | Themes are sets of values for the design tokens, and no theme changes a color that carries meaning (the colour code, the major/minor and function fills, home's red, the warnings). Candidates are switchable in development only, and the checks run the default theme (F15). | G7, G9 | S | 🟡 | `themes: ART-3: themes are token sets, and the colors with meaning are no theme’s`, `ui-check: themes` |
 
 ## G8: The maths and physics of music, told truly and well
 

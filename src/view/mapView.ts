@@ -184,11 +184,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const v = t.home ? 0 : r.vl, d = t.home ? 0 : r.td12, on = L.color === 'td' || L.color === 'vl';
     const fill = on ? colourOf(v, d, enc) : L.color === 'mm' ? (t.place[0] === 'up' ? MAJOR_FILL : MINOR_FILL)
       : L.color === 'fn' ? (t.numeral ? fnFill(t.numeral, L.home?.[1] === 'm') : undefined) ?? BARE_FILL : BARE_FILL, lv = on ? level(v, d, enc) : 0;
-    g.append(S('polygon', { points: pts(q), fill, class: 'fill' }));
+    g.append(S('polygon', { points: pts(q), fill: fill === BARE_FILL ? 'var(--map-bare)' : fill, class: 'fill' }));   // (the bare gray is the theme's: F15)
     if (lv) g.append(S('polygon', { points: pts(q), fill: pat(lv, fill), 'pointer-events': 'none' }));
     // (the texts take no clicks: the triangle under them does. WebKit hit-tests small scaled SVG text by a box
     // larger than its glyphs, so on the circle a neighbor's name, drawn later, caught a click on this one: finding M2)
-    const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle', 'pointer-events': 'none' };
+    const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : 'var(--map-ink)', 'text-anchor': 'middle', 'pointer-events': 'none' };
     if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME, 'pointer-events': 'none' }, '★'));
     // (a root spelled with a double sharp or flat, or as E♯, B♯, F♭ or C♭, comes second, after the fret's plain name, as the notes' do: RB8)
     // (a key's own chord: the key's spelling alone, at every level: decision 21, R7E7)
@@ -204,9 +204,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (Beginner: a repeat is a blank ghost; a click still shows where the map has it)
     if (!(t.faded && beginner)) g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab }, txt));
     if (showDist) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
-    if (t.faded) g.append(S('polygon', { points: pts(q), fill: '#fff', 'fill-opacity': 0.8, 'pointer-events': 'none' }));   // repeats, there for continuity: well back
+    if (t.faded) g.append(S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.8, 'pointer-events': 'none' }));   // repeats, there for continuity: well back
     if (L.scale && !inKey.has(t.place.join())) {        // outside the scale boundary: one shade further back
-      const o = S('polygon', { points: pts(q), fill: '#fff', 'fill-opacity': 0.6, 'pointer-events': 'none' });
+      const o = S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.6, 'pointer-events': 'none' });
       g.append(o); dimTri.set(vkey(q), o);
     }
     gTris.append(g);
@@ -253,8 +253,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
 
   // 4. the tritone: broad red band along vii° (ii° in minor), rings on its ends, a label beside the outer one
   const cp = ch.map(P), v7 = m.tritone.row;
-  const dimLines = ([[dimLabel(m.tritone), FS, 700, '#111827'], ...(beginner ? [] : [[`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, FS * 0.72, 700, '#c53030'] as const]),
-    [distText(v7.vl, v7.td12, L), FS * 0.68, 500, '#111827']] as const).filter(l => l[0]);
+  const dimLines = ([[dimLabel(m.tritone), FS, 700, 'var(--map-ink)'], ...(beginner ? [] : [[`tritone ${m.tritone.ends[0]}–${m.tritone.ends[1]}`, FS * 0.72, 700, '#c53030'] as const]),
+    [distText(v7.vl, v7.td12, L), FS * 0.68, 500, 'var(--map-ink)']] as const).filter(l => l[0]);
   // the label's width, from its lines (bold sans: about 0.6 of the type size a character)
   const dimW = Math.max(...dimLines.map(([t, f]) => [...t].length * f * 0.6));
   const dimAt = (c: number[][]): [number, number] => geo ? [c[0][0] + 0.55, c[0][1] - 0.35] : [c[2][0] + NR * 1.3 + FS * 0.3, c[2][1] - FS * 0.3];
@@ -307,12 +307,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     let fillN = '#fff';
     if (paint) {
       fillN = colourOf(n.vl, n.td12, enc);
-      g.append(S('circle', { cx: x, cy: y, r: NR, fill: fillN, stroke: '#fff', 'stroke-width': NR * 0.08 }));
+      g.append(S('circle', { cx: x, cy: y, r: NR, fill: fillN, stroke: 'var(--map-bg)', 'stroke-width': NR * 0.08 }));
       const lv = level(n.vl, n.td12, enc);
       if (lv) g.append(S('circle', { cx: x, cy: y, r: NR, fill: pat(lv, fillN), 'pointer-events': 'none' }));
-    } else g.append(S('circle', { cx: x, cy: y, r: NR, fill: '#fff', stroke: on ? '#a0aec0' : '#d5dbe3', 'stroke-width': NR * 0.06 }));
-    const ink = paint ? (relLum(fillN) < 0.3 ? '#ffffff' : '#111827') : on ? '#1a202c' : '#a0aec0';
-    const mute = paint ? ink : on ? '#52514e' : '#b8c2d0';
+    } else g.append(S('circle', { cx: x, cy: y, r: NR, fill: 'var(--map-note)', stroke: on ? 'var(--faint)' : 'var(--line-strong)', 'stroke-width': NR * 0.06 }));
+    const ink = paint ? (relLum(fillN) < 0.3 ? '#ffffff' : '#111827') : on ? 'var(--map-ink)' : 'var(--faint)';
+    const mute = paint ? ink : on ? 'var(--mute)' : 'var(--line-strong)';
     // a repeat (a note no chord of the map's own uses) shows only its name
     const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
@@ -418,7 +418,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     litSel = p ? [id(p)] : []; relight();
     if (!p) return;
     const [x, y] = P(p);
-    gSel.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: '#111827', 'stroke-width': FS * 0.3 }));
+    gSel.append(S('circle', { cx: x, cy: y, r: nr(p) * 1.12, fill: 'none', stroke: 'var(--map-ink)', 'stroke-width': FS * 0.3 }));
   }
   function select(sel: Selection | null) {
     gLink.replaceChildren(); gSel.replaceChildren(); gBadge.replaceChildren(); transition(null); chord(null); selPoint = null;
@@ -431,7 +431,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // its outline keeps the map's edge code: the minor 3rd dotted (Beginner: solid, as every edge is there)
     for (const [u, w] of [[q[0], q[1]], [q[1], q[2]], [q[2], q[0]]]) {
       const [[x1, y1], [x2, y2]] = [P(u), P(w)], dot = !beginner && isThird(u, w);
-      gSel.append(S('line', { x1, y1, x2, y2, stroke: '#111827', 'stroke-linecap': 'round',
+      gSel.append(S('line', { x1, y1, x2, y2, stroke: 'var(--map-ink)', 'stroke-linecap': 'round',
         ...(dot ? { 'stroke-width': FS * 0.4, 'stroke-dasharray': `0 ${FS * 0.75}` } : { 'stroke-width': FS * 0.3 }) }));
     }
     // a badge on each edge: the move that flips the chord across it
@@ -440,8 +440,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const b = S('g', { class: 'badge' });
       badgeActs(b, show, go, tip ?? label);
       gBadge.append(b);
-      b.append(S('circle', { cx, cy, r, fill: '#111827', stroke: '#fff', 'stroke-width': FS * 0.12 }),
-        S('text', { x: cx, y: cy + FS * 0.36, 'font-size': FS * 1.05, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle', 'pointer-events': 'none' }, label));
+      b.append(S('circle', { cx, cy, r, fill: 'var(--map-ink)', stroke: 'var(--map-bg)', 'stroke-width': FS * 0.12 }),
+        S('text', { x: cx, y: cy + FS * 0.36, 'font-size': FS * 1.05, 'font-weight': 700, fill: 'var(--on-ink)', 'text-anchor': 'middle', 'pointer-events': 'none' }, label));
     }
   }
   // ---- a transition between the selected chord and another
@@ -505,7 +505,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const n = dim || t.free ? cp.length : 3;
       const [lx, ly] = (dim || t.free ? cp : tri3).reduce(([x, y], [u, v]) => [x + u / n, y + v / n], [0, 0]);
       gMove.append(S('text', { x: lx, y: ly + FS * 1.9, 'font-size': FS * 1.05, 'font-weight': 700, fill: MV, 'text-anchor': 'middle',
-        stroke: '#fff', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, t.name));
+        stroke: 'var(--map-bg)', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, t.name));
     }
     // each voice: from its note in one chord to its note in the other, labeled in frets
     const [src, dst] = t.dir === 'in' ? [other, here] : [here, other];
@@ -522,7 +522,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // the label a third of the way along, nearer the source: the middle often falls on a badge or a chord's name
       const k = 0.35, mx = (1 - k) ** 2 * x1 + 2 * k * (1 - k) * cx + k * k * x2, my = (1 - k) ** 2 * y1 + 2 * k * (1 - k) * cy + k * k * y2;
       if (!beginner) gMove.append(S('text', { x: mx + nx * FS * 0.9, y: my + ny * FS * 0.9 + FS * 0.3, 'font-size': FS * 0.85, 'font-weight': 700,
-        fill: MV, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, `${mv.frets > 0 ? '+' : '−'}${Math.abs(mv.frets)}`));
+        fill: MV, 'text-anchor': 'middle', stroke: 'var(--map-bg)', 'stroke-width': FS * 0.22, 'paint-order': 'stroke' }, `${mv.frets > 0 ? '+' : '−'}${Math.abs(mv.frets)}`));
     }
   }
 
@@ -566,7 +566,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const adj = (u: Pt, w: Pt) => { const da = w[0] - u[0], db = w[1] - u[1];
       return shown(u) && shown(w) && (Math.abs(da) + Math.abs(db) === 1 || (da === 1 && db === -1) || (da === -1 && db === 1)); };
     const third = (u: Pt, w: Pt) => !beginner && isThird(u, w);
-    const pick = look === 'pick', ink = pick ? '#111827' : MV, gBase = pick ? gPick : gMoveBase;
+    const pick = look === 'pick', ink = pick ? 'var(--map-ink)' : MV, gBase = pick ? gPick : gMoveBase;
     if (!pick) drawOther(q);     // a move's other end: as a transition draws it
     else for (let i = 0; i < q.length; i++) for (let j = i + 1; j < q.length; j++) if (adj(q[i], q[j])) {
       const [[x1, y1], [x2, y2]] = [P(q[i]), P(q[j])];
@@ -585,7 +585,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // a tone past the map's edge: a ghost note, dashed, with its name
     if (pick) for (const p of q.filter(u => !on(u))) {
       const [x, y] = P(p);
-      gPick.append(S('circle', { cx: x, cy: y, r: NR, fill: '#fff', 'fill-opacity': 0.9, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.3} ${FS * 0.25}` }),
+      gPick.append(S('circle', { cx: x, cy: y, r: NR, fill: 'var(--map-note)', 'fill-opacity': 0.9, stroke: ink, 'stroke-width': FS * 0.12, 'stroke-dasharray': `${FS * 0.3} ${FS * 0.25}` }),
         S('text', { x, y: y + FS * 0.2, 'font-size': FS * 0.6, 'font-weight': 600, fill: ink, 'text-anchor': 'middle' }, spell(p[0], p[1])));
     }
     if (pick) for (const p of q.filter(on)) if (alone(p)) {
@@ -601,8 +601,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const b = S('g', { class: 'badge step' });
       badgeActs(b, st.show, st.go);
       const a = st.dir * r * 0.5;
-      b.append(S('title', {}, st.title), S('circle', { cx, cy, r, fill: '#111827', stroke: '#fff', 'stroke-width': FS * 0.1 }),
-        S('path', { d: `M${cx} ${cy - a} L${cx - r * 0.42} ${cy + a * 0.55} L${cx + r * 0.42} ${cy + a * 0.55} Z`, fill: '#fff', 'pointer-events': 'none' }));
+      b.append(S('title', {}, st.title), S('circle', { cx, cy, r, fill: 'var(--map-ink)', stroke: 'var(--map-bg)', 'stroke-width': FS * 0.1 }),
+        S('path', { d: `M${cx} ${cy - a} L${cx - r * 0.42} ${cy + a * 0.55} L${cx + r * 0.42} ${cy + a * 0.55} Z`, fill: 'var(--on-ink)', 'pointer-events': 'none' }));
       gBadge.append(b);
     }
     // its name: inside its first triangle, under the map's own chord name; a chord with no triangle (sus,
@@ -617,7 +617,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (a plain triad picked on its own triangle needs no name: the map's is there)
     const ownTri = pick && q.length === 3 && !!tr && m.triangles.some(t => vkey(tri(...t.place)) === vkey(q) && t.names.some(n => n === c.name));
     if (!ownTri) (pick ? gPick : gMove).append(S('text', { x: lx, y: ly + FS * 0.35, 'font-size': FS * 0.95, 'font-weight': 700, fill: ink, 'text-anchor': 'middle',
-      stroke: '#fff', 'stroke-width': FS * 0.2, 'paint-order': 'stroke' }, c.name));
+      stroke: 'var(--map-bg)', 'stroke-width': FS * 0.2, 'paint-order': 'stroke' }, c.name));
     // its notes and any triangle among them come forward under the scale boundary
     // (a picked chord lights as a selection, so a move shown from it lights its other end beside it)
     const lit = [...q.map(id), ...q.flatMap((a, i) => q.slice(i + 1).flatMap((b, j) => q.slice(i + j + 2).map(c3 => vkey([a, b, c3]))))];
@@ -642,19 +642,19 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const [a, bb] = c.root, q: Pt[] = [c.root, [a, bb + 1], [a + 1, bb]], sev: Pt = [a + 2, bb - 1];
       const w = FS * (c.current ? 0.42 : 0.26), cp = q.map(P);
       const cx = (cp[0][0] + cp[1][0] + cp[2][0]) / 3, cy = (cp[0][1] + cp[1][1] + cp[2][1]) / 3;
-      gBluesBase.append(S('polygon', { points: pts(q), fill: c.current ? '#fde9c8' : '#fdf3e1', stroke: '#111827', 'stroke-width': w, 'stroke-linejoin': 'round' }));
-      if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: '#111827',
+      gBluesBase.append(S('polygon', { points: pts(q), fill: c.current ? '#fde9c8' : '#fdf3e1', stroke: 'var(--map-ink)', 'stroke-width': w, 'stroke-linejoin': 'round' }));
+      if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: 'var(--map-ink)',
         'stroke-width': beginner ? w : w * 1.5, 'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
       if (has.has(id(sev))) sevens.push(sev);
-      gBluesBase.append(S('text', { x: cx, y: cy + FS * 0.2, 'font-size': FS * 1.1, 'font-weight': 700, fill: '#111827', 'text-anchor': 'middle' }, c.name),
-        S('text', { x: cx, y: cy + FS * 1.05, 'font-size': FS * 0.7, 'font-weight': 600, fill: '#52514e', 'text-anchor': 'middle' }, c.numeral));
+      gBluesBase.append(S('text', { x: cx, y: cy + FS * 0.2, 'font-size': FS * 1.1, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle' }, c.name),
+        S('text', { x: cx, y: cy + FS * 1.05, 'font-size': FS * 0.7, 'font-weight': 600, fill: 'var(--mute)', 'text-anchor': 'middle' }, c.numeral));
     }
     // the ♭7s: a dark ring, as bold as the chord outlines, and a tag
     for (const p of sevens) {
       const [x, y] = P(p);
-      gBlues.append(S('circle', { cx: x, cy: y, r: NR * 1.02, fill: 'none', stroke: '#111827', 'stroke-width': FS * 0.26 }),
-        S('text', { x: x - NR * 1.05, y: y + NR * 1.25, 'font-size': FS * 0.75, 'font-weight': 700, fill: '#111827', 'text-anchor': 'middle',
-          stroke: '#fff', 'stroke-width': FS * 0.18, 'paint-order': 'stroke' }, '♭7'));
+      gBlues.append(S('circle', { cx: x, cy: y, r: NR * 1.02, fill: 'none', stroke: 'var(--map-ink)', 'stroke-width': FS * 0.26 }),
+        S('text', { x: x - NR * 1.05, y: y + NR * 1.25, 'font-size': FS * 0.75, 'font-weight': 700, fill: 'var(--map-ink)', 'text-anchor': 'middle',
+          stroke: 'var(--map-bg)', 'stroke-width': FS * 0.18, 'paint-order': 'stroke' }, '♭7'));
     }
     // the pentatonic: a broad blue band along each run of fifths, over the chords' fills
     if (b.pentatonic) for (const run of b.pentatonic) gBluesBase.append(S('polyline', { points: run.map(p => P(p).join(',')).join(' '), fill: 'none',
@@ -674,7 +674,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // the lead: a badge on each pentatonic note, its harmonic number over the current chord (green) or X (orange)
     if (b.lead) for (const n of b.lead) {
       const [x, y] = P(n.pt), bx = x + NR * 0.8, by = y - NR * 0.8, col = n.mark === 'fit' ? '#15803d' : n.mark === 'blue' ? '#1d4ed8' : '#c2410c';
-      gBlues.append(S('circle', { cx: bx, cy: by, r: NR * 0.4, fill: col, stroke: '#fff', 'stroke-width': NR * 0.06 }),
+      gBlues.append(S('circle', { cx: bx, cy: by, r: NR * 0.4, fill: col, stroke: 'var(--map-bg)', 'stroke-width': NR * 0.06 }),
         S('text', { x: bx, y: by + NR * 0.15, 'font-size': NR * (n.label === '~' ? 0.62 : 0.46), 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, n.label));
     }
   }

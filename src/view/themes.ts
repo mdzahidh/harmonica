@@ -1,0 +1,42 @@
+// The themes (F15): each a set of values for the design tokens in style.css. Studio is the default; the others are
+// candidates, offered by a small switcher in the development build (or with ?themes in the address) until one is
+// chosen, when the rest and the switcher go. A theme dresses the app; the colors that carry meaning are not its.
+import { H, forgetTokens } from './svg';
+
+export const THEMES = [
+  { id: 'studio', name: 'Studio', about: 'Cool white, navy ink, one blue' },
+  { id: 'paper', name: 'Paper', about: 'Warm ivory, serif titles, Prussian blue: an engraved score' },
+  { id: 'graphite', name: 'Graphite', about: 'Quiet grays, one indigo, tight type' },
+] as const;
+export type ThemeId = (typeof THEMES)[number]['id'];
+const KEY = 'tonnetz-theme';
+
+/** whether the switcher is offered: in development, or when the address asks for it */
+export const themesOn = (dev: boolean, search: string) => dev || new URLSearchParams(search).has('themes');
+
+/** the theme to start with: the one picked before, where the switcher is on; else the default */
+export function startTheme(on: boolean, stored: string | null): ThemeId {
+  return on && THEMES.some(t => t.id === stored) ? (stored as ThemeId) : 'studio';
+}
+
+/** show a theme: its tokens take over, and onChange redraws what was drawn with the last theme's values */
+export function applyTheme(id: ThemeId, onChange?: () => void) {
+  document.documentElement.dataset.theme = id; forgetTokens(); onChange?.();
+  try { localStorage.setItem(KEY, id); } catch { /* no storage */ }
+}
+
+/** set the theme at start; with the switcher on, return it (a small segmented control, fixed at the bottom right) */
+export function initThemes(dev: boolean, redraw: () => void): HTMLElement | null {
+  let stored: string | null = null;
+  try { stored = localStorage.getItem(KEY); } catch { /* no storage */ }
+  const on = themesOn(dev, location.search), cur = startTheme(on, stored);
+  document.documentElement.dataset.theme = cur;
+  if (cur !== 'studio') { forgetTokens(); redraw(); }   // (the map was drawn before the theme was known)
+  if (!on) return null;
+  const btns = THEMES.map(t => {
+    const b = H('button', { type: 'button', 'data-theme-id': t.id, 'aria-pressed': String(t.id === cur), title: t.about }, t.name);
+    b.addEventListener('click', () => { applyTheme(t.id, redraw); btns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+    return b;
+  });
+  return H('div', { class: 'theme-switch', role: 'group', 'aria-label': 'Theme (development)' }, H('span', { class: 'k' }, 'Theme'), ...btns);
+}

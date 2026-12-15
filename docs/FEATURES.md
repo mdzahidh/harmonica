@@ -159,6 +159,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | visual-language | One set of colors, type and spacing (`style.css`, `svg.ts`) | ART-1 |
 | design-review | The look reviewed from screenshots at each milestone | ART-2 |
+| themes | Theme candidates (Studio, Paper, Graphite) on one set of design tokens, switchable in development until one is chosen (`themes.ts`) | ART-3 |
 
 ### DEEP — Depth in layers
 

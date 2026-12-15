@@ -18,6 +18,7 @@ import { saysLess } from './chordRead';
 import { lineCard } from './lineDiagram';
 import { renderNotePanel } from './notePanel';
 import { purePitch } from './notes';
+import { initThemes } from './themes';
 import { onBox } from './neck';
 import { type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
@@ -327,6 +328,8 @@ app.append(
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
     H('div', { class: 'hd-tools' }, levelSeg, kbButton(), levelHint)),
   stage);
+// the theme candidates' switcher, in development only (F15)
+{ const ts = initThemes(import.meta.env.DEV, () => draw()); if (ts) document.body.append(ts); }
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual

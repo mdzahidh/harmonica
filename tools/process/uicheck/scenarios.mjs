@@ -705,4 +705,17 @@ export const SCENARIOS = [
       if (z.nodes > b.max_elements) bad.push(`${z.nodes} elements on the page (budget ${b.max_elements})`);
       if (z.heap !== null && (z.heap > a.heap * 1.2 + 1 || z.heap > b.max_heap_mb)) bad.push(`memory ${a.heap.toFixed(1)}MB after one walk, ${z.heap.toFixed(1)}MB after three (budget ${b.max_heap_mb}MB, and no growth past a fifth)`);
       check(!bad.length, bad.join('; ')); } },
+  { name: 'themes', finding: 'F15', does: 'With ?themes in the address the theme switcher shows (and without it, it does not). Pick Paper, then Graphite: the page and the map take the theme\'s surfaces, while the map\'s major and minor triangles keep their colors.',
+    async run(t) { const bad = [];
+      const plain = await t.open('/'); if (await plain.locator('.theme-switch').count()) bad.push('the switcher shows without ?themes');
+      const pg = await t.open('/?themes'); await pg.waitForSelector('.theme-switch');
+      const look = () => pg.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor,
+        fills: [...document.querySelectorAll('svg.map g.tri polygon.fill')].slice(0, 40).map(p => getComputedStyle(p).fill).join() }));
+      await pg.click('[data-theme-id=studio]'); const a = await look();
+      for (const id of ['paper', 'graphite']) { await pg.click(`[data-theme-id=${id}]`); await pg.waitForTimeout(60); const b = await look();
+        if (await pg.evaluate(() => document.documentElement.dataset.theme) !== id) bad.push(`${id}: not applied`);
+        if (b.bg === a.bg) bad.push(`${id}: the page keeps Studio's background`);
+        const keep = (f) => f.split('),').filter(x => !/241, 243, 246|241, 235, 223|239, 241, 244/.test(x)).join();   // (the bare gray is the theme's)
+        if (keep(b.fills) !== keep(a.fills)) bad.push(`${id}: the map's major/minor colors changed`); }
+      check(!bad.length, bad.join(' · ')); } },
 ];
