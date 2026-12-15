@@ -4,7 +4,7 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { drawn, homeMap, keyDegree, keyOwn, mapRoot, oneNoteName, shownNames, tonicName } from './homeMap';
+import { drawn, homeMap, keyDegree, keyOwn, mapRoot, oneNoteName, shownNames, shownTriad, tonicName } from './homeMap';
 import { beginnerChordName } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
@@ -26,7 +26,7 @@ import { renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral } from './bluesContext';
-import { INTERVALS, TD_IS, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
+import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom } from './panzoom';
 import { mapBox, ringGeometry, ringModel, tonicK, type RingGeo } from './rings';
 import { H, S, HOME } from './svg';
@@ -906,7 +906,7 @@ svg.addEventListener('click', e => { if (!(e.target as Element).closest('.tri, .
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !infoOpen() && (selected || selNote || typed)) select(null); });
 setInfoContext(() => {
   const rows: Row[] = homeMap(home[0], home[1]).neighbourhood;
-  return { home, homeName: homeName(), keyName: keyName(), rows, sel: selected ? triadOf(selected) : null, selRow: selected?.row ?? null, level: settings.level };
+  return { home, homeName: homeName(), keyName: keyName(), rows, sel: selected ? shownTriad(selected, home[0], home[1]) : null, selRow: selected?.row ?? null, level: settings.level };
 });
 
 // ---------------------------------------------------------------- the view switch

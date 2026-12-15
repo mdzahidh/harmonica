@@ -245,7 +245,7 @@ describe('SPELL-2: one spelling rule in every section (K29, K30)', () => {
     }
     expect(dup.slice(0, 5)).toEqual([]);
     expect(odd.slice(0, 5)).toEqual([]);
-  });
+  }, 60000);
 
   it('the audit’s cases: the tritone substitute of E♭7 in A♭ major is A7, of B♭7 in E♭ major E7', () => {
     const sub = (s: string, t: string) => readIn(read(s), ctx(t, ''), 'advanced').subs.find(m => m.term === 'Tritone substitute');

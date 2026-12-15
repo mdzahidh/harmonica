@@ -7,6 +7,7 @@ import { INFO, type InfoContext } from '../src/view/infoFacts';
 import { article } from '../src/view/kbData';
 import { homeMap, tonicName } from '../src/view/homeMap';
 import { triadAt } from '../src/view/theory';
+import { shownTriad } from '../src/view/homeMap';
 import { MAP_TIPS, NECK_TIPS, tipFits, tipText } from '../src/view/tips';
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
@@ -18,7 +19,7 @@ describe('the text snapshot: popups and tips', () => {
     // the facts, which do
     for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
       const tonic = tonicName(r, k), m = homeMap(r, k), home = m.triangles.find(t => t.home)!;
-      for (const lv of LEVELS) for (const sel of [null, triadAt(...home.place)]) {
+      for (const lv of LEVELS) for (const sel of [null, shownTriad(home, r, k)]) {
         const c: InfoContext = { home: [r, k], homeName: tonic + k, keyName: `${tonic} ${k ? 'minor' : 'major'}`, rows: m.neighbourhood, sel, selRow: sel ? home.row : null, level: lv };
         out.push(`### ${c.keyName} (${lv})${sel ? ', home chord picked' : ''}`);
         for (const [id, e] of Object.entries(INFO)) {

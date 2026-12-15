@@ -7,7 +7,8 @@
 // spells C♯m as D♭♭…). Drawing the major's copy keeps the two maps identical, spelling included.
 // Every number still comes from core: the minor home's rows are matched to the major map by chord.
 import { fret, mod, names, pcTD, type Pt, type Row } from '../core/cd';
-import { buildMap, type MapModel } from '../core/map';
+import { buildMap, type MapModel, type MapTriangle } from '../core/map';
+import { plainName, spellUp, triadAt, type Triad } from './theory';
 
 const key = (r: Row) => `${r.root}|${r.kind}`;
 
@@ -123,3 +124,19 @@ export function homeMap(r0: number, k0: '' | 'm', below = 0): MapModel {
  *  from the key (E major: D♯ of D♯–A), with core's numeral. Core's own chord name (E♭° there) is locked by golden/
  *  and stays as it is; only the label drawn changes */
 export const dimLabel = (t: MapModel['tritone']) => `${t.ends[0]}°${t.chord.slice(t.chord.indexOf('°') + 1)}`;
+
+/** a triangle's triad as the map names it: the key's spelling for the key's own chords, the plain name where the
+ *  lattice's root is theoretical (C𝄪m is drawn Dm). What the facts say about the chord picked is spelled from it (R7E8) */
+export function shownTriad(t: MapTriangle, r: number, k: '' | 'm'): Triad {
+  const tr = triadAt(...t.place), own = t.numeral && !t.faded ? keyNameIn(t.names, r, k) : null;
+  const root = own ? own.replace(/m$/, '').replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭') : plainName(tr.names[0]);
+  if (root === tr.names[0]) return tr;
+  // the same pitches at the place on the lattice that spells them so (a step by (4,−1) or (0,3) changes a note's name,
+  // not its pitch), so the flips and loops from it are spelled from the name shown too: from G, not A𝄫m (R7E8)
+  const [tk, a, b] = t.place;
+  for (const p of [-3, -2, -1, 1, 2, 3, 0]) for (const q of [-2, -1, 0, 1, 2]) {
+    const at = triadAt(tk, a + 4 * p, b - p + 3 * q);
+    if (at.names[0] === root.replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫')) return at;
+  }
+  return { ...tr, names: [root, spellUp(root, 2, tr.kind ? 3 : 4), spellUp(root, 4, 7)] };
+}

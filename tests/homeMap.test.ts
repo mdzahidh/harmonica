@@ -190,7 +190,9 @@ describe('LVL-3, SPELL-1: one name per chord at Beginner', () => {
         expect(c.chord.name).toBe(label);                                         // the head is the map's label
         if (c.chord.notes.some(n => /♯♯|♭♭|𝄪|𝄫/.test(n)) && !scaleOf(key.tonic, k).includes(rootOf(label))) bad.push(`${key.tonic}${k}: ${label} has ${c.chord.notes.join(' ')}`);
         const rd = readIn5(c.chord, ctx, 'beginner');
-        for (const m of [...rd.goes, ...rd.leads, ...rd.smooth, ...rd.steps]) if (m.other.name !== beginnerChordName(m.other.name, key)) bad.push(`${key.tonic}${k}, ${label}: row ${m.other.name}, the map says ${beginnerChordName(m.other.name, key)}`);
+        // (a chord's own V7, not on the map, is spelled from it: C♯7 → F♯m in C major, R7E8)
+        const ownV7 = up5(c.chord.root, 4, 7) + '7';
+        for (const m of [...rd.goes, ...rd.leads, ...rd.smooth, ...rd.steps]) if (m.other.name !== beginnerChordName(m.other.name, key) && m.other.name !== ownV7) bad.push(`${key.tonic}${k}, ${label}: row ${m.other.name}, the map says ${beginnerChordName(m.other.name, key)}`);
       }
     }
     expect(bad).toEqual([]);

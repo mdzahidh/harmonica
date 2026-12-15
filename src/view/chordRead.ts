@@ -369,7 +369,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     : has(c, '3') ? ['', '6', 'add9', 'maj7', 'maj9', '7', 'sus4', 'sus2'] : [];
   const colors = fam.map(s => chordOf(c.root + s)).filter((x): x is TypedChord => !!x && x.name !== c.name);
 
-  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner))).map(m => mid ? augSecond(m, key) : m).map(trueCounts).map(wholePair).map(m => key.kind === 'm' ? minorShown(m) : m);
+  const one = (l: MoveData[]) => byPitch(l.map(m => asPlayed(m, key, beginner, c))).map(m => mid ? augSecond(m, key) : m).map(trueCounts).map(wholePair).map(m => key.kind === 'm' ? minorShown(m) : m);
   return { job, goes: one(goes), leads: one(leads), smooth: one(smooth), steps: one(common), rare: one(rare), chroma: one(chroma), subs: one(subs), colors };
 }
 
@@ -397,13 +397,19 @@ export function beginnerChordName(name: string, key: ChordCtx['key']): string {
   const sharpKey = scale.some(n => n.includes('♯')), side = (n: string) => (n.includes(sharpKey ? '♯' : '♭') ? 0 : 1);
   return [...new Set([SHARP[pc], FLAT[pc]])].sort((a, b) => odd(a) - odd(b) || side(a) - side(b))[0] + sym;
 }
-export function asPlayed(m: MoveData, key: ChordCtx['key'], beginner = false): MoveData {
+export function asPlayed(m: MoveData, key: ChordCtx['key'], beginner = false, c?: TypedChord): MoveData {
   const r = m.other.root, scale = (key.kind ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((f, d) => spellUp(key.tonic, d, f));
   // (a minor key's raised 7th is a root's letter only for the leading-tone chords, vii°, vii°7, viiø7: A♭7, the
   // tritone substitute of V7/III in A minor, is not G♯7, nor F's mediant G♯: finding RA3)
   if (key.kind && /^[°ø]/.test(m.other.name.slice(r.length))) scale.push(spellUp(key.tonic, 6, 11));
   // (Beginner: the one name the map draws for this chord)
-  const b = beginner ? chordOf(beginnerChordName(m.other.name, key))?.root : undefined;
+  // (a dominant and the chord it pulls into are spelled from one side: C♯7 → F♯m, not D♭7 → F♯m: finding R7E8)
+  const q = m.other.name.slice(r.length), up = c ? mod(pcOf(r) - pcOf(c.root), 12) : -1;
+  const pair = !c ? undefined : q === '7' && up === 7 ? spellUp(c.root, 4, 7) : c.name.slice(c.root.length) === '7' && up === 5 ? spellUp(c.root, 3, 5) : undefined;
+  // (unless that spelling roots it on E♯, B♯, F♭ or C♭ or needs a double sharp or flat (D♯7 has F𝄪): then the plain
+  // name, as for any chord; C♯7's E♯ is its 3rd, as players write it)
+  const plainPair = pair && !/^(E♯|B♯|F♭|C♭)$/.test(pair) && chordOf(pair + q)?.notes.every(n => !/♯♯|♭♭|𝄪|𝄫/.test(n));
+  const b = beginner ? plainPair ? pair : chordOf(beginnerChordName(m.other.name, key))?.root : undefined;
   const p = b ?? scale.find(n => pcOf(n) === pcOf(r)) ?? plainName(r);
   if (p === r) return m;
   const was = chordOf(m.other.name), oc = chordOf(p + m.other.name.slice(r.length));

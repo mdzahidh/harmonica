@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { INFO, openRoots, type InfoContext } from '../src/view/infoFacts';
-import { tonicName } from '../src/view/homeMap';
-import { blues, pcOf, triadAt, triadName, type Triad } from '../src/view/theory';
+import { keySpelled, tonicName } from '../src/view/homeMap';
+import { blues, pcOf, plainName, spellUp, triadAt, triadName, type Triad } from '../src/view/theory';
 
 const ctx = (home: [number, '' | 'm'], sel: Triad | null = null): InfoContext => ({
   home, homeName: tonicName(...home) + home[1], keyName: `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`, rows: [], sel, selRow: null,
@@ -22,7 +22,8 @@ describe('ⓘ facts: the keys a chord links', () => {
     expect(TRIADS.length).toBe(24);
     for (const t of TRIADS) {
       const f = INFO.keys.fact(ctx([0, ''], t));
-      const m = f.match(/^(\S+) is in (\S+) major and (\S+) major/);
+      // (the keys by their names in the key list, the chord as they spell it: R7E3, R7E8)
+      const m = f.match(/^(\S+)(?: \(written \S+ there\))? is in (\S+) major and (\S+) major/);
       expect(m, f).not.toBeNull();
       expect(m![1]).toBe(triadName(t));
       const a = scale(m![2]), b = scale(m![3]);
@@ -142,6 +143,13 @@ describe('ⓘ facts and tips: the small errors are gone', () => {
   });
 });
 
+// the key's own triads, by pitch: the natural scale's six (and a minor key's major V)
+const INFO_KEY_CHORDS = ([r, k]: [number, '' | 'm']) => {
+  const nat = (k ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(x => (r + x) % 12), out: { pc: number; minor: boolean }[] = [];
+  for (const pc of nat) for (const m of [false, true]) if ([0, m ? 3 : 4, 7].every(x => nat.includes((pc + x) % 12))) out.push({ pc, minor: m });
+  if (k) out.push({ pc: (r + 7) % 12, minor: false });
+  return out;
+};
 // RR5.6 (RSB2, RSB3, RSB8): the popups name chords and keys as the screen does
 import { beginnerChordName } from '../src/view/chordRead';
 import { keyAs, loopPL } from '../src/view/infoFacts';
@@ -163,7 +171,10 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
       const m = f.match(/leads into (\S+) is (\S+)\. /)!;
       expect(m, f).not.toBeNull();
       expect(m[1]).toBe(beginnerChordName(triadName(t), keyOf(home)));
-      expect(m[2]).toBe(beginnerChordName(m[2], keyOf(home)));
+      // (a chord's own pull chord is spelled from it, C♯7 → F♯m in C major, R7E8; any other by the map's name)
+      const v7 = spellUp(m[1].replace(/m$/, ''), 4, 7), plain = !/^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(v7 + spellUp(v7, 2, 4));
+      if (/Its own pull chord/.test(f) && plain) expect(m[2]).toBe(v7 + '7');
+      else expect(m[2]).toBe(beginnerChordName(m[2], keyOf(home)));
     }
     expect(n).toBeGreaterThan(500);
     // C major: G7 leads into Am as a surprise, in the panel's words
@@ -174,27 +185,30 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
     expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toBe('In C major, the first move that leads to Am is G7 (V7): deceptive cadence.');
   });
 
-  it('RSB3: the loop of P and L starts and ends on the picked chord’s name, and is a true loop', () => {
-    for (const home of KEYS) for (const t of TRIADS) for (const level of ['beginner', 'intermediate'] as const) {
+  it('RSB3, R7E4: the loop of P and L starts and ends on the picked chord, is a true loop, and is spelled from the key', () => {
+    for (const home of KEYS) for (const t0 of TRIADS) for (const level of ['beginner', 'intermediate'] as const) {
+      // (the app gives the facts the chord as the map names it: shownTriad)
+      const t = { ...t0, names: [plainName(t0.names[0]), plainName(t0.names[1]), plainName(t0.names[2])] as [string, string, string] };
       const c = at(home, t, level), hex = loopPL(c, t), f = (level === 'beginner' ? INFO.moves.plain!.fact! : INFO.moves.fact)(c);
-      const first = level === 'beginner' ? beginnerChordName(triadName(t), keyOf(home)) : triadName(t);
-      expect(hex[0], f).toBe(first);
-      expect(f).toContain(`from ${first} and`);
-      expect(f).toContain(`: ${hex.join(' → ')} → ${first}.`);
-      // P keeps the root and swaps the mood; L: a major 3rd up from a major chord, down from a minor one
       const pc = (n: string) => pcOf(n.replace(/m$/, '')), minor = (n: string) => n.endsWith('m');
+      expect(pc(hex[0]), f).toBe(pcOf(t.names[0]));
+      expect(f).toContain(`from ${hex[0]} and`);
+      expect(f).toContain(`: ${hex.join(' → ')} → ${hex[0]}.`);
+      // P keeps the root (and its name) and swaps the mood; L: a major 3rd up from a major chord, down from a minor one
       expect(hex.length).toBe(6);
+      const own = keySpelled(...home);
       for (let i = 0; i < 6; i++) {
         const a = hex[i], b = hex[(i + 1) % 6];
         expect(minor(b), f).toBe(!minor(a));
         expect((pc(b) - pc(a) + 12) % 12, f).toBe(i % 2 === 0 ? 0 : minor(a) ? 8 : 4);
-        // (the chord after the first keeps its root: P; from there on no odd root. At Beginner each is the map's
-        // one name, which is the key's own spelling for a note of the key: E♯ in F♯ major)
-        if (i > 1 && level !== 'beginner') expect(a, f).not.toMatch(/𝄫|𝄪|♭♭|♯♯|^(E♯|B♯|F♭|C♭)m?$/);
-        if (level === 'beginner') expect(a, f).toBe(beginnerChordName(a, keyOf(home)));
+        if (i % 2 === 0) expect(b.replace(/m$/, ''), f).toBe(a.replace(/m$/, ''));
+        expect(a, f).not.toMatch(/𝄫|𝄪|♭♭|♯♯|^(E♯|B♯|F♭|C♭)m?$/);
+        // a key's own chord carries the key's spelling (A major's iii is C♯m, never D♭m)
+        const kc = INFO_KEY_CHORDS(home).find(x => x.pc === pc(a) && x.minor === minor(a));
+        if (kc) expect(own, f).toContain(a.replace(/m$/, ''));
       }
     }
-    expect(INFO.moves.plain!.fact!(at([1, ''], triadAt('up', -5, 0), 'beginner'))).toMatch(/^Alternate P and L from D♭ /);
+    expect(INFO.moves.fact(ctx([9, ''], triadAt('up', 3, 0)))).toContain('A → Am → F → Fm → C♯ → C♯m → A.');
     expect(INFO.moves.fact(ctx([0, ''], triadAt('up', 0, 0)))).toContain('C → Cm → A♭ → A♭m → E → Em → C.');
   });
 
@@ -224,5 +238,33 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
     expect(INFO.scale.plain!.fact!(ctx([6, '']))).toMatch(/you are in C♯ major \(listed here as D♭ major\): only one note changes, B becomes B♯\./);
     expect(INFO.circle.fact(ctx([10, 'm']))).toMatch(/One step clockwise is F minor, one step back E♭ minor \(listed here as D♯ minor\)/);
     expect(keyAs('G', '')).toBe('G major');
+  });
+});
+
+import { homeMap, shownTriad } from '../src/view/homeMap';
+describe('ⓘ facts name a chord the way the map draws it (R7E8)', () => {
+  // every chord on the map picked, in all 24 keys at the three levels: no fact spells a double sharp or flat (B𝄫 is
+  // drawn A), and at Beginner a dominant is spelled from the chord it pulls into (C♯7 → F♯m, not D♭7)
+  it('no double accidental in any fact, and a pull chord on the same side as its chord', () => {
+    const L = 'CDEFGAB', bad: string[] = [];
+    for (const k of ['', 'm'] as const) for (let r = 0; r < 12; r++) {
+      const tonic = tonicName(r, k), m = homeMap(r, k);
+      for (const t of m.triangles) for (const level of ['beginner', 'intermediate', 'advanced'] as const) {
+        const c: InfoContext = { home: [r, k], homeName: tonic + k, keyName: `${tonic} ${k ? 'minor' : 'major'}`, rows: m.neighbourhood, sel: shownTriad(t, r, k), selRow: t.row ?? null, level };
+        for (const [name, e] of Object.entries(INFO)) {
+          const f = level === 'beginner' && e.plain?.fact ? e.plain.fact(c) : e.fact(c);
+          if (/𝄪|𝄫|♯♯|♭♭/.test(f)) bad.push(`${c.keyName} ${name}: ${f}`);
+          const p = f.match(/leads into (\S+) is (\S+)\. Its own pull chord/);
+          const v7 = p && spellUp(p[1].replace(/m$/, ''), 4, 7);
+          if (p && v7 && !/^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(v7 + spellUp(v7, 2, 4)) && (L.indexOf(p[2][0]) - L.indexOf(p[1][0]) + 7) % 7 !== 4) bad.push(`${c.keyName} ${name}: ${f}`);
+        }
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  }, 60000);
+  it('the keys fact names keys as the key list does: D♭m is C♯m in E major and B major', () => {
+    const m = homeMap(1, ''), t = m.triangles.find(x => x.place[0] === 'dn' && pcOf(shownTriad(x, 1, '').names[0]) === 1)!;
+    expect(INFO.keys.fact({ home: [1, ''], homeName: 'D♭', keyName: 'D♭ major', rows: m.neighbourhood, sel: shownTriad(t, 1, ''), selRow: null }))
+      .toMatch(/^D♭m \(written C♯m there\) is in E major and B major/);
   });
 });
