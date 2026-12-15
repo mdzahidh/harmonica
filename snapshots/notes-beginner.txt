@@ -1,0 +1,1461 @@
+### G♭ (♭5) in C
+G♭
+note
+Outside C major
+G♭ in C major
+Degrees count from home, C, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on G♭
+Triads
+G♭
+major
+G♭ · B♭ · D♭
+Bright and stable: the home chord of a major key.
+G♭m
+minor
+G♭ · B𝄫 · D♭
+The darker twin: the home chord of a minor key.
+
+### D♭ (♭2) in C
+D♭
+note
+Outside C major
+D♭ in C major
+Degrees count from home, C, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on D♭
+Triads
+D♭
+major
+D♭ · F · A♭
+Bright and stable: the home chord of a major key.
+D♭m
+minor
+D♭ · F♭ · A♭
+The darker twin: the home chord of a minor key.
+
+### A♭ (♭6) in C
+A♭
+note
+Outside C major
+A♭ in C major
+Degrees count from home, C, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on A♭
+Triads
+A♭
+major
+A♭ · C · E♭
+Bright and stable: the home chord of a major key.
+A♭m
+minor
+A♭ · C♭ · E♭
+The darker twin: the home chord of a minor key.
+
+### E♭ (♭3) in C
+E♭
+note
+Outside C major
+E♭ in C major
+Degrees count from home, C, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on E♭
+Triads
+E♭
+major
+E♭ · G · B♭
+Bright and stable: the home chord of a major key.
+E♭m
+minor
+E♭ · G♭ · B♭
+The darker twin: the home chord of a minor key.
+
+### B♭ (♭7) in C
+B♭
+note
+Outside C major
+B♭ in C major
+Degrees count from home, C, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on B♭
+Triads
+B♭
+major
+B♭ · D · F
+Bright and stable: the home chord of a major key.
+B♭m
+minor
+B♭ · D♭ · F
+The darker twin: the home chord of a minor key.
+
+### F (4) in C
+F
+note
+Note 4 of C major
+F in C major
+Degrees count from home, C, against the major scale.
+Chords in C major with F in them
+F
+G7
+Dm
+B°
+Chords built on F
+Triads
+F
+major
+F · A · C
+Bright and stable: the home chord of a major key.
+Fm
+minor
+F · A♭ · C
+The darker twin: the home chord of a minor key.
+
+### C (1) in C
+C
+note
+Note 1 of C major
+C in C major
+Degrees count from home, C, against the major scale.
+Chords in C major with C in them
+C
+F
+Am
+Chords built on C
+Triads
+C
+major
+C · E · G
+Bright and stable: the home chord of a major key.
+Cm
+minor
+C · E♭ · G
+The darker twin: the home chord of a minor key.
+
+### G (5) in C
+G
+note
+Note 5 of C major
+G in C major
+Degrees count from home, C, against the major scale.
+Chords in C major with G in them
+C
+G
+G7
+Em
+Chords built on G
+Triads
+G
+major
+G · B · D
+Bright and stable: the home chord of a major key.
+Gm
+minor
+G · B♭ · D
+The darker twin: the home chord of a minor key.
+
+### D (2) in C
+D
+note
+Note 2 of C major
+D in C major
+Degrees count from home, C, against the major scale.
+Chords in C major with D in them
+G
+G7
+Dm
+B°
+Chords built on D
+Triads
+D
+major
+D · F♯ · A
+Bright and stable: the home chord of a major key.
+Dm
+minor
+D · F · A
+The darker twin: the home chord of a minor key.
+
+### A (6) in C
+A
+note
+Note 6 of C major
+A in C major
+Degrees count from home, C, against the major scale.
+Chords in C major with A in them
+F
+Am
+Dm
+Chords built on A
+Triads
+A
+major
+A · C♯ · E
+Bright and stable: the home chord of a major key.
+Am
+minor
+A · C · E
+The darker twin: the home chord of a minor key.
+
+### E (3) in C
+E
+note
+Note 3 of C major
+E in C major
+Degrees count from home, C, against the major scale.
+Chords in C major with E in them
+C
+Am
+Em
+Chords built on E
+Triads
+E
+major
+E · G♯ · B
+Bright and stable: the home chord of a major key.
+Em
+minor
+E · G · B
+The darker twin: the home chord of a minor key.
+
+### B (7) in C
+B
+note
+Note 7 of C major
+B in C major
+Degrees count from home, C, against the major scale.
+Chords in C major with B in them
+G
+G7
+Em
+B°
+Chords built on B
+Triads
+B
+major
+B · D♯ · F♯
+Bright and stable: the home chord of a major key.
+Bm
+minor
+B · D · F♯
+The darker twin: the home chord of a minor key.
+
+### A♯ (6) in C♯m
+A♯
+note
+Outside C♯ minor
+A♯ in C♯ minor
+Degrees count from home, C♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on A♯
+Triads
+A♯
+major
+A♯ · C𝄪 · E♯
+Bright and stable: the home chord of a major key.
+A♯m
+minor
+A♯ · C♯ · E♯
+The darker twin: the home chord of a minor key.
+
+### F (3) in C♯m
+F
+note
+Outside C♯ minor
+F in C♯ minor
+Degrees count from home, C♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on F
+Triads
+F
+major
+F · A · C
+Bright and stable: the home chord of a major key.
+Fm
+minor
+F · A♭ · C
+The darker twin: the home chord of a minor key.
+
+### B♯ (7) in C♯m
+B♯
+note
+The raised 7th of C♯ minor
+B♯ in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Not in the natural minor scale: raised a half step, it is the leading tone, the 3rd of the key’s major chord on the 5th.
+Chords in C♯ minor with B♯ in them
+G♯
+G♯7
+Chords built on C
+Triads
+C
+major
+C · E · G
+Bright and stable: the home chord of a major key.
+Cm
+minor
+C · E♭ · G
+The darker twin: the home chord of a minor key.
+
+### G (♭5) in C♯m
+G
+note
+Outside C♯ minor
+G in C♯ minor
+Degrees count from home, C♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on G
+Triads
+G
+major
+G · B · D
+Bright and stable: the home chord of a major key.
+Gm
+minor
+G · B♭ · D
+The darker twin: the home chord of a minor key.
+
+### D (♭2) in C♯m
+D
+note
+Outside C♯ minor
+D in C♯ minor
+Degrees count from home, C♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on D
+Triads
+D
+major
+D · F♯ · A
+Bright and stable: the home chord of a major key.
+Dm
+minor
+D · F · A
+The darker twin: the home chord of a minor key.
+
+### A (♭6) in C♯m
+A
+note
+Note ♭6 of C♯ minor
+A in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Chords in C♯ minor with A in them
+F♯m
+A
+D♯°
+Chords built on A
+Triads
+A
+major
+A · C♯ · E
+Bright and stable: the home chord of a major key.
+Am
+minor
+A · C · E
+The darker twin: the home chord of a minor key.
+
+### E (♭3) in C♯m
+E
+note
+Note ♭3 of C♯ minor
+E in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Chords in C♯ minor with E in them
+C♯m
+A
+E
+Chords built on E
+Triads
+E
+major
+E · G♯ · B
+Bright and stable: the home chord of a major key.
+Em
+minor
+E · G · B
+The darker twin: the home chord of a minor key.
+
+### B (♭7) in C♯m
+B
+note
+Note ♭7 of C♯ minor
+B in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Chords in C♯ minor with B in them
+E
+B
+G♯m
+Chords built on B
+Triads
+B
+major
+B · D♯ · F♯
+Bright and stable: the home chord of a major key.
+Bm
+minor
+B · D · F♯
+The darker twin: the home chord of a minor key.
+
+### F♯ (4) in C♯m
+F♯
+note
+Note 4 of C♯ minor
+F♯ in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Chords in C♯ minor with F♯ in them
+F♯m
+G♯7
+B
+D♯°
+Chords built on F♯
+Triads
+F♯
+major
+F♯ · A♯ · C♯
+Bright and stable: the home chord of a major key.
+F♯m
+minor
+F♯ · A · C♯
+The darker twin: the home chord of a minor key.
+
+### C♯ (1) in C♯m
+C♯
+note
+Note 1 of C♯ minor
+C♯ in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Chords in C♯ minor with C♯ in them
+C♯m
+F♯m
+A
+Chords built on C♯
+Triads
+C♯
+major
+C♯ · E♯ · G♯
+Bright and stable: the home chord of a major key.
+C♯m
+minor
+C♯ · E · G♯
+The darker twin: the home chord of a minor key.
+
+### G♯ (5) in C♯m
+G♯
+note
+Note 5 of C♯ minor
+G♯ in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Chords in C♯ minor with G♯ in them
+C♯m
+G♯
+G♯7
+E
+G♯m
+Chords built on G♯
+Triads
+G♯
+major
+G♯ · B♯ · D♯
+Bright and stable: the home chord of a major key.
+G♯m
+minor
+G♯ · B · D♯
+The darker twin: the home chord of a minor key.
+
+### D♯ (2) in C♯m
+D♯
+note
+Note 2 of C♯ minor
+D♯ in C♯ minor
+Degrees count from home, C♯, against the major scale.
+Chords in C♯ minor with D♯ in them
+G♯
+G♯7
+B
+G♯m
+D♯°
+Chords built on D♯
+Triads
+D♯
+major
+D♯ · F𝄪 · A♯
+Bright and stable: the home chord of a major key.
+D♯m
+minor
+D♯ · F♯ · A♯
+The darker twin: the home chord of a minor key.
+
+### A (♭5) in E♭
+A
+note
+Outside E♭ major
+A in E♭ major
+Degrees count from home, E♭, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on A
+Triads
+A
+major
+A · C♯ · E
+Bright and stable: the home chord of a major key.
+Am
+minor
+A · C · E
+The darker twin: the home chord of a minor key.
+
+### E (♭2) in E♭
+E
+note
+Outside E♭ major
+E in E♭ major
+Degrees count from home, E♭, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on E
+Triads
+E
+major
+E · G♯ · B
+Bright and stable: the home chord of a major key.
+Em
+minor
+E · G · B
+The darker twin: the home chord of a minor key.
+
+### B (♭6) in E♭
+B
+note
+Outside E♭ major
+B in E♭ major
+Degrees count from home, E♭, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on B
+Triads
+B
+major
+B · D♯ · F♯
+Bright and stable: the home chord of a major key.
+Bm
+minor
+B · D · F♯
+The darker twin: the home chord of a minor key.
+
+### G♭ (♭3) in E♭
+G♭
+note
+Outside E♭ major
+G♭ in E♭ major
+Degrees count from home, E♭, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on G♭
+Triads
+G♭
+major
+G♭ · B♭ · D♭
+Bright and stable: the home chord of a major key.
+G♭m
+minor
+G♭ · B𝄫 · D♭
+The darker twin: the home chord of a minor key.
+
+### D♭ (♭7) in E♭
+D♭
+note
+Outside E♭ major
+D♭ in E♭ major
+Degrees count from home, E♭, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on D♭
+Triads
+D♭
+major
+D♭ · F · A♭
+Bright and stable: the home chord of a major key.
+D♭m
+minor
+D♭ · F♭ · A♭
+The darker twin: the home chord of a minor key.
+
+### A♭ (4) in E♭
+A♭
+note
+Note 4 of E♭ major
+A♭ in E♭ major
+Degrees count from home, E♭, against the major scale.
+Chords in E♭ major with A♭ in them
+A♭
+B♭7
+Fm
+D°
+Chords built on A♭
+Triads
+A♭
+major
+A♭ · C · E♭
+Bright and stable: the home chord of a major key.
+A♭m
+minor
+A♭ · C♭ · E♭
+The darker twin: the home chord of a minor key.
+
+### E♭ (1) in E♭
+E♭
+note
+Note 1 of E♭ major
+E♭ in E♭ major
+Degrees count from home, E♭, against the major scale.
+Chords in E♭ major with E♭ in them
+E♭
+A♭
+Cm
+Chords built on E♭
+Triads
+E♭
+major
+E♭ · G · B♭
+Bright and stable: the home chord of a major key.
+E♭m
+minor
+E♭ · G♭ · B♭
+The darker twin: the home chord of a minor key.
+
+### B♭ (5) in E♭
+B♭
+note
+Note 5 of E♭ major
+B♭ in E♭ major
+Degrees count from home, E♭, against the major scale.
+Chords in E♭ major with B♭ in them
+E♭
+B♭
+B♭7
+Gm
+Chords built on B♭
+Triads
+B♭
+major
+B♭ · D · F
+Bright and stable: the home chord of a major key.
+B♭m
+minor
+B♭ · D♭ · F
+The darker twin: the home chord of a minor key.
+
+### F (2) in E♭
+F
+note
+Note 2 of E♭ major
+F in E♭ major
+Degrees count from home, E♭, against the major scale.
+Chords in E♭ major with F in them
+B♭
+B♭7
+Fm
+D°
+Chords built on F
+Triads
+F
+major
+F · A · C
+Bright and stable: the home chord of a major key.
+Fm
+minor
+F · A♭ · C
+The darker twin: the home chord of a minor key.
+
+### C (6) in E♭
+C
+note
+Note 6 of E♭ major
+C in E♭ major
+Degrees count from home, E♭, against the major scale.
+Chords in E♭ major with C in them
+A♭
+Cm
+Fm
+Chords built on C
+Triads
+C
+major
+C · E · G
+Bright and stable: the home chord of a major key.
+Cm
+minor
+C · E♭ · G
+The darker twin: the home chord of a minor key.
+
+### G (3) in E♭
+G
+note
+Note 3 of E♭ major
+G in E♭ major
+Degrees count from home, E♭, against the major scale.
+Chords in E♭ major with G in them
+E♭
+Cm
+Gm
+Chords built on G
+Triads
+G
+major
+G · B · D
+Bright and stable: the home chord of a major key.
+Gm
+minor
+G · B♭ · D
+The darker twin: the home chord of a minor key.
+
+### D (7) in E♭
+D
+note
+Note 7 of E♭ major
+D in E♭ major
+Degrees count from home, E♭, against the major scale.
+Chords in E♭ major with D in them
+B♭
+B♭7
+Gm
+D°
+Chords built on D
+Triads
+D
+major
+D · F♯ · A
+Bright and stable: the home chord of a major key.
+Dm
+minor
+D · F · A
+The darker twin: the home chord of a minor key.
+
+### B♯ (6) in D♯m
+B♯
+note
+Outside D♯ minor
+B♯ in D♯ minor
+Degrees count from home, D♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on C
+Triads
+C
+major
+C · E · G
+Bright and stable: the home chord of a major key.
+Cm
+minor
+C · E♭ · G
+The darker twin: the home chord of a minor key.
+
+### G (3) in D♯m
+G
+note
+Outside D♯ minor
+G in D♯ minor
+Degrees count from home, D♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on G
+Triads
+G
+major
+G · B · D
+Bright and stable: the home chord of a major key.
+Gm
+minor
+G · B♭ · D
+The darker twin: the home chord of a minor key.
+
+### C𝄪 (7) in D♯m
+C𝄪
+note
+The raised 7th of D♯ minor
+C𝄪 in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Not in the natural minor scale: raised a half step, it is the leading tone, the 3rd of the key’s major chord on the 5th.
+Chords in D♯ minor with C𝄪 in them
+A♯
+A♯7
+Chords built on D
+Triads
+D
+major
+D · F♯ · A
+Bright and stable: the home chord of a major key.
+Dm
+minor
+D · F · A
+The darker twin: the home chord of a minor key.
+
+### A (♭5) in D♯m
+A
+note
+Outside D♯ minor
+A in D♯ minor
+Degrees count from home, D♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on A
+Triads
+A
+major
+A · C♯ · E
+Bright and stable: the home chord of a major key.
+Am
+minor
+A · C · E
+The darker twin: the home chord of a minor key.
+
+### E (♭2) in D♯m
+E
+note
+Outside D♯ minor
+E in D♯ minor
+Degrees count from home, D♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on E
+Triads
+E
+major
+E · G♯ · B
+Bright and stable: the home chord of a major key.
+Em
+minor
+E · G · B
+The darker twin: the home chord of a minor key.
+
+### B (♭6) in D♯m
+B
+note
+Note ♭6 of D♯ minor
+B in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Chords in D♯ minor with B in them
+G♯m
+B
+E♯°
+Chords built on B
+Triads
+B
+major
+B · D♯ · F♯
+Bright and stable: the home chord of a major key.
+Bm
+minor
+B · D · F♯
+The darker twin: the home chord of a minor key.
+
+### F♯ (♭3) in D♯m
+F♯
+note
+Note ♭3 of D♯ minor
+F♯ in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Chords in D♯ minor with F♯ in them
+D♯m
+B
+F♯
+Chords built on F♯
+Triads
+F♯
+major
+F♯ · A♯ · C♯
+Bright and stable: the home chord of a major key.
+F♯m
+minor
+F♯ · A · C♯
+The darker twin: the home chord of a minor key.
+
+### C♯ (♭7) in D♯m
+C♯
+note
+Note ♭7 of D♯ minor
+C♯ in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Chords in D♯ minor with C♯ in them
+F♯
+C♯
+A♯m
+Chords built on C♯
+Triads
+C♯
+major
+C♯ · E♯ · G♯
+Bright and stable: the home chord of a major key.
+C♯m
+minor
+C♯ · E · G♯
+The darker twin: the home chord of a minor key.
+
+### G♯ (4) in D♯m
+G♯
+note
+Note 4 of D♯ minor
+G♯ in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Chords in D♯ minor with G♯ in them
+G♯m
+A♯7
+C♯
+E♯°
+Chords built on G♯
+Triads
+G♯
+major
+G♯ · B♯ · D♯
+Bright and stable: the home chord of a major key.
+G♯m
+minor
+G♯ · B · D♯
+The darker twin: the home chord of a minor key.
+
+### D♯ (1) in D♯m
+D♯
+note
+Note 1 of D♯ minor
+D♯ in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Chords in D♯ minor with D♯ in them
+D♯m
+G♯m
+B
+Chords built on D♯
+Triads
+D♯
+major
+D♯ · F𝄪 · A♯
+Bright and stable: the home chord of a major key.
+D♯m
+minor
+D♯ · F♯ · A♯
+The darker twin: the home chord of a minor key.
+
+### A♯ (5) in D♯m
+A♯
+note
+Note 5 of D♯ minor
+A♯ in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Chords in D♯ minor with A♯ in them
+D♯m
+A♯
+A♯7
+F♯
+A♯m
+Chords built on A♯
+Triads
+A♯
+major
+A♯ · C𝄪 · E♯
+Bright and stable: the home chord of a major key.
+A♯m
+minor
+A♯ · C♯ · E♯
+The darker twin: the home chord of a minor key.
+
+### E♯ (2) in D♯m
+E♯
+note
+Note 2 of D♯ minor
+E♯ in D♯ minor
+Degrees count from home, D♯, against the major scale.
+Chords in D♯ minor with E♯ in them
+A♯
+A♯7
+C♯
+A♯m
+E♯°
+Chords built on E♯
+Triads
+E♯
+major
+E♯ · G𝄪 · B♯
+Bright and stable: the home chord of a major key.
+E♯m
+minor
+E♯ · G♯ · B♯
+The darker twin: the home chord of a minor key.
+
+### D♯ (6) in F♯m
+D♯
+note
+Outside F♯ minor
+D♯ in F♯ minor
+Degrees count from home, F♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on D♯
+Triads
+D♯
+major
+D♯ · F𝄪 · A♯
+Bright and stable: the home chord of a major key.
+D♯m
+minor
+D♯ · F♯ · A♯
+The darker twin: the home chord of a minor key.
+
+### A♯ (3) in F♯m
+A♯
+note
+Outside F♯ minor
+A♯ in F♯ minor
+Degrees count from home, F♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on A♯
+Triads
+A♯
+major
+A♯ · C𝄪 · E♯
+Bright and stable: the home chord of a major key.
+A♯m
+minor
+A♯ · C♯ · E♯
+The darker twin: the home chord of a minor key.
+
+### E♯ (7) in F♯m
+E♯
+note
+The raised 7th of F♯ minor
+E♯ in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Not in the natural minor scale: raised a half step, it is the leading tone, the 3rd of the key’s major chord on the 5th.
+Chords in F♯ minor with E♯ in them
+C♯
+C♯7
+Chords built on E♯
+Triads
+E♯
+major
+E♯ · G𝄪 · B♯
+Bright and stable: the home chord of a major key.
+E♯m
+minor
+E♯ · G♯ · B♯
+The darker twin: the home chord of a minor key.
+
+### C (♭5) in F♯m
+C
+note
+Outside F♯ minor
+C in F♯ minor
+Degrees count from home, F♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on C
+Triads
+C
+major
+C · E · G
+Bright and stable: the home chord of a major key.
+Cm
+minor
+C · E♭ · G
+The darker twin: the home chord of a minor key.
+
+### G (♭2) in F♯m
+G
+note
+Outside F♯ minor
+G in F♯ minor
+Degrees count from home, F♯, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on G
+Triads
+G
+major
+G · B · D
+Bright and stable: the home chord of a major key.
+Gm
+minor
+G · B♭ · D
+The darker twin: the home chord of a minor key.
+
+### D (♭6) in F♯m
+D
+note
+Note ♭6 of F♯ minor
+D in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Chords in F♯ minor with D in them
+Bm
+D
+G♯°
+Chords built on D
+Triads
+D
+major
+D · F♯ · A
+Bright and stable: the home chord of a major key.
+Dm
+minor
+D · F · A
+The darker twin: the home chord of a minor key.
+
+### A (♭3) in F♯m
+A
+note
+Note ♭3 of F♯ minor
+A in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Chords in F♯ minor with A in them
+F♯m
+D
+A
+Chords built on A
+Triads
+A
+major
+A · C♯ · E
+Bright and stable: the home chord of a major key.
+Am
+minor
+A · C · E
+The darker twin: the home chord of a minor key.
+
+### E (♭7) in F♯m
+E
+note
+Note ♭7 of F♯ minor
+E in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Chords in F♯ minor with E in them
+A
+E
+C♯m
+Chords built on E
+Triads
+E
+major
+E · G♯ · B
+Bright and stable: the home chord of a major key.
+Em
+minor
+E · G · B
+The darker twin: the home chord of a minor key.
+
+### B (4) in F♯m
+B
+note
+Note 4 of F♯ minor
+B in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Chords in F♯ minor with B in them
+Bm
+C♯7
+E
+G♯°
+Chords built on B
+Triads
+B
+major
+B · D♯ · F♯
+Bright and stable: the home chord of a major key.
+Bm
+minor
+B · D · F♯
+The darker twin: the home chord of a minor key.
+
+### F♯ (1) in F♯m
+F♯
+note
+Note 1 of F♯ minor
+F♯ in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Chords in F♯ minor with F♯ in them
+F♯m
+Bm
+D
+Chords built on F♯
+Triads
+F♯
+major
+F♯ · A♯ · C♯
+Bright and stable: the home chord of a major key.
+F♯m
+minor
+F♯ · A · C♯
+The darker twin: the home chord of a minor key.
+
+### C♯ (5) in F♯m
+C♯
+note
+Note 5 of F♯ minor
+C♯ in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Chords in F♯ minor with C♯ in them
+F♯m
+C♯
+C♯7
+A
+C♯m
+Chords built on C♯
+Triads
+C♯
+major
+C♯ · E♯ · G♯
+Bright and stable: the home chord of a major key.
+C♯m
+minor
+C♯ · E · G♯
+The darker twin: the home chord of a minor key.
+
+### G♯ (2) in F♯m
+G♯
+note
+Note 2 of F♯ minor
+G♯ in F♯ minor
+Degrees count from home, F♯, against the major scale.
+Chords in F♯ minor with G♯ in them
+C♯
+C♯7
+E
+C♯m
+G♯°
+Chords built on G♯
+Triads
+G♯
+major
+G♯ · B♯ · D♯
+Bright and stable: the home chord of a major key.
+G♯m
+minor
+G♯ · B · D♯
+The darker twin: the home chord of a minor key.
+
+### F♯ (6) in Am
+F♯
+note
+Outside A minor
+F♯ in A minor
+Degrees count from home, A, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on F♯
+Triads
+F♯
+major
+F♯ · A♯ · C♯
+Bright and stable: the home chord of a major key.
+F♯m
+minor
+F♯ · A · C♯
+The darker twin: the home chord of a minor key.
+
+### C♯ (3) in Am
+C♯
+note
+Outside A minor
+C♯ in A minor
+Degrees count from home, A, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on C♯
+Triads
+C♯
+major
+C♯ · E♯ · G♯
+Bright and stable: the home chord of a major key.
+C♯m
+minor
+C♯ · E · G♯
+The darker twin: the home chord of a minor key.
+
+### G♯ (7) in Am
+G♯
+note
+The raised 7th of A minor
+G♯ in A minor
+Degrees count from home, A, against the major scale.
+Not in the natural minor scale: raised a half step, it is the leading tone, the 3rd of the key’s major chord on the 5th.
+Chords in A minor with G♯ in them
+E
+E7
+Chords built on G♯
+Triads
+G♯
+major
+G♯ · B♯ · D♯
+Bright and stable: the home chord of a major key.
+G♯m
+minor
+G♯ · B · D♯
+The darker twin: the home chord of a minor key.
+
+### E♭ (♭5) in Am
+E♭
+note
+Outside A minor
+E♭ in A minor
+Degrees count from home, A, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on E♭
+Triads
+E♭
+major
+E♭ · G · B♭
+Bright and stable: the home chord of a major key.
+E♭m
+minor
+E♭ · G♭ · B♭
+The darker twin: the home chord of a minor key.
+
+### B♭ (♭2) in Am
+B♭
+note
+Outside A minor
+B♭ in A minor
+Degrees count from home, A, against the major scale.
+It is not one of the key’s seven notes.
+Chords built on B♭
+Triads
+B♭
+major
+B♭ · D · F
+Bright and stable: the home chord of a major key.
+B♭m
+minor
+B♭ · D♭ · F
+The darker twin: the home chord of a minor key.
+
+### F (♭6) in Am
+F
+note
+Note ♭6 of A minor
+F in A minor
+Degrees count from home, A, against the major scale.
+Chords in A minor with F in them
+Dm
+F
+B°
+Chords built on F
+Triads
+F
+major
+F · A · C
+Bright and stable: the home chord of a major key.
+Fm
+minor
+F · A♭ · C
+The darker twin: the home chord of a minor key.
+
+### C (♭3) in Am
+C
+note
+Note ♭3 of A minor
+C in A minor
+Degrees count from home, A, against the major scale.
+Chords in A minor with C in them
+Am
+F
+C
+Chords built on C
+Triads
+C
+major
+C · E · G
+Bright and stable: the home chord of a major key.
+Cm
+minor
+C · E♭ · G
+The darker twin: the home chord of a minor key.
+
+### G (♭7) in Am
+G
+note
+Note ♭7 of A minor
+G in A minor
+Degrees count from home, A, against the major scale.
+Chords in A minor with G in them
+C
+G
+Em
+Chords built on G
+Triads
+G
+major
+G · B · D
+Bright and stable: the home chord of a major key.
+Gm
+minor
+G · B♭ · D
+The darker twin: the home chord of a minor key.
+
+### D (4) in Am
+D
+note
+Note 4 of A minor
+D in A minor
+Degrees count from home, A, against the major scale.
+Chords in A minor with D in them
+Dm
+E7
+G
+B°
+Chords built on D
+Triads
+D
+major
+D · F♯ · A
+Bright and stable: the home chord of a major key.
+Dm
+minor
+D · F · A
+The darker twin: the home chord of a minor key.
+
+### A (1) in Am
+A
+note
+Note 1 of A minor
+A in A minor
+Degrees count from home, A, against the major scale.
+Chords in A minor with A in them
+Am
+Dm
+F
+Chords built on A
+Triads
+A
+major
+A · C♯ · E
+Bright and stable: the home chord of a major key.
+Am
+minor
+A · C · E
+The darker twin: the home chord of a minor key.
+
+### E (5) in Am
+E
+note
+Note 5 of A minor
+E in A minor
+Degrees count from home, A, against the major scale.
+Chords in A minor with E in them
+Am
+E
+E7
+C
+Em
+Chords built on E
+Triads
+E
+major
+E · G♯ · B
+Bright and stable: the home chord of a major key.
+Em
+minor
+E · G · B
+The darker twin: the home chord of a minor key.
+
+### B (2) in Am
+B
+note
+Note 2 of A minor
+B in A minor
+Degrees count from home, A, against the major scale.
+Chords in A minor with B in them
+E
+E7
+G
+Em
+B°
+Chords built on B
+Triads
+B
+major
+B · D♯ · F♯
+Bright and stable: the home chord of a major key.
+Bm
+minor
+B · D · F♯
+The darker twin: the home chord of a minor key.

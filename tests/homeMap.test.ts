@@ -303,3 +303,48 @@ describe('F25: the lowest row continues the map from bottom to top', () => {
     for (const [a, b] of [[3, b0], [7, b0], [4, b0 + 1], [6, b0 + 1]]) d(a, b).forEach((v, i) => expect(v).toBeCloseTo(ref[i], 9));
   });
 });
+
+// RR6.19, RR2E4: Beginner's one name for a chord takes the key's letter on an E♯, B♯, F♭ or C♭ root only for the key's
+// own chords: F major in F♯ major is F, not E♯ (E♯ G𝄪 B♯); Fm in D♯ minor, not E♯m. E♯° (vii°) keeps E♯
+import { chordOf as chordOf6 } from '../src/view/chordRead';
+describe('RR2E4: Beginner never names a chord from outside the key on E♯, B♯, F♭ or C♭', () => {
+  it('all 24 keys, every chord the map draws', () => {
+    const bad: string[] = [];
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const key = { tonic: tonicName(r, k), kind: k }, scale = keySpelled(r, k);
+      for (const t of homeMap(r, k).triangles.filter(x => !x.faded)) {
+        const nm = beginnerChordName(t.chord.replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫'), key), c = chordOf6(nm);
+        const own = !!c && c.notes.every(n => scale.includes(n.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭')));
+        if (c && /^(E♯|B♯|F♭|C♭)$/.test(c.root) && !own) bad.push(`${nm} in ${key.tonic}${k}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+  it('F and Fm in F♯ major and D♯ minor; E♯° stays the key’s vii° and ii°', () => {
+    for (const key of [{ tonic: 'F♯', kind: '' as const }, { tonic: 'D♯', kind: 'm' as const }]) {
+      expect(beginnerChordName('E♯', key)).toBe('F');
+      expect(beginnerChordName('E♯m', key)).toBe('Fm');
+      expect(beginnerChordName('E♯°', key)).toBe('E♯°');
+    }
+    // a root players write keeps the key's letter, as charts do: A♯ (V of vi) in F♯ major, G♭m (the borrowed iv) in D♭
+    expect(beginnerChordName('A♯', { tonic: 'F♯', kind: '' })).toBe('A♯');
+    expect(beginnerChordName('G♭m', { tonic: 'D♭', kind: '' })).toBe('G♭m');
+  });
+});
+
+// RR6.19, RR2E9 (and RR2E2 for the faded repeats): a fret of the key's own notes is named by the key, a faded repeat too:
+// D♭ major's and B♭ minor's faded C𝄫 is drawn "B♭ / C𝄫", never "A♯ / C𝄫"
+import { noteLines } from '../src/view/homeMap';
+describe('RR2E9: every point on a fret of the key’s notes, faded or not, is drawn first by the key’s name', () => {
+  it('all 24 keys, both levels that draw repeats', () => {
+    const bad: string[] = [];
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const own = keySpelled(r, k).map(n => n.replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫'));
+      for (const n of homeMap(r, k, 1).notes) for (const lv of ['intermediate', 'advanced'] as const) {
+        const f = fret([n.a, n.b]), want = own.find(x => pc5(x) === ((f % 12) + 12) % 12), first = noteLines(n.names, f, n.used, lv, [r, k]).lines[0]?.replace(/ \(.*\)$/, '');
+        if (want && first !== want) bad.push(`${tonicName(r, k)}${k} ${n.a},${n.b}: ${first}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

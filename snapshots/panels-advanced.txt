@@ -1251,7 +1251,6 @@ keeps B–D · G → G♯ (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 B
-VII
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps B · G → F♯ (−1), D → D♯ (+1)
@@ -3453,7 +3452,6 @@ Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. Here it lands back in the key.
 keeps C · E♭ → E (+1), G → A (+2)
 B
-VII
 Slide
 The 3rd is kept; root and 5th both slide down a half step, and minor turns major.
 C → B (−1), G → F♯ (−1)
@@ -3979,7 +3977,6 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 C → B (−1), E♭ → E (+1)
 B
-VII
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 A♭ → F♯ (−2), C → B (−1)
@@ -4185,7 +4182,7 @@ What leads here
 Ranked for C major: the strongest and commonest first.
 A♭
 ♭VI → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way home: the Aeolian cadence ♭VI–♭VII–I of rock and film.
 A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
 F
@@ -4511,7 +4508,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
 keeps G · E♭ → D (−1), B♭ → B (+1)
 B
-VII
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 G → F♯ (−1), B♭ → B (+1)
@@ -5051,7 +5047,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
 keeps A · D → C (−2), F♯ → F (−1)
 B
-VII
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps F♯ · D → D♯ (+1), A → B (+2)
@@ -5707,7 +5702,6 @@ F♯
 5
 Bright and stable: home in a major key, and its I, IV and V.
 Outside C major
-· VII
 V of iii
 : A secondary dominant: its 3rd, D♯, is a leading tone to E, so for a moment Em sounds like home (B → Em, V/iii → iii).
 From C:
@@ -5717,12 +5711,10 @@ TD₁₂ 12.11
 Where it goes
 Where it can go next, the strongest first.
 Em
-VII → iii
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B · D♯ → E (+1), F♯ → G (+1)
 C
-VII → I
 Up a half step
 home
 The root rises a half step.
@@ -5730,8 +5722,7 @@ B → C (+1), D♯ → E (+1), F♯ → G (+1)
 What leads here
 Ranked for C major: the strongest and commonest first.
 F♯7
-V7/VII → VII
-Secondary dominant
+Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 tritone: 6 half steps
@@ -5742,7 +5733,6 @@ E
 B
 D♯
 C7
-subV7/VII → VII
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 C → B (−1), E → D♯ (−1), G → F♯ (−1), B♭ → B (+1)
@@ -6065,7 +6055,6 @@ Slide
 The 3rd is kept; root and 5th both slide down a half step, and minor turns major.
 keeps B♭ · G → G♭ (−1), D → D♭ (−1)
 B
-VII
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches.
 G → F♯ (−1), B♭ → B (+1), D → D♯ (+1)
@@ -9849,7 +9838,6 @@ keeps D–F · B♭ → B (+1)
 Chromatic moves
 Color shifts by one or no shared note: the sound of film scores.
 D
-VII
 Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. It leaves the key behind.
 keeps D · B♭ → A (−1), F → F♯ (+1)
@@ -12145,7 +12133,6 @@ Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a dark, shadowy shift. Here it lands back in the key.
 keeps E♭ · G♭ → G (+1), B♭ → C (+2)
 D
-VII
 Slide
 The 3rd is kept; root and 5th both slide down a half step, and minor turns major.
 E♭ → D (−1), B♭ → A (−1)
@@ -12666,7 +12653,6 @@ Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 E♭ → D (−1), G♭ → G (+1)
 D
-VII
 Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 C♭ → A (−2), E♭ → D (−1)
@@ -12848,7 +12834,7 @@ What leads here
 Ranked for E♭ major: the strongest and commonest first.
 C♭
 ♭VI → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way home: the Aeolian cadence ♭VI–♭VII–I of rock and film.
 C♭ → D♭ (+2), E♭ → F (+2), G♭ → A♭ (+2)
 A♭
@@ -13172,7 +13158,6 @@ Chromatic mediant (major 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
 keeps B♭ · G♭ → F (−1), D♭ → D (+1)
 D
-VII
 Chromatic mediant (major 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 B♭ → A (−1), D♭ → D (+1)
@@ -13670,7 +13655,6 @@ Chromatic mediant (minor 3rd up)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift. Here it lands back in the key.
 keeps C · F → E♭ (−2), A → A♭ (−1)
 D
-VII
 Chromatic mediant (minor 3rd down)
 Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.
 keeps A · F → F♯ (+1), C → D (+2)
@@ -14348,7 +14332,6 @@ A
 5
 Bright and stable: home in a major key, and its I, IV and V.
 Outside E♭ major
-· VII
 V of iii
 : A secondary dominant: its 3rd, F♯, is a leading tone to G, so for a moment Gm sounds like home (D → Gm, V/iii → iii).
 From E♭:
@@ -14358,12 +14341,10 @@ TD₁₂ 12.11
 Where it goes
 Where it can go next, the strongest first.
 Gm
-VII → iii
 Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps D · F♯ → G (+1), A → B♭ (+1)
 E♭
-VII → I
 Up a half step
 home
 The root rises a half step.
@@ -14371,8 +14352,7 @@ D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
 What leads here
 Ranked for E♭ major: the strongest and commonest first.
 A7
-V7/VII → VII
-Secondary dominant
+Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps A · C♯ → D (+1), E → D (−2), G → F♯ (−1)
 tritone: 6 half steps
@@ -14383,7 +14363,6 @@ G
 D
 F♯
 E♭7
-subV7/VII → VII
 Tritone substitute
 The same tritone as the dominant 7th, with the bass a half step above the target.
 E♭ → D (−1), G → F♯ (−1), B♭ → A (−1), D♭ → D (+1)
@@ -14396,13 +14375,11 @@ Same root, the 3rd drops a half step: major turns minor.
 keeps D–A · F♯ → F (−1)
 R
 Bm
-VII → ♭vi
 Relative minor
 Two notes shared, same key signature: the 5th rises a whole step. The usual way to turn to the darker side of the same key.
 keeps D–F♯ · A → B (+2)
 L
 F♯m
-VII → ♭iii
 Leading-tone exchange
 Two notes shared: the root falls a half step to become the 5th of a minor chord a major 3rd up. Often stands in for the original chord.
 keeps F♯–A · D → C♯ (−1)
@@ -14715,7 +14692,6 @@ Slide
 The 3rd is kept; root and 5th both slide down a half step, and minor turns major.
 B♭ → A (−1), F → E (−1)
 D
-VII
 Hexatonic pole
 No note kept, yet every voice moves only a half step: the most distant triad a smooth move reaches.
 B♭ → A (−1), D♭ → D (+1), F → F♯ (+1)
@@ -18899,9 +18875,8 @@ Where it goes
 What the ear expects next, the strongest and commonest first.
 E
 ♭VI → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 C♯
 ♭VI → V
@@ -19220,9 +19195,8 @@ the Andalusian descent begins: home steps down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 D
 ♭VI → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 Bm
 iv → ♭VII
@@ -20579,9 +20553,8 @@ Where it goes
 What the ear expects next, the strongest and commonest first.
 E
 ♭VImaj7 → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 D → E (+2), F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 C♯
 ♭VImaj7 → V
@@ -20813,9 +20786,8 @@ the Andalusian descent begins: home steps down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → D (+1)
 D
 ♭VI → ♭VII7
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 keeps D · F♯ → E (−2), A → G♯ (−1)
 Bm
 iv → ♭VII7
@@ -23252,7 +23224,7 @@ keeps B · E → D♯ (−1), G → F♯ (−1)
 What leads here
 Ranked for F♯ minor: the strongest and commonest first.
 B7
-Secondary dominant
+Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 tritone: 6 half steps
@@ -25022,9 +24994,8 @@ Where it goes
 What the ear expects next, the strongest and commonest first.
 G
 ♭VI → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 F → G (+2), A → B (+2), C → D (+2)
 E
 ♭VI → V
@@ -25341,9 +25312,8 @@ the Andalusian descent begins: home steps down a whole step
 A → G (−2), C → B (−1), E → D (−2)
 F
 ♭VI → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 F → G (+2), A → B (+2), C → D (+2)
 Dm
 iv → ♭VII
@@ -26670,9 +26640,8 @@ Where it goes
 What the ear expects next, the strongest and commonest first.
 G
 ♭VImaj7 → ♭VII
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 F → G (+2), A → G (−2), C → B (−1), E → D (−2)
 E
 ♭VImaj7 → V
@@ -26902,9 +26871,8 @@ the Andalusian descent begins: home steps down a whole step
 A → G (−2), C → B (−1), E → F (+1)
 F
 ♭VI → ♭VII7
-Aeolian rise
+Up a whole step to ♭VII
 ♭VI–♭VII, on the way back to i without a leading tone.
-the Aeolian rise: up a whole step, on toward home
 keeps F · A → G (−2), C → B (−1)
 Dm
 iv → ♭VII7
@@ -29309,7 +29277,7 @@ keeps D · G → F♯ (−1), B♭ → A (−1)
 What leads here
 Ranked for A minor: the strongest and commonest first.
 D7
-Secondary dominant
+Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.
 keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 tritone: 6 half steps

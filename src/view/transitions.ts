@@ -40,7 +40,7 @@ export const chordName = (root: string, q: Quality) => root + q;
 const NUMERALS: Record<'' | 'm', Record<number, Partial<Record<'' | 'm' | '°', string>>>> = {
   '': { 0: { '': 'I', m: 'i' }, 1: { '': '♭II', '°': '♯i°' }, 2: { '': 'II', m: 'ii', '°': 'ii°' }, 3: { '': '♭III', m: '♭iii', '°': '♯ii°' },
     4: { '': 'III', m: 'iii', '°': 'iii°' }, 5: { '': 'IV', m: 'iv' }, 6: { '°': '♯iv°' }, 7: { '': 'V', m: 'v' },
-    8: { '': '♭VI', m: '♭vi', '°': '♯v°' }, 9: { '': 'VI', m: 'vi' }, 10: { '': '♭VII' }, 11: { '': 'VII', '°': 'vii°' } },
+    8: { '': '♭VI', m: '♭vi', '°': '♯v°' }, 9: { '': 'VI', m: 'vi' }, 10: { '': '♭VII' }, 11: { '°': 'vii°' } },
   m: { 0: { m: 'i', '': 'I' }, 1: { '': '♭II' }, 2: { '': 'II', m: 'ii', '°': 'ii°' }, 3: { '': 'III' }, 5: { m: 'iv', '': 'IV' },
     6: { '°': '♯iv°' }, 7: { m: 'v', '': 'V' }, 8: { '': 'VI' }, 10: { '': 'VII' }, 11: { '°': 'vii°' } },
 };
@@ -89,8 +89,9 @@ interface NoteMove { key: 'major' | 'minor'; kind: 'in' | 'out'; from: string; t
 export const METAPHOR = /\b(parent|parent's|sibling|sibling's|engine|engines|house|furniture|shadow|world|tonic shade|deeper shade|dull|dimmer|tilts|departure|dissolved|doorknob|doorbell|dynasty|pedigree|caste|ancestor)\b/i;
 /** Quoted lines that name a move by a term that is not standard, or not standard for this move (RRA4): "the backdoor"
  *  for the plain ♭VII triad (the backdoor cadence is ♭VII7 → I), "the minor half cadence" for iv → V, "the passing
- *  step", "widens", "the chain". Hidden like the metaphors; the app's own label and reason cover each move. */
-export const NONSTANDARD = /\bthe backdoor\b|half cadence|passing step|\bwidens\b|along the chain|hands over/i;
+ *  step", "widens", "the chain", "the Aeolian rise" (the app's old label for ♭VI → ♭VII; the standard term is the Aeolian
+ *  cadence, ♭VI–♭VII–I, which the app's own reason names: RR2E14). Hidden like the metaphors; the app's own label and reason cover each move. */
+export const NONSTANDARD = /\bthe backdoor\b|half cadence|passing step|\bwidens\b|along the chain|hands over|\bAeolian rise\b/i;
 export const standardLine = (l?: string) => !l || METAPHOR.test(l) || NONSTANDARD.test(l) ? undefined
   : l.replace(/\bsemitone\b/g, 'half step').replace(/\b(a )?whole tone\b/g, (_, a) => `${a ?? ''}whole step`).replace(/\ba tone\b/g, 'a whole step').replace(/colour/g, 'color');
 const LINES = (transitionsJson as unknown as { moves: NoteMove[] }).moves.map(m => ({ ...m, line: standardLine(m.line) }));
@@ -304,7 +305,7 @@ const IN: Record<string, Rule[]> = {
     DOM, SUB,
   ],
   ':♭VII': [
-    r(5, 8, '', 'Aeolian rise', '♭VI–♭VII, on the way home: the Aeolian cadence ♭VI–♭VII–I of rock and film.'),
+    r(5, 8, '', 'Up a whole step to ♭VII', '♭VI–♭VII, on the way home: the Aeolian cadence ♭VI–♭VII–I of rock and film.'),
     r(3, 5, '', 'Descending fifth', 'IV–♭VII–I: a rock move, down a 5th to ♭VII, then up a whole step into home.'),
     r(3, 5, 'm', 'Descending fifth', 'iv–♭VII: the start of jazz’s backdoor progression iv–♭VII7–I.'),
     DOM, SUB,
@@ -361,7 +362,7 @@ const IN: Record<string, Rule[]> = {
   ],
   'm:VII': [
     r(0, 0, 'm', 'Down a whole step', 'The bass steps down a whole step: the first step of the Andalusian cadence i–VII–VI–V.'),
-    r(5, 8, '', 'Aeolian rise', 'VI–VII, on the way back to i without a leading tone.'),
+    r(5, 8, '', 'Up a whole step to ♭VII', 'VI–VII, on the way back to i without a leading tone.'),
     r(3, 5, 'm', 'Descending fifth', 'iv–VII–III: the circle of fifths toward the relative major.'),
     DOM, SUB,
   ],
@@ -422,7 +423,8 @@ export function movesIn(key: Key, t: Triad): In[] {
     if (rule.from === 'dom' && !isTonic && out.some(o => pcOf(o.root) === pcOf(root) && pcOf(o.root) !== pcOf(key.tonic)
       && (o.quality === '' || o.quality === '7'))) continue;
     if (pcOf(root) === pcOf(X) && rq === q) continue;                    // never the chord itself
-    const term = rule.from === 'dom' && !isTonic ? DOM.term : rule.term;
+    // (a secondary dominant only into a chord the key numbers; into any other, its own dominant 7th: RR2E6)
+    const term = rule.from === 'dom' && !isTonic ? (num ? DOM.term : 'Dominant 7th') : rule.term;
     const why = rule.from === 'dom' && !isTonic ? DOM.why : rule.from === 'sub' && !isTonic ? SUB.why : rule.why;
     out.push({ chord: chordName(root, rq), root, quality: rq, numeral, term, why, story: noteMove(key, 'in', numeral, num)?.line,
       ...voiceMoves(chordNotes(root, rq), t.names), rank: 0 });

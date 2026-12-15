@@ -7,8 +7,9 @@ import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
 import { mapBox, type RingGeo } from './rings';
 import { S, HOME, homeStar } from './svg';
-import { drawn, keyNameIn, keyOwn, oneNoteName, ordered } from './homeMap';
-import { functionOf, stepRatio, type Mark } from './theory';
+import { drawn, keyNameIn, noteLines, ordered } from './homeMap';
+import { pureHover } from './notes';
+import { functionOf, type Mark } from './theory';
 
 /** A triangle's two names, the fret's plain one first: a root spelled with a double sharp or flat, or as E♯, B♯,
  *  F♭ or C♭, comes second, as the notes' do (RB8). */
@@ -36,7 +37,8 @@ export interface Layers {
 export const FN_FILL: Record<string, string> = { tonic: '#d7efe2', subdominant: '#fcebc8', dominant: '#f9d4d4', softer: '#fdeaea' };
 /** a minor key's v and VII: dominants with no leading tone, a softer tint of the dominant's (decision 22) */
 export const fnFill = (numeral: string, minor: boolean) => minor && (numeral === 'v' || numeral === 'VII') ? FN_FILL.softer : FN_FILL[functionOf(numeral)];
-export const FN_WORD: Record<string, string> = { tonic: 'home: at rest', subdominant: 'away from home', dominant: 'tension: pulls home' };
+// (one colon a row, after the function's name: "tonic: home, at rest", RR2E16)
+export const FN_WORD: Record<string, string> = { tonic: 'home, at rest', subdominant: 'away from home', dominant: 'tension, pulls home' };
 export const BARE_FILL = '#f1f3f6';
 /** major / minor: a light red ▲, a light blue ▼ */
 export const MAJOR_FILL = '#fbe0de', MINOR_FILL = '#dce8fb';
@@ -166,7 +168,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // places, and notes off the scale (the key's triangles and the tritone's chain). Whatever an interaction
   // uses (the selected chord, a move picked in the panel) comes forward again while it lasts: relight().
   const inKey = new Set(m.keyPlaces.map(p => p.join())), vkey = (q: Pt[]) => q.map(id).sort().join('|');
-  const scaleNotes = new Set([...m.keyPlaces.flatMap(p => tri(...p).map(id)), ...m.tritone.chain.map(id)]);
+  // (a minor key's V, on the raised 7th, is the key's own dominant (decision 4): outside the outline, which is the natural
+  // minor's, but never dimmed as outside the key, nor its notes)
+  const ownV = L.home?.[1] === 'm' ? m.triangles.filter(t => t.numeral === 'V' && !t.faded).map(t => t.place.join()) : [];
+  const scaleNotes = new Set([...m.keyPlaces.flatMap(p => tri(...p).map(id)), ...m.tritone.chain.map(id),
+    ...m.triangles.filter(t => ownV.includes(t.place.join())).flatMap(t => tri(...t.place).map(id))]);
   const dimTri = new Map<string, SVGElement>(), dimNote = new Map<string, SVGElement>(), dimEdge: [SVGElement, string, string][] = [];
   let litSel: string[] = [], litMove: string[] = [];
   function relight() {
@@ -217,7 +223,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     if (!(t.faded && beginner)) g.append(S('text', { x: cx, y: cy + dy, 'font-size': fsName, 'font-weight': 700, ...lab }, txt));
     if (showDist) g.append(S('text', { x: cx, y: cy + FS * 0.95 * ts, 'font-size': FS * 0.68 * ts, 'font-weight': 500, ...lab }, dist));
     if (t.faded) g.append(S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.8, 'pointer-events': 'none' }));   // repeats, there for continuity: well back
-    if (L.scale && !inKey.has(t.place.join())) {        // outside the scale boundary: one shade further back
+    if (L.scale && !inKey.has(t.place.join()) && !ownV.includes(t.place.join())) {        // outside the scale boundary: one shade further back
       const o = S('polygon', { points: pts(q), fill: 'var(--map-bg)', 'fill-opacity': 0.6, 'pointer-events': 'none' });
       g.append(o); dimTri.set(vkey(q), o);
     }
@@ -303,13 +309,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       // measured from the key's tonic, as the note panel measures it (finding M5: it was measured from C in every key)
       // (as the note panel words it: the ratio folded into the octave, then its cents; one tooltip with the lattice line
       // below, where there is one: RB5)
-      if (advanced && home && !geo) {     // (not on the rings: they close only in 12-TET, RB4)
-        const da = n.a - home.a, db = n.b - home.b, hn = drawn(home.names[0].replace(/ \(.*\)$/, ''));
-        const [num, den] = stepRatio([da, db]), c = 1200 * Math.log2(num / den), f = fret([da, db]) * 100;
-        const dev = ((c - f + 1800) % 1200) - 600, nm = drawn(ordered(n.names)[0].replace(/ \(.*\)$/, ''));
-        const pw = (k: number, b: string) => (k === 0 ? '' : `${b}${k === 1 ? '' : String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d])}`);
-        tips.push(`${nm}: ${num}/${den} (${[pw(da, '3'), pw(db, '5')].filter(Boolean).join('·') || '1'} on the lattice) above ${hn}, ${c.toFixed(1)}¢, octaves folded; its fret is ${f}¢, ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ away`);
-      }
+      if (advanced && home && !geo) tips.push(pureHover([n.a - home.a, n.b - home.b], drawn(home.names[0].replace(/ \(.*\)$/, '')), drawn(n.names[0].replace(/ \(.*\)$/, ''))));   // (not on the rings: they close only in 12-TET, RB4)
       hit.addEventListener('click', e => {
         e.stopPropagation();
         // a repeat picks the note where the map uses it, and an arrow shows the way
@@ -334,29 +334,17 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
     if (n.root) g.append(homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));
-    // A spelling with a double sharp or flat (F♯♯, where the lattice reaches G a comma off, by another chain of
-    // 5ths and 3rds) comes second, in italics, under the fret's plain name (G): the guitar's name first, the
-    // lattice's kept. Single sharps and flats keep the lattice's order (C♯ / D♭)
-    // (not where the double sharp is the key's own spelling: C𝄪, the raised 7th of D♯ minor, comes first, with its degree)
-    const dbl = n.names.length === 2 && /♯♯|♭♭/.test(n.names[0]) && !keyOwn(n.names[0]);
-    // Beginner: one name, the fret's; a repeat, none (the order is the one the note panel takes its title from)
-    // (Beginner: one name, the key's or the fret's plain one, with its degree; above it, a key's own note under the key's
-    // name alone: decision 21, R7E5–R7E7)
-    const keyNote = L.home ? keyNameIn(n.names, ...L.home) : null, f = fret([n.a, n.b]);
-    const lines = beginner ? (n.used ? [L.home ? oneNoteName(n.names, f, ...L.home) : ordered(n.names)[0]] : [])
-      : keyNote && n.used ? [keyNote.includes('(') ? keyNote : L.home ? oneNoteName([keyNote], f, ...L.home) : keyNote] : ordered(n.names);
-    lines.forEach((ln, i) => {
-      // a second name is the other spelling of the same fret: it carries no degree (finding M4)
-      // (the fret's plain name over a lattice detour carries no degree either: the degree belongs to another point, D (♭6)
-      // at 8/5 where this one is C𝄪, 25/16, in F♯ major)
-      const lattice = dbl && i === 1 && !beginner, txt = drawn(n.used && i === 0 && !dbl ? ln : ln.replace(/ \(.*\)$/, ''));
+    // (the names drawn, a level's: homeMap's noteLines, which the note panel's title follows)
+    const f = fret([n.a, n.b]), { lines, swapped } = noteLines(n.names, f, n.used, L.level ?? 'intermediate', L.home);
+    lines.forEach((txt, i) => {
+      const lattice = swapped && i === 1 && !beginner;
       g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.8, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',
         fill: lattice ? mute : ink, 'text-anchor': 'middle' }, txt));
     });
-    if (dbl) {
-      const plain = n.names[1].replace(/ \(.*\)$/, ''), spelled = n.names[0].replace(/ \(.*\)$/, '').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
-      tips.push(`${plain} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${plain}`);
-    }
+    // the name drawn first is not the lattice's (D over C𝄪; the key's G♯ over the lower A♭ in A minor, 48/25, where the
+    // leading tone's own point is 15/8): said before the pure pitch, which is the lattice point's (RR2E7)
+    const first = drawn((lines[0] ?? ordered(n.names)[0]).replace(/ \(.*\)$/, '')), spelled = drawn(n.names[0].replace(/ \(.*\)$/, ''));
+    if (first !== spelled && (swapped || n.used && !beginner)) tips.unshift(`${first} on the guitar. On the lattice this point is ${spelled}, reached by another chain of 5ths and 3rds than ${first}`);
     if (tips.length) g.querySelector('circle')?.append(S('title', {}, tips.join('. ')));
     if (dist) g.append(S('text', { x, y: y + NR * ((one ? 0.36 : 0.56) + sh), 'font-size': FS * 0.48, fill: mute, 'text-anchor': 'middle' }, dist));
     if (L.scale && !scaleNotes.has(id([n.a, n.b]))) { g.style.opacity = '0.4'; dimNote.set(id([n.a, n.b]), g); }

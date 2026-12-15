@@ -201,9 +201,13 @@ const MOTION: Record<number, [string, string]> = {
   11: ['Down a half step', 'The root slides down a half step.'],
 };
 /** the move named as it holds in a key where its numerals do not: what the chord itself does, or its root motion */
-export function asMotion(c: TypedChord, r: Resolution): { term: string; about: string } {
+export function asMotion(c: TypedChord, r: Resolution, numbered = true): { term: string; about: string } {
   const fam = family(c), t = r.chord.name, iv = mod(pcOf(r.chord.root) - pcOf(c.root), 12);
+  // (a secondary dominant is the dominant of a chord the key numbers; into any other chord, D♭7 → G♭ in C, it is that
+  // chord's own dominant 7th: RR2E6. An augmented triad into one is named by its root motion)
   if (fam === 'dom' || fam === 'aug') {
+    if (iv === 5 && !numbered) return fam === 'dom' ? { term: 'Dominant 7th', about: `Its 3rd rises a half step to ${r.chord.root}, its 7th falls to ${t}’s 3rd: for a moment ${t} sounds like home.` }
+      : { term: MOTION[5][0], about: MOTION[5][1] };
     if (iv === 5) return { term: 'Secondary dominant', about: `Its 3rd rises a half step to ${r.chord.root}${fam === 'dom' ? `, its 7th falls to ${t}’s 3rd` : ''}: for a moment ${t} sounds like home.` };
     if (iv === 11) return { term: 'Tritone substitute', about: `It shares its tritone with the dominant 7th of ${t}, a tritone away, and resolves to ${t} with its root sliding down a half step.` };
     if (iv === 1 || iv === 2) return { term: 'Deceptive resolution', about: `It points at the chord a 5th below, but the bass steps up to ${t} instead.` };

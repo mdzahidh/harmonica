@@ -65,8 +65,8 @@ describe('DEEP-2: pure pitch from the point clicked, at Advanced only (N5)', () 
     expect(purePitch(2, 0, 'C', 'D')[0]).toBe('From C: 9/8 (3² on the lattice), 203.9¢ above C, octaves folded.');
     expect(purePitch(-2, 1, 'C', 'D')[0]).toBe('From C: 10/9 (3⁻²·5 on the lattice), 182.4¢ above C, octaves folded.');
     // the fret is 200¢: the D of V is 3.9¢ above it, the D of ii 17.6¢ below
-    expect(purePitch(2, 0, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure interval is +3.9¢ from it.');
-    expect(purePitch(-2, 1, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure interval is −17.6¢ from it.');
+    expect(purePitch(2, 0, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure note is 3.9¢ above it.');   // (RR2E12: one reading of the sign)
+    expect(purePitch(-2, 1, 'C', 'D').at(-1)).toBe('Its fret is 200¢ above C: the pure note is 17.6¢ below it.');
   });
   it('RB9: a point on home’s own fret is a comma from it, and no harmonic past the 15th is named', () => {
     // 3⁴/5 = 81/5 → 81/80 (four octaves down), 1200·log₂(81/80) = 21.5¢: the syntonic comma, on C’s own fret

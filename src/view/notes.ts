@@ -20,12 +20,13 @@ const T: Record<string, Tone> = {
   '𝄫7': ['𝄫7', 6, 9, [3, -3]], '4': ['4', 3, 5, [-1, 0]], '2': ['2', 1, 2, [2, 0]], '6': ['6', 5, 9, [-1, 1]],
   '9': ['9', 1, 2, [2, 0]], '♭9': ['♭9', 1, 1, [-1, -1]], '13': ['13', 5, 9, [-1, 1]],
 };
-export interface ChordType { sym: string; name: string; group: string; tones: Tone[]; use: string }
-const ct = (sym: string, name: string, group: string, f: string, use: string): ChordType =>
-  ({ sym, name, group, tones: f.split(' ').map(k => T[k]), use });
+/** `plain`: Beginner's words, where `use` names chords by Roman numeral (decision 25: none in a Beginner panel, RR2E1) */
+export interface ChordType { sym: string; name: string; group: string; tones: Tone[]; use: string; plain?: string }
+const ct = (sym: string, name: string, group: string, f: string, use: string, plain?: string): ChordType =>
+  ({ sym, name, group, tones: f.split(' ').map(k => T[k]), use, ...(plain ? { plain } : {}) });
 export const CHORD_TYPES: ChordType[] = [
-  ct('', 'major', 'Triads', '1 3 5', 'Bright and stable: home in a major key, and its I, IV and V.'),
-  ct('m', 'minor', 'Triads', '1 ♭3 5', 'The darker twin: home in a minor key, and ii, iii, vi in a major one.'),
+  ct('', 'major', 'Triads', '1 3 5', 'Bright and stable: home in a major key, and its I, IV and V.', 'Bright and stable: the home chord of a major key.'),
+  ct('m', 'minor', 'Triads', '1 ♭3 5', 'The darker twin: home in a minor key, and ii, iii, vi in a major one.', 'The darker twin: the home chord of a minor key.'),
   ct('7', 'dominant 7th', 'Sevenths', '1 3 5 ♭7', 'Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.'),
   ct('maj7', 'major 7th', 'Sevenths', '1 3 5 7', 'Soft and open: I and IV in jazz, ballads and bossa nova.'),
   ct('m7', 'minor 7th', 'Sevenths', '1 ♭3 5 ♭7', 'Mellow: ii in ii–V–I, and the funk and soul vamp.'),
@@ -64,7 +65,7 @@ const OFF: Record<'' | 'm', Record<number, [string, string][]>> = {
     3: [['♭3', 'the blue note, and the 3rd of the parallel minor (modal mixture: i, ♭III, ♭VI)']],
     6: [['♯4', 'the Lydian 4th, and the leading tone of V: the 3rd of V7/V'], ['♭5', 'the blues’ passing note']],
     8: [['♭6', 'borrowed from the parallel minor (iv, ♭VI)'], ['♯5', 'it leads up to 6: the 3rd of V7/vi']],
-    10: [['♭7', 'the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, the Mixolydian cadence), and the 7th of I7 (V7/IV)']],
+    10: [['♭7', 'the Mixolydian 7th and the blues’ ♭7; the root of the borrowed ♭VII (♭VII → I, sometimes called the Mixolydian cadence), and the 7th of I7 (V7/IV)']],
   },
   m: {
     1: [['♭2', 'the Neapolitan’s root (♭II) and the Phrygian color']],
@@ -138,7 +139,8 @@ export function noteInKey(key: Key, note: string): NoteInKey {
     const tri = numeralOf(key, note, q);
     out.onIt.push({ chord: note + q, numeral: tri, root: note, quality: q },
       { chord: note + q7, numeral: tri.replace(/°$/, 'ø') + (q7 === 'maj7' ? 'maj7' : '7'), root: note, quality: q7 });
-    if (key.kind === 'm' && s === 7) out.onIt.push({ chord: note + '7', numeral: 'V7', root: note, quality: '7' });
+    // (and the key's V, which the chords that hold the note list too: RR2E15)
+    if (key.kind === 'm' && s === 7) out.onIt.push({ chord: note, numeral: 'V', root: note, quality: '' }, { chord: note + '7', numeral: 'V7', root: note, quality: '7' });
   }
   // facts
   const name = pretty(note);
@@ -153,25 +155,44 @@ export function noteInKey(key: Key, note: string): NoteInKey {
   return out;
 }
 
+/** the name a lattice point (da, db) steps from home goes by on the lattice: a 5th is four letters up, a major 3rd two
+ *  (the 3ᵃ·5ᵇ spelling the map's points carry) */
+export const latticeName = (home: string, da: number, db: number) => pretty(spellUp(home, mod(4 * da + 2 * db, 7), mod(7 * da + 4 * db, 12)));
+const sup = (k: number) => String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
+const latticeOf = (da: number, db: number) => [da ? `3${da === 1 ? '' : sup(da)}` : '', db ? `5${db === 1 ? '' : sup(db)}` : ''].filter(Boolean).join('·') || '1';
+/** a pure pitch against its fret, said one way only: the pure note above or below the fret (RR2E12) */
+const againstFret = (dev: number) => Math.abs(dev) < 0.05 ? 'the pure note is on it' : `the pure note is ${Math.abs(dev).toFixed(1)}¢ ${dev > 0 ? 'above' : 'below'} it`;
+const measure = (da: number, db: number) => {
+  const [num, den] = stepRatio([da, db]), c = 1200 * Math.log2(num / den), et = mod(7 * da + 4 * db, 12) * 100;
+  return { num, den, c, et, dev: ((c - et + 1800) % 1200) - 600 };
+};
+/** The Advanced map's hover on a note: the lattice point's ratio above home, its cents and its fret (named by the
+ *  point's own lattice spelling: the ratio is that point's, RR2E7) */
+export function pureHover([da, db]: Pt, home: string, nm: string): string {
+  const { num, den, c, et, dev } = measure(da, db);
+  return `${nm}: ${num}/${den} (${latticeOf(da, db)} on the lattice) above ${home}, ${c.toFixed(1)}¢, octaves folded; its fret is ${et}¢: ${againstFret(dev)}`;
+}
+
 /** A note's pure pitch, for the Advanced note panel (N5): read from the lattice point clicked, (da, db) steps of a
  *  fifth and a major 3rd from home, so the key's two Ds differ (the D of V, 3², is 9/8, 203.9¢; the D of ii, 5·3⁻²,
  *  is 10/9, 182.4¢). The ratio folded into the octave, its cents, the harmonic it is where the steps all go one way,
- *  and how far its fret (12-TET) lies from it. */
+ *  and how far its fret (12-TET) lies from it. Where the point's lattice name is not the name the panel is titled by
+ *  (D over C𝄪 in F♯ major; A minor's lower G♯, on the lattice A♭, 48/25, a diminished octave, where the leading tone's own
+ *  point is 15/8), that is said first, so no ratio is given as another note's (RR2E7). */
 export function purePitch(da: number, db: number, home: string, nm: string): string[] {
-  const sup = (k: number) => String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
-  const lattice = [da ? `3${da === 1 ? '' : sup(da)}` : '', db ? `5${db === 1 ? '' : sup(db)}` : ''].filter(Boolean).join('·') || '1';
-  const [num, den] = stepRatio([da, db]);
-  const c = 1200 * Math.log2(num / den), et = mod(7 * da + 4 * db, 12) * 100, dev = ((c - et + 1800) % 1200) - 600;
+  if (!da && !db) return ['Home: 1/1.'];
+  const lattice = latticeOf(da, db), { num, den, c, et, dev } = measure(da, db), lat = latticeName(home, da, db);
   const n = 3 ** Math.abs(da) * 5 ** Math.abs(db);
   const ord = (k: number) => `${k}${k % 10 === 1 && k % 100 !== 11 ? 'st' : k % 10 === 2 && k % 100 !== 12 ? 'nd' : k % 10 === 3 && k % 100 !== 13 ? 'rd' : 'th'}`;
+  const out = lat === pretty(nm) ? [] : [`On the lattice this point is ${lat}: the same fret as ${nm}, reached by another chain of 5ths and 3rds, so its pure pitch is ${lat}’s.`];
   // (a point on home's own fret is a comma from it: said as that, not as 1178.5¢ above it; RB9)
   const comma = et === 0 && Math.abs(dev) > 1, side = dev < 0 ? 'below' : 'above';
-  const out = [comma ? `From ${home}: ${num}/${den} (${lattice} on the lattice), a comma (${Math.abs(dev).toFixed(1)}¢) ${side} ${home}.`
-    : `From ${home}: ${num}/${den} (${lattice} on the lattice), ${c.toFixed(1)}¢ above ${home}, octaves folded.`];
+  out.push(comma ? `From ${home}: ${num}/${den} (${lattice} on the lattice), a comma (${Math.abs(dev).toFixed(1)}¢) ${side} ${home}.`
+    : `From ${home}: ${num}/${den} (${lattice} on the lattice), ${c.toFixed(1)}¢ above ${home}, octaves folded.`);
   // (a harmonic number only while it teaches: up to the 15th, as 3, 5, 9, 15; the 225th says nothing: RB9)
-  if (n > 1 && n <= 15 && da >= 0 && db >= 0) out.push(`${nm} is the ${ord(n)} harmonic of ${home}, folded into the octave.`);
-  else if (n > 1 && n <= 15 && da <= 0 && db <= 0) out.push(`${home} is the ${ord(n)} harmonic of ${nm}: ${nm} lies under home.`);
-  out.push(comma ? `Its fret is ${home}’s own: 12-TET folds the comma away.`
-    : `Its fret is ${et}¢ above ${home}: the pure interval is ${dev >= 0 ? '+' : '−'}${Math.abs(dev).toFixed(1)}¢ from it.`);
+  // (named by the point's own name, which the ratio belongs to)
+  if (n > 1 && n <= 15 && da >= 0 && db >= 0) out.push(`${lat} is the ${ord(n)} harmonic of ${home}, folded into the octave.`);
+  else if (n > 1 && n <= 15 && da <= 0 && db <= 0) out.push(`${home} is the ${ord(n)} harmonic of ${lat}: ${lat} lies under home.`);
+  out.push(comma ? `Its fret is ${home}’s own: 12-TET folds the comma away.` : `Its fret is ${et}¢ above ${home}: ${againstFret(dev)}.`);
   return out;
 }

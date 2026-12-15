@@ -35,7 +35,7 @@ export const PLAIN_TERM: [RegExp, string, string][] = [
   [/^Parallel (major|minor)/, 'Same root, other mood', 'Same root, other mood'],
   [/^Backdoor/, 'The back way home, from a step below', 'The back way home, from a step below'],
   [/^Mixolydian cadence|^Subtonic cadence/, 'The rock way home: from a step below', 'Up a whole step, rock style'],
-  [/^Aeolian rise/, 'Up a whole step, rock style', 'Up a whole step, rock style'],
+  [/^Up a whole step to ♭VII/, 'Up a whole step, rock style', 'Up a whole step, rock style'],
   [/^To the dominant/, 'Straight to the tension chord', 'Straight to the tension chord'],
   [/^Up a 5th/, 'Rises a 5th: a soft, light move', 'Rises a 5th: a soft, light move'],
   [/^Up a 4th/, 'Up a 4th, onto home', 'Up a 4th'],

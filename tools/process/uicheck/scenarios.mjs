@@ -194,7 +194,7 @@ export const SCENARIOS = [
       check(/v, ♭VII: a softer pull, no leading tone/.test(txt), `A minor legend lacks the softer row: ${txt.slice(0, 200)}`);
       const pc = await t.open('/#0'); await pc.click('button[data-level=intermediate]'); await pc.click('button[data-c=fn]');
       const c = await pc.evaluate(() => document.querySelector('.legend')?.textContent ?? '');
-      check(/dominant: tension: pulls home/.test(c) && !/softer/.test(c), `C major legend: ${c.slice(0, 200)}`); } },
+      check(/dominant: tension, pulls home/.test(c) && /tonic: home, at rest/.test(c) && !/softer/.test(c), `C major legend: ${c.slice(0, 200)}`); } },   // (one colon a row: RR2E16)
 
   { name: 'levels', does: 'Switch between Beginner, Intermediate and Advanced with G7 open in C major: the panel changes, and Beginner reads shortest.',
     async run(t) { const pg = await t.open('/?chord=G'); await type(pg, 'G7'); const len = {};

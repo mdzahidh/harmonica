@@ -23,7 +23,8 @@ describe('ⓘ facts: the keys a chord links', () => {
     for (const t of TRIADS) {
       const f = INFO.keys.fact(ctx([0, ''], t));
       // (the keys by their names in the key list, the chord as they spell it: R7E3, R7E8)
-      const m = f.match(/^(\S+)(?: \(written \S+ there\))? is in (\S+) major and (\S+) major/);
+      // (named from the chord's own spelling where that names two written keys, with the key list's name once: RR2E11)
+      const m = f.match(/^(\S+)(?: \(written \S+ there\))? is in (\S+) major(?: \(listed here as \S+ major\))? and (\S+) major/);
       expect(m, f).not.toBeNull();
       expect(m![1]).toBe(triadName(t));
       const a = scale(m![2]), b = scale(m![3]);
@@ -32,6 +33,11 @@ describe('ⓘ facts: the keys a chord links', () => {
     }
   });
   it('Am: C and G', () => expect(INFO.keys.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toMatch(/^Am is in C major and G major/));
+  it('RR2E11: G♭ is in G♭ major and D♭ major, named from its own spelling, the key list’s name said once', () => {
+    const gb = TRIADS.find(t => triadName(t) === 'G♭');
+    if (gb) expect(INFO.keys.fact(ctx([0, ''], gb))).toMatch(/^G♭ is in G♭ major \(listed here as F♯ major\) and D♭ major, /);
+    for (const t of TRIADS) expect(INFO.keys.fact(ctx([0, ''], t)).match(/listed here as/g)?.length ?? 0, triadName(t)).toBeLessThan(2);
+  });
 });
 
 // RR1.2 H2, RR5.7 RSB9: the open strings are E A D G B E. In A the roots D A E are all open bass strings; in E the
@@ -296,3 +302,66 @@ describe('RRA7: a minor key’s V is its own in the ⓘ facts (decision 22)', ()
     }
   });
 });
+
+// RR6.19: the ⓘ facts of the second fresh read (audits/review-rr7r2-e.md), over every chord the map draws in all 24 keys
+import { chordOf as chordOf6, readIn as readIn6 } from '../src/view/chordRead';
+import { FN_WORD } from '../src/view/mapView';
+import { numeralOf as numeralOf6 } from '../src/view/transitions';
+describe('ⓘ facts, RR6.19', () => {
+  const picks = function* () {
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const m = homeMap(r, k);
+      for (const t of m.triangles.filter(x => !x.faded)) yield { home: [r, k] as [number, '' | 'm'], m, t, sel: shownTriad(t, r, k) };
+    }
+  };
+  const at6 = (home: [number, '' | 'm'], rows: Row[], sel: Triad, selRow: Row, level: 'beginner' | 'intermediate' | 'advanced'): InfoContext =>
+    ({ home, homeName: tonicName(...home) + home[1], keyName: `${tonicName(...home)} ${home[1] ? 'minor' : 'major'}`, rows, sel, selRow, level });
+  it('RR2E6: the into fact quotes the chord panel’s first row: its chord, its numeral and its term', () => {
+    let n = 0;
+    for (const { home, m, t, sel } of picks()) for (const lv of ['intermediate', 'advanced'] as const) {
+      const f = INFO.into.fact(at6(home, m.neighbourhood, sel, t.row, lv)), key = { tonic: tonicName(...home), kind: home[1] };
+      const row = readIn6(chordOf6(triadName(sel))!, { key, keyName: '', homeName: '', triad: sel, row: t.row }, lv).leads[0];
+      if (!row) { expect(f).toBe(''); continue; }
+      n++;
+      expect(f).toContain(` is ${row.other.name}`);
+      // a secondary dominant only into a chord the key numbers; no numeral VII for a major chord on a major key's 7th
+      if (/secondary dominant/.test(f)) expect(numeralOf6(key, sel.names[0], sel.kind), f).not.toBe('');
+      expect(f, f).not.toMatch(/\/VII\b/);
+    }
+    expect(n).toBeGreaterThan(500);
+    const c = (r: number, name: string) => { const m = homeMap(r, ''), t = m.triangles.find(x => !x.faded && triadName(shownTriad(x, r, '')) === name)!;
+      return INFO.into.fact(at6([r, ''], m.neighbourhood, shownTriad(t, r, ''), t.row, 'advanced')); };
+    expect(c(0, 'G♭')).toBe('In C major, the first move that leads to G♭ is D♭7: dominant 7th.');   // G♭: no chord C numbers
+    expect(c(0, 'B')).toBe('In C major, the first move that leads to B is F♯7: dominant 7th.');   // B is V of iii, no VII
+    expect(c(0, 'E')).toBe('In C major, the first move that leads to E is B7 (V7/III): secondary dominant.');
+  }, 60000);
+  it('RR2E8: every P–L loop is spelled with no double sharp or flat in a chord from outside the key', () => {
+    for (const { home, sel } of picks()) {
+      const hex = loopPL(at6(home, [], sel, null as unknown as Row, 'intermediate'), sel), own = keySpelled(...home);
+      const notes = (ch: string) => { const root = ch.replace(/m$/, ''); return [root, spellUp(root, 2, ch.endsWith('m') ? 3 : 4), spellUp(root, 4, 7)]; };
+      const keyChord = (ch: string) => notes(ch).every(x => own.includes(x.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭')))
+        || home[1] === 'm' && !ch.endsWith('m') && pcOf(ch) === (home[0] + 7) % 12;
+      // (the picked chord's pair keeps its name, and a pair with one of the key's chords the key's spelling)
+      for (const i of [2, 4]) if (!keyChord(hex[i]) && !keyChord(hex[i + 1]))
+        expect([hex[i], hex[i + 1]].map(ch => notes(ch).join(' ')).join(' / '), hex.join(' → ')).not.toMatch(/𝄪|𝄫|♯♯|♭♭|^(E♯|B♯|F♭|C♭)/);
+    }
+    expect(loopPL(ctx([10, '']), homeTriadOf(10))).toEqual(['B♭', 'B♭m', 'F♯', 'F♯m', 'D', 'Dm']);
+  });
+  it('RR2E10: into a minor chord the progression is named iiø–V–i', () => {
+    expect(INFO.sub.fact(ctx([0, 'm']))).toMatch(/^iiø–V–i into Cm: Dø7 → G7 → Cm\./);
+    expect(INFO.sub.fact(ctx([0, '']))).toMatch(/^ii–V–I into C: Dm7 → G7 → C\./);
+  });
+  it('RR2E13: the key’s three roots are all a blues’ roots, said in a major home only', () => {
+    expect(INFO.keyFundamentals.fact(ctx([0, '']))).toBe('In C major: F → C → G. They are the IV, I and V of a 12-bar blues in C.');
+    expect(INFO.keyFundamentals.fact(ctx([0, 'm']))).toBe('In E♭ major: A♭ → E♭ → B♭.');
+  });
+  it('RR2E16: Beginner’s keyChords popup has no numeral and no “tritone”; the function legend one colon a row', () => {
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const f = INFO.keyChords.plain!.fact!({ ...ctx([r, k]), level: 'beginner' });
+      expect(f).not.toMatch(/\b(ii|iii|vi|vii°)\b|tritone/);
+    }
+    expect(INFO.keyChords.plain!.lead).not.toMatch(/tritone|\bii\b/);
+    for (const w of Object.values(FN_WORD)) expect(w).not.toMatch(/:/);
+  });
+});
+const homeTriadOf = (r: number) => shownTriad(homeMap(r, '').triangles.find(x => x.home)!, r, '');
