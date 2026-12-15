@@ -61,23 +61,23 @@ caught it.
 | RR2E4 | Medium | Beginner names F "E♯" and Fm "E♯m" in F♯ major and D♯ minor | SPELL-2 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
 | RR2E6 | Medium | The into popup: "secondary dominant" of a chord the key has no place for; V7/VII; A♯7 (V7/♭iii) | INFO-2 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
 | RR2E7 | Medium | Advanced: the lower "G♯ (7)" of a minor key is A♭ (48/25) in its tooltip, not the leading tone's 15/8 | INFO-2 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
-| RR2F1 | High | Neck: a grip is named by the box it sits in, not by its form (F♯m7 242222 "G shape") | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
-| RR2F2 | High | The open Csus4 (x33011) and Gsus4 (3x0013) are refused: "no shape fits" | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
-| RR2F3 | High | x35555 (C6) is on the standard list and never drawn; C6 shows x32253 | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
-| RR2F4 | Medium | Blues scale boxes: an extra ♭5 in box 1, none in boxes 2 and 4 | BLUES-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
-| RR2F5 | Medium | 11th chords: one strained grip in one box; x3333x filtered out (decision 24) | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
-| RR2F6 | Medium | Cadd11 drawn as Csus4, its 3rd removed | VOIC-1 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
-| RR2F7 | Medium | 13th's everyday grip 3x345x never offered; two boxes say no G13 fits | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
-| RR2F8 | Medium | Fingers on the G-family open chords are not the taught ones (Gmaj7 320002 as 3 1 – – – 2) | VOIC-3 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
 | RR2C-low | Low | Pass C's three Low points (RR2C8–RR2C10) | SAY-3 | fresh review RR7.1, second round (audits/review-rr7r2-c.md) | open |
 | RR2D-low | Low | Pass D's nine Low points (RR2D13–RR2D21) | THEORY-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | open |
 | RR2E-low | Low | Pass E's nine Low points (RR2E8–RR2E16) | SPELL-1 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | open |
-| RR2F-low | Low | Pass F's nine Low points (RR2F9–RR2F17) | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
+| RR2F-low | Low | Pass F's nine Low points (RR2F9–RR2F17): F9–F11, F13–F15 fixed (RR6.20, RR6.21); F12 (numerals in the Blues panel at Beginner) and F16 ("Em shape" for a minor chord) wait on Zahid; F17 (C♯ or D♭ blues) kept as a convention | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | open |
 
 ## Closed
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| RR2F1 | High | Neck: a grip is named by the box it sits in, not by its form (F♯m7 242222 "G shape") | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
+| RR2F2 | High | The open Csus4 (x33011) and Gsus4 (3x0013) are refused: "no shape fits" | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
+| RR2F3 | High | x35555 (C6) is on the standard list and never drawn; C6 shows x32253 | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
+| RR2F4 | Medium | Blues scale boxes: an extra ♭5 in box 1, none in boxes 2 and 4 | BLUES-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
+| RR2F5 | Medium | 11th chords: one strained grip in one box; x3333x filtered out (decision 24) | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
+| RR2F6 | Medium | Cadd11 drawn as Csus4, its 3rd removed | VOIC-1 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
+| RR2F7 | Medium | 13th's everyday grip 3x345x never offered; two boxes say no G13 fits | VOIC-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
+| RR2F8 | Medium | Fingers on the G-family open chords are not the taught ones (Gmaj7 320002 as 3 1 – – – 2) | VOIC-3 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.20 |
 | RR2A1 | Medium | bluesMoves: the V7 → I7 row's guide tones land on A7's root and 3rd, not its guide tones | BLUES-4 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | fixed 2026-12-15 RR6.21 |
 | RR2A3 | Medium | fit: the app's fit count is called the 12-bar's tension and release | MODEL-5 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | fixed 2026-12-15 RR6.21 |
 | RR2A4 | Medium | closeTriads: a five-fret root-position diminished triad "does not fit a hand" | VOIC-4 | fresh review RR7.1, second round (audits/review-rr7r2-a.md) | fixed 2026-12-15 RR6.21 |

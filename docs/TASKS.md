@@ -817,7 +817,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 - **Test:** sweeps in `tests/`, the popups snapshot, a note-panel snapshot.
 
 ### RR6.20 · RR2F1, RR2F2, RR2F3, RR2F4, RR2F5, RR2F6, RR2F7, RR2F8 · The neck, second fresh read
-**Tier:** theory · **Status:** todo
+**Tier:** theory · **Status:** done 2026-12-15 RR6.20
 - **Outcome:** as audits/review-rr7r2-f.md derives: a grip named by its form, the chart grips for sus4, 6, 11, 13
   offered, add11 keeps its 3rd, the blues-scale boxes as players learn them, the taught fingers.
 - **Test:** voicing and neck tests in `tests/`.

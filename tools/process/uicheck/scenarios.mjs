@@ -283,9 +283,9 @@ export const SCENARIOS = [
         const got = await neckShape(t, key, typed, 0); if (got !== want) bad.push(`${typed} in #${key}: ${got}, not ${want}`); }
       check(!bad.length, some(bad, 8)); } },
 
-  { name: 'neck-grips', finding: 'G8, G9, G10, G13, RNA4', does: 'In the first box of a key, type chords whose taught grips the neck must lead with: B7 in E major is x21202, C9 in C x3233x, Bm7♭5 in C x2323x, Cadd9 in C x32030 (the 9 above the 3rd), E6 in A 022120, A6 in D x02222. Turn on Fingers for Dsus4 in D: 1 3 4, the D chord held and the little finger added. The line under the neck names the grip drawn and says whether it is a standard grip or a shape that fits.',
+  { name: 'neck-grips', finding: 'G8, G9, G10, G13, RNA4', does: 'In the first box of a key, type chords whose taught grips the neck must lead with: B7 in E major is x21202, C9 in C x32333 (the full chart grip; x3233x next), Bm7♭5 in C x2323x, Cadd9 in C x32030 (the 9 above the 3rd), E6 in A 022120, A6 in D x02222. Turn on Fingers for Dsus4 in D: 1 3 4, the D chord held and the little finger added. The line under the neck names the grip drawn and says whether it is a standard grip or a shape that fits.',
     async run(t) { const bad = [];
-      for (const [key, typed, want] of [['4', 'B7', 'x21202'], ['0', 'C9', 'x3233x'], ['0', 'Bm7b5', 'x2323x'], ['0', 'Cadd9', 'x32030'], ['9', 'E6', '022120'], ['2', 'A6', 'x02222']]) {
+      for (const [key, typed, want] of [['4', 'B7', 'x21202'], ['0', 'C9', 'x32333'], ['0', 'Bm7b5', 'x2323x'], ['0', 'Cadd9', 'x32030'], ['9', 'E6', '022120'], ['2', 'A6', 'x02222']]) {
         const got = await neckShape(t, key, typed, 0); if (got !== want) bad.push(`${typed} in #${key}: ${got}, not ${want}`); }
       // the line under the neck says which grip is drawn, and whether players are taught it (RNA4)
       { const pg = await t.open('/#4'); await type(pg, 'B7'); await pg.waitForTimeout(150);
