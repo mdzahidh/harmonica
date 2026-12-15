@@ -257,10 +257,14 @@ describe('THEORY-8: "harmonic minor" only for the harmonic minor scale (the fres
   it('in every minor key, a scale called "harmonic minor" holds exactly that scale’s notes, spelled as it spells them', () => {
     const bad: string[] = [];
     for (const t of MINORS) {
-      const want = HM.map((f, i) => spellUp(t, i, f).replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫')).sort().join(' ');
       for (const r of ROOTS) for (const sym of SYMS) {
         const c = read(r + sym), sc = chordScale(c, K(t, 'm'));
         if (!sc.how.includes('harmonic minor')) continue;
+        // (the scale named as the key, or as its other name where the key's own spelling of the chord's degree is
+        // theoretical: G° in G♯ minor is read in A♭ harmonic minor, not with F𝄪, R7D8)
+        const named = sc.how.match(/([A-G][♯♭]?) harmonic minor/)![1];
+        expect(pcOf(named), sc.how).toBe(pcOf(t));
+        const want = HM.map((f, i) => spellUp(named, i, f).replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫')).sort().join(' ');
         const got = sc.notes.map(n => n.name).map(x => x.replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫')).sort().join(' ');
         if (got !== want || sc.outside) bad.push(`${c.name} in ${t} minor: ${sc.name}, ${got}${sc.outside ? ', outside' : ''}`);
       }
@@ -396,5 +400,19 @@ describe('upper triads and scales name what they are (R7D10, R7D11, R7D5)', () =
     const sc = chordScale(get('C7/C#'), C);
     expect(sc.notes.map(n => n.name)).toEqual(expect.arrayContaining(['C', 'C♯']));
     expect(sc.notes.every(n => n.tone)).toBe(true);
+  });
+});
+
+describe('the same chord, the same scale (R7D8, R7D9)', () => {
+  const get = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(s); return r.chord; };
+  it('the borrowed ♭VI takes Lydian in every major key, however its root is spelled', () => {
+    for (const t of ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F']) {
+      const b6 = spellUp(t, 5, 8), r = /𝄫|♭♭/.test(b6) ? ({ 'B𝄫': 'A', 'E𝄫': 'D', 'A𝄫': 'G', 'D𝄫': 'C', 'B♭♭': 'A', 'E♭♭': 'D' } as Record<string, string>)[b6] ?? b6 : b6;
+      expect(chordScale(get(r), { tonic: t, kind: '' }).name, `${r} in ${t}`).toMatch(/Lydian$/);
+    }
+  });
+  it('a secondary-dominant triad takes its V7’s scale: A and A7 in C are both A Mixolydian ♭13, B and B7 in A minor Phrygian dominant', () => {
+    expect(chordScale(get('A'), { tonic: 'C', kind: '' }).name).toBe(chordScale(get('A7'), { tonic: 'C', kind: '' }).name);
+    expect(chordScale(get('B'), { tonic: 'A', kind: 'm' }).name).toBe(chordScale(get('B7'), { tonic: 'A', kind: 'm' }).name);
   });
 });

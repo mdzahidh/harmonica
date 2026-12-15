@@ -285,7 +285,7 @@ describe('Beginner’s move names, each true of its row (RR5.11)', () => {
     const A = KEYS.find(k => k.keyName === 'A minor')!, C = KEYS[0];
     const job = (k: ChordCtx, n: string) => plainJob(readIn(read(n), k, 'beginner').job!, read(n), k.key);
     expect(job(A, 'G7')).toBe('The tension chord of C, the relative major: it pulls there, not home.');
-    expect(job(A, 'G')).toBe('Leans toward home, without the strong pull of V.');
+    expect(job(A, 'G')).toBe('Leans toward home, more softly than the major chord on the 5th.');
     expect(job(C, 'E')).toBe('The pull chord of Am: it borrows a note from outside the key.');
     expect(readIn(read('Am7'), A, 'beginner').job!.isHome).toBe(true);
     const e = (from: string, to: string) => ({ dir: 'out' as const, from, to, fromNotes: read(from).notes, toNotes: read(to).notes, tonic: 'C' });

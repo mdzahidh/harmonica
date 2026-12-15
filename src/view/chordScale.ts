@@ -10,7 +10,7 @@
 // tense already); only the 11, a half step above its 3rd, is avoided. In a sus chord the 3rd it replaces is
 // avoided too.
 import { mod } from '../core/cd';
-import { typeOf, type TypedChord } from './chordText';
+import { readChord, typeOf, type TypedChord } from './chordText';
 import { pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
 
@@ -58,7 +58,40 @@ export function bluesChordScale(c: TypedChord): ChordScale | null {
   return chordScale(c, { tonic: spellUp(c.root, 3, 5), kind: '' });
 }
 
-export function chordScale(c: TypedChord, key: Key): ChordScale {
+const DEGREE_LETTER = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+/** the same key under its other name, one letter away (D♭ ↔ C♯), where that name takes no E♯, B♯, F♭, C♭ or double */
+function otherName(t: string): string | undefined {
+  for (const d of [-1, 1]) {
+    const L = LETTERS[mod(LETTERS.indexOf(t[0]) + d, 7)], acc = mod(pcOf(t) - pcOf(L) + 6, 12) - 6;
+    const n = acc === 1 ? L + '♯' : acc === -1 ? L + '♭' : '';
+    if (n && !/^(E♯|B♯|F♭|C♭)$/.test(n)) return n;
+  }
+  return undefined;
+}
+/** a major triad outside the key that is the V of one of the key's major or minor chords: its dominant 7th */
+function readSeven(c: TypedChord, key: Key): TypedChord | null {
+  const target = mod(pcOf(c.root) + 5, 12), own = key.kind ? [0, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9];
+  if (!own.some(x => (pcOf(key.tonic) + x) % 12 === target)) return null;
+  const r = readChord(pretty(c.root) + '7');
+  return r.ok ? r.chord : null;
+}
+export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
+  // a chord on a degree spelled off its letter (A, the ♭VI of D♭, is B𝄫 by letter) is read in the key's other name,
+  // where its letter is the degree's (♭VI of C♯ minor's parallel): the same borrowed chord takes the same scale in every
+  // key (R7D8)
+  const deg = mod(pcOf(c.root) - pcOf(key.tonic), 12), alt = otherName(key.tonic);
+  const plainKey = alt && keyScale({ tonic: alt, kind: key.kind }).every(n => !/𝄪|𝄫|♯♯|♭♭/.test(pretty(n)));
+  const onLetter = pretty(spellUp(key.tonic, DEGREE_LETTER[deg], deg)), odd = /𝄪|𝄫|♯♯|♭♭|^(E♯|B♯|F♭|C♭)$/.test(onLetter);
+  if (!again && alt && plainKey && odd && steps(key.tonic, c.root) !== DEGREE_LETTER[deg] && steps(alt, c.root) === DEGREE_LETTER[deg])
+    return chordScale(c, { tonic: alt, kind: key.kind }, true);
+  // a major triad outside the key that is the V of one of its chords (A in C, V of ii) takes its V7's scale, as A7
+  // does (A Mixolydian ♭13), its ♭7 an available tension: the triad and the 7th chord agree (R7D9)
+  const seven = c.type?.sym === '' && !c.bass ? readSeven(c, key) : null;
+  if (seven) {
+    const v7 = chordScale(seven, key), tones = new Set(c.notes.map(pcOf));
+    if (v7.notes.length === 7 && !c.notes.every(n => keyScale(key).some(x => pcOf(x) === pcOf(n))))
+      return { ...v7, notes: v7.notes.map(n => tones.has(pcOf(n.name)) ? n : { ...n, tone: false, label: tensionName(n.steps, n.frets) }) };
+  }
   const root = c.root, ks = keyScale(key);
   const tonePcs = new Set(c.notes.map(pcOf)), toneFrets = [...tonePcs].map(p => mod(p - pcOf(root), 12));
   // two of the chord's notes on one letter (C7/C♯: C and C♯) fit no seven-note scale spelled by letter: the chord's

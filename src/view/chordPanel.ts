@@ -13,7 +13,7 @@ import { previews, resolveSection, tritoneDiagram, type PanelEvents, type Previe
 import { H, warnIcon } from './svg';
 import { keysOf } from './theory';
 import { PLAIN_NAME, PLAIN_USE, plainDegree, plainJob, plainMove } from './plainWords';
-import { countMinor, ofNumeral, voiceMoves, type VoiceMove } from './transitions';
+import { countMinor, inKey, ofNumeral, voiceMoves, type VoiceMove } from './transitions';
 
 export { LEVELS, type ChordCtx, type Level } from './chordRead';
 /** how many rows a list shows at each level (Advanced: all) */
@@ -96,6 +96,12 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
     const line = beginner ? plainJob(j, c, ctx.key) : '';
     if (line) job.append(H('p', { class: 'plain' }, line));
     if (j.note && mid) job.append(H('p', { class: 'plain' }, j.note));
+  } else if (j.isHome) {
+    // the home chord with a color note from outside the key (Am6 in A minor: F♯) is still home: said so, and the
+    // note named (R7C5)
+    const out = c.notes.filter(n => !inKey(ctx.key, [n]));
+    job.append(H('p', { class: 'pkey' }, 'Home chord'),
+      H('p', { class: 'plain' }, `With ${out.join(' and ')} from outside ${ctx.keyName}.`));
   } else {
     job.append(H('p', { class: 'pkey' }, H('span', { class: 'warn' }, warnIcon(), `Outside ${ctx.keyName}`),
       ...(!j.num || beginner ? [] : [` · ${j.num}`])));

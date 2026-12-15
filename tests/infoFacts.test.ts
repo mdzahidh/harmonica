@@ -268,3 +268,16 @@ describe('ⓘ facts name a chord the way the map draws it (R7E8)', () => {
       .toMatch(/^D♭m \(written C♯m there\) is in E major and B major/);
   });
 });
+
+describe('the VL and color facts count and call things what they are (R7E9, R7E10)', () => {
+  it('every outside chord in the VL list is named, and TD₁₂ is called the app’s own measure, not playing practice', () => {
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const m = homeMap(r, k), tonic = tonicName(r, k);
+      const c: InfoContext = { home: [r, k], homeName: tonic + k, keyName: `${tonic} ${k ? 'minor' : 'major'}`, rows: m.neighbourhood, sel: null, selRow: null };
+      const vl = INFO.vl.fact(c), color = INFO.color.fact(c);
+      const outs = m.neighbourhood.filter(x => x.kind !== '°' && !x.home && x.vl <= 2 && x.order > 0).length;
+      if (outs) expect(vl, vl).toMatch(new RegExp(outs === 1 ? 'One is outside' : `${outs} of them are outside`));
+      expect(color).not.toMatch(/easiest|to borrow/);
+    }
+  });
+});

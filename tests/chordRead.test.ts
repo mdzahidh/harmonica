@@ -552,3 +552,34 @@ describe('one spelling on a row (R7C10, R7D12, R7D4)', () => {
     expect(bad.slice(0, 5)).toEqual([]);
   }, 60000);
 });
+
+import { readingHolds } from '../src/view/transitions';
+import { plainJob } from '../src/view/plainWords';
+describe('borrowed, outside and home, said only where true (RR6.10)', () => {
+  it('R7C6: a reading holds only where its scale holds the chord: B♭maj7 in C is no C minor chord, D7 in A minor no A major one', () => {
+    const C = { tonic: 'C', kind: '' as const }, Am = { tonic: 'A', kind: 'm' as const };
+    expect(readingHolds(C, 'Borrowed ♭VI', read('Abmaj7').notes)).toBe(true);
+    expect(readingHolds(C, 'Minor iv', read('FmMaj7').notes)).toBe(false);                // E: not in C minor
+    expect(readingHolds(C, 'Borrowed ♭VII', read('Bbmaj7').notes)).toBe(true);           // C Mixolydian
+    expect(readingHolds(Am, 'Dorian IV', read('D7').notes)).toBe(true);                   // A Dorian
+    expect(plainJob(jobIn(read('D7'), ctx('A', 'm'), 'beginner')!, read('D7'), Am)).not.toMatch(/A major/);
+  });
+  it('R7C5: the home chord with a color note from outside is still home (Am6 in A minor)', () => {
+    const j = jobIn(read('Am6'), ctx('A', 'm'), 'intermediate')!;
+    expect(j.isHome && !j.inside).toBe(true);
+  });
+  it('R7C7: the Neapolitan goes to V first, at every level (B♭ in A minor → E)', () => {
+    for (const lv of LEVELS) expect(readIn(read('Bb'), ctx('A', 'm'), lv).goes[0]?.other.name, lv).toBe('E');
+  });
+  it('R7C8, R7C13: Beginner lines carry no numeral, and count borrowed notes by pitch', () => {
+    const j = jobIn(read('Em'), ctx('A', 'm'), 'beginner')!;
+    expect(plainJob(j, read('Em'), { tonic: 'A', kind: 'm' })).not.toMatch(/\b[IV]+\b/);
+    const cs = jobIn(read('C#'), ctx('C', ''), 'beginner')!;
+    expect(plainJob(cs, read('C#'), { tonic: 'C', kind: '' })).toMatch(/two notes/);
+    const d7 = jobIn(read('D°7'), ctx('C', 'm'), 'beginner')!;
+    expect(plainJob(d7, read('D°7'), { tonic: 'C', kind: 'm' })).toMatch(/diminished 7th chord: it leads home/);
+  });
+  it('R7D15: an outside chord with a color its family lacks takes none of the family’s key moves (DmMaj7 → G is no ii–V)', () => {
+    expect(readIn(read('DmMaj7'), ctx('C', ''), 'intermediate').goes.some(m => /ii–V/.test(m.term))).toBe(false);
+  });
+});

@@ -5331,7 +5331,7 @@ C
 ♭13
 D
 ♭7
-♭9 (F): a half step above the root; 11 (A): a half step above the 3; ♭13 (C): a half step above the 5
+11 (A): a half step above the 3
 Upper triads over E
 1
 3
@@ -5355,7 +5355,6 @@ B° over E
 B · D · F
 5 ♭7 ♭9
 xx2431
-♭9: a half step above the root
 11
 ♭7
 ♭9
@@ -5364,7 +5363,7 @@ Dm over E
 D · F · A
 ♭7 ♭9 11
 0xx231
-♭9: a half step above the root
+11: a half step above the 3
 11
 ♭13
 ♭9
@@ -5373,7 +5372,7 @@ F over E
 F · A · C
 ♭9 11 ♭13
 0xx211
-♭9: a half step above the root
+11: a half step above the 3
 1
 11
 ♭13
@@ -5391,7 +5390,6 @@ C+ over E
 C · E · G♯
 ♭13 1 3
 xx2110
-♭13: a half step above the 5
 E on its own, in any key
 Resolves to
 Where E goes when it resolves, read from its own root; the commonest first.
@@ -5564,8 +5562,8 @@ D minor
 A: chord scale and upper triads
 In the key of C major. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-A Ionian (major)
-· the usual one over a major chord (no scale of C major fits it)
+A Mixolydian ♭13
+· the C major scale with the chord’s C♯
 A
 1
 B
@@ -5576,10 +5574,10 @@ D
 11
 E
 5
-F♯
-13
-G♯
-7
+F
+♭13
+G
+♭7
 11 (D): a half step above the 3
 Upper triads over A
 1
@@ -5589,54 +5587,51 @@ in the chord
 A · C♯ · E
 1 3 5
 x0x220
-7
 3
-C♯m over A
-→ Amaj7
-C♯ · E · G♯
-3 5 7
-x0x120
-7
-E over A
-→ Amaj9
-E · G♯ · B
-5 7 9
-x0x100
-7
-G♯° over A
-→ Amaj11
-G♯ · B · D
-7 9 11
-x0010x
+C♯° over A
+→ A7
+C♯ · E · G
+3 5 ♭7
+x0x020
+Em over A
+→ A9
+E · G · B
+5 ♭7 9
+x0x000
+G over A
+→ A11
+G · B · D
+♭7 9 11
+x0000x
 11: a half step above the 3
-2
+3
 1
+♭13
 9
 11
-13
-Bm over A
-→ A(9, 11, 13)
-B · D · F♯
-9 11 13
-5xx432
+B° over A
+→ A(9, 11, ♭13)
+B · D · F
+9 11 ♭13
+5x343x
 11: a half step above the 3
 1
 11
-13
-D over A
-→ A(11, 13)
-D · F♯ · A
-11 13 1
-x0x232
+♭13
+Dm over A
+→ A(11, ♭13)
+D · F · A
+11 ♭13 1
+x0x231
 11: a half step above the 3
 1
 3
-13
-F♯m over A
-→ A6
-F♯ · A · C♯
-13 1 3
-x0x222
+♭13
+F+ over A
+→ A(♭13)
+F · A · C♯
+♭13 1 3
+x0x221
 A on its own, in any key
 Resolves to
 Where A goes when it resolves, read from its own root; the commonest first.
@@ -5812,22 +5807,22 @@ E minor
 B: chord scale and upper triads
 In the key of C major. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-B Ionian (major)
-· the usual one over a major chord (no scale of C major fits it)
+B Phrygian dominant
+· the C major scale with the chord’s D♯ and F♯
 B
 1
-C♯
-9
+C
+♭9
 D♯
 3
 E
 11
 F♯
 5
-G♯
-13
-A♯
-7
+G
+♭13
+A
+♭7
 11 (E): a half step above the 3
 Upper triads over B
 1
@@ -5840,57 +5835,54 @@ B · D♯ · F♯
 1 3 5
 x2444x
 1
-7
+♭7
 3
 5
-D♯m over B
-→ Bmaj7
-D♯ · F♯ · A♯
-3 5 7
-x2x342
+D♯° over B
+→ B7
+D♯ · F♯ · A
+3 5 ♭7
+x2x242
 1
-7
-9
+♭7
+♭9
 5
-F♯ over B
-→ Bmaj9
-F♯ · A♯ · C♯
-5 7 9
-x2x322
+F♯° over B
+→ B7♭9
+F♯ · A · C
+5 ♭7 ♭9
+x2x212
 1
-7
-9
-A♯° over B
-→ Bmaj11
-A♯ · C♯ · E
-7 9 11
-x2x320
+♭7
+♭9
+Am over B
+→ B7(♭9, 11)
+A · C · E
+♭7 ♭9 11
+x2x210
 11: a half step above the 3
 1
-13
-9
-C♯m over B
-→ B(9, 11, 13)
-C♯ · E · G♯
-9 11 13
-x2x120
+♭9
+C over B
+→ B(♭9, 11, ♭13)
+C · E · G
+♭9 11 ♭13
+x2x010
 11: a half step above the 3
 1
-13
-E over B
-→ B(11, 13)
-E · G♯ · B
-11 13 1
-x2x100
+Em over B
+→ B(11, ♭13)
+E · G · B
+11 ♭13 1
+x2x000
 11: a half step above the 3
 1
 3
-13
-G♯m over B
-→ B6
-G♯ · B · D♯
-13 1 3
-x2110x
+G+ over B
+→ B(♭13)
+G · B · D♯
+♭13 1 3
+x2100x
 B on its own, in any key
 Resolves to
 Where B goes when it resolves, read from its own root; the commonest first.
@@ -7386,7 +7378,7 @@ F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
-Cm6
+Aø7
 F♯ → G
 Half- ↔ fully diminished (A°7 → Aø7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -7398,7 +7390,7 @@ Diminished 7th ↔ dominant 7th
 A °7 is a 7♭9 without its root: one note of it moves, and a dominant 7th stands in its place.
 keeps A–C–E♭ · F♯ → F (−1)
 ↑
-E♭m6
+Cø7
 A → B♭
 Half- ↔ fully diminished (C°7 → Cø7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -13932,7 +13924,7 @@ E♭
 ♭13
 F
 ♭7
-♭9 (A♭): a half step above the root; 11 (C): a half step above the 3; ♭13 (E♭): a half step above the 5
+11 (C): a half step above the 3
 Upper triads over G
 1
 G over G
@@ -13958,7 +13950,6 @@ D° over G
 D · F · A♭
 5 ♭7 ♭9
 3xx131
-♭9: a half step above the root
 1
 ♭9
 11
@@ -13968,7 +13959,7 @@ Fm over G
 F · A♭ · C
 ♭7 ♭9 11
 3xx111
-♭9: a half step above the root
+11: a half step above the 3
 1
 ♭13
 ♭9
@@ -13978,7 +13969,7 @@ A♭ over G
 A♭ · C · E♭
 ♭9 11 ♭13
 3x111x
-♭9: a half step above the root
+11: a half step above the 3
 1
 ♭13
 11
@@ -13995,7 +13986,6 @@ E♭+ over G
 E♭ · G · B
 ♭13 1 3
 3x100x
-♭13: a half step above the 5
 G on its own, in any key
 Resolves to
 Where G goes when it resolves, read from its own root; the commonest first.
@@ -14168,8 +14158,8 @@ F minor
 C: chord scale and upper triads
 In the key of E♭ major. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-C Ionian (major)
-· the usual one over a major chord (no scale of E♭ major fits it)
+C Mixolydian ♭13
+· the E♭ major scale with the chord’s E
 C
 1
 D
@@ -14180,10 +14170,10 @@ F
 11
 G
 5
-A
-13
-B
-7
+A♭
+♭13
+B♭
+♭7
 11 (F): a half step above the 3
 Upper triads over C
 1
@@ -14193,56 +14183,63 @@ in the chord
 C · E · G
 1 3 5
 x3x010
+3
 1
-Em over C
-→ Cmaj7
-E · G · B
-3 5 7
-x3x000
+♭7
+3
+5
+E° over C
+→ C7
+E · G · B♭
+3 5 ♭7
+x3x353
 1
-G over C
-→ Cmaj9
-G · B · D
-5 7 9
-x3000x
+♭7
+9
+5
+Gm over C
+→ C9
+G · B♭ · D
+5 ♭7 9
+x3x333
 1
-7
+♭7
 9
 11
-B° over C
-→ Cmaj11
-B · D · F
-7 9 11
-x3x431
+B♭ over C
+→ C11
+B♭ · D · F
+♭7 9 11
+x3x331
 11: a half step above the 3
 1
-13
+♭13
 9
 11
-Dm over C
-→ C(9, 11, 13)
-D · F · A
-9 11 13
-x3x231
+D° over C
+→ C(9, 11, ♭13)
+D · F · A♭
+9 11 ♭13
+x3x131
 11: a half step above the 3
 1
-13
+♭13
 1
 11
-F over C
-→ C(11, 13)
-F · A · C
-11 13 1
-x3x211
+Fm over C
+→ C(11, ♭13)
+F · A♭ · C
+11 ♭13 1
+x3x111
 11: a half step above the 3
 1
-13
+♭13
 1
-Am over C
-→ C6
-A · C · E
-13 1 3
-x3x210
+A♭+ over C
+→ C(♭13)
+A♭ · C · E
+♭13 1 3
+x3x110
 C on its own, in any key
 Resolves to
 Where C goes when it resolves, read from its own root; the commonest first.
@@ -14418,22 +14415,22 @@ G minor
 D: chord scale and upper triads
 In the key of E♭ major. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-D Ionian (major)
-· the usual one over a major chord (no scale of E♭ major fits it)
+D Phrygian dominant
+· the E♭ major scale with the chord’s F♯ and A
 D
 1
-E
-9
+E♭
+♭9
 F♯
 3
 G
 11
 A
 5
-B
-13
-C♯
-7
+B♭
+♭13
+C
+♭7
 11 (G): a half step above the 3
 Upper triads over D
 5
@@ -14445,54 +14442,62 @@ D · F♯ · A
 1 3 5
 xx0232
 5
-7
+♭7
 3
-F♯m over D
-→ Dmaj7
-F♯ · A · C♯
-3 5 7
-xx0222
+F♯° over D
+→ D7
+F♯ · A · C
+3 5 ♭7
+xx0212
+4
+1
+♭7
+♭9
 5
-7
-A over D
-→ Dmaj9
-A · C♯ · E
-5 7 9
-xx0220
-7
-C♯° over D
-→ Dmaj11
-C♯ · E · G
-7 9 11
-xx0020
-11: a half step above the 3
-Em over D
-→ D(9, 11, 13)
-E · G · B
-9 11 13
-xx0000
+A° over D
+→ D7♭9
+A · C · E♭
+5 ♭7 ♭9
+x5x545
+3
+1
+♭7
+♭9
+11
+Cm over D
+→ D7(♭9, 11)
+C · E♭ · G
+♭7 ♭9 11
+x5x543
 11: a half step above the 3
 3
 1
-13
+♭13
+♭9
+11
+E♭ over D
+→ D(♭9, 11, ♭13)
+E♭ · G · B♭
+♭9 11 ♭13
+x5x343
+11: a half step above the 3
+♭13
 1
 11
-G over D
-→ D(11, 13)
-G · B · D
-11 13 1
-x5x433
+Gm over D
+→ D(11, ♭13)
+G · B♭ · D
+11 ♭13 1
+xx0333
 11: a half step above the 3
-2
-1
-13
+♭13
 1
 3
-Bm over D
-→ D6
-B · D · F♯
-13 1 3
-x5x432
+B♭+ over D
+→ D(♭13)
+B♭ · D · F♯
+♭13 1 3
+xx0332
 D on its own, in any key
 Resolves to
 Where D goes when it resolves, read from its own root; the commonest first.
@@ -16004,7 +16009,7 @@ A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
-E♭m6
+Cø7
 A → B♭
 Half- ↔ fully diminished (C°7 → Cø7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -18698,7 +18703,7 @@ A
 ♭13
 B
 ♭7
-♭9 (D): a half step above the root; 11 (F♯): a half step above the 3; ♭13 (A): a half step above the 5
+11 (F♯): a half step above the 3
 Upper triads over C♯
 1
 3
@@ -18728,7 +18733,6 @@ G♯° over C♯
 G♯ · B · D
 5 ♭7 ♭9
 x4x434
-♭9: a half step above the root
 1
 ♭7
 ♭9
@@ -18738,7 +18742,7 @@ Bm over C♯
 B · D · F♯
 ♭7 ♭9 11
 x4x432
-♭9: a half step above the root
+11: a half step above the 3
 1
 ♭13
 ♭9
@@ -18748,7 +18752,7 @@ D over C♯
 D · F♯ · A
 ♭9 11 ♭13
 x4x232
-♭9: a half step above the root
+11: a half step above the 3
 1
 ♭13
 1
@@ -18768,7 +18772,6 @@ A+ over C♯
 A · C♯ · E♯
 ♭13 1 3
 x4322x
-♭13: a half step above the 5
 C♯ on its own, in any key
 Resolves to
 Where C♯ goes when it resolves, read from its own root; the commonest first.
@@ -21224,8 +21227,8 @@ B minor
 F♯: chord scale and upper triads
 In the key of F♯ minor. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-F♯ Ionian (major)
-· the F♯ major scale (borrowed from the parallel key)
+F♯ Mixolydian ♭13
+· the F♯ minor scale with the chord’s A♯
 F♯
 1
 G♯
@@ -21236,10 +21239,10 @@ B
 11
 C♯
 5
-D♯
-13
-E♯
-7
+D
+♭13
+E
+♭7
 11 (B): a half step above the 3
 Upper triads over F♯
 1
@@ -21254,58 +21257,54 @@ xx4322
 1
 3
 5
-7
-A♯m over F♯
-→ F♯maj7
-A♯ · C♯ · E♯
-3 5 7
-xx4321
+A♯° over F♯
+→ F♯7
+A♯ · C♯ · E
+3 5 ♭7
+2xx320
 1
 9
 5
-7
-C♯ over F♯
-→ F♯maj9
-C♯ · E♯ · G♯
-5 7 9
-2xx121
+C♯m over F♯
+→ F♯9
+C♯ · E · G♯
+5 ♭7 9
+2xx120
 1
 9
-7
-E♯° over F♯
-→ F♯maj11
-E♯ · G♯ · B
-7 9 11
-2xx101
+E over F♯
+→ F♯11
+E · G♯ · B
+♭7 9 11
+2xx100
 11: a half step above the 3
 1
-13
 9
-G♯m over F♯
-→ F♯(9, 11, 13)
-G♯ · B · D♯
-9 11 13
-2x110x
+G♯° over F♯
+→ F♯(9, 11, ♭13)
+G♯ · B · D
+9 11 ♭13
+2x010x
 11: a half step above the 3
 1
 11
-13
+♭13
 1
-B over F♯
-→ F♯(11, 13)
-B · D♯ · F♯
-11 13 1
-xx4442
+Bm over F♯
+→ F♯(11, ♭13)
+B · D · F♯
+11 ♭13 1
+xx4432
 11: a half step above the 3
 1
 3
-13
+♭13
 1
-D♯m over F♯
-→ F♯6
-D♯ · F♯ · A♯
-13 1 3
-xx4342
+D+ over F♯
+→ F♯(♭13)
+D · F♯ · A♯
+♭13 1 3
+xx4332
 F♯ on its own, in any key
 Resolves to
 Where F♯ goes when it resolves, read from its own root; the commonest first.
@@ -22001,20 +22000,20 @@ C♯ minor
 G♯: chord scale and upper triads
 In the key of F♯ minor. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-G♯ Mixolydian
-· the F♯ major scale with the chord’s B♯
+G♯ Phrygian dominant
+· the F♯ minor scale with the chord’s B♯ and D♯
 G♯
 1
-A♯
-9
+A
+♭9
 B♯
 3
 C♯
 11
 D♯
 5
-E♯
-13
+E
+♭13
 F♯
 ♭7
 11 (C♯): a half step above the 3
@@ -22039,53 +22038,54 @@ B♯ · D♯ · F♯
 3 5 ♭7
 4xx542
 1
-9
+♭9
 5
 ♭7
-D♯m over G♯
-→ G♯9
-D♯ · F♯ · A♯
-5 ♭7 9
-4xx342
+D♯° over G♯
+→ G♯7♭9
+D♯ · F♯ · A
+5 ♭7 ♭9
+4xx242
 1
-9
+♭9
 11
 ♭7
-F♯ over G♯
-→ G♯11
-F♯ · A♯ · C♯
-♭7 9 11
-4xx322
+F♯m over G♯
+→ G♯7(♭9, 11)
+F♯ · A · C♯
+♭7 ♭9 11
+4xx222
 11: a half step above the 3
 1
-9
+♭13
+♭9
 11
-13
-A♯m over G♯
-→ G♯(9, 11, 13)
-A♯ · C♯ · E♯
-9 11 13
-4xx321
+A over G♯
+→ G♯(♭9, 11, ♭13)
+A · C♯ · E
+♭9 11 ♭13
+4x222x
 11: a half step above the 3
-1
-13
+4
 1
 11
-C♯ over G♯
-→ G♯(11, 13)
-C♯ · E♯ · G♯
-11 13 1
-4x312x
-11: a half step above the 3
+♭13
 1
+C♯m over G♯
+→ G♯(11, ♭13)
+C♯ · E · G♯
+11 ♭13 1
+xx6654
+11: a half step above the 3
 1
 3
-13
-E♯m over G♯
-→ G♯6
-E♯ · G♯ · B♯
-13 1 3
-4xx111
+♭13
+1
+E+ over G♯
+→ G♯(♭13)
+E · G♯ · B♯
+♭13 1 3
+4321xx
 G♯ on its own, in any key
 Resolves to
 Where G♯ goes when it resolves, read from its own root; the commonest first.
@@ -22726,8 +22726,8 @@ C♯
 D♯
 6
 Minor with the Dorian 6: the jazz minor tonic, film noir.
-Outside F♯ minor
-· i6
+Home chord
+With D♯ from outside F♯ minor.
 Where it goes
 What the ear expects next, the strongest and commonest first.
 Bm
@@ -22829,7 +22829,7 @@ Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps F♯–C♯–D♯ · A → A♯ (+1)
 ↓
-F♯°7
+D♯°7
 C♯ → C
 Half- ↔ fully diminished (D♯ø7 → D♯°7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -24813,7 +24813,7 @@ C
 ♭13
 D
 ♭7
-♭9 (F): a half step above the root; 11 (A): a half step above the 3; ♭13 (C): a half step above the 5
+11 (A): a half step above the 3
 Upper triads over E
 1
 3
@@ -24837,7 +24837,6 @@ B° over E
 B · D · F
 5 ♭7 ♭9
 xx2431
-♭9: a half step above the root
 11
 ♭7
 ♭9
@@ -24846,7 +24845,7 @@ Dm over E
 D · F · A
 ♭7 ♭9 11
 0xx231
-♭9: a half step above the root
+11: a half step above the 3
 11
 ♭13
 ♭9
@@ -24855,7 +24854,7 @@ F over E
 F · A · C
 ♭9 11 ♭13
 0xx211
-♭9: a half step above the root
+11: a half step above the 3
 1
 11
 ♭13
@@ -24873,7 +24872,6 @@ C+ over E
 C · E · G♯
 ♭13 1 3
 xx2110
-♭13: a half step above the 5
 E on its own, in any key
 Resolves to
 Where E goes when it resolves, read from its own root; the commonest first.
@@ -27299,8 +27297,8 @@ D minor
 A: chord scale and upper triads
 In the key of A minor. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-A Ionian (major)
-· the A major scale (borrowed from the parallel key)
+A Mixolydian ♭13
+· the A minor scale with the chord’s C♯
 A
 1
 B
@@ -27311,10 +27309,10 @@ D
 11
 E
 5
-F♯
-13
-G♯
-7
+F
+♭13
+G
+♭7
 11 (D): a half step above the 3
 Upper triads over A
 1
@@ -27324,54 +27322,51 @@ in the chord
 A · C♯ · E
 1 3 5
 x0x220
-7
 3
-C♯m over A
-→ Amaj7
-C♯ · E · G♯
-3 5 7
-x0x120
-7
-E over A
-→ Amaj9
-E · G♯ · B
-5 7 9
-x0x100
-7
-G♯° over A
-→ Amaj11
-G♯ · B · D
-7 9 11
-x0010x
+C♯° over A
+→ A7
+C♯ · E · G
+3 5 ♭7
+x0x020
+Em over A
+→ A9
+E · G · B
+5 ♭7 9
+x0x000
+G over A
+→ A11
+G · B · D
+♭7 9 11
+x0000x
 11: a half step above the 3
-2
+3
 1
+♭13
 9
 11
-13
-Bm over A
-→ A(9, 11, 13)
-B · D · F♯
-9 11 13
-5xx432
+B° over A
+→ A(9, 11, ♭13)
+B · D · F
+9 11 ♭13
+5x343x
 11: a half step above the 3
 1
 11
-13
-D over A
-→ A(11, 13)
-D · F♯ · A
-11 13 1
-x0x232
+♭13
+Dm over A
+→ A(11, ♭13)
+D · F · A
+11 ♭13 1
+x0x231
 11: a half step above the 3
 1
 3
-13
-F♯m over A
-→ A6
-F♯ · A · C♯
-13 1 3
-x0x222
+♭13
+F+ over A
+→ A(♭13)
+F · A · C♯
+♭13 1 3
+x0x221
 A on its own, in any key
 Resolves to
 Where A goes when it resolves, read from its own root; the commonest first.
@@ -28068,20 +28063,20 @@ E minor
 B: chord scale and upper triads
 In the key of A minor. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-B Mixolydian
-· the A major scale with the chord’s D♯
+B Phrygian dominant
+· the A minor scale with the chord’s D♯ and F♯
 B
 1
-C♯
-9
+C
+♭9
 D♯
 3
 E
 11
 F♯
 5
-G♯
-13
+G
+♭13
 A
 ♭7
 11 (E): a half step above the 3
@@ -28106,47 +28101,44 @@ D♯ · F♯ · A
 x2x242
 1
 ♭7
-9
+♭9
 5
-F♯m over B
-→ B9
-F♯ · A · C♯
-5 ♭7 9
-x2x222
+F♯° over B
+→ B7♭9
+F♯ · A · C
+5 ♭7 ♭9
+x2x212
 1
 ♭7
-9
-A over B
-→ B11
-A · C♯ · E
-♭7 9 11
-x2x220
+♭9
+Am over B
+→ B7(♭9, 11)
+A · C · E
+♭7 ♭9 11
+x2x210
 11: a half step above the 3
 1
-13
-9
-C♯m over B
-→ B(9, 11, 13)
-C♯ · E · G♯
-9 11 13
-x2x120
+♭9
+C over B
+→ B(♭9, 11, ♭13)
+C · E · G
+♭9 11 ♭13
+x2x010
 11: a half step above the 3
 1
-13
-E over B
-→ B(11, 13)
-E · G♯ · B
-11 13 1
-x2x100
+Em over B
+→ B(11, ♭13)
+E · G · B
+11 ♭13 1
+x2x000
 11: a half step above the 3
 1
 3
-13
-G♯m over B
-→ B6
-G♯ · B · D♯
-13 1 3
-x2110x
+G+ over B
+→ B(♭13)
+G · B · D♯
+♭13 1 3
+x2100x
 B on its own, in any key
 Resolves to
 Where B goes when it resolves, read from its own root; the commonest first.
@@ -28785,8 +28777,8 @@ E
 F♯
 6
 Minor with the Dorian 6: the jazz minor tonic, film noir.
-Outside A minor
-· i6
+Home chord
+With F♯ from outside A minor.
 Where it goes
 What the ear expects next, the strongest and commonest first.
 Dm
@@ -28888,7 +28880,7 @@ Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps A–E–F♯ · C → C♯ (+1)
 ↓
-A°7
+F♯°7
 E → E♭
 Half- ↔ fully diminished (F♯ø7 → F♯°7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.

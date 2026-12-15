@@ -3883,7 +3883,7 @@ F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
-Cm6
+Aø7
 F♯ → G
 Half- ↔ fully diminished (A°7 → Aø7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -3895,7 +3895,7 @@ Diminished 7th ↔ dominant 7th
 A °7 is a 7♭9 without its root: one note of it moves, and a dominant 7th stands in its place.
 keeps A–C–E♭ · F♯ → F (−1)
 ↑
-E♭m6
+Cø7
 A → B♭
 Half- ↔ fully diminished (C°7 → Cø7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -8249,7 +8249,7 @@ A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
-E♭m6
+Cø7
 A → B♭
 Half- ↔ fully diminished (C°7 → Cø7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -11703,8 +11703,8 @@ C♯
 D♯
 6
 Minor with the Dorian 6: the jazz minor tonic, film noir.
-Outside F♯ minor
-· i6
+Home chord
+With D♯ from outside F♯ minor.
 Where it goes
 What the ear expects next, the strongest and commonest first.
 Bm
@@ -11792,7 +11792,7 @@ Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps F♯–C♯–D♯ · A → A♯ (+1)
 ↓
-F♯°7
+D♯°7
 C♯ → C
 Half- ↔ fully diminished (D♯ø7 → D♯°7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.
@@ -14906,8 +14906,8 @@ E
 F♯
 6
 Minor with the Dorian 6: the jazz minor tonic, film noir.
-Outside A minor
-· i6
+Home chord
+With F♯ from outside A minor.
 Where it goes
 What the ear expects next, the strongest and commonest first.
 Dm
@@ -14995,7 +14995,7 @@ Major ↔ minor
 The 3rd moves a half step: the parallel major or minor (P on the map).
 keeps A–E–F♯ · C → C♯ (+1)
 ↓
-A°7
+F♯°7
 E → E♭
 Half- ↔ fully diminished (F♯ø7 → F♯°7)
 The 7th moves: the half-diminished 7th is vii in a major key (ii in a minor one), the fully diminished 7th vii in harmonic minor.

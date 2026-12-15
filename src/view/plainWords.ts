@@ -138,11 +138,17 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
 export function plainJob(j: Job, c: TypedChord, key: Key): string {
   if (j.inside) return j.isHome ? 'Where the music rests.'
     : j.core === 'VII' && has(c, '3') && has(c, '♭7') ? `The tension chord of ${spellUp(key.tonic, 2, 3)}, the relative major: it pulls there, not home.`
-      : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, without the strong pull of V.' : PLAIN_FN[j.fn] ?? '';
+      : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, more softly than the major chord on the 5th.' : PLAIN_FN[j.fn] ?? '';
+  // (a °7 spelled from another of its notes that sounds as the key's own leading-tone 7th: D°7 in C minor is B°7)
+  if (j.note && /leading-tone 7th/.test(j.note)) return 'The same notes as the key’s own diminished 7th chord: it leads home too.';
   const w0 = j.why[0]?.head, bl = borrowsLine(key, c.notes);
   if (!w0) return 'It uses notes from outside the key.';
   if (w0 === 'Close by') return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
   const tgt = w0.startsWith('V of') ? beginnerChordName(spellUp(c.root, 3, 5) + (/^[♭♯]?[iv]/.test(w0.slice(5)) ? 'm' : ''), key) : undefined;
+  // ("borrowed from A major" only where A major holds every note: D7 in A minor has C, so it is the major 4 chord of
+  // folk and soul, not a borrowing: R7C6)
+  const major = [0, 2, 4, 5, 7, 9, 11].map(x => (pcOf(key.tonic) + x) % 12);
+  if (w0 === 'Dorian IV' && !c.notes.every(n => major.includes(pcOf(n)))) return `The major 4 chord of folk and soul: ${bl}.`;
   return `${plainHead(w0, key.tonic, tgt)}: ${bl}.`;
 }
 

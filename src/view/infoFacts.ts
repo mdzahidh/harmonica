@@ -110,7 +110,7 @@ const RAW: Record<string, Entry> = {
       const ts = triads(c), smooth = ts.filter(r => r.vl <= 2).sort((a, b) => a.vl - b.vl);
       const outside = smooth.filter(r => r.order > 0), far = ts.filter(r => r.order === 0).sort((a, b) => b.vl - a.vl)[0];
       return `From ${c.homeName}, ${smooth.length} chords are within 2 half steps: ${list(smooth.map(r => rowName(c, r)))}.`
-        + (outside.length && far ? ` Some are outside the key (${list(outside.slice(0, 3).map(r => rowName(c, r)))}), while ${rowName(c, far)} (${far.key}), inside it, is ${far.vl} half steps away. Close for the hand is not the same as close in the key.` : '');
+        + (outside.length && far ? ` ${outside.length === 1 ? 'One is' : `${outside.length} of them are`} outside the key (${list(outside.map(r => rowName(c, r)))}), while ${rowName(c, far)} (${far.key}), inside it, is ${far.vl} half steps away. Close for the hand is not the same as close in the key.` : '');
     },
   },
   td: {
@@ -147,7 +147,7 @@ const RAW: Record<string, Entry> = {
   color: {
     fact: c => {
       const ts = triads(c), near = ts.filter(r => r.td12 < 5.5), out = near.filter(r => r.order > 0);
-      return `${near.length} of the 23 other triads are near ${c.homeName} (TD₁₂ < 5.5)${out.length ? `, and ${out.length} of those are outside the key: ${list(out.map(r => rowName(c, r)))}. These are the easiest outside chords to borrow.` : '.'}`;
+      return `${near.length} of the 23 other triads are near ${c.homeName} (TD₁₂ < 5.5)${out.length ? `, and ${out.length} of those are outside the key: ${list(out.map(r => rowName(c, r)))}. By the app’s own measure, they are the outside chords nearest home.` : '.'}`;
     },
     plain: { lead: 'The color code paints each chord by its job in the key (home, away from home, tension) or by whether it is major or minor.', fact: () => '' },
   },

@@ -99,9 +99,10 @@ export function halfSteps(c: TypedChord): HalfStep[] {
       const next = pcs.map((p, j) => (j === i ? to : p));
       const spelled = new Map(notes.map((m, j) => [pcs[j], m] as const));
       spelled.delete(pcs[i]); spelled.set(to, (dir > 0 ? SHARP : FLAT)[to]);
-      const named = nameOf(next, spelled, root), chord = named?.chord;
+      const named = nameOf(next, spelled, root);
+      if (!named?.chord) continue;
+      let chord: TypedChord = named.chord;
       // the moved note as the new chord spells it (A → B♭ in B♭add9)
-      if (!chord) continue;
       const u = useOf(pcs, next, root, pcOf(chord.root));
       // the names the pattern read the chords under, where they are not the ones shown (Dm7 → F7 is F6 → F7),
       // each root spelled as its chord has it
@@ -113,6 +114,9 @@ export function halfSteps(c: TypedChord): HalfStep[] {
           // one root, one spelling: the chord's before the move
           const nm = (rd: Reading) => pretty(notes.find(m => pcOf(m) === rd.r) ?? chord.notes.find(m => pcOf(m) === rd.r) ?? FLAT[rd.r]) + rd.sym;
           use.as = `${nm(x)} → ${nm(y)}`;
+          // (the row is named as its term reads it: D°7 → Fø7, not → A♭m6, the same notes under another name)
+          const asY = readChord(nm(y));
+          if (asY.ok && asY.chord.notes.length === chord.notes.length && asY.chord.notes.every(m => next.includes(pcOf(m)) && !/𝄪|𝄫|♯♯|♭♭/.test(m))) chord = asY.chord;
         }
       }
       out.push({ from: pretty(n), to: pretty(chord.notes.find(m => pcOf(m) === to) ?? spelled.get(to)!), dir, chord, kind: named.kind, use });

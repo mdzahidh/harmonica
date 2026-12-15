@@ -188,6 +188,23 @@ const BORROWED: Record<string, Record<number, Reading>> = {   // [key kind][semi
     7: { head: 'The minor key’s dominant', why: 'Natural minor has no leading tone; raising its 7th makes v major, as in harmonic minor. V → i is the authentic cadence, the strongest way home.' },
   },
 };
+/** a reading holds for a chord only where the scale it names holds all the chord's notes (R7C6): B♭maj7 in C is no
+ *  chord of C minor (its A), but of C Mixolydian; D7 in A minor is A Dorian's IV7, not A major's; E9 in A minor is V9
+ *  of melodic minor. Readings that name no source scale hold as they are */
+export function readingHolds(key: Key, head: string, notes: string[]): boolean {
+  const scale = (st: number[]) => st.map(x => (pcOf(key.tonic) + x) % 12), all = (st: number[]) => notes.every(n => scale(st).includes(pcOf(n)));
+  const NAT = [0, 2, 3, 5, 7, 8, 10], MAJ = [0, 2, 4, 5, 7, 9, 11], MIX = [0, 2, 4, 5, 7, 9, 10];
+  const DOR = [0, 2, 3, 5, 7, 9, 10], HAR = [0, 2, 3, 5, 7, 8, 11], MEL = [0, 2, 3, 5, 7, 9, 11];
+  if (!key.kind) {
+    if (/^(Parallel minor|Borrowed ♭III|Minor iv|Borrowed ♭VI)$/.test(head)) return all(NAT);
+    if (/^(Mixolydian v|Borrowed ♭VII)$/.test(head)) return all(NAT) || all(MIX);
+    return true;
+  }
+  if (head === 'Picardy third') return all(MAJ);
+  if (head === 'Dorian IV') return all(DOR) || all(MEL);
+  if (head === 'The minor key’s dominant') return all(HAR) || all(MEL);
+  return true;
+}
 /** why a chord outside the key is worth knowing about (none: it is simply far from the key) */
 export function outsideReadings(key: Key, t: Triad, near: boolean, td12: number, home: string): Reading[] {
   const s = mod(pcOf(t.names[0]) - pcOf(key.tonic), 12), out: Reading[] = [];
@@ -435,7 +452,11 @@ export interface AnyIn { kind: AnyKind; chord: string; root: string; quality: Qu
 export const outsideNotes = (key: Key, names: string[]) => names.filter(n => !inKey(key, [n]));
 const COUNT = ['no notes', 'a note', 'two notes', 'three notes', 'four notes'];
 /** "it borrows two notes from outside the key", counted */
-export const borrowsLine = (key: Key, names: string[]) => `it borrows ${COUNT[outsideNotes(key, names).length] ?? 'notes'} from outside the key`;
+// (counted by pitch, as the hand plays them: C♯ in C borrows two, C♯ and G♯; its E♯ is the key's F. R7C13)
+export const borrowsLine = (key: Key, names: string[]) => {
+  const own = [...(key.kind ? [0, 2, 3, 5, 7, 8, 10, 11] : [0, 2, 4, 5, 7, 9, 11])].map(x => (pcOf(key.tonic) + x) % 12);
+  return `it borrows ${COUNT[new Set(names.map(pcOf).filter(p => !own.includes(p))).size] ?? 'notes'} from outside the key`;
+};
 export function movesToAnyKey(t: Triad): AnyIn[] {
   const X = t.names[0], third = t.names[1], name = triadNameOf(t);
   const dom = spellUp(X, 4, 7), sub = simple(spellUp(X, 1, 1));

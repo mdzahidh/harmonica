@@ -867,6 +867,11 @@ A♭
 Bright and stable: the chord a major key is built on.
 Outside C major
 A half step above home: it borrows two notes from outside the key.
+Where it goes
+The chords D♭ likes to move to, the most natural first.
+G
+On to the tension chord
+D♭ → B (−2), F → D (−3), A♭ → G (−1)
 What leads here
 Chords that lead nicely into D♭.
 A♭7
@@ -1364,13 +1369,13 @@ Every note moves a step: it leads into the next chord
 F♯ → G (+1), A → G (−2), C → B (−1), E♭ → E (+1)
 Smoothest moves
 One note moves; the others stay.
-Cm6
+Aø7
 One note moves a half step
 keeps A–C–E♭ · F♯ → G (+1)
 F7
 One note moves a half step
 keeps A–C–E♭ · F♯ → F (−1)
-E♭m6
+Cø7
 One note moves a half step
 keeps F♯–C–E♭ · A → B♭ (+1)
 
@@ -2327,7 +2332,7 @@ D♯
 F♯
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-Borrowed from E♭ minor: it borrows three notes from outside the key.
+Borrowed from E♭ minor: it borrows two notes from outside the key.
 What leads here
 Chords that lead nicely into B.
 E♭
@@ -2451,7 +2456,12 @@ G♯
 B
 Bright and stable: the chord a major key is built on.
 Outside E♭ major
-A half step above home: it borrows three notes from outside the key.
+A half step above home: it borrows two notes from outside the key.
+Where it goes
+The chords E likes to move to, the most natural first.
+B♭
+On to the tension chord
+E → D (−2), G♯ → F (−3), B → B♭ (−1)
 What leads here
 Chords that lead nicely into E.
 B7
@@ -2946,7 +2956,7 @@ Every note moves a step: it leads into the next chord
 A → B♭ (+1), C → B♭ (−2), E♭ → D (−1), G♭ → G (+1)
 Smoothest moves
 One note moves; the others stay.
-E♭m6
+Cø7
 One note moves a half step
 keeps C–E♭–G♭ · A → B♭ (+1)
 A♭7
@@ -3364,7 +3374,7 @@ E
 G♯
 The darker twin: the chord a minor key is built on.
 In F♯ minor: the 5 chord
-Leans toward home, without the strong pull of V.
+Leans toward home, more softly than the major chord on the 5th.
 Where it goes
 The chords C♯m likes to move to, the most natural first.
 F♯m
@@ -3505,7 +3515,7 @@ G♯
 B
 Bright and stable: the chord a major key is built on.
 In F♯ minor: the chord on the ♭7
-Leans toward home, without the strong pull of V.
+Leans toward home, more softly than the major chord on the 5th.
 Where it goes
 The chords E likes to move to, the most natural first.
 A
@@ -3996,6 +4006,9 @@ Outside F♯ minor
 A half step above home: it borrows a note from outside the key.
 Where it goes
 The chords G likes to move to, the most natural first.
+C♯
+On to the tension chord
+G → E♯ (−2), B → G♯ (−3), D → C♯ (−1)
 D
 Rises a 5th: a soft, light move
 keeps D · G → F♯ (−1), B → A (−2)
@@ -4209,8 +4222,8 @@ C♯
 ·
 D♯
 A minor chord with an added 6th: bittersweet, a jazz sound.
-Outside F♯ minor
-It uses notes from outside the key.
+Home chord
+With D♯ from outside F♯ minor.
 Where it goes
 The chords F♯m6 likes to move to, the most natural first.
 Bm
@@ -4240,7 +4253,7 @@ One note moves; the others stay.
 F♯6
 One note moves a half step
 keeps F♯–C♯–D♯ · A → A♯ (+1)
-F♯°7
+D♯°7
 One note moves a half step
 keeps F♯–A–D♯ · C♯ → C (−1)
 F♯m7
@@ -4517,7 +4530,7 @@ G
 B
 The darker twin: the chord a minor key is built on.
 In A minor: the 5 chord
-Leans toward home, without the strong pull of V.
+Leans toward home, more softly than the major chord on the 5th.
 Where it goes
 The chords Em likes to move to, the most natural first.
 Am
@@ -4658,7 +4671,7 @@ B
 D
 Bright and stable: the chord a major key is built on.
 In A minor: the chord on the ♭7
-Leans toward home, without the strong pull of V.
+Leans toward home, more softly than the major chord on the 5th.
 Where it goes
 The chords G likes to move to, the most natural first.
 C
@@ -5149,6 +5162,9 @@ Outside A minor
 A half step above home: it borrows a note from outside the key.
 Where it goes
 The chords B♭ likes to move to, the most natural first.
+E
+On to the tension chord
+B♭ → G♯ (−2), D → B (−3), F → E (−1)
 F
 Rises a 5th: a soft, light move
 keeps F · B♭ → A (−1), D → C (−2)
@@ -5362,8 +5378,8 @@ E
 ·
 F♯
 A minor chord with an added 6th: bittersweet, a jazz sound.
-Outside A minor
-It uses notes from outside the key.
+Home chord
+With F♯ from outside A minor.
 Where it goes
 The chords Am6 likes to move to, the most natural first.
 Dm
@@ -5393,7 +5409,7 @@ One note moves; the others stay.
 A6
 One note moves a half step
 keeps A–E–F♯ · C → C♯ (+1)
-A°7
+F♯°7
 One note moves a half step
 keeps A–C–F♯ · E → E♭ (−1)
 Am7

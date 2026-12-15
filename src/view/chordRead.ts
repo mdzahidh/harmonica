@@ -10,7 +10,7 @@ import { readChord, type TypedChord } from './chordText';
 import { halfSteps } from './halfSteps';
 import { asMotion, chromaticMoves, holdsInKey, resolutions } from './resolutions';
 import { functionOf, pcOf, plainName, pretty, spellUp, triadName, type Triad } from './theory';
-import { chordNotes, numeralFor, inKey, interpretation, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
+import { chordNotes, numeralFor, inKey, interpretation, readingHolds, movesIn, movesOut, numeralOf, outsideReadings, roleIn, voiceMoves,
   applied, countMinor, shownNumeral, type Key, type Quality, type Reading, type VoiceMove } from './transitions';
 
 export type Level = 'beginner' | 'intermediate' | 'advanced';
@@ -163,7 +163,8 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
       // (a dominant 7th is not a Neapolitan, a Picardy third, a borrowed ♭III or ♭VI, or a minor key's v: D♭7 in C is a
       // tritone substitute, A7 in A minor V7/iv, A♭7 in C holds G♭, which C minor lacks; a major 7th is no dominant:
       // finding RA8)
-      .filter(w => !(dom7 && TRIAD_ONLY.test(w.head)) && !(has(c, '7') && /^(Neapolitan|The minor key’s dominant)/.test(w.head))) : [];
+      .filter(w => !(dom7 && TRIAD_ONLY.test(w.head)) && !(has(c, '7') && /^(Neapolitan|The minor key’s dominant)/.test(w.head)))
+      .filter(w => readingHolds(key, w.head, c.notes)) : [];
   const r = inside && atLeast(lv, 'intermediate') && known ? roleIn(key, core) : undefined;
   // a °7 spelled outside the key that holds the notes of the key's leading-tone 7th (B°7 = G♯°7 in A minor): its
   // spelling is outside, its sound is the key's own, and the panel says so (RA15)
@@ -220,7 +221,10 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // resolutions, the one onto home first
   const goes: (MoveData & { rank: number })[] = [];
   // (a sus or augmented chord is not its triad: the key's moves out of the triad are not its moves, RA9)
-  if (known && triadQ(c) !== null && !restingV) for (const y of keyChords(key)) {
+  // (an outside chord with a color its family lacks, DmMaj7 in C, is not that family's chord: ii's moves are not its
+  // own, and "the ii–V" would misname DmMaj7 → G, whose C♯ is a line rising to D: R7D15)
+  const asFamily = inside || isHome || chordNotes(c.root, fq).length === c.notes.length;
+  if (known && triadQ(c) !== null && !restingV && asFamily) for (const y of keyChords(key)) {
     const yt = bareTriad(y.root, y.q);
     for (const i of movesIn(key, yt)) if (same(i, i.quality, c, fq)) {
       const yc = chordOf(y.root + y.q);
@@ -258,7 +262,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     if (goes.some(g => pcOf(g.other.root) === pcOf(r.chord.root) && g.other.name.slice(g.other.root.length) === r.chord.name.slice(r.chord.root.length))) continue;
     // its name where the numerals hold in the key (G7 → C in C: V7 → I); else what holds in any key (C → G in
     // A minor is III → VII: up a 5th, no plagal cadence)
-    const holds = holdsInKey(r, key.tonic, key.kind === 'm');
+    const holds = asFamily && holdsInKey(r, key.tonic, key.kind === 'm');   // (DmMaj7 → G is a root motion, not "the ii–V": R7D15)
     // a move out of the key is worth a row when it lands in the parallel key (C → Fm, E → A in A minor) or its
     // cadence holds; one named only by its root motion (C → D♭: up a half step) is not where the chord goes
     if (leaves && !holds && !inKey({ tonic: key.tonic, kind: key.kind ? '' : 'm' }, r.chord.notes)) continue;
@@ -273,9 +277,10 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
   // the two classical predominants with an altered note, where the chord is one: the Neapolitan (♭II) and the
   // German sixth (sounds as the dominant 7th on ♭6), both to V (Advanced)
   const V = chordOf(spellUp(key.tonic, 4, 7)), sharp4 = spellUp(key.tonic, 3, 6);
-  if (mid && V && num === '♭II' && !goes.some(g => g.other.name === V.name)) goes.push({ dir: 'out', other: otherOf(V), nums: `${num} → V`, term: 'Neapolitan to dominant',
+  // (at every level and first: ♭II → V is where the Neapolitan goes, R7C7)
+  if (V && num === '♭II' && !goes.some(g => g.other.name === V.name)) goes.push({ dir: 'out', other: otherOf(V), nums: `${num} → V`, term: 'Neapolitan to dominant',
     why: `A predominant a half step above home, usually in first inversion: its ♭2 (${c.root}) falls to the leading tone (${V.notes[1]}) and its ♭6 to 5 (${V.root}). Dark and dramatic, mostly in minor keys.`,
-    ...voiceMoves(c.notes, V.notes), rank: 40 });
+    ...voiceMoves(c.notes, V.notes), rank: -1 });
   // (on ♭6 only, 8 half steps above the tonic: ♭VI7 in a major key, VI7 in a minor one. A7 in C, VI7 of a major key, is
   // V7/ii, and A–F♯ is a major 6th: finding RA1)
   if (adv && V && c.type?.sym === '7' && mod(pcOf(c.root) - pcOf(key.tonic), 12) === 8) {
