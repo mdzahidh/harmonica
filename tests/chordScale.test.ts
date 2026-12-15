@@ -260,6 +260,13 @@ describe('THEORY-8: "harmonic minor" only for the harmonic minor scale (the fres
       for (const r of ROOTS) for (const sym of SYMS) {
         const c = read(r + sym), sc = chordScale(c, K(t, 'm'));
         if (!sc.how.includes('harmonic minor')) continue;
+        // (the home minor-major 7th takes melodic minor first and names harmonic minor second: decision 31; its notes
+        // are then melodic minor's, from the key's tonic)
+        if (/ melodic minor$/.test(sc.name)) {
+          const mel = [0, 2, 3, 5, 7, 9, 11].map((f, i) => spellUp(t, i, f)).sort().join(' ');
+          if (pcOf(c.root) !== pcOf(t) || sc.notes.map(n => n.name).sort().join(' ') !== mel || !sc.how.includes(`${t} harmonic minor fits too`)) bad.push(`${c.name} in ${t} minor: ${sc.name}`);
+          continue;
+        }
         // (the scale named as the key, or as its other name where the key's own spelling of the chord's degree is
         // theoretical: G° in G♯ minor is read in A♭ harmonic minor, not with F𝄪, R7D8)
         const named = sc.how.match(/([A-G][♯♭]?) harmonic minor/)![1];
@@ -419,5 +426,27 @@ describe('the same chord, the same scale (R7D8, R7D9)', () => {
   it('a secondary-dominant triad takes its V7’s scale: A and A7 in C are both A Mixolydian ♭13, B and B7 in A minor Phrygian dominant', () => {
     expect(chordScale(get('A'), { tonic: 'C', kind: '' }).name).toBe(chordScale(get('A7'), { tonic: 'C', kind: '' }).name);
     expect(chordScale(get('B'), { tonic: 'A', kind: 'm' }).name).toBe(chordScale(get('B7'), { tonic: 'A', kind: 'm' }).name);
+  });
+});
+
+describe('decision 31 (RR2D20): a home minor-major 7th takes melodic minor first, harmonic minor second', () => {
+  const MINORS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'];
+  it('in all 12 minor keys, i(maj7) is the jazz minor, its 6th a whole step above the 5th, and nothing avoided', () => {
+    for (const t of MINORS) {
+      const sc = scaleOf(`${t}mMaj7`, K(t, 'm'));
+      const sixth = sc.notes.find(n => n.steps === 5)!;
+      expect(sc.name, t).toBe(`${t} melodic minor`);
+      expect(sixth.frets, t).toBe(9);
+      expect(sc.notes.filter(n => n.avoid), t).toEqual([]);
+      expect(sc.notes.filter(n => !n.tone).map(n => n.label), t).toEqual(['9', '11', '13']);
+      expect(sc.outside, t).toBe(false);
+      expect(sc.how, t).toContain(`${t} harmonic minor fits too`);
+    }
+    expect(scaleOf('AmMaj7', K('A', 'm')).how).toBe('the jazz minor: its 6th, F♯, a whole step above the 5th, leaves the 9, 11 and 13 all free; A harmonic minor fits too, its F rubbing a half step above the 5th');
+    expect(scaleOf('F#mMaj7', K('F♯', 'm')).name).toBe('F♯ melodic minor');
+  });
+  it('elsewhere harmonic minor stays: V7 in minor is Phrygian dominant', () => {
+    expect(scaleOf('E7', K('A', 'm')).how).toBe('the A harmonic minor scale from E');
+    expect(scaleOf('AmMaj7', K('A', 'm')).name).not.toMatch(/harmonic/);
   });
 });

@@ -141,6 +141,19 @@ export function chordScale(c: TypedChord, key: Key, again = false): ChordScale {
   let notes = build(byLetter), mode = modeOf(notes);
   if (harmonic) {
     const hm = `${pretty(key.tonic)} harmonic minor`;
+    // the home minor-major 7th (AmMaj7 in A minor) takes melodic minor first, the jazz minor: its 6th (F♯) lies a
+    // whole step above the 5th, so the 9, 11 and 13 are all free; harmonic minor's ♭6 (F) lies a half step above the
+    // 5th and rubs, an avoid note. Harmonic minor is named second (decision 31, RR2D20)
+    const MEL = [0, 2, 3, 5, 7, 9, 11];
+    if (pcOf(root) === pcOf(key.tonic) && toneFrets.includes(3) && toneFrets.includes(7) && toneFrets.includes(11)
+      && toneFrets.every(f => MEL.includes(f))) {
+      const mel = new Map(byLetter), sixth = spellUp(root, 5, 9);
+      mel.set(5, sixth);
+      const mn = build(mel);
+      if (modeOf(mn) === 'melodic minor')
+        return { name: `${pretty(root)} melodic minor`, notes: mn, outside: false,
+          how: `the jazz minor: its 6th, ${pretty(sixth)}, a whole step above the 5th, leaves the 9, 11 and 13 all free; ${hm} fits too, its ${pretty(byLetter.get(5)!)} rubbing a half step above the 5th` };
+    }
     return { name: mode ? `${pretty(root)} ${mode}` : notes.map(n => pretty(n.name)).join(' '),
       how: (pcOf(root) === pcOf(key.tonic) ? `the ${hm} scale` : `the ${hm} scale from ${pretty(root)}`)
         + (c.formula.includes('𝄫7') ? '; the diminished scale (whole–half) fits any °7 too' : ''), notes, outside: false };

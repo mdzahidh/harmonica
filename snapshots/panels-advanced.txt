@@ -23104,8 +23104,8 @@ F♯m9
 F♯mMaj7: chord scale and upper triads
 In the key of F♯ minor. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-F♯ harmonic minor
-· the F♯ harmonic minor scale
+F♯ melodic minor
+· the jazz minor: its 6th, D♯, a whole step above the 5th, leaves the 9, 11 and 13 all free; F♯ harmonic minor fits too, its D rubbing a half step above the 5th
 F♯
 1
 G♯
@@ -23116,11 +23116,10 @@ B
 11
 C♯
 5
-D
-♭13
+D♯
+13
 E♯
 7
-♭13 (D): a half step above the 5
 Upper triads over F♯
 1
 ♭3
@@ -23160,35 +23159,33 @@ E♯ · G♯ · B
 2xx101
 Without the 3rd, A
 1
+13
 9
-G♯° over F♯
-→ F♯mMaj7(9, 11, ♭13)
-G♯ · B · D
-9 11 ♭13
-2x010x
+G♯m over F♯
+→ F♯mMaj7(9, 11, 13)
+G♯ · B · D♯
+9 11 13
+2x110x
 Without the 3rd, A
-♭13: a half step above the 5
 1
 11
-♭13
+13
 1
-Bm over F♯
-→ F♯mMaj7(11, ♭13)
-B · D · F♯
-11 ♭13 1
-xx4432
+B over F♯
+→ F♯mMaj7(11, 13)
+B · D♯ · F♯
+11 13 1
+xx4442
 Without the 3rd, A
-♭13: a half step above the 5
 1
 ♭3
-♭13
+13
 1
-D over F♯
-→ F♯mMaj7(♭13)
-D · F♯ · A
-♭13 1 ♭3
-xx4232
-♭13: a half step above the 5
+D♯° over F♯
+→ F♯mMaj7(13)
+D♯ · F♯ · A
+13 1 ♭3
+xx4242
 
 ### Em in F♯m
 Em
@@ -29165,8 +29162,8 @@ Am9
 AmMaj7: chord scale and upper triads
 In the key of A minor. Click a triad to show the chord it makes on the map and the neck.
 Chord scale
-A harmonic minor
-· the A harmonic minor scale
+A melodic minor
+· the jazz minor: its 6th, F♯, a whole step above the 5th, leaves the 9, 11 and 13 all free; A harmonic minor fits too, its F rubbing a half step above the 5th
 A
 1
 B
@@ -29177,11 +29174,10 @@ D
 11
 E
 5
-F
-♭13
+F♯
+13
 G♯
 7
-♭13 (F): a half step above the 5
 Upper triads over A
 1
 ♭3
@@ -29211,37 +29207,34 @@ G♯ · B · D
 7 9 11
 x0010x
 Without the 3rd, C
-3
+2
 1
-♭13
 9
 11
-B° over A
-→ AmMaj7(9, 11, ♭13)
-B · D · F
-9 11 ♭13
-5x343x
+13
+Bm over A
+→ AmMaj7(9, 11, 13)
+B · D · F♯
+9 11 13
+5xx432
 Without the 3rd, C
-♭13: a half step above the 5
 1
 11
-♭13
-Dm over A
-→ AmMaj7(11, ♭13)
-D · F · A
-11 ♭13 1
-x0x231
+13
+D over A
+→ AmMaj7(11, 13)
+D · F♯ · A
+11 13 1
+x0x232
 Without the 3rd, C
-♭13: a half step above the 5
 1
 ♭3
-♭13
-F over A
-→ AmMaj7(♭13)
-F · A · C
-♭13 1 ♭3
-x0x211
-♭13: a half step above the 5
+13
+F♯° over A
+→ AmMaj7(13)
+F♯ · A · C
+13 1 ♭3
+x0x212
 
 ### Gm in Am
 Gm
