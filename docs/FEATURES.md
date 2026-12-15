@@ -167,6 +167,7 @@ these tables, so keep the format exactly.
 | layered-articles | Articles that go from the music down to the maths, a layer at a time | DEEP-1, DEEP-4 |
 | tuning-and-harmonics | Ratios, cents, harmonics and commas, in the articles and the Key basics (`keyBasics.ts`, `physics.ts`) | DEEP-2 |
 | people-and-history | Who found or played what, told truly | DEEP-3 |
+| the-why | The reason behind what the user is doing, in small doses at every level: a "Did you know?" tip or a popup fact, one plain true sentence and a doorway (`tips.ts`; F14) | DEEP-5 |
 
 ### UXC — Consistent
 

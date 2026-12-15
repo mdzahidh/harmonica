@@ -30,6 +30,9 @@ export const MAP_TIPS: Tip[] = [
     { text: 'Scroll to move the map; ⌘ or Ctrl + scroll, or a pinch, zooms where you point. + and − zoom toward the chord you picked.', kb: 'readingMap' },
   ]),
   ...pool('key', 'lore', [
+    // (F14: the premise. The C chord's notes are near harmonics 3 and 5 of C: G is 2¢ off, E 14¢; the fretted notes
+    // are not the harmonics themselves, so the tip says "very close to", decision 5)
+    { text: 'One reason a major chord sounds like one thing: pluck a low C and the string also sounds, faintly, a G and a note very close to E above it (its harmonics 3 and 5). The C chord’s notes are already inside its one note.', kb: 'harmonics' },
     { text: 'Leonhard Euler drew the first version of this map in 1739: notes laid out by fifths one way and major thirds the other.', kb: 'readingMap' },
     { text: 'P, R and L go back to the 19th-century theorist Hugo Riemann; theorists revived them in the 1980s and 90s as “neo-Riemannian” theory.', kb: 'moves' },
     { text: 'Radiohead’s “Creep” runs G → B → C → Cm. The last step, C → Cm, is a single P move: one note drops a half step.', kb: 'moves' },
@@ -45,9 +48,10 @@ export const MAP_TIPS: Tip[] = [
     { text: 'Pick the blues’ root above the map: the whole map moves to that key.', kb: 'bluesBasics' },
   ]),
   ...pool('blues', 'lore', [
-    { text: 'The 7th harmonic lies about 31¢ below the ♭7 fret: one explanation of why singers often place the blues ♭7 low.', kb: 'harmonic7' },
+    { text: 'The 7th harmonic lies about 31¢ below the ♭7 fret: one explanation of why singers often place the blues ♭7 low.', kb: 'harmonic7',
+      plain: 'One explanation of why blues singers often place the ♭7 a little low: a low A string also sounds, faintly, a note just under G, its 7th harmonic.' },
     { text: 'The “quick change”: many blues go to IV in bar 2 and back to I in bar 3, before the usual four bars of I.', kb: 'twelveBar' },
-    { text: 'The “Hendrix chord”, E7♯9, holds both G♯ (the 3rd) and G (the ♯9): the blue third’s two sides at once.', kb: 'blue3' },
+    { text: 'The “Hendrix chord”, E7♯9, holds both G♯ (the 3rd) and G (the ♯9): the blue third’s two sides at once.', kb: 'blue3', min: 'intermediate' },
     { text: 'Over the IV chord, four of the five pentatonic notes fit: the most relaxed stretch of the twelve bars.', kb: 'fit' },
   ]),
 ];
@@ -67,9 +71,9 @@ export const NECK_TIPS: Tip[] = [
   ...pool('key', 'lore', [
     { text: 'The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.', kb: 'boxes' },
     { text: 'Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.', kb: 'boxes' },
-    { text: 'Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.', kb: 'modes' },
-    { text: '“Scarborough Fair” is a classic Dorian tune: minor, but with a raised 6th that keeps it from sounding sad.', kb: 'modes' },
-    { text: '“Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.', kb: 'modes' },
+    { text: 'Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mode with a major 6th.', kb: 'modes', min: 'intermediate' },
+    { text: '“Scarborough Fair” is a classic Dorian tune: minor, but with a raised 6th that keeps it from sounding sad.', kb: 'modes', min: 'intermediate' },
+    { text: '“Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.', kb: 'modes', min: 'intermediate' },
     { text: 'Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.', kb: 'closeTriads' },
     { text: 'In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.', kb: 'inversion' },
   ]),
@@ -88,7 +92,8 @@ export const NECK_TIPS: Tip[] = [
 
 /** articles a Beginner's tips should not lead to yet */
 const LATER = new Set(['vl', 'td', 'color', 'comma', 'tuning']);
-/** whether a tip is offered at a level: one whose control the level has; Beginner gets the how-to tips only */
-export const tipFits = (t: Tip, level: Lv) => RANK[t.min ?? 'beginner'] <= RANK[level] && (level !== 'beginner' || (t.kind === 'app' && !LATER.has(t.kb ?? '')));
+/** whether a tip is offered at a level: one whose control the level has. Beginner gets the "Did you know?" tips too,
+ *  in small doses, where they say a true thing in its words (goal G8, F14); none leads to an article it has not got */
+export const tipFits = (t: Tip, level: Lv) => RANK[t.min ?? 'beginner'] <= RANK[level] && (level !== 'beginner' || !LATER.has(t.kb ?? ''));
 /** the tip as a level reads it */
 export const tipText = (t: Tip, level: Lv) => (level === 'beginner' && t.plain) || t.text;

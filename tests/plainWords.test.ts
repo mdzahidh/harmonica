@@ -100,9 +100,23 @@ describe('Beginner’s tips (RR5.4, H5)', () => {
       expect(tips.filter(t => t.view === view && tipFits(t, 'beginner')).length, view).toBeGreaterThanOrEqual(1);
     for (const t of ALL) { expect(tipFits(t, 'intermediate')).toBe(true); expect(tipFits(t, 'advanced')).toBe(true); expect(tipText(t, 'advanced')).toBe(t.text); }
   });
-  it('the tips held back are the ones whose control Beginner lacks: the lead marks, both pentatonics, the triads, the modes, the scale choice', () => {
+  it('the tips held back are the ones whose control or term Beginner lacks: the lead marks, both pentatonics, the triads, the modes, the scale choice, the ♯9', () => {
     expect(ALL.filter(t => t.min === 'intermediate').map(t => t.text.slice(0, 22))).toEqual([
-      'Lead over the chord ma', 'Turn on both pentatoni', 'Triads 6–4 puts the ch', 'The chord’s scale, nam', 'Pick another mode besi', 'Pick a scale beside th']);
+      'Lead over the chord ma', 'Turn on both pentatoni', 'The “Hendrix chord”, E', 'Triads 6–4 puts the ch', 'The chord’s scale, nam',
+      'Pick another mode besi', 'Santana’s “Oye Como Va', '“Scarborough Fair” is ', '“Sweet Home Alabama” c', 'Pick a scale beside th']);
+  });
+  // F14, goal G8, requirement DEEP-5: meaning sparks curiosity, in small doses, at every level
+  it('DEEP-5: each view offers a Beginner at least one “why” about harmonics, in plain words, with its article', () => {
+    for (const view of ['key', 'blues'] as const) {
+      const why = ALL.filter(t => t.view === view && t.kind === 'lore' && tipFits(t, 'beginner') && /^harmonic/.test(t.kb ?? ''));
+      expect(why.length, view).toBeGreaterThanOrEqual(1);
+      for (const t of why) { const x = tipText(t, 'beginner'); expect(x).not.toMatch(/¢|\d\/\d/); expect(jargon(x)).toEqual([]); }
+    }
+    // the harmonics are said as near the notes, never as the notes: C's harmonics 3 and 5 are G (+2¢) and E (−14¢);
+    // A's 7th is 31¢ under G
+    const c = ALL.find(t => t.kb === 'harmonics' && t.kind === 'lore')!.text;
+    expect(c).toContain('a G and a note very close to E'); expect(c).toContain('harmonics 3 and 5');
+    expect(tipText(ALL.find(t => t.kb === 'harmonic7' && t.kind === 'lore')!, 'beginner')).toContain('a note just under G, its 7th harmonic');
   });
 });
 

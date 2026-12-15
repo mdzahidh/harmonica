@@ -30,6 +30,12 @@ with every chord, note, move and shape one click away.
 user does something (picks a chord, tries a move, changes the key) and the app answers. The app is not a
 course to read through.
 
+**Why it exists.** Meaning moves a learner on. A player who knows only chord shapes and a few songs can stay stuck
+for years, and one true reason (that a major chord's 3rd and 5th are close to harmonics of its root, so the three
+notes sound as one) can spark the curiosity that carries them on to scales, melody and composing. So the app gives
+those reasons in small doses, at every level, at the moment they explain what the user is doing, and never in the
+way. This is the app's premise (Zahid, feedback F14, 2026-12-14).
+
 ## 2. Top-level goals
 
 | ID | Goal | In one line |
@@ -41,7 +47,7 @@ course to read through.
 | **G5** | **A clean tool for the working musician** | A player who already knows the terms has a clean, functional tool for trying ideas and looking up progressions, cadences and moves, with no clutter. |
 | **G6** | **Every screen used well** | On each device (desktop first, then phone, then tablet) the layout and sizes make what matters in the context clear and readable: which chord, which note, which string, which box, which intervals, which fingers. What does not matter there is hidden or dimmed. |
 | **G7** | **Artful and elegant** | The look and the presentation suit people who love music: the app itself evokes art, and the art serves the function. |
-| **G8** | **The maths and physics of music, told truly and well** | The app does not shy away from the deep technical ground when it shows why music works. It is accurate, told with a human voice and a poetic touch where that fits, names the real people behind the ideas, and uses no more jargon than the truth needs. It is built in layers, from what a thing means in music down to the maths and physics beneath. |
+| **G8** | **The maths and physics of music, told truly and well** | The app does not shy away from the deep technical ground when it shows why music works. It is accurate, told with a human voice and a poetic touch where that fits, names the real people behind the ideas, and uses no more jargon than the truth needs. It is built in layers, from what a thing means in music down to the maths and physics beneath. It is offered in small doses, at every level including Beginner, at the moment it explains what the user is doing: one true, plain sentence and a doorway. Meaning is what moves a learner on (F14). |
 | **G9** | **Consistent and familiar** | Two similar activities work the same way. A control looks like what it does and works as people expect. One musical thing has one name, one look and one color everywhere, in every common browser. |
 | **G10** | **Fast and light** | The app runs fast and smoothly in the browser and uses no more of the user's machine (processor, memory, battery, data) than the task needs. An engineering goal, given by Zahid on 2026-12-13 (feedback F6). |
 
@@ -79,6 +85,7 @@ These bind every change, and CLAUDE.md's *What counts as correct* states the sta
 | **G2 (levels add) vs G5 (the professional wants the cleanest view).** | A higher level adds *vocabulary and reach* (more chords, more moves, the standard terms), not more prose. Explanations written for a learner belong to the lower levels and to the knowledge base. Today Advanced is the longest panel, which works against G5: see §7a. |
 | **G1 (say less) vs G2 (a beginner needs a plain answer).** | Plain words must still be true words. If the true statement cannot be made plain, the Beginner level leaves it out and the knowledge base carries it. A simplification that is false is not shown. |
 | **G1 (exploration without nonsense) vs G5 (try anything).** | The app accepts any input and scales its claims to what it can derive: a named chord gets its full panel, an unnamed set of notes gets its notes and intervals. |
+| **G8 (the why, at every level) vs G2 and LVL-3 (Beginner's plain words).** | At Beginner the dose is one plain, true sentence with no term the level has not got; the numbers and the maths stay behind the doorway (F14, decision 18). |
 | **G8 (a poetic touch, real people) vs G1.** | The plain statement comes first; names, dates and stories are checked like any other fact. |
 | **G8 (the app's own beautiful model) vs G1 (standard theory).** | The locked map and its distances stay as they are, labeled as the app's own, with the standard idea each one models named beside it. |
 | **G7 (artful) vs G6 (readable).** | Readability wins where they meet: no ornament may cost legibility of a name, a number or a finger position. |

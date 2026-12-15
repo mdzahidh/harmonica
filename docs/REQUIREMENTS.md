@@ -218,6 +218,7 @@ Aliases (files in `tests/`):
 | DEEP-2 | The maths and physics are right: every ratio, cent value, harmonic and comma, in the articles and in the app. | G1, G8 | M | 🟡 | `audit: story`, `story: one lattice, one spelling with the Tonnetz view`, `theory: an interval on the lattice: its name agrees with its ratio`, `kb: every number in an article that the app can compute agrees with it`, `ui-check: note-pure-pitch`, `notes: DEEP-2: pure pitch from the point clicked, at Advanced only (N5)`, `ui-check: map-note-names`, `ui-check: blues-harmonics` |
 | DEEP-3 | People and history are true: an idea is credited to who found it, a player is quoted only for what they played or said, and a legend is told as a legend. | G1, G8 | S | ⬜ | manual: review audit |
 | DEEP-4 | The plain statement comes first. A poetic line may follow it and never replaces it. | G8, G1 | C | ⬜ | manual: review audit |
+| DEEP-5 | The why, at every level: each view offers a Beginner at least one reason why music works (a tip or a popup), in one plain, true sentence with no term the level has not got, and a doorway to its article (F14). | G8, G2, G4 | M | ✅ | `plain: DEEP-5: each view offers a Beginner at least one “why” about harmonics, in plain words, with its article`, `ui-check: blues-harmonics` |
 
 ## G9: Consistent and familiar
 
