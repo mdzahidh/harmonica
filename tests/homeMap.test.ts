@@ -220,3 +220,29 @@ describe('only the key\'s chords carry a numeral on the map', () => {
     expect(marked.some(t => /^iv$/i.test(t.numeral))).toBe(true);
   });
 });
+
+// RR6.6 (R7E5, R7E6, R7E7, decision 21): one name for a note in a key, and the key's own spelling for its own
+import { keyNameIn, keySpelled, oneNoteName } from '../src/view/homeMap';
+describe('one name for a note in a key (RR6.6)', () => {
+  it('Beginner: no theoretical name unless it is the key\'s own; the degree counted from the name kept', () => {
+    const bad: string[] = [];
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const own = keySpelled(r, k), m = homeMap(r, k);
+      for (const n of m.notes.filter(x => x.used)) {
+        const one = oneNoteName(n.names, fret([n.a, n.b]), r, k), nm = one.replace(/ \(.*\)$/, '');
+        if (/𝄪|𝄫|^[EB]♯|^[CF]♭/.test(nm) && !own.includes(nm.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭'))) bad.push(`${NAMES[r]}${k}: ${one}`);
+        if (/\(♭1\)|\(♭4\)|\(𝄫/.test(one)) bad.push(`${NAMES[r]}${k}: ${one}`);
+      }
+    }
+    expect(bad.slice(0, 8)).toEqual([]);
+    expect(oneNoteName(['C♭ (♭1)', 'B'], 11, 0, 'm')).toBe('B (7)');      // C minor's leading tone
+  });
+  it('the key\'s own chords and notes are named by the key\'s spelling, once', () => {
+    expect(keyNameIn(['E♭', 'D♯'], 3, '')).toBe('E♭');
+    expect(keyNameIn(['G♯', 'A♭'], 9, 'm')).toBe('G♯');                   // A minor's raised 7th
+    for (let r = 0; r < 12; r++) for (const k of ['', 'm'] as const) {
+      const m = homeMap(r, k);
+      for (const t of m.triangles.filter(x => x.numeral && !x.faded)) expect(keyNameIn(t.names, r, k), `${NAMES[r]}${k} ${t.chord}`).toBeTruthy();
+    }
+  });
+});

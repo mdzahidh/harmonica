@@ -38,6 +38,46 @@ export const keyOwn = (n: string) => /\(\d\u0302?\)$/.test(n);
  *  name before a spelling with a double sharp or flat, which the lattice reaches by a detour, unless that spelling is the
  *  key's own: finding RB1), then the other one */
 export const ordered = (names: string[]) => names.length === 2 && /♯♯|♭♭|𝄪|𝄫/.test(names[0]) && !keyOwn(names[0]) ? [names[1], names[0]] : names;
+/** a key's own spellings: its seven notes, and a minor key's raised 7th (and raised 6th), by letter from the tonic */
+export function keySpelled(r: number, k: '' | 'm'): string[] {
+  const t = tonicName(r, k), L = 'CDEFGAB', steps = k ? [0, 2, 3, 5, 7, 8, 10, 9, 11] : [0, 2, 4, 5, 7, 9, 11];
+  const deg = k ? [0, 1, 2, 3, 4, 5, 6, 5, 6] : [0, 1, 2, 3, 4, 5, 6];
+  return steps.map((s, i) => {
+    const letter = L[(L.indexOf(t[0]) + deg[i]) % 7], want = mod(r + s, 12), nat = [0, 2, 4, 5, 7, 9, 11][L.indexOf(letter)];
+    const acc = mod(want - nat + 6, 12) - 6;
+    return letter + (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc));
+  });
+}
+/** the one count's twelve degrees, by half steps above the tonic (decision 26) */
+const ONE_COUNT = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7'];
+/** the name a one-count degree spells from the tonic (♭3 of D is F, 3 of D is F♯) */
+function spellDegree(d: string, r: number, k: '' | 'm'): string {
+  const t = tonicName(r, k), L = 'CDEFGAB', n = +d.replace(/\D/g, '') - 1, letter = L[(L.indexOf(t[0]) + n) % 7];
+  const want = mod(r + ONE_COUNT.indexOf(d), 12), acc = mod(want - [0, 2, 4, 5, 7, 9, 11][L.indexOf(letter)] + 6, 12) - 6;
+  return letter + (acc > 0 ? '♯'.repeat(acc) : '♭'.repeat(-acc));
+}
+const THEORETICAL = /𝄪|𝄫|♯♯|♭♭|^[EB]♯|^[CF]♭/;
+const PLAIN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const bare = (n: string) => n.replace(/ \(.*\)$/, '');
+/** One name for a note in a key (RR6.6: R7E5, R7E6, R7E7): the key's own spelling where the note is the key's;
+ *  else the map's, unless that is a theoretical name (C♭, F♭, E♯, B♯, a double sharp or flat), when the fret's plain
+ *  name stands instead, as a player names it (B, not C♭, in C minor). Its degree is counted from the name kept. */
+export function oneNoteName(names: string[], f: number, r: number, k: '' | 'm'): string {
+  const own = keySpelled(r, k), cand = ordered(names).map(bare), semi = ONE_COUNT[mod(f - r, 12)];
+  // (a name whose degree, counted by letter, is not one of the twelve of the one count (♭1, ♭4, ♯3, 𝄫7 …) gives way to
+  // the name the degree spells (G♭ in D minor, a "♭4", is F♯, its 3); where that is theoretical too (E♯ in C♯ minor),
+  // the plain name stands with the degree by half steps: F (3))
+  const ok = (n: string) => !THEORETICAL.test(n) && keyDegree(n, f, r, k) === semi;
+  const fromDegree = spellDegree(semi, r, k);
+  const nm = cand.find(n => own.includes(n.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭'))) ?? cand.find(ok) ?? (ok(fromDegree) ? fromDegree : null)
+    ?? cand.find(n => !THEORETICAL.test(n)) ?? PLAIN[mod(f, 12)];
+  return drawn(`${nm} (${own.includes(nm) ? keyDegree(nm, f, r, k) : semi})`);
+}
+/** the key's own spelling among a note's or chord's names (its root by the key's letters), or null */
+export function keyNameIn(names: string[], r: number, k: '' | 'm'): string | null {
+  const own = keySpelled(r, k);
+  return names.find(n => { const root = bare(n).match(/^[A-G](?:♯♯|♭♭|𝄪|𝄫|[♯♭])?/)?.[0] ?? ''; return own.includes(root.replace(/𝄪/g, '♯♯').replace(/𝄫/g, '♭♭')); }) ?? null;
+}
 export function shownNames(names: string[]): { name: string; alt?: string } {
   const [a, b] = ordered(names).map(n => drawn(n.replace(/ \(.*\)$/, '')));
   return b === undefined ? { name: a } : { name: a, alt: b };

@@ -4,7 +4,7 @@
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
-import { drawn, homeMap, keyDegree, keyOwn, mapRoot, shownNames, tonicName } from './homeMap';
+import { drawn, homeMap, keyDegree, keyOwn, mapRoot, oneNoteName, shownNames, tonicName } from './homeMap';
 import { beginnerChordName } from './chordRead';
 import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
@@ -80,6 +80,7 @@ function layersNow(): Layers {
     oneName: ns => beginnerChordName(ns[0], keyOf()),
     // a minor home's chords in the one count, ♭III ♭VI ♭VII (decision 26)
     ...(home[1] ? { numeralAs: bluesNumeral } : {}),
+    home: [home[0], home[1]] as [number, '' | 'm'],
     // the key's diminished chord has no triangle: its label opens it, as typing its name does
     pickDim: () => { chordIn.value = `${model.tritone.ends[0]}°`; pinAt = null; readTyped(); } };
 }
@@ -626,7 +627,12 @@ const clearTyped = () => { if (!fromTyping) pinAt = null; if (!fromTyping && cho
 function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 /** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
-const noteNames = (p: Pt) => shownNames(model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? names(p));
+// (Beginner: the one name the map draws, the key's or the fret's plain one: R7E6; the Blues view keeps its own)
+const noteNames = (p: Pt) => {
+  const ns = model.notes.find(n => n.a === p[0] && n.b === p[1])?.names ?? names(p);
+  if (settings.level === 'beginner' && settings.mode !== 'blues') return { name: oneNoteName(ns, fret(p), home[0], home[1]).replace(/ \(.*\)$/, '') };
+  return shownNames(ns);
+};
 function selectNote(p: Pt | null) { clearTyped(); selNote = p; selected = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 
 // ---------------------------------------------------------------- back and forth

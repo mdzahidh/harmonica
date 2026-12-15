@@ -7,7 +7,7 @@ import type { MapModel, MapNote, MapTriangle } from '../core/map';
 import { dimLabel } from './homeMap';
 import { mapBox, plainCircle, ringGeometry, tonicK, type RingGeo } from './rings';
 import { S, HOME } from './svg';
-import { drawn, keyOwn, ordered } from './homeMap';
+import { drawn, keyNameIn, keyOwn, oneNoteName, ordered } from './homeMap';
 import { functionOf, stepRatio, type Mark } from './theory';
 
 /** what is drawn on top of the bare lattice; each is a show/hide layer */
@@ -20,6 +20,8 @@ export interface Layers {
   level?: 'beginner' | 'intermediate' | 'advanced';
   /** Beginner: the one name a chord is drawn with (the key's own spelling; `oneChordName`) */
   oneName?: (names: string[]) => string;
+  /** the key's home (root, mode): its own spellings name its notes and chords (RR6.6) */
+  home?: [number, '' | 'm'];
   /** the numeral as this view counts it (the Blues view: ♭III ♭VI ♭VII, against the major scale, as its notes do: R7F7) */
   numeralAs?: (n: string) => string;
   /** the key's diminished chord, clicked on its label (it has no triangle: finding M6) */
@@ -182,7 +184,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const lab = { fill: inkOf(fill).startsWith('rgba(255') ? '#ffffff' : '#111827', 'text-anchor': 'middle', 'pointer-events': 'none' };
     if (t.star) g.append(S('text', { x: cx, y: cy - FS * 1.1 * ts, 'font-size': FS * 1.4 * ts, 'text-anchor': 'middle', fill: HOME, 'pointer-events': 'none' }, '★'));
     // (a root spelled with a double sharp or flat comes second, after the fret's plain name, as the notes' do)
-    const cn = (beginner && L.oneName ? [L.oneName(t.names)] : t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
+    // (a key's own chord: the key's spelling alone, at every level: decision 21, R7E7)
+    const ownName = L.home && t.numeral && !t.faded ? keyNameIn(t.names, ...L.home) : null;
+    const cn = (beginner && L.oneName ? [L.oneName(t.names)] : ownName ? [ownName] : t.names.length === 2 && /♯♯|♭♭/.test(t.names[0]) ? [t.names[1], t.names[0]] : t.names).join(' / ').replace(/♯♯/g, '𝄪').replace(/♭♭/g, '𝄫');
     // a repeat shows only its name: its place in the key and its distances are read on the chord it repeats
     const txt = cn + (t.numeral && !t.faded ? ` (${L.numeralAs ? L.numeralAs(t.numeral) : t.numeral})` : '');
     if (!t.faded && t.numeral) { if (t.home) keyMarks[0] = txt; else if (/^iv$/i.test(t.numeral)) keyMarks[1] = txt; }
@@ -303,7 +307,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const ink = paint ? (relLum(fillN) < 0.3 ? '#ffffff' : '#111827') : on ? '#1a202c' : '#a0aec0';
     const mute = paint ? ink : on ? '#52514e' : '#b8c2d0';
     // a repeat (a note no chord of the map's own uses) shows only its name
-    const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1 || beginner;
+    const dist = n.used ? distText(n.vl, n.td12, L) : '', one = n.names.length === 1 || beginner || !!(L.home && n.used && keyNameIn(n.names, ...L.home));
     // the tonic: a star in home's red inside its circle, just above the name, which steps down to make room
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
     if (n.root) g.append(S('text', { x, y: y + NR * (y0 - 0.36), 'font-size': FS * 0.95, 'text-anchor': 'middle', fill: HOME }, '★'));
@@ -313,7 +317,11 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     // (not where the double sharp is the key's own spelling: C𝄪, the raised 7th of D♯ minor, comes first, with its degree)
     const dbl = n.names.length === 2 && /♯♯|♭♭/.test(n.names[0]) && !keyOwn(n.names[0]);
     // Beginner: one name, the fret's; a repeat, none (the order is the one the note panel takes its title from)
-    const lines = beginner ? (n.used ? [ordered(n.names)[0]] : []) : ordered(n.names);
+    // (Beginner: one name, the key's or the fret's plain one, with its degree; above it, a key's own note under the key's
+    // name alone: decision 21, R7E5–R7E7)
+    const keyNote = L.home ? keyNameIn(n.names, ...L.home) : null, f = fret([n.a, n.b]);
+    const lines = beginner ? (n.used ? [L.home ? oneNoteName(n.names, f, ...L.home) : ordered(n.names)[0]] : [])
+      : keyNote && n.used ? [keyNote.includes('(') ? keyNote : L.home ? oneNoteName([keyNote], f, ...L.home) : keyNote] : ordered(n.names);
     lines.forEach((ln, i) => {
       // a second name is the other spelling of the same fret: it carries no degree (finding M4)
       // (the fret's plain name over a lattice detour carries no degree either: the degree belongs to another point, D (♭6)
