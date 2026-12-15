@@ -48,7 +48,10 @@ const RESOLVES = { title: 'Resolves to', summary: 'Where a chord goes when it re
 export function resolveSection(c: TypedChord, ev: PanelEvents, here?: Preview['here'], home?: [number, '' | 'm']) {
   // the one that lands on the key's home chord comes first, marked
   const isHome = (r: Resolution) => !!home && pcOf(r.chord.root) === home[0] && r.chord.type?.sym === home[1];
-  const rs = resolutions(c).sort((a, b) => +isHome(b) - +isHome(a));
+  // (a minor-major 7th is no ii, iv or vi of any key, A C E G♯ holds G♯, which G major's ii lacks: read from its own
+  // root it resolves nowhere; in a key it keeps the key's moves, RR2D10)
+  const mMaj7 = c.formula.includes('♭3') && c.formula.includes('7');
+  const rs = (mMaj7 ? [] : resolutions(c)).sort((a, b) => +isHome(b) - +isHome(a));
   if (!rs.length) return null;
   const rows = rs.map(r => {
     const sym = r.chord.type?.sym, triad = sym === '' || sym === 'm', { held, moves } = voiceMoves(c.notes, r.chord.notes);

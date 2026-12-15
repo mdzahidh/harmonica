@@ -7,7 +7,7 @@ import { pcOf, spellUp } from './theory';
 import { borrowsLine, type Key } from './transitions';
 
 export const PLAIN_FN: Record<string, string> = {
-  tonic: 'Restful: it shares two notes with home and can stand in for it.', subdominant: 'Moves away from home.',
+  tonic: 'Restful: it shares notes with home and can stand in for it.', subdominant: 'Moves away from home.',
   dominant: 'The tension chord: it pulls you home.',
 };
 /** a move's standard name in a beginner's words: [the term, said when it lands on home, said when it lands elsewhere];
@@ -71,7 +71,7 @@ export const PLAIN_USE: Record<string, string> = {
   '7': 'Restless: it wants to move on, most often to the chord a 5th below. In a blues, all three chords are this type.',
   maj7: 'Soft and open: a gentle, jazzy major chord.',
   m7: 'Mellow: a softer minor chord, at home in jazz, funk and soul.',
-  sus4: 'No 3rd: neither major nor minor. Its 4th usually falls a half step, and the chord becomes major.',
+  sus4: 'No 3rd: neither major nor minor. Its 4th usually falls back to the 3rd.',
   sus2: 'No 3rd, open and airy: rock and pop guitar.',
   '6': 'A sweet major chord: swing endings and old pop.',
   m6: 'A minor chord with an added 6th: bittersweet, a jazz sound.',
@@ -118,8 +118,13 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
     return p;
   }
   if (/^Sus dominant/.test(term)) return home ? 'Home, from the sus chord' : 'Falls a 5th: a strong, natural move';
-  if (/^Descending fifth/.test(term) && rise !== 5) return 'Down through the key, to a tense chord';
-  if (/^Up a 5th/.test(term) && (pcOf(rootOf(e.to)) - pcOf(e.tonic) + 12) % 12 === 7) return 'Up a 5th, to the tension chord';
+  // (VI → ii° in minor: the root falls a diminished 5th, no "5th" a student can check: RR2C10)
+  if (/^Descending fifth/.test(term) && rise !== 5) return 'On to a tense chord';
+  // (the tension chord is the major chord on the 5th; the minor v has no leading tone and is not it: decision 22, RR2C6)
+  if (/^Up a 5th/.test(term) && (pcOf(rootOf(e.to)) - pcOf(e.tonic) + 12) % 12 === 7 && tp.has((pcOf(rootOf(e.to)) + 4) % 12)) return 'Up a 5th, to the tension chord';
+  // (the strongest ending is the plain V or V7 in root position onto home; over another bass, or as G6 or Gadd9, it
+  // still pulls home, but is not the strongest close: RR2C8)
+  if (/^Authentic cadence/.test(term) && home && !/^(|7|9|13|7[♭♯](9|11|13)|7♭9)$/.test(e.from.slice(rootOf(e.from).length))) return 'Pulls home';
   if (/^Relative step/.test(term)) return shared >= 2 ? `A close neighbor: ${WORD[shared]} notes shared` : 'A close neighbor';
   if (/^Leading-tone exchange|^L \(/.test(term) && !(gone === 1 && come === 1)) return `A close neighbor: ${WORD[shared]} notes shared`;
   if (/^Relative (major|minor)$/.test(term) && !(shared * 2 > Math.max(fp.size, tp.size))) return `Other mood: ${WORD[shared]} notes shared`;
@@ -136,15 +141,28 @@ export function plainMove(term: string, home: boolean, e: MoveEnds): string {
  *  major's tension chord, RSA10); outside it, why it is there (the pull chord of the chord it leads to, RSA12) and
  *  how many notes it borrows. '' where there is nothing to say: no empty line is drawn (RSA19) */
 export function plainJob(j: Job, c: TypedChord, key: Key): string {
+  // the home chord over another of its notes (C/E): home itself, turned over, not a stand-in for it (RR2C3)
+  const home = [key.tonic, spellUp(key.tonic, 2, key.kind ? 3 : 4), spellUp(key.tonic, 4, 7)];
+  if (j.inside && !j.isHome && c.bass && j.core === (key.kind ? 'i' : 'I') && home.every(n => c.notes.some(x => pcOf(x) === pcOf(n))))
+    return `The home chord, with ${c.bass} in the bass.`;
+  // (a stand-in for home: the notes it shares with home, counted, Am7 holds all three of C's: RR2C3)
+  const shared = home.filter(n => c.notes.some(x => pcOf(x) === pcOf(n))).length;
   if (j.inside) return j.isHome ? 'Where the music rests.'
     : j.core === 'VII' && has(c, '3') && has(c, '♭7') ? `The tension chord of ${spellUp(key.tonic, 2, 3)}, the relative major: it pulls there, not home.`
-      : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, more softly than the major chord on the 5th.' : PLAIN_FN[j.fn] ?? '';
+      : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, more softly than the major chord on the 5th.'
+        : j.fn === 'tonic' ? `Restful: it shares ${WORD[shared]} notes with home and can stand in for it.` : PLAIN_FN[j.fn] ?? '';
   // (a °7 spelled from another of its notes that sounds as the key's own leading-tone 7th: D°7 in C minor is B°7)
   if (j.note && /leading-tone 7th/.test(j.note)) return 'The same notes as the key’s own diminished 7th chord: it leads home too.';
   const w0 = j.why[0]?.head, bl = borrowsLine(key, c.notes);
   if (!w0) return 'It uses notes from outside the key.';
   if (w0 === 'Close by') return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
   const tgt = w0.startsWith('V of') ? beginnerChordName(spellUp(c.root, 3, 5) + (/^[♭♯]?[iv]/.test(w0.slice(5)) ? 'm' : ''), key) : undefined;
+  // (the pull chord of a chord named on another letter than the chord's own 5th below: F A C is no pull chord of A♯,
+  // whose is E♯ G𝄪 B♯; said less, RR2C4)
+  if (tgt && tgt[0] !== spellUp(c.root, 3, 5)[0]) return 'It uses notes from outside the key.';
+  // ("borrowed from C minor" only where C minor holds every note: B♭maj7 in C has A, C major's own, RR2C9)
+  const minor = [0, 2, 3, 5, 7, 8, 10].map(x => (pcOf(key.tonic) + x) % 12);
+  if (/^Borrowed ♭|^Minor iv$|^Mixolydian v$/.test(w0) && !c.notes.every(n => minor.includes(pcOf(n)))) return `${bl[0].toUpperCase()}${bl.slice(1)}.`;
   // ("borrowed from A major" only where A major holds every note: D7 in A minor has C, so it is the major 4 chord of
   // folk and soul, not a borrowing: R7C6)
   const major = [0, 2, 4, 5, 7, 9, 11].map(x => (pcOf(key.tonic) + x) % 12);

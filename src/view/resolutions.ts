@@ -22,7 +22,7 @@ const DOM: Rule[] = [
   [3, 5, '', 'V7 → I', 'Authentic cadence', 'The tritone closes in: the 3rd rises a half step to the new root, the ♭7 falls a half step to its 3rd.'],
   [3, 5, 'm', 'V7 → i', 'Authentic cadence, minor', 'The same pull into a minor home: the ♭7 falls a whole step to the ♭3.'],
   [1, 2, 'm', 'V7 → vi', 'Deceptive cadence', 'The leading tone rises to home as the ear expects, but the bass steps up to vi: a surprise that keeps the song going.'],
-  [1, 1, '', 'V7 → ♭VI', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.'],
+  [1, 1, '', 'V7 → ♭VI', 'Deceptive cadence to ♭VI', 'The leading tone rises as the ear expects, but the bass steps up a half step to ♭VI: the deceptive cadence of a minor key (V7 → ♭VI), and in a major key a turn to the ♭VI borrowed from its parallel minor.'],
   // (its line names the chord at hand's own tritone: built in resolutions(), from tritoneLine)
   [-1, -1, '', '♭II7 → I', 'Tritone substitute', 'Read as ♭II7, it stands in for the V7 a tritone away, and resolves to the same I, its root sliding down a half step instead of falling a 5th.'],
 ];
@@ -37,7 +37,7 @@ const RULES: Record<Family, Rule[]> = {
     [4, 7, '', 'IV → I', 'Plagal cadence', 'The “Amen” close: the root rises a 5th to home, and the key’s 4th falls to its 3rd.'],
     [3, 5, 'm', 'V → i', 'Authentic cadence, minor', 'The major V of a minor key (its raised 7th) pulls into the minor home.'],
     [1, 2, 'm', 'V → vi', 'Deceptive cadence', 'Where the ear expects home, the bass steps up to vi.'],
-    [1, 1, '', 'V → ♭VI', 'Deceptive cadence to ♭VI', 'Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → VI).'],
+    [1, 1, '', 'V → ♭VI', 'Deceptive cadence to ♭VI', 'Where the ear expects home, the bass steps up a half step to ♭VI: a minor key’s deceptive cadence (V → ♭VI).'],
     [1, 2, '', '♭VII → I', 'Mixolydian cadence', 'The rock close: up a whole step to home, as in ♭VI → ♭VII → I.'],
   ],
   // a major chord with a 7th, 6th or 9th and no ♭7 is a resting chord, I or IV, never a V: Cmaj7's B is ♯4 of F.
@@ -221,7 +221,9 @@ export function asMotion(c: TypedChord, r: Resolution): { term: string; about: s
 // The color shifts of film and late-Romantic harmony, as neo-Riemannian theory names them: the four chromatic
 // mediants (same quality, root a 3rd away, one note shared), the slide (the 3rd kept, root and 5th a half step
 // away) and the hexatonic pole (nothing kept, every voice a half step: the farthest triad a smooth move reaches).
-export interface Chromatic { chord: TypedChord; term: string; about: string; level: 'intermediate' | 'advanced' }
+export interface Chromatic { chord: TypedChord; term: string; about: string; level: 'intermediate' | 'advanced';
+  /** the chord spelled by letter from this one (C♭, a major 3rd below E♭), where that takes no double flat or sharp */
+  spelled?: TypedChord }
 /** [letter steps, half steps, the target is minor, term, about, level]; from a major triad, then a minor one */
 type CRule = [number, number, boolean, string, string, 'intermediate' | 'advanced'];
 const MEDIANT_ABOUT = 'Same quality, the root a 3rd away, one note kept: a bright, cinematic shift.';
@@ -249,10 +251,12 @@ export function chromaticMoves(c: TypedChord): Chromatic[] {
   const f = c.formula.join(' '), kind = f === '1 3 5' ? '' : f === '1 ♭3 5' ? 'm' : null;
   if (kind === null) return [];
   return CHROMATIC[kind].flatMap(([steps, semis, minor, term, about, level]) => {
-    let root = spellUp(c.root, mod(steps, 7), mod(semis, 12));
+    const by = spellUp(c.root, mod(steps, 7), mod(semis, 12)), s = readChord(by + (minor ? 'm' : ''));
+    let root = by;
     if (/♯♯|♭♭|𝄪|𝄫/.test(root)) root = FLAT[pcOf(root)];
     root = SIMPLE[root] ?? root;
     const r = readChord(root + (minor ? 'm' : ''));
-    return r.ok ? [{ chord: r.chord, term, about, level }] : [];
+    const spelled = s.ok && root !== by && !s.chord.notes.some(n => /♯♯|♭♭|𝄪|𝄫/.test(n)) ? { spelled: s.chord } : {};
+    return r.ok ? [{ chord: r.chord, term, about, level, ...spelled }] : [];
   });
 }

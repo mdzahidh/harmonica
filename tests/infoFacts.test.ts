@@ -172,7 +172,8 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
       expect(m, f).not.toBeNull();
       expect(m[1]).toBe(beginnerChordName(triadName(t), keyOf(home)));
       // (a chord's own pull chord is spelled from it, C♯7 → F♯m in C major, R7E8; any other by the map's name)
-      const v7 = spellUp(m[1].replace(/m$/, ''), 4, 7), plain = !/^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(v7 + spellUp(v7, 2, 4));
+      // (its root one players write; its 3rd may take a double sharp, D♯7's F𝄪 into G♯: RR2C4)
+      const v7 = spellUp(m[1].replace(/m$/, ''), 4, 7), plain = !/^(E♯|B♯|F♭|C♭)$|♯♯|♭♭|𝄪|𝄫/.test(v7);
       if (/Its own pull chord/.test(f) && plain) expect(m[2]).toBe(v7 + '7');
       else expect(m[2]).toBe(beginnerChordName(m[2], keyOf(home)));
     }
