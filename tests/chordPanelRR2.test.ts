@@ -241,9 +241,15 @@ describe('RR6.18: the chord panel, second fresh read, all 24 keys at the three l
   });
   it('RR2D11: a chord over a bass from outside it gets no "on its own" list', () => {
     const box = document.createElement('aside'), ev = { preview() {}, close() {}, upper: { chord() {} } };
-    for (const s of ['F/G', 'G/C', 'C/D', 'Bb/C', 'G7/C#']) {
+    for (const s of ['G/C', 'G7/C#', 'Am/C#']) {
       renderChordPanel(box, read(s), KEYS[0], 'advanced', ev);
       expect(box.textContent, s).not.toMatch(/on its own, in any key/);
+    }
+    // (F/G, C/D and B♭/C are read as the sus chord on the bass, which is no foreign bass: the sus chord's own list,
+    // decision 32)
+    for (const s of ['F/G', 'C/D', 'Bb/C']) {
+      renderChordPanel(box, read(s), KEYS[0], 'advanced', ev);
+      expect(box.textContent, s).toMatch(/9sus4 on its own, in any key/);
     }
     renderChordPanel(box, read('G7'), KEYS[0], 'advanced', ev);
     expect(box.textContent).toMatch(/on its own, in any key/);
@@ -269,5 +275,40 @@ describe('RR6.18: the chord panel, second fresh read, all 24 keys at the three l
     const t = triadAt('up', 0, 0), ab = keysOf({ ...t, names: ['A♭', 'C', 'E♭'] });
     expect(ab.minor.find(x => x.key === 'C♯')).toEqual({ key: 'C♯', numeral: 'V', written: 'G♯' });
     expect(ab.major.find(x => x.key === 'A♭')?.written).toBeUndefined();
+  });
+});
+
+describe('decision 32 (RR2D11): F/G and Dm7/G in C read as V9sus4, the sus dominant', () => {
+  const ev = { preview() {}, close() {}, upper: { chord() {} } };
+  const panel = (s: string, k: (typeof KEYS)[number], lv: 'beginner' | 'intermediate' | 'advanced') => {
+    const box = document.createElement('aside'); renderChordPanel(box, read(s), k, lv, ev); return box.textContent!.replace(/\s+/g, ' ');
+  };
+  it('in C at Intermediate and Advanced: headed as typed, V9sus4, the softer pull home, and the suspension resolving to G9', () => {
+    for (const lv of ['intermediate', 'advanced'] as const) {
+      const f = panel('F/G', KEYS[0], lv), d = panel('Dm7/G', KEYS[0], lv);
+      expect(f, lv).toContain('G9sus4, dominant 9th sus4, no 5th');
+      for (const t of [f, d]) {
+        expect(t, lv).toContain('V9sus4 in C major');
+        expect(t, lv).toContain('The dominant without its leading tone: a softer pull home, to C directly or with its 3rd first (G9sus4 → G9 → C).');
+        expect(t, lv).toContain('V9sus4 → V9');
+        expect(t, lv).toContain('V9sus4 → I');
+      }
+      expect(f, lv).toContain('keeps G–F–A · C → B (−1)');
+    }
+  });
+  it('a sus chord on a root other than the key’s 5th claims no dominant job: B♭/C in C', () => {
+    const t = panel('Bb/C', KEYS[0], 'advanced');
+    // (its key-free list, read from its own root, still names the sus resolutions: "on its own, in any key")
+    expect(t).not.toMatch(/softer pull home|V9sus4 in C major/);
+    expect(t).toContain('Outside C major');
+  });
+  // (in a minor key the 9 over V is ♭9 in the key, so F/G in C minor is outside it and no job is read: the line is the
+  // major key's)
+  it('in every major key, the 5th degree’s sus chord read from a slash chord is V9sus4 with the line', () => {
+    for (const k of KEYS.filter(x => !x.key.kind)) {
+      const five = spellUp(k.key.tonic, 4, 7), flat7 = spellUp(five, 6, 10), home = k.key.tonic + k.key.kind;
+      const t = panel(`${flat7}/${five}`, k, 'intermediate');
+      expect(t, k.keyName).toContain(`(${five}9sus4 → ${five}9 → ${home})`);
+    }
   });
 });

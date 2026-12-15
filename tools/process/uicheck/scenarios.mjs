@@ -149,7 +149,7 @@ export const SCENARIOS = [
       check(await pg.getAttribute('aside.panel .mrow', 'aria-pressed') === 'true', 'the move row does not show as picked');
       check(await pg.$$eval('.mapwrap svg g.trans *', e => e.length) > 0, 'the move is not drawn on the map'); } },
 
-  { name: 'type-chord', finding: 'K41', does: 'Type G7, then F#m7b5, then the notes C E G Bb: each opens in the panel. The spelling typed is the one shown: Cb stays C♭, F##dim7 is F𝄪dim7, Ebb is E𝄫. Cmadd9 is read. C2, C4 and C7+ are refused with the two ways to write them. Type H7: the box says why it cannot be read, and the panel does not guess.',
+  { name: 'type-chord', finding: 'K41', does: 'Type G7, then F#m7b5, then the notes C E G Bb: each opens in the panel. The spelling typed is the one shown: Cb stays C♭, F##dim7 is F𝄪dim7, Ebb is E𝄫. Cmadd9 is read. C2, C4 and C7+ are refused with the two ways to write them. Type H7: the box says why it cannot be read, and the panel does not guess. Type F/G in C: it is read as G9sus4, V9sus4 in C major.',
     async run(t) { const pg = await t.open('/');
       for (const [typed, want] of [['G7', 'G7'], ['F#m7b5', null], ['C E G Bb', 'C7'], ['Cb', 'C♭'], ['Cbm', 'C♭m'], ['F##dim7', 'F𝄪dim7'], ['Ebb', 'E𝄫'], ['Cmadd9', 'Cmadd9']]) { await type(pg, typed);
         check(!(await pg.textContent('.cerr')).trim(), `${typed}: refused`); const h = await title(pg);
@@ -157,7 +157,11 @@ export const SCENARIOS = [
       for (const [typed, ways] of [['C2', /Csus2.*Cadd9/], ['C4', /Csus4.*Cadd4/], ['C7+', /C7♯5.*Cmaj7/]]) { await type(pg, typed);
         const e = (await pg.textContent('.cerr')).trim(); check(ways.test(e), `${typed}: the box says "${e}"`); }
       await type(pg, 'H7'); check((await pg.textContent('.cerr')).trim().length > 10, 'H7: no reason given');
-      check(!(await pg.$('aside.panel h2')), 'H7: the panel shows a chord all the same'); } },
+      check(!(await pg.$('aside.panel h2')), 'H7: the panel shows a chord all the same');
+      // (a slash chord read as the sus dominant on its bass, in C: F/G is G9sus4, V9sus4: decision 32)
+      await type(pg, 'F/G'); await pg.waitForTimeout(100);
+      const fg = ((await pg.textContent('aside.panel')) ?? '').replace(/\s+/g, ' ');
+      check((await title(pg)).startsWith('F/G') && fg.includes('G9sus4') && fg.includes('V9sus4 in C major'), `F/G: "${fg.slice(0, 120)}"`); } },
 
   { name: 'typed-says-less', finding: 'K38', does: 'Type notes that spell no named chord (C Db D; the open strings E A D G B) at each level: the panel shows the notes and their intervals and claims no numeral, role or resolution; the neck gives them no scale.',
     async run(t) { const pg = await t.open('/'), bad = [];

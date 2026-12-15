@@ -139,8 +139,9 @@ describe('a slash chord over a bass that is no chord tone (R7C3)', () => {
   it('RA25: a triad over its own 7th is the 7th chord in third inversion: G/F is G7/F, C/B Cmaj7/B, Am/G Am7/G', () => {
     expect(['G/F', 'C/B', 'Am/G'].map(s => `${get(s).name} ${get(s).written}`)).toEqual(['G7/F G/F', 'Cmaj7/B C/B', 'Am7/G Am/G']);
   });
-  it('where they make no chord on the bass (F/G, C7/C♯), it keeps its notes but is named no type: F A C over G is no "added 9th"', () => {
-    for (const s of ['F/G', 'C7/C#', 'C/D', 'Am/C#']) { const c = get(s); expect(c.type, s).toBeUndefined(); expect(c.foreignBass, s).toBe(true); }
+  it('where they make no chord on the bass (C7/C♯, Am/C♯), it keeps its notes but is named no type; F/G is no "added 9th" but the sus chord on G', () => {
+    for (const s of ['C7/C#', 'Am/C#', 'G/C']) { const c = get(s); expect(c.type, s).toBeUndefined(); expect(c.foreignBass, s).toBe(true); }
+    for (const s of ['F/G', 'C/D']) { const c = get(s); expect(c.foreignBass, s).toBeUndefined(); expect(c.formula, s).toEqual(['1', '4', '♭7', '9']); }
     expect(get('C7/C#').formula).toEqual(['1', '3', '5', '♭7', '♯1']);   // (no "?": the bass's degree by letter, R7D5)
   });
   it('over all 12 roots and the common types, a foreign bass never takes the upper chord’s type name', () => {
@@ -151,5 +152,34 @@ describe('a slash chord over a bass that is no chord tone (R7C3)', () => {
         if (c.written) expect(pcR7(c.bass ?? c.root), `${r}${q}/${b}`).toBe(pcR7(b));
         else if (c.foreignBass) expect(c.type, `${r}${q}/${b}`).toBeUndefined();
       }
+  });
+});
+
+import { spellUp } from '../src/view/theory';
+describe('decision 32 (RR2D11): a chord over the note that makes it the sus dominant on the bass is read as that sus chord', () => {
+  const get = (s: string) => { const r = readChord(s); if (!r.ok) throw new Error(s); return r.chord; };
+  it('in C: F/G is G9sus4 without its 5th, Dm7/G G9sus4, Fmaj7/G G13sus4 without its 5th, each written as typed', () => {
+    const want: [string, string, string[], string[]][] = [
+      ['F/G', 'G9sus4', ['G', 'C', 'F', 'A'], ['1', '4', '♭7', '9']],
+      ['Dm7/G', 'G9sus4', ['G', 'C', 'D', 'F', 'A'], ['1', '4', '5', '♭7', '9']],
+      ['Fmaj7/G', 'G13sus4', ['G', 'C', 'F', 'A', 'E'], ['1', '4', '♭7', '9', '13']],
+      ['Bb/C', 'C9sus4', ['C', 'F', 'B♭', 'D'], ['1', '4', '♭7', '9']],
+      ['F6/G', 'G9sus4', ['G', 'C', 'D', 'F', 'A'], ['1', '4', '5', '♭7', '9']],
+    ];
+    for (const [s, name, notes, formula] of want) {
+      const c = get(s);
+      expect([c.name, c.root, c.written, c.notes, c.formula, c.bass ?? null, c.foreignBass ?? null], s)
+        .toEqual([name, name.match(/^[A-G]♭?/)![0], s.replace('b', '♭'), notes, formula, null, null]);
+    }
+  });
+  it('over all 12 roots: a major triad over its 2, an m7 over its 4, a maj7 over its 2 are the sus chord on the bass; a minor triad over its 2 or a major triad over its 4 is not', () => {
+    for (const r of ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']) {
+      const two = spellUp(r, 1, 2), four = spellUp(r, 3, 5);
+      expect(get(`${r}/${two}`).name, r).toBe(`${two}9sus4`);
+      expect(get(`${r}m7/${four}`).name, r).toBe(`${four}9sus4`);
+      expect(get(`${r}maj7/${two}`).name, r).toBe(`${two}13sus4`);
+      expect(get(`${r}m/${two}`).name, r).not.toMatch(/sus/);
+      expect(get(`${r}/${four}`).name, r).not.toMatch(/sus/);
+    }
   });
 });

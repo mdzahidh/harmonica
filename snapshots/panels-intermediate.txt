@@ -4070,6 +4070,7 @@ D
 F
 ♭7
 V7sus4 in C major
+The dominant without its leading tone: a softer pull home, to C directly or with its 3rd first (G7sus4 → G7 → C).
 Where it goes
 What the ear expects next, the strongest and commonest first.
 G7
@@ -8156,6 +8157,7 @@ F
 A♭
 ♭7
 V7sus4 in E♭ major
+The dominant without its leading tone: a softer pull home, to E♭ directly or with its 3rd first (B♭7sus4 → B♭7 → E♭).
 Where it goes
 What the ear expects next, the strongest and commonest first.
 B♭7

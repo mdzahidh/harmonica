@@ -76,7 +76,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | click-to-ask | Click a chord or a note and read the answer in the home key (`mapView.ts`, `chordPanel.ts`, `notePanel.ts`) | DO-1 |
 | move-preview | A move drawn on the map and the neck (`panel.ts`, `lineDiagram.ts`, `neckDock.ts`) | DO-2 |
-| chord-box | The box that reads a typed chord symbol or note list (`chordText.ts`) | DO-3 |
+| chord-box | The box that reads a typed chord symbol or note list, a slash chord as the chord it makes on its bass (F/G as G9sus4) (`chordText.ts`) | DO-3 |
 | first-step | What a first-time visitor sees to do | DO-4 |
 | sound | Hearing a chord, a move, a progression | DO-5 |
 | progression | A row of chords to build, hear and keep | DO-6 |

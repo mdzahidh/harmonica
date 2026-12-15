@@ -115,7 +115,10 @@ describe('SAY-3: a role is shown only where its premises hold (K40, K42)', () =>
     for (const c of chords) if (foreignBass(c) && ++n)
       for (const k of KEYS) { const r = readIn(c, k, 'advanced'); if (r.job?.why.length || r.job?.num || r.goes.length || r.leads.length) bad.push(`${c.name} in ${k.keyName}`); }
     expect(bad.slice(0, 8)).toEqual([]);
-    expect(n).toBe(4 * 12);
+    // (a major triad over the note a whole step above its root, C/D, is read as the sus chord on its bass, D9sus4 without
+    // its 5th, and is no foreign bass: decision 32)
+    expect(n).toBe(3 * 12);
+    expect(chords.filter(c => c.written && /\/[A-G][♯♭]?$/.test(c.written) && /9sus4$/.test(c.name)).length).toBe(12);
     // a bass that is a chord tone keeps them: G7/B is V7 in first inversion
     expect(readIn(read('G7/B'), KEYS[0], 'intermediate').goes.length).toBeGreaterThan(0);
   });

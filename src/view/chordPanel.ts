@@ -59,6 +59,8 @@ const TYPE_NAMES: Record<string, string> = {
   '1 3 5 7 9 13': 'major 13th', '1 3 ♯5 ♭7': 'augmented 7th', '1 3 ♭5 ♭7': 'dominant 7th ♭5', '1 3 5 ♭7 ♯9': 'dominant 7th ♯9',
   '1 3 5 ♭7 ♯11': 'dominant 7th ♯11', '1 3 5 ♭7 ♭13': 'dominant 7th ♭13', '1 3 5 7 ♯11': 'major 7th ♯11', '1 2 4 5': 'sus2 sus4',
   '1 4 5 ♭7 9': 'dominant 9th sus4', '1 ♭3 5 9': 'minor added 9th',
+  // (the sus dominant read from a slash chord, F/G and Fmaj7/G: decision 32)
+  '1 4 ♭7 9': 'dominant 9th sus4, no 5th', '1 4 5 ♭7 9 13': 'dominant 13th sus4', '1 4 ♭7 9 13': 'dominant 13th sus4, no 5th',
 };
 const typeName = (c: TypedChord) => c.bass ? '' : TYPE_NAMES[c.formula.join(' ')] ?? '';
 const section = (title: string, kb: string | null, ...body: (Node | null)[]) =>

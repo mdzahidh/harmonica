@@ -209,7 +209,24 @@ function fromSymbol(s: string): ReadResult {
   if (as7) { const r7 = fromSymbol(as7.replace(/♯/g, '#').replace(/♭/g, 'b')); if (r7.ok && !r7.chord.foreignBass) return { ok: true, chord: { ...r7.chord, written: shown } }; }
   const up = fromNotes([bass!, ...chord.notes.filter(n => pcOf(n) !== pcOf(bass!))]);
   if (up.ok && !up.chord.unnamed && !up.chord.bass && pcOf(up.chord.root) === pcOf(bass!)) return { ok: true, chord: { ...up.chord, written: shown } };
+  const sus = susOnBass(chord.notes, bass!);
+  if (sus) return { ok: true, chord: { ...sus, written: shown } };
   return { ok: true, chord: { ...chord, type: undefined, foreignBass: true } };
+}
+
+/** a chord over a bass that makes the sus dominant on that bass, as players read it (decision 32, RR2D11): F/G is
+ *  G F A C, a G9sus4 without its 5th (also written G11); Dm7/G is G D F A C, G9sus4; Fmaj7/G is G F A C E,
+ *  G13sus4 without its 5th. From the bass the notes hold its 4th, ♭7 and 9 and no 3rd, and nothing but the 5th and
+ *  13 besides: the dominant with its 3rd held up by a 4th, no leading tone. Named by the sus chord's type, the 5th
+ *  left out where the notes leave it out (the 5th is the note a voicing drops first); null for any other set */
+function susOnBass(notes: string[], bass: string): TypedChord | null {
+  const fr = new Set(notes.map(n => mod(pcOf(n) - pcOf(bass), 12)));
+  if (![0, 2, 5, 10].every(f => fr.has(f)) || ![...fr].every(f => [0, 2, 5, 7, 9, 10].includes(f))) return null;
+  const r = fromSymbol(`${bass.replace(/♯/g, '#').replace(/♭/g, 'b')}${fr.has(9) ? '13' : '9'}sus4`);
+  if (!r.ok) return null;
+  const keep = r.chord.formula.map(d => d !== '5' || fr.has(7));
+  const pick = <T>(xs: T[]) => xs.filter((_, i) => keep[i]);
+  return { ...r.chord, notes: pick(r.chord.notes), formula: pick(r.chord.formula), shape: pick(r.chord.shape) };
 }
 
 /** the notation, short: for the input's tooltip */

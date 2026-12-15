@@ -105,7 +105,10 @@ export function resolutions(c: TypedChord): Resolution[] {
   // a minor 7th goes to the dominant 7th (ii7 → V7); a plain minor triad to the plain V
   return RULES[fam].flatMap(([steps, semis, sym0, numerals, term, about]) => {
     const s7 = c.formula.includes('♭7');
-    const sym = fam === 'min' && sym0 === '7' && !s7 ? '' : fam === 'sus' && steps === 0 && s7 ? '7'
+    // (a sus chord resolves to the same chord with its 3rd: G7sus4 → G7, G9sus4 → G9, G13sus4 → G13, so only the 4th
+    // moves, to the 3rd: decision 32)
+    const susTo = c.formula.includes('13') ? '13' : c.formula.includes('9') ? '9' : '7';
+    const sym = fam === 'min' && sym0 === '7' && !s7 ? '' : fam === 'sus' && steps === 0 && s7 ? susTo
       : fam === 'majColor' && !c.formula.includes('7') ? sym0.replace(/maj7|7/, '') : sym0;
     let root = spellUp(c.root, mod(steps, 7), mod(semis, 12));
     if (/♯♯|♭♭|𝄪|𝄫/.test(root)) root = FLAT[pcOf(root)];
@@ -113,7 +116,7 @@ export function resolutions(c: TypedChord): Resolution[] {
     const r = readChord(root + sym);
     const [n0, n1] = numerals.split(' → ').map(x => x.replace(/maj7|7/, ''));
     const nums = fam === 'majColor' ? `${n0}${c.name.slice(c.root.length).replace(/\/.*$/, '')} → ${n1}${sym === 'maj7' ? 'maj7' : sym === 'm7' ? '7' : ''}`
-      : sym === sym0 ? numerals : sym === '7' ? 'V7sus4 → V7' : numerals.replace('V7', 'V');
+      : sym === sym0 ? numerals : sym === susTo && fam === 'sus' && steps === 0 && s7 ? `V${sym}sus4 → V${sym}` : numerals.replace('V7', 'V');
     if (!r.ok) return [];
     // a resting major chord's notes, and a tritone substitute's tritone, are named from the chord at hand
     const line = fam === 'majColor' ? `${about} ${noteByNote(c, r.chord)}`

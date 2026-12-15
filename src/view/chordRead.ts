@@ -133,6 +133,15 @@ function minorDominant(c: TypedChord, key: Key, core: string) {
   return undefined;
 }
 
+/** a sus chord with a ♭7 on the key's 5th degree (G7sus4, G9sus4, and F/G or Dm7/G read as it, in C) is the dominant
+ *  with its 3rd, the leading tone, held up by the 4th: it pulls home more softly, straight to I or through the chord
+ *  with its 3rd (G9sus4 → G9 → C). On any other root no function is claimed (B♭/C in C is no dominant): decision 32 */
+function susDominant(c: TypedChord, key: Key) {
+  if (!has(c, '4') || !has(c, '♭7') || has(c, '3') || has(c, '♭3') || mod(pcOf(c.root) - pcOf(key.tonic), 12) !== 7) return undefined;
+  const home = pretty(key.tonic) + key.kind, with3 = c.root + (has(c, '13') ? '13' : has(c, '9') ? '9' : '7');
+  return `The dominant without its leading tone: a softer pull home, to ${home} directly or with its 3rd first (${c.name} → ${with3} → ${home}).`;
+}
+
 /** the chord's job in the home key: its numeral, function, role, and why a chord from outside is there; null for notes
  *  the app cannot name */
 /** a chord typed under the other name of the key's own notes (C♯ in D♭ major, G♭ in F♯, Fdim in F♯): the same
@@ -204,7 +213,7 @@ export function jobIn(c: TypedChord, ctx: ChordCtx, lv: Level): Job | null {
   const ltc = spellUp(key.tonic, 6, 11), ltn = chordNotes(ltc, '°7'), same7 = isDim7(c) && !inside && pcOf(c.root) !== pcOf(ltc)
     && c.notes.every(n => ltn.some(x => pcOf(x) === pcOf(n)));
   const note = same7 ? `Spelled from ${c.root}, these are the notes of the key’s leading-tone 7th, ${pretty(ltc)}°7 (${ltn.map(pretty).join(' ')})${key.kind ? '' : ', borrowed from the parallel minor'}: it leads home as that chord does.`
-    : known ? minorDominant(c, key, core) : undefined;
+    : susDominant(c, key) ?? (known ? minorDominant(c, key, core) : undefined);
   // (shown in the one count; core stays the classical address the tables use: decision 26)
   const sh = (t: string) => shownNumeral(t, key);
   // (a numeral only where the name is spelled on its degree, and ♭iii, ♭vi at Advanced: RR2D8, RR2D9)
