@@ -14,7 +14,7 @@ The panel under the map shows the key on a guitar in standard tuning, high E on 
 
 ## Labels and the 1
 
-Notes can be labeled by letter, by interval, or both. An interval always counts from **the 1 of what is shown**, and the 1 is filled red:
+The dim backdrop names each note by letter; the notes drawn bold carry their interval under the letter. An interval always counts from **the 1 of what is shown**, and the 1 is filled red:
 
 - **A scale or mode counts from its own root.** In C major, D Dorian counts from D: D E F G A B C read 1 2 ♭3 4 5 6 ♭7. That is what "D Dorian" means to a musician: D is home, and the ♭3 and natural 6 are its sound. Counting from C (2 3 4 5 6 7 1) would only restate C major.
 - **A chord counts from its root.** Over G7 the chord tones read 1 3 5 ♭7. The key's other notes read as tensions, the 2nd, 4th and 6th an octave up: 9, 11, 13. So A is the 9 over G7, while the same A is the 6 of C major.

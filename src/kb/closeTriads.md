@@ -13,6 +13,6 @@ A triad is three notes stacked in 3rds: a root, a 3rd and a 5th. In close positi
 - 1st inversion: the 3rd lowest (3 5 1)
 - 2nd inversion: the 5th lowest (5 1 3)
 
-Each string set holds all three, repeating every 12 frets. The neck under the map draws them up to fret 15, counted from the chord's root: on one string set or all four, in the box picked or (All boxes) along the whole neck.
+Each string set holds all three, repeating every 12 frets, with one exception: a diminished triad in root position does not fit a hand on the two lowest sets (B° there spans five frets, B–D–F at 7–5–3), so it is drawn on the upper two only. The neck under the map draws them up to fret 15, counted from the chord's root: on one string set or all four, in the box picked or (All boxes) along the whole neck.
 
 **Seventh chords** hold two triads: Am7 (A C E G) holds Am (A C E) and C (C E G). Pick either.

@@ -303,3 +303,9 @@ describe('N6: one name for the scale, "natural minor"', () => {
     for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/plain minor/i);
   });
 });
+
+describe('KB-low: one count in the articles too (decision 26)', () => {
+  it('no article writes a scale degree with a caret (7̂, 4̂)', () => {
+    for (const a of ARTICLES.values()) expect(a.body, a.id).not.toMatch(/̂/);
+  });
+});

@@ -22,6 +22,6 @@ C → A♭m: no note kept, yet every voice moves only a half step (C → B, E �
 ## Two classical predominants
 
 - **The Neapolitan, ♭II → V** (in C: D♭ → G): its ♭2 falls to the leading tone and its ♭6 to 5.
-- **The German sixth → V** (in C: A♭–C–E♭–F♯ → G): it sounds like A♭7, but the F♯ is the raised 4th. A♭ and F♯ spread outward by half steps onto the octave G.
+- **The German sixth → V** (in C: A♭–C–E♭–F♯ → G): it sounds like A♭7, but the F♯ is the raised 4th. A♭ and F♯ spread outward by half steps onto the octave G. Straight to V it makes parallel 5ths (A♭–E♭ → G–D), so textbooks pass through the cadential six-four first (Ger+6 → I⁶₄ → V), where the E♭ is held (in minor) or rises to E.
 
 The app lists both under "Where it goes" at the Advanced level, for the chords that play these roles.
