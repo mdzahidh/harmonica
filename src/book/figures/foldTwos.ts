@@ -14,11 +14,12 @@ import { pcName } from './platform';
 import type { BookState } from './state';
 
 const ROOT = 220, ROOT_NAME = 'A';
-/** each fret's pure readings over the root, with its lattice point (3ᵃ·5ᵇ) and its degree; the first is Chapter 5's */
+/** each fret's pure readings over the root, with its lattice point (3ᵃ·5ᵇ) and its degree; the first is Chapter 5's
+ *  table's (the interval table's rows: the tritone as 45/32, F37) */
 export const READINGS: { r: Ratio; p: [number, number] | null; deg: string }[][] = [
   [{ r: [1, 1], p: [0, 0], deg: '1' }], [{ r: [16, 15], p: [-1, -1], deg: '♭2' }], [{ r: [9, 8], p: [2, 0], deg: '2' }, { r: [10, 9], p: [-2, 1], deg: '2' }],
   [{ r: [6, 5], p: [1, -1], deg: '♭3' }], [{ r: [5, 4], p: [0, 1], deg: '3' }], [{ r: [4, 3], p: [-1, 0], deg: '4' }],
-  [{ r: [64, 45], p: [-2, -1], deg: '♭5' }, { r: [45, 32], p: [2, 1], deg: '♯4' }, { r: [7, 5], p: null, deg: '♭5' }],
+  [{ r: [45, 32], p: [2, 1], deg: '♯4' }, { r: [64, 45], p: [-2, -1], deg: '♭5' }, { r: [7, 5], p: null, deg: '♭5' }],
   [{ r: [3, 2], p: [1, 0], deg: '5' }], [{ r: [8, 5], p: [0, -1], deg: '♭6' }], [{ r: [5, 3], p: [-1, 1], deg: '6' }],
   [{ r: [16, 9], p: [-2, 0], deg: '♭7' }, { r: [9, 5], p: [2, -1], deg: '♭7' }], [{ r: [15, 8], p: [1, 1], deg: '7' }],
 ];

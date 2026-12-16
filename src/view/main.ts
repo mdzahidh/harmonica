@@ -31,6 +31,7 @@ import { panZoom, slideMs, type Limit } from './panzoom';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, stripGeometry, stripModel, tonicK, turnedRings, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
+import { intervalWidget } from '../book/figures/intervalTable';
 
 
 type Home = [number, '' | 'm'];
@@ -158,6 +159,8 @@ const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
 setWidget('keyBasics', el => renderKeyBasics(el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }));
 setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
+// the intervals at a glance: the book's own table (Chapter 5, F37), the same component in the lookup
+setWidget('intervalTable', intervalWidget);
 type Fold = 'dockOpen';
 const toggle = (k: Fold) => { settings[k] = !settings[k]; save(); draw(); };
 

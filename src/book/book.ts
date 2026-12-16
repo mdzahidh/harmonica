@@ -23,7 +23,7 @@ import { CONTENTS, type Entry } from './contents';
 /** the figures the book can draw (src/book/figures/) */
 export const FIGURES = ['string', 'harmonic-rows', 'spectrogram', 'plate',
   'two-notes', 'roughness-curve', 'platform', 'triad-family', 'ruler', 'open-strings', 'twelve-ties', 'tie-steps', 'comma-loop',
-  'price-list', 'walk', 'map-piece', 'window', 'fold-twos'] as const;
+  'price-list', 'walk', 'map-piece', 'window', 'fold-twos', 'interval-table'] as const;
 /** the sounds the book can play (listen.ts) */
 export const LISTENS = ['build-up', 'touch-12', 'solo-3', 'pluck-point',
   'beat-slow', 'third-pure-fret', 'draw-apart', 'missing-fundamental', 'series-to-chord', 'chord-with-root', 'octaves', 'equal-length-scale',

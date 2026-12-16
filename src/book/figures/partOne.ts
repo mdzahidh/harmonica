@@ -15,6 +15,7 @@ import { priceList } from './priceList';
 import { walk } from './walk';
 import { mapPiece } from './mapPiece';
 import { windowFigure } from './window';
+import { intervalFigure } from './intervalTable';
 
 export function partOne(id: string, st: BookState, p: Record<string, string>, level: Level): Element | null {
   switch (id) {
@@ -32,6 +33,7 @@ export function partOne(id: string, st: BookState, p: Record<string, string>, le
     case 'walk': return walk(st, p, level);
     case 'map-piece': return mapPiece(st, p, level);
     case 'window': return windowFigure(st, level);
+    case 'interval-table': return intervalFigure(st);
     default: return null;
   }
 }

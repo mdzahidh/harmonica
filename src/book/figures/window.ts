@@ -20,11 +20,14 @@ const A = 8, B = 3, LINK = '#1d4ed8';
 export function windowOf(): { pts: Pt[]; box: [number, number, number, number] } {
   const m = buildMap(0, ''), pts = m.notes.map(n => [n.a, n.b] as Pt), ps = pts.map(at);
   const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]);
-  return { pts, box: [Math.min(...xs) - 0.55, Math.min(...ys) - 0.55, Math.max(...xs) - Math.min(...xs) + 1.1, Math.max(...ys) - Math.min(...ys) + 1.4] };
+  return { pts, box: [Math.min(...xs) - 0.55, Math.min(...ys) - 0.55, Math.max(...xs) - Math.min(...xs) + 1.1, Math.max(...ys) - Math.min(...ys) + 1.27] };
 }
 /** the points in the frame moved by (da, db) that sit on the same fret as p: its twins */
 export function twins(p: Pt, inFrame: Pt[]): Pt[] { return inFrame.filter(q => (q[0] !== p[0] || q[1] !== p[1]) && fret(q) === fret(p)); }
 const hue = (f: number) => ((f * 7) % 12) * 30;
+const PAPER = '#fdfaf2';
+/** a hex color k of the way from a to b */
+export const mixHex = (a: string, b: string, k: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 
 export function windowFigure(st: BookState, level: Level): HTMLElement {
   const pts: Pt[] = [];
@@ -37,8 +40,7 @@ export function windowFigure(st: BookState, level: Level): HTMLElement {
   const [bx, by, bw, bh] = win.box;
   const rect = S('rect', { x: bx, y: by, width: bw, height: bh, rx: 0.2, class: 'book-frame', 'pointer-events': 'stroke' });
   const grip = S('rect', { x: bx, y: by, width: bw, height: bh, rx: 0.2, fill: 'none', stroke: 'transparent', 'stroke-width': 0.5, 'pointer-events': 'stroke', class: 'book-grip' });
-  const keyLab = S('text', { x: bx + 0.15, y: by - 0.12, class: 'book-drift', 'font-size': 0.24 });
-  fr.append(rect, grip, keyLab);
+  fr.append(rect, grip);
   const inFrame = () => win.pts.map(p => [p[0] + off[0], p[1] + off[1]] as Pt);
   const home = () => off;
   function draw() {
@@ -50,16 +52,16 @@ export function windowFigure(st: BookState, level: Level): HTMLElement {
   function paint() {
     const [dx, dy] = [at(off)[0] - at([0, 0])[0], at(off)[1] - at([0, 0])[1]];
     fr.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`);
-    if (!dragging) lat.fit(inFrame(), 1.05);   // (the view follows the frame, once it is let go)
+    if (!dragging) lat.fit(inFrame(), 0.75);   // (the view follows the frame, once it is let go)
     const h = home(), name = latticeName('C', h[0], h[1]);
-    keyLab.textContent = `${name} major’s window`;
     marks.replaceChildren(); links.replaceChildren();
     const inside = new Set(inFrame().map(p => p.join()));
     for (const p of pts) {
       const g = lat.svg.querySelector(`g[data-n="${p[0]},${p[1]}"]`); if (!g) continue;
       const disc = [...g.querySelectorAll('circle')].find(c => c.getAttribute('fill') !== 'transparent');
       const d = drift(p[0] - h[0], p[1] - h[1]), f = gridFret(p[0] - h[0], p[1] - h[1]), mine = inside.has(p.join());
-      if (disc) disc.setAttribute('fill', pure ? (Math.abs(d) < 0.05 ? 'var(--map-note)' : d > 0 ? `rgba(197, 48, 48, ${Math.min(0.55, Math.abs(d) / 60).toFixed(3)})` : `rgba(29, 78, 216, ${Math.min(0.55, Math.abs(d) / 60).toFixed(3)})`)
+      // (opaque, so the lattice's lines stay under the note: the drift as a wash from the note's own paper toward red where the pure pitch is above its fret, blue where below)
+      if (disc) disc.setAttribute('fill', pure ? (Math.abs(d) < 0.05 ? PAPER : mixHex(PAPER, d > 0 ? '#c53030' : '#1d4ed8', Math.min(0.5, Math.abs(d) / 66)))
         : `hsl(${hue(f)}, 70%, ${mine ? 84 : 92}%)`);
       (g as SVGElement).style.opacity = mine ? '' : '0.45';
       if (pure && mine) { const [x, y] = at(p); marks.append(S('text', { x, y: y + 0.56, 'text-anchor': 'middle', class: 'book-drift' }, Math.abs(d) < 0.05 ? '0' : `${signed(d)}¢`)); }
