@@ -97,6 +97,60 @@ inversion", "2nd inversion". A click sounds the shape.
 
 ---
 
+## Chapter 15
+
+### `dominant-of` (15a) · interactive, the app's map
+
+**Shows.** The key on the app's map (scale boundary on, function colors), with one of its chords picked as the
+target. The dominant 7th a 5th above the target is drawn as the map draws a 7th chord; each of its notes that is
+outside the key carries a ring and its name. Under the map, `move-diagram` for the move into the target.
+
+**The reader** picks another chord of the key (the six major and minor ones; the diminished chord is shown dimmed,
+with the line "no dominant of its own"); clicks the dominant to hear the two chords in turn. From Intermediate
+the chord's written form (V7/ii …) shows beside its name.
+
+**Parameters.** `key=C target=Dm`.
+
+**Numbers.** In C:
+
+| Target | Its dominant 7th | Notes | Outside the key | Written |
+|---|---|---|---|---|
+| Dm (ii) | A7 | A C♯ E G | C♯ | V7/ii |
+| Em (iii) | B7 | B D♯ F♯ A | D♯, F♯ | V7/iii |
+| F (IV) | C7 | C E G B♭ | B♭ | V7/IV |
+| G (V) | D7 | D F♯ A C | F♯ | V7/V |
+| Am (vi) | E7 | E G♯ B D | G♯ | V7/vi |
+| C (I) | G7 | G B D F | none | V7 |
+
+The rule, in frets above the target's root t: the dominant's root is t + 7, its 3 is t + 11 (one fret under the
+root), its 5 is t + 2, its ♭7 is t + 5 (one fret above a major target's 3rd, two above a minor target's).
+A7 → Dm: C♯ → D (+1), G → F (−2), A held.
+
+**Reuse.** The map (`src/view/mapView.ts`), the app's secondary-dominant rows (`src/view/transitions.ts`),
+`move-diagram`.
+
+### `shared-tritone` (15b) · interactive, small
+
+**Shows.** Two rows of four notes on one line of half steps: G7 above (G B D F) and D♭7 below (D♭ F A♭ C♭). The
+two frets they share, B (C♭) and F, are lit in both rows and joined. A third row, C (C E G), stands between
+them.
+
+**The reader** presses "resolve" for either chord: its notes move to the C chord (arrows with frets), and it
+sounds. A switch *on the frets / pure* shows the tritone's size: 600¢ on the frets; pure, 582.5¢ read from G7
+and 617.5¢ read from D♭7.
+
+**Parameters.** `key=C` (the dominant of the key and its substitute).
+
+**Numbers.** G7 → C: B → C +1, F → E −1, G held, D → C −2 (or D → E +2). D♭7 → C: C♭ → C +1, F → E −1, D♭ → C
+−1, A♭ → G −1. Pure: B to F in 4 : 5 : 6 : 7 on G is 7/5 = 582.5¢; the same two frets in 4 : 5 : 6 : 7 on D♭ (F
+harmonic 5, C♭ harmonic 7), measured from B up to F, are 10/7 = 617.5¢; 7/5 × 10/7 = 2, so the two are
+17.5¢ either side of 600¢. In frets above a root r: 3 at r + 4, ♭7 at r + 10; for the root r + 6 they are r + 10
+and r + 4.
+
+**Reuse.** `move-diagram`'s scale of half steps and arrows; the app's tritone colors in `lineDiagram.ts`.
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -105,3 +159,5 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | id | Chapter | What plays |
 |---|---|---|
 | `one-note-moves` | 14 | Three pairs, each pair twice, 1.5 s a chord, the two held notes not re-struck: G3 C4 E4 (196.00, 261.63, 329.63 Hz) → G3 C4 E♭4 (311.13): the top note moves; G3 C4 E4 → A3 C4 E4 (220.00): the bottom note moves; G3 C4 E4 → G3 B3 E4 (246.94): the middle note moves. |
+| `with-its-dominant` | 15 | Open-chord voicings, 1.5 s a chord. C (x32010: C3 E3 G3 C4 E4), Dm (xx0231: D3 A3 D4 F4). A pause. C, A7 (x02020: A2 E3 G3 C♯4 E4), Dm. |
+| `tritone-swap` | 15 | 1.5 s a chord. Dm (xx0231), G7 (320001: G2 B2 D3 G3 B3 F4), C (x32010). A pause. Dm, D♭7 (x4342x: D♭3 138.59, F3 174.61, B3 246.94, D♭4 277.18 Hz), C. The lowest notes of the second: D3, D♭3, C3. |
