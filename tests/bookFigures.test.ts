@@ -617,3 +617,25 @@ describe('Part II in a page: every chapter finished, every figure drawn and answ
     st.dispose();
   });
 });
+
+describe('Chapter 2: the two-notes slider by keyboard', () => {
+  it('the arrow keys step from stop to stop, up and down', async () => {
+    const { BookState } = await import('../src/book/figures/state');
+    const { twoNotes } = await import('../src/book/figures/twoNotes');
+    const st = new BookState();
+    st.voice = () => ({ stop() {}, mask() {}, sounding: false, tune() {} } as never);
+    const fig = twoNotes(st, {}); document.body.append(fig);
+    const sl = fig.querySelector<HTMLInputElement>('input[type=range]')!;
+    const key = (k: string) => sl.dispatchEvent(new KeyboardEvent('keydown', { key: k, cancelable: true }));
+    const start = +sl.value;
+    key('ArrowRight');
+    const up1 = +sl.value;
+    expect(up1).toBeGreaterThan(start);
+    expect(settle(up1, true)).not.toBeNull();
+    key('ArrowRight');
+    expect(+sl.value).toBeGreaterThan(up1);
+    key('ArrowLeft');
+    expect(+sl.value).toBeCloseTo(up1, 1);
+    st.dispose();
+  });
+});

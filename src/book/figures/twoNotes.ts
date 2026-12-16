@@ -70,6 +70,17 @@ export function twoNotes(st: BookState, params: Record<string, string>, level: L
     stop = s; c = s ? (pure ? ct(val(s.ratio)) : s.frets * 100) : raw;
     update();
   });
+  // the arrow keys step from stop to stop (a 0.1¢ step would only settle back on the stop it left)
+  slider.addEventListener('keydown', e => {
+    const dir = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const at = (s: Stop) => (pure ? ct(val(s.ratio)) : s.frets * 100);
+    const next = dir > 0 ? STOPS.find(s => at(s) > c + 0.05) : [...STOPS].reverse().find(s => at(s) < c - 0.05);
+    if (!next) return;
+    stop = next; c = at(next);
+    update();
+  });
 
   function update() {
     slider.value = c.toFixed(1);
