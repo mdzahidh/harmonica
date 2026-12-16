@@ -225,6 +225,50 @@ table with them).
 
 ---
 
+## Chapter 17
+
+### `five-boxes` (17b) · still, the app's neck
+
+**Shows.** The app's neck, nut to fret 15, in the key named, with all five boxes marked as bands over their frets
+and named ("C box", "A box" …), the key's notes as dots, and in each box the home chord's shape lit (the app's
+first shape there). The box that repeats above the 12th fret is drawn and named too. From Advanced, each shape's
+roots are ringed, and a root two neighboring shapes share is joined across them.
+
+**The reader** clicks a box to hear its home chord shape, then the box's notes from the lowest to the highest.
+
+**Parameters.** `key=C`.
+
+**Numbers** (`boxes(0, false)` and `boxVoicings` in `src/view/voicings.ts`, computed 2026-12-15). In C: C box
+frets 0–3 (again 12–15), A box 2–6, G box 4–8, E box 7–10, D box 9–13. The C chord in each: x32010; x35553;
+87555x; 8-10-10-9-8-8; x-x-10-12-13-12. The roots (C) on the neck: 6th string fret 8; 5th string 3 and 15; 4th
+string 10; 3rd string 5; 2nd string 1 and 13; 1st string 8. Shared between neighboring shapes: C and A, the 5th
+string at 3; A and G, the 3rd string at 5; G and E, the 6th and 1st strings at 8; E and D, the 4th string at 10;
+D and C, the 2nd string at 13. Numbering (the app's, one common convention): E 1, D 2, C 3, A 4, G 5. In A
+minor the same five bands are named by A minor's shapes: A 0–3, G 2–6, E 4–8, D 7–10, C 9–13.
+
+**Reuse.** The neck strip with its boxes and "All boxes" (`src/view/neck.ts`, `neckDock.ts`).
+
+### `neck-box` (17a) · interactive, the app's neck
+
+**Shows.** The app's neck in the key named with one box picked: the key's notes as dots in the box (dim
+elsewhere), the home chord's shape lit, the red star on home. From Intermediate, a switch puts the degree on
+every dot.
+
+**The reader** picks another box by its name; clicks a dot to hear it; presses "play the box" to hear it from the
+lowest note to the highest and back to the nearest home.
+
+**Parameters.** `key=C box=C` (`box=` one of C, A, G, E, D).
+
+**Numbers.** The C box of C, strings 6 to 1: E F G (0 1 3); A B C (0 2 3); D E F (0 2 3); G A (0 2); B C D
+(0 1 3); E F G (0 1 3): 17 dots, of which the open C chord x32010 is five (C E G C E). The 3s (E) in the box: the
+6th string open, the 4th string at fret 2, the 1st string open. Home (C) in the box: the 5th string at 3, the
+2nd string at 1. The same box with home on A is A minor: the open Am, x02210; home at the open 5th string and
+the 3rd string at fret 2.
+
+**Reuse.** The neck with a box picked and a chord shape shown; `scaleInBox` (`src/view/voicings.ts`).
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -237,3 +281,4 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `tritone-swap` | 15 | 1.5 s a chord. Dm (xx0231), G7 (320001: G2 B2 D3 G3 B3 F4), C (x32010). A pause. Dm, D♭7 (x4342x: D♭3 138.59, F3 174.61, B3 246.94, D♭4 277.18 Hz), C. The lowest notes of the second: D3, D♭3, C3. |
 | `borrowed-loop` | 16 | One barre shape, 1.5 s a chord, twice round: C (8-10-10-9-8-8), A♭ (466544: A♭2 E♭3 A♭3 C4 E♭4 A♭4), B♭ (688766), C. |
 | `borrowed-ending` | 16 | 2 s a chord. F (133211: F2 C3 F3 A3 C4 F4), C (x32010). A pause. Fm (133111: the A3, 220.00 Hz, becomes A♭3, 207.65 Hz), C. The moving voice A♭3 → G3 (196.00 Hz) is drawn. |
+| `phrase-home` | 17 | Single notes in C's C box, 0.4 s each, the last 1.2 s. E4 F4 G4, G4 E4 D4 C4 (329.63, 349.23, 392.00; 392.00, 329.63, 293.66, 261.63 Hz). A pause. E4 F4 G4, G4 E4 C4 D4. Drawn on the box as dots lighting in turn. |
