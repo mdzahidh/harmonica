@@ -103,7 +103,7 @@ Zahid (F31); the last three come out of the derivations and are marked *added*.
 |---|---|
 | A fused chord sounds stable. | Stable is not the same as home. Resolution also needs the key: Am → F is vi → IV in C, not an arrival, and a piece can end on Am. The Picardy third is the historical witness that minor was felt as less final. |
 | 4 : 5 : 6 : 7 fuses. | When it is tuned pure. On the frets the ♭7 is 31.2¢ above harmonic 7, and in tonal music V7's tritone is what pulls. The blues' I7 is where fusion wins. |
-| The tritone is tense. | It is not the roughest interval: the half step and the major 7th are. Its power is ambiguity: it is its own inversion, and it belongs to two dominant 7ths (the tritone substitution). |
+| The tritone is tense. | It is not the roughest interval: the half step is (low down, the whole step matches it); the major 7th is about as rough as the tritone. Its power is ambiguity: it is its own inversion, and it belongs to two dominant 7ths (the tritone substitution). |
 | The augmented chord sounds unmoored. | Not because of a filtered spectrum. It has no perfect 5th; its notes are harmonics 16, 20 and 25, four octaves up their series; and on the frets it cuts the octave in three equal parts, so any of its notes can be the root. |
 | The pure scale is three pure chords. | It still holds one sour 5th: D–A is 40/27, 21.5¢ narrow. |
 | *Added.* A minor chord's series belongs to a note outside the chord. | That is the arithmetic. What listeners take as the root of A C E is still, mostly, A (A and E are 2 : 3). The research says the minor chord's root is *less certain* than the major chord's, with C and F as rivals. So the book says "less firmly one note", never "its root is F". |
@@ -382,8 +382,8 @@ inharmonicity.
 - **2b · How rough is each interval (still, computed; inside an [A] section).** One curve across the octave: the
   roughness of two string tones as the upper one rises, summed over their pairs of harmonics with Plomp and
   Levelt's curve. It is expected to dip at the simple ratios (the 5th, the 4th, the 3rds and 6ths) and to peak
-  beside the unison and beside the octave, at the half step and the major 7th, with the middle of the octave a
-  hill and not the summit; the chapter prints what the computed curve shows. It is a model and is labeled as
+  beside the unison (the half step) and, lower, beside the octave (the major 7th, about as rough as the tritone),
+  with the middle of the octave a hill and not the summit; the chapter prints what the computed curve shows. It is a model and is labeled as
   one: how deep each dip is depends on the tone's mix of harmonics.
 
 **Heard.** The two notes of 2a together as the slider moves: the wobble slowing to stillness as it reaches a pure
@@ -453,7 +453,7 @@ do with it. *History to verify.*
   other, for every k. Major 7th (15/8): the upper note is 111.7¢ under the lower note's harmonic 2, and the
   pattern repeats upward. Tritone: its first rubbing pair is the lower note's harmonic 3 against the upper
   note's harmonic 2 (3 against 2 × 45/32 = 2.8125, a ratio of 16/15), higher and weaker than those. So the
-  tritone is rough, and less rough than the half step and the major 7th.
+  tritone is rough, and less rough than the half step; about as rough as the major 7th.
 - The same 3rd, low and high (the [I] exercise): F2 and A2 are 87.31 and 110.00 Hz, 22.7 Hz apart; F4 and A4
   are 349.23 and 440.00 Hz, 90.8 Hz apart. Below about 500 Hz the critical band is roughly 100 Hz wide whatever
   the pitch (*figure to verify*), so the low pair sits deep inside one band and the high pair near its edge.
@@ -776,7 +776,7 @@ the 6 (one step left, one step up). [A] Find the two places the 2 can be.
 - [I] *The twelve, named and measured.* "How far is each fret from its pure interval?" The table below, with the
   standard interval names.
 - [I] *A tie read upside down.* "Why do a 5th and a 4th share one tie?" Interval inversion.
-- [A] *The middle fret.* "Is the tritone the roughest interval?" It is not: the half step and the major 7th are.
+- [A] *The middle fret.* "Is the tritone the roughest interval?" It is not: the half step is (low down, the whole step matches it).
   Its three readings (45/32, 64/45, 7/5); its own inversion; the ambiguity that Chapter 15 puts to use.
 - [A] *The honest limit.* "Go high enough and every fret lies near some harmonic. Why do only the low ones
   count?"
@@ -784,8 +784,8 @@ the 6 (one step left, one step up). [A] Find the two places the 2 can be.
   small numbers.
 
 **Three kinds.** *Derived:* every ratio and every value in cents; the tie of each interval, and its parent.
-*Hearing research:* low harmonics are the strong ones, so only simple ties bind (fusion); the half step and the
-major 7th are the roughest intervals and the tritone is less rough (roughness). *Practice:* the degree names and
+*Hearing research:* low harmonics are the strong ones, so only simple ties bind (fusion); the half step is the
+roughest interval (low down, the whole step matches it), and the tritone is less rough, about as rough as the major 7th (roughness). *Practice:* the degree names and
 the one way of counting; which pure ratio is taken as "the" reading of a fret (the usual just scale, a
 convention).
 

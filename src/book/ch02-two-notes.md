@@ -128,7 +128,7 @@ So here is the rule for two notes. They sound smooth when their harmonics either
 
 The simple intervals, the octave, the 5th, the 4th and the 3rds, are the ones where harmonics land together. That is all "simple" means.
 
-And the half step is the roughest interval there is. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close.
+And from the middle of the neck up, the half step is the roughest interval there is. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close. Low on the neck, where the ear's rough zone is wider, a whole step rubs about as much.
 
 ## Worked example
 

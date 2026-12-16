@@ -82,7 +82,7 @@ C and A are harmonics 3 and 5 of F. C and E♭ are harmonics 5 and 6 of A♭. In
 
 That leaves the ♭2 and the ♭5. Neither has a close tie to the root, and they are tense in two different ways.
 
-The ♭2 is the half step: the roughest interval there is ([[ch02]]). Its tie is the 7's, read upside down: the most distant of the two-step ties.
+The ♭2 is the half step: from the middle of the neck up, the roughest interval there is ([[ch02]]). Its tie is the 7's, read upside down: the most distant of the two-step ties.
 
 The ♭5 is less rough, and more lost. It sits six frets up, exactly half way to the octave, so it is the same interval read from either end. Its standard name is the **tritone**.
 
@@ -183,7 +183,7 @@ A small grid has appeared around the root. You have just drawn the middle of the
 
 :::advanced The middle fret | Is the tritone the roughest interval?
 
-It is not. The half step is, because every harmonic of one note lies a half step from the same harmonic of the other. The tritone's first rubbing pair is higher up and weaker: the lower note's harmonic 3 against the upper note's harmonic 2, a half step apart. In the model behind Chapter 2's curve it comes out less rough than the half step at every pitch tried.
+It is not. From the middle of the neck up the half step is (low down, the whole step matches it), because every harmonic of one note lies a half step from the same harmonic of the other. The tritone's first rubbing pair is higher up and weaker: the lower note's harmonic 3 against the upper note's harmonic 2, a half step apart. In the model behind Chapter 2's curve it comes out less rough than the half step at every pitch tried.
 
 Its tension is of another kind. The fret has three pure readings and sits between them:
 
