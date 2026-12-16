@@ -202,7 +202,7 @@ Harmonic minor's seven seventh chords are AmMaj7, Bø7, C+maj7, Dm7, E7, Fmaj7 a
 
 {practice} Both fit: each has A, C, E and G♯. Jazz players reach for melodic minor first.
 
-The reason is one note. Harmonic minor's ♭6, F, is a half step above the chord's 5, E, and a half step is the roughest interval (Chapter 2): held against the chord, it rubs. Melodic minor's 6, F♯, is a whole step above the 5 and does not.
+The reason is one note. Harmonic minor's ♭6, F, is a half step above the chord's 5, E, and a half step is the roughest interval (Chapter 2): held against the chord, it rubs. Melodic minor's 6, F♯, is a whole step above the 5, and players hold it freely.
 
 [[ch19]] is about choosing a chord's scale this way.
 

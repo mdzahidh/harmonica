@@ -49,7 +49,7 @@ Write an interval as a **ratio** of frequencies: a pure 5th is 3/2, read "three 
 
 The simpler the ratio, the sooner and the more often the two notes meet. The standard words for the result are **consonance** (smooth) and **dissonance** (rough).
 
-{practice} Where the line between them falls is a matter of style, and it has moved. Medieval theory ranked 3rds as imperfect consonances, and counterpoint still treats a 4th above the bass as a dissonance. Acoustics ranks the roughness; a style decides what to do with it.
+{practice} Where the line between them falls is a matter of style, and it has moved. Early medieval theory counted only the octave, the 5th and the 4th as consonances; the 3rds and 6ths were let in later, as "imperfect" ones. Harmony textbooks still sort the intervals that way: the octave and the 5th are perfect consonances, the 3rds and 6ths imperfect ones, the half step, the whole step, the 7ths and the tritone dissonances, and a 4th is a dissonance when it stands above the bass. Acoustics ranks the roughness; a style decides what to do with it.
 
 :::
 
@@ -116,9 +116,15 @@ Because of the ear. Plomp and Levelt played pairs of plain tones (one harmonic e
 Ratios come in through the harmonics. Add up the roughness of every pair of harmonics in two string tones and you get one curve across the octave.
 
 ::figure roughness-curve
-  > A model, computed: the roughness of two string tones on middle C, six harmonics each, as the upper note rises through an octave. The ridge is highest beside the unison, about a half step up. The dips are the simple ratios; the 5th is the deepest. Change the number of harmonics and watch the dips deepen or fill in.
+  > A model, computed: the roughness of two string tones on middle C, six harmonics each, as the upper note rises through an octave. The ridge is highest beside the unison, about a half step up. The dips are the simple ratios; short of the octave itself, the 5th is the deepest. Change the number of harmonics and watch the dips deepen or fill in.
 
 How deep each dip is depends on the mix of harmonics. Where the dips are does not.
+
+Just under the octave the curve rises once more, at the major 7th. There the upper note lies a half step under the lower note's harmonic 2, and its harmonics rub against only every second harmonic of the lower note. So this is the fainter rub: in the model, about half the half step's.
+
+{practice} Harmony teaching sorts the dissonances by ear into two kinds: the half step and the major 7th are called sharp, the whole step and the minor 7th mild.
+
+{hearing research} Roughness is one part of what listeners call dissonance. How well the notes fit one series is another ([[ch03]]), and what the listener is used to is a third.
 
 :::
 
@@ -128,7 +134,7 @@ So here is the rule for two notes. They sound smooth when their harmonics either
 
 The simple intervals, the octave, the 5th, the 4th and the 3rds, are the ones where harmonics land together. That is all "simple" means.
 
-And from the middle of the neck up, the half step is the roughest interval there is. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close. Low on the neck, where the ear's rough zone is wider, a whole step rubs about as much.
+And the half step is the roughest of the twelve. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close. Only on the lowest strings, where the ear's rough zone is wider, does a whole step rub as much.
 
 ## Worked example
 
@@ -176,7 +182,7 @@ Not rubbing is half of what it means for notes to agree. The other half is stran
 
 {worked out} For two notes in a simple ratio, harmonics of one coincide with harmonics of the other; the simpler the ratio, the sooner and the more often. Two pitches a little apart beat as many times a second as their frequencies differ.
 
-{hearing research} Slow beats are heard as a swell and fast ones as roughness. Roughness depends on how close two pitches are within the ear's critical band, so for notes with harmonics the simple ratios are the smooth ones and the half step is the roughest.
+{hearing research} Slow beats are heard as a swell and fast ones as roughness. Roughness depends on how close two pitches are within the ear's critical band, so for notes with harmonics the simple ratios are the smooth ones and the half step is the roughest; on the lowest strings a whole step matches it. Roughness is one part of what listeners call dissonance, not all of it.
 
 {practice} Which intervals a style treats as consonant or dissonant, and what it does with a rough one, is the style's choice.
 
@@ -186,6 +192,15 @@ Not rubbing is half of what it means for notes to agree. The other half is stran
 - Critical band about 100 Hz below 500 Hz, wider above: https://community.sw.siemens.com/articles/en_US/Knowledge/critical-bands-in-human-hearing (citing Zwicker and Fastl, Psychoacoustics).
 - 3rds as imperfect consonances in medieval theory; the 4th above the bass as a dissonance: https://en.wikipedia.org/wiki/Consonance_and_dissonance , https://en.wikipedia.org/wiki/Perfect_fourth
 -->
+<!-- the musician's review, 2026-12-15 (roughness against what is taught). Recomputed that day with tuning.ts `roughness` (12-TET, 6 harmonics, strengths 1/k; lower note, then m2 M2 ... M7):
+  E2 .475 .552 .526 .492 .445 .444 .325 .375 .328 .322 .267 | A2 .443 .490 .447 .404 .346 .350 .227 .291 .246 .253 .221 | C3 .435 .456 .402 .354 .290 .299 .177 .249 .205 .219 .203
+  E3 .429 .412 .344 .292 .223 .240 .122 .202 .160 .181 .186 | A3 .424 .356 .275 .224 .155 .184 .075 .159 .117 .142 .172 | C4 .420 .323 .237 .189 .123 .158 .056 .141 .098 .123 .164 | A4 .394 .224 .145 .118 .065 .112 .029 .106 .062 .078 .142
+- "the half step is the roughest of the twelve; only on the lowest strings does a whole step rub as much": the half step leads from E3 up; at C3 the two are level (.435, .456); at A2 and E2 the whole step leads by 10 to 16% (with 10 harmonics the two are level from E2 to C3). The curve's highest point: 226¢ at E2, 193¢ at A2, 161¢ at C3, 127¢ at E3, 101¢ at A3, 90¢ at C4, 67¢ at A4.
+- "about half the half step's" (major 7th / half step): strengths 1/k: 0.47 at C3, 0.39 at C4; equal strengths: 0.55, 0.52; 0.88^k: 0.53, 0.49. Recompute if the model changes.
+- The textbook sorting (perfect and imperfect consonances; 2nds, 7ths and the tritone dissonant; the 4th dissonant above the bass) is the common-practice one (Kostka and Payne, Tonal Harmony; Aldwell and Schachter, Harmony and Voice Leading). "Sharp" (minor 2nd, major 7th) and "mild" (major 2nd, minor 7th) dissonances are Persichetti's terms (Twentieth-Century Harmony, 1961, ch. 1), who calls the tritone ambiguous. None of these was opened today: written from the reviewer's knowledge. -->
+<!-- verify: "Early medieval theory counted only the octave, the 5th and the 4th as consonances" (the Pythagorean consonances, as in Boethius; 3rds as imperfect consonances from the 13th century, e.g. Johannes de Garlandia; 6ths later): from the reviewer's knowledge, to be checked against a history of theory before it is taken as checked. -->
+<!-- verify: "Roughness is one part of what listeners call dissonance ... fit to one series ... what the listener is used to": McDermott, Lehr and Oxenham, "Individual differences reveal the basis of consonance", Current Biology 20 (2010), 1035-1041 (preference for consonance goes with preference for harmonic spectra, not with dislike of beating); Harrison and Pearce, "Simultaneous consonance in music perception and composition", Psychological Review 127 (2020), 216-244 (interference, harmonicity and familiarity together). Cited from memory; open both before a name or a finding is printed. The text names neither. -->
+<!-- verify: Sethares's constants. As far as the reviewer knows, the paper (Sethares, "Local consonance and the relationship between timbre and scale", JASA 94 (1993), 1218-1228) prints d(x) = e^(-3.5x) - e^(-5.75x), d* = 0.24, s1 = 0.021, s2 = 19, which is what tuning.ts uses; the program in Tuning, Timbre, Spectrum, Scale (app. E, and the author's web page) has 3.51, 5.75, 0.24, 0.0207, 18.96 and a scale factor of 5. The two sets differ only in rounding (no dip or ranking in the text moves) and the factor only in units. Not known for certain: whether the paper weights a pair by the product of the two strengths and the book's program by the smaller (tuning.ts uses the smaller). Check against the source; guess nothing. -->
 <!-- verify: that above 500 Hz the critical band is "about a fifth of the center frequency" (Zwicker): only a search snippet was seen, so the text says "wider above" and prints no figure. -->
 <!-- verify: that Plomp and Levelt themselves summed their curve over pairs of harmonics to get the curve for complex tones (their abstract says only that "some properties of consonant intervals consisting of complex tones are explained"); the text describes the sum without crediting it. -->
 <!-- verify: the constants of the roughness model behind the figure roughness-curve (docs/BOOK_FIGURES.md); the caption's description of the curve was computed with them on 2026-12-15 and must be recomputed if they change. -->
