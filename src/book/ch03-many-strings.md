@@ -88,7 +88,7 @@ Jean-Philippe Rameau built his theory of harmony on this in 1722: a chord and it
 
 ## Worked example
 
-Your open E chord, written **022100**: the six strings from low to high, each number the fret to hold, 0 for an open string. Its platform is an E one octave *below* your lowest string.
+Your open E chord, written **022100**: the six strings from low to high, each number the fret to hold, 0 for an open string (an x would mean a string you do not play). Its platform is an E one octave *below* your lowest string.
 
 | String | Fret | Note | Plank |
 |---|---|---|---|
@@ -218,7 +218,7 @@ Twice now a fret has sat a little off the place a string's own harmonics point t
 
 ## In short
 
-{worked out} A note on plank n of a series has all its harmonics on that series. A major chord is planks 4 : 5 : 6 of a series whose bottom note is the chord's own root; the open E chord is planks 2, 3, 4, 5, 6 and 8. A minor chord is 10 : 12 : 15, on a series that starts outside the chord.
+{worked out} A note on plank n of a series has all its harmonics on that series. A major chord is planks 4, 5 and 6 of a series whose bottom note is the chord's own root; the open E chord is planks 2, 3, 4, 5, 6 and 8. A minor chord is planks 10, 12 and 15 of a series that starts outside the chord.
 
 {hearing research} A note keeps its pitch when its fundamental is removed (virtual pitch). Tones that fit one series tend to fuse into one sound. A minor chord's root is heard less firmly than a major chord's. The ear tolerates the small mistuning of the frets.
 

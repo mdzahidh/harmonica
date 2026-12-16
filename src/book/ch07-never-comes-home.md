@@ -149,7 +149,7 @@ An endless grid will not fit on a screen, and your neck has only twelve notes. S
 
 ## In short
 
-{worked out} All of it. A point of the grid is some 3s and 5s multiplied together, and an octave of home is 2s multiplied together; the two are never equal. Twelve pure 5ths miss by 23.5¢, three pure major 3rds by 41.1¢, four 5ths against a major 3rd by 21.5¢.
+{worked out} All of it. A point of the grid is some 3s and 5s multiplied together, and an octave of home is 2s multiplied together; the two are never equal. Twelve pure 5ths miss by about a quarter of a fret, three pure major 3rds by nearly half a fret, and four 5ths against a major 3rd by a fifth of a fret.
 
 {hearing research} None.
 

@@ -183,11 +183,11 @@ You have found a crack inside a single key: one 5th that will not come out pure.
 - **Neck** Do the G-string experiment. Then retune, play the E chord again, and listen for the shimmer of its 3 that you had tuned away.
 - **Neck** Check your tuning with the 5th-fret and 7th-fret chimes of neighboring strings. On a well-tuned guitar they swell slowly; they do not stand still. *(Intermediate)*
 - **Neck** With a slide, or a bend from the fret below, find the pure major 3rd over an open string by ear: the place where the beat stops. *(Advanced)*
-- **Map** In the loop figure, run five laps pure and read the needle. (107.5¢ low.)
+- **Map** In the loop figure, run five laps pure and read the needle. (A little more than a whole fret low.)
 
 ## In short
 
-{worked out} A loop of pure chords with shared notes held comes home a comma (81/80, 21.5¢) low. A pure major scale has one 5th, from its 2 to its 6, that is a comma narrow. Twelve equal half steps close everything, and cost 2.0¢ on 5ths and 4ths and about 14 to 16¢ on 3rds and 6ths.
+{worked out} A loop of pure chords with shared notes held comes home about a fifth of a fret low. A pure major scale has one 5th, from its 2 to its 6, that is narrow by the same amount. Twelve equal half steps close everything, and cost a fiftieth of a fret on 5ths and 4ths and about a seventh of a fret on 3rds and 6ths.
 
 {hearing research} Nothing new: the beats are Chapter 2's, and the ear's tolerance in Chapter 3 is why the bargain is bearable.
 
