@@ -12,6 +12,7 @@ import { stringFigure } from './figures/string';
 import { harmonicRows } from './figures/harmonicRows';
 import { spectrogram } from './figures/spectrogram';
 import { plateFor } from './figures/plate';
+import { intervalTable } from './figures/intervalTable';
 
 export type { Level } from './book';
 export interface ChapterHooks {
@@ -52,7 +53,7 @@ export const tag = (mark: Mark) => H('span', { class: 'book-tag', 'data-mark': m
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks): () => void {
-  const st = new BookState(), md = hooks.markdown;
+  const st = new BookState(), md = hooks.markdown, stops: (() => void)[] = [];
   const inline = (t: string) => md(t).flatMap(n => [...n.childNodes]);
   const sections: { d: HTMLDetailsElement; mark: Mark }[] = [];
   const show = (b: Show, small = false) => {
@@ -74,6 +75,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
         if (b.id === 'string') fig = stringFigure(st);
         else if (b.id === 'harmonic-rows') fig = harmonicRows(st);
         else if (b.id === 'spectrogram') fig = spectrogram(st);
+        else if (b.id === 'interval-table') { const t = intervalTable(b.params); stops.push(t.dispose); fig = t; }
         else if (b.id === 'plate') {
           const url = plateFor(c.id);
           if (!url) return [];   // no recording supplied: say less
@@ -103,7 +105,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
       case 'show':
         return [H('div', { class: 'book-showbox' }, show(b), H('p', { class: 'book-cap' }, ...inline(b.caption)))];
       case 'section': {
-        const d = H('details', { class: `book-sec book-sec-${b.mark}`, 'data-mark': b.mark },
+        const d = H('details', { class: `book-sec book-sec-${b.mark}`, 'data-mark': b.mark, 'data-sec': b.id },
           H('summary', {}, H('span', { class: 'book-chev', 'aria-hidden': 'true' }),
             H('span', { class: 'book-sec-head' }, H('span', { class: 'book-sec-title', role: 'heading', 'aria-level': '3' }, b.title), tag(b.mark)),
             ...(b.teaser ? [H('span', { class: 'book-teaser' }, ...inline(b.teaser))] : [])),
@@ -120,9 +122,9 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
         return [d];
       }
       case 'worked':
-        return [H('section', { class: 'book-worked' }, H('h3', {}, b.title), ...b.blocks.flatMap(block))];
+        return [H('section', { class: 'book-worked', 'data-sec': b.id }, H('h3', {}, b.title), ...b.blocks.flatMap(block))];
       case 'try':
-        return [H('section', { class: 'book-try' }, H('h3', {}, b.title), H('ul', { class: 'book-tries' }, ...b.items.map(tryItem)))];
+        return [H('section', { class: 'book-try', 'data-sec': b.id }, H('h3', {}, b.title), H('ul', { class: 'book-tries' }, ...b.items.map(tryItem)))];
     }
   };
   const tryItem = (it: TryItem) => H('li', { 'data-mode': it.mode, ...(it.level ? { 'data-level': it.level } : {}) },
@@ -172,7 +174,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
   reset();
   page.classList.add('book-page');
   st.changed();
-  return () => { st.dispose(); page.classList.remove('book-page'); };
+  return () => { st.dispose(); stops.forEach(f => f()); page.classList.remove('book-page'); };
 }
 /** does a chapter have any marked section ("Open everything" has something to open)? */
 const sectionsIn = (c: Chapter) => c.blocks.some(function has(b: Block): boolean { return b.kind === 'section' || (b.kind === 'worked' && b.blocks.some(has)); });
