@@ -39,6 +39,7 @@ Aliases (files in `tests/`):
 | sweep | tests/panels.test.ts | shapes | tests/chordShapes.test.ts |
 | themes | tests/themes.test.ts | rr2 | tests/chordPanelRR2.test.ts |
 | note-panel | tests/notePanel.test.ts | blues-panel | tests/bluesPanel.test.ts |
+| halo | tests/halo.test.ts | | |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -197,6 +198,7 @@ Aliases (files in `tests/`):
 | MAP-7 | The map continues from bottom to top: every row, the faded lowest one too, is drawn at its true distances, so each lowest note's line of minor thirds and line of major thirds run straight to the top row (F25). | G8 | S | ✅ | `home: F25: the lowest row continues the map from bottom to top` |
 | MAP-8 | ⤢ resets the view: on the map, to the top three rows of chords and their notes, whole, centered on where the home chord meets its relative (C (I) and Am (vi)); never smaller than readable (LAYOUT-1): on a screen too short for the three rows, the names are at the readable size and the outer rows' edges go, but the key's own region (its chords, its notes and the diminished chord's name) stays whole, the view sliding off the middle only as far as that needs; so a key and its relative minor reset to the same view and switching between them never moves the map; on the circle of fifths, to the whole circle, in the middle (F26, F27). | G5, G9 | S | ✅ | `ui-check: reset-zoom` |
 | MAP-9 | The app opens, and switching between the Key and Blues views opens the other view, as its ⤢ shows it, never at a zoom of its own (F28, F29). | G5, G9 | S | ✅ | `ui-check: view-switch-reset`, `ui-check: opening-fit` |
+| MAP-10 | The map continues past its window: beyond the notes drawn, the lattice goes on a few fifths left and right and a row or two up and down, at its true geometry, in lines and small dots only (no names, colors or numbers, nothing to click or Tab to), fading smoothly to nothing, so the window reads as a view on an endless plane. It repeats nothing the window draws, does not change the opening view or ⤢, fades out as the map folds into the circle of fifths and is absent on the rings (F32). | G8, G1 | S | ✅ | `halo: the halo past the map (F32)`, `ui-check: map-halo` |
 
 ## G6: Every screen used well
 

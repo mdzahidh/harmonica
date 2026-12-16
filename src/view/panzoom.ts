@@ -43,12 +43,12 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     const upx = toUser(0, 0)[2];
     svg.style.setProperty('--upx', String(upx));
     const w = String(1.3 * upx);
-    const hs = svg.querySelectorAll('line.hair');
-    hs.forEach(l => l.setAttribute('stroke-width', w));
-    // and WebKit keeps a line's old paint area after the zoom, drawing it cut short or not at all: the group taken
+    // (the lattice's lines, and the halo's paths beyond them: F32)
+    const hs = svg.querySelectorAll('line.hair, path.hair'), gs = new Set<Node>();
+    hs.forEach(l => { l.setAttribute('stroke-width', w); if (l.parentNode) gs.add(l.parentNode); });
+    // and WebKit keeps a line's old paint area after the zoom, drawing it cut short or not at all: each group taken
     // out and put back, its lines are laid out afresh
-    const g = hs[0]?.parentNode;
-    if (g?.parentNode) g.parentNode.insertBefore(g, g.nextSibling);
+    for (const g of gs) if (g.parentNode) g.parentNode.insertBefore(g, g.nextSibling);
   };
   const set = () => { svg.setAttribute('viewBox', vb.join(' ')); scale(); };
   // the view (w × h) that puts map point (ux, uy) at screen point (sx, sy), as the SVG's "meet" places it

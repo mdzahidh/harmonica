@@ -53,6 +53,54 @@ const FS = 0.2, NR = 0.4;                       // font size and note radius, la
 export const SLIDE_S = 3.2;
 export const Pflat = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };   // screen: y down
 const idf = (p: Pt) => p[0] + ',' + p[1];
+
+/** the halo (F32): how far the lattice runs on past the drawn window before it has faded out, in fifths (→) and
+ *  in rows (major thirds ↗); and the edge ink's opacity where it starts, at the window's edge */
+export const HALO_FIFTHS = 3.5, HALO_ROWS = 2.5, HALO_INK = 0.5;
+export interface Halo {
+  /** the lattice points beyond the window, each with its fade (1 at the window's edge … 0 at the outer limit) */
+  dots: { p: Pt; o: number }[];
+  /** the edges that touch them: → fifths, ↗ major thirds, ↖ minor thirds (kind 3), each faded at its middle */
+  lines: { from: Pt; to: Pt; kind: 5 | 4 | 3; o: number }[];
+}
+/** The lattice beyond the map's window (F32): the plane goes on past the notes drawn, at its true geometry, fading
+ *  smoothly to nothing (1 − smoothstep of the distance from the window, measured in the halo's own reach across and
+ *  up), so the window reads as a view on an endless plane. Nothing the window draws is repeated: the halo's points
+ *  are the ones outside it, and its edges each touch at least one of them. */
+export function haloLattice(window: Pt[]): Halo {
+  if (!window.length) return { dots: [], lines: [] };
+  const fl = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
+  const ws = window.map(fl), has = new Set(window.map(idf));
+  const x0 = Math.min(...ws.map(p => p[0])), x1 = Math.max(...ws.map(p => p[0]));
+  const y0 = Math.min(...ws.map(p => p[1])), y1 = Math.max(...ws.map(p => p[1]));
+  const rowH = Math.abs(fl([0, 1])[1]), HX = HALO_FIFTHS * Math.log2(3), HY = HALO_ROWS * rowH;
+  // the reach: 0 on the window's edge … 1 at the outer limit (an ellipse's measure, so the corners round off)
+  const reach = ([x, y]: Pt) => Math.hypot(Math.max(0, x0 - x, x - x1) / HX, Math.max(0, y0 - y, y - y1) / HY);
+  const fade = (t: number) => { const u = Math.max(0, Math.min(1, t)); return 1 - u * u * (3 - 2 * u); };
+  const bs = window.map(p => p[1]), b0 = Math.min(...bs) - Math.ceil(HALO_ROWS), b1 = Math.max(...bs) + Math.ceil(HALO_ROWS);
+  const all = new Set<string>(), dots: Halo['dots'] = [];
+  for (let b = b0; b <= b1; b++) {
+    // the columns whose x lies within the reach: a = (x − b·(the ↗ step's x)) / log₂3
+    const sx = fl([0, b])[0], f = Math.log2(3);
+    for (let a = Math.floor((x0 - HX - sx) / f); a <= Math.ceil((x1 + HX - sx) / f); a++) {
+      const p: Pt = [a, b], k = idf(p), t = reach(fl(p));
+      if (has.has(k)) { all.add(k); continue; }
+      if (t >= 1) continue;
+      all.add(k); if (fade(t) > 0.01) dots.push({ p, o: fade(t) });
+    }
+  }
+  const lines: Halo['lines'] = [];
+  for (const k of all) {
+    const [a, b] = k.split(',').map(Number);
+    for (const [da, db, kind] of [[1, 0, 5], [0, 1, 4], [-1, 1, 3]] as const) {
+      const q: Pt = [a + da, b + db], kq = idf(q);
+      if (!all.has(kq) || (has.has(k) && has.has(kq))) continue;      // the window draws its own
+      const [ax, ay] = fl([a, b]), [bx, by] = fl(q), o = fade(reach([(ax + bx) / 2, (ay + by) / 2]));
+      if (o > 0.01) lines.push({ from: [a, b], to: q, kind, o });
+    }
+  }
+  return { dots, lines };
+}
 let patSeq = 0;
 /** a link to draw once the map is redrawn (a click on a repeat can redraw it, in the Blues view) */
 let nextLink: [Pt[], Pt[], 'tri' | 'note'] | null = null;   // each end: a note, or a triangle's corners
@@ -153,12 +201,13 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const shade = (b: number, key = '') => shown(key, b);
   const pat = patternDefs(svg, 0.17);
   const root = S('g'), layer = (cls: string) => { const g = S('g', { class: cls }); root.append(g); return g; };
-  const gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
+  const gHalo = layer('halo'), gTris = layer('tris'), gEdges = layer('edges'), gKey = layer('key'), gTt = layer('tritone'), gBluesBase = layer('blues-base'),
     gSel = layer('sel'), gPick = layer('pick'), gMoveBase = layer('trans-base'), gNotes = layer('notes'), gDim = layer('dim'), gMove = layer('trans'), gBadge = layer('badges'), gBlues = layer('blues'),
     gLink = layer('links');
   gLink.setAttribute('pointer-events', 'none');
   gMoveBase.setAttribute('pointer-events', 'none'); gMove.setAttribute('pointer-events', 'none'); gPick.setAttribute('pointer-events', 'none');
   gBluesBase.setAttribute('pointer-events', 'none'); gBlues.setAttribute('pointer-events', 'none');
+  gHalo.setAttribute('pointer-events', 'none'); gHalo.setAttribute('aria-hidden', 'true');
   svg.append(root);
   const has = new Set(m.notes.map(n => id([n.a, n.b])));
   // the map's own notes: not its faded repeats. A chord is drawn on these where it can be
@@ -253,6 +302,25 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const ia = id([n.a, n.b]), ib = id([n.a + da, n.b + db]);
     if (L.scale && !(scaleNotes.has(ia) && scaleNotes.has(ib))) { ln.style.opacity = '0.3'; dimEdge.push([ln, ia, ib]); }
     { const k = Math.min(shade(n.b, [n.a, n.b].join()), shade(n.b + db, [n.a + da, n.b + db].join())); if (k < 1) ln.style.opacity = String(k * (+(ln.style.opacity || 1))); }
+  }
+
+  // 2b. the halo (F32): the plane going on past the window, fading out. Flat map only (the rings close the plane up).
+  //     Lines and small dots in the edge ink, nothing named or filled, nothing to click; one path per step of fade
+  //     (twelve steps, below what the eye tells apart), so pan and zoom stay as fast as without it
+  if (!geo) {
+    const halo = haloLattice(m.notes.map(n => [n.a, n.b] as Pt)), STEPS = 12;
+    const q = (o: number) => Math.max(1, Math.round(o * STEPS));
+    const paths = new Map<string, string[]>(), add = (k: string, d: string) => { const l = paths.get(k); if (l) l.push(d); else paths.set(k, [d]); };
+    for (const l of halo.lines) {
+      const [x1, y1] = Pflat(l.from), [x2, y2] = Pflat(l.to);
+      add(`${l.kind === 3 && !beginner ? 'd' : 'l'}${q(l.o)}`, `M${x1.toFixed(3)} ${y1.toFixed(3)}L${x2.toFixed(3)} ${y2.toFixed(3)}`);
+    }
+    for (const d of halo.dots) { const [x, y] = Pflat(d.p); add(`p${q(d.o)}`, `M${x.toFixed(3)} ${y.toFixed(3)}h0.001`); }
+    for (const [k, ds] of paths) {
+      const kind = k[0], o = (+k.slice(1) / STEPS) * HALO_INK;
+      gHalo.append(S('path', { d: ds.join(''), fill: 'none', stroke: '#2d3748', 'stroke-opacity': o, 'stroke-linecap': 'round',
+        ...(kind === 'l' ? { class: 'hair', 'stroke-width': hair } : kind === 'd' ? { 'stroke-width': FS * 0.18, 'stroke-dasharray': `0 ${FS * 0.45}` } : { 'stroke-width': FS * 0.4 }) }));
+    }
   }
 
   // 3. the key outline: edges that belong to exactly one key triangle, continued along the tritone's
@@ -700,7 +768,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // renderer then rolls up (rings.ts, stripModel). Progress runs 0 (the map) … 1 (the strip).
   const bMid = m.triangles.find(t => t.star)?.place[2] ?? 0;
   const [ox, oy] = Pflat([0, 0]), [px, py] = Pflat([4, -1]), dUp: Pt = [px - ox, py - oy];
-  const faders = [gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues, gLink];   // (the lattice's lines go with their rows)
+  const faders = [gHalo, gKey, gTt, gDim, gBluesBase, gSel, gMoveBase, gMove, gBadge, gBlues, gLink];   // (the lattice's lines go with their rows)
   let prog = 0, raf = 0, copies: { g: SVGElement; sign: number }[] | null = null;
   const ease = (t: number) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
   const base = new Map<SVGElement, number>();

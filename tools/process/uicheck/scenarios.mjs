@@ -981,4 +981,51 @@ export const SCENARIOS = [
         return { own: Math.max(...[...document.querySelectorAll('svg.map .bchord')].map(px)), sel: Math.max(0, ...[...document.querySelectorAll('svg.map g.sel *')].map(px)) }; });
       if (!(w.sel > w.own * 1.8)) bad.push(`Blues view: the pick's outline (${w.sel.toFixed(1)}px) does not stand out from the chords' (${w.own.toFixed(1)}px)`);
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'map-halo', finding: 'F32', does: 'Open the Key view in C major: past the drawn notes the lattice goes on, lines and small dots only, fading out on every side (no names, nothing to Tab to). A click on it selects nothing and leaves the panel as it was; the opening view is what ⤢ shows, and the halo reaches past the drawn notes on both sides. Turn on the circle of fifths: on the rings the halo is gone; turn it off: it is back. The Blues view has it too.',
+    async run(t) { const bad = [], pg = await t.open('/'); await pg.waitForTimeout(400);
+      const info = () => pg.evaluate(() => { const g = document.querySelector('svg.map g.halo'); if (!g) return null;
+        const n = document.querySelector('svg.map g.notes').getBBox(), h = g.getBBox();
+        return { paths: g.querySelectorAll('path').length, text: g.querySelectorAll('text, title, [tabindex]').length, fills: [...g.querySelectorAll('path')].filter(p => p.getAttribute('fill') !== 'none').length,
+          left: n.x - h.x, right: h.x + h.width - (n.x + n.width), top: n.y - h.y, bottom: h.y + h.height - (n.y + n.height),
+          op: [...g.querySelectorAll('path')].map(p => +p.getAttribute('stroke-opacity')) }; });
+      const h = await info();
+      if (!h || !h.paths) bad.push('no halo past the map\'s window');
+      else {
+        if (h.text) bad.push(`the halo has ${h.text} names, titles or focusable parts`);
+        if (h.fills) bad.push('the halo has fills');
+        if (!(h.left > 1 && h.right > 1 && h.top > 1 && h.bottom > 1)) bad.push(`the halo does not reach past the notes on every side (${['left', 'right', 'top', 'bottom'].map(k => `${k} ${h[k].toFixed(1)}`).join(', ')})`);
+        if (Math.max(...h.op) > 0.6 || Math.min(...h.op) > 0.1) bad.push(`the halo does not fade out (opacities ${Math.min(...h.op).toFixed(2)} … ${Math.max(...h.op).toFixed(2)})`);
+      }
+      // a click on the halo, where it is on screen and clear of the legend: it takes no click
+      const at = await pg.evaluate(() => { const svg = document.querySelector('svg.map'), r = svg.getBoundingClientRect(), side = document.querySelector('.mapside .legend')?.getBoundingClientRect();
+        const dock = document.querySelector('.dock')?.getBoundingClientRect(), bottom = dock && dock.height ? Math.min(r.bottom, dock.top) : r.bottom, left = side && side.width ? side.right + 8 : r.left;
+        const notes = document.querySelector('svg.map g.notes').getBoundingClientRect();
+        for (const p of document.querySelectorAll('svg.map g.halo path')) { const m = p.getScreenCTM(), d = p.getAttribute('d');
+          if (!/h0\.001/.test(d)) continue;
+          for (const [, x, y] of d.matchAll(/M(-?[\d.]+) (-?[\d.]+)h/g)) { const sx = m.a * +x + m.c * +y + m.e, sy = m.b * +x + m.d * +y + m.f;
+            if (sx > left && sx < r.right - 60 && sy > r.top + 10 && sy < bottom - 10 && (sx < notes.left - 10 || sx > notes.right + 10)) {
+              const hit = document.elementFromPoint(sx, sy); return { sx, sy, hit: hit?.closest('g.halo') ? 'halo' : hit?.closest('g.tri, g.note') ? 'map' : 'none' }; } } }
+        return null; });
+      if (!at) bad.push('no halo point on screen to click');
+      else {
+        if (at.hit !== 'none') bad.push(`a click on the halo lands on ${at.hit === 'halo' ? 'the halo' : 'a chord or note'}`);
+        const before = await panelText(pg); await pg.mouse.click(at.sx, at.sy); await pg.waitForTimeout(200);
+        const sel = await pg.evaluate(() => document.querySelectorAll('svg.map g.sel > *').length);
+        if (sel || (await panelText(pg)) !== before) bad.push('a click on the halo selects something');
+      }
+      // the opening view is ⤢'s: the halo is not in the fit
+      const vb = () => pg.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
+      const v0 = await vb(); await pg.locator('.zoom button[data-z="0"]').first().click(); await pg.waitForTimeout(450); const v1 = await vb();
+      if (Math.max(...v1.map((x, i) => Math.abs(x - v0[i]))) / v0[2] > 0.002) bad.push('⤢ moves the opening view');
+      // the rings: no halo; back on the flat map, it returns
+      await pg.emulateMedia({ reducedMotion: 'reduce' }); await pg.click('button.toggle[data-circle]');
+      await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && document.querySelectorAll('.mapwrap svg g.tri').length === 48, null, { timeout: 9000 }).catch(() => {});
+      const onRings = await pg.evaluate(() => document.querySelectorAll('svg.map g.halo path').length);
+      if (onRings) bad.push(`the rings carry ${onRings} halo paths`);
+      await pg.click('button.toggle[data-circle]');
+      await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && document.querySelectorAll('svg.map g.halo path').length > 0, null, { timeout: 9000 }).catch(() => {});
+      if (!(await pg.evaluate(() => document.querySelectorAll('svg.map g.halo path').length))) bad.push('the halo is not back on the flat map');
+      const bl = await t.open('/?view=blues'); await bl.waitForTimeout(300);
+      if (!(await bl.evaluate(() => document.querySelectorAll('svg.map g.halo path').length))) bad.push('Blues view: no halo');
+      check(!bad.length, bad.join(' · ')); } },
 ];
