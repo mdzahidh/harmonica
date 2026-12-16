@@ -817,7 +817,7 @@ export const SCENARIOS = [
       check(!bad.length, some(bad, 6)); } },
 
   { name: 'blues-harmonics', finding: 'S1, B9, KB-harmonic7, KB-bluesScale, RRB3, RRB4, RRB5', does: 'In the Blues view, the picture of the blue areas names them blue 3rd, blue 5th and blue 7th (never "7th harmonic" as an area\'s name) and its key says "blue areas"; the chord table gives each root with its 3rd, 5th and ♭7 and, on its own row, the nearest harmonic; with A7 picked at Advanced the lead line says the pentatonic notes "fit A7", not that they "are harmonics of A", and no move is tagged "7th harmonic". Also: in the Blues view, the article Blues basics gives the harmonic series as one explanation ("One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root …", "The fretted ♭7 is 31¢ above harmonic 7", "Singers, slides and bends can reach the lower pitch") and never call the 7th harmonic "the true ♭7"; the picture of the blue areas between the frets prints no ratio (a blue note is an area, not a ratio).',
-    async run(t) { const bad = [], pg = await t.open('/?view=blues&kb=bluesBasics'); await pg.waitForTimeout(250);
+    async run(t) { const bad = [], pg = await t.open('/?view=blues&kb=entry:bluesBasics'); await pg.waitForTimeout(250);   // (the article's own page: its link opens Chapter 20, which tells it)
       const all = ((await pg.textContent('body')) ?? '').replace(/\s+/g, ' ');
       for (const w of ['One explanation: a dominant 7th is close to harmonics 4 : 5 : 6 : 7 of its root', 'The fretted ♭7 is 31¢ above harmonic 7', 'Singers, slides and bends can reach the lower pitch'])
         if (!all.includes(w)) bad.push(`missing: "${w}"`);
