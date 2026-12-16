@@ -76,6 +76,12 @@ Read "sharp". The note a half step (one fret) above: C♯ is one fret above C. (
 More, if needed.
 ```
 
+## Sections and the app's links (decision 39: the knowledge base is the book)
+
+- Every `## Heading` and every marked section has an id: the one written at the heading's end, `## A note you never plucked {#pluck}`, or else the heading made lowercase with its words joined by hyphens. Ids are unique within a chapter. The address of a section is `book:ch01#pluck`.
+- `absorbs:` names, for each knowledge-base article the chapter replaces, the section that tells it: `absorbs: [harmonics@pluck, comma@the-comma-named]`. The app's every link to that article (an ⓘ's "More", `[[kb:harmonics]]`) opens the book at that section, opening a folded level section if the section is inside one. A bare article id (no `@`) opens the chapter's top.
+- An article no chapter absorbs lives only as its term card in the lookup; a test lists any link in the app that lands on neither a section nor a card.
+
 ## Length (Zahid: "not too wordy … not a wall of text")
 
 - The story: about 900–1300 words a chapter; a marked section at most about 250 words.
