@@ -90,7 +90,12 @@ export function platform(ratios: Ratio[]): { planks: number[]; bottom: Ratio } {
   return { planks, bottom: [1, Math.min(...planks)] };
 }
 /** a chord as frets above its lowest note */
-export interface Preset { id: string; name: string; low: number; frets: number[]; noFundamental?: boolean }
+export interface Preset { id: string; name: string; low: number; frets: number[]; noFundamental?: boolean;
+  /** Parts III to V: the platform given, not found from the frets: its bottom note (Hz) and each note's plank; the
+   *  notes then stay where they are (no fret buttons) */
+  base?: number; planks?: number[];
+  /** several chords on the one platform, stepped through (the forms of a chord) */
+  forms?: { name: string; low: number; frets: number[]; planks: number[] }[] }
 /** low: the lowest note, half steps from A4 */
 export const PRESETS: Record<string, Preset> = {
   'no-fundamental': { id: 'no-fundamental', name: 'A without its fundamental', low: -24, frets: [0], noFundamental: true },
@@ -98,6 +103,13 @@ export const PRESETS: Record<string, Preset> = {
   minor: { id: 'minor', name: 'A minor', low: -12, frets: [0, 3, 7] },
   'open-e': { id: 'open-e', name: 'open E', low: -29, frets: [0, 7, 12, 16, 19, 24] },
   'open-em': { id: 'open-em', name: 'open E minor', low: -29, frets: [0, 7, 12, 15, 19, 24] },
+  // (Chapter 18) the C chord's three forms on the top three strings, on one platform, C2 = C4 / 4: G3 C4 E4 on planks
+  // 3, 4, 5; C4 E4 G4 on 4, 5, 6; E4 G4 C5 on 5, 6, 8
+  inversions: { id: 'inversions', name: 'the forms of C', low: -9, frets: [0, 4, 7], base: fretHz(-9) / 4, planks: [4, 5, 6], forms: [
+    { name: '0 1 0', low: -14, frets: [0, 5, 9], planks: [3, 4, 5] }, { name: '5 5 3', low: -9, frets: [0, 4, 7], planks: [4, 5, 6] },
+    { name: '9 8 8', low: -5, frets: [0, 3, 8], planks: [5, 6, 8] }] },
+  // (Chapter 20) A7 as harmonics 4, 5, 6, 7 of A1 = 55 Hz; on the frets A3 C♯4 E4 G4
+  'dominant-7th': { id: 'dominant-7th', name: 'A7', low: -12, frets: [0, 4, 7, 10], base: 55, planks: [4, 5, 6, 7] },
 };
 /** the octave of f nearest 110 Hz (on a log scale): where the bottom note is played */
 export const nearA2 = (f: number) => f * 2 ** Math.round(Math.log2(110 / f));

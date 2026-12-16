@@ -140,7 +140,7 @@ Bars 9 and 10 go V7 to IV7. Chapter 11's harmony goes the other way, IV to V. Th
 
 :::
 
-:::advanced One chord, two lives | The same four notes pull in one style and rest in another. What changed?
+:::advanced One chord, two lives {#two-lives-why} | The same four notes pull in one style and rest in another. What changed?
 
 Not the acoustics. What changed is what surrounds the chord.
 
@@ -177,12 +177,12 @@ So the low 7th is a place the blues can go. It is not the only place it goes.
 
 On A = 110 Hz, pure and at the frets:
 
-| Harmonic | Pure | Note | At the fret | Pure minus fret |
+| Harmonic | Pure | Note | At the fret | The fret is |
 |---|---|---|---|---|
-| 4 | 440.00 Hz | A | 440.00 Hz | 0 |
-| 5 | 550.00 Hz | C♯ | 554.37 Hz | −13.7¢ |
-| 6 | 660.00 Hz | E | 659.26 Hz | +2.0¢ |
-| 7 | 770.00 Hz | G | 783.99 Hz | −31.2¢ |
+| 4 | 440.00 Hz | A | 440.00 Hz | exact |
+| 5 | 550.00 Hz | C♯ | 554.37 Hz | 13.7¢ sharp |
+| 6 | 660.00 Hz | E | 659.26 Hz | 2.0¢ flat |
+| 7 | 770.00 Hz | G | 783.99 Hz | 31.2¢ sharp |
 
 Harmonic 7 above the root is 7/4: 1200 × log₂(7/4) = 968.8¢, against the fret's 1000¢.
 

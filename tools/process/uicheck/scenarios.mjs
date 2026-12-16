@@ -525,6 +525,63 @@ export const SCENARIOS = [
       const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=chord-grids] .book-grid').first().click(); await pg.waitForTimeout(150);
       check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a chord grid starts no sound'); } },
 
+  { name: 'book-figures-3', does: 'At Beginner, at 1440×790, open each of Chapters 14 to 22 and Breakouts A and B: every figure and play button is built (none a placeholder; Part II\'s chord grids aside), every figure is drawn, no two of its labels overlap or touch, and its main control answers (an edge flipped, a chord picked, a step taken, a box or a bar picked, a ruler pressed): what it shows changes. Nothing makes a sound, or starts the browser\'s audio, until a click asks for it; a figure\'s play button then starts it. Each figure is saved as a picture under .ui-check/shots/book-figures-3/.',
+    async run(t) {
+      const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => { window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (A) window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } } });
+      const errs = []; pg.on('pageerror', e => errs.push(String(e.message).split('\n')[0]));
+      await pg.click('button[data-level=beginner]');
+      const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures-3/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
+      const MAIN = { flip: f => f.locator('g.book-edge[data-move=R]').click(), 'move-diagram': f => f.locator('.book-btn-play').first().click(),
+        'neck-triads': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'dominant-of': f => f.locator('.book-seg button[data-v="Em"]').click(),
+        'shared-tritone': f => f.locator('.book-btn:has-text("G7")').first().click(), rings: f => f.locator('.book-seg button[data-v="1"]').click(),
+        'two-rulers': f => f.locator('.book-seg button[data-v="E♭"]').click(), 'five-boxes': f => f.locator('g.book-box.press text').nth(1).click(),
+        'neck-box': f => f.locator('.book-seg button[data-v="A"]').click(), 'box-grips': f => f.locator('.book-grip').nth(1).click(),
+        'chord-scale': f => f.locator('.book-seg button[data-v="G7"]').click(), 'added-note': f => f.locator('.book-seg button[data-v="D"]').click(),
+        'upper-triads': f => f.locator('.book-grip').nth(2).click(), 'twelve-bars': f => f.locator('.book-bar').nth(4).click(),
+        'blues-box': f => f.locator('.book-btn[aria-label^="Next"], g.book-bend .book-bend-t').first().click(), 'blues-fit': f => f.locator('.book-bar').nth(4).click(),
+        'guide-tones': f => f.locator('.book-bar').nth(4).click(), platform: f => f.locator('.book-seg button[data-v=frets]').click() };
+      const overlaps = el => { const ts = [...el.querySelectorAll('svg text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden' && !x.closest('[hidden]')), bad = [];
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
+          if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }
+        return bad; };
+      let seen = 0; const waiting = [];
+      // (BOOK35_CHAPTERS=ch20,ch21 walks only those, while a figure is being built)
+      const only = process.env.BOOK35_CHAPTERS?.split(','), chs = only ?? ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch19', 'ch20', 'ch21', 'ch22'];
+      for (const ch of chs) {
+        await pg.goto(new URL(pg.url()).origin + `/?kb=book:${ch}`);
+        // (Chapters 15 and 20 also ask for Part II's chord grids: until those are built they are drafts, which the
+        // built app leaves out; their figures are then checked in the unit tests only)
+        const opened = await pg.waitForSelector('.kb-page.book-page h2', { timeout: 8000 }).then(() => true, () => false);
+        if (!opened && ['ch15', 'ch20'].includes(ch)) { waiting.push(ch); continue; }
+        check(opened, `${ch}: the page did not open${errs.length ? `: ${errs.join('; ')}` : ''}`); await pg.waitForTimeout(250);
+        check(!errs.length, `${ch}: ${errs.join('; ')}`);
+        const missing = (await pg.$$eval('.book-missing', e => e.map(x => x.textContent))).filter(x => !/chord-grids/.test(x));
+        check(!missing.length, `${ch}: still placeholders: ${missing.join('; ')}`);
+        await pg.evaluate(() => document.querySelectorAll('details.book-sec').forEach(d => { d.open = true; }));
+        const figs = await pg.$$('figure.book-fig');
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue; seen++;
+          await f.evaluate(e => e.scrollIntoView({ block: 'center' })); await pg.waitForTimeout(120);
+          const box = await f.boundingBox(); check(box && box.height > 80 && box.width > 300, `${ch}: the figure ${id} is not drawn (${JSON.stringify(box)})`);
+          await f.screenshot({ path: `${dir}${ch}-${k + 1}-${id}-${t.target}.png`, timeout: 4000 }).catch(e => check(false, `${ch}: ${id} cannot be pictured: ${String(e.message).split('\n')[0]}`));
+          const bad = await f.evaluate(overlaps); check(!bad.length, `${ch}: in ${id}, ${bad.slice(0, 3).join('; ')}`);
+        }
+        check(await pg.evaluate(() => window.__ac) === 0, `${ch}: the audio started before any click`);
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue;
+          await f.scrollIntoViewIfNeeded();
+          const before = await f.innerHTML(); await MAIN[id](pg.locator('figure.book-fig').nth(k)).catch(e => check(false, `${ch}: ${id}'s main control: ${String(e.message).split('\n')[0]}`)); await pg.waitForTimeout(350);
+          check(await f.innerHTML() !== before, `${ch}: the figure ${id} does not answer its main control`);
+          await f.screenshot({ path: `${dir}${ch}-${k + 1}-${id}-after-${t.target}.png`, timeout: 4000 }).catch(() => {});
+          const bad = await f.evaluate(overlaps); check(!bad.length, `${ch}: in ${id}, after its control, ${bad.slice(0, 3).join('; ')}`);
+        }
+        for (const s of await pg.$$('.book-stripbox')) { await s.scrollIntoViewIfNeeded(); await s.screenshot({ path: `${dir}${ch}-listen-${await s.getAttribute('data-strip')}-${t.target}.png` }); }
+      }
+      check(only || seen >= 25 - (waiting.includes('ch15') ? 3 : 0) - (waiting.includes('ch20') ? 2 : 0), `only ${seen} of the figures of Parts III to V were found`);
+      await pg.goto(new URL(pg.url()).origin + '/?kb=book:ch14'); await pg.waitForSelector('figure[data-fig=move-diagram]');
+      const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=move-diagram] .book-btn-play').first().click(); await pg.waitForTimeout(150);
+      check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a figure\'s play button starts no sound'); } },
+
   { name: 'blues', does:'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
     async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
       check(roots.length === 12, `${roots.length} roots offered`);

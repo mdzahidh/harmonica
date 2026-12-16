@@ -59,7 +59,7 @@ export function play(steps: Step[], f1 = F1, gain = 1): Playing {
     const vs = voicesOf(s, f1), share = shares(vs, gain), tau = tauOf(s, TAU);
     vs.forEach((v, k) => {
       if (!share[k].some(Boolean)) return;
-      const at = t0 + (v.at ?? 0), dur = s.dur - (v.at ?? 0);
+      const at = t0 + (v.at ?? 0), dur = (v.until ?? s.dur) - (v.at ?? 0);
       // the note's loudness curve, sampled (setValueCurveAtTime: in Safari too)
       const pts = Math.max(32, Math.round(dur * 200)), curve = new Float32Array(pts);
       for (let i = 0; i < pts; i++) curve[i] = envelope((i / (pts - 1)) * dur, dur, tau);
@@ -72,7 +72,8 @@ export function play(steps: Step[], f1 = F1, gain = 1): Playing {
         const o = c.createOscillator(), g = c.createGain();
         o.type = 'sine'; o.frequency.value = (i + 1) * v.f;
         // a glide: the frequency moves evenly from f to `to` over the step (no jump, so no click)
-        if (v.to !== undefined) { o.frequency.setValueAtTime((i + 1) * v.f, at); o.frequency.linearRampToValueAtTime((i + 1) * v.to, at + dur); }
+        if (v.to !== undefined) { const b0 = at + (v.bend?.at ?? 0), b1 = v.bend ? b0 + v.bend.dur : at + dur;
+          o.frequency.setValueAtTime((i + 1) * v.f, b0); o.frequency.linearRampToValueAtTime((i + 1) * v.to, b1); }
         g.gain.value = a;
         o.connect(g); g.connect(env); o.start(at); o.stop(at + dur + 0.02);
         if (s === steps[0] && !s.voices) first[i] = [g, g.gain.value];
