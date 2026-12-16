@@ -17,6 +17,8 @@ absorbs: []
 
 ## Two crowds in the air
 
+The tour called a note's 5th and its major 3rd its two nearest relatives and left it at that; this chapter asks what it means for two notes to agree, and why other pairs fight.
+
 Play your open A string together with the E above it: the D string at the 2nd fret. They sit together so easily that the pair sounds almost like one thing.
 
 Now play the open A against the low E string at the 6th fret, the note one fret above A. They fight.
