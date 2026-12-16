@@ -71,7 +71,7 @@ export const SWELL_MAX = 20;
 /** roughness (Plomp and Levelt's curve, in Sethares's fit). Each pair of harmonics f₁ ≤ f₂ with strengths a₁, a₂ adds
  *  min(a₁, a₂)·(e^(−3.5·s·Δf) − e^(−5.75·s·Δf)), s = 0.24/(0.021·f₁ + 19). The constants are those
  *  docs/BOOK_FIGURES.md gives, as Sethares's 1993 paper prints them (JASA 94, 1218-1228; not opened). The program of
- *  his later book (Tuning, Timbre, Spectrum, Scale; https://sethares.engr.wisc.edu/comprog.html, opened 2026-12-15)
+ *  his later book (Tuning, Timbre, Spectrum, Scale; and the dissonance program on his university web page, read 2026-12-15)
  *  has 3.51, 5.75, 0.24, 0.0207, 18.96, a rounding apart, and weights a pair by the smaller strength, as here; the
  *  paper weights it by the product (Zahid, 2026-12-15). No dip moves with that choice, but the low-register rankings
  *  do (the whole step against the half step, the tritone against the half step), so the book prints those as this
