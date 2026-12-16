@@ -382,10 +382,12 @@ export const SCENARIOS = [
       const other = pg.locator('.dock-body g.boxlab:not(.all):not(.on)').first(), label = await other.textContent(); await other.click(); await pg.waitForTimeout(100);
       check((await pg.textContent('.dock-body g.boxlab.on')) === label, 'the clicked box is not the picked one'); } },
 
-  { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15, the scale drawn in both; type C and the open C, x32010, is drawn again an octave up, x-15-14-12-13-12. The boxes\' buttons stay five. In D♭ the first box (the C box, 1–4) comes again at 13–15, its frame open at the right end (no closing edge, a chevron pointing on); All boxes draws six frames.',
+  { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15 (the 12th fret its new nut), the scale drawn in both, dot for dot; type C and the open C, x32010, is drawn again 12 frets up, x-15-14-12-13-12. The boxes\' buttons stay five. In G major the G box (0–4) comes again whole at 12–16, every note of the nut picture there, the D chord\'s xx0232 drawn as x-x-12-14-15-14; the neck runs to fret 17 in every key, its numbers 3 5 7 9 12 15 17. In D♭ the first box (the C box, 1–4) comes again whole at 13–16. All boxes draws six frames.',
     async run(t) { const bad = [];
-      const frets = (pg, sel) => pg.evaluate(s => [...document.querySelectorAll(`.dock-body g.sc-note${s} > title`)].map(t => +t.textContent.match(/fret (\d+)\)/)[1]), sel);
+      const dotsOf = (pg, sel) => pg.evaluate(s => [...document.querySelectorAll(`.dock-body g.sc-note${s} > title`)].map(t => { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); return [6 - +m[1], +m[2]]; }), sel);
       const span = xs => xs.length ? `${Math.min(...xs)}–${Math.max(...xs)}` : 'none';
+      const same = async (pg, what) => { const a = (await dotsOf(pg, ':not(.again)')).map(([s, f]) => `${s},${f + 12}`).sort().join(' '), b = (await dotsOf(pg, '.again')).map(([s, f]) => `${s},${f}`).sort().join(' ');
+        if (!b || a !== b) bad.push(`${what}: the copy is not the nut picture moved 12 frets`); };
       const shape = (pg, sel) => pg.evaluate(s => { const fr = [null, null, null, null, null, null];
         for (const t of document.querySelectorAll(`.dock-body g.sc-note${s} > title`)) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
         return fr.map(f => (f === null ? 'x' : String(f))).join(fr.some(f => f > 9) ? '-' : ''); }, sel);
@@ -395,17 +397,27 @@ export const SCENARIOS = [
       await first.click(); await pg.waitForTimeout(120);
       if ((await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length)) !== 5) bad.push('not five box buttons');
       if ((await pg.$$eval('.dock-body svg .fd-box', e => e.length)) !== 2) bad.push('the C box is not lit twice');
-      const lo = span(await frets(pg, ':not(.again)')), hi = span(await frets(pg, '.again'));
+      const nums = await pg.$$eval('.dock-body svg .fd-num', e => e.map(x => x.textContent).join(' '));
+      if (nums !== '3 5 7 9 12 15 17') bad.push(`the neck's fret numbers read ${nums}`);
+      const lo = span((await dotsOf(pg, ':not(.again)')).map(d => d[1])), hi = span((await dotsOf(pg, '.again')).map(d => d[1]));
       if (lo !== '0–3' || hi !== '12–15') bad.push(`the C box's scale at ${lo} and ${hi}, not 0–3 and 12–15`);
+      await same(pg, 'C major, the C box');
       await type(pg, 'C'); await pg.waitForTimeout(150);
       const a = await shape(pg, ':not(.tri):not(.again)'), b = await shape(pg, '.again:not(.tri)');
       if (a !== 'x32010' || b !== 'x-15-14-12-13-12') bad.push(`C in the C box: ${a} and ${b}, not x32010 and x-15-14-12-13-12`);
+      const g = await t.open('/#7');
+      await g.locator('.dock-body g.boxlab:not(.all)').first().click(); await g.waitForTimeout(120);
+      const ghi = span((await dotsOf(g, '.again')).map(d => d[1]));
+      if (ghi !== '12–16') bad.push(`G's G box again at ${ghi}, not 12–16`);
+      await same(g, 'G major, the G box');
+      await type(g, 'D'); await g.waitForTimeout(150);
+      const gd = await shape(g, '.again:not(.tri)');
+      if (gd !== 'x-x-12-14-15-14') bad.push(`D in G's G box, 12 frets up: ${gd}, not x-x-12-14-15-14`);
       const d = await t.open('/#1');
       await d.locator('.dock-body g.boxlab:not(.all)').first().click(); await d.waitForTimeout(120);
-      const open = await d.$$eval('.dock-body svg .fd-box', e => e.map(x => x.classList.contains('open') && !!x.querySelector('.edge.go') && x.tagName.toLowerCase() === 'g'));
-      if (open.length !== 2 || open.filter(Boolean).length !== 1) bad.push(`D♭'s first box: ${open.length} frames, ${open.filter(Boolean).length} open at the end`);
-      const dhi = span(await frets(d, '.again'));
-      if (dhi !== '13–15') bad.push(`D♭'s copy drawn at ${dhi}, not 13–15`);
+      const dhi = span((await dotsOf(d, '.again')).map(d => d[1]));
+      if (dhi !== '13–16') bad.push(`D♭'s copy drawn at ${dhi}, not 13–16`);
+      await same(d, 'D♭ major, the C box');
       await d.click('.dock-body g.boxlab.all'); await d.waitForTimeout(150);
       const n = await d.$$eval('.dock-body svg .fd-box.outline', e => e.length);
       if (n !== 6) bad.push(`All boxes draws ${n} frames, not 6`);

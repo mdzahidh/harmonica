@@ -90,12 +90,12 @@ export function partsOf(c: TypedChord): { pcs: number[]; bass: number; optional:
 // ---------------------------------------------------------------- the key's five boxes (CAGED)
 /** a box: one of the key's five scale positions, named by the open-chord shape its tonic chord takes there, and
  *  its frets. `up`: the box at the nut where the home chord's shape would need frets below the nut, so that shape is
- *  played only in the box's copy an octave up (R7F3). `again`: on the lowest box, the same box an octave up (F35),
- *  at its true frets (from the 11th where the box at the nut would start at fret −1), cut at the last fret; `past`,
- *  where it would run beyond it (D♭: 13–16), its true top fret */
-export interface Box { shape: string; lo: number; hi: number; up?: true; again?: Box; past?: number }
-/** the neck's last fret */
-export const LAST_FRET = 15;
+ *  played only in the box's copy an octave up (R7F3). `again`: on the lowest box, the same box 12 frets up (F35):
+ *  the box as it lies at the nut, moved exactly 12 frets, the 12th fret its new nut (12–15 or 12–16), so the same
+ *  fingering plays it there */
+export interface Box { shape: string; lo: number; hi: number; up?: true; again?: Box }
+/** the neck's last fret: 17, the fret marker past 15, so the lowest box's copy (12–16 at most) always fits whole */
+export const LAST_FRET = 17;
 // each box's frets from the fret e of the major tonic on the low E string (C major, e = 8: E 7–10, D 9–13,
 // C 0–3 (12–15), A 2–6, G 4–8). Each holds an unbroken run of the scale, string to string: the A box takes the
 // one-fret stretch it needs (in C, F on the B string's 6th fret, between E and G)
@@ -110,20 +110,21 @@ const SHAPE_ROOT: Record<string, [number, number]> = { E: [0, 0], A: [1, 0], D: 
 /** the key's five boxes up the neck, each at its lowest place. A box that would start at fret −1 is the open
  *  position, frets 0–4: the notes it would have at fret −1 are there 4 frets up on the string below (E major's
  *  G♯: fret 4 of the low E string, not fret −1 of the A string). The lowest comes again an octave up (`again`):
- *  the five boxes fill twelve frets, and the cycle starts over at the 12th */
+ *  the five boxes fill twelve frets, and the cycle starts over at the 12th, which players treat as a new nut:
+ *  the copy is the box at the nut moved 12 frets, note for note (its open strings fretted at the 12th) */
 export function boxes(tonic: number, minor: boolean): Box[] {
   const e = mod((minor ? tonic + 3 : tonic) - 4, 12);
-  const out = MAJOR_BOXES.map(([n, a, b]): [Box, Box] => {
+  const out = MAJOR_BOXES.map(([n, a, b]): Box => {
     const lo = mod(e + a + 1, 12) - 1, hi = lo + b - a;
     const shape = minor ? MINOR_NAME[n] : n, top = lo < 0 ? Math.max(hi, 4) : hi;
     // at the nut, the home chord takes the box's shape only where the shape's root lies in the box and its lowest
     // fret is not below the nut: the open D in D's D box (xx0232), not B's C shape (it would need fret −1)
     const [rs, off] = SHAPE_ROOT[shape], r = mod(tonic - TUNING[rs], 12), plays = lo >= 0 || (r <= top && r + off >= 0);
-    // an octave up the box needs no fret below the nut: its true frets, the fret −1 notes in their own place
-    const up = hi + 12, again: Box = { shape, lo: lo + 12, hi: Math.min(up, LAST_FRET), ...(up > LAST_FRET ? { past: up } : {}) };
-    return [{ shape, lo: Math.max(0, lo), hi: top, ...(plays ? {} : { up: true as const }) }, again];
-  }).sort((x, y) => x[0].lo - y[0].lo);
-  return out.map(([b, again], i) => (i ? b : { ...b, again }));
+    return { shape, lo: Math.max(0, lo), hi: top, ...(plays ? {} : { up: true as const }) };
+  }).sort((x, y) => x.lo - y.lo);
+  const low = out[0];
+  out[0] = { ...low, again: { shape: low.shape, lo: low.lo + 12, hi: low.hi + 12 } };
+  return out;
 }
 /** the shape a chord takes in one of the key's boxes: the chord's own five shapes lie in the windows boxes() gives
  *  for its root (major, or minor named by the minor chord's shapes), and the box takes the one whose window sits
@@ -207,12 +208,12 @@ export function playedTwice(s: number, f: number, b: Box): boolean {
   const g = TUNING[s] + f - TUNING[s + 1];
   return g >= 0 && g <= b.hi;
 }
-/** a scale's notes in a box, as [string, fret] (0 the low E), up to fret 15: those inside the box, each pitch once
+/** a scale's notes in a box, as [string, fret] (0 the low E), up to the last fret: those inside the box, each pitch once
  *  at the nut (playedTwice), a string keeping two notes */
 export function scaleInBox(pcs: number[], b: Box): [number, number][] {
   const out: [number, number][] = [];
   for (let s = 0; s < 6; s++) {
-    const on = [...Array(16).keys()].filter(f => pcs.includes(mod(TUNING[s] + f, 12)) && (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
+    const on = [...Array(LAST_FRET + 1).keys()].filter(f => pcs.includes(mod(TUNING[s] + f, 12)) && (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi));
     const twice = on.filter(f => playedTwice(s, f, b));
     for (const f of on) if (!(twice.includes(f) && on.length - twice.length >= 2)) out.push([s, f]);
   }
@@ -226,7 +227,7 @@ export function bluesInBox(root: number, b: Box): [number, number][] {
   const pent = scaleInBox([0, 3, 5, 7, 10].map(i => mod(root + i, 12)), b);
   // (at the nut a 4 the box keeps twice, on a string and as the next open string, gets one ♭5, the lower fret: F♯
   // blues, the 2nd string's 1st fret, not the 3rd string's 5th)
-  const flat5 = pent.filter(([s, f]) => mod(TUNING[s] + f - root, 12) === 5 && f + 1 <= 15).map(([s, f]) => [s, f + 1] as [number, number])
+  const flat5 = pent.filter(([s, f]) => mod(TUNING[s] + f - root, 12) === 5 && f + 1 <= LAST_FRET).map(([s, f]) => [s, f + 1] as [number, number])
     .sort((x, y) => x[1] - y[1]).filter((n, i, xs) => xs.findIndex(m => TUNING[m[0]] + m[1] === TUNING[n[0]] + n[1]) === i);
   return [...pent, ...flat5];
 }

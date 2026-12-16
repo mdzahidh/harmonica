@@ -1,6 +1,6 @@
-// The neck as a strip, high E on top as in tab, nut to fret 15, with the key's five boxes (CAGED): each box's
-// name over its own frets, the picked one shaded. The lowest box comes again an octave up (F35): the same box, its
-// copy shaded with it, its frame open at the right end where it runs past fret 15. Shared by the chord panel (a chord's shape in the box) and the
+// The neck as a strip, high E on top as in tab, nut to fret 17, with the key's five boxes (CAGED): each box's
+// name over its own frets, the picked one shaded. The lowest box comes again 12 frets up (F35), the 12th fret its
+// new nut: the same box, its copy shaded with it. Shared by the chord panel (a chord's shape in the box) and the
 // Key basics (the scale in the box). One box is picked for the key at a time, everywhere: picking it in either
 // place moves both.
 import { mod } from '../core/cd';
@@ -33,21 +33,10 @@ export const shapeNo = (shape: string) => 'EDCAG'.indexOf(shape) + 1;
 export const X0 = 58, FW = 40, FW_NARROW = 20, N = LAST_FRET;
 /** a box's frets as x coordinates: from the fret wire below it (or left of the nut) to its top fret */
 export const bandX = (b: Box, fw = FW) => [b.lo === 0 ? X0 - 28 : X0 + (b.lo - 1) * fw, X0 + b.hi * fw];
-/** a box's frets as a shaded band; `outline`, its frame alone (all boxes at once). A box that runs past the last
- *  fret (the lowest box's copy in D♭: 13–16) is drawn to the strip's end with no right edge, its frame's two long
- *  sides running on dashed past the last fret and a chevron pointing on, so it reads as going on, not as a box that
- *  stops at 15 */
+/** a box's frets as a shaded band; `outline`, its frame alone (all boxes at once) */
 export function band(b: Box, y1: number, y2: number, fw = FW, outline = false) {
-  const [x1, x2] = bandX(b, fw), cls = 'fd-box' + (outline ? ' outline' : '');
-  if (!b.past) return S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, rx: 6, class: cls });
-  const end = X0 + N * fw + 18, r = 6, g = S('g', { class: cls + ' open' });
-  g.append(S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, class: 'fill' }),
-    S('rect', { x: x2, y: y1, width: end - x2, height: y2 - y1, class: 'fill more' }),
-    S('path', { d: `M${x2} ${y1}H${x1 + r}a${r} ${r} 0 0 0 -${r} ${r}V${y2 - r}a${r} ${r} 0 0 0 ${r} ${r}H${x2}`, class: 'edge' }),
-    S('path', { d: `M${x2} ${y1}H${end}M${x2} ${y2}H${end}`, class: 'edge more' }),
-    // a chevron in the margin, pointing on up the neck
-    S('path', { d: `M${end - 9} ${(y1 + y2) / 2 - 6}l6 6l-6 6`, class: 'edge go' }));
-  return g;
+  const [x1, x2] = bandX(b, fw);
+  return S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, rx: 6, class: 'fd-box' + (outline ? ' outline' : '') });
 }
 /** the centre of fret f (for an open string, clear of the nut on its left, with room for a label on its own left) */
 export const fx = (f: number, fw = FW) => (f === 0 ? X0 - 14 : X0 + (f - 0.5) * fw);
@@ -70,7 +59,7 @@ export interface FrameOpts {
 /** the lowest box's copy an octave up, if the picked box is that box (both are lit when it is picked) */
 export const copyOf = (bx: Box, all: Box[]) => (bx === all[0] ? all[0].again ?? null : null);
 /** where a box lies, said: "frets 0 to 3, and again frets 12 to 15" (its copy, if it has one) */
-const fretsSaid = (b: Box, to: string) => `frets ${b.lo}${to}${b.hi}` + (b.again ? `, and again an octave up, frets ${b.again.lo}${to}${b.again.past ?? b.again.hi}` : '');
+const fretsSaid = (b: Box, to: string) => `frets ${b.lo}${to}${b.hi}` + (b.again ? `, and again 12 frets up, ${b.again.lo}${to}${b.again.hi}` : '');
 export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, aria: string, fw = FW, o: FrameOpts = {}): Frame {
   const FW = fw, x = (f: number) => fx(f, fw), narrow = fw < FW_NARROW + 1, shade = o.shade ?? true;
   const pick = (i: number) => { o.onPick?.(i); pickBox(i); };
@@ -88,8 +77,8 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   else if (shade) for (const b of [bx, ...(bx === all[0] && copy ? [copy] : [])]) svg.append(band(b, y(5) - 9, y(0) + 9, fw));
   // the copy's own name, for a reader who points at it (no sixth button: it is the same box)
   if (copy) {
-    const [c1, c2] = bandX(copy, fw), hit = S('rect', { x: c1, y: y(5) - 9, width: (copy.past ? X0 + N * fw + 18 : c2) - c1, height: y(0) - y(5) + 18, class: 'fd-copy-hit' });
-    hit.append(S('title', {}, `The ${all[0].shape} box (${shapeNo(all[0].shape)}) again, an octave up: frets ${copy.lo}–${copy.past ?? copy.hi}${copy.past ? `, past the ${copy.hi}th fret` : ''}. Click to pick it`));
+    const [c1, c2] = bandX(copy, fw), hit = S('rect', { x: c1, y: y(5) - 9, width: c2 - c1, height: y(0) - y(5) + 18, class: 'fd-copy-hit' });
+    hit.append(S('title', {}, `The ${all[0].shape} box (${shapeNo(all[0].shape)}) again, 12 frets up, the 12th fret its new nut: frets ${copy.lo}–${copy.hi}, the same fingering. Click to pick it`));
     svg.append(hit);
   }
   for (let s = 0; s < 6; s++) svg.append(
@@ -97,7 +86,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     S('line', { x1: X0, y1: y(s), x2: X0 + FW * N, y2: y(s), class: 'fd-str' }));
   svg.append(S('line', { x1: X0, y1: y(5) - 2, x2: X0, y2: y(0) + 2, class: 'fd-nut' }));
   for (let f = 1; f <= N; f++) svg.append(S('line', { x1: X0 + f * FW, y1: y(5), x2: X0 + f * FW, y2: y(0), class: 'fd-fret' }));
-  for (const f of [3, 5, 7, 9, 12, 15]) svg.append(S('text', { x: x(f), y: Ht - 4, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`));
+  for (const f of [3, 5, 7, 9, 12, 15, 17]) svg.append(S('text', { x: x(f), y: Ht - 4, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`));
   svg.addEventListener('click', e => {
     const r = svg.getBoundingClientRect(), at = ((e.clientX - r.left) * (W / r.width) - X0) / FW + 0.5;
     let best = 0;
@@ -136,7 +125,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     if (o.chord && !why && sh) g.append(S('text', { x: cx, y: top + PH + 12, 'text-anchor': 'middle', class: 'sh' }, `${sh} shape`));
     g.append(S('title', {}, why ?? (o.chord && !sh ? `No ${o.chord.name} shape fits ${keyName}’s ${b.shape} box (box ${no}), frets ${b.lo}–${b.hi}`
       : o.chord ? `${o.chord.name} in its ${sh} shape, in ${keyName}’s ${b.shape} box (box ${shapeNo(b.shape)}), ${fretsSaid(b, '–')}`
-      : b.up && b.again ? `The ${b.shape} box of ${keyName} at the nut, frets ${b.lo}–${b.hi}: its notes, with open strings; the home chord’s ${home} shape would need frets below the nut, so it is played in the box again an octave up, frets ${b.again.lo}–${b.again.past ?? b.again.hi}: box ${no}, numbered from the E box (root on the 6th string)`
+      : b.up && b.again ? `The ${b.shape} box of ${keyName} at the nut, frets ${b.lo}–${b.hi}: its notes, with open strings; the home chord’s ${home} shape would need frets below the nut, so it is played an octave up, from the 11th fret, by the box’s copy (frets ${b.again.lo}–${b.again.hi}): box ${no}, numbered from the E box (root on the 6th string)`
       : `The ${b.shape} box of ${keyName}, ${fretsSaid(b, '–')}, where its home chord takes the ${home} shape: box ${no}, numbered from the E box (root on the 6th string)`
         + (minor ? `; the same as minor pentatonic box ${no}` : '')) + '. Click to pick it'),
       S('rect', { x: cx - PILL / 2, y: top, width: PILL, height: PH, rx: 8 }));
