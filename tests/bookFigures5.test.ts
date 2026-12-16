@@ -2,6 +2,7 @@
 // Part V's figures (Chapters 20 to 22, docs/BOOK_FIGURES-III-V.md): the twelve bars, the blues box (its build and its
 // bends), what fits over each chord, the guide tones. Every number against its derivation and the spec's tables; each
 // figure drawn in a page, its main control answering, and what it plays the numbers it draws.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { mod } from '../src/core/cd';
 import { blues, pcOf } from '../src/view/theory';
@@ -9,7 +10,7 @@ import { boxes, bluesInBox, fretString, scaleInBox } from '../src/view/voicings'
 import type { Step } from '../src/book/listen';
 import { midiHz } from '../src/book/listen35';
 import { BAR_S, bluesForm, openGrip } from '../src/book/figures/twelveBars';
-import { bendsDrawn, boxOne, degreeOf } from '../src/book/figures/bluesBox';
+import { bendsDrawn, boxFret, boxOne, degreeOf } from '../src/book/figures/bluesBox';
 import { fitsOver } from '../src/book/figures/bluesFit';
 import { bassMidi, guidePair, guideStep, subOf } from '../src/book/figures/guideTones';
 
@@ -115,6 +116,7 @@ describe('Part V’s figures in a page', () => {
     expect(next.disabled).toBe(true);
 
     const bends = fig('blues-box', { key: 'A', marks: 'bends' });
+    expect(bends.querySelector('svg.book-neck')!.getAttribute('aria-label')).toBe('The box at the 5th fret with the bends over A7');   // (RR3G12)
     const arcs = bends.querySelectorAll<SVGElement>('g.book-bend');
     expect(arcs.length).toBe(3); expect(bends.querySelectorAll('g.book-bend.fits').length).toBe(2);
     expect(bends.querySelector('g.book-bend.curl text')!.textContent).toBe('about');
@@ -136,5 +138,61 @@ describe('Part V’s figures in a page', () => {
     gt.querySelector<HTMLButtonElement>('.book-btn-play')!.click();
     expect(heard.at(-1)!.length).toBe(13); expect(+heard.at(-1)![11].voices![2].f.toFixed(2)).toBe(116.54);
     st.dispose();
+  });
+});
+
+// Review RR7.1, third round, pass G (audits/review-rr7r3-g.md): what the three chapters say, against its derivation
+// and against what the Blues view does.
+describe('Part V’s text (review RR3G)', () => {
+  const read = (f: string) => readFileSync(`src/book/${f}.md`, 'utf8');
+  const ch20 = read('ch20-twelve-bars-three-chords'), ch21 = read('ch21-one-scale-over-three-chords'), ch22 = read('ch22-beyond-three-chords');
+  const b = blues('A'), scale = (['1', '♭3', '4', '5', '♭7'] as const).map(d => b.note(d).pc);
+  const triad = (root: string) => [0, 4, 7].map(i => mod(pcOf(root) + i, 12));
+
+  it('RR3G1: all of ♭III’s notes are in the lead’s scale; of ♭VII’s only two, so the text does not say "their notes"', () => {
+    expect(triad('C').filter(pc => !scale.includes(pc))).toEqual([]);            // C E G
+    expect(triad('G').filter(pc => !scale.includes(pc))).toEqual([pcOf('B')]);   // G B D: B, the 2 of A, is outside
+    expect(scale.includes(pcOf('C')) && scale.includes(pcOf('G'))).toBe(true);   // both roots are in it
+    // (and the blues scale's ♭5 does not rescue it)
+    expect(b.note('♭5').pc).not.toBe(pcOf('B'));
+    // the riff A, C, D: its chords' 3rds C♯ and F♯ are not the lead's notes, only the roots are
+    expect([triad('A')[1], triad('D')[1]].some(pc => scale.includes(pc))).toBe(false);
+    expect(ch22).not.toMatch(/their notes are already in the scale/);
+    expect(ch22).not.toMatch(/is the lead's own notes as chords/);
+    expect(ch22).toContain('both roots are notes of the scale the lead is playing, and all three notes of ♭III are');
+  });
+
+  it('RR3G2: the ♭7 the Blues map draws is 9/5, the farther of the map’s two from harmonic 7, and the text says which', () => {
+    expect(ct(9 / 5) - ct(7 / 4)).toBeGreaterThan(ct(16 / 9) - ct(7 / 4));
+    expect((3 / 2) * (6 / 5)).toBeCloseTo(9 / 5, 12);   // a minor 3rd above the 5th
+    expect(readFileSync('src/view/bluesPanel.ts', 'utf8')).toContain('it reaches the grid’s ♭7, 9/5');
+    expect(ch20).not.toMatch(/nearest point it has|at the end of a dotted line|the map's other ♭7/);
+    expect(ch20).toContain(`| the ♭7 the Blues map draws, a minor 3rd above the 5th | 9/5 | ${ct(9 / 5).toFixed(1)} | ${(ct(9 / 5) - ct(7 / 4)).toFixed(1)}¢ |`);
+  });
+
+  it('RR3G3, RR3G4: the chapters send the reader to what the Blues panel shows, by its own headings', () => {
+    const panel = readFileSync('src/view/bluesPanel.ts', 'utf8');
+    expect(panel).toContain('`The lead over ${c.name}`'); expect(panel).toContain('`Into ${c.name}`');
+    expect(readFileSync('src/view/neckDock.ts', 'utf8')).not.toMatch(/markOver|fitOver/);   // (no fit marks on the Blues neck)
+    expect(ch21).not.toMatch(/the neck marks each of the five notes|read the marks on the neck/);
+    expect(ch21).toContain('read "The lead over D7" in the panel');
+    expect(ch22).not.toMatch(/then the bar after it|click bar 12 and then bar 1/);
+    expect(ch22).toMatch(/find E7 → A7 under "Into A7"\..*\*\(Intermediate\)\*/);
+  });
+
+  it('RR3G5 to RR3G7: the low 7th is one reason for bends; the 3 and 7 leave out the half-diminished; one scale is ordinary', () => {
+    expect(ct(7 / 4) - 900).toBeGreaterThan(0); expect(ct(7 / 4)).toBeLessThan(1000);   // reached by a bend up from the 6's fret
+    expect(ch20).not.toMatch(/you know why blues guitar is full of bends|reach down toward/);
+    // Am7 and Aø7 have the same 3 and 7
+    expect([3, 10]).toEqual([[0, 3, 7, 10], [0, 3, 6, 10]].map(c => [c[1], c[3]]).reduce((x, y) => (x.join() === y.join() ? x : [])));
+    expect(ch22).not.toMatch(/which of Chapter 12's kinds of seventh chord/);
+    // none of the three chords' 3rds is in the scale
+    expect(b.chords.map(c => pcOf(c.tones[1])).filter(pc => scale.includes(pc))).toEqual([]);
+    expect(ch21).not.toMatch(/That is unusual\. In most music the notes you choose change/);
+  });
+
+  it('RR3G12, RR3G14: the box is named by its lowest note’s fret; the ♭5 takes a plain name for a double flat too', () => {
+    expect(boxFret('A')).toBe('5th fret'); expect(boxOne('A').box.lo).toBe(4);
+    expect(['B♭', 'E♭'].map(k => blues(k).note('♭5').name)).toEqual(['E', 'A']);
   });
 });

@@ -73,7 +73,7 @@ Tuned there, a dominant 7th chord is a major chord with one more plank filled. N
 
 ## Worked example
 
-A7, on a low A of 110 Hz.
+A7 on the open A string, 110 Hz: an octave above the figure's low A, with the same planks.
 
 | Plank | Frequency | Note | Its fret |
 |---|---|---|---|
@@ -88,11 +88,11 @@ A7, on a low A of 110 Hz.
 
 ## The fret misses, and the blues reaches {#harmonic-7}
 
-That last line is the catch. Harmonic 7 is the one low harmonic with no fret of its own ([[ch05]]), and the one the map has no place for ([[ch08]]). The map draws each blues chord's ♭7 at the nearest point it has, at the end of a dotted line: a stand-in for a note it cannot show.
+That last line is the catch. Harmonic 7 is the one low harmonic with no fret of its own ([[ch05]]), and the one the map has no place for ([[ch08]]). The map draws each blues chord's ♭7 at a point it does have, one step out from the chord's 5th: a stand-in for a note it cannot show.
 
 So on a guitar, A7 is near its platform and not on it. The chord you fret is a little rougher and a little less of one piece than the chord the planks describe.
 
-But a blues is not played only on the frets. A singer, a slide and a bent string can all go between them, and can reach down toward that low 7th.
+But a blues is not played only on the frets. A singer and a bottleneck slide can go between them, and so can a string bent up from the fret below. All three can reach that low 7th.
 
 Hear the two for yourself. Touch the A string lightly about two thirds of the way from the 2nd fret to the 3rd and pluck: a high, faint chime. That is harmonic 7. Now play the 15th fret of the high E string. That is the fretted G in the same octave. The chime is the lower of the two.
 
@@ -132,7 +132,7 @@ In bar 5, to IV7.
 
 Count four beats to a bar. The numerals make the form the same in every key: in E it is E7, A7 and B7.
 
-Bar 12's V7 is the **turnaround**: it leads back to bar 1. The last time through, players stay on I7 and end there.
+Bar 12's V7 turns the form round to bar 1. Players call the end of the form the **turnaround**: usually the last two bars, and the lick played over them. The last time through, players stay on I7 and end there.
 
 A common variation is the **quick change**: IV7 in bar 2, and back to I7 in bar 3.
 
@@ -146,7 +146,7 @@ Not the acoustics. What changed is what surrounds the chord.
 
 In the key of D, A7's two restless notes are the key's 7 and 4. C♯ is a half step under home, G a half step above home's 3rd, and tonal music has resolved them that way for centuries (Chapter 11).
 
-In a blues in A, the chord after A7 is D7, whose own ♭7 is C. So A7's C♯ does not rise to D: it falls to C. The leading tone is never treated as one. And the form itself insists on A7: it opens every chorus, fills seven of the twelve bars, and is where the song stops.
+In a blues in A, the chord after A7 is D7, whose own ♭7 is C. So A7's C♯ need not rise to D: in the chords it falls to C. The style does not treat it as a leading tone. And the form itself insists on A7: it opens every chorus, fills seven of the twelve bars, and is where the song stops.
 
 There is a third thing. The tritone is not the roughest interval; the half step is ([[ch05]]). A chord with one tritone and no half step is not harsh. It is only restless in a style that has taught the ear where the tritone goes.
 
@@ -161,11 +161,11 @@ Above A, the ♭7s near it:
 | | Ratio | Cents | Above harmonic 7 |
 |---|---|---|---|
 | harmonic 7 | 7/4 | 968.8 | |
-| the map's ♭7, two 5ths down | 16/9 | 996.1 | 27.3¢ |
+| the map's ♭7 two 5ths down | 16/9 | 996.1 | 27.3¢ |
 | the fret | | 1000 | 31.2¢ |
-| the map's other ♭7 | 9/5 | 1017.6 | 48.8¢ |
+| the ♭7 the Blues map draws, a minor 3rd above the 5th | 9/5 | 1017.6 | 48.8¢ |
 
-{hearing research} Chapter 3 gave the ear's tolerance for one mistuned harmonic as between 1 % and 3 %, and said that applying it to chords is this book's extension. At 1.8 % the fretted ♭7 is inside that range: near enough to lean on the plank, far enough to be heard as itself.
+{hearing research} Chapter 3 gave the ear's tolerance for one mistuned harmonic as between 1 % and 3 %, and said that applying it to chords is this book's extension. At 1.8 % the fretted ♭7 falls among those thresholds: by this extension it is a borderline case, neither clearly absorbed nor clearly apart.
 
 {practice} Where blues musicians actually place the note varies. One analysis of early blues recordings (Cutting, 2019) found the ♭7 at two common places: near harmonic 7, and higher, near 9/5. The higher was the more common, and both were used. Barbershop singers, by contrast, are expected to tune their dominant 7th chords down to harmonic 7.
 
@@ -204,7 +204,7 @@ The chime: harmonic 7 has a node a seventh of the way along the string. In frets
 
 The blues stops looking like a set of "wrong" chords. Its home chord is the most natural extension of a major chord there is: one more plank.
 
-And you know why blues guitar is full of bends and slides. The frets are a third of a fret away from one of the notes the style is built on.
+And you know one reason blues guitar bends and slides: one of the notes the style can reach for lies a third of a fret under its fret. Chapter 21 has the rest.
 
 ## Next: one scale over three chords
 
@@ -223,9 +223,9 @@ Over those three chords, blues players solo with five notes, and do not change t
 
 ## In short
 
-{worked out} Harmonics 4, 5, 6 and 7 of a root are a dominant 7th chord: on A = 110 Hz, 440, 550, 660 and 770 Hz. The fretted G is 783.99 Hz, 31.2¢ above harmonic 7. The three roots of a blues are a 5th apart, as a key's are.
+{worked out} Harmonics 4, 5, 6 and 7 of a root are a dominant 7th chord: on A = 110 Hz, 440, 550, 660 and 770 Hz. The fretted G is 783.99 Hz, 31.2¢ above harmonic 7: 1.8 % in frequency, among the thresholds Chapter 3 quotes for one mistuned harmonic (applying them to a chord is this book's extension). The three roots of a blues are a 5th apart, as a key's are.
 
-{hearing research} Tuned to those four harmonics the chord fits one series and fuses, like a major chord with one more plank filled. On the frets its ♭7 is 1.8 % off, at the edge of what Chapter 3's tolerance allows.
+{hearing research} Tuned to those four harmonics the chord fits one series and fuses, like a major chord with one more plank filled.
 
 {practice} The blues takes a dominant 7th chord as home; in a key the same chord is V7 and pulls. Where singers and players pitch the ♭7 varies. The twelve-bar form, the turnaround and the quick change are the style's.
 
@@ -236,5 +236,5 @@ Over those three chords, blues players solo with five notes, and do not change t
 - Moore, Glasberg and Peters (1986), 1 % to 3 %: checked for Chapter 3.
 -->
 <!-- verify: Cutting (2019) itself was not opened (the journal's page refused the fetch): what was measured (voice or guitar, how many recordings, which years) and the exact wording of the two "locations". The chapter says only what the Wikipedia summary quotes. -->
-<!-- verify: "The song starts on A7, keeps coming back to A7 and ends on A7", and "the last time through, players stay on I7 and end there": the usual practice and how the app's `twelveBar` article describes the loop; no source opened for the ending. "Seven of the twelve bars" is counted from the form above (bars 1–4, 7, 8 and 11). -->
-<!-- verify: the slide exercise (the low 7th found by ear against the open A string: 385 Hz, harmonic 7 of 55 Hz, against the fretted G of 392.00 Hz) has not been tried on an instrument by the writer. -->
+<!-- checked 2026-12-15 (review RR3G): "The song starts on A7, keeps coming back to A7 and ends on A7", and "the last time through, players stay on I7 and end there": the usual practice and how the app's `twelveBar` article describes the loop; no source opened for the ending. "Seven of the twelve bars" is counted from the form above (bars 1–4, 7, 8 and 11). -->
+<!-- checked 2026-12-15 (review RR3G), by derivation, not on an instrument: the slide exercise (the low 7th found by ear against the open A string: 385 Hz, harmonic 7 of 55 Hz, against the fretted G of 392.00 Hz) has not been tried on an instrument by the writer. -->

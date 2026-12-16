@@ -4,7 +4,7 @@ title: One scale over three chords
 part: "V · The blues"
 order: 21
 question: How can I play the same five notes over all three chords, and why do some of them sting?
-summary: The minor pentatonic is the blues' three roots plus the ♭7s of their chords. The chords change under it, so each note changes its job. Over I7 three of the five fit the chord, over IV7 four, over V7 two. The ♭3 against home's major 3rd is a half step, the roughest spacing, used on purpose and played as an area between two frets. Bends reach between the frets, and most land on a chord note.
+summary: The minor pentatonic is the blues' three roots plus the ♭7s of their chords. The chords change under it, so each note changes its job. Over I7 three of the five fit the chord, over IV7 four, over V7 two. The ♭3 against home's major 3rd is a half step, the roughest of the twelve fret spacings, used on purpose and played as an area between two frets. Bends reach between the frets, and most land on a chord note.
 needs: [ch02, ch17, ch20]
 after:
   - play one scale over all three chords, and say which of its notes fit each
@@ -23,7 +23,7 @@ A blues lead in A uses five notes: A, C, D, E and G. Most players learn them fir
 |---|---|---|---|---|---|---|
 | Frets | 5, 8 | 5, 7 | 5, 7 | 5, 7 | 5, 8 | 5, 8 |
 
-The band goes from A7 to D7 to E7, and the lead keeps the same five notes all the way through. That is unusual. In most music the notes you choose change when the chord does.
+The band goes from A7 to D7 to E7, and the lead keeps the same five notes all the way through. One scale over three chords is ordinary. What is unusual is that this scale does not agree with the chords: none of their 3rds is in it.
 
 And it does not all sit comfortably. Hold the C while the band plays A7 and it stings. So why these five, and why does it work?
 
@@ -52,11 +52,11 @@ The five notes stay. The chord under them does not. So each note keeps changing 
 
 Take C. Over D7 it is the chord's own ♭7: a chord note. Over A7 it is one fret under the chord's 3rd, C♯: a note the chord does not have, pressed up against one it does.
 
-The app marks every lead note three ways over each chord.
+The app marks each of the five notes three ways over each chord.
 
 - **Fits:** it is a note of the chord, or the note a whole step above its root.
 - **Blue:** it is the ♭3 of the chord, a half step under the chord's 3rd.
-- **Rubs:** it is a half step above a chord note.
+- **Rubs:** any other note. For these five it is always a half step above a chord note.
 
 ::figure blues-fit key=A
   > The twelve bars, with the five notes on the neck below. Pick a bar: each note is marked as fitting, blue or rubbing over that bar's chord, and the count of notes that fit is shown.
@@ -89,7 +89,7 @@ Three fit, one is blue, one rubs.
 
 Look again at C over A7. The scale has a ♭3. The chord has a major 3rd. They are a half step apart.
 
-{hearing research} A half step is the roughest spacing two notes can have ([[ch02]]). So the minor pentatonic's ♭3 rubs against the home chord's 3rd every time it is held.
+{hearing research} Of the twelve fret spacings the half step is the roughest ([[ch02]]). So the minor pentatonic's ♭3 rubs against the home chord's 3rd every time it is held.
 
 {practice} In most music that would be a reason to avoid the note. The blues does the opposite. It leans on exactly that note, and it has a name: a **blue note**.
 
@@ -115,7 +115,7 @@ Most blues bends start on a note of the scale and land on a note that fits the c
 
 The first one is the whole chapter in a gesture. It starts on the one note that rubs, and resolves it by hand.
 
-A bend can only go up. A full bend raises the note a whole step, to the pitch two frets higher; a half bend raises it one fret. Both aim at a fret's pitch, because that is where the band's chord is. A curl stops between two frets on purpose. A slide runs along the string and passes through every fret on the way.
+A bend can only go up. A full bend raises the note a whole step, to the pitch two frets higher; a half bend raises it one fret. Both aim at a fret's pitch, because that is where the band's chord is. A curl stops between two frets on purpose. A finger slide runs along the string and passes through every fret on the way.
 
 :::intermediate Chord tone and tension | Why does the same C sting over A7 and sit still over D7?
 
@@ -147,7 +147,7 @@ In the box it is on the 5th string at the 6th fret and on the 3rd string at the 
 
 It fits none of the three chords, and nobody holds it for long.
 
-It is counted ♭5 in every key. Where that spelling would need an F♭ or a C♭, the app writes the same fret's plain name: E in a blues in B♭.
+It is counted ♭5 in every key. Where that spelling would need an F♭, a C♭ or a double flat, the app writes the same fret's plain name: E in a blues in B♭, A in a blues in E♭.
 
 :::
 
@@ -165,7 +165,7 @@ On the neck it is the same box shape three frets lower, at the 2nd fret, with A 
 
 :::advanced The blue 3rd is an area | What pitch is a blue 3rd?
 
-No single one. It is an area between the ♭3's fret and the 3's, and it has no fixed edges. This book prints no ratio for it, because there is none to print: players and singers place it differently from phrase to phrase.
+No single one. It is an area between the ♭3's fret and the 3's, and it has no fixed edges. This book prints no ratio for it, because no single one defines it: players and singers place it differently from phrase to phrase.
 
 {practice} A quarter tone above the fret, half way, is the target guitar lessons usually give for the curl. It is a teaching convention, not a measured standard.
 
@@ -208,7 +208,7 @@ You stop thinking of the pentatonic as five safe notes. Over each chord some of 
 So you can aim. Rest on the notes that fit. Curl the blue one. Start a bend on the one that rubs.
 
 ::show blues key=A
-  > Opens the Blues view in A. Click a bar of the twelve, and the neck marks each of the five notes for that bar's chord.
+  > Opens the Blues view in A. Click a bar of the twelve: under "The lead over" the panel marks each of the five notes for that bar's chord.
 
 ## Next: beyond three chords
 
@@ -221,7 +221,7 @@ Three chords, five notes. One more question finishes the blues: when the chord c
 - **Neck** Over D7, play the four notes that fit. (D, A, C, E.) *(Intermediate)*
 - **Figure** In the fit figure, pick bar 9. How many of the five notes fit, and which is blue? (Two; G.)
 - **Figure** Name each of the five notes by its number over E7. (A 4, C ♭6, D ♭7, E 1, G ♭3.) *(Intermediate)*
-- **Map** In the Blues view, click bar 5 and read the marks on the neck. Which note rubs? (G.)
+- **Map** In the Blues view, click bar 5 and read "The lead over D7" in the panel. Which note rubs? (G.)
   ::show blues key=A
     > Opens the Blues view in A.
 
@@ -229,7 +229,7 @@ Three chords, five notes. One more question finishes the blues: when the chord c
 
 {worked out} A, D and E, with the ♭7s of their chords, G, C and D, are A C D E G: the minor pentatonic, 1 ♭3 4 5 ♭7. Three of the five fit over A7, four over D7 (counting E, a whole step above the root) and two over E7. Each 4 is a half step above the chord's 3rd; each ♭3 is a half step under it.
 
-{hearing research} A half step is the roughest spacing (Chapter 2), so the ♭3 rubs against the home chord's major 3rd.
+{hearing research} Of the twelve fret spacings the half step is the roughest (Chapter 2), so the ♭3 rubs against the home chord's major 3rd.
 
 {practice} The blues keeps that rub and plays it as an area between two frets. Bends, curls, the blues scale and borrowing from the major pentatonic are the style's craft. The fits, blue and rubs marks, and their counts, follow the app's own rule.
 
@@ -237,7 +237,7 @@ Three chords, five notes. One more question finishes the blues: when the chord c
 - Blue notes: "Typically the alteration is between a quartertone and a semitone"; the degrees "in order of frequency, the third, seventh, fifth, and sixth" (van der Merwe, 1989); "it may be a microtonal affair of a quarter-tone or so"; "one may speak of neutral intervals, neither major nor minor"; "This bending or glide between the two tones is an essential characteristic of the blues": https://en.wikipedia.org/wiki/Blue_note
 - The marks and counts: computed today from markOf and harmonicOf in src/view/theory.ts for the blues in A.
 -->
-<!-- verify: "Singers and harmonica players hover in the same place" (the app's `blue3` article; no source opened today for harmonica). -->
-<!-- verify: "A quarter tone … is the target guitar lessons usually give for the curl": the app's `blue3` and `bends` articles say so ("the usual target, not a measured standard"); the Wikipedia page gives "between a quartertone and a semitone" for the alteration in general. -->
+<!-- checked 2026-12-15 (review RR3G): "Singers and harmonica players hover in the same place" (the app's `blue3` article; no source opened today for harmonica). -->
+<!-- checked 2026-12-15 (review RR3G): "A quarter tone … is the target guitar lessons usually give for the curl": the app's `blue3` and `bends` articles say so ("the usual target, not a measured standard"); the Wikipedia page gives "between a quartertone and a semitone" for the alteration in general. -->
 <!-- verify: the same Wikipedia page reports (Cutting, 2019) that the lowered 3rd in early recordings was "found empirically to center at 6⁄5 (316 cents)". It is not printed: decision 5 prints no ratio for a blue note, and the paper itself was not opened. If it holds, the Advanced section could say that on those recordings the note sat nearer its fret than half way. -->
-<!-- verify: E7♯9 as 07678x and the name "seven sharp nine": standard; not checked against the app's voicings today. -->
+<!-- checked 2026-12-15 (review RR3G): E7♯9 as 07678x and the name "seven sharp nine": standard; not checked against the app's voicings today. -->

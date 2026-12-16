@@ -58,9 +58,16 @@ export function bendsDrawn(root: string) {
   });
 }
 
+/** where the box is, in words: the lowest fret its notes use, as the chapter names it ("the 5th fret" in A; the
+ *  box's own lower edge is a fret under that, where no note of the five lies) */
+export function boxFret(root: string) {
+  const n = Math.min(...boxOne(root).notes.map(x => x[1]));
+  return n === 0 ? 'nut' : `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'} fret`;
+}
+
 export function bluesBox(st: BookState, p: Record<string, string>, level: Level): HTMLElement {
   const root = p.key ?? 'A', b = blues(root), out = readout(), bends = p.marks === 'bends';
-  const bx = boxNeck(st, root, level, bends ? `The box at the ${boxOne(root).box.lo}th fret with the bends over ${b.chords[0].name}` : `The minor pentatonic of the blues in ${root} in box 1`);
+  const bx = boxNeck(st, root, level, bends ? `The box at the ${boxFret(root)} with the bends over ${b.chords[0].name}` : `The minor pentatonic of the blues in ${root} in box 1`);
   bx.nums(pcOf(root));
   if (bends) return frame('book-fig-bluesbox', bx.n.svg, bendLayer(st, root, bx.n, out), out);
   // build: each chord lights its root and its ♭7; they stay lit

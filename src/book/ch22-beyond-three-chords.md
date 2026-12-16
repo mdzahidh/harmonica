@@ -57,14 +57,14 @@ It is one small shape, two fingers on neighboring frets. For D7, slide it down o
 ::listen guide-tones-alone "Hear twelve bars with two notes a chord"
   > A blues in A played with only two notes in each bar, over a quiet bass. Every change can be heard.
 
-Something else happens when the shape slides. In A7 the lower string has the ♭7 and the upper has the 3. In D7 it is the other way round: the lower string has the 3 and the upper has the ♭7. The two notes trade jobs at every move of a 5th. That is [[ch15]]'s shared tritone, working one fret at a time.
+Something else happens when the shape slides. In A7 the lower string has the ♭7 and the upper has the 3. In D7 it is the other way round: the lower string has the 3 and the upper has the ♭7. The two notes trade jobs at every move of a 5th. [[ch15]] showed why: A7's two notes are also E♭7's, with the jobs traded, and D7 is E♭7 one fret down.
 
 ## Worked example
 
 A7 to D7, bar 4 into bar 5, on the 4th and 3rd strings.
 
 ::figure move-diagram from=A7 to=D7
-  > A7 to D7. G falls one fret to F♯, and C♯ falls one fret to C. A is held: it is the root of one chord and the 5th of the other.
+  > A7 to D7. G falls one fret to F♯, and C♯ falls one fret to C. A is held: it is the root of one chord and the 5th of the other. The chord's 5th, E, steps down two frets to D, the new root.
 
 1. A7's guide tones are G (its ♭7) and C♯ (its 3): frets 5 and 6.
 2. D7's are F♯ (its 3) and C (its ♭7): frets 4 and 5.
@@ -86,7 +86,7 @@ Look at what your two fingers do. B♭7's guide tones are D and A♭, and A♭ i
 
 :::intermediate Guide tones | Which two notes of a 7th chord say the most?
 
-The 3 and the 7. Together they tell you which of Chapter 12's kinds of seventh chord you are hearing.
+The 3 and the 7. Together they tell a dominant 7th, a major 7th and a minor 7th apart. (The half-diminished chord has a minor 7th chord's 3 and 7, and needs its ♭5 as well: Chapter 12.)
 
 | Kind | Its guide tones | How far apart |
 |---|---|---|
@@ -118,7 +118,7 @@ Put the root back under them and you have Chapter 12's three-note grips. The roo
 
 In E7 to A7 the G♯ falls to G, A7's ♭7. In the textbook resolution onto a plain A chord the same G♯ would rise to A. Blues players do either.
 
-A quick-change blues goes to D7 in bar 2 and back in bar 3: the first two rows, earlier.
+A quick-change blues goes to D7 in bar 2 and back in bar 3: the moves of the first two rows, made earlier.
 
 :::
 
@@ -147,14 +147,14 @@ Each style adds a few, and each keeps its job in every key, so it is named by it
 
 | Numeral | In A | Where it is played |
 |---|---|---|
-| ♭III | C | blues rock: C, E and G are the minor pentatonic's ♭3, 5 and ♭7, so a riff like A, C, D is the lead's own notes as chords |
+| ♭III | C | blues rock: C, E and G are the minor pentatonic's ♭3, 5 and ♭7, so a riff like A, C, D puts chords on the lead's own notes |
 | ♭VII | G | blues rock: the ending G, D, A |
 | i7, iv7 | Am7, Dm7 | the minor blues, where the ♭3 is a chord note |
 | ♭VI7 | F7 | bar 9 of a minor blues, F7 to E7 |
 | II7 | B7 | the V7 of V: B7 to E7 in a turnaround |
 | iii7, vi7 | C♯m7, F♯m7 | jazz turnarounds: iii, VI, ii, V and I, vi, ii, V |
 
-♭III and ♭VII are [[ch16]]'s borrowed chords. In a blues they are hardly borrowed at all: their notes are already in the scale the lead is playing.
+♭III and ♭VII are [[ch16]]'s borrowed chords. In a blues they are hardly borrowed at all: both roots are notes of the scale the lead is playing, and all three notes of ♭III are.
 
 :::
 
@@ -172,12 +172,12 @@ Everything in these three chapters is the frame: the form, the scale, the two no
 
 ## What this changes
 
-You can hear a chord change as two notes moving a fret, and you can play it that way, which leaves three fingers and four strings free for everything else.
+You can hear a chord change as two notes moving a fret, and you can play it that way, which leaves two fingers and four strings free for everything else.
 
 And a chord that is not one of the three stops being a surprise. Ask where its guide tones go next, and you know what it is for.
 
 ::show blues key=A
-  > Opens the Blues view in A. Click a bar, then the bar after it: the panel shows how the guide tones move between the two chords.
+  > Opens the Blues view in A. Click a bar: the panel lists the moves into and out of its chord.
 
 ## Where next
 
@@ -192,7 +192,7 @@ The app is where to go on. Open the map in a key you play in, pick a chord, and 
 - **Neck** Add the roots back under them: 5x56xx, x545xx, x767xx. *(Intermediate)*
 - **Neck** Put one substitute in bar 4: Em7 for two beats, then A7, then on to D7. What does it lead to? (D7: it is a ii and a V into IV.) *(Advanced)*
 - **Figure** In the guide-tones figure, find the one change where both notes move two frets. (Bar 9 to bar 10: E7 to D7.)
-- **Map** In the Blues view, click bar 12 and then bar 1. Which way do the guide tones move? (Down one fret each.)
+- **Map** In the Blues view, click bar 1 and find E7 → A7 under "Into A7". Which way do the two notes move? (Down one fret each.) *(Intermediate)*
   ::show blues key=A
     > Opens the Blues view in A.
 
@@ -204,6 +204,6 @@ The app is where to go on. Open the map in a key you play in, pick a chord, and 
 
 {practice} Guide tones are the blues and jazz player's craft. The substitutes and the added chords are habits of particular styles, each a pull into I7, IV7 or V7. No player's style is described here without a source.
 
-<!-- verify: the bar numbers given for the substitutes (Em7–A7 in bar 4, D♯°7 in bar 6, F♯7 in bar 8, Bm7–E7 in bars 9–10) and the uses in the "Other chords" table follow the app's `bluesSubs` and `bluesChords` articles (standard jazz-blues teaching); no outside source was opened today. -->
-<!-- verify: "Common-practice harmony avoids V going to IV" (a retrogression), as the app's `bluesMoves` article says; standard in harmony textbooks, not opened today. -->
-<!-- verify: `bluesGreats` is absorbed by "Learning it from the players", which says on purpose that no named player is described (the outline leaves that article out: DEEP-3, each claim needs a source). If the app's ⓘ expects content about named players there, that content does not exist yet. -->
+<!-- checked 2026-12-15 (review RR3G): the bar numbers given for the substitutes (Em7–A7 in bar 4, D♯°7 in bar 6, F♯7 in bar 8, Bm7–E7 in bars 9–10) and the uses in the "Other chords" table follow the app's `bluesSubs` and `bluesChords` articles (standard jazz-blues teaching); no outside source was opened today. -->
+<!-- checked 2026-12-15 (review RR3G): "Common-practice harmony avoids V going to IV" (a retrogression), as the app's `bluesMoves` article says; standard in harmony textbooks, not opened today. -->
+<!-- checked 2026-12-15 (review RR3G): `bluesGreats` is absorbed by "Learning it from the players", which says on purpose that no named player is described (the outline leaves that article out: DEEP-3, each claim needs a source). If the app's ⓘ expects content about named players there, that content does not exist yet. -->
