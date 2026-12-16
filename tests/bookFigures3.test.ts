@@ -233,6 +233,12 @@ describe('Chapter 18: the 6ths on strings 3 and 1, and the sounds of the inversi
     expect(hz(voicesOf(d[1]).map(v => v.f))).toEqual([123.47, 146.83, 196, 246.94, 392]);
     expect(hz(voicesOf(d[4]).map(v => v.f))).toEqual([98, 123.47, 146.83, 196, 246.94, 392]);
     expect(d.map(x => x.label!.match(/(\S+) lowest/)![1])).toEqual(['C3', 'B2', 'A2', 'C3', 'G2', 'A2']);
+    // (F44) E minor, then C over E: both B's go up a fret to C, and E stays lowest; then 9 8 7 and 9 8 8
+    const ce = PROGRAMS_35['em-then-c-over-e']().filter(x => x.voices!.length).map(x => hz(voicesOf(x).map(v => v.f)));
+    expect(ce).toEqual([[82.41, 123.47, 164.81, 196, 246.94, 329.63], [82.41, 130.81, 164.81, 196, 261.63, 329.63], [329.63, 392, 493.88], [329.63, 392, 523.25]]);
+    // C/E and Em on one platform, on C: 10 : 12 : 16 and 10 : 12 : 15; E's harmonic 13 against the C above it
+    expect(T.platform([[1, 1], [6, 5], [3, 2]])).toEqual({ planks: [10, 12, 15], bottom: [1, 10] }); expect(T.platform([[1, 1], [6, 5], [8, 5]])).toEqual({ planks: [5, 6, 8], bottom: [1, 5] });
+    near(T.ct(13 / 8), 840.53, 0.005); near(T.ct(13 / 8) - 800, 40.5, 0.05); near(T.ct(13 / 8) - T.ct(8 / 5), 26.8, 0.05); near(1000 - T.ct(7 / 4), 31.2, 0.05); near(T.ct(11 / 8), 551.3, 0.05);
   });
   it('Chapter 18 is finished: in the build, not a draft', () => {
     expect(CHAPTERS.some(c => c.id === 'ch18')).toBe(true);

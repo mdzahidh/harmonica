@@ -7,6 +7,6 @@ export const FIGURES_35 = ['flip', 'move-diagram', 'neck-triads', 'dominant-of',
   'guide-tones'] as const;
 /** the sounds (src/book/listen35.ts) */
 export const LISTENS_35 = ['one-note-moves', 'with-its-dominant', 'tritone-swap', 'borrowed-loop',
-  'borrowed-ending', 'phrase-home', 'three-forms', 'sus-dominant', 'bass-takes-turns', 'inversion-endings', 'sixths-walk', 'bass-walks-down', 'clear-or-rub', 'seventh-pure-fret', 'seven-and-its-fret',
+  'borrowed-ending', 'phrase-home', 'three-forms', 'sus-dominant', 'bass-takes-turns', 'inversion-endings', 'sixths-walk', 'bass-walks-down', 'em-then-c-over-e', 'clear-or-rub', 'seventh-pure-fret', 'seven-and-its-fret',
   'curl', 'guide-tones-alone', 'same-shape-two-basses'] as const;
 export type Listen35 = typeof LISTENS_35[number];

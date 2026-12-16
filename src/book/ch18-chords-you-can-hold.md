@@ -117,6 +117,30 @@ This count is for hearing what stands over the bass. The chord's own count does 
 
 :::
 
+:::intermediate C over E, beside E minor {#c-over-e-and-em} | Counted from E, C/E is 1 ♭3 ♭6. Is it an E minor chord with a note sharpened?
+
+By the notes, yes: one note, one fret.
+
+| Chord | Notes | Counted from E | Strings 3, 2, 1 | Full grip |
+|---|---|---|---|---|
+| Em | E G B | 1 ♭3 5 | 9 8 7 | 022000 |
+| C/E | E G C | 1 ♭3 ♭6 | 9 8 8 | 032010 |
+
+E and G stay. B, the 5, goes up a half step to C, the ♭6. In the full grips both B's go up a fret.
+
+::listen em-then-c-over-e "Hear Em, then C over E"
+  > E minor, 022000, then C over E, 032010. Then the two on the top three strings: 9 8 7, then 9 8 8.
+
+{worked out} That one fret changes whose chord it is. E, G and B are planks 10, 12 and 15 of a low C's platform ([[ch03]]). E, G and C are planks 5, 6 and 8: on that same platform, 10, 12 and 16. B was the C's harmonic 15. One step up, on 16, stands the C itself.
+
+So C is not one of E's harmonics. E's harmonic 3 is B, the note that left. It is the other way round: E is C's harmonic 5, and G its harmonic 3.
+
+{hearing research} With that C in the chord, the ear takes C as the root, though E is lowest. In E minor no note stands on the platform's own octaves, and the ear takes E, less firmly (Chapter 3).
+
+{practice} The name follows the job. C, C/E, F is a C chord whose bass climbs C, E, F. Over a held E minor, the same three notes can be the chord's 5th stepping up and back, B, C, B; some charts then keep the name and write Em(♭6).
+
+:::
+
 :::advanced The bass and the root {#bass-and-root} | The second inversion has the smallest numbers of the three, 3 : 4 : 5. Why is it the least stable?
 
 {worked out} Take the bass note's own harmonics 3 and 5: its 5th and its major 3rd.
@@ -157,6 +181,23 @@ To invert a chord, double its lowest plank and divide out any common factor.
 Doubling a plank stays on the platform, so each row has one hidden note: C for the major chord, F for the minor ([[ch03]]).
 
 The bass's harmonics 3 and 5, as planks of that platform: from plank 4 they are 12 and 20, octaves of 6 and 5. From plank 5 they are 15 and 25, beside the chord's 16 and 24 (16/15 is 111.7¢, 25/24 is 70.7¢). From plank 3 they are 9 and 15, beside 8, 10 and 16 (9/8 is 203.9¢, 10/9 is 182.4¢).
+
+:::
+
+:::math Is C anywhere among E's harmonics? {#c-in-e-harmonics} | Which harmonic of E comes nearest to C, and how near?
+
+Em and C/E on one platform are 10 : 12 : 15 and 10 : 12 : 16. The step between them, B to C, is 16/15: 111.7¢ pure, 100¢ on the frets.
+
+Now count from E. C above E is 8/5, 813.7¢ (800¢ on the frets). A harmonic of E, brought down by octaves, is n/2ᵏ with n odd. That never equals 8/5, which has a 5 underneath. So no harmonic of E is a C.
+
+| Harmonic of E | 3 | 5 | 7 | 9 | 11 | 13 |
+|---|---|---|---|---|---|---|
+| Cents above E | 702.0 | 386.3 | 968.8 | 203.9 | 551.3 | 840.5 |
+| Nearest note | B | G♯ | D, 31.2¢ under | F♯ | between A and A♯ | C, 40.5¢ over |
+
+The nearest is harmonic 13: 13/8, 840.5¢. That is 40.5¢ above the fretted C and 26.8¢ above the pure one, almost half way to C♯, and far above the harmonics 3 and 5 that tie a chord's notes to its root.
+
+G is no harmonic of E either: 6/5 has the same 5 underneath. A minor chord's ♭3 is the one note its root does not supply (Chapter 3).
 
 :::
 
@@ -391,6 +432,7 @@ Your hand is on a chord, in a box, with the key's other notes all around it. Whi
 - **Neck** Play C as x32010, 032010 and 332010. Then G7 (320001) before each. Listen to the lowest string.
 - **Neck** Walk the key of C in 6ths on the G string and the top string, 0 0 up to 12 12 and back. Then in 3rds on the top two strings.
 - **Neck** Count C/E from E, and C/G from G. (1 ♭3 ♭6; 1 4 6.) *(Intermediate)*
+- **Neck** Play Em, 022000. Move both B's up a fret: C/E, 032010. Hum the root of each. (E, then C.) *(Intermediate)*
 - **Neck** Play C/G, G, C: 332010, 320003, x32010. On the 5th and 4th strings, hear C fall to B and E to D. *(Advanced)*
 - **Ear** Play "Hear C in its three forms". Is it one chord, or three? Which note is lowest in each? (One chord; the 5th, the root, the 3rd.)
 - **Map** Pick C on the map and look at its triangle. Then open the neck and step through its three forms. The triangle does not change.
@@ -399,10 +441,11 @@ Your hand is on a chord, in a box, with the key's other notes all around it. Whi
 
 ## In short
 
-{worked out} Three notes on three neighboring strings have three forms: root lowest (planks 4, 5, 6), 3rd lowest (5, 6, 8), 5th lowest (3, 4, 5), all on one platform. On the top three strings C is 0 1 0, 5 5 3 and 9 8 8. A full grip doubles notes at the octave: the open C has two roots, two 3rds and one 5th. F/G is G, F, A, C: counted from G, the 1, ♭7, 9 and 4. Counted from its lowest note, C is 1 3 5, then 1 ♭3 ♭6, then 1 4 6. Only with the root lowest are the bass's harmonics 3 and 5 notes of the chord. The key of C in 6ths on strings 3 and 1 runs 0 0, 2 1, 4 3, 5 5, 7 7, 9 8, 10 10, 12 12.
+{worked out} Three notes on three neighboring strings have three forms: root lowest (planks 4, 5, 6), 3rd lowest (5, 6, 8), 5th lowest (3, 4, 5), all on one platform. On the top three strings C is 0 1 0, 5 5 3 and 9 8 8. A full grip doubles notes at the octave: the open C has two roots, two 3rds and one 5th. F/G is G, F, A, C: counted from G, the 1, ♭7, 9 and 4. Counted from its lowest note, C is 1 3 5, then 1 ♭3 ♭6, then 1 4 6. Only with the root lowest are the bass's harmonics 3 and 5 notes of the chord. C/E and Em share E and G and differ by a half step, C for B: planks 10, 12, 16 and 10, 12, 15 of one platform on C. The key of C in 6ths on strings 3 and 1 runs 0 0, 2 1, 4 3, 5 5, 7 7, 9 8, 10 10, 12 12.
 
 {hearing research} The three forms fit one harmonic series, so they are heard as one chord with one root (Chapter 3).
 
 {practice} That the root lowest sounds at rest, the 3rd lowest lighter and the 5th lowest unsettled is how players and textbooks describe them, and common practice ends with the root lowest and resolves the 5th-lowest form. Walking a key in 6ths and 3rds, and the bass that steps down through G/B, are players' habits. The names of the inversions, the grips players are taught, leaving out the 5th, and how slash chords are written are practice. Reading F/G as a sus dominant is jazz and pop usage. Which shapes the app offers, and in what order, is the app's own rule.
 
+<!-- F44, 2026-12-15 (C/E against Em), derived: Em = 1 : 6/5 : 3/2 = 10 : 12 : 15, E on plank 10 = 2 × 5, so the platform's bottom is a C (E ÷ 10); C/E = 5 : 6 : 8 = 10 : 12 : 16 on the same C. Cents: 1200·log2(13/8) = 840.53, (8/5) 813.69, (16/15) 111.73, (7/4) 968.83 (31.2 under the fretted D, 1000), (11/8) 551.32, (9/8) 203.91; 840.53 − 800 = 40.5, 840.53 − 813.69 = 26.8. Grips: 022000 is E2 B2 E3 G3 B3 E4, 032010 is E2 C3 E3 G3 C4 E4 (two B's become C's); strings 3 2 1 at 9 8 7 are E4 G4 B4, at 9 8 8 E4 G4 C5. "The ear takes C as the root": Chapter 3's virtual root (the chord holds octaves of the series' bottom note); "E, less firmly" is Chapter 3's wording for a minor chord (Terhardt, Parncutt, cited there). "Em(♭6)" for the line 5, ♭6, 5 over a held minor chord is chart practice (also met as Em(♯5) or Em+, which misspell the note); written from the reviewer's knowledge, no chart was opened. -->
 <!-- verify: "with the root lowest it sounds most settled" is given as practice (the app's `inversion` article: "root position is the most stable, 2nd inversion the least"); no hearing study was opened, so it is not labeled hearing research. F43 (2026-12-15): the same holds for "at rest / lighter / hanging": given as what players say, and the bass-harmonics table is arithmetic only; no claim is made that it is the cause. "One of the guitar's most used sounds" for the 6ths walk is practice, from teaching; the listen-ref candidates wait on F41's check by ear. -->

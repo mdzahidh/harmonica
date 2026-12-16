@@ -98,6 +98,11 @@ export const PROGRAMS_35: Record<Listen35, () => Step[]> = {
   // the bass stepping down C B A under C, G/B, Am; then jumping, with G's root lowest
   'bass-walks-down': () => [gripLow('C', 'x32010', 1.5), gripLow('G/B', 'x20003', 1.5), gripLow('Am', 'x02210', 1.5), pause(),
     gripLow('C', 'x32010', 1.5), gripLow('G', '320003', 1.5), gripLow('Am', 'x02210', 1.5)],
+  // E minor, then C over E: both B's go up a fret to C; then the same on the top three strings (9 8 7, 9 8 8)
+  'em-then-c-over-e': () => {
+    const top = (f: string, name: string, ns: string[]) => step(2, ns.map(n => string(hzOf(n))), `${name}, ${f}: ${ns.join(' ').replace(/\d/g, '')}, ${notes(ns.map(hzOf))}`);
+    return [strummed('Em', '022000', 2.5), strummed('C/E', '032010', 2.5), pause(), top('9 8 7', 'Em', ['E4', 'G4', 'B4']), top('9 8 8', 'C/E', ['E4', 'G4', 'C5'])];
+  },
   'sus-dominant': () => [grip('F/G', '3x321x', 2), grip('C', 'x32010', 2), pause(), grip('F/G', '3x321x', 2), grip('G7', '3x343x', 2), grip('C', 'x32010', 2)],
   // ---- Chapter 19
   'clear-or-rub': () => [grip('Cmaj7', 'x32000', 2.5), grip('Cmaj7 with D', 'x32430', 2.5), grip('Cmaj7 with F', 'x32001', 2.5)],
