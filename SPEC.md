@@ -81,9 +81,11 @@ This is log₂ of the odd limit of 3ᵏ·5ʲ ("Kees height"). The shared root of
 - the pitch classes the chords share are **held**, at cost 0 (a rule: `etdFret` breaks the triangle inequality, 2.37 + 1.60 < 4.04, so a free minimum could let a shared note go);
 - the rest are linked one to one in the way that costs least, each link priced by its fret distance, `etdFret[(to − from) mod 12]`.
 
+In one line, with S = X ∩ Y (pitch classes): TD₁₂(X, Y) = min over bijections π: X∖S → Y∖S of Σₓ etdFret[(π(x) − x) mod 12].
+
 The links are not voice leading (that is VL). TD pure is unchanged; it keeps the spelled lattice, where the two D's of C major (9/8 and 10/9) are two points. (Until 2026-12-16 TD₁₂ priced TD pure's pairing on the frets; where two pure pairings tied, about half the moves, the search order chose, so C → Dm read 7.95 instead of 4.81. Held by `tests/td12.test.ts`: every pair of the 36 triads against a brute force, the shared notes held, symmetry, and the same value on every respelling.)
 
-**etdFret** is the expected tonal distance of each 12-TET fret (Appendix B of the book):
+**etdFret** is the expected tonal distance of each 12-TET fret (derived for readers in the book's Breakout B, "Two rulers"):
 - candidates rᵢ = 3ᵃ·5ᵇ, |a| ≤ 6, |b| ≤ 3, folded into one octave; cᵢ is the size in cents, tᵢ = kees(a, b);
 - weight wᵢ = exp(−dᵢ² / 2σ²) · 2^(−2·tᵢ), where dᵢ is the circular cent distance and σ = 15¢. The prior L⁻² equals 2^(−2t);
 - TD(c) = Σ wᵢ·tᵢ / Σ wᵢ.

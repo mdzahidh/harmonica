@@ -52,6 +52,10 @@ The total is **TD₁₂**, read "T D twelve".
 
 Look at what that list does. A half step, the shortest reach on the neck, is one of the dearest moves. A 5th, a long reach, is the cheapest.
 
+**Where the prices come from.** Each fret count stands for a pure interval, the one Part I heard there: 5 frets is the 4th, 4 : 3, within 2 cents. A pure interval's price is its odd limit, the higher of the two harmonics its notes are, octaves aside ([[ch05]]), counted in octaves (log₂): log₂ 3 = 1.58 for the 4th and the 5th, log₂ 5 = 2.32 for the 3rds, log₂ 9 = 3.17 for the whole step, log₂ 15 = 3.91 for the half step.
+
+A fret lies near more than one pure interval, so its price is an average over those near it, the closest and simplest counting most. That is why the 4th costs 1.60, not 1.58, and why the tritone, with no simple interval near it, costs most. The math box below works it out.
+
 Prices are shown to two places, and totals are added before rounding.
 
 ## One fret, one note {#one-fret}
@@ -146,7 +150,23 @@ Grouping ratios by their odd numbers is Harry Partch's idea of a limit (*Genesis
 
 **Two chords, pure (TD).** The smallest sum of t over the ways of pairing the notes. C to G: 3.17 + 1.58 = 4.75.
 
-**On the frets (TD₁₂).** A fret cannot tell G♯ from A♭, so a link of k frets is priced at an average of t over the pure ratios near k frets. Each ratio is weighted by how close it lies (a bell curve 15¢ wide) and by 2^(−2t), which favors simple ratios. The prices in the story's table are those averages. Then TD₁₂ holds the notes the chords share, and takes the least sum of prices over the ways of linking the rest. C to G: G held, 3.17 + 1.60 = 4.77.
+**The price of a fret.** A fret cannot tell G♯ from A♭, so a link of k frets is priced at p(k), an average of t over the pure ratios 3ᵃ·5ᵇ (|a| ≤ 6, |b| ≤ 3, folded into one octave):
+
+p(k) = Σ wᵢ·tᵢ / Σ wᵢ, with wᵢ = exp(−dᵢ² / 2σ²) · 2^(−2tᵢ)
+
+Here dᵢ is ratio i's distance in cents from 100·k, measured round the octave, and σ = 15¢. The bell curve keeps the ratios that lie close to the fret; the factor 2^(−2t) favors the simple ones. Three frets, worked:
+
+- 5 frets: 4/3 lies at 498.0¢ and takes 99.5 % of the weight; 27/20 (519.6¢, t = 4.75) takes nearly all the rest. p(5) = 1.60.
+- 2 frets: 9/8 (203.9¢) and 10/9 (182.4¢) share it, 66 % to 34 %. Both have t = 3.17, so p(2) = 3.17.
+- 6 frets: no simple ratio lies near. 45/32 and 64/45 (t = 5.49) take 34 % each, 25/18 and 36/25 (t = 4.64) 16 % each. p(6) = 5.24.
+
+These averages are the prices in the list above.
+
+**Two chords, on the frets (TD₁₂).** Let S be the notes the chords X and Y share. Then
+
+TD₁₂(X, Y) = the least Σ p(frets from x up to π(x)), over the ways π of linking each note x of X outside S to its own note of Y outside S.
+
+C to G: G held, 3.17 + 1.60 = 4.77.
 
 So TD₁₂ depends on the two chords' notes alone, as the frets name them, and never on where the map draws them.
 

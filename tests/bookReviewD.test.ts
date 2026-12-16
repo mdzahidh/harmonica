@@ -144,4 +144,26 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(vl(C, pts('E')).pairs.filter(([a, b]) => a === b).length).toBe(1);
     expect(ch14).not.toContain('most of the chord is held');
   });
+  it('Breakout B says where the fret prices come from, and its worked prices hold (F49)', () => {
+    expect(brB).toContain('**Where the prices come from.**');
+    for (const s of ['log₂ 3 = 1.58', 'log₂ 5 = 2.32', 'log₂ 9 = 3.17', 'log₂ 15 = 3.91', 'p(k) = Σ wᵢ·tᵢ / Σ wᵢ', 'σ = 15¢', 'TD₁₂(X, Y) = the least Σ p('])
+      expect(brB, s).toContain(s);
+    // the price, recomputed apart from cd.ts: every 3^a·5^b, |a| ≤ 6, |b| ≤ 3, weighted by a 15¢ bell curve and 2^(−2t)
+    const cands: { r: string; t: number; c: number }[] = [];
+    for (let a = -6; a <= 6; a++) for (let b = -3; b <= 3; b++) {
+      const n = (a > 0 ? 3 ** a : 1) * (b > 0 ? 5 ** b : 1), d = (a < 0 ? 3 ** -a : 1) * (b < 0 ? 5 ** -b : 1);
+      cands.push({ r: `${n}/${d}`, t: Math.log2(Math.max(n, d)), c: mod(1200 * Math.log2(n / d), 1200) });
+    }
+    const share = (k: number) => {
+      const w = cands.map(x => { const d = Math.min(Math.abs(x.c - 100 * k), 1200 - Math.abs(x.c - 100 * k)); return Math.exp(-d * d / 450) * 2 ** (-2 * x.t); });
+      const W = w.reduce((p, x) => p + x, 0);
+      return { p: cands.reduce((s, x, i) => s + w[i] * x.t, 0) / W, pct: (r: string) => 100 * w[cands.findIndex(x => x.r === r)] / W };
+    };
+    for (const k of [2, 5, 6]) expect(share(k).p).toBeCloseTo(etdFret[k], 3);
+    expect(brB).toContain(`p(5) = ${f2(etdFret[5])}`); expect(brB).toContain(`p(2) = ${f2(etdFret[2])}`); expect(brB).toContain(`p(6) = ${f2(etdFret[6])}`);
+    expect(share(5).pct('1/3').toFixed(1)).toBe('99.5');   // 4/3, folded
+    expect(Math.round(share(2).pct('9/1'))).toBe(66); expect(Math.round(share(2).pct('5/9'))).toBe(34);
+    expect(Math.round(share(6).pct('1/45'))).toBe(34); expect(Math.round(share(6).pct('9/25'))).toBe(16);
+    for (const s of ['takes 99.5 % of the weight', 'share it, 66 % to 34 %', 'take 34 % each', '16 % each']) expect(brB, s).toContain(s);
+  });
 });
