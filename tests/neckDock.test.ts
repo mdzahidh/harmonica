@@ -46,9 +46,9 @@ describe('RR2F4: the blues scale in a box, as players learn its boxes', () => {
     expect(chartOf(bluesNeck('A', order.indexOf('E')))).toBe('5 8 · 5 6 7 · 5 7 · 5 7 8 · 5 8 · 5 8');
     expect(chartOf(bluesNeck('A', order.indexOf('D')))).toBe('8 10 11 · 7 10 · 7 10 · 7 8 9 · 8 10 · 8 10 11');
     expect(chartOf(bluesNeck('A', order.indexOf('A')))).toBe('0 3 · 0 3 · 0 1 2 · 0 2 · 1 3 4 · 0 3');
-    // (and the box at the nut again an octave up, F35: its open strings at the 12th, the ♭5 past fret 15 not drawn)
+    // (and the box at the nut again 12 frets up, F35: its open strings at the 12th, the ♭5 at the 16th)
     const upOf = (el: HTMLElement) => [0, 1, 2, 3, 4, 5].map(s => dots(el, true).filter(d => d[0] === s).map(d => d[1]).sort((a, b) => a - b).join(' ')).join(' · ');
-    expect(upOf(bluesNeck('A', order.indexOf('A')))).toBe('12 15 · 12 15 · 12 13 14 · 12 14 · 13 15 · 12 15');
+    expect(upOf(bluesNeck('A', order.indexOf('A')))).toBe('12 15 · 12 15 · 12 13 14 · 12 14 · 13 15 16 · 12 15');
     expect(upOf(bluesNeck('A', order.indexOf('E')))).toBe(' ·  ·  ·  ·  · ');
   });
 });
@@ -117,5 +117,35 @@ describe('decision 29 (RR2A4): the root-position diminished triad on the low set
     const titles = [...el.querySelectorAll('polyline.fd-link > title')].map(t => t.textContent);
     expect(titles.filter(t => t === 'root position: a five-fret stretch near the nut, easier higher up').length).toBe(2);
     localStorage.removeItem('harmonica-neck');
+  });
+});
+
+describe('F35: the lowest box again, 12 frets up (NECK-4)', () => {
+  const MINOR_T: Record<string, string> = { C: 'E♭', 'D♭': 'E', D: 'F', 'E♭': 'G♭', E: 'G', F: 'A♭', 'F♯': 'A', G: 'B♭', 'A♭': 'B', A: 'C', 'B♭': 'D♭', B: 'D' };
+  const sorted = (xs: [number, number][]) => xs.map(([s, f]) => `${s},${f}`).sort().join(' ');
+  it('in all 24 keys, the scale in the copy is the picture at the nut moved 12 frets, dot for dot (open strings at the 12th)', () => {
+    for (const root of ROOTS) for (const minor of [false, true]) {
+      const el = document.createElement('div');
+      pickBox(0); showOnNeck('scale');
+      renderDock(el, { T: minor ? MINOR_T[root] : root, home: { name: root, minor }, key: { tonic: root, kind: minor ? 'm' : '' }, keyName: `${root}${minor ? 'm' : ''}`, chord: null, level: 'intermediate' });
+      const nut = dots(el), up = dots(el, true);
+      expect(up.length, root).toBeGreaterThan(0);
+      expect(sorted(up), `${root}${minor ? 'm' : ''}`).toBe(sorted(nut.map(([s, f]) => [s, f + 12])));
+      expect(el.querySelectorAll('svg .fd-box').length, root).toBe(2);
+    }
+  });
+  it('C in C’s C box and D in G’s G box: the shape at the nut drawn again 12 frets up', () => {
+    const shape = (tonic: string, chord: string, box: number) => {
+      const el = document.createElement('div'), r = readChord(chord);
+      if (!r.ok) throw new Error(chord);
+      pickBox(box); showOnNeck('chord');
+      renderDock(el, { T: tonic, home: { name: tonic, minor: false }, key: { tonic, kind: '' }, keyName: `${tonic} major`, chord: r.chord, level: 'intermediate' });
+      const fr = (again: boolean) => { const x: (number | null)[] = [null, null, null, null, null, null]; for (const [s, f] of dots(el, again)) x[s] = f; return x.map(f => f ?? 'x').join(' '); };
+      return [fr(false), fr(true)];
+    };
+    expect(shape('C', 'C', 0)).toEqual(['x 3 2 0 1 0', 'x 15 14 12 13 12']);
+    expect(shape('G', 'D', 0)).toEqual(['x x 0 2 3 2', 'x x 12 14 15 14']);
+    // (B major: the home chord's C shape needs fret −1 at the nut (R7F3), so up here it is that shape, from the 11th)
+    expect(shape('B', 'B', 0)[1]).toBe('x 14 13 11 12 11');
   });
 });

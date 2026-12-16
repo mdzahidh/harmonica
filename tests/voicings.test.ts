@@ -417,39 +417,30 @@ describe('RR2F2, RR2F3, RR2F5–RR2F8, RR2F15: the chart grips are offered, and 
   });
 });
 
-import { scaleInBox as sib35, LAST_FRET, TUNING as TUN35 } from '../src/view/voicings';
+import { scaleInBox as sib35, LAST_FRET } from '../src/view/voicings';
 describe('F35: the lowest box again above the 12th fret (NECK-4)', () => {
-  const MAJ35 = [0, 2, 4, 5, 7, 9, 11], WIDTH: Record<string, number> = { E: 3, D: 4, C: 3, A: 4, G: 4 };
-  const MINOR_OF: Record<string, string> = { D: 'E', C: 'D', A: 'C', G: 'A', E: 'G' };    // a minor key's box by its major shape
-  const KEY35 = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
-  // (derived: a box at the nut that starts at fret 0 and is five frets wide, the D, A or G box, runs 12–16 an octave up;
-  // one that starts at fret 1 runs 13–16; the rest end by fret 15)
-  it('in all 24 keys the copy is the lowest box an octave up, cut at fret 15 where it runs to 16: D♭, F♯, E♭m, B♭m (13–16) and E♭, A♭, B♭, Cm, Fm, Gm (12–16)', () => {
-    const cut: string[] = [];
+  const MAJ35 = [0, 2, 4, 5, 7, 9, 11], KEY35 = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  it('in all 24 keys the copy is the box at the nut moved exactly 12 frets (the 12th fret its new nut), whole on a neck of 17 frets', () => {
     for (let r = 0; r < 12; r++) for (const m of [false, true]) {
       const all = boxes(r, m), low = all[0], c = low.again!, name = KEY35[r] + (m ? 'm' : '');
       expect(c, name).toBeTruthy();
       expect(all.slice(1).every(b => !b.again), name).toBe(true);                    // one copy: still five boxes
       expect(c.shape, name).toBe(low.shape);                                          // the same box, by name and number
-      const top = c.past ?? c.hi, w = WIDTH[m ? MINOR_OF[low.shape] : low.shape];
-      expect(top - c.lo, name).toBe(w);                                               // the box's own width, its true frets
-      if (low.lo > 0) expect([c.lo, top], name).toEqual([low.lo + 12, low.hi + 12]);
-      else expect(c.lo === 11 || c.lo === 12, name).toBe(true);                       // the box at the nut, from fret −1 or 0
-      expect(c.hi, name).toBe(Math.min(top, LAST_FRET));
-      if (c.past) { cut.push(name); expect(c.past, name).toBe(16); expect(c.lo, name).toBe(low.lo + 12); }
-      // the copy holds the same notes of the key as the box at its lowest place, an octave up
-      const pcs = MAJ35.map(i => (r + (m ? 3 : 0) + i) % 12), key = (x: [number, number][]) => new Set(x.map(([s, f]) => TUN35[s] + f));
-      // (at the nut the box reaches fret 4 for the notes it would have at fret −1, and may take one more there, so
-      // the copy's notes are among its notes; higher up, the two hold the same notes)
-      const lowP = key(sib35(pcs, low)), upP = key(sib35(pcs, c));
-      if (!c.past) for (const p of upP) expect(lowP.has(p - 12) || p - 12 < TUN35[0], `${name}: ${p}`).toBe(true);   // (or the low E string's fret −1)
-      if (!c.past && low.lo > 0) expect(upP.size, name).toBe(lowP.size);
+      expect([c.lo, c.hi], name).toEqual([low.lo + 12, low.hi + 12]);
+      expect(c.lo === 12 || c.lo === 13, name).toBe(true);                            // never from the 11th
+      expect(c.hi <= LAST_FRET, name).toBe(true);                                     // never cut
     }
-    expect(cut.sort()).toEqual(['D♭', 'F♯', 'E♭m', 'B♭m', 'E♭', 'A♭', 'B♭', 'Cm', 'Fm', 'Gm'].sort());
   });
-  it('C major: the C box at 0–3 and again at 12–15; D major’s D box (from fret −1) at 11–15; E major’s E box at 11–14', () => {
-    expect([boxes(0, false)[0].lo, boxes(0, false)[0].again!.lo, boxes(0, false)[0].again!.hi]).toEqual([0, 12, 15]);
-    expect([boxes(2, false)[0].shape, boxes(2, false)[0].again!.lo, boxes(2, false)[0].again!.hi]).toEqual(['D', 11, 15]);
-    expect([boxes(4, false)[0].shape, boxes(4, false)[0].again!.lo, boxes(4, false)[0].again!.hi]).toEqual(['E', 11, 14]);
+  it('C major: the C box at 0–3 and 12–15; G major’s G box and D major’s D box at 0–4 and 12–16; D♭’s C box at 1–4 and 13–16', () => {
+    const at = (r: number) => { const b = boxes(r, false)[0]; return [b.shape, b.lo, b.hi, b.again!.lo, b.again!.hi]; };
+    expect(at(0)).toEqual(['C', 0, 3, 12, 15]);
+    expect(at(7)).toEqual(['G', 0, 4, 12, 16]);
+    expect(at(2)).toEqual(['D', 0, 4, 12, 16]);
+    expect(at(1)).toEqual(['C', 1, 4, 13, 16]);
+  });
+  it('the neck runs to fret 17, and a box’s scale there is the scale on those frets (the dock draws the copy as the nut picture + 12)', () => {
+    expect(LAST_FRET).toBe(17);
+    const g = boxes(7, false)[0].again!, pcs = MAJ35.map(i => (7 + i) % 12);
+    expect(sib35(pcs, g).every(([, f]) => f >= 12 && f <= 16)).toBe(true);
   });
 });
