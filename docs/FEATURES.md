@@ -121,7 +121,10 @@ these tables, so keep the format exactly.
 | kb-drawer | The knowledge base: a drawer over the app with a start page, search and groups (`kb.ts`, `kbData.ts`) | KB-1, KB-5 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
-| book | The book: chapters with interactive figures and sound, read in the drawer (`src/book/`) | KB-6 |
+| book | The book: its contents, and chapters with interactive figures and sound, read in the drawer; "Show me" on the map, the neck or the Blues view (`src/book/`) | KB-6, KB-10 |
+| book-levels | The book's levels in the flow: marked sections folded to a teaser above the reader's level, the math on request, "Open everything" (`render.ts`, `prefs.ts`) | KB-7 |
+| book-frame | A chapter's frame: You'll need, After this you can, kind labels, the worked example, Try it, key terms (`book.ts`, `render.ts`) | KB-8 |
+| book-lookup | The lookup: a term's card in place, "Reading the symbols" (`lookup.ts`, `card.ts`) | KB-9 |
 
 ### PANEL — The chord look-up
 

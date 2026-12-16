@@ -1304,15 +1304,23 @@ function colorKey() {
       H('div', {}, ...levelText(e).map((s, i) => H('span', { class: 'dot' }, dot(lvls[i]), s)))));
 }
 
-/** the book's "Show me on the map": the Key view, in a key (A, Am), with a major or minor chord picked (F30) */
-function showOnMap(key: string, chord: string) {
-  const k = key.match(/^([A-G][♯♭]?)(m?)$/), c = chord.match(/^([A-G][♯♭]?)(m?)$/);
-  if (!k || !c) return;
+/** the book's "Show me" (F30, F31): the Key view in a key (A, Am) with a chord picked, on the map, or with the neck
+ *  open on it; or the Blues view in a root */
+function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string) {
+  const k = key.match(/^([A-G][♯♭]?)(m?)$/);
+  if (!k) return;
+  if (view === 'blues') {
+    settings.mode = 'blues'; settings.bluesRoot = pcOf(k[1]); selected = null; selNote = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode();
+    setHome([settings.bluesRoot, 'm']); return;
+  }
   if (settings.mode !== 'key') { settings.mode = 'key'; selected = null; selNote = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode(); }
+  if (view === 'neck' && !settings.dockOpen) { settings.dockOpen = true; save(); }
   setHome([pcOf(k[1]), k[2] as '' | 'm']);
-  goChord(c[1], c[2] as '' | 'm');
+  // a major or minor triad is picked on the map; any other chord as if typed in
+  const c = chord.match(/^([A-G][♯♭]?)(m?)$/);
+  if (c) goChord(c[1], c[2] as '' | 'm'); else { chordIn.value = chord; readTyped(); }
 }
-setBook({ level: () => settings.level, show: showOnMap });
+setBook({ level: () => settings.level, show: showIn });
 
 /** the knowledge base: every term and idea in full, a drawer over the app */
 function kbButton() {

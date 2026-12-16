@@ -1,0 +1,108 @@
+/* The book's page (decisions 33–34, docs/BOOK_FORMAT.md): a reading measure of about 70 characters, generous leading,
+   headings that scan; the marked sections in the flow with a level tag in the level switch's style, folded to a
+   heading and a teaser above the reader's level; small quiet labels for the kinds of statement; Try it's three kinds,
+   drawn; the term cards; the contents. The figures' own rules are in style.css. Every color is a token. */
+.kb-page { position: relative; }   /* (a term's card is placed in the page) */
+/* (the text at the measure; the figures, tables and sections a little wider, sharing its left edge; the whole centered) */
+.kb-page.book-page { --measure: 31em; --wide: calc(var(--measure) + 9em); font-size: 17px; line-height: 1.7;
+  padding-left: max(16px, calc((100% - var(--wide)) / 2)); }
+.kb-page.book-page > * { max-width: var(--measure); }
+.kb-page.book-page > :is(figure, .book-top, details.book-sec, .book-worked, .book-try, .kb-table, .book-terms) { max-width: var(--wide); }
+.kb-page.book-page :is(details.book-sec, .book-worked) :is(p, ul, ol, h3, h4, .book-listenbox, .book-showbox) { max-width: var(--measure); }
+.kb-page.book-page h2 { font-size: 30px; margin-top: 4px; }
+.kb-page.book-page h3 { margin: 40px 0 6px; font-size: 23px; line-height: 1.25; }
+.kb-page.book-page p { margin: 0 0 14px; }
+.kb-page.book-page .book-question { margin: 6px 0 20px; }
+.kb-page.book-page .book-cap { margin: 8px 0 0; }
+
+/* ---- the head: part and number, "Open everything"; You'll need, After this you can */
+.book-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.book-top .kb-group-name { margin: 0; }
+.book-openall { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 4px 12px 4px 9px; font: inherit; font-size: 13px; line-height: 1.3;
+  color: var(--ink); background: var(--card); border: 1px solid var(--card-border); border-radius: 999px; cursor: pointer; }
+.book-openall:hover { background: var(--soft); border-color: var(--line-strong); }
+.book-openall[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+.book-openall:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.book-frame { display: grid; gap: 12px; margin: 0 0 34px; padding: 12px 18px 14px; background: var(--soft); border-radius: 10px; font-size: 15px; line-height: 1.5; }
+.book-frame-k { display: block; margin-bottom: 3px; font-weight: 600; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+.kb-page .book-frame ul { margin: 0; padding-left: 1.1em; }
+.kb-page .book-frame .book-gist { margin: 0; padding: 0 0 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font-size: 15px; line-height: 1.5; }
+.kb-page .book-frame li { margin: 0 0 2px; }
+.book-unwritten { color: var(--mute); }
+.book-sep { color: var(--faint); }
+
+/* ---- a marked section: a hairline at its left, a drawn chevron, the heading and its tag; folded, the teaser */
+details.book-sec { margin: 22px 0; padding: 0 0 0 16px; border-left: 2px solid var(--accent-line); }
+details.book-sec[data-mark="math"] { border-left-color: var(--line-strong); }
+details.book-sec > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 4px 0; }
+details.book-sec > summary::-webkit-details-marker { display: none; }
+details.book-sec > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.book-chev { width: 8px; height: 8px; margin-left: 1px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+details.book-sec[open] > summary .book-chev { transform: rotate(45deg) translate(-2px, -1px); }
+.book-sec-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.book-sec-title { font-family: var(--font-display); font-style: var(--display-style); font-weight: var(--display-weight); font-size: 21px; line-height: 1.3; color: var(--ink); }
+details.book-sec > summary:hover .book-sec-title { color: var(--accent-strong); }
+.book-teaser { grid-column: 2; font-style: italic; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; padding-top: 2px; }
+details.book-sec[open] .book-teaser { display: none; }
+.book-sec-body { padding: 8px 0 2px; }
+.book-sec-body > :last-child { margin-bottom: 4px; }
+.book-sec-body figure { margin-left: 0; }
+
+/* the level tag: the level switch's look (a card with its border), small */
+.book-tag { display: inline-block; padding: 2px 8px; font: 600 11.5px/1.35 var(--font-ui); font-style: normal; letter-spacing: .02em; white-space: nowrap; vertical-align: 1px;
+  color: var(--ink-2); background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; }
+.book-tag[data-mark="math"] { color: var(--mute); border-style: dashed; }
+
+/* ---- the kinds of statement: a small quiet label before the paragraph */
+.book-kind { display: inline-block; margin-right: 2px; padding: 2px 7px; font: 600 10.5px/1.4 var(--font-ui); letter-spacing: .07em; text-transform: uppercase;
+  vertical-align: 1.5px; color: var(--mute); background: var(--soft); border-radius: 5px; }
+
+/* ---- the worked example, Try it, the key terms */
+.book-worked { margin: 34px 0; padding: 2px 22px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.kb-page .book-worked > h3 { margin-top: 18px; }
+.kb-page .book-try > h3 { margin-bottom: 10px; }
+.kb-page ul.book-tries { list-style: none; margin: 0; padding: 0; max-width: calc(var(--measure) + 6.4em); }
+.kb-page ul.book-tries > li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.kb-page ul.book-tries > li:last-child { border-bottom: 1px solid var(--line); }
+.book-mode { display: inline-flex; align-items: center; gap: 7px; height: 1.7em; font-weight: 600; font-size: 14px; color: var(--accent-strong); }
+.book-mode svg { flex: none; }
+.book-try-show { display: block; margin-top: 8px; }
+.book-show.small { padding: 4px 14px 4px 10px; font-size: 13.5px; }
+.book-termlist { line-height: 2; }
+.book-term { padding: 0; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1.5px dotted var(--accent); cursor: pointer; }
+.book-term:hover, .book-term[aria-expanded="true"] { color: var(--accent-strong); border-bottom-style: solid; }
+.book-term:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.kb-page .book-terms .book-term { color: var(--accent-strong); }
+.book-next { margin-top: 36px; }
+
+/* ---- a term's card */
+.book-card { position: absolute; z-index: 5; width: min(340px, calc(100% - 16px)); padding: 10px 12px 12px 16px; font-size: 14.5px; line-height: 1.5;
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 8px 26px rgba(60, 45, 10, .18); }
+.book-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.book-card-head b { font-family: var(--font-display); font-style: var(--display-style); font-weight: var(--display-weight); font-size: 19px; }
+.kb-page .book-card-def p { margin: 4px 0 6px; }
+.kb-page .book-card-foot { margin: 6px 0 0; font-size: 13.5px; color: var(--mute); }
+
+/* ---- a figure not built yet (development only) */
+.book-missing { padding: 28px 16px; text-align: center; font-size: 14px; color: var(--mute); border: 1.5px dashed var(--line-strong); border-radius: 10px; }
+
+/* ---- the contents */
+.kb-page .book-toc-part h4 { margin: 18px 0 4px; }
+.kb-page .book-toc ol { list-style: none; margin: 0; padding: 0; }
+.book-toc-row { display: grid; grid-template-columns: 1.9em minmax(0, 1fr); gap: 10px; width: 100%; padding: 7px 10px 8px 4px; text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; border-radius: 8px; }
+button.book-toc-row { cursor: pointer; }
+button.book-toc-row:hover { background: var(--soft); }
+button.book-toc-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.book-toc-no { font-family: var(--font-display); font-size: 18px; line-height: 1.35; text-align: right; color: var(--mute); }
+.book-toc-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.book-toc-title b { font-family: var(--font-display); font-style: var(--display-style); font-weight: var(--display-weight); font-size: 18px; line-height: 1.35; }
+.book-toc-title .book-tag { font-size: 10.5px; padding: 1px 6px; }
+.book-toc-q { display: block; font-size: 14px; line-height: 1.45; color: var(--mute); }
+.book-toc-row.unwritten, .book-toc-row.unwritten .book-toc-no, .book-toc-row.unwritten .book-toc-q { color: var(--faint); }
+
+/* ---- Reading the symbols */
+dl.book-symbols { display: grid; grid-template-columns: minmax(4em, max-content) minmax(0, 1fr); gap: 6px 18px; margin: 8px 0 18px; }
+dl.book-symbols dt { font-family: var(--font-display); font-size: 20px; line-height: 1.4; }
+dl.book-symbols dd { margin: 0; }
+.kb-page dl.book-symbols dd p { margin: 2px 0 8px; }

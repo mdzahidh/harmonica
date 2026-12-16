@@ -1,14 +1,15 @@
-// The book (F30): the chapters parse, every directive is one the app can build, and the figures' numbers (the
+// The book (F30, F31): the chapters parse, every directive is one the app can build, and the figures' numbers (the
 // string's modes, the pluck strengths, the light touch, the nodes in frets) agree with the chapters' own tables.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { CHAPTERS, FIGURES, LISTENS, chapter, parseChapter, storyOf, type Block } from '../src/book/book';
+import { CHAPTERS, FIGURES, LISTENS, allBlocks, chapter, parseChapter, storyOf, type Block } from '../src/book/book';
 import { BRIDGE, DUR, F1, N, NOTE, SCALE_MM, TAU, cents, fretMm, fretsAt, nodeName, pluck, snapTouch, sounding, strengths, survives } from '../src/book/modes';
 import { envelope, length, program, stepAt } from '../src/book/listen';
-import { openAt } from '../src/book/render';
 import { ARTICLES } from '../src/view/kbData';
 
-const flat = (bs: Block[]): Block[] => bs.flatMap(b => (b.kind === 'fold' ? [b, ...flat(b.blocks)] : [b]));
+const flat = allBlocks;
+/** the directives' blocks (a Show me in Try it included) */
+const directives = (bs: Block[]) => flat(bs).flatMap(b => (b.kind === 'figure' || b.kind === 'listen' || b.kind === 'show' ? [b] : b.kind === 'try' ? b.items.flatMap(i => (i.show ? [i.show] : [])) : []));
 const ch1 = chapter('ch01')!;
 const text = readFileSync('src/book/ch01-one-string.md', 'utf8');
 /** a Markdown table in the chapter, found by its header's first cells */
@@ -31,31 +32,25 @@ describe('the book: chapters and directives', () => {
     const bs = flat(ch1.blocks);
     expect(bs.filter(b => b.kind === 'figure').map(b => b.kind === 'figure' && b.id).sort()).toEqual([...FIGURES].sort());
     expect(bs.filter(b => b.kind === 'listen').map(b => b.kind === 'listen' && b.id).sort()).toEqual([...LISTENS].sort());
-    expect(bs.filter(b => b.kind === 'show')).toEqual([expect.objectContaining({ key: 'A', chord: 'A', view: 'map' })]);
-    // (decision 33: marked sections in the flow, several a chapter, each read as a closer look or the math)
-    const folds = bs.filter(b => b.kind === 'fold').map(b => b.kind === 'fold' && b.layer);
-    expect(folds.length).toBeGreaterThan(1); expect(folds.every(l => l === 'closer' || l === 'math')).toBe(true); expect(folds).toContain('math');
+    expect(directives(ch1.blocks).filter(b => b.kind === 'show')).toContainEqual(expect.objectContaining({ key: 'A', chord: 'A', view: 'map' }));
+    // the story's deeper parts are in the flow, marked: Intermediate sections and the math
+    const marks = bs.flatMap(b => (b.kind === 'section' ? [b.mark] : []));
+    expect(marks).toContain('intermediate'); expect(marks).toContain('math');
     // every directive line in the file was read as one (none left in the text), and every one has its caption
-    expect(text.split('\n').filter(l => /^::\w/.test(l.trim())).length).toBe(bs.filter(b => !['md', 'fold'].includes(b.kind)).length);
-    for (const b of bs) if (b.kind !== 'md' && b.kind !== 'fold') expect(b.caption.length, JSON.stringify(b)).toBeGreaterThan(20);
+    expect(text.split('\n').filter(l => /^::\w/.test(l.trim())).length).toBe(directives(ch1.blocks).length);
+    for (const b of directives(ch1.blocks)) expect(b.caption.length, JSON.stringify(b)).toBeGreaterThan(20);
     for (const b of bs) if (b.kind === 'md') { expect(b.text).not.toMatch(/^::/m); expect(b.text).not.toMatch(/<!--/); }
   });
-  it('an unknown directive, figure, sound or layer is an error', () => {
+  it('an unknown directive or section is an error (the format’s own cases: tests/bookFormat.test.ts)', () => {
     const doc = (body: string) => `---\nid: x\ntitle: A test\n---\n${body}\n`;
     expect(() => parseChapter(doc('::video string\n  > a caption'))).toThrow(/unknown directive/);
-    expect(() => parseChapter(doc('::figure ruler\n  > a caption'))).toThrow(/unknown figure/);
-    expect(() => parseChapter(doc('::listen drone "Hear it"\n  > a caption'))).toThrow(/unknown sound/);
-    expect(() => parseChapter(doc(':::aside More\ntext\n:::'))).toThrow(/unknown layer/);
-    expect(() => parseChapter(doc(':::closer More\ntext'))).toThrow(/not closed/);
+    expect(() => parseChapter(doc(':::aside More | Why?\ntext\n:::'))).toThrow(/unknown section/);
+    expect(() => parseChapter(doc(':::advanced More | Why?\ntext'))).toThrow(/not closed/);
   });
   it('the chapter that absorbs an article is found from it; its next chapter is shown only if written', () => {
     for (const c of CHAPTERS) for (const a of c.absorbs) { expect(ARTICLES.has(a), `${c.id} absorbs ${a}`).toBe(true); expect(storyOf(a)?.id).toBe(c.id); }
     expect(storyOf('harmonics')?.id).toBe('ch01');
     expect(ch1.next).toBe('ch02');
-  });
-  it('the folded layers open by level: a closer look from Intermediate, the math at Advanced', () => {
-    expect([openAt('closer', 'beginner'), openAt('closer', 'intermediate'), openAt('closer', 'advanced')]).toEqual([false, true, true]);
-    expect([openAt('math', 'beginner'), openAt('math', 'intermediate'), openAt('math', 'advanced')]).toEqual([false, false, true]);
   });
 });
 

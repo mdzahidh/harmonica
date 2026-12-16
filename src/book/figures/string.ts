@@ -29,7 +29,8 @@ export function stringFigure(st: BookState): HTMLElement {
   // the light touch: a fingertip resting on the string, dragged along it
   const finger = S('g', { class: 'book-finger', tabindex: 0, role: 'slider', 'aria-label': 'Light touch: where the finger rests', 'aria-valuemin': 0, 'aria-valuemax': 1 });
   const tip = S('path', { d: 'M-9 -30 a9 9 0 0 1 18 0 V-6 a9 9 0 0 1 -18 0 Z', fill: 'var(--accent)', 'fill-opacity': 0.85, stroke: 'var(--accent-strong)', 'stroke-width': 1.5 });
-  const fname = S('text', { x: 0, y: -47, 'text-anchor': 'middle', class: 'book-small book-frac' });
+  // (the node's name clear above the fingertip, with a halo in the page's color so the swinging string never hides it)
+  const fname = S('text', { x: 0, y: -50, 'text-anchor': 'middle', class: 'book-small book-frac', stroke: 'var(--card)', 'stroke-width': 4, 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
   finger.append(S('rect', { x: -16, y: -44, width: 32, height: 52, fill: 'transparent' }), tip, fname);
   svg.append(grab, post(X0), post(X0 + L), label(X0, 'nut', 'start'), label(X0 + L, 'bridge', 'end'), line, finger);
 
