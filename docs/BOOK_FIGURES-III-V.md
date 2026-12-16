@@ -178,6 +178,53 @@ and moves C → C♯, G → G♯. C → A♭m keeps none: C → C♭, E → E♭
 
 ---
 
+## Breakout B
+
+### `two-rulers` (B) · interactive, two move diagrams side by side
+
+**Shows.** One change from the home chord, measured twice. Left: `move-diagram` with VL's pairing and the total,
+"VL 3". Right: the same two chords with TD₁₂'s pairing, each arrow labeled with its interval and its price, and
+the total, "TD₁₂ 4.77", with its band (near, far, remote). Above both, a small piece of the map with the two
+chords, colored by the ruler the reader last touched. The heading over the figure reads "The app's own measures".
+
+**The reader** picks the second chord (any major or minor chord; the chapter's ten are offered first); clicks
+either diagram to hear the change voiced by that pairing.
+
+**Parameters.** `key=C` (the home chord of the key is the first chord).
+
+**Numbers** (from `vl`, `td` and `td12` in `src/core/cd.ts`, computed 2026-12-15; the test compares the chapter's
+table with them).
+- Price of a move by its fret step, `etdFret`: 0 → 0.00; 1, 11 → 4.04; 2, 10 → 3.17; 3, 9 → 2.46; 4, 8 → 2.37;
+  5, 7 → 1.60; 6 → 5.24.
+- From C:
+
+| To | VL | VL's moves | TD₁₂ | TD₁₂'s moves (price) | TD pure | Band |
+|---|---|---|---|---|---|---|
+| Am | 2 | G → A | 3.17 | G → A (3.17) | 3.17 | near |
+| Cm | 1 | E → E♭ | 4.04 | E → E♭ (4.04) | 4.64 | near |
+| Em | 1 | C → B | 4.04 | C → B (4.04) | 3.91 | near |
+| E | 2 | C → B, G → G♯ | 4.74 | C → G♯ (2.37), G → B (2.37) | 6.97 | near |
+| A♭ | 2 | E → E♭, G → A♭ | 4.74 | E → A♭ (2.37), G → E♭ (2.37) | 6.97 | near |
+| F | 3 | E → F, G → A | 4.77 | E → A (1.60), G → F (3.17) | 4.75 | near |
+| G | 3 | C → B, E → D | 4.77 | C → D (3.17), E → B (1.60) | 4.75 | near |
+| A♭m | 3 | C → B, E → E♭, G → A♭ | 6.34 | C → A♭ (2.37), E → B (1.60), G → E♭ (2.37) | 10.87 | far |
+| E♭ | 3 | C → B♭, E → E♭ | 7.69 | C → E♭ (2.46), E → B♭ (5.24) | 6.97 | remote |
+| A | 3 | C → C♯, G → A | 7.69 | C → A (2.46), G → C♯ (5.24) | 6.97 | remote |
+| Dm | 5 | C → D, E → F, G → A | 7.95 | C → D (3.17), E → A (1.60), G → F (3.17) | 7.92 | remote |
+| Fm | 2 | E → F, G → A♭ | 8.07 | E → F (4.04), G → A♭ (4.04) | 7.81 | remote |
+| C♯m | 2 | C → C♯, G → G♯ | 8.07 | C → C♯ (4.04), G → A♭ (4.04) | 9.29 | remote |
+| B♭ | 6 | each note down 2 | 9.52 | three whole steps (3.17 each) | 9.51 | remote |
+
+- Bands: near under 5.5, far 5.5 to 7.5, remote over 7.5. VL up to 2 is "smooth".
+- Pure t = log₂(odd limit): 3/2 → 1.58; 5/4, 6/5 → 2.32; 9/8 → 3.17; 16/15 → 3.91; 25/16, 25/24 → 4.64.
+- `etdFret[k]` = Σ wᵢ·tᵢ / Σ wᵢ over the pure ratios near k frets, wᵢ = exp(−dᵢ²/2σ²)·2^(−2tᵢ), σ = 15¢
+  (SPEC.md).
+
+**Reuse.** `move-diagram`; `vl`, `td`, `td12`, `group` (`src/core/cd.ts`); the map's two color codes
+(`src/core/colour.ts`).
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
