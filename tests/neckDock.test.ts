@@ -8,8 +8,9 @@ import { boxes, TUNING } from '../src/view/voicings';
 import { pcOf } from '../src/view/theory';
 
 const ROOTS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
-/** the bold dots drawn, as [string (0 the low E), fret], from each note's title "… (string 6, fret 5)" */
-const dots = (el: HTMLElement) => [...el.querySelectorAll('g.sc-note > title')].map(t => {
+/** the bold dots drawn, as [string (0 the low E), fret], from each note's title "… (string 6, fret 5)"; in the box at
+ *  its lowest place, or (`again`) in the lowest box's copy an octave up (F35) */
+const dots = (el: HTMLElement, again = false) => [...el.querySelectorAll(`g.sc-note${again ? '.again' : ':not(.again)'} > title`)].map(t => {
   const m = /\(string (\d), fret (\d+)\)/.exec(t.textContent!)!;
   return [6 - Number(m[1]), Number(m[2])] as [number, number];
 });
@@ -45,6 +46,10 @@ describe('RR2F4: the blues scale in a box, as players learn its boxes', () => {
     expect(chartOf(bluesNeck('A', order.indexOf('E')))).toBe('5 8 · 5 6 7 · 5 7 · 5 7 8 · 5 8 · 5 8');
     expect(chartOf(bluesNeck('A', order.indexOf('D')))).toBe('8 10 11 · 7 10 · 7 10 · 7 8 9 · 8 10 · 8 10 11');
     expect(chartOf(bluesNeck('A', order.indexOf('A')))).toBe('0 3 · 0 3 · 0 1 2 · 0 2 · 1 3 4 · 0 3');
+    // (and the box at the nut again an octave up, F35: its open strings at the 12th, the ♭5 past fret 15 not drawn)
+    const upOf = (el: HTMLElement) => [0, 1, 2, 3, 4, 5].map(s => dots(el, true).filter(d => d[0] === s).map(d => d[1]).sort((a, b) => a - b).join(' ')).join(' · ');
+    expect(upOf(bluesNeck('A', order.indexOf('A')))).toBe('12 15 · 12 15 · 12 13 14 · 12 14 · 13 15 · 12 15');
+    expect(upOf(bluesNeck('A', order.indexOf('E')))).toBe(' ·  ·  ·  ·  · ');
   });
 });
 

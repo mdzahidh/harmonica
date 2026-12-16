@@ -19,7 +19,7 @@ const neckShape = async (t, key, typed, box) => {
   if (!(await pg.locator('.dock-body g.boxlab:not(.all)').nth(box).click({ timeout: 2000 }).then(() => true, () => false))) return 'its box cannot be picked';
   await pg.waitForTimeout(150);
   return pg.evaluate(() => { const fr = [null, null, null, null, null, null];
-    for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
+    for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri):not(.again) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
     return fr.map(f => (f === null ? 'x' : String(f))).join(fr.some(f => f > 9) ? '-' : ''); });
 };
 const type = async (pg, s) => { await pg.fill('#chord-in', ''); await pg.fill('#chord-in', s); await pg.waitForTimeout(40); };
@@ -382,6 +382,35 @@ export const SCENARIOS = [
       const other = pg.locator('.dock-body g.boxlab:not(.all):not(.on)').first(), label = await other.textContent(); await other.click(); await pg.waitForTimeout(100);
       check((await pg.textContent('.dock-body g.boxlab.on')) === label, 'the clicked box is not the picked one'); } },
 
+  { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15, the scale drawn in both; type C and the open C, x32010, is drawn again an octave up, x-15-14-12-13-12. The boxes\' buttons stay five. In D♭ the first box (the C box, 1–4) comes again at 13–15, its frame open at the right end (no closing edge, a chevron pointing on); All boxes draws six frames.',
+    async run(t) { const bad = [];
+      const frets = (pg, sel) => pg.evaluate(s => [...document.querySelectorAll(`.dock-body g.sc-note${s} > title`)].map(t => +t.textContent.match(/fret (\d+)\)/)[1]), sel);
+      const span = xs => xs.length ? `${Math.min(...xs)}–${Math.max(...xs)}` : 'none';
+      const shape = (pg, sel) => pg.evaluate(s => { const fr = [null, null, null, null, null, null];
+        for (const t of document.querySelectorAll(`.dock-body g.sc-note${s} > title`)) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
+        return fr.map(f => (f === null ? 'x' : String(f))).join(fr.some(f => f > 9) ? '-' : ''); }, sel);
+      const pg = await t.open('/#0');
+      const first = pg.locator('.dock-body g.boxlab:not(.all)').first();
+      if (((await first.locator('.l').textContent()) ?? '').trim() !== 'C') bad.push('C major’s first box is not the C box');
+      await first.click(); await pg.waitForTimeout(120);
+      if ((await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length)) !== 5) bad.push('not five box buttons');
+      if ((await pg.$$eval('.dock-body svg .fd-box', e => e.length)) !== 2) bad.push('the C box is not lit twice');
+      const lo = span(await frets(pg, ':not(.again)')), hi = span(await frets(pg, '.again'));
+      if (lo !== '0–3' || hi !== '12–15') bad.push(`the C box's scale at ${lo} and ${hi}, not 0–3 and 12–15`);
+      await type(pg, 'C'); await pg.waitForTimeout(150);
+      const a = await shape(pg, ':not(.tri):not(.again)'), b = await shape(pg, '.again:not(.tri)');
+      if (a !== 'x32010' || b !== 'x-15-14-12-13-12') bad.push(`C in the C box: ${a} and ${b}, not x32010 and x-15-14-12-13-12`);
+      const d = await t.open('/#1');
+      await d.locator('.dock-body g.boxlab:not(.all)').first().click(); await d.waitForTimeout(120);
+      const open = await d.$$eval('.dock-body svg .fd-box', e => e.map(x => x.classList.contains('open') && !!x.querySelector('.edge.go') && x.tagName.toLowerCase() === 'g'));
+      if (open.length !== 2 || open.filter(Boolean).length !== 1) bad.push(`D♭'s first box: ${open.length} frames, ${open.filter(Boolean).length} open at the end`);
+      const dhi = span(await frets(d, '.again'));
+      if (dhi !== '13–15') bad.push(`D♭'s copy drawn at ${dhi}, not 13–15`);
+      await d.click('.dock-body g.boxlab.all'); await d.waitForTimeout(150);
+      const n = await d.$$eval('.dock-body svg .fd-box.outline', e => e.length);
+      if (n !== 6) bad.push(`All boxes draws ${n} frames, not 6`);
+      check(!bad.length, some(bad, 8)); } },
+
   { name: 'neck-open-grips', finding: 'G4', does: 'Type each of eight standard open chords in a key whose first box is at the nut, and pick that box: the neck draws the open grip players use, open strings ringing between fretted notes: A7 x02020, Gmaj7 320002, D6 xx0202, Em6 022020, E7sus4 020200, Bm7 x20202, D°7 xx0101, D/F♯ 200232.',
     async run(t) { const bad = [];
       for (const [key, typed, want] of [['2', 'A7', 'x02020'], ['7', 'Gmaj7', '320002'], ['2', 'D6', 'xx0202'], ['4m', 'Em6', '022020'], ['9', 'E7sus4', '020200'],
@@ -405,7 +434,7 @@ export const SCENARIOS = [
       await pg.locator('.dock-body g.boxlab:not(.all)').first().click(); await pg.waitForTimeout(120);
       const fb = pg.locator('.dock-body button', { hasText: /^Fingers$/ });
       if (await fb.count() && (await fb.first().getAttribute('aria-pressed')) !== 'true') { await fb.first().click(); await pg.waitForTimeout(120); }
-      const f = await pg.evaluate(() => [...document.querySelectorAll('.dock-body g.sc-note > title')].map(t => t.textContent.match(/\(string (\d), fret (\d+)\); finger (\d)/)).filter(Boolean).sort((a, b) => b[1] - a[1]).map(m => m[3]).join(''));
+      const f = await pg.evaluate(() => [...document.querySelectorAll('.dock-body g.sc-note:not(.again) > title')].map(t => t.textContent.match(/\(string (\d), fret (\d+)\); finger (\d)/)).filter(Boolean).sort((a, b) => b[1] - a[1]).map(m => m[3]).join(''));
       if (f !== '134') bad.push(`Dsus4 xx0233 fingered ${f || 'not shown'}, not 1 3 4`);
       check(!bad.length, some(bad, 8)); } },
 
@@ -454,7 +483,7 @@ export const SCENARIOS = [
         const fits = Object.keys(ROOTS).filter(n => rs.length && rs.every(([s]) => s in ROOTS[n]) && new Set(rs.map(([s, f]) => ((f - ROOTS[n][s]) % 12 + 12) % 12)).size === 1);
         return fits.length === 1 ? fits[0] : '?'; };
       const drawn = () => pg.evaluate(() => { const fr = [null, null, null, null, null, null];
-        for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
+        for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.tri):not(.again) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) fr[6 - +m[1]] = +m[2]; }
         return fr; });
       const label = async () => ((await pg.textContent('.dock-body g.boxlab.on:not(.all) .sh')) ?? '').replace(/ shape$/, '').trim();   // (the chord's shape, under the box's name: F19)
       const boxesN = async () => pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length);
@@ -494,7 +523,7 @@ export const SCENARIOS = [
         const n = await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length);
         for (let i = 0; i < n; i++) { await pg.locator('.dock-body g.boxlab:not(.all)').nth(i).click(); await pg.waitForTimeout(120);
           const per = await pg.evaluate(() => { const c = [0, 0, 0, 0, 0, 0];
-            for (const t of document.querySelectorAll('.dock-body g.sc-note > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) c[6 - +m[1]]++; }
+            for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.again) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) c[6 - +m[1]]++; }
             return c; });
           const lab = ((await pg.textContent('.dock-body g.boxlab.on:not(.all) .l')) ?? '').trim();
           if (per.some(k => k < 2 || k > 3) || per.filter(k => k === 3).length > 2 || (i > 0 && per.some(k => k !== 2))) bad.push(`major pentatonic, box ${i + 1} (${lab}): ${per.join('')} notes per string`); } }
