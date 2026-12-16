@@ -1,0 +1,131 @@
+---
+id: brA
+title: The circle of fifths is the map rolled up
+part: "II · A key"
+order: 10.5
+question: Where is the circle of fifths on this map?
+summary: On the frets, twelve 5ths come back to the starting note, so the map's row of 5ths closes into a ring, and the rows above and below land on the same ring. That ring is the circle of fifths. A key is seven neighbors on it, and the two ends of the seven lie straight across from each other, the key's tritone.
+needs: [ch07, ch08, ch10]
+after:
+  - roll the map into the circle of fifths in the app, and back
+  - read a key's seven notes, its neighbors and its tritone off the circle
+terms: [circle-of-fifths, key-signature, pythagorean-comma, torus]
+next: ch11
+absorbs: [circle]
+---
+
+## A row that keeps going
+
+The key's row of the map runs F, C, G, D: a 5th to the right at every step. Nothing stops it there. Keep stepping right from C:
+
+**C G D A E B F♯ C♯ G♯ D♯ A♯ F C**
+
+Twelve steps, and on your guitar you are back on C. Twelve 5ths are 12 × 7 = 84 frets, and 84 frets are exactly seven octaves.
+
+::listen around-the-circle "Hear twelve 5ths on the frets come home"
+  > Twelve steps of a 5th from C, each note brought back into one octave. The thirteenth note is the C you started on.
+
+[[ch07]] walked the same twelve steps on the pure grid and overshot home by about a quarter of a fret. The frets are built so that the walk closes ([[ch06]]). So on the frets the row's two ends are the same note, and the row can be bent round until they meet.
+
+## The other rows land on the same ring
+
+The map has rows above and below the key's row. They need no rings of their own.
+
+On the frets, one step up the slant lands on the same note as four steps to the right: that is the first fold of [[ch08]]. The E above C is the E four 5ths along: C, G, D, A, E. So every row is the same ring, turned a third of the way round.
+
+The result is the **circle of fifths**, the diagram players already know. It is not a different picture from the map. It is the map, rolled up along its 5ths.
+
+::show map key=C chord=C
+  > Opens the map in the key of C. Press "Circle of 5ths" in the toolbar and the map rolls into the circle; the key's chords gather at the top. Press it again to unroll.
+
+## Reading the circle
+
+**A key is seven neighbors.** The key of C is F C G D A E B: seven notes in a row on the ring, with C second from the left.
+
+**The next key shares six of them.** Slide the seven one step clockwise: F drops off the back and F♯ comes in at the front. That is the key of G. So one step clockwise is one more sharp, and one step the other way is one more flat (from C to F: B becomes B♭).
+
+**The ends of the seven are the tritone.** F and B are six steps apart on a ring of twelve: straight across from each other. The key's one tritone ([[ch10]]) is its two ends.
+
+:::intermediate Sharps and flats, counted | How many sharps does a key have?
+
+As many as its steps clockwise from C. Each step adds one, and the new sharp is always the new key's 7.
+
+| Clockwise from C | G | D | A | E | B | F♯ |
+|---|---|---|---|---|---|---|
+| Sharps | 1 | 2 | 3 | 4 | 5 | 6 |
+| The newest | F♯ | C♯ | G♯ | D♯ | A♯ | E♯ |
+
+| The other way | F | B♭ | E♭ | A♭ | D♭ | G♭ |
+|---|---|---|---|---|---|---|
+| Flats | 1 | 2 | 3 | 4 | 5 | 6 |
+| The newest | B♭ | E♭ | A♭ | D♭ | G♭ | C♭ |
+
+At the bottom of the circle, F♯ with six sharps and G♭ with six flats are the same six frets. The list of a key's sharps or flats, written at the start of a line of music, is its **key signature**.
+
+:::
+
+:::intermediate Who drew it first | How old is the circle of fifths?
+
+The first known circle-of-fifths diagram is in a composition treatise by Nikolay Diletsky, the *Grammatika*, written in the 1670s. Johann David Heinichen arrived at one independently and published it in 1728.
+
+It is not ancient. The circle needs twelve 5ths to close, and pure 5ths do not (Chapter 7).
+
+:::
+
+:::advanced Why 5ths, and not 3rds | Which steps visit all twelve notes before coming home?
+
+Step round the twelve frets by a fixed number of frets and count how many notes you meet before you are back.
+
+| Step, in frets | 1 or 11 | 2 or 10 | 3 or 9 | 4 or 8 | 5 or 7 | 6 |
+|---|---|---|---|---|---|---|
+| Notes visited | 12 | 6 | 4 | 3 | 12 | 2 |
+
+A step visits 12 ÷ (the largest number that divides both the step and 12). Only the half step and the 5th (or its inversion, the 4th) visit every note. So there are two circles of all twelve notes: the frets of one string, and the circle of fifths.
+
+The short loops are chords you will meet. Three major 3rds are the augmented chord, four minor 3rds are the diminished 7th chord ([[ch13]]), and two steps of six frets are the tritone, there and back.
+
+:::
+
+:::math The torus, and the circle on it | How does a flat map with two folds become one ring?
+
+On the frets the point (a, b) is the note 7a + 4b half steps above home, modulo 12 (Chapter 8). Count in 5ths instead: because 4 × 7 = 28 = 4 modulo 12, a major 3rd is four 5ths, and
+
+(a, b) sits at place a + 4b on the circle, modulo 12.
+
+The two folds of Chapter 8, (4, −1) and (0, 3), both land on place 0: 4 − 4 = 0 and 12 = 0. Gluing the sheet along both makes a **torus** with twelve points on it.
+
+The circle of fifths is one closed path on that torus: the key's row, which passes through all twelve points before it closes. The rows b = 1 and b = 2 are the same path started 4 and 8 places on. A torus has room for a second, independent loop, and the major 3rds are it: three steps and home.
+
+Pure, neither loop closes. Twelve 5ths overshoot by the Pythagorean comma, 23.5¢ (3¹²/2¹⁹), and three major 3rds fall short by the lesser diesis, 41.1¢ (128/125).
+
+:::
+
+## Worked example
+
+Two neighboring keys, read off the ring.
+
+| The ring | F | C | G | D | A | E | B | F♯ |
+|---|---|---|---|---|---|---|---|---|
+| Key of C | F | **C** | G | D | A | E | B | |
+| Key of G | | C | **G** | D | A | E | B | F♯ |
+
+Each key is seven in a row with its home second from the left. The two keys share six notes. C's tritone is F and B; G's is C and F♯.
+
+## Try it
+
+- **Map** Roll the map into the circle and back. Watch where the key's row goes, and where the row above it lands.
+- **Map** On the circle, find the two notes straight across from each other inside the key on screen. Which chord of the key holds both? (vii°.)
+- **Neck** Walk the circle with one finger: A string fret 3 (C), E string fret 3 (G), A string fret 5 (D), E string fret 5 (A), and on up, two frets higher each pair. After twelve steps you are on the A string at fret 15: C again.
+- **Ear** Play "Hear twelve 5ths on the frets come home", then Chapter 7's "Hear twelve pure 5ths arrive, beside home". Which walk closes?
+- **Map** Read the relative minor off the circle: from a major key's home, how many steps clockwise is the note its relative minor rests on? (Three: C, G, D, A.) *(Intermediate)*
+
+## In short
+
+{worked out} Twelve 5ths are 84 frets, seven octaves, so on the frets the row of 5ths closes into a ring; a major 3rd is four 5ths there, so every row of the map lies on the same ring. A key is seven neighbors on it. Neighboring keys share six notes. The ends of the seven are six steps apart: the tritone.
+
+{practice} The ring closes because the frets were built to close it. Drawing keys round a circle, and counting them by sharps and flats, is a convention some three centuries old.
+
+<!-- sources (checked 2026-12-15):
+- https://en.wikipedia.org/wiki/Circle_of_fifths: "The first circle of fifths diagram appears in the Grammatika (1677)" of Nikolay Diletsky (the image caption gives 1679 for the Moscow edition, so the chapter says "the 1670s"); "A circle of fifths diagram was independently created by German composer and theorist Johann David Heinichen", published in Der General-Bass in der Composition (1728); the claim that Pythagoras knew it is "a misunderstanding and an anachronism".
+- "Circle of 5ths" is the toolbar button's label (src/view/main.ts); "the key's chords gather together at the top" is the app's own tip (src/view/tips.ts).
+-->
