@@ -43,8 +43,9 @@ absorbs: [harmonics]            # knowledge-base articles this chapter replaces 
 - `::listen <id> "<label>"`: a play button (synthesized sound, starts on a click).
 - `::show map key=C chord=G7`, `::show neck key=C chord=C`, `::show blues key=A`: close the book on that view.
 - `## Worked example`: one case carried through.
-- `## Try it`: exercises as a list; each begins **Ear**, **Neck** or **Map**, and may end with *(Intermediate)* or
+- `## Try it`: exercises as a list; each begins **Ear**, **Neck**, **Map** or **Figure** (on the chapter's own figure), and may end with *(Intermediate)* or
   *(Advanced)*; one may end with a `::show` line.
+- `## In short`: the summary, at most three short paragraphs, each with its kind label.
 - `## Key terms`: generated from `terms`; nothing to write.
 - Links: `[[ch05]]` to a chapter, `[[term:slash-chord]]` to the lookup, `[[kb:voicings]]` to an article.
 
