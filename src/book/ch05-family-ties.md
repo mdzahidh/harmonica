@@ -8,9 +8,9 @@ summary: Each of the twelve intervals has a simple tie to the root or none. The 
 needs: [ch01, ch02, ch03, ch04]
 after:
   - name each of the twelve intervals by its degree
-  - say for each how it is tied to the root
+  - say for each how it is tied to the root, and work the tie out from its ratio
   - hear which are calm, which are sweet and which grind
-terms: [interval, degree, tritone, interval-inversion, just-intonation]
+terms: [interval, degree, tritone, interval-inversion, just-intonation, odd-limit]
 next: ch06
 absorbs: [intervals, inversion]
 ---
@@ -62,9 +62,9 @@ C and A are harmonics 3 and 5 of F. C and E♭ are harmonics 5 and 6 of A♭. In
 
 ## Two frets with no close tie
 
-That leaves the ♭2 and the ♭5. Neither has a simple tie to the root, and they are tense in two different ways.
+That leaves the ♭2 and the ♭5. Neither has a close tie to the root, and they are tense in two different ways.
 
-The ♭2 is the half step: the roughest interval there is ([[ch02]]).
+The ♭2 is the half step: the roughest interval there is ([[ch02]]). Its tie is the 7's, read upside down: the most distant of the two-step ties.
 
 The ♭5 is less rough, and more lost. It sits six frets up, exactly half way to the octave, so it is the same interval read from either end. Its standard name is the **tritone**.
 
@@ -97,11 +97,35 @@ Harmonic 7 is 7/4, 968.8¢: 31.2¢ under the ♭7's fret.
 
 :::
 
+:::intermediate Every tie, by folding out the 2s | The table gives the 6 as 5/3. How does that say "siblings, under an F"?
+
+[[ch03]]'s three steps work on two notes as well as on three. Clear the fractions: a note at p/q of the root gives root : note = q : p. Fold out the 2s. Then find the 1.
+
+| Degree | Pure ratio | Root : note | 2s folded out | Over C |
+|---|---|---|---|---|
+| 5 | 3/2 | 2 : 3 | 1 : 3 | G is C's harmonic 3 |
+| 3 | 5/4 | 4 : 5 | 1 : 5 | E is C's harmonic 5 |
+| 2 | 9/8 | 8 : 9 | 1 : 9 | D is C's harmonic 9 (3 × 3) |
+| 7 | 15/8 | 8 : 15 | 1 : 15 | B is C's harmonic 15 (3 × 5) |
+| 4 | 4/3 | 3 : 4 | 3 : 1 | C is F's harmonic 3 |
+| ♭6 | 8/5 | 5 : 8 | 5 : 1 | C is A♭'s harmonic 5 |
+| ♭7 | 16/9 | 9 : 16 | 9 : 1 | C is B♭'s harmonic 9 |
+| ♭2 | 16/15 | 15 : 16 | 15 : 1 | C is D♭'s harmonic 15 |
+| 6 | 5/3 | 3 : 5 | 3 : 5 | no 1: harmonics 3 and 5 of F |
+| ♭3 | 6/5 | 5 : 6 | 5 : 3 | no 1: harmonics 5 and 3 of A♭ |
+| ♭5 | 64/45 | 45 : 64 | 45 : 1 | C is G♭'s harmonic 45 (3 × 3 × 5) |
+
+The 1 sorts them. Where the root holds it, the note is one of the root's harmonics. Where the note holds it, the tie is upside down. Where neither does, the two are siblings, and the hidden note that holds the 1 is their parent.
+
+A 9 is two 5ths, and a 15 is a 5th and a major 3rd: the two-step ties.
+
+:::
+
 :::intermediate A tie read upside down | Why do a 5th and a 4th share one tie?
 
 Go up a 5th from C and you reach G. Go *down* a 5th from C and you reach F, and F to the C above it is a 4th. So a 4th is a 5th measured from the other note. This is **interval inversion**.
 
-In frets the two add up to twelve: 7 + 5. In ratios they multiply to 2: 3/2 × 4/3 = 2.
+In frets the two add up to twelve: 7 + 5. In ratios they multiply to 2: 3/2 × 4/3 = 2. Folded, their two numbers trade places: 1 : 3 and 3 : 1.
 
 | An interval | and its inversion | Frets |
 |---|---|---|
@@ -116,18 +140,22 @@ Each pair is one tie. The tritone is its own inversion.
 
 :::
 
-:::math Each tie as a platform | For two notes in the ratio p/q, which note is their parent?
+:::math The parent, the odd limit and the app's TD | For two notes in the ratio p/q, which note is their parent, and how far apart does the app call them?
 
-Two notes in the ratio p/q, lowest terms, are harmonics q and p of one series (Chapter 3). Its bottom note, the parent, is the lower note divided by q.
+Two notes in the ratio p/q, lowest terms, are harmonics q and p of one series ([[ch03]]). Its bottom note, the parent, is the lower note divided by q: in hertz, the greatest common divisor of the two frequencies. For the ♭3 over a C of 261.63 Hz, 5 : 6, that is 261.63 ÷ 5 = 52.33 Hz, an A♭.
 
-| Interval | As harmonics | The parent | Over C |
+Fold out the 2s and p and q become their odd parts. The larger of the two is the interval's **odd limit**, a notion from Harry Partch: the higher of the two harmonics, octaves aside.
+
+| Ties | Odd parts | Odd limit | log₂ of it |
 |---|---|---|---|
-| 5 | 2 : 3 | the root, an octave down | C |
-| 4 | 3 : 4 | the 4, two octaves below itself | F |
-| 3 | 4 : 5 | the root, two octaves down | C |
-| ♭6 | 5 : 8 | the ♭6, three octaves below itself | A♭ |
-| ♭3 | 5 : 6 | a major 3rd below the root | A♭ |
-| 6 | 3 : 5 | the 4 | F |
+| 5, 4 | 1 and 3 | 3 | 1.585 |
+| 3, ♭6 | 1 and 5 | 5 | 2.322 |
+| 6, ♭3 | 3 and 5 | 5 | 2.322 |
+| 2, ♭7 | 1 and 9 | 9 | 3.170 |
+| 7, ♭2 | 1 and 15 | 15 | 3.907 |
+| ♭5 | 1 and 45 | 45 | 5.492 |
+
+The last column is exactly what the app's **tonal distance** (TD) reads for two notes: log₂ of the odd limit. TD is the app's own measure, a model and not a standard unit, and the figure on its screen, TD₁₂, is the same measure on the frets ([[kb:td]]).
 
 The root's harmonics folded into the octave, in cents: 3 → 702.0; 5 → 386.3; 7 → 968.8; 9 → 203.9; 11 → 551.3; 13 → 840.5; 15 → 1088.3. Harmonics 11 and 13 fall between frets (48.7¢ and 40.5¢ from the nearer one), so no fret is named for them.
 
@@ -211,12 +239,13 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 - **Ear** In the twelve-ties figure, play harmonic 7 and then the ♭7's fret. Which is lower? (Harmonic 7.) *(Advanced)*
 - **Neck** Walk up the high E string against the low E drone, and say each degree aloud as you play it.
 - **Neck** Play C and the A above it. Then add the F below them, their parent. *(Intermediate)*
+- **Figure** Before you click the ♭7 in the twelve-ties figure, fold out the 2s of 9 : 16. Which note holds the 1? (9 : 1: the ♭7 does, so the root is its harmonic 9.) *(Intermediate)*
 - **Figure** In the steps figure, find the 6. (One step left, one step up.)
 - **Figure** In the steps figure, find two different places for the 2. (Two steps right; or two steps left and one step up.) *(Advanced)*
 
 ## In short
 
-{worked out} Folded into one octave, harmonic 3 is the 5 and harmonic 5 is the 3. Every other interval is tied to the root through those two: in two steps (2, 7), upside down (4, ♭6, ♭7), through a shared parent (♭3, 6), or only remotely (♭2, ♭5). Harmonic 7 has no fret.
+{worked out} Folded into one octave, harmonic 3 is the 5 and harmonic 5 is the 3. Every other interval is tied to the root through those two: in two steps (2, 7), upside down (4, ♭6, ♭7), through a shared parent (♭3, 6), or only remotely (♭2, ♭5). Harmonic 7 has no fret. Fold the 2s out of a pure ratio and the 1 says which kind: the root holds it, the note holds it, or neither does.
 
 {hearing research} Only low harmonics bind, so only simple ties count. The half step is the roughest interval; the tritone is less rough.
 

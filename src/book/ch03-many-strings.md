@@ -4,13 +4,13 @@ title: Many strings, one note
 part: "I · Why notes agree"
 order: 3
 question: When I strum a full E chord I am playing six strings. Why does it sound like one huge note?
-summary: The ear hears a set of tones that fit one harmonic series as one sound, at the pitch of the series' bottom note, sounding or not (fusion; virtual pitch). A major chord is harmonics 4, 5 and 6 of one series, so it fuses onto its own root; a minor chord's series starts on a note outside the chord.
+summary: The ear hears a set of tones that fit one harmonic series as one sound, at the pitch of the series' bottom note, sounding or not (fusion; virtual pitch). A major chord is harmonics 4, 5 and 6 of one series, so it fuses onto its own root; a minor chord's series starts on a note outside the chord. Three steps take any set of ratios to its harmonics: clear the fractions, fold out the 2s, find the 1.
 needs: [ch01, ch02]
 after:
   - say why a major chord sounds like one note, and which note
-  - find the series a set of notes belongs to, by arithmetic or with the figure
+  - turn a chord's ratios into harmonics in three steps, and name the hidden note when there is one
   - tell "smooth" from "fused", and name a chord that is one and not the other
-terms: [virtual-pitch, fusion, root, virtual-root, inversion, harmonicity]
+terms: [virtual-pitch, fusion, root, virtual-root, octave-equivalence, inversion, harmonicity]
 next: ch04
 absorbs: [harmonicsChords]
 ---
@@ -61,6 +61,8 @@ So stand three notes on planks 4, 5 and 6.
 
 Those three notes are a root, its major 3rd and its 5th. That is a major chord: the same A, C♯ and E you read off one string in Chapter 1.
 
+An octave up or down is the same note again, so doubling or halving a plank's number never changes which note it is. Halve 4 twice and you are on plank 1: the note on plank 4 is the bottom note itself. Halve 6 once and you are on plank 3.
+
 Everything the three strings sound lies on one platform. So your ear does what it did a moment ago. It hears one thing, and gives it the pitch of the platform's bottom note, which is the chord's own root, two octaves down.
 
 {hearing research} This is **fusion** (the word is Carl Stumpf's, from 1890): tones that fit one series tend to be heard as one sound. This book calls the bottom note a chord fuses onto its **virtual root**. That is our short form for "the root, heard as a virtual pitch".
@@ -68,19 +70,24 @@ Everything the three strings sound lies on one platform. So your ear does what i
 ::listen series-to-chord "Hear one note's harmonics turn into a chord"
   > First one low A with only its harmonics 4, 5, 6, 8, 10 and 12 switched on. Then an A major chord played as three separate notes. The same sound, reached from both sides.
 
-:::intermediate The ratios: 4 : 5 : 6 | The root's harmonics 3 and 5 make the chord. Why is it written 4 : 5 : 6?
+:::intermediate From ratios to harmonics, in three steps | A major chord is 1, 5/4 and 3/2 of its root. How do those say "harmonics 5 and 3"?
 
-Harmonic 3 is an octave and a 5th above the root, and harmonic 5 is two octaves and a major 3rd above it. Bring both down into the root's own octave, by halving, and they are 3/2 and 5/4 of the root.
+[[ch02]] gave the pure major 3rd as 5/4 of the lower note and the pure 5th as 3/2. So root, 3rd and 5th are 1, 5/4 and 3/2. Three steps turn such a list into harmonics.
 
-So root, 3rd and 5th are 1, 5/4 and 3/2. Multiply through by 4 to clear the fractions: **4 : 5 : 6**, read "four to five to six". They are harmonics 4, 5 and 6 of the note two octaves under the root. On A: 220, 275 and 330 Hz are 4, 5 and 6 times 55 Hz.
+**1. Clear the fractions.** Multiply every number by the smallest number that makes them all whole. Here that is 4: **4 : 5 : 6**, read "four to five to six". The notes are harmonics 4, 5 and 6 of one low note. On A they are 220, 275 and 330 Hz: 4, 5 and 6 times 55 Hz. That 55 is the **greatest common divisor** of the three, the largest number that divides them all.
 
-Together the three notes fill planks 4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 24… Below 12, the holes are 1, 2, 3, 7, 9 and 11.
+**2. Fold out the 2s.** Doubling a frequency raises a note an octave and keeps its name: **octave equivalence**. So halve each even number until it is odd. 4 → 2 → 1; 5 stays; 6 → 3. That leaves **1 : 5 : 3**. Each note's odd number, its **odd part**, says which harmonic it is, in whatever octave.
+
+**3. Find the 1.** The root holds it. So the low note of step 1 is the root itself, two octaves down (4 is two doublings), and the other two are the root's own harmonics, brought down by octaves: the 3rd is its harmonic 5, and the 5th is its harmonic 3.
+
+::figure fold-twos preset=major
+  > An A major chord as 1, 5/4 and 3/2. Press the steps in turn: the fractions clear to 4 : 5 : 6, each even number halves until it is odd, an octave down each time, and the note that holds the 1 is named and played.
 
 :::
 
 :::intermediate Root, bass and virtual root | Does the root move when a different note of the chord is lowest?
 
-It does not. Put the 3rd lowest and the chord is planks 5, 6 and 8. Put the 5th lowest and it is planks 3, 4 and 5. Either way it is the same platform with the same bottom note. That is why an **inversion** is still the same chord: the **bass** (the lowest note played) has changed, and the **root** has not.
+It does not. Put the 3rd lowest and the chord is planks 5, 6 and 8. Put the 5th lowest and it is planks 3, 4 and 5. Either way it is the same platform with the same bottom note. Fold out the 2s and they read 5 : 3 : 1 and 3 : 1 : 5: the same three odd numbers, with the root holding the 1. That is why an **inversion** is still the same chord: the **bass** (the lowest note played) has changed, and the **root** has not.
 
 Jean-Philippe Rameau built his theory of harmony on this in 1722: a chord and its inversions share one root, and the line of roots under a piece, which he called the fundamental bass, is what its harmony follows.
 
@@ -117,24 +124,33 @@ The chord is as good as ever. But it is no longer one note. It is three notes th
 ::listen chord-with-root "Hear each chord with its platform's bottom note"
   > E major, then E major with a low E added underneath: heavier, and nothing else changes. Then E minor, and E minor with a low C underneath: the chord changes its name.
 
-:::intermediate The minor chord: 10 : 12 : 15 | E, G and B all lie on one series. Whose?
+:::intermediate The minor chord, by the same three steps | E, G and B all lie on one series. Whose?
 
-A pure minor chord is a root, the note 6/5 above it and the note 3/2 above it. Clearing the fractions (multiply by 10) gives **10 : 12 : 15**.
+A pure minor chord is a root, the note 6/5 above it and the note 3/2 above it: 1, 6/5 and 3/2.
 
-Plank 1 is then a tenth of the root: three octaves and a major 3rd below it. For E G B that is a C; for A C E an F. Sound that note and the chord becomes the top three notes of a major 7th chord, 8 : 10 : 12 : 15 (C E G B, or F A C E).
+**1. Clear the fractions.** The smallest multiplier is 10: **10 : 12 : 15**. On A the notes are 220, 264 and 330 Hz: 10, 12 and 15 times 22 Hz, their greatest common divisor.
 
-The root's own harmonic 5, its major 3rd, lies one fret above the chord's ♭3 ("flat three", the minor 3rd). So the minor chord's 3rd is the one note in it that the root does not supply.
+**2. Fold out the 2s.** 10 → 5; 12 → 6 → 3; 15 stays. That leaves **5 : 3 : 15**.
+
+**3. Find the 1.** No note holds it. It belongs to a hidden note, and the chord's root is that note's harmonic 5, its ♭3 ("flat three", the minor 3rd) is harmonic 3 and its 5th is harmonic 15. A note whose harmonic 5 is A lies a major 3rd under A, octaves aside: an F. For E G B it is a C.
+
+Now compare the odd numbers. One note is among another's harmonics, octaves aside, when its number divides evenly by the other's. 15 ÷ 5 = 3: the 5th is still the root's harmonic 3. But 3 does not divide by 5: the ♭3 is the one note of the chord that the root does not supply.
+
+::figure fold-twos preset=minor
+  > A C E by the same steps: 10 : 12 : 15, then 5 : 3 : 15, and no note holds the 1. Press "hidden note" to hear the F under the chord.
+
+Sound the hidden note and the chord becomes the top of a major 7th chord, 8 : 10 : 12 : 15 (F A C E), which folds to 1 : 5 : 3 : 15: now a note holds the 1.
 
 :::
 
 :::advanced Where every chord's series lies | Which three-note chord is harmonics 16, 20 and 25?
 
-| Chord | Ratios | Its series starts | |
-|---|---|---|---|
-| Major (C E G) | 4 : 5 : 6 | two octaves under the root (C) | the root with its harmonics 3 and 5 |
-| Minor (A C E) | 10 : 12 : 15 | three octaves and a major 3rd under the root (F) | on a note outside the chord |
-| Diminished (B D F) | 5 : 6 : 7 | two octaves and a major 3rd under its lowest note (G) | with the F at harmonic 7; in the key's own tuning it is 45 : 54 : 64, the F 27.3¢ higher |
-| Augmented (C E G♯) | 16 : 20 : 25 | four octaves under the root (C) | no perfect 5th |
+| Chord | Ratios | 2s folded out | Its series starts | |
+|---|---|---|---|---|
+| Major (C E G) | 4 : 5 : 6 | 1 : 5 : 3 | two octaves under the root (C) | the root with its harmonics 3 and 5 |
+| Minor (A C E) | 10 : 12 : 15 | 5 : 3 : 15 | three octaves and a major 3rd under the root (F) | on a note outside the chord |
+| Diminished (B D F) | 5 : 6 : 7 | 5 : 3 : 7 | two octaves and a major 3rd under its lowest note (G) | with the F at harmonic 7; in the key's own tuning it is 45 : 54 : 64, the F 27.3¢ higher, which folds to 45 : 27 : 1 with the F holding the 1 |
+| Augmented (C E G♯) | 16 : 20 : 25 | 1 : 5 : 25 | four octaves under the root (C) | no perfect 5th; 25 is 5 × 5, the 3rd's own major 3rd |
 
 The further up its series a chord sits, the more holes its platform has and the less firmly it fuses. The augmented chord has a second trouble: on the frets it cuts the octave into three equal parts, so any of its notes can be taken as the root.
 
@@ -214,11 +230,13 @@ Twice now a fret has sat a little off the place a string's own harmonics point t
 - **Neck** Play E, E minor, E. Then A, A minor, A. Listen each time for one note opening into three and closing again.
 - **Neck** Play a C chord three ways, with C, with E and with G as the lowest note. Hum the root each time. Does it move? (No.) *(Intermediate)*
 - **Figure** In the platform figure, stand notes on planks 3, 4 and 5. What chord is it? (The same major chord, with its 5th lowest.)
+- **Figure** In the three-steps figure, put the major chord's 3rd lowest: 1, 6/5 and 8/5. Guess the folded numbers before you press. (5 : 6 : 8 folds to 5 : 3 : 1.) *(Intermediate)*
+- **Figure** Take a root, its 5th and its major 7th: 1, 3/2 and 15/8. Do the three steps on paper, then check them in the figure. (8 : 12 : 15, then 1 : 3 : 15. The root holds the 1, and 15 ÷ 3 = 5: the 7th is the 5th's harmonic 5.) *(Intermediate)*
 - **Figure** Find the platform of A C E by arithmetic, then check it with the button. (10 : 12 : 15, on an F.) *(Advanced)*
 
 ## In short
 
-{worked out} A note on plank n of a series has all its harmonics on that series. A major chord is planks 4, 5 and 6 of a series whose bottom note is the chord's own root; the open E chord is planks 2, 3, 4, 5, 6 and 8. A minor chord is planks 10, 12 and 15 of a series that starts outside the chord.
+{worked out} A note on plank n of a series has all its harmonics on that series. A major chord is planks 4, 5 and 6 of a series whose bottom note is the chord's own root; the open E chord is planks 2, 3, 4, 5, 6 and 8. A minor chord is planks 10, 12 and 15 of a series that starts outside the chord. From ratios to harmonics: clear the fractions, fold out the 2s, find the 1 (4 : 5 : 6 is 1 : 5 : 3; 10 : 12 : 15 is 5 : 3 : 15).
 
 {hearing research} A note keeps its pitch when its fundamental is removed (virtual pitch). Tones that fit one series tend to fuse into one sound. A minor chord's root is heard less firmly than a major chord's. The ear tolerates the small mistuning of the frets.
 

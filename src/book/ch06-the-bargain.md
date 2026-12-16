@@ -50,9 +50,13 @@ So even the seven pure notes of one key hide a sour 5th, from D up to A, a fifth
 
 :::intermediate The comma, named | How big is the gap between the two Ds?
 
-Over a C of 1, the D that is a pure 5th above G is 9/8 (203.9¢). The D that is a pure 5th below A is 10/9 (182.4¢).
+Over a C of 1, G is 3/2 and A is 5/3. The D a pure 5th above G is 3/2 × 3/2 = 9/4: an octave down, 9/8 (203.9¢). The D a pure 5th below A is 5/3 ÷ 3/2 = 10/9 (182.4¢).
+
+Fold out the 2s ([[ch03]]). C and the first D are 8 : 9, which is 1 : 9: C's own harmonic 9. C and the second are 9 : 10, which is 9 : 5, with no 1: harmonics 9 and 5 of a B♭.
 
 Their ratio is 9/8 ÷ 10/9 = **81/80**, which is 21.5¢. This small interval is the **syntonic comma**. A **comma** is the gap between two pure routes to what should be the same note.
+
+So a fret is not one fixed ratio. The 2's fret stands for both Ds, and that is why the app's map has two places for it ([[ch08]]).
 
 Choose the higher D and the G chord is pure, but D minor's ♭3 (D to F) is 32/27, 294.1¢, where a pure one is 6/5, 315.6¢. Choose the lower D and D minor is pure, but G's 5th is a comma narrow. Either way one chord pays the whole 21.5¢.
 
