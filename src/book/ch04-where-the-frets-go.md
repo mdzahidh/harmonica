@@ -174,9 +174,9 @@ The equal steps have a price, and you have seen it: a fret that sits a little of
 - **Ear** On the ruler, slide up from the nut with your eyes shut and stop where you hear the octave. Look where you are. (The middle.)
 - **Neck** Measure nut to 12th fret and 12th fret to saddle. How much longer is the second? (A millimeter or two: the compensation.)
 - **Neck** Measure to the 7th fret and compare it with a third of the string. *(Intermediate)*
-- **Map** On the ruler, slide to a third of the string and read how far you are from fret 7. (A fiftieth of a fret.)
-- **Map** On the evenly spaced ruler, between which two wires does the octave fall? (The 8th and the 9th.) *(Intermediate)*
-- **Map** On the ruler, read the gap at a fifth of the string. Then say the same gap as a pure major 3rd against its fret. (13.7¢ both ways.) *(Advanced)*
+- **Figure** On the ruler, slide to a third of the string and read how far you are from fret 7. (A fiftieth of a fret.)
+- **Figure** On the evenly spaced ruler, between which two wires does the octave fall? (The 8th and the 9th.) *(Intermediate)*
+- **Figure** On the ruler, read the gap at a fifth of the string. Then say the same gap as a pure major 3rd against its fret. (13.7¢ both ways.) *(Advanced)*
 
 ## In short
 

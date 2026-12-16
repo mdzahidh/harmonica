@@ -213,8 +213,8 @@ Twice now a fret has sat a little off the place a string's own harmonics point t
 - **Ear** In the platform figure, set any chord and guess its bottom note before you press "find the platform". *(Intermediate)*
 - **Neck** Play E, E minor, E. Then A, A minor, A. Listen each time for one note opening into three and closing again.
 - **Neck** Play a C chord three ways, with C, with E and with G as the lowest note. Hum the root each time. Does it move? (No.) *(Intermediate)*
-- **Map** In the platform figure, stand notes on planks 3, 4 and 5. What chord is it? (The same major chord, with its 5th lowest.)
-- **Map** Find the platform of A C E by arithmetic, then check it with the button. (10 : 12 : 15, on an F.) *(Advanced)*
+- **Figure** In the platform figure, stand notes on planks 3, 4 and 5. What chord is it? (The same major chord, with its 5th lowest.)
+- **Figure** Find the platform of A C E by arithmetic, then check it with the button. (10 : 12 : 15, on an F.) *(Advanced)*
 
 ## In short
 

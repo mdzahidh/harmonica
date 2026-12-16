@@ -183,7 +183,7 @@ You have found a crack inside a single key: one 5th that will not come out pure.
 - **Neck** Do the G-string experiment. Then retune, play the E chord again, and listen for the shimmer of its 3 that you had tuned away.
 - **Neck** Check your tuning with the 5th-fret and 7th-fret chimes of neighboring strings. On a well-tuned guitar they swell slowly; they do not stand still. *(Intermediate)*
 - **Neck** With a slide, or a bend from the fret below, find the pure major 3rd over an open string by ear: the place where the beat stops. *(Advanced)*
-- **Map** In the loop figure, run five laps pure and read the needle. (A little more than a whole fret low.)
+- **Figure** In the loop figure, run five laps pure and read the needle. (A little more than a whole fret low.)
 
 ## In short
 

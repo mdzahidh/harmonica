@@ -168,7 +168,7 @@ Not rubbing is half of what it means for notes to agree. The other half is stran
 - **Ear** In "Hear two plain tones drawn slowly apart", say where the rub is worst and where it has gone. *(Advanced)*
 - **Neck** Tune your high E string to the A string's 7th-fret chime by ear alone: turn the peg until the swell stops.
 - **Neck** Play F and A on the two lowest strings (1st fret and open). Then play the same two notes on the top two strings (6th fret and 5th fret). Which pair growls? (The low one.) *(Intermediate)*
-- **Map** On the two-notes figure, slide to the 4th and read which harmonics meet. (The upper note's 3 and the lower note's 4.)
+- **Figure** On the two-notes figure, slide to the 4th and read which harmonics meet. (The upper note's 3 and the lower note's 4.)
 
 ## In short
 

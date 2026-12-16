@@ -252,8 +252,8 @@ First, though: if one note is already a crowd of harmonics, then two notes playe
 - **Neck** Play the four chimes on the low E string, over frets 12, 7 and 5 and just short of 4, and name them. (E, B, E, G♯.)
 - **Neck** Find harmonic 3 at its other node, over the 19th fret, and harmonic 5 just short of the 9th and 16th frets. *(Intermediate)*
 - **Neck** Find harmonic 7, about two thirds of the way from the 2nd fret to the 3rd. *(Advanced)*
-- **Map** On the string figure, find a place to pluck that makes bar 3 vanish. (A third of the way along, from either end.)
-- **Map** Before you pluck the figure's string at a quarter of its length, say which bars will be missing. (4 and 8.) *(Intermediate)*
+- **Figure** On the string figure, find a place to pluck that makes bar 3 vanish. (A third of the way along, from either end.)
+- **Figure** Before you pluck the figure's string at a quarter of its length, say which bars will be missing. (4 and 8.) *(Intermediate)*
 
 ## In short
 

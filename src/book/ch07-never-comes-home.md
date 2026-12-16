@@ -145,7 +145,7 @@ An endless grid will not fit on a screen, and your neck has only twelve notes. S
 - **Ear** Play "Hear twelve pure 5ths arrive, beside home". Is the arrival above home or below it? (Above.)
 - **Neck** Tune by chimes as above, and listen to the two E strings together.
 - **Neck** Before you play the two E strings together, predict the beat. (About four a second.) *(Advanced)*
-- **Map** In the walk figure, hunt for a point within two cents of home. (Eight steps right and one step up.)
+- **Figure** In the walk figure, hunt for a point within two cents of home. (Eight steps right and one step up.)
 
 ## In short
 
