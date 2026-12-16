@@ -2,8 +2,8 @@
 // harmonics. 1, clear the fractions: the multiplier and the whole numbers, lit on a strip of planks whose plank 1 is the
 // greatest common divisor of the notes' frequencies; 2, fold out the 2s: each even number halves until it is odd, its
 // marker dropping an octave along the strip at each halving; 3, find the 1: the note that holds it, or the hidden note
-// that does, and which note is which note's harmonic. Worked on exact ratios (tuning.ts, foldTwos), never on fretted
-// frequencies. The reader runs the steps, picks a preset or the notes, flips a degree's pure reading, hears a note,
+// that does, and which note is which note's harmonic; the note that holds the 1 sounds. Worked on exact ratios
+// (tuning.ts, foldTwos), never on fretted frequencies. The reader runs the steps, picks a preset or the notes, flips a degree's pure reading, hears a note,
 // and hears the hidden note under the chord.
 import { H, S } from '../../view/svg';
 import { latticeName } from '../../view/notes';
@@ -137,10 +137,16 @@ export function foldTwos(st: BookState, params: Record<string, string>): HTMLEle
     if (still() || !most) { draw(); return; }
     for (let k = 0; k <= most; k++) timers.push(window.setTimeout(() => draw(w.notes.map(() => k)), k * 500));
   }
-  const go = (s: number) => { clear(); step = s; if (s === 2) halve(); else draw(); };
+  /** step 3: the note that holds the 1 is named, and sounds (a hidden note has its own button) */
+  function findOne() {
+    const w = working(notes);
+    if (w.one !== null) st.voice([{ amps: [], dur: 1.6, voices: [tone(w.notes[w.one].hz)] }]);
+    draw();
+  }
+  const go = (s: number) => { clear(); step = s; if (s === 2) halve(); else if (s === 3) findOne(); else draw(); };
   const stepBtns = [button('1 · Clear the fractions', null, () => go(1)), button('2 · Fold out the 2s', null, () => go(Math.max(2, step >= 1 ? 2 : 1))),
     button('3 · Find the 1', null, () => go(step >= 2 ? 3 : step + 1))];
-  const all = button('All', ICON.play, () => { clear(); step = 1; draw(); timers.push(window.setTimeout(() => { step = 2; halve(); }, 900), window.setTimeout(() => { step = 3; draw(); }, 900 + 600 * 4)); });
+  const all = button('All', ICON.play, () => { clear(); step = 1; draw(); timers.push(window.setTimeout(() => { step = 2; halve(); }, 900), window.setTimeout(() => { step = 3; findOne(); }, 900 + 600 * 4)); });
   const reset = button('Again', ICON.reset, () => { clear(); step = 0; draw(); });
   const hid = button('Hidden note', ICON.play, () => {
     const w = working(notes), f = nearA2(w.gcdHz);

@@ -35,7 +35,8 @@ export function stringFigure(st: BookState): HTMLElement {
   svg.append(grab, post(X0), post(X0 + L), label(X0, 'nut', 'start'), label(X0 + L, 'bridge', 'end'), line, finger);
 
   const pt = (e: PointerEvent) => { const r = svg.getBoundingClientRect(), k = W / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
-  // pulling: the string follows the finger as a triangle; letting go plucks it
+  // pulling: the string follows the finger as a triangle; letting go plucks it, and a pluck let go beside a node lands
+  // on it, as the light touch does (so "exactly at the middle" can be found: bars 2, 4, 6 and 8 are then 0)
   grab.addEventListener('pointerdown', e => {
     e.preventDefault(); grab.setPointerCapture(e.pointerId);
     st.stopEvent();
@@ -46,7 +47,7 @@ export function stringFigure(st: BookState): HTMLElement {
       grab.removeEventListener('pointermove', move); grab.removeEventListener('pointerup', up); grab.removeEventListener('pointercancel', up);
       const d = st.drag; st.drag = null;
       if (!d) return;
-      st.p = d.p; st.pull = Math.abs(d.pull) < 0.12 ? -0.6 : d.pull;   // a tap plucks too
+      st.p = snapTouch(d.p); st.pull = Math.abs(d.pull) < 0.12 ? -0.6 : d.pull;   // a tap plucks too
       st.pluck();
     };
     grab.addEventListener('pointermove', move); grab.addEventListener('pointerup', up); grab.addEventListener('pointercancel', up);

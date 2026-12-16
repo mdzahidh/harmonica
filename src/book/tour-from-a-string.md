@@ -86,7 +86,7 @@ Spell the three chords: F A C, C E G, G B D. That is nine corners, but C is coun
 
 **C D E F G A B**
 
-That is the C major scale. Nobody had to choose it. It is what three neighboring chords hold.
+That is the C major scale. It did not have to be chosen note by note: it is what three neighboring chords hold.
 
 On the map, those three triangles and the ▼ between them lie in one strip, with C's triangle in the middle. Its corners are the seven notes. On the map, that strip is the key of C.
 

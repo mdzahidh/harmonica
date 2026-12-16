@@ -5,7 +5,7 @@ part: "I · Why notes agree"
 order: 4
 question: Why do the frets crowd together as they climb, and why is the 12th exactly in the middle?
 summary: Pitch goes by proportion, so each fret removes the same fraction of the string that is left (about one eighteenth), twelve times to the halfway point. The string's simple fractions, where the chimes are, fall almost on frets 12, 7 and 5 and visibly short of fret 4.
-needs: [ch01]
+needs: [ch01, ch02]
 after:
   - say why the frets crowd together
   - work out where any fret lies from the length of the string
@@ -95,11 +95,11 @@ A string of length L fretted at distance x from the nut has L − x left and sou
 
 xₖ = L · (1 − 2^(−k/12)).
 
-Each fret removes 1 − 2^(−1/12) = 1/17.817 of the string left. Instrument makers long rounded this to 1/18 (the "rule of 18"); Vincenzo Galilei recommended that step, a ratio of 18 : 17, for fretting the lute in the 1580s. A step of 18/17 is 98.95¢, so twelve of them reach 1187.5¢: an octave 12.5¢ flat, with the "12th fret" 2.4 mm short of the midpoint on a 648 mm string.
+Each fret removes 1 − 2^(−1/12) = 1/17.817 of the string left. Instrument makers long used 1/18 instead (the "rule of 18"); Vincenzo Galilei recommended that step, a ratio of 18 : 17, for fretting the lute in the 1580s. A step of 18/17 is 98.95¢, so twelve of them reach 1187.5¢: an octave 12.5¢ flat, with the "12th fret" 2.4 mm short of the midpoint on a 648 mm string.
 
 Evenly spaced frets of width d leave L − k·d after k of them. With d = 36.4 mm on a 648 mm string, the steps are 100, 106, 113, 121, 130, 141, 153, 168 and 186¢, and the octave falls at k = 324/36.4 = 8.9.
 
-**Compensation.** Pressing a string down to the fret stretches it, which raises its pitch a little. So the saddle is set a millimeter or two further back than the formula says, more for the thick strings.
+**Compensation.** Pressing a string down to the fret stretches it, which raises its pitch a little. So the saddle is set a few millimeters further back than the formula says, least for the high E and most for the low E.
 
 :::
 
@@ -107,7 +107,7 @@ Evenly spaced frets of width d leave L − k·d after k of them. With d = 36.4 m
 
 Now lay Chapter 1's still points over the fretboard, as the figure does.
 
-Half way along is the 12th fret, exactly. A third of the way along is the 7th fret, and a quarter of the way is the 5th, each to within half a millimeter. That is why those chimes ring right over the wire.
+Half way along is the 12th fret, exactly. A third of the way along is the 7th fret, and a quarter of the way is the 5th, each to about half a millimeter. That is why those chimes ring right over the wire.
 
 A fifth of the way along is not on a fret. It falls short of the 4th, by a gap you can see.
 
@@ -124,7 +124,7 @@ Each fret as a fraction of the string from the nut, against the nearest simple f
 | 19 | 0.6663 | 2/3 = 0.6667 | 2.0 |
 | 24 | 0.7500 | 3/4 = 0.7500 | 0 |
 
-Halves and quarters are exact. Thirds miss by a fiftieth of a fret. Fifths miss by a seventh of a fret.
+The half and the three-quarter point are exact: a fret there gives an octave or two. The third, the two-thirds and the quarter miss by a fiftieth of a fret: a fret there would give a pure 5th or a pure 4th. The fifth misses by a seventh of a fret: a fret there would give a pure major 3rd.
 
 :::
 
@@ -159,7 +159,7 @@ A string of 648 mm (25.5 inches), nut to saddle. That length is the guitar's **s
 
 A tape measure helps.
 
-1. **The middle.** Measure from the nut to the 12th fret, then from the 12th fret to the saddle. They match, give or take a millimeter or two at the saddle.
+1. **The middle.** Measure from the nut to the 12th fret, then from the 12th fret to the saddle. They match, give or take a few millimeters at the saddle.
 2. **A third.** Measure to the 7th fret and compare it with a third of the whole string.
 3. **The gap.** Find the chime of harmonic 5 near the 4th fret by ear, as in Chapter 1, and look where your finger is: about 4 mm on the nut side of the wire.
 
@@ -182,9 +182,9 @@ The equal steps have a price, and you have seen it: a fret that sits a little of
 ## Try it
 
 - **Ear** On the ruler, slide up from the nut with your eyes shut and stop where you hear the octave. Look where you are. (The middle.)
-- **Neck** Measure nut to 12th fret and 12th fret to saddle. How much longer is the second? (A millimeter or two: the compensation.)
+- **Neck** Measure nut to 12th fret and 12th fret to saddle. How much longer is the second? (A few millimeters: the compensation.)
 - **Neck** Measure to the 7th fret and compare it with a third of the string. *(Intermediate)*
-- **Figure** On the ruler, slide to a third of the string and read how far you are from fret 7. (A fiftieth of a fret.)
+- **Figure** On the ruler, slide to a third of the string and read how far you are from fret 7. (0.02 of a fret: a fiftieth.)
 - **Figure** On the evenly spaced ruler, between which two wires does the octave fall? (The 8th and the 9th.) *(Intermediate)*
 - **Figure** On the ruler, read the gap at a fifth of the string. Then say the same gap as a pure major 3rd against its fret. (13.7¢ both ways.) *(Advanced)*
 
@@ -199,4 +199,4 @@ The equal steps have a price, and you have seen it: a fret that sits a little of
 <!-- sources (checked 2026-12-15):
 - Vincenzo Galilei and the 18:17 semitone for fretting the lute: https://en.wikipedia.org/wiki/Equal_temperament ("Galilei used the 18:17 ratio for fretting the lute"); Ian Stewart, Gresham lecture, https://www.gresham.ac.uk/sites/default/files/04oct95ianstewart_faggotsfretfulfiasco.pdf ("In 1581 Vincenzo Galilei ... advocated the approximation 18/17"). The sources differ on the book and year (Dialogo, 1581, or Fronimo, 1584), so the text says "in the 1580s".
 -->
-<!-- verify: the phrase "rule of 18" as the makers' name for it (standard among luthiers; no opened source uses the phrase). -->
+<!-- checked 2026-12-15 (review RR3A): the phrase "rule of 18" as the makers' name for it (standard among luthiers; no opened source uses the phrase). -->

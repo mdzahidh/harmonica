@@ -1,10 +1,10 @@
 // Figure 4a, the ruler: one string to scale (648 mm, nut at the left), its frets 1 to 24 and, under it, Chapter 1's
 // still points. The reader slides a finger along the string and hears the note under it, continuously, a soft tick
 // at each fret; a readout gives the string left, the ratio to the open string, the note, and its distance from the
-// nearest fret in cents. The finger settles on frets and still points. mode=equal-lengths: wires a fixed distance
-// apart, each as wide as the real 1st fret, and the steps they make grow.
+// nearest fret, as a part of a fret and in cents. The finger settles on frets and still points. mode=equal-lengths:
+// wires a fixed distance apart, each as wide as the real 1st fret, and the steps they make grow.
 import { S } from '../../view/svg';
-import { L_MM, STILL, WIRE, WIRES, centsFromFret, centsWords, fretX, fretsAtX, wireCents } from '../tuning';
+import { L_MM, STILL, WIRE, WIRES, centsFromFret, fretGapWords, fretX, fretsAtX, wireCents } from '../tuning';
 import { tone } from '../listen';
 import { tick, type Held } from '../sound';
 import { frame, lanes, readout, svgBox, textW } from './kit';
@@ -71,7 +71,7 @@ export function ruler(st: BookState, params: Record<string, string>): HTMLElemen
     finger.setAttribute('transform', `translate(${X(mm).toFixed(1)} ${SY})`);
     finger.setAttribute('aria-valuenow', mm.toFixed(1));
     const name = pcName(a.f), still = a.still ? ` (${a.still[0]}/${a.still[1]} of the string from the nut)` : '';
-    const where = equal ? `${a.frets.toFixed(2)} frets’ worth above the open string, ${(a.frets * 100).toFixed(0)}¢` : `${centsWords(a.cents)} fret ${Math.round(a.frets)}`;
+    const where = equal ? `${a.frets.toFixed(2)} frets’ worth above the open string, ${(a.frets * 100).toFixed(0)}¢` : `${fretGapWords(a.cents)} fret ${Math.round(a.frets)}`;
     out.textContent = `String left ${a.left.toFixed(1)} mm${still}; ratio ${a.ratio.toFixed(3)} to the open A; ${a.f.toFixed(2)} Hz, near ${name}; ${where}.`;
     finger.setAttribute('aria-valuetext', out.textContent);
   }

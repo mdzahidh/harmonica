@@ -10,7 +10,7 @@ after:
   - say why a major chord sounds like one note, and which note
   - turn a chord's ratios into harmonics in three steps, and name the hidden note when there is one
   - tell "smooth" from "fused", and name a chord that is one and not the other
-terms: [virtual-pitch, fusion, root, virtual-root, octave-equivalence, inversion, harmonicity]
+terms: [virtual-pitch, fusion, root, virtual-root, octave-equivalence, inversion]
 next: ch04
 absorbs: [harmonicsChords@major-chord, inversion@root-and-bass]
 ---
@@ -34,7 +34,7 @@ Take a note and remove its harmonic 1, the fundamental, the very pitch you would
 
 A phone's small speaker does this to every bass note, and you still follow the bass line.
 
-{hearing research} So the ear is not reading off the lowest thing in the air. It finds the harmonic series that fits what is there, and hears that series' bottom note, whether or not anything is sounding at the bottom. August Seebeck reported it in 1841. The standard name is **virtual pitch**; you will also meet "the missing fundamental".
+{hearing research} So the ear is not reading off the lowest thing in the air. It finds the harmonic series that fits what is there, and hears that series' bottom note, whether or not anything is sounding at the bottom. August Seebeck reported it in 1841. A standard name is **virtual pitch**; you will also meet "the missing fundamental" and "residue pitch".
 
 ## A platform with holes
 
@@ -65,9 +65,9 @@ Those three notes are a root, its major 3rd and its 5th. That is a major chord: 
 
 An octave up or down is the same note again, so doubling or halving a plank's number never changes which note it is. Halve 4 twice and you are on plank 1: the note on plank 4 is the bottom note itself. Halve 6 once and you are on plank 3.
 
-Everything the three strings sound lies on one platform. So your ear does what it did a moment ago. It hears one thing, and gives it the pitch of the platform's bottom note, which is the chord's own root, two octaves down.
+Everything the three strings sound lies on one platform. So your ear does what it did a moment ago. It tends to hear one thing, and the note it hears it on is the platform's bottom note: the chord's own root. (The bottom plank is that root, two octaves down.)
 
-{hearing research} This is **fusion** (the word is Carl Stumpf's, from 1890): tones that fit one series tend to be heard as one sound. This book calls the bottom note a chord fuses onto its **virtual root**. That is our short form for "the root, heard as a virtual pitch".
+{hearing research} This is **fusion**: tones that fit one series tend to be heard as one sound. (The word is Carl Stumpf's, from 1890, for two tones heard as one.) This book calls the bottom note a chord fuses onto its **virtual root**. That is our short form for "the root, heard as a virtual pitch".
 
 ::listen series-to-chord "Hear one note's harmonics turn into a chord"
   > First one low A with only its harmonics 4, 5, 6, 8, 10 and 12 switched on. Then an A major chord played as three separate notes. The same sound, reached from both sides.
@@ -133,7 +133,7 @@ A platform that holds E, G and B does exist. It belongs to a very low C, a note 
 
 The chord is as good as ever. But it is no longer one note. It is three notes that get on well. Your ear still takes E as its root, only less firmly.
 
-::listen chord-with-root "Hear each chord with its platform's bottom note"
+::listen chord-with-root "Hear each chord with its platform's note underneath"
   > E major, then E major with a low E added underneath: heavier, and nothing else changes. Then E minor, and E minor with a low C underneath: the chord changes its name.
 
 :::intermediate The minor chord, by the same three steps | E, G and B all lie on one series. Whose?
@@ -164,7 +164,9 @@ Sound the hidden note and the chord becomes the top of a major 7th chord, 8 : 10
 | Diminished (B D F) | 5 : 6 : 7 | 5 : 3 : 7 | two octaves and a major 3rd under its lowest note (G) | with the F at harmonic 7; in the key's own tuning it is 45 : 54 : 64, the F 27.3¢ higher, which folds to 45 : 27 : 1 with the F holding the 1 |
 | Augmented (C E G♯) | 16 : 20 : 25 | 1 : 5 : 25 | four octaves under the root (C) | no perfect 5th; 25 is 5 × 5, the 3rd's own major 3rd |
 
-The further up its series a chord sits, the more holes its platform has and the less firmly it fuses. The augmented chord has a second trouble: on the frets it cuts the octave into three equal parts, so any of its notes can be taken as the root.
+The further up its series a chord sits, the more holes its platform has; on this book's reading, the less firmly it should fuse. The augmented chord has a second trouble: on the frets it cuts the octave into three equal parts, so any of its notes can be taken as the root.
+
+The platform figure reads each distance in frets one fixed way (six frets as 45/32, eight as 8/5). So for these two chords it shows another pure reading than this table's: 160 : 192 : 225 for the diminished chord and 20 : 25 : 32 for the augmented.
 
 :::
 
@@ -185,7 +187,7 @@ One more thing, and it is small. The frets do not put your strings exactly on th
 The 5th is as good as on. The major 3rd is a little high, by about a seventh of a fret: the same gap you heard beating in Chapter 2.
 
 ::figure triad-family
-  > An A major chord as three rows of harmonics, and above them the one low series they all fit, with planks 4, 5 and 6 marked. Switch from "pure" to "on the frets": the 3rd's row slides up a little, and its meeting places open into slow beats.
+  > An A major chord as three rows of harmonics, and above them the one low series they all fit, with planks 4, 5 and 6 marked. Switch from "pure" to "on the frets": the 3rd's row slides up a little, and its meeting places open into beats, about 9 and 15 a second.
 
 The ear's plank-finding is forgiving. The chord still fuses, and the small miss is heard as a gentle shimmer. [[ch06]] is about why the frets are where they are.
 
@@ -216,11 +218,11 @@ You need the open E and E minor chords.
 
 1. **One note.** Strum an open E chord and let it ring. Hum the one note you hear it as. Now pluck the low E string alone: the same note, in whatever octave your voice chose.
 2. **Three notes.** Lift the finger from the G string's 1st fret: E minor. Listen for the chord coming apart into notes. Put the finger back, and hear them close up again.
-3. **Where plank 5 is.** Sound the low E string's chime just short of the 4th fret: a G♯. Against it, play the G string at the 1st fret, also G♯. You hear a wobble about three times a second. The low string is saying where plank 5 is, and the fret is a little above it.
+3. **Where plank 5 is.** Sound the low E string's chime just short of the 4th fret: a G♯. Against it, play the G string at the 1st fret: the G♯ an octave lower, whose harmonic 2 sits beside the chime. You hear a wobble about three times a second. The low string is saying where plank 5 is, and the fret is a little above it.
 
 ## What this changes
 
-A **root** is not a naming rule. It is the note your ear supplies.
+A **root** is more than a naming rule. In a major chord it is the note your ear supplies.
 
 And this is the idea the app is built on. A major chord's 3rd and 5th are close to harmonics of its root, so the three notes sound as one. On the map, that chord is one triangle.
 
@@ -238,7 +240,7 @@ Twice now a fret has sat a little off the place a string's own harmonics point t
 ## Try it
 
 - **Ear** Play "Hear a note lose its fundamental and keep its pitch" with your eyes shut. Does the pitch ever change? (No.)
-- **Ear** In the platform figure, set any chord and guess its bottom note before you press "find the platform". *(Intermediate)*
+- **Ear** In the platform figure, set a major or a minor chord with any of its notes lowest (move the notes by frets), and guess its bottom note before you press "find the platform". *(Intermediate)*
 - **Neck** Play E, E minor, E. Then A, A minor, A. Listen each time for one note opening into three and closing again.
 - **Neck** Play a C chord three ways, with C, with E and with G as the lowest note. Hum the root each time. Does it move? (No.) *(Intermediate)*
 - **Figure** In the platform figure, stand notes on planks 3, 4 and 5. What chord is it? (The same major chord, with its 5th lowest.)
@@ -262,5 +264,5 @@ Twice now a fret has sat a little off the place a string's own harmonics point t
 - Terhardt (1974, 1982), chord roots as virtual pitches; Parncutt, "Revision of Terhardt's psychoacoustical model of the root(s) of a musical chord", Music Perception 6(1), 65-93 (1988). From Parncutt et al. 2019 (Music Perception 36, 406-430) and Parncutt 2014 (Musicae Scientiae): "Terhardt's (1974, 1982) claim that chord roots are virtual pitches"; "Terhardt's theory predicts that the minor triad has a more ambiguous root than the major triad"; "The C-minor triad (C E-flat G) typically evokes or implies pitches at C, E-flat, G and F/A-flat, in that order of salience"; "Parncutt (1988) predicted that an A-minor triad (ACE) evokes weak pitches at D and F". No weights are printed.
 - Moore, Glasberg and Peters, "Thresholds for hearing mistuned partials as separate tones in harmonic complexes", JASA 80, 479-483 (1986): "For most conditions the thresholds fell between 1% and 3% of the harmonic frequency, depending on the subject." https://web.mit.edu/9.35/www/archives/2020/auditory/papers/MooreGlasbergPeters1986.pdf
 -->
-<!-- verify: Schouten's "residue" (1940) and Bregman's Auditory Scene Analysis (1990; harmonicity as a cue for grouping) are in the outline but not printed: the first is not needed, the second could not be quoted from an opened source. -->
-<!-- verify: that the ear's difference tones are the right name for the "separate effect" in the math section is standard (combination tones); no source was opened for it today. -->
+<!-- checked 2026-12-15 (review RR3A): Schouten's "residue" (1940) and Bregman's Auditory Scene Analysis (1990; harmonicity as a cue for grouping) are in the outline but not printed: the first is not needed, the second could not be quoted from an opened source. -->
+<!-- checked 2026-12-15 (review RR3A): that the ear's difference tones are the right name for the "separate effect" in the math section is standard (combination tones); no source was opened for it today. -->

@@ -106,7 +106,7 @@ In hertz, with A = 440: the fretted E is 440·2^(−5/12) = 329.63 against 330; 
 Let the note ring, and the picture can run through time as well.
 
 ::figure spectrogram
-  > The same note from pluck to silence. Time runs left to right and pitch runs upward; each harmonic is one level line, brighter where it is stronger. Pluck the string and watch the lines appear together and fade.
+  > The same note from pluck to silence. Time runs left to right and frequency (swings a second) runs upward; the harmonics are level lines, evenly spaced, 110 apart, brighter where they are stronger. Pluck the string and watch the lines appear together and fade.
 
 ::figure plate
   > A recording, not a drawing: one plucked note on a real guitar, pictured the same way. Find the ladder of evenly spaced lines; those are its harmonics. Then look for what the drawn string leaves out: the smear of noise at the instant of the pluck, and the upper lines fading before the lower ones.
