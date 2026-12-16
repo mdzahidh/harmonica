@@ -49,8 +49,9 @@ export interface FrameOpts {
   sp?: number; shade?: boolean; onPick?: (i: number) => void;
   /** an "All boxes" pill at the row's right end, after the boxes' names: on when the whole neck is shown */
   all?: { on: boolean; pick: () => void };
-  /** a chord on display: each box named by the shape the chord takes there (shapes[i] for all[i]), not the key's */
-  chord?: { name: string; shapes: string[]; minor?: boolean };
+  /** a chord on display: each box named by the shape the chord takes there (shapes[i] for all[i]), not the key's;
+   *  `again`, the shape drawn in the lowest box's copy, 12 frets up */
+  chord?: { name: string; shapes: string[]; minor?: boolean; again?: string };
   /** per box: why it has nothing to show (dimmed, not picked by a click), or null */
   none?: (string | null)[];
   /** every box's frame drawn, the lowest box's copy too (all boxes on) */
@@ -75,12 +76,6 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   const copy = all[0]?.again;
   if (o.frames) for (const b of [...all, ...(copy ? [copy] : [])]) svg.append(band(b, y(5) - 9, y(0) + 9, fw, true));
   else if (shade) for (const b of [bx, ...(bx === all[0] && copy ? [copy] : [])]) svg.append(band(b, y(5) - 9, y(0) + 9, fw));
-  // the copy's own name, for a reader who points at it (no sixth button: it is the same box)
-  if (copy) {
-    const [c1, c2] = bandX(copy, fw), hit = S('rect', { x: c1, y: y(5) - 9, width: c2 - c1, height: y(0) - y(5) + 18, class: 'fd-copy-hit' });
-    hit.append(S('title', {}, `The ${all[0].shape} box (${shapeNo(all[0].shape)}) again, 12 frets up, the 12th fret its new nut: frets ${copy.lo}–${copy.hi}, the same fingering. Click to pick it`));
-    svg.append(hit);
-  }
   for (let s = 0; s < 6; s++) svg.append(
     S('text', { x: 2, y: y(s) + 4, class: 'fd-pos' }, STRING_NAMES[s]),
     S('line', { x1: X0, y1: y(s), x2: X0 + FW * N, y2: y(s), class: 'fd-str' }));
@@ -100,9 +95,12 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   // "E shape" ("Em shape" for a minor chord), with no number: a number is a box's, and the chord's shape in a box is mostly not that box's letter
   // (RRA2). "shape" for a chord's form, "box" for the position (decision 7); never a bare letter, which would read
   // as a note or a chord; where boxes overlap so much that two names would touch (E major's E and D boxes, a fret
-  // apart), they part just enough
+  // apart), they part just enough. The lowest box's copy, 12 frets up, has a button of its own over it (F35): the
+  // same name and number, picking the same box, so both light together
   const PILL = narrow ? 36 : 70, GAP = 3, TOP = 4, PH = narrow ? 31 : 20;
-  const mid = all.map(b => { const [x1, x2] = bandX(b, fw); return (x1 + x2) / 2; }), cxs = [...mid];
+  const labs = [...all.map((b, i) => ({ b, i, up: false })), ...(copy ? [{ b: copy, i: 0, up: true }] : [])]
+    .map(l => ({ ...l, mid: (bandX(l.b, fw)[0] + bandX(l.b, fw)[1]) / 2 })).sort((p, q) => p.mid - q.mid);
+  const cxs = labs.map(l => l.mid);
   const D = PILL + GAP, lo = PILL / 2 + 2, end = W - 2 - PILL / 2, hi = o.all ? end - D : end;
   for (let it = 0; it < 60; it++) {          // touching neighbours part evenly, each pair a half each way
     for (let j = 1; j < cxs.length; j++) {
@@ -111,19 +109,21 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     }
     for (let j = 0; j < cxs.length; j++) cxs[j] = Math.min(hi, Math.max(lo, cxs[j]));
   }
-  for (const [i, b] of all.entries()) {
-    const cx = cxs[i], top = TOP, on = shade && b === bx, no = shapeNo(b.shape);
+  for (const [k, { b, i, up }] of labs.entries()) {
+    const cx = cxs[k], top = TOP, on = shade && all[i] === bx, no = shapeNo(b.shape);
     // a minor chord's form by the players' name, "Em shape", "Am shape" (decision 28); the box keeps its letter
-    const shL = o.chord?.shapes[i] ?? b.shape, sh = shL && o.chord?.minor ? `${shL}m` : shL, home = `${b.shape}${minor ? 'm' : ''}`;
+    const shL = (up ? o.chord?.again : undefined) ?? o.chord?.shapes[i] ?? b.shape, sh = shL && o.chord?.minor ? `${shL}m` : shL, home = `${b.shape}${minor ? 'm' : ''}`;
     const why = o.none?.[i] ?? null;
-    const g = S('g', { class: 'boxlab' + (on ? ' on' : '') + (why ? ' none' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(on),
+    const g = S('g', { class: 'boxlab' + (up ? ' again' : '') + (on ? ' on' : '') + (why ? ' none' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(on),
       ...(why ? { 'aria-disabled': 'true' } : {}),
-      'aria-label': o.chord && why ? `The ${b.shape} box (${no}), ${fretsSaid(b, ' to ')}: ${why}`
+      'aria-label': up ? (o.chord && sh && !why ? `${o.chord.name} in its ${sh} shape, in the ${b.shape} box (${no}) 12 frets up, frets ${b.lo} to ${b.hi}` : `The ${b.shape} box (${no}) 12 frets up, frets ${b.lo} to ${b.hi}`)
+        : o.chord && why ? `The ${b.shape} box (${no}), ${fretsSaid(b, ' to ')}: ${why}`
         : o.chord && sh ? `${o.chord.name} in its ${sh} shape, in the ${b.shape} box (${shapeNo(b.shape)}), ${fretsSaid(b, ' to ')}`
         : `The ${b.shape} box (${no}), ${fretsSaid(b, ' to ')}` });
     // (with a chord: the shape it takes in this box, under the box's name; nothing under a box that offers none, RR2F9)
     if (o.chord && !why && sh) g.append(S('text', { x: cx, y: top + PH + 12, 'text-anchor': 'middle', class: 'sh' }, `${sh} shape`));
-    g.append(S('title', {}, why ?? (o.chord && !sh ? `No ${o.chord.name} shape fits ${keyName}’s ${b.shape} box (box ${no}), frets ${b.lo}–${b.hi}`
+    g.append(S('title', {}, up ? `The ${b.shape} box of ${keyName} (box ${no}) 12 frets up, frets ${b.lo}–${b.hi}: the box at the nut moved 12 frets, the 12th fret its new nut, the same fingering${o.chord && sh && !why ? `; ${o.chord.name} in its ${sh} shape` : ''}. Click to pick it`
+      : why ?? (o.chord && !sh ? `No ${o.chord.name} shape fits ${keyName}’s ${b.shape} box (box ${no}), frets ${b.lo}–${b.hi}`
       : o.chord ? `${o.chord.name} in its ${sh} shape, in ${keyName}’s ${b.shape} box (box ${shapeNo(b.shape)}), ${fretsSaid(b, '–')}`
       : b.up && b.again ? `The ${b.shape} box of ${keyName} at the nut, frets ${b.lo}–${b.hi}: its notes, with open strings; the home chord’s ${home} shape would need frets below the nut, so it is played an octave up, from the 11th fret, by the box’s copy (frets ${b.again.lo}–${b.again.hi}): box ${no}, numbered from the E box (root on the 6th string)`
       : `The ${b.shape} box of ${keyName}, ${fretsSaid(b, '–')}, where its home chord takes the ${home} shape: box ${no}, numbered from the E box (root on the 6th string)`

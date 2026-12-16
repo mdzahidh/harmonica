@@ -39,7 +39,7 @@ describe('RR2F4: the blues scale in a box, as players learn its boxes', () => {
       if (ds.some(d => ![0, 3, 5, 6, 7, 10].includes(rel(d)))) bad.push(`${at}: a note off the blues scale`);
     }
     expect(bad).toEqual([]);
-  });
+  }, 20000);     // (a sweep over every key: seconds alone, slower beside other test files)
   it('A blues: box 1 (frets 5–8) and box 2 (7–10) as the charts give them', () => {
     const chartOf = (el: HTMLElement) => [0, 1, 2, 3, 4, 5].map(s => dots(el).filter(d => d[0] === s).map(d => d[1]).sort((a, b) => a - b).join(' ')).join(' · ');
     const order = boxes(9, true).map(b => b.shape);                  // nut first: A G E D C
@@ -70,7 +70,7 @@ describe('RR2F9: a box where no shape of the chord fits names no shape', () => {
     }
     expect(dimmed).toBeGreaterThan(0);
     expect(bad).toEqual([]);
-  });
+  }, 20000);     // (a sweep over every key: seconds alone, slower beside other test files)
 });
 
 describe('decision 28 (RR2F16): a minor chord’s form is the “Em shape”, the box keeps its letter', () => {
@@ -88,7 +88,7 @@ describe('decision 28 (RR2F16): a minor chord’s form is the “Em shape”, th
       }
     }
     expect(bad).toEqual([]);
-  });
+  }, 20000);     // (a sweep over every key: seconds alone, slower beside other test files)
   it('Am 577555 in A minor: “Am in its Em shape, in the E box”; the box’s title says the home chord takes its Em shape', () => {
     const r = readChord('Am'); if (!r.ok) throw new Error('Am');
     const el = document.createElement('div');

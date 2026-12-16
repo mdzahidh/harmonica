@@ -88,7 +88,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | neck-dock | The fretboard under the map: the scale, its modes, the chord (`neckDock.ts`, `neck.ts`) | NECK-1, NECK-3 |
 | box-shapes | The five boxes, each naming the shape of the chord in it, "Em shape" for a minor chord (`voicings.ts`, `neck.ts`) | NECK-2 |
-| box-repeat | The lowest box again 12 frets up, the 12th fret its new nut, lit with it; the neck runs to fret 17 (`voicings.ts`, `neck.ts`, `neckDock.ts`) | NECK-4 |
+| box-repeat | The lowest box again 12 frets up, the 12th fret its new nut, with its own button (same name and number) and lit with it; the neck runs to fret 17 (`voicings.ts`, `neck.ts`, `neckDock.ts`) | NECK-4 |
 
 ### VOIC — Voicings a hand can play
 
