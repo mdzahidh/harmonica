@@ -60,7 +60,9 @@ A term (`terms`, `[[term:id]]`) is one entry in one place, never two: a knowledg
 `symbols.md`. Where a term is taught is not written: it is the first chapter whose `terms` list it. A term with no
 entry yet shows as plain text, and the book's tests list it as still to write.
 
-`symbols.md`, "Reading the symbols", groups the marks as the eye meets them:
+`symbols.md`, "Reading the symbols", groups the marks as the eye meets them, in tables, shown as written (decision
+39). The first column is the symbol; a row whose symbol ends `{#id}` is a term's entry, and its card reads the row's
+own "Read it", "What it means" and "Example" cells. A row with no id is shown and is no term.
 
 ```
 ---
@@ -70,17 +72,19 @@ One or two sentences of introduction.
 
 ## On a note
 
-### ♯ {#sharp}
-Read "sharp". The note a half step (one fret) above: C♯ is one fret above C. (This first paragraph is the card.)
+| Symbol | Read it | What it means | Example | First taught |
+|---|---|---|---|---|
+| ¢ {#cent} | cents | hundredths of a fret | a pure 5th is 702.0¢ | [[ch04]], Intermediate |
 
-More, if needed.
+Notes on other conventions, as paragraphs.
 ```
 
 ## Sections and the app's links (decision 39: the knowledge base is the book)
 
 - Every `## Heading` and every marked section has an id: the one written at the heading's end, `## A note you never plucked {#pluck}`, or else the heading made lowercase with its words joined by hyphens. Ids are unique within a chapter. The address of a section is `book:ch01#pluck`.
 - `absorbs:` names, for each knowledge-base article the chapter replaces, the section that tells it: `absorbs: [harmonics@pluck, comma@the-comma-named]`. The app's every link to that article (an ⓘ's "More", `[[kb:harmonics]]`) opens the book at that section, opening a folded level section if the section is inside one. A bare article id (no `@`) opens the chapter's top.
-- An article no chapter absorbs lives only as its term card in the lookup; a test lists any link in the app that lands on neither a section nor a card.
+- An article no chapter absorbs lives only as its term card in the lookup (and its own entry while it exists); a test lists any link in the app that lands on neither a section nor a card.
+- The tour (`tour-*.md`, `id: tour`, `part: "Start here"`, `order: 0`) opens the book, unnumbered, above Part I; `[[tour]]` links to it. A chapter file whose id the contents does not plan is a draft.
 
 ## Length (Zahid: "not too wordy … not a wall of text")
 

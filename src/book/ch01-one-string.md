@@ -17,7 +17,7 @@ absorbs: [harmonics@many-ways]
 
 ## A note you never plucked
 
-In the tour you chimed three notes on one open string and were told they are harmonics; this chapter asks where a chime comes from, starting with the plainest one.
+In [[tour|the tour]] you chimed three notes on one open string and were told they are harmonics; this chapter asks where a chime comes from, starting with the plainest one.
 
 You need a guitar, in tune. Lay a fingertip on the A string, right over the 12th fret. Don't press; just touch. Pluck, and lift the finger.
 

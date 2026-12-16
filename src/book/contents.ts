@@ -15,6 +15,10 @@ export interface Part { no: string; title: string; chapters: Entry[] }
 const e = (n: number | string, title: string, question: string): Entry =>
   ({ id: typeof n === 'number' ? `ch${String(n).padStart(2, '0')}` : `br${n}`, no: String(n), title, question });
 
+/** the unnumbered tour that opens the book, above Part I, under "Start here" (decision 40): src/book/tour-*.md */
+export const TOUR: Entry = { id: 'tour', no: '', title: 'The tour', question: '' };
+export const START_HERE = 'Start here';
+
 export const CONTENTS: Part[] = [
   { no: 'I', title: 'Why notes agree', chapters: [
     e(1, 'One string, many notes', 'Where does the chime over the 12th fret come from?'),

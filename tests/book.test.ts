@@ -30,7 +30,7 @@ describe('the book: chapters and directives', () => {
   });
   it('every directive in Chapter 1 is one the app builds', () => {
     const bs = flat(ch1.blocks);
-    expect(bs.filter(b => b.kind === 'figure').map(b => b.kind === 'figure' && b.id).sort()).toEqual([...FIGURES].sort());
+    expect(bs.filter(b => b.kind === 'figure').map(b => b.kind === 'figure' && b.id).sort()).toEqual(['harmonic-rows', 'plate', 'spectrogram', 'string']);
     expect(bs.filter(b => b.kind === 'listen').map(b => b.kind === 'listen' && b.id).sort()).toEqual([...LISTENS].sort());
     expect(directives(ch1.blocks).filter(b => b.kind === 'show')).toContainEqual(expect.objectContaining({ key: 'A', chord: 'A', view: 'map' }));
     // the story's deeper parts are in the flow, marked: Intermediate sections and the math

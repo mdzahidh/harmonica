@@ -18,10 +18,10 @@
 // chapter in progress never stops the app). A figure or a sound not yet built parses (it is specified in
 // docs/BOOK_FIGURES.md first), and makes its chapter a draft (decision 13): the build leaves a draft out (the contents
 // lists it as still to come), and development shows it, with a quiet placeholder where the figure will be.
-import { CONTENTS, type Entry } from './contents';
+import { CONTENTS, TOUR, type Entry } from './contents';
 
 /** the figures the book can draw (src/book/figures/) */
-export const FIGURES = ['string', 'harmonic-rows', 'spectrogram', 'plate'] as const;
+export const FIGURES = ['string', 'harmonic-rows', 'spectrogram', 'plate', 'interval-table'] as const;
 /** the sounds the book can play (listen.ts) */
 export const LISTENS = ['build-up', 'touch-12', 'solo-3', 'pluck-point'] as const;
 export type FigureId = typeof FIGURES[number];
@@ -42,9 +42,9 @@ export type Block =
   | { kind: 'figure'; id: string; params: Record<string, string>; caption: string }
   | { kind: 'listen'; id: string; label: string; caption: string }
   | Show
-  | { kind: 'section'; mark: Mark; title: string; teaser: string; blocks: Block[] }
-  | { kind: 'worked'; title: string; blocks: Block[] }
-  | { kind: 'try'; title: string; items: TryItem[] };
+  | { kind: 'section'; mark: Mark; title: string; teaser: string; blocks: Block[]; /** its id (decision 39) */ id: string }
+  | { kind: 'worked'; title: string; blocks: Block[]; id: string }
+  | { kind: 'try'; title: string; items: TryItem[]; id: string };
 
 export interface Chapter {
   id: string; title: string; part: string; order: number; question: string; summary: string;
@@ -58,11 +58,23 @@ export interface Chapter {
   next: string;
   /** the reference articles whose story this chapter tells: each gains a line "The story: …" */
   absorbs: string[];
+  /** for an absorbed article, the section that tells it (`absorbs: [harmonics@many-ways]`, decision 39); none: the chapter's top */
+  absorbAt: Record<string, string>;
   blocks: Block[];
   /** not finished (decision 13): `draft: true`, or a figure or sound it asks for is not built yet */
   draft: boolean;
   /** why the file could not be read, if it could not (it is then a draft) */
   error?: string;
+}
+
+// ---------------------------------------------------------------- section ids (decision 39)
+/** a heading's id: the lowercase words joined by hyphens (marks and punctuation dropped) */
+export const slug = (t: string) => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+/** a heading with its id: the one written at its end (`… {#pluck}`), or its slug */
+export function headingId(raw: string): { title: string; id: string } {
+  const m = raw.trim().match(/^(.*?)\s*\{#([\w-]+)\}$/);
+  return m ? { title: m[1], id: m[2] } : { title: raw.trim(), id: slug(raw) };
 }
 
 // ---------------------------------------------------------------- the front matter
@@ -93,12 +105,12 @@ export function parseChapter(text: string): Chapter {
   if (!m) throw new Error('a chapter starts with its front matter');
   const meta = frontMatter(m[1]), s = (k: string) => (typeof meta[k] === 'string' ? meta[k] as string : '');
   if (!s('id') || !s('title')) throw new Error('a chapter needs an id and a title');
-  // (a section's {#id}, decision 39, is not shown in its heading; the explorer reads it)
-  const body = m[2].replace(/<!--[\s\S]*?-->/g, '').replace(/[ \t]*\{#[\w-]+\}(?=[ \t]*(\||$))/gm, '');
+  // (a heading's {#id}, decision 39, is read where the heading is: headingId; the page does not show it)
+  const body = m[2].replace(/<!--[\s\S]*?-->/g, '');
   const blocks = parseBlocks(body.split('\n'), s('id'));
   return { id: s('id'), title: s('title'), part: s('part'), order: s('order') ? +s('order') : 99, question: s('question'),
     summary: s('summary'), needs: list(meta.needs), after: list(meta.after), terms: list(meta.terms), next: s('next'),
-    absorbs: list(meta.absorbs).map(a => a.split('@')[0]), blocks,   // (article@section: the section is read by the explorer, decision 39)
+    absorbs: list(meta.absorbs).map(a => a.split('@')[0]), absorbAt: Object.fromEntries(list(meta.absorbs).filter(a => a.includes('@')).map(a => a.split('@') as [string, string])), blocks,
     draft: s('draft') === 'true' || unbuilt(blocks).length > 0 };
 }
 
@@ -191,15 +203,16 @@ function parseBlocks(lines: string[], where: string): Block[] {
       for (; j < lines.length; j++) { const u = lines[j].trim(); if (u === ':::') { if (!depth) break; depth--; } else if (u.startsWith(':::')) depth++; }
       if (j >= lines.length) throw new Error(`${where}: the section "${f[2]}" is not closed with :::`);
       flush();
-      out.push({ kind: 'section', mark: f[1] as Mark, title: f[2].trim(), teaser: (f[3] ?? '').trim(), blocks: parseBlocks(lines.slice(i + 1, j), where) });
+      const h = headingId(f[2]);
+      out.push({ kind: 'section', mark: f[1] as Mark, title: h.title, id: h.id, teaser: (f[3] ?? '').trim(), blocks: parseBlocks(lines.slice(i + 1, j), where) });
       i = j; continue;
     }
     const part = t.match(/^##\s+(Worked example|Try it|Key terms)\b(.*)$/i);
     if (part) {
       flush();
-      const end = partEnd(lines, i + 1), inner = lines.slice(i + 1, end), name = part[1].toLowerCase(), title = (part[1] + part[2]).trim();
-      if (name === 'worked example') out.push({ kind: 'worked', title, blocks: parseBlocks(inner, where) });
-      else if (name === 'try it') out.push({ kind: 'try', title, items: parseTries(inner, where) });
+      const end = partEnd(lines, i + 1), inner = lines.slice(i + 1, end), name = part[1].toLowerCase(), { title, id } = headingId(part[1] + part[2]);
+      if (name === 'worked example') out.push({ kind: 'worked', title, id, blocks: parseBlocks(inner, where) });
+      else if (name === 'try it') out.push({ kind: 'try', title, id, items: parseTries(inner, where) });
       // (Key terms: generated from the front matter)
       i = end - 1; continue;
     }
@@ -231,7 +244,7 @@ export const marksOf = (c: Chapter) => new Set(allBlocks(c.blocks).flatMap(b => 
 export const LINK = /\[\[([\w:-]+)(?:\|(.+?))?\]\]/g;
 export type Link = { to: 'chapter' | 'term' | 'article'; id: string };
 export function readLink(target: string): Link {
-  if (/^(ch\d\d|br[A-Z])$/.test(target)) return { to: 'chapter', id: target };
+  if (/^(ch\d\d|br[A-Z]|tour)$/.test(target)) return { to: 'chapter', id: target };
   if (target.startsWith('term:')) return { to: 'term', id: target.slice(5) };
   if (target.startsWith('kb:')) return { to: 'article', id: target.slice(3) };
   return { to: 'article', id: target };
@@ -260,14 +273,19 @@ export function startsOpen(mark: Mark, level: Level, o: { math: boolean; all: bo
 export function loadChapter(path: string, text: string): Chapter {
   try { return parseChapter(text); } catch (e) {
     const id = path.replace(/^.*\/|-.*$|\.md$/g, ''), error = (e as Error).message;
-    return { id, title: id, part: '', order: 99, question: '', summary: '', needs: [], after: [], terms: [], next: '', absorbs: [], draft: true, error,
+    return { id, title: id, part: '', order: 99, question: '', summary: '', needs: [], after: [], terms: [], next: '', absorbs: [], absorbAt: {}, draft: true, error,
       blocks: [{ kind: 'md', text: `This chapter could not be read: ${error}` }] };
   }
 }
 const FILES = import.meta.glob('./ch*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const BREAKOUTS = import.meta.glob('./br*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+/** the tour that opens the book, unnumbered (decision 40) */
+const OPENING = import.meta.glob('./tour*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+/** the ids the contents plans: a chapter file outside them is a draft until it is listed */
+const PLANNED = new Set([TOUR.id, ...CONTENTS.flatMap(p => p.chapters.map(e => e.id))]);
 /** every chapter file, finished or a draft, in reading order */
-export const ALL_CHAPTERS: Chapter[] = Object.entries({ ...FILES, ...BREAKOUTS }).map(([path, text]) => loadChapter(path, text)).sort((a, b) => a.order - b.order);
+export const ALL_CHAPTERS: Chapter[] = Object.entries({ ...OPENING, ...FILES, ...BREAKOUTS }).map(([path, text]) => loadChapter(path, text))
+  .map(c => (PLANNED.has(c.id) ? c : { ...c, draft: true })).sort((a, b) => a.order - b.order);
 /** the chapters finished: what the build shows */
 export const CHAPTERS = ALL_CHAPTERS.filter(c => !c.draft);
 /** the drafts (decision 13): left out of the build; shown while developing, so the writer can read them in place */
@@ -278,6 +296,6 @@ export const chapter = (id: string) => READABLE.find(c => c.id === id);
 /** the chapter that tells an article's story, if one does */
 export const storyOf = (article: string) => CHAPTERS.find(c => c.absorbs.includes(article));
 /** the contents' entry for a chapter id (written or not) */
-export const entry = (id: string): Entry | undefined => CONTENTS.flatMap(p => p.chapters).find(e => e.id === id);
+export const entry = (id: string): Entry | undefined => (id === TOUR.id ? TOUR : CONTENTS.flatMap(p => p.chapters).find(e => e.id === id));
 /** "Chapter 1", "Breakout A" */
-export const chapterNo = (c: { id: string }) => { const e = entry(c.id); return e && /^[A-Z]$/.test(e.no) ? `Breakout ${e.no}` : `Chapter ${e?.no ?? +c.id.slice(2)}`; };
+export const chapterNo = (c: { id: string }) => { if (c.id === TOUR.id) return TOUR.title; const e = entry(c.id); return e && /^[A-Z]$/.test(e.no) ? `Breakout ${e.no}` : `Chapter ${e?.no ?? +c.id.slice(2)}`; };

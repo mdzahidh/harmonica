@@ -18,7 +18,7 @@ absorbs: [intervals@twelve-frets, intervalTable@interval-table]
 
 ## Twelve frets, twelve relatives {#twelve-frets}
 
-The tour gave every note two nearest relatives, its 5th and its major 3rd, and said nothing of the other ten frets; this chapter finds the tie behind each of the twelve, or shows that it has none close.
+[[tour|The tour]] gave every note two nearest relatives, its 5th and its major 3rd, and said nothing of the other ten frets; this chapter finds the tie behind each of the twelve, or shows that it has none close.
 
 Pick a root. Above it there are twelve frets before its octave, and each makes an **interval** with the root.
 

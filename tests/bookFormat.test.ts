@@ -4,7 +4,7 @@
 // term and figure in the written chapters resolves; the contents lists every chapter planned.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALL_CHAPTERS, CHAPTERS, DRAFT_CHAPTERS, FIGURES, LISTENS, allBlocks, chapterNo, entry, frontMatter, linksOf, loadChapter, marksOf, parseChapter, readLink, startsOpen, unbuilt, type Block, type Chapter } from '../src/book/book';
-import { CONTENTS } from '../src/book/contents';
+import { CONTENTS, START_HERE, TOUR } from '../src/book/contents';
 import { SYMBOLS, clashes, parseSymbols, term } from '../src/book/lookup';
 import { renderChapter } from '../src/book/render';
 import { ARTICLES, DRAFTS } from '../src/view/kbData';
@@ -73,12 +73,25 @@ describe('the book format: the body', () => {
     const c = parseChapter(doc('See [[ch05]] and [[term:node|a node]].\n\n:::math M | Why [[kb:cents]]?\nx\n:::', 'needs: [ch01]\nterms: [node]\n'));
     expect(linksOf(c).map(l => `${l.to}:${l.id}`).sort()).toEqual(['article:cents', 'chapter:ch01', 'chapter:ch05', 'term:node', 'term:node'].sort());
   });
-  it('symbols.md: groups of entries, each with its id; an entry with no id is an error', () => {
-    const s = parseSymbols('---\ntitle: Reading the symbols\n---\nFind a mark by its look.\n\n## On a note\n\n### ♯ {#sharp}\nRead "sharp": a half step up.\n\nMore.\n\n### ♭ {#flat}\nA half step down.\n\n## In numbers\n\n### a : b {#ratio}\nA ratio.');
+  it('symbols.md: groups of tables, as written; a row whose symbol ends {#id} is a term’s entry, its card read from its cells', () => {
+    const s = parseSymbols('---\ntitle: Reading the symbols\n---\nFind a mark by its look.\n\n## On a note\n\n| Symbol | Read it | What it means | Example |\n|---|---|---|---|\n| ♯ {#sharp} | sharp | one fret higher | C♯ is one fret above C |\n| ♭ | flat | one fret lower | E♭ |\n\nOther conventions.\n\n## In numbers\n\n| Symbol | Read it | What it means |\n|---|---|---|\n| 3/2 {#ratio} | "three to two" | a ratio |');
     expect(s.title).toBe('Reading the symbols'); expect(s.intro).toBe('Find a mark by its look.');
-    expect(s.groups.map(g => [g.title, g.entries.map(e => [e.id, e.symbol])])).toEqual([['On a note', [['sharp', '♯'], ['flat', '♭']]], ['In numbers', [['ratio', 'a : b']]]]);
-    expect(s.groups[0].entries[0].body).toBe('Read "sharp": a half step up.\n\nMore.');
-    expect(() => parseSymbols('## G\n\n### ♯\nx')).toThrow(/needs its id/);
+    expect(s.groups.map(g => [g.title, g.entries.map(e => [e.id, e.symbol])])).toEqual([['On a note', [['sharp', '♯']]], ['In numbers', [['ratio', '3/2']]]]);
+    expect(s.groups[0].entries[0].body).toBe('Read “sharp”. One fret higher. For example: C♯ is one fret above C.');
+    expect(s.groups[1].entries[0].body).toBe('Read "three to two". A ratio.');
+    expect(s.groups[0].body).toMatch(/^\| Symbol[\s\S]*\| ♭ \| flat[\s\S]*Other conventions\.$/);
+    expect(() => parseSymbols('## G\n\n### ♯\nx')).toThrow(/table row/);
+  });
+  it('the symbols page in the app: its tables are drawn as written, and every row with an id is found by it', async () => {
+    const { markdown } = await import('../src/view/kb');
+    expect(SYMBOLS).not.toBeNull();
+    const ids = SYMBOLS!.groups.flatMap(g => g.entries.map(e => e.id));
+    expect(ids.length).toBeGreaterThan(10);
+    const page = document.createElement('article');
+    for (const g of SYMBOLS!.groups) page.append(...markdown(g.body));
+    expect(page.querySelectorAll('table').length).toBe(SYMBOLS!.groups.filter(g => g.body.includes('|')).length);
+    for (const id of ids) expect(page.querySelector(`tr[data-term="${id}"]`), id).not.toBeNull();
+    expect(page.textContent).not.toMatch(/\{#/);
   });
 });
 
@@ -143,15 +156,16 @@ describe('the book: what starts open', () => {
 });
 
 describe('the book: every link, term and figure resolves', () => {
-  const planned = new Set(CONTENTS.flatMap(p => p.chapters.map(e => e.id)));
+  const planned = new Set([TOUR.id, ...CONTENTS.flatMap(p => p.chapters.map(e => e.id))]);
   // a key term (front matter) whose lookup entry is not written yet (RR6.17, decision 38: the lookup is written for the
   // reviewer release) is shown as plain text and listed below; a term linked in the text must have its entry
   const keyTermsOnly = (c: Chapter, id: string) => c.terms.includes(id) && !allBlocks(c.blocks).some(b => b.kind === 'md' && b.text.includes(`[[term:${id}`));
   it('the contents: five parts, 22 chapters and two breakouts, each id once; every written chapter is in it, in its part', () => {
     const ids = CONTENTS.flatMap(p => p.chapters.map(e => e.id));
     expect(CONTENTS.map(p => p.no)).toEqual(['I', 'II', 'III', 'IV', 'V']);
-    expect(ids.length).toBe(24); expect(planned.size).toBe(24);
+    expect(ids.length).toBe(24); expect(planned.size).toBe(25);
     for (const c of ALL_CHAPTERS) {
+      if (c.id === TOUR.id) { expect(c.part, c.id).toBe(START_HERE); expect(c.order).toBe(0); continue; }   // (the unnumbered tour, decision 40)
       expect(planned.has(c.id), c.id).toBe(true);
       const part = CONTENTS.find(p => p.chapters.some(e => e.id === c.id))!;
       expect(c.part, c.id).toBe(`${part.no} · ${part.title}`);
@@ -215,7 +229,7 @@ describe('the book: a term’s card', () => {
     const card = page.querySelector('.book-card')!;
     expect(card.querySelector('b')!.textContent).toBe(ARTICLES.get('harmonics')!.title);
     expect(card.textContent).toContain(ARTICLES.get('harmonics')!.summary.slice(0, 30));
-    expect(card.textContent).toContain('The full entry');
+    expect(card.textContent).toContain('Read it in the book');   // (harmonics is told in Chapter 1, decision 39)
     expect(b.getAttribute('aria-expanded')).toBe('true');
     b.click(); expect(page.querySelector('.book-card')).toBeNull();
     b.click(); (page.querySelector('.book-card .x-close') as HTMLButtonElement).click(); expect(page.querySelector('.book-card')).toBeNull();
