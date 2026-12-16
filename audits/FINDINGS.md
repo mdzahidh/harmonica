@@ -39,7 +39,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
-| U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | fixed 2026-12-15 F33 (on laptop windows down to 1280 × 690 and 1366 × 650 the map keeps the key's region at the readable size: LAYOUT-8, `laptop-sizes`) |
+| U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | fixed 2026-12-15 2632fa0 (F33: on laptop windows down to 1280 × 690 and 1366 × 650 the map keeps the key's region at the readable size: LAYOUT-8, `laptop-sizes`) |
 | RR2D-low | Low | Pass D's nine Low points (RR2D13–RR2D21): D13–D18 fixed (RR6.18); D19 (the app's own cadence labels in lower case, the modal cadence names said to be rock and pop analysis: decision 30), D20 (melodic minor first for a home minor-major 7th: decision 31) and D11's second half (F/G, Dm7/G read as the sus dominant: decision 32) fixed in RR6.22; D21 nothing wrong | THEORY-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | fixed 2026-12-15 RR6.22 |
 | RR2F-low | Low | Pass F's nine Low points (RR2F9–RR2F17): F9–F11, F13–F15 fixed (RR6.20, RR6.21); F12 (numerals in the Blues panel at Beginner, kept and written down as decision 25's exception: decision 27) and F16 ("Em shape" for a minor chord's form: decision 28) settled in RR6.22; F17 (C♯ or D♭ blues) kept as a convention | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.22 |
 | RR2E1 | Medium | Beginner's note panel carries Roman numerals (decision 25) | LVL-3 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | fixed 2026-12-15 RR6.19 |
