@@ -12,7 +12,7 @@ after:
   - tell "smooth" from "fused", and name a chord that is one and not the other
 terms: [virtual-pitch, fusion, root, virtual-root, octave-equivalence, inversion, harmonicity]
 next: ch04
-absorbs: [harmonicsChords]
+absorbs: [harmonicsChords@major-chord, inversion@root-and-bass]
 ---
 
 ## Six strings, one note
@@ -52,7 +52,7 @@ A separate effect points the same way. The ear itself adds faint tones at the di
 
 :::
 
-## Three notes on planks 4, 5 and 6
+## Three notes on planks 4, 5 and 6 {#major-chord}
 
 So stand three notes on planks 4, 5 and 6.
 
@@ -85,9 +85,19 @@ Everything the three strings sound lies on one platform. So your ear does what i
 
 :::
 
-:::intermediate Root, bass and virtual root | Does the root move when a different note of the chord is lowest?
+:::intermediate Root, bass and virtual root {#root-and-bass} | Does the root move when a different note of the chord is lowest?
 
 It does not. Put the 3rd lowest and the chord is planks 5, 6 and 8. Put the 5th lowest and it is planks 3, 4 and 5. Either way it is the same platform with the same bottom note. Fold out the 2s and they read 5 : 3 : 1 and 3 : 1 : 5: the same three odd numbers, with the root holding the 1. That is why an **inversion** is still the same chord: the **bass** (the lowest note played) has changed, and the **root** has not.
+
+The three forms have names, and a chord symbol shows a bass that is not the root after a slash:
+
+| Lowest note | Name | C major | Written |
+|---|---|---|---|
+| the root | root position | C E G | C |
+| the 3rd | first inversion | E G C | C/E |
+| the 5th | second inversion | G C E | C/G |
+
+{practice} Root position sounds the most settled and second inversion the least. Inversions let a bass line move by step: C, G/B, Am. [[ch18]] plays all three on the neck. Intervals invert as well: [[ch05]].
 
 Jean-Philippe Rameau built his theory of harmony on this in 1722: a chord and its inversions share one root, and the line of roots under a piece, which he called the fundamental bass, is what its harmony follows.
 
@@ -179,16 +189,16 @@ The ear's plank-finding is forgiving. The chord still fuses, and the small miss 
 
 :::advanced Fusion on the frets | How far can a string be from its plank and still belong?
 
-The open E chord against a platform on E1 = 41.20 Hz ("pure minus fret" in cents):
+The open E chord against a platform on E1 = 41.20 Hz. The last column says which way each fretted string misses its plank:
 
-| String | Note | Hz | Plank | The plank's Hz | Pure minus fret |
+| String | Note | Hz | Plank | The plank's Hz | The fret is |
 |---|---|---|---|---|---|
-| 6 | E2 | 82.41 | 2 | 82.41 | 0 |
-| 5 | B2 | 123.47 | 3 | 123.61 | +2.0¢ |
-| 4 | E3 | 164.81 | 4 | 164.81 | 0 |
-| 3 | G♯3 | 207.65 | 5 | 206.02 | −13.7¢ |
-| 2 | B3 | 246.94 | 6 | 247.22 | +2.0¢ |
-| 1 | E4 | 329.63 | 8 | 329.63 | 0 |
+| 6 | E2 | 82.41 | 2 | 82.41 | exact |
+| 5 | B2 | 123.47 | 3 | 123.61 | 2.0¢ flat |
+| 4 | E3 | 164.81 | 4 | 164.81 | exact |
+| 3 | G♯3 | 207.65 | 5 | 206.02 | 13.7¢ sharp |
+| 2 | B3 | 246.94 | 6 | 247.22 | 2.0¢ flat |
+| 1 | E4 | 329.63 | 8 | 329.63 | exact |
 
 In frequency, 13.7¢ is 0.8 %. For comparison, the fret's ♭7 is 31.2¢ above harmonic 7: 1.8 %.
 

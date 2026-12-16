@@ -12,7 +12,7 @@ after:
   - name three endings and say what each does
 terms: [tonic, subdominant, dominant, dominant-7th, leading-tone, cadence, authentic-cadence, plagal-cadence, deceptive-cadence, half-cadence, predominant]
 next: ch12
-absorbs: [function, v7, tritone]
+absorbs: [function@three-jobs, v7@pull, tritone@pull]
 ---
 
 ## One chord arrives
@@ -21,7 +21,7 @@ Play C, F, G and stop. The G hangs in the air. Now play C after it, and the phra
 
 Nothing about the G chord is rough. It is planks 4, 5 and 6 of its own root, as well made as the C. So why can it not stay, and why does C sound like arriving?
 
-## Three jobs
+## Three jobs {#three-jobs}
 
 In a key, chords do three jobs.
 
@@ -100,11 +100,11 @@ But F and G fuse exactly as well. Each is planks 4, 5 and 6 of its own root. If 
 
 So fusion is not rest. Rest is a fused chord *on the key's middle root*: the place the key's notes are gathered around, and the place the music keeps returning to. The physics says which chords are stable. The key says which stable chord is home.
 
-## The pull is a tritone
+## The pull is a tritone {#pull}
 
 Now the other end. What makes G pull?
 
-Add one note to it, the F from the top of B°. You get G B D F, written **G7** and read "G seven": a **dominant 7th chord**. Its numeral is **V7**.
+Add one note to it, the F from the top of B°. You get G B D F, a major chord with its root's ♭7 on top, written **G7** and read "G seven": a **dominant 7th chord**. Its numeral is **V7**.
 
 G7 holds B and F, the key's only tritone ([[ch10]]). Two things are true of that pair.
 
@@ -137,18 +137,21 @@ So the same four notes have two lives. In a key, V7 is heard by its tritone, and
 
 :::math The tritone, in numbers | Why does a tritone split the octave exactly?
 
-On the frets a tritone is 6 frets, and 6 + 6 = 12. Its ratio is 2^(6/12) = √2 = 1.4142, 600¢, and its inversion is the same size: the only interval of which that is true.
+On the frets a tritone is 6 frets: three whole steps, which is its name. And 6 + 6 = 12. Its ratio is 2^(6/12) = √2 = 1.4142, 600¢, and its inversion is the same size: the only interval of which that is true.
 
 Pure, it is never in the middle.
 
 | Reading | Ratio | Cents |
 |---|---|---|
-| F above B, the key's own notes | 64/45 | 609.8 |
-| B above F, the key's own notes | 45/32 | 590.2 |
+| F above B, the key's own notes: a diminished 5th | 64/45 | 609.8 |
+| B above F, the key's own notes: an augmented 4th | 45/32 | 590.2 |
 | harmonics 5 and 7 (in 4 : 5 : 6 : 7) | 7/5 | 582.5 |
 | its inversion | 10/7 | 617.5 |
+| the map's red band: two pure minor 3rds, B–D–F | 36/25 | 631.3 |
 
 In the pure key both moving notes travel the same distance: B to C is 2 ÷ 15/8 = 16/15, and F to E is 4/3 ÷ 5/4 = 16/15, 111.7¢ each. The tritone 64/45 closes by two of those steps onto the major 3rd 5/4: 64/45 ÷ (16/15)² = 5/4.
+
+Because the tritone halves the octave, the same two frets are the 3 and ♭7 of two dominant 7th chords six frets apart: G7 and D♭7 ([[ch15]]).
 
 :::
 
@@ -192,6 +195,10 @@ A **deceptive cadence**. The textbook names:
 
 The half cadence ends on the pull without answering it: a comma, where the authentic cadence is a full stop.
 
+These four are the textbooks' names. "Mixolydian cadence" (♭VII to I) and "Aeolian cadence" (♭VI, ♭VII, then home) come from the analysis of rock and pop. The app's lower-case labels, such as "rock cadence", are its own descriptions.
+
+{practice} One inversion changes a chord's job. I with its 5th in the bass (C/G), played just before V at a cadence, is heard as a decoration of V and not as home: the **cadential six-four**.
+
 :::
 
 ## In a minor key
@@ -199,6 +206,20 @@ The half cadence ends on the pull without answering it: a comma, where the authe
 A minor key has the same three jobs. But play its own v to i, Em to Am, and listen. It arrives, softly. E minor has no note a half step under A, and no tritone.
 
 So the minor key borrows a leading tone. [[ch13]] is about that one note.
+
+:::intermediate The jobs in a minor key {#minor-jobs} | Which chords of A minor rest, move away and pull?
+
+| Job | Numerals | In A minor |
+|---|---|---|
+| Rest (tonic) | i, ♭III | Am, C |
+| Away (subdominant) | iv, ♭VI, ii° | Dm, F, B° |
+| Pull (dominant) | V, on the borrowed leading tone; v | E, Em |
+
+♭VII, G, stands on the **subtonic**: the ♭7, a whole step under home. It is a dominant without a leading tone. It acts as the V of ♭III (G to C), or it leads to i from a step below: ♭VI, ♭VII, i (F, G, Am). "Subtonic" names the note. It is not a fourth job.
+
+{practice} The filing is a convention, as it is in major. ♭VI also takes home's place in a deceptive cadence: E7 to F.
+
+:::
 
 ## Now on your guitar
 

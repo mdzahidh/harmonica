@@ -12,16 +12,16 @@ after:
   - read and write I, IV and V in any key
 terms: [key, major-scale, whole-step, half-step, roman-numeral, tonic, subdominant, dominant, pythagorean-tuning]
 next: ch10
-absorbs: [keyBasics, keyFundamentals, keyTriads, scaleBuilt]
+absorbs: [keyBasics@three-chords, keyFundamentals@three-roots, keyTriads@three-triads, scaleBuilt@count-the-notes, keyScale@whole-and-half]
 ---
 
-## Three chords, a thousand songs
+## Three chords, a thousand songs {#three-chords}
 
-You know songs that use three chords and never need a fourth. Folk songs, hymns, most of early rock and roll.
+You know songs that use three chords and never need a fourth. Folk songs, hymns, the blues, most of early rock and roll.
 
 It is not laziness. Those three chords hold every note of the key the song is in. This chapter builds them, and the scale falls out on the way.
 
-## A root and its two nearest relatives
+## A root and its two nearest relatives {#three-roots}
 
 Start from one note and call it home. Take C.
 
@@ -32,7 +32,7 @@ So there are three roots in a row, each one the harmonic 3 of the one before: F,
 ::figure key-build key=C
   > Press Next. First the three roots, F, C and G, in a row. Then each root's triangle. Then every corner lit: count the notes.
 
-## Give each root its own chord
+## Give each root its own chord {#three-triads}
 
 Now give each root its own harmonics 3 and 5. That is the major chord of [[ch03]]: planks 4, 5 and 6, the chord that fuses into one note.
 
@@ -44,7 +44,7 @@ Now give each root its own harmonics 3 and 5. That is the major chord of [[ch03]
 
 Three chords, and each one fuses. On the map they are the three triangles you found at the end of [[ch08]].
 
-## Count the notes
+## Count the notes {#count-the-notes}
 
 Three chords of three notes make nine. But C is in two of the chords, and so is G.
 
@@ -69,7 +69,7 @@ So "the scale is three chords" is a way of reading the scale, the one that expla
 
 :::
 
-## Whole steps and half steps
+## Whole steps and half steps {#whole-and-half}
 
 Play the seven notes up one string and look at the frets between them.
 
@@ -102,6 +102,8 @@ They are not. The pure scale is 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2, and its ste
 
 Three whole steps are 9/8 and two are 10/9. They differ by 81/80, the syntonic comma of [[ch06]], 21.5¢. The frets make all five 200¢.
 
+Against the frets, the pure scale's 3, 6 and 7 move the most. They are the three chords' 3s, and the frets are 13.7¢, 15.6¢ and 11.7¢ sharp of them.
+
 :::
 
 :::math The pure scale and its steps | How far is each note of the pure major scale from its fret?
@@ -113,7 +115,7 @@ Roots at 2/3, 1 and 3/2; each chord 4 : 5 : 6 on its root; everything brought in
 | From | root | G × 3/2 | C × 5/4 | root | root | F × 5/4 | G × 5/4 |
 | Ratio | 1 | 9/8 | 5/4 | 4/3 | 3/2 | 5/3 | 15/8 |
 | Cents | 0 | 203.9 | 386.3 | 498.0 | 702.0 | 884.4 | 1088.3 |
-| Pure minus fret | 0 | +3.9 | −13.7 | −2.0 | +2.0 | −15.6 | −11.7 |
+| The fret is | exact | 3.9¢ flat | 13.7¢ sharp | 2.0¢ sharp | 2.0¢ flat | 15.6¢ sharp | 11.7¢ sharp |
 
 The seven steps multiply to the octave: (9/8)³ × (10/9)² × (16/15)² = 2.
 
@@ -157,7 +159,7 @@ The numerals say what the letters cannot: the job is the same in every key. "One
 
 A song written in numerals is the same song in every key. I–IV–V–I is C–F–G–C in C and A–D–E–A in A; a singer who needs it lower loses nothing but the letters.
 
-The three chords also have names, which are the names of the scale notes they stand on: I is the **tonic**, V the **dominant**, and IV the **subdominant**, "the dominant below": the 5th under the tonic, as the dominant is the 5th over it.
+The three chords also have names, which are the names of the scale notes they stand on: I is the **tonic**, V the **dominant**, and IV the **subdominant**, "the dominant below": the 5th under the tonic, as the dominant is the 5th over it. Together the three are the key's **primary triads**.
 
 Roman numerals for chords go back to the late 18th century. Gottfried Weber's textbook of 1817–21 is usually credited with spreading them, and with writing major chords large and minor chords small.
 

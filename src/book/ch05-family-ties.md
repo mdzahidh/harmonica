@@ -13,10 +13,10 @@ after:
   - say which way each fret misses its pure interval, sharp or flat
 terms: [interval, degree, tritone, interval-inversion, just-intonation, odd-limit]
 next: ch06
-absorbs: [intervals, inversion, intervalTable]
+absorbs: [intervals@twelve-frets, intervalTable@interval-table]
 ---
 
-## Twelve frets, twelve relatives
+## Twelve frets, twelve relatives {#twelve-frets}
 
 Pick a root. Above it there are twelve frets before its octave, and each makes an **interval** with the root.
 
@@ -26,6 +26,21 @@ Players name them by number, the **degree**. The plain numbers, 1 to 7, are the 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Degree | 1 | ♭2 | 2 | ♭3 | 3 | 4 | ♭5 | 5 | ♭6 | 6 | ♭7 | 7 |
 | Over C | C | D♭ | D | E♭ | E | F | G♭ | G | A♭ | A | B♭ | B |
+
+:::intermediate Two names for every fret {#interval-names} | Why is the ♭3 also called a minor 3rd?
+
+The degree says where a note stands against the root's major scale. The classical **interval name** says how far above the root it is: a number with a quality. P is perfect, M major, m minor, A augmented, d diminished.
+
+| Frets up | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Interval | P1 | m2 | M2 | m3 | M3 | P4 | A4 or d5 | P5 | m6 | M6 | m7 | M7 |
+| Degree | 1 | ♭2 | 2 | ♭3 | 3 | 4 | ♯4 or ♭5 | 5 | ♭6 | 6 | ♭7 | 7 |
+
+On the 2, 3, 6 and 7 a ♭ goes with minor: the ♭3 is the minor 3rd. The 4 and the 5 are perfect, so there a ♭ goes with diminished and a ♯ with augmented: ♭5 is d5, and ♯4 is A4. P1 is the root itself, often written R.
+
+The app writes both, as in M3 (3). Under a chord, the numbers count from that chord's root and not from the key's home: in a G chord, B is the 3.
+
+:::
 
 You know from [[ch03]] that some notes belong to the root's own harmonics. So ask it of all twelve: which ones are family, and how closely?
 
@@ -82,7 +97,7 @@ So the natural minor scale is 1 2 ♭3 4 5 ♭6 ♭7: over A, the notes A B C D 
 
 This book and the app count this one way everywhere, for notes now and for chords later.
 
-:::intermediate The intervals at a glance | Which pure ratio does each fret stand for, and does the fret land sharp or flat of it?
+:::intermediate The intervals at a glance {#interval-table} | Which pure ratio does each fret stand for, and does the fret land sharp or flat of it?
 
 ::figure interval-table
   > Every fret from the root to its octave, one row each. Click a row to hear the pure interval, then the fretted one. Shaded rows are the notes of the major scale, of the natural minor scale, or of both.
@@ -111,11 +126,13 @@ The table's Tie column does this for every fret. A 9 is two 5ths (3 × 3) and a 
 
 :::
 
-:::intermediate A tie read upside down | Why do a 5th and a 4th share one tie?
+:::intermediate A tie read upside down {#interval-inversion} | Why do a 5th and a 4th share one tie?
 
 Go up a 5th from C and you reach G. Go *down* a 5th from C and you reach F, and F to the C above it is a 4th. So a 4th is a 5th measured from the other note. This is **interval inversion**.
 
 In frets the two add up to twelve: 7 + 5. In ratios they multiply to 2: 3/2 × 4/3 = 2. Folded, their two numbers trade places: 1 : 3 and 3 : 1.
+
+In the classical names the two numbers add up to 9, and the qualities trade: major with minor, augmented with diminished, while perfect stays perfect. A major 3rd inverts to a minor 6th.
 
 | An interval | and its inversion | Frets |
 |---|---|---|

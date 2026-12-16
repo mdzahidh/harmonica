@@ -11,7 +11,7 @@ after:
   - read a key's seven notes, its neighbors and its tritone off the circle
 terms: [circle-of-fifths, key-signature, pythagorean-comma, torus]
 next: ch11
-absorbs: [circle]
+absorbs: [circle@one-ring]
 ---
 
 ## A row that keeps going
@@ -27,7 +27,7 @@ Twelve steps, and on your guitar you are back on C. Twelve 5ths are 12 × 7 = 84
 
 [[ch07]] walked the same twelve steps on the pure grid and overshot home by about a quarter of a fret. The frets are built so that the walk closes ([[ch06]]). So on the frets the row's two ends are the same note, and the row can be bent round until they meet.
 
-## The other rows land on the same ring
+## The other rows land on the same ring {#one-ring}
 
 The map has rows above and below the key's row. They need no rings of their own.
 
@@ -37,6 +37,14 @@ The result is the **circle of fifths**, the diagram players already know. It is 
 
 ::show map key=C chord=C
   > Opens the map in the key of C. Press "Circle of 5ths" in the toolbar and the map rolls into the circle; the key's chords gather at the top. Press it again to unroll.
+
+## The app's three rings {#three-rings}
+
+The app keeps the triangles when it rolls the map up, so its circle has three rings of notes.
+
+The middle ring is the 5ths. Outside it are the major 3rds, so the chords there are the ones the map shows above the key's row: the key's six chords sit together at the top, outlined, with their numerals. Inside are the minor 3rds, with the chords of the parallel minor: in C, Cm, Fm, A♭ and E♭.
+
+Cross the middle ring and a chord flips between major and minor: G and Gm. The key's diminished chord is the straight red line on the right.
 
 ## Reading the circle
 
@@ -95,6 +103,8 @@ On the frets the point (a, b) is the note 7a + 4b half steps above home, modulo 
 The two folds of Chapter 8, (4, −1) and (0, 3), both land on place 0: 4 − 4 = 0 and 12 = 0. Gluing the sheet along both makes a **torus** with twelve points on it.
 
 The circle of fifths is one closed path on that torus: the key's row, which passes through all twelve points before it closes. The rows b = 1 and b = 2 are the same path started 4 and 8 places on. A torus has room for a second, independent loop, and the major 3rds are it: three steps and home.
+
+In the app's drawing the three radii are chosen so that a chain of two minor 3rds stays a straight line, as on the map. Its three notes lie on rays 15° apart, and three such points are in line when 1/R_out + 1/R_in = 2·cos 15° / R.
 
 Pure, neither loop closes. Twelve 5ths overshoot by the Pythagorean comma, 23.5¢ (3¹²/2¹⁹), and three major 3rds fall short by the lesser diesis, 41.1¢ (128/125).
 

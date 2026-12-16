@@ -12,7 +12,7 @@ after:
   - say where the key's one tritone is, and which chord holds it
 terms: [minor-chord, diminished-chord, tritone, relative-minor, parallel-minor, natural-minor, numerals-in-minor]
 next: brA
-absorbs: [keyChords, keyRelative, scale, kingdoms]
+absorbs: [keyChords@minor-chords, keyRelative@relative-minor, scale@scale-boundary, kingdoms@relative-minor]
 ---
 
 ## Seven notes, more than three chords
@@ -21,7 +21,7 @@ absorbs: [keyChords, keyRelative, scale, kingdoms]
 
 So the key holds more chords than the three that made it, at no cost: no new note is needed.
 
-## The triangles that point down
+## The triangles that point down {#minor-chords}
 
 A triangle that points down is a minor chord ([[ch08]]). The key of C has three.
 
@@ -105,11 +105,19 @@ Both, and they are different tunings of the F.
 | 45 : 54 : 64, the key's own notes | 6/5, 315.6¢ | 32/27, 294.1¢ | 64/45, 609.8¢ | the key's 4, 27.3¢ above harmonic 7 (64/63) |
 | on the frets | 300¢ | 300¢ | 600¢ | 31.2¢ above harmonic 7 |
 
+The map draws a third. Its chain of two dotted edges is two pure minor 3rds, 25 : 30 : 36. That puts the F at 27/20, a syntonic comma above the key's 4, and makes the tritone 36/25, 631.3¢.
+
 The first reading is why the chord is heard as part of G's. The second is what the key's own notes give. Its series starts on an F five octaves and a tritone below the B: far too deep a platform to fuse on.
 
 {practice} Reading vii° as V7 without its root is the standard textbook reading.
 
 :::
+
+## The line around the key {#scale-boundary}
+
+Turn on **Scale boundary** in the app and a line rings the key's six major and minor chords. It runs on along B, D and F, and a red band marks those two outer notes: the key's tritone.
+
+Every major key is the same shape, slid along the row of 5ths. Most songs in a key stay inside the line. A chord outside it brings a note from outside the key, and you hear it as color ([[ch16]]).
 
 ## Worked example
 
@@ -126,7 +134,7 @@ Major, minor, minor, major, major, minor, diminished. Every major key has that p
 ::figure chord-grids chords=C,Dm,Em,F,G,Am,B°
   > The seven chords of C as the app's chord shapes, each with its numeral.
 
-## The other home
+## The other home {#relative-minor}
 
 So far home has been C, the middle of the three major chords. Now rest somewhere else.
 
@@ -152,6 +160,10 @@ Against A's major scale, C is the ♭3, F is the ♭6 and G is the ♭7. So the 
 | From A | i | ii° | ♭III | iv | v | ♭VI | ♭VII |
 
 Three minor chords, on i, iv and v. Those are the minor key's own three.
+
+The G in v is two frets under home, with nothing to lead up to it. So minor-key music usually borrows a G♯ at an ending, which turns v into E or E7. That chord lies just outside the scale boundary, and [[ch13]] is about it.
+
+{practice} Classical textbooks count the minor scale's own steps and write III, VI and VII for the same three chords. It is the same harmony, counted another way.
 
 :::intermediate Relative and parallel | A minor and C minor are both called "the minor of C". In which two senses?
 
