@@ -1,0 +1,55 @@
+# The book's source format
+
+The chapters are Markdown files in `src/book/` (`chNN-slug.md`, NN the chapter number in docs/BOOK_OUTLINE.md;
+breakouts `brA-slug.md`, `brB-slug.md`; the lookup's symbols page `symbols.md`). The writer (Fable) and the page's
+code (`src/book/render.ts`) both follow this page; a change to the format changes this page first. Decisions 33–38.
+
+## Front matter
+
+```
+---
+id: ch03
+title: Many strings, one note
+part: "I · Why notes agree"
+order: 3
+question: Why does a strummed chord of six strings sound like one thing?
+summary: One or two sentences: the chapter's gist (shown at Advanced).
+needs: [ch01, ch02]            # You'll need (chapter ids)
+after:                          # After this you can (two to four, things to play, hear or name)
+  - hear the open E chord as one note's harmonics
+terms: [fusion, virtual-pitch]  # key terms (lookup ids)
+next: ch04
+absorbs: [harmonics]            # knowledge-base articles this chapter replaces as the reading
+---
+```
+
+## Body
+
+- `## Heading`: a section of the story. The story is unmarked: every reader reads it, and it never depends on a
+  folded section.
+- A marked section, in the flow right after the passage it deepens:
+  ```
+  :::intermediate A pure fifth, in numbers | Why does 3 : 2 sound so settled?
+  …text, figures…
+  :::
+  ```
+  `intermediate`, `advanced` or `math`; then the heading; after `|`, the teaser: one true question the section
+  answers. It opens by level (Intermediate from Intermediate, Advanced at Advanced); `math` is closed at every
+  level until the reader opens one, and stays open in later chapters after that. "Open everything" opens all.
+- The three kinds of statement: a paragraph that begins `{worked out}`, `{hearing research}` or `{practice}` shows
+  that label. Plain story paragraphs need none; label a claim where the kind matters.
+- `::figure <id> key=value …` then a `> caption` line. Figures are drawn by the app's own code; a figure not yet
+  built is specified in docs/BOOK_FIGURES.md (its id, what it shows, what the reader does, the numbers it uses).
+- `::listen <id> "<label>"`: a play button (synthesized sound, starts on a click).
+- `::show map key=C chord=G7`, `::show neck key=C chord=C`, `::show blues key=A`: close the book on that view.
+- `## Worked example`: one case carried through.
+- `## Try it`: exercises as a list; each begins **Ear**, **Neck** or **Map**, and may end with *(Intermediate)* or
+  *(Advanced)*; one may end with a `::show` line.
+- `## Key terms`: generated from `terms`; nothing to write.
+- Links: `[[ch05]]` to a chapter, `[[term:slash-chord]]` to the lookup, `[[kb:voicings]]` to an article.
+
+## Length (Zahid: "not too wordy … not a wall of text")
+
+- The story: about 900–1300 words a chapter; a marked section at most about 250 words.
+- Paragraphs of one to four sentences. A figure, a play button or a "Show me" at least every 300 words.
+- Headings that say what the section shows, short enough to scan.
