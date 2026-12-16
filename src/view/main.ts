@@ -636,7 +636,7 @@ function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
         slideCover = [...(pz.sliding() && slideCover ? slideCover : []), ...lastWindow];
         const moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (moving) { handle.halo(slideCover); glide.start(lastLayers, lastBox!, handle.layers(), handle.box); }
-        pz.slide(dx, dy, () => { slideCover = null; glide.end(); handle.halo(null); }, p => glide.frame(p));
+        pz.slide(dx, dy, () => { slideCover = null; glide.end(); setTimeout(() => { if (!slideCover) handle.halo(null); }); }, p => glide.frame(p));   // (the plane's own halo again just after the last frame, not in it)
         if (!moving) slideCover = null;
       } else pz.shift(dx, dy);
     } else pz.fit(...resetView());

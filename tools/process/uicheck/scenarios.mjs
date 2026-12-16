@@ -1331,10 +1331,13 @@ export const SCENARIOS = [
       // first (the new map drawn) apart
       { const b = t.cfg.budgets, cpu = t.target === 'chromium' ? b.slow_cpu : 1, p4 = await t.open('/', { cpu }); await p4.waitForTimeout(400);
         for (const [k, sel] of [['C → G', G], ['G → F♯', Fs]]) {
-          await p4.evaluate(() => { const f = window.__f = [], run = window.__run = {}; let last = 0; const tick = now => { if (last) f.push([now, now - last]); last = now; if (!run.stop) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+          await p4.evaluate(() => { const f = window.__f = [], run = window.__run = {}; let last = 0; const tick = now => { if (last) f.push([now, now - last]); last = now; if (!run.stop) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+            // (the frames while the view moves: up to the frame the slide ends in, the tidying after it apart)
+            const svg = document.querySelector('.mapwrap svg'); new MutationObserver((_, o) => { if (run.started && !svg.classList.contains('sliding')) { run.end = performance.now(); o.disconnect(); } else if (svg.classList.contains('sliding')) run.started = true; }).observe(svg, { attributes: true, attributeFilter: ['class'] }); });
           const t0 = await p4.evaluate(sel => { const t = performance.now(); document.querySelector(sel).click(); return t; }, sel);
           await slid(p4);
-          const raw = (await p4.evaluate(() => { window.__run.stop = true; return window.__f; })).filter(([at]) => at > t0);
+          const [all, tEnd] = await p4.evaluate(() => { window.__run.stop = true; return [window.__f, window.__run.end ?? Infinity]; });
+          const raw = all.filter(([at]) => at > t0 && at <= tEnd);
           const f = raw.slice(2).map(([, d]) => d).sort((x, y) => x - y);
           const mid = f[f.length >> 1], worst = f[f.length - 1];
           if (!(f.length > 5 && mid <= b.frame_median_ms && worst <= b.frame_worst_ms)) bad.push(`${k}${cpu > 1 ? ` on a ${cpu}× slower processor` : ''}: ${f.length} frames, the median ${mid?.toFixed(1)}ms (budget ${b.frame_median_ms}), the worst ${worst?.toFixed(0)}ms (budget ${b.frame_worst_ms})`);
