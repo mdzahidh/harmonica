@@ -19,7 +19,7 @@ import { intervalFigure } from './intervalTable';
 
 export function partOne(id: string, st: BookState, p: Record<string, string>, level: Level): Element | null {
   switch (id) {
-    case 'two-notes': return twoNotes(st, p);
+    case 'two-notes': return twoNotes(st, p, level);
     case 'roughness-curve': return roughnessFigure();
     case 'platform': return platformFigure(st, p);
     case 'triad-family': return triadFamily(st);

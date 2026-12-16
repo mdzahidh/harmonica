@@ -69,8 +69,13 @@ export function pairs(lo: number, nLo: number, up: number, nUp: number): Pair[] 
 export const SWELL_MAX = 20;
 
 /** roughness (Plomp and Levelt's curve, in Sethares's fit). Each pair of harmonics f₁ ≤ f₂ with strengths a₁, a₂ adds
- *  min(a₁, a₂)·(e^(−3.5·s·Δf) − e^(−5.75·s·Δf)), s = 0.24/(0.021·f₁ + 19). The constants are as docs/BOOK_FIGURES.md
- *  gives them, marked there "verify against the source" (Sethares, Tuning, Timbre, Spectrum, Scale, app. E). */
+ *  min(a₁, a₂)·(e^(−3.5·s·Δf) − e^(−5.75·s·Δf)), s = 0.24/(0.021·f₁ + 19). The constants are those
+ *  docs/BOOK_FIGURES.md gives, as Sethares's 1993 paper prints them (JASA 94, 1218-1228; not opened). The program of
+ *  his later book (Tuning, Timbre, Spectrum, Scale; https://sethares.engr.wisc.edu/comprog.html, opened 2026-12-15)
+ *  has 3.51, 5.75, 0.24, 0.0207, 18.96, a rounding apart, and weights a pair by the smaller strength, as here; the
+ *  paper weights it by the product (Zahid, 2026-12-15). No dip moves with that choice, but the low-register rankings
+ *  do (the whole step against the half step, the tritone against the half step), so the book prints those as this
+ *  model's output, never as hearing research (review RR3B10, RR3B25; tests/bookReviewB.test.ts). */
 export const RG = { b1: 3.5, b2: 5.75, dstar: 0.24, s1: 0.021, s2: 19 };
 export function pairRoughness(f1: number, f2: number, a1: number, a2: number) {
   const lo = Math.min(f1, f2), d = Math.abs(f2 - f1), s = RG.dstar / (RG.s1 * lo + RG.s2);

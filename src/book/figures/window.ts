@@ -2,7 +2,8 @@
 // drawn on it as a frame. The reader drags the frame to another key (it keeps its shape) or moves it with the arrow
 // keys, and flips pure pitches / frets. Pure, each point in the frame shows how far it has drifted from its fret,
 // growing away from home; on the frets, points on the same fret share a color, and a click on a point joins it to its
-// twins in the frame with the map's arrow and sounds them. The frame's edges and its 70.04° angle are the app's own
+// twins in the frame with the map's arrow and sounds them: pure, each at its own pitch, then together; on the frets,
+// the one pitch they share, once. The frame's edges and its 70.04° angle are the app's own
 // model (cos θ = log₂3 / (2·log₂5)).
 import { fret, type Pt } from '../../core/cd';
 import { buildMap } from '../../core/map';
@@ -24,6 +25,8 @@ export function windowOf(): { pts: Pt[]; box: [number, number, number, number] }
 }
 /** the points in the frame moved by (da, db) that sit on the same fret as p: its twins */
 export function twins(p: Pt, inFrame: Pt[]): Pt[] { return inFrame.filter(q => (q[0] !== p[0] || q[1] !== p[1]) && fret(q) === fret(p)); }
+/** the fretted pitch of the point p, for a window whose home is h: the fret's own note in the octave above the home's */
+export const fretHzOf = (p: Pt, h: Pt) => C4 * 2 ** ((fret(h) + gridFret(p[0] - h[0], p[1] - h[1])) / 12);
 const hue = (f: number) => ((f * 7) % 12) * 30;
 const PAPER = '#fdfaf2';
 /** a hex color k of the way from a to b */
@@ -72,13 +75,18 @@ export function windowFigure(st: BookState, level: Level): HTMLElement {
   function click(p: Pt) {
     const h = home(), rel: Pt = [p[0] - h[0], p[1] - h[1]], tw = twins(p, inFrame()), hz = (q: Pt) => C4 * val(gridRatio(q[0] - h[0], q[1] - h[1])) * 2 ** (fret(h) / 12);
     links.replaceChildren();
-    const fs = [p, ...tw].map(hz);
+    const fs = [p, ...tw].map(hz), one = fretHzOf(p, h);
     for (const q of tw) {
       const [x1, y1] = at(p), [x2, y2] = at(q), mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 0.6, len = Math.hypot(x2 - x1, y2 - y1);
       const ex = (x2 - mx) / Math.hypot(x2 - mx, y2 - my), ey = (y2 - my) / Math.hypot(x2 - mx, y2 - my), zx = x2 - ex * 0.5, zy = y2 - ey * 0.5;
       links.append(S('path', { d: `M${x1} ${y1} Q${mx} ${my} ${zx} ${zy}`, class: 'book-twin' }),
         S('path', { d: `M${zx + ex * 0.15} ${zy + ey * 0.15}L${zx - ey * 0.09} ${zy + ex * 0.09}L${zx + ey * 0.09} ${zy - ex * 0.09}Z`, fill: LINK }));
       void len;
+    }
+    if (!pure) {
+      st.voice([{ amps: [], dur: 1.5, voices: [tone(one)] }]);
+      out.textContent = `(${rel[0]}, ${rel[1]}) from home` + (tw.length ? ` and ${tw.length === 1 ? 'its twin' : 'its twins'} ${tw.map(q => `(${q[0] - h[0]}, ${q[1] - h[1]})`).join(', ')}: one fret, one note, ${one.toFixed(2)} Hz.` : `: ${one.toFixed(2)} Hz on its fret.`);
+      return;
     }
     st.voice(tw.length ? [...fs.map(f => ({ amps: [], dur: 1.2, voices: [tone(f)] })), { amps: [], dur: 2.5, voices: fs.map(f => tone(f)) }] : [{ amps: [], dur: 1.5, voices: [tone(fs[0])] }]);
     out.textContent = `(${rel[0]}, ${rel[1]}) from home: ${centsWords(drift(...rel))} its fret` + (tw.length ? `; ${tw.length === 1 ? 'its twin' : 'its twins'} ${tw.map(q => `(${q[0] - h[0]}, ${q[1] - h[1]}), ${centsWords(drift(q[0] - h[0], q[1] - h[1]))} its fret`).join('; ')}: ${fs.map(f => f.toFixed(2)).join(' and ')} Hz.` : '.');

@@ -108,9 +108,9 @@ This book and the app count this one way everywhere, for notes now and for chord
 
 **The fret** says which way the fretted note misses the pure one. "13.7¢ sharp" means the fret sounds 13.7¢ higher than the pure note.
 
-**TD₁₂** is the app's own measure, not a standard one, of how far a note is from the root, on the frets: smaller is closer ([[kb:td]]). The app's VL counts frets the shorter way round, so the 7, eleven frets up, is VL 1: one fret under the octave ([[kb:vl]]).
+**TD₁₂** is the app's own measure, not a standard one, of how far a note is from the root, on the frets: smaller is closer ([[kb:td]]).
 
-{practice} Three frets have more than one pure reading, listed under their rows. The row takes the one built from the fewest 3s and 5s: 9/8 for the 2, 16/9 for the ♭7. At the tritone two tie, and the row takes 45/32, the major scale's own tritone, from its 4 up to its 7. That choice is a convention: the usual scale of **just intonation**, tuning by pure ratios.
+{practice} Three frets have more than one pure reading, listed under their rows. The row takes the one built from the fewest 3s and 5s: 9/8 for the 2, 16/9 for the ♭7. At the tritone two tie, and the row takes 45/32, the major scale's own tritone, from its 4 up to its 7. That choice is a convention: 45/32 is the tritone of the usual major scale of **just intonation**, tuning by pure ratios.
 
 :::
 
@@ -164,7 +164,7 @@ Fold out the 2s and p and q become their odd parts. The larger of the two is the
 | 7, ♭2 | 1 and 15 | 15 | 3.907 |
 | ♭5 | 1 and 45 | 45 | 5.492 |
 
-The last column is exactly what the app's **tonal distance** (TD) reads for two notes: log₂ of the odd limit. TD is the app's own measure, a model and not a standard unit. The figure on its screen and in the table above, TD₁₂, is the same measure on the frets: it weighs every pure ratio that lies near the fret, so it can differ a little (the ♭3 reads 2.46, not 2.32) ([[kb:td]]).
+For the first five rows the last column is exactly what the app's **tonal distance** (TD) reads for two notes: log₂ of the odd limit. For the tritone TD reads 4.644: it takes the simplest pure ratio on that fret, and 25/18 (odd limit 25) is simpler than 45/32. TD is the app's own measure, a model and not a standard unit. The figure on its screen and in the table above, TD₁₂, is the same measure on the frets: it weighs every pure ratio that lies near the fret, so it can differ a little (the ♭3 reads 2.46, not 2.32) ([[kb:td]]).
 
 The root's harmonics folded into the octave, in cents: 3 → 702.0; 5 → 386.3; 7 → 968.8; 9 → 203.9; 11 → 551.3; 13 → 840.5; 15 → 1088.3. Harmonics 11 and 13 fall between frets (48.7¢ and 40.5¢ from the nearer one), so no fret is named for them.
 
@@ -183,7 +183,9 @@ A small grid has appeared around the root. You have just drawn the middle of the
 
 :::advanced The middle fret | Is the tritone the roughest interval?
 
-It is not. The half step is (on the lowest strings the whole step matches it), because every harmonic of one note lies a half step from the same harmonic of the other. The tritone's first rubbing pair is higher up and weaker: the lower note's harmonic 3 against the upper note's harmonic 2, a half step apart. In the model behind Chapter 2's curve it comes out less rough than the half step at every pitch tried.
+It is not. The half step is, because every harmonic of one note lies a half step from the same harmonic of the other. The tritone's first rubbing pair is higher up and weaker: the lower note's harmonic 3 against the upper note's harmonic 2, a half step apart.
+
+{worked out} In the model behind Chapter 2's curve the tritone comes out less rough than the half step on every fret of the guitar, from the open low E string up. (On the two lowest strings the same model scores the whole step as high as the half step.) These are that model's scores, not measurements: low down they depend on how it weighs a strong harmonic against a weak one.
 
 Its tension is of another kind. The fret has three pure readings and sits between them:
 
@@ -257,6 +259,6 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 
 {worked out} Folded into one octave, harmonic 3 is the 5 and harmonic 5 is the 3. Every other interval is tied to the root through those two: in two steps (2, 7), upside down (4, ♭6, ♭7), through a shared parent (♭3, 6), or only remotely (♭2, ♭5). Harmonic 7 has no fret. Fold the 2s out of a pure ratio and the 1 says which kind: the root holds it, the note holds it, or neither does.
 
-{hearing research} Only low harmonics bind, so only simple ties count. The half step is the roughest interval; the tritone is less rough.
+{hearing research} Only low harmonics bind, so only simple ties count. Away from the lowest notes the half step is the roughest interval; the tritone is less rough.
 
 {practice} The degree names, and counting every scale against the major scale (natural minor is 1 2 ♭3 4 5 ♭6 ♭7), are conventions. So is the choice of which pure ratio a fret "means".

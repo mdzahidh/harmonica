@@ -667,8 +667,8 @@ on.
 
 **The reader** drags the frame to another key (it keeps its shape); flips *pure pitches / frets*. In *pure
 pitches* each point shows how far it has drifted from its fret, growing away from home. In *frets* points on the
-same fret take one color and twins are joined by the app's arrow. Clicking a point sounds it; clicking a pair of
-twins sounds both.
+same fret take one color and twins are joined by the app's arrow. Clicking a point sounds it; clicking a point with
+twins sounds each at its pure pitch, then together, and on "Frets" the one fretted pitch they share, once (RR3B21).
 
 **Numbers.**
 - On the frets the point (a, b) is 7a + 4b half steps above home, modulo 12.

@@ -40,7 +40,7 @@ On your neck, three major 3rds bring you home too: three times four frets is twe
 On the pure grid they fall short, by nearly half a fret.
 
 ::listen three-thirds "Hear three pure major 3rds arrive, beside home"
-  > Three steps up the slant. Then the place you arrived, together with the octave of home: a rough near-octave.
+  > Three steps up the slant. Then the place you arrived, together with the octave of home: nearly the same note, and rough.
 
 ## No route lands
 
@@ -50,7 +50,7 @@ The reason fits in one line. A step right multiplies the pitch by 3. A step up m
 
 To come home you would need some 3s and 5s multiplied together to equal some 2s multiplied together. But 3s and 5s always make an odd number, and 2s always make an even one. They can come close. They can never be equal.
 
-Stepping backward does not help. It only moves a 3 or a 5 to the other side of the same sum.
+Stepping backward does not help. It only moves a 3 or a 5 to the other side of the equals sign.
 
 :::math The proof in full | Why can no mixture of steps, forward or backward, return to an octave of home?
 
@@ -70,7 +70,7 @@ Adding a third kind of step for harmonic 7 changes nothing: 7 is another prime.
 
 So the pure grid is endless, and nothing on it repeats. Every note name on it, every C and every E, is really a whole family of slightly different pitches.
 
-The small gaps between members of a family have a name. They are **commas**. The fifth of a fret between Chapter 6's two Ds was one: four steps right against one step up.
+The small gaps between members of a family have a name. They are **commas**. The fifth of a fret between Chapter 6's two Ds was one: four steps right against one step up. A comma can also lie between two different names that share a fret: twelve 5ths up from C is a B♯, a quarter of a fret above C.
 
 ::figure walk preset=two-ds
   > Chapter 6's two Ds, over a home of C. One is two steps right. The other is two steps left and one step up. They carry the same name and sit a fifth of a fret apart. Click each to hear it, then both.

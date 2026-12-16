@@ -58,7 +58,7 @@ Their ratio is 9/8 ÷ 10/9 = **81/80**, which is 21.5¢. This small interval is 
 
 So a fret is not one fixed ratio. The 2's fret stands for both Ds, and that is why the app's map has two places for it ([[ch08]]).
 
-Choose the higher D and the G chord is pure, but D minor's ♭3 (D to F) is 32/27, 294.1¢, where a pure one is 6/5, 315.6¢. Choose the lower D and D minor is pure, but G's 5th is a comma narrow. Either way one chord pays the whole 21.5¢.
+Choose the higher D and the G chord is pure, but D minor's ♭3 (D to F) is 32/27, 294.1¢, where a pure one is 6/5, 315.6¢, and its 5th (D to A) is the sour 40/27. Choose the lower D and D minor is pure, but G's 5th is a comma narrow. Either way one chord pays the whole 21.5¢.
 
 :::
 
@@ -89,9 +89,9 @@ Five are. The pure major scale over C is 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8.
 | F–C, C–G, G–D, A–E, E–B | 3/2 | 702.0 |
 | D–A | 5/3 ÷ 9/8 = 40/27 | 680.4 |
 
-D–A is narrower than 3/2 by 81/80, the same 21.5¢. On the D of the open 4th string, 146.83 Hz, it beats 5.4 times a second: 3 × 146.83 = 440.49 against 2 × 217.53 = 435.05.
+D–A is narrower than 3/2 by 81/80, the same 21.5¢: the loop's fault, seen standing still. On the D of the open 4th string, 146.83 Hz, it beats 5.4 times a second: 3 × 146.83 = 440.49 against 2 × 217.53 = 435.06.
 
-The seventh 5th of the scale, B–F, is the key's tritone. This is the loop's fault, seen standing still.
+The seventh 5th of the scale, B–F, is the key's tritone.
 
 :::
 
@@ -129,7 +129,7 @@ Tuning by pure ratios is **just intonation**: its intervals do not beat. Tuning 
 | minor 6th | 813.7 | 800 | 13.7¢ flat |
 | harmonic 7 (7/4) | 968.8 | 1000 | 31.2¢ sharp |
 
-**Your G string, in numbers.** Lower the open G by 13.7¢ and the E chord's 3rd is pure. The C chord's 5th, from C to that G, is then 2.0 + 13.7 = 15.6¢ narrow, and beats 3.5 times a second.
+**Your G string, in numbers.** Lower the open G by 13.7¢ and the E chord's 3rd is pure. The C chord's 5th, from C to that G, is then 1.955 + 13.686 = 15.6¢ narrow, and beats 3.5 times a second.
 
 :::
 
@@ -139,7 +139,7 @@ Twelve pure 5ths overshoot seven octaves by the Pythagorean comma, 23.460¢ ([[c
 
 A major 3rd is reached by four 5ths, less two octaves. Four pure 5ths overshoot a pure major 3rd by the syntonic comma, 21.506¢. Four tempered 5ths take back 4 × 1.955 = 7.820¢ of that, so the fretted major 3rd is wide by 21.506 − 7.820 = 13.686¢.
 
-Everything in the price list is a sum of those two numbers: the minor 3rd is a 5th less a major 3rd, so it is off by 1.955 + 13.686 = 15.641¢.
+Every row of the price list but the last is a sum of those two numbers: the minor 3rd is a 5th less a major 3rd, so it is off by 1.955 + 13.686 = 15.641¢. Harmonic 7 is outside the scheme: 7 is another prime, and its 31.2¢ comes from neither comma.
 
 Zhu Zaiyu described the twelve equal steps, calculated with the twelfth root of 2, in 1584; Simon Stevin worked it out independently in Europe.
 
@@ -161,7 +161,7 @@ The loop, one chord at a time, following only what moves.
 
 ## Now on your G string
 
-1. Play an open E chord. Lower the G string a touch, until the chord goes still. You have lowered its 3, the G♯, onto the low E string's own harmonic 5.
+1. Play an open E chord. Lower the G string a touch, until the chord goes still. You have lowered its 3, the G♯, until it sits an octave under the low E string's own harmonic 5.
 2. Without retuning, play an open C chord. The same open G string is this chord's 5, and now it is sour.
 3. Retune with your tuner.
 

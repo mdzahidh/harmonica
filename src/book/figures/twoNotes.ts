@@ -10,14 +10,16 @@ import type { Held } from '../sound';
 import { choice, frame, playButton, readout, svgBox, whenHidden, bar } from './kit';
 import { drawRows, type Row } from './pitchRows';
 import type { BookState } from './state';
+import type { Level } from '../book';
 
 /** the lower note: A4, the top string's 5th fret. (Not the open A: from about 330 Hz up the half step is the roughest
  *  of the twelve whatever the number of harmonics, plain tones included; at 110 Hz a whole step is as rough.) */
 export const LOW = 440, LOW_NAME = 'A4', N_LOW = 9, N_UP = 8;
 const W = 640, HT = 212, X0 = 60, X1 = 620;
-/** abbreviations for the stops, as players write them */
 /** the upper note's name over A at each stop (the tritone as 45/32 is an augmented 4th: D♯) */
 const NAME: Record<string, string> = { unison: 'A', 'half-step': 'B♭', M2: 'B', m3: 'C', M3: 'C♯', '4th': 'D', tritone: 'D♯', '5th': 'E', m6: 'F', M6: 'F♯', m7: 'G', M7: 'G♯', octave: 'A' };
+/** abbreviations for the stops, as players write them (from Intermediate: Chapter 5 explains P, M and m; a Beginner
+ *  reads the words the chapter uses: 5th, major 3rd, half step) */
 const ABBR: Record<string, string> = { unison: 'P1', 'half-step': 'm2', M2: 'M2', m3: 'm3', M3: 'M3', '4th': 'P4', tritone: 'TT', '5th': 'P5', m6: 'm6', M6: 'M6', m7: 'm7', M7: 'M7', octave: 'P8' };
 
 /** the upper note at a stop: pure, or on its fret */
@@ -25,9 +27,11 @@ export const upperAt = (s: Stop, pure: boolean) => (pure ? LOW * val(s.ratio) : 
 /** the stop a slider position (cents) settles on, if one is within 12¢ */
 export const settle = (c: number, pure: boolean) => STOPS.find(s => Math.abs((pure ? ct(val(s.ratio)) : s.frets * 100) - c) < 12) ?? null;
 /** the two notes' voices: string tones (9 and 8 harmonics), or plain tones */
+/** what a stop's button reads at a level */
+export const stopLabel = (s: Stop, level: Level) => (level === 'beginner' ? s.name : ABBR[s.id]);
 export const twoVoices = (up: number, one: boolean): Voice[] => (one ? [plain(LOW), plain(up)] : [tone(LOW, N_LOW), tone(up, N_UP)]);
 
-export function twoNotes(st: BookState, params: Record<string, string>): HTMLElement {
+export function twoNotes(st: BookState, params: Record<string, string>, level: Level = 'intermediate'): HTMLElement {
   let stop: Stop | null = STOPS.find(s => s.id === (params.upper ?? '5th')) ?? STOPS[7], pure = true, one = false;
   let c = ct(val(stop.ratio));
   let held: Held[] | null = null;
@@ -38,7 +42,7 @@ export function twoNotes(st: BookState, params: Record<string, string>): HTMLEle
   const slider = H('input', { type: 'range', min: '0', max: '1200', step: '0.1', class: 'book-range', 'aria-label': 'The upper note, in cents above the lower' }) as HTMLInputElement;
   const stops = H('div', { class: 'book-stops', role: 'group', 'aria-label': 'Intervals' });
   const stopBtns = STOPS.map(s => {
-    const b = H('button', { type: 'button', 'data-stop': s.id, title: s.name, 'aria-label': s.name }, ABBR[s.id]);
+    const b = H('button', { type: 'button', 'data-stop': s.id, title: s.name, 'aria-label': s.name }, stopLabel(s, level));
     b.addEventListener('click', () => { stop = s; c = pure ? ct(val(s.ratio)) : s.frets * 100; update(); });
     return b;
   });

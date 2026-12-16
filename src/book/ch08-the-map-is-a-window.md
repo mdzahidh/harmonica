@@ -21,7 +21,7 @@ absorbs: [readingMap@grid]
 
 You are looking at the grid of [[ch07]]. A step to the right is a 5th. A step up the slant is a major 3rd.
 
-So every solid line on the map joins a note to one of its two nearest relatives: its harmonic 3 or its harmonic 5. A line on the map is called an **edge**.
+So a level line on the map joins a note to its harmonic 3, and a line up the slant joins it to its harmonic 5: its two nearest relatives. A third line, slanting down, joins those two relatives to each other and closes the triangle. A line on the map is called an **edge**.
 
 ::figure map-piece key=C notes=C,G,E
   > A small piece of the map around C. The level edge runs from C to G, a 5th. The slanted edge runs from C to E, a major 3rd. Click a note to hear it.
@@ -125,11 +125,11 @@ Two walks return to the same fret:
 
 Glue the sheet along both and it closes into a **torus**, a ring with a hole. The number of points left is the determinant |4 × 3 − (−1) × 0| = 12: one for each note.
 
-**Drift.** The fret is 1.955¢ flat of a pure 5th and 13.686¢ sharp of a pure major 3rd. So at the point (a, b) the fret is sharp of the pure pitch by
+**Drift.** The fret is 1.955¢ flat of a pure 5th and 13.686¢ sharp of a pure major 3rd. So at the point (a, b) the pure pitch lies above its fret by
 
-13.686·b − 1.955·a cents,
+1.955·a − 13.686·b cents,
 
-and flat where that is negative. Check: (4, −1) → −13.69 − 7.82 = −21.51, so the fret is 21.5¢ flat. (0, 3) → 41.06: 41.1¢ sharp. (12, 0) → −23.46: 23.5¢ flat.
+and below it where that is negative. Check: (4, −1) → 7.82 + 13.69 = 21.51, so the fret is 21.5¢ flat. (0, 3) → −41.06: the fret is 41.1¢ sharp. (12, 0) → 23.46: the fret is 23.5¢ flat.
 
 **The drawing is the app's own.** The lengths of the edges follow this app's measure of tonal distance (the base-2 logarithm of an interval's largest odd number: 1.585 for the 5th, 2.322 for both 3rds). That sets the angle between the two directions at 70.04°, from cos θ = log₂3 / (2·log₂5). It is a model, not something the ear has been measured to do, and other Tonnetz drawings use other angles.
 
@@ -171,9 +171,9 @@ You have notes, intervals, chords, frets and a map. Now put a song on it. Why do
 
 ## In short
 
-{worked out} A point a steps right and b steps up is 3ᵃ·5ᵇ times home. On the frets, two walks return to the start (four 5ths right and a 3rd down; three 3rds up), which folds the endless grid onto twelve notes.
+{worked out} A point a steps right and b steps up is 3ᵃ·5ᵇ times home. On the frets, two walks return to the start (four 5ths right and a 3rd down; three 3rds up), which folds the endless grid onto twelve notes. A triangle pointing up is a root with its harmonics 3 and 5.
 
-{hearing research} A triangle pointing up is Chapter 3's fused chord: a root with its harmonics 3 and 5.
+{hearing research} That triangle is the chord Chapter 3 found to fuse.
 
 {practice} Drawing the pure grid while naming and counting by the frets is the app's choice. The lengths and the angle of the drawing follow the app's own measure of tonal distance; they are not a textbook convention.
 
