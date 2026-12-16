@@ -1,0 +1,114 @@
+// @vitest-environment happy-dom
+// The knowledge base is the book (decision 39, F38; KB-11, KB-12): every link in the app lands on a section of the
+// book or a term's entry in the lookup; a section's address opens it, revealing a folded level section; the explorer
+// lists every chapter the build shows, the open chapter's sections, and the lookup; the search finds sections; Back
+// returns. Section ids are unique within their chapter.
+import { beforeEach, describe, expect, it } from 'vitest';
+import { CHAPTERS, LINK, allBlocks, readLink } from '../src/book/book';
+import { duplicateIds, readAddress, sectionsOf, storyAt } from '../src/book/sections';
+import { ARTICLES } from '../src/view/kbData';
+import { INFO } from '../src/view/infoFacts';
+import { MAP_TIPS, NECK_TIPS } from '../src/view/tips';
+import { GUIDE_LINKS } from '../src/view/guide';
+import { renderBluesBasics, renderBluesNote } from '../src/view/bluesPanel';
+import { renderKeyBasics } from '../src/view/keyBasics';
+import { close, find, kbAt, open, resolve, setBook } from '../src/view/kb';
+
+const ROOTS = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
+
+/** every article id the app links to: the ⓘ (INFO), the tips, the help cards, the panels' terms (computed in every
+ *  key and at every level), and the [[links]] in the articles and the chapters */
+function linkedIds(): Map<string, string> {
+  const ids = new Map<string, string>();
+  const add = (id: string, from: string) => { if (!ids.has(id)) ids.set(id, from); };
+  for (const k of Object.keys(INFO)) add(k, 'ⓘ');
+  for (const t of [...MAP_TIPS, ...NECK_TIPS]) if (t.kb) add(t.kb, 'tip');
+  for (const id of GUIDE_LINKS) add(id, 'help card');
+  const box = document.createElement('div');
+  const harvest = (where: string) => { for (const el of box.querySelectorAll<HTMLElement>('[data-kb]')) add(el.dataset.kb!, where); };
+  for (const r of ROOTS) for (const minor of [false, true]) { renderKeyBasics(box, r, { name: r, minor }); harvest(`key basics, ${r}${minor ? 'm' : ''}`); }
+  for (const r of ROOTS) {
+    renderBluesBasics(box, { root: r, chord: null }); harvest(`blues basics, ${r}`);
+    for (const n of ROOTS) for (const lv of LEVELS) { renderBluesNote(box, r, n, undefined, () => {}, lv); harvest(`blues note ${n} in ${r}, ${lv}`); }
+  }
+  for (const a of ARTICLES.values()) for (const m of a.body.matchAll(LINK)) { const l = readLink(m[1]); if (l.to === 'article') add(l.id, `article ${a.id}`); }
+  for (const c of CHAPTERS) for (const b of allBlocks(c.blocks)) if (b.kind === 'md') for (const m of b.text.matchAll(LINK)) { const l = readLink(m[1]); if (l.to === 'article') add(l.id, c.id); }
+  return ids;
+}
+
+describe('the knowledge base is the book: every link lands', () => {
+  it('every article id the app links to resolves to a section of a chapter or to its entry in the lookup; none is dead', () => {
+    const ids = linkedIds(), dead: string[] = [], homeless: string[] = [];
+    expect(ids.size).toBeGreaterThan(40);
+    for (const [id, from] of ids) {
+      const to = resolve(id), r = readAddress(to.replace(/^entry:.*/, ''));
+      if (to.startsWith('entry:')) { if (ARTICLES.has(to.slice(6))) homeless.push(id); else dead.push(`${id} (${from})`); continue; }
+      if (!r) { dead.push(`${id} (${from}) → "${to}"`); continue; }
+      const c = CHAPTERS.find(x => x.id === r.page);
+      if (!c || (r.section && !sectionsOf(c).some(s => s.id === r.section))) dead.push(`${id} (${from}) → ${to}`);
+    }
+    expect(dead).toEqual([]);
+    if (homeless.length) console.info(`kb-is-book: ${homeless.length} linked articles no chapter absorbs yet (they open as their entry): ${homeless.sort().join(', ')}`);
+  });
+  it('every article a chapter absorbs names a section that is in that chapter', () => {
+    for (const c of CHAPTERS) for (const [a, sec] of Object.entries(c.absorbAt))
+      expect(sectionsOf(c).map(s => s.id), `${c.id}: ${a}@${sec}`).toContain(sec);
+    for (const c of CHAPTERS) for (const a of c.absorbs) if (ARTICLES.has(a)) expect(storyAt(a)?.chapter.id, a).toBe(c.id);
+  });
+  it('every section id is unique within its chapter', () => {
+    for (const c of CHAPTERS) expect(duplicateIds(c), c.id).toEqual([]);
+    for (const c of CHAPTERS) for (const s of sectionsOf(c)) expect(s.id, `${c.id}: "${s.title}"`).toMatch(/^[a-z0-9][\w-]*$/);
+  });
+});
+
+describe('the knowledge base is the book: the drawer', () => {
+  beforeEach(() => { close(); });
+  const page = () => document.querySelector('.kb-page') as HTMLElement;
+  const explorer = () => document.querySelector('.kb-list') as HTMLElement;
+
+  it('an article lands on its section; a deep link reveals a folded level section', () => {
+    open('harmonics');
+    expect(kbAt()).toBe(resolve('harmonics'));
+    expect(kbAt()).toMatch(/^book:ch01#/);
+    expect(page().querySelector(`[data-sec="${kbAt().split('#')[1]}"]`)).not.toBeNull();
+    // a marked section, folded at Beginner
+    setBook({ level: () => 'beginner', show: () => {} });
+    const c = CHAPTERS.find(x => sectionsOf(x).some(s => s.mark && s.mark !== 'math'))!, s = sectionsOf(c).find(x => x.mark && x.mark !== 'math')!;
+    close(); open(`book:${c.id}`);
+    expect((page().querySelector(`details[data-sec="${s.id}"]`) as HTMLDetailsElement).open).toBe(false);
+    open(`book:${c.id}#${s.id}`);
+    const d = page().querySelector(`details[data-sec="${s.id}"]`) as HTMLDetailsElement;
+    expect(d).not.toBeNull(); expect(d.open).toBe(true);
+    expect(d.classList.contains('kb-flash')).toBe(true);
+  });
+  it('the explorer lists every chapter the build shows, the open chapter’s sections, and the lookup', () => {
+    open();
+    const listed = [...explorer().querySelectorAll<HTMLElement>('button.kb-ch[data-chapter]')].map(b => b.dataset.chapter);
+    for (const c of CHAPTERS) expect(listed, c.id).toContain(c.id);
+    expect(explorer().querySelectorAll('.kb-sec').length).toBe(0);
+    (explorer().querySelector('button[data-chapter="ch01"]') as HTMLButtonElement).click();
+    const secs = [...explorer().querySelectorAll<HTMLElement>('.kb-sec')].map(b => b.dataset.sec);
+    expect(secs.length).toBeGreaterThan(2);
+    expect(secs).toEqual(sectionsOf(CHAPTERS.find(c => c.id === 'ch01')!).filter(s => !s.inside || s.kind === 'section').map(s => s.id));
+    expect(explorer().textContent).toMatch(/Reading the symbols.*The intervals at a glance.*The A–Z of terms/);
+  });
+  it('the A–Z: each article as its card, leading to its section of the book (or its own entry)', () => {
+    open('book:terms#harmonics');
+    const cards = page().querySelectorAll('.kb-card');
+    expect(cards.length).toBe(ARTICLES.size);
+    const h = page().querySelector('.kb-card[data-term="harmonics"]')!;
+    expect(h.textContent).toContain('Read it in the book: Chapter 1');
+    (h.querySelector('a') as HTMLAnchorElement).click();
+    expect(kbAt()).toBe(resolve('harmonics'));
+    expect(explorer().querySelectorAll('.kb-item[data-term]').length).toBe(0);   // (the A–Z's list folds away with it)
+  });
+  it('the search finds a section, a chapter and a term; Back returns', () => {
+    const hits = find('harmonic cents');
+    expect(hits.some(h => /^book:ch\d\d#/.test(h.go))).toBe(true);
+    open('book:ch01'); open('book:symbols#cent');
+    expect(page().querySelector('tr[data-term="cent"]')).not.toBeNull();
+    (document.querySelector('aside.kb button[aria-label=Back]') as HTMLButtonElement).click();
+    expect(kbAt()).toMatch(/^book:ch01/);
+  });
+});

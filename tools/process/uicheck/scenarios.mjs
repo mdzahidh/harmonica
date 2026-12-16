@@ -241,13 +241,15 @@ export const SCENARIOS = [
       await pg.locator('button.info:visible').first().click(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(150);
       check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)) && (await pg.textContent('.kb-page h2')).trim(), '"More" did not open an article'); } },
 
-  { name: 'kb-articles', finding: 'U7', does: 'Open the knowledge base: it opens on its start page, which offers places to begin, and one of them opens its article (Back returns to the start). The help cards’ links read as the titles of the articles they open. Open every article in its list: each shows its title and its one-line summary; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
+  { name: 'kb-articles', finding: 'U7', does: 'Open the knowledge base: it opens on the book’s own opening, with its contents and places to begin, and one of them opens its chapter (Back returns to the start). The help cards’ links read as the titles of the articles they open. Open the lookup’s A–Z: every term is listed, and each opens its card (its title and its one-line summary) with the way to where the book tells it; search finds "tritone"; Esc closes the drawer. A draft article is not opened by its address.',
     async run(t) { const pg = await t.open('/'); await pg.click('button.kb-open');
-      check((await pg.textContent('.kb-page h2')).trim() === 'Start here', `it opens on "${(await pg.textContent('.kb-page h2')).trim()}", not its start page`);
+      const h2 = async () => (await pg.textContent('.kb-page h2')).trim();
+      check(await h2() === 'The book', `it opens on "${await h2()}", not the book’s opening`);
+      check(await pg.$$eval('.kb-page .book-toc-row', e => e.length) >= 20, 'the opening has no contents');
       const starts = pg.locator('.kb-start-item'); check(await starts.count() >= 3, `the start page offers ${await starts.count()} places to begin`);
-      const first = (await starts.first().locator('b').textContent()).trim(); await starts.first().click();
-      check((await pg.textContent('.kb-page h2')).trim() === first, `a place to begin, "${first}", opens "${(await pg.textContent('.kb-page h2')).trim()}"`);
-      await pg.click('aside.kb button[aria-label=Back]'); check((await pg.textContent('.kb-page h2')).trim() === 'Start here', 'Back does not return to the start page');
+      const first = (await starts.first().locator('span').textContent()).trim(); await starts.first().click();
+      check(first.endsWith(await h2()), `a place to begin, "${first}", opens "${await h2()}"`);
+      await pg.click('aside.kb button[aria-label=Back]'); check(await h2() === 'The book', 'Back does not return to the start page');
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
       // the help cards' links read as their articles' titles (U7): the link's text opens its tooltip, "<title>: <summary>"
       for (const label of ['Help with the map', 'Help with the neck']) { await pg.click(`button.gd-head[aria-label="${label}"]`); await pg.waitForTimeout(120);
@@ -255,18 +257,75 @@ export const SCENARIOS = [
           check(tip.startsWith(txt + ': '), `${label}: the link "${txt}" opens "${tip.split(': ')[0]}"`);
         await pg.click(`button.gd-head[aria-label="${label}"]`); await pg.waitForTimeout(80); }
       await pg.click('button.kb-open'); await pg.waitForTimeout(120);
-      const n = await pg.$$eval('.kb-item', e => e.length); check(n >= 50, `only ${n} articles listed`);
-      for (let i = 0; i < n; i++) { const it = pg.locator('.kb-item').nth(i), name = (await it.textContent()).trim(); await it.click();
-        check((await pg.textContent('.kb-page h2')).trim() === name, `${name}: the page is titled otherwise`);
-        check((await pg.textContent('.kb-page')).trim().length > name.length + 20, `${name}: an empty page`); }
+      await pg.click('.kb-list button[data-look="book:terms"]'); await pg.waitForTimeout(120);
+      check(await h2() === 'The A–Z of terms', `the A–Z opens "${await h2()}"`);
+      const n = await pg.$$eval('.kb-list .kb-item[data-term]', e => e.length); check(n >= 50, `only ${n} terms listed`);
+      for (let i = 0; i < n; i++) { const it = pg.locator('.kb-list .kb-item[data-term]').nth(i), id = await it.getAttribute('data-term'), name = (await it.textContent()).trim(); await it.click();
+        const card = await pg.$eval(`.kb-page .kb-card[data-term="${id}"]`, c => ({ title: c.querySelector('b').textContent.trim(), text: c.textContent, top: c.getBoundingClientRect().top, go: c.querySelector('a.kb-link')?.textContent ?? '' })).catch(() => null);
+        check(card && card.title === name, `${name}: no card, or a card titled otherwise`);
+        check(card.text.length > name.length + 20 && /Read it in the book|The full entry/.test(card.go), `${name}: the card has no summary, or no way on`);
+        check(card.top > 0 && card.top < 790, `${name}: its card is not in view`); }
       await pg.fill('.kb-search', 'tritone'); await pg.waitForTimeout(120);
-      const found = await pg.$$eval('.kb-item', e => e.filter(x => x.getClientRects().length).length);
-      check(found >= 1 && found < n, `searching "tritone" lists ${found} of ${n}`);
+      const found = await pg.$$eval('.kb-list .kb-hit', e => e.filter(x => x.getClientRects().length).length);
+      check(found >= 1, `searching "tritone" lists ${found}`);
       await pg.keyboard.press('Escape'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
       check(await pg.evaluate(() => document.querySelector('aside.kb').hidden), 'Esc does not close the drawer');
-      // a draft is not opened by its address (decision 13): the drawer shows a finished article instead
+      // a draft is not opened by its address (decision 13): the drawer shows the book's opening instead
       const d = await t.open('/?kb=kingdoms'); await d.waitForTimeout(150);
       check(!/kingdoms/i.test(await d.textContent('.kb-page h2').catch(() => '')), 'the draft "kingdoms" opens by its address'); } },
+
+  // (decision 39, F38)
+  { name: 'kb-is-book', does: 'The knowledge base is the book. An ⓘ’s "More" from the chord panel (G in C major) lands where the book tells it: on its section, lit and in view, with the explorer’s row for it lit; or, while no chapter tells it, on its entry in the lookup. The Key basics’ link "3rd harmonic" lands on Chapter 1’s section on the harmonics, in view. The explorer lists the open chapter’s sections; clicking one scrolls the page to it, and clicking a folded Intermediate one at Beginner opens it. Scrolling the page lights the section being read. A section’s address (?kb=book:ch01#…) opens it. Search finds a section of Chapter 1 and opens it. Back returns to the page before.',
+    async run(t) { const pg = await t.open('/?chord=G');
+      const h2 = async () => (await pg.textContent('.kb-page h2')).trim();
+      /** the element a section id names: its top within the page's view */
+      const inView = sec => pg.evaluate(s => { const p = document.querySelector('.kb-page'), el = p.querySelector(`[data-sec="${s}"]`); if (!el) return null;
+        const r = el.getBoundingClientRect(), q = p.getBoundingClientRect(); return r.top >= q.top - 2 && r.top < q.bottom - 40; }, sec);
+      const lit = () => pg.evaluate(() => document.querySelector('.kb-list .kb-sec[aria-current="true"]')?.dataset.sec ?? '');
+      // an ⓘ in the chord panel: "More" lands where the book tells it
+      const b = pg.locator('aside.panel button.info[data-kb]:visible').first(); await b.scrollIntoViewIfNeeded(); await b.click();
+      const title = (await pg.textContent('.info-pop h3')).trim(); await pg.click('.info-pop .info-more'); await pg.waitForTimeout(200);
+      check(!(await pg.evaluate(() => document.querySelector('aside.kb').hidden)), '"More" did not open the book');
+      if (await pg.$('.kb-page.book-page')) { const s = await lit(); check(s && await inView(s), `"More" on ${title}: no section lit in the explorer, or its section is not in view`); }
+      else check(await h2() === title, `"More" on ${title} opens "${await h2()}", neither a section nor its entry`);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(80);
+      // a term in the Key basics lands on Chapter 1's section
+      await pg.click('button[data-level=beginner]');
+      const k = await t.open('/?kb=keyBasics'); await k.waitForTimeout(150);
+      await k.click('button[data-level=beginner]').catch(() => {});
+      const term = k.locator('.kb-page .kb-term[data-kb=harmonics]').first(); await term.click(); await k.waitForTimeout(250);
+      const kh2 = (await k.textContent('.kb-page h2')).trim();
+      check(kh2 === 'One string, many notes', `"3rd harmonic" opens "${kh2}", not Chapter 1`);
+      const sec = await k.evaluate(() => document.querySelector('.kb-list .kb-sec[aria-current="true"]')?.dataset.sec ?? '');
+      const view = s => k.evaluate(s => { const p = document.querySelector('.kb-page'), el = p.querySelector(`[data-sec="${s}"]`); if (!el) return false;
+        const r = el.getBoundingClientRect(), q = p.getBoundingClientRect(); return r.top >= q.top - 2 && r.top < q.bottom - 40; }, s);
+      check(sec && await view(sec), `Chapter 1 opens with "${sec}" lit, or not in view`);
+      // the explorer: the open chapter's sections; a click scrolls to one
+      const rows = await k.$$eval('.kb-list .kb-sec', e => e.map(x => x.dataset.sec)); check(rows.length >= 5, `the explorer lists ${rows.length} sections of Chapter 1`);
+      const last = rows[rows.length - 1]; await k.click(`.kb-list .kb-sec[data-sec="${last}"]`); await k.waitForTimeout(250);
+      check(await view(last), `clicking "${last}" in the explorer does not bring it into view`);
+      // a folded section (Intermediate, at Beginner) opens when its row is clicked
+      const folded = await k.evaluate(() => [...document.querySelectorAll('.kb-page details.book-sec[data-mark=intermediate]')].find(d => !d.open)?.dataset.sec ?? '');
+      if (folded) { await k.click(`.kb-list .kb-sec[data-sec="${folded}"]`); await k.waitForTimeout(250);
+        check(await k.$eval(`.kb-page details[data-sec="${folded}"]`, d => d.open), `clicking the folded "${folded}" does not open it`);
+        check(await view(folded), `the folded "${folded}" is not brought into view`); }
+      // scrolling lights the section being read
+      const mid = rows[Math.floor(rows.length / 2)];
+      await k.evaluate(s => { const p = document.querySelector('.kb-page'), el = p.querySelector(`[data-sec="${s}"]`); p.scrollTop += el.getBoundingClientRect().top - p.getBoundingClientRect().top; }, mid);
+      await k.waitForTimeout(700); await k.evaluate(() => document.querySelector('.kb-page').scrollBy(0, 1)); await k.waitForTimeout(200);
+      check(await k.evaluate(() => document.querySelector('.kb-list .kb-sec[aria-current="true"]')?.dataset.sec) === mid, `scrolled to "${mid}", the explorer lights another`);
+      // search finds a section and opens it; Back returns
+      await k.click('.kb-list button[data-look="book:symbols"]'); await k.waitForTimeout(120);
+      await k.fill('.kb-search', 'harmonic'); await k.waitForTimeout(150);
+      const hit = k.locator('.kb-list .kb-hit[data-go^="book:ch01#"]').first(); check(await hit.count(), 'searching "harmonic" finds no section of Chapter 1');
+      const go = await hit.getAttribute('data-go'); await hit.click(); await k.waitForTimeout(250);
+      check((await k.textContent('.kb-page h2')).trim() === 'One string, many notes' && await view(go.split('#')[1]), `the search's "${go}" does not open it in view`);
+      await k.click('aside.kb button[aria-label=Back]'); await k.waitForTimeout(150);
+      check((await k.textContent('.kb-page h2')).trim() === 'Reading the symbols', `Back returns to "${(await k.textContent('.kb-page h2')).trim()}", not the page before`);
+      // a section's address opens it
+      const d = await t.open(`/?kb=${encodeURIComponent('book:ch01#' + last)}`); await d.waitForTimeout(300);
+      check(await d.evaluate(s => { const p = document.querySelector('.kb-page'), el = p.querySelector(`[data-sec="${s}"]`); if (!el) return false;
+        const r = el.getBoundingClientRect(), q = p.getBoundingClientRect(); return r.top >= q.top - 2 && r.top < q.bottom - 40; }, last), `?kb=book:ch01#${last} does not open at it`); } },
 
   // (F30)
   { name: 'book-ch1', does: 'Open the knowledge base and, from its contents, Chapter 1 of the book: the string and the harmonic rows are drawn. Drag the string and let go: it moves, then comes to rest and nothing animates any more. Switch harmonic 2 off: its bar drops to nothing. At Beginner every marked section starts folded; at Advanced the Intermediate and Advanced ones are open and the math is still folded, and opens on a click. A play button plays (the click allows the sound, nothing is logged as an error) and shows it is playing; the mute switch mutes it. "Show me on the map" closes the book on A major with the A chord picked.',
@@ -659,7 +718,7 @@ export const SCENARIOS = [
         for (let i = 0; i < n; i++) { const b = pg.locator('button.info:visible').nth(i); if (!(await b.count())) break;
           await b.scrollIntoViewIfNeeded().catch(() => {}); await b.click({ force: true }).catch(() => {}); await pg.waitForTimeout(40);
           if (await pg.evaluate(() => document.querySelector('.info-pop').hidden)) continue;
-          const head = ((await pg.textContent('.info-pop h3')) ?? '').trim(), txt = ((await pg.innerText('.info-pop')) ?? '').replace('More in the knowledge base', '').replace(/\s+/g, ' '); seen++;
+          const head = ((await pg.textContent('.info-pop h3')) ?? '').trim(), txt = ((await pg.innerText('.info-pop')) ?? '').replace('More in the book', '').replace(/\s+/g, ' '); seen++;
           const hit = [...words.filter(w => new RegExp(`\\b${w}`, 'i').test(txt)), ...(/\bTD\b|TD₁₂|\bVL\b/.test(txt) ? ['TD or VL'] : []),
             ...(txt.match(/guide tones?|harmonic 1, 3|\ba mode\b|All boxes|or all five|shapes and triads|the major pentatonic/gi) ?? [])];   // (RSB4, RSB7: what Beginner's screen lacks)
           if (hit.length) { bad.add(`${where}, "${head}": ${hit.join(', ')}`); if (process.argv.includes('--examples')) console.log(`    ${where} · ${head} [${hit.join(', ')}]\n      ${txt.slice(0, 400)}`); }
@@ -948,7 +1007,7 @@ export const SCENARIOS = [
         await act('typing G7', '#chord-in', 'G7'); await act('typing F♯ø7', '#chord-in', 'F#m7b5');
         await act('Beginner', 'button[data-level=beginner]'); await act('Advanced', 'button[data-level=advanced]'); await act('a move', 'aside.panel .mrow');
         await act('the circle', 'button.toggle[data-circle]'); await act('the flat map', 'button.toggle[data-circle]');
-        await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await act('an article', '.kb-item');
+        await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await act('a chapter', '.kb-list button.kb-ch[data-chapter]');
         if (slow.length) bad.push(`${cpu > 1 ? `on a ${cpu}× slower processor ` : ''}over ${max}ms: ${slow.join(', ')}`); }
       check(!bad.length, bad.join('; ')); } },
 

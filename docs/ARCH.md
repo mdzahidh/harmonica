@@ -71,7 +71,7 @@ Three rules hold the structure together:
 | `bluesPanel.ts` | The Blues view's panel |
 | `neckDock.ts`, `neck.ts` | The fretboard under the map: the key's column, the neck with its controls, and the lines saying what it shows (a grid: beside the neck, over the key's column, where the dock is wide; under it where it stacks) |
 | `info.ts`, `guide.ts` | The ⓘ popups (their facts are `infoFacts.ts`); the help cards and tips |
-| `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge-base drawer (opening on its start page), its articles, the live Key basics |
+| `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge base, which is the book (decision 39): the drawer (the book's explorer on the left, the page on the right, a search of the book), `resolve` (where a link to an article lands), the reference articles (now the lookup's entries), the live Key basics |
 
 | `svg.ts`, `style.css` | Shared SVG helpers (among them the one close button and the drawn home star) and the one stylesheet. Its first block is the design tokens (colors, type, corners, shadow), the app's one look, Nouveau (F22); the SVG helper sets a `var(--…)` value as a style, so the map's neutral marks follow them. Colors with meaning (the colour code, the major/minor and function fills, home's red, the warnings) are not tokens (F15, ART-3) |
 
@@ -79,8 +79,10 @@ Three rules hold the structure together:
 
 | File | What it holds |
 |---|---|
-| `ch*.md`, `br*.md` | The chapters and breakouts: front matter (`id`, `title`, `part`, `order`, `question`, `summary`, `needs`, `after`, `terms`, `next`, `absorbs`, optionally `draft`), the story in Markdown, marked sections in the flow (`:::intermediate\|advanced\|math Heading \| Teaser` … `:::`), labeled paragraphs (`{worked out}`, `{hearing research}`, `{practice}`), directive lines (`::figure <id> key=value`, `::listen`, `::show map\|neck\|blues`, each with an indented `> caption`), `## Worked example`, `## Try it`, and links `[[ch05]]`, `[[term:id]]`, `[[kb:id]]` |
-| `symbols.md` | "Reading the symbols", once written: `## Group`, then `### <symbol> {#id}` entries |
+| `tour-*.md`, `ch*.md`, `br*.md` | The tour (`id: tour`, unnumbered, under Start here, decision 40), the chapters and breakouts (a file whose id the contents does not plan is a draft): front matter (`id`, `title`, `part`, `order`, `question`, `summary`, `needs`, `after`, `terms`, `next`, `absorbs`, optionally `draft`), the story in Markdown, marked sections in the flow (`:::intermediate\|advanced\|math Heading \| Teaser` … `:::`), labeled paragraphs (`{worked out}`, `{hearing research}`, `{practice}`), directive lines (`::figure <id> key=value`, `::listen`, `::show map\|neck\|blues`, each with an indented `> caption`), `## Worked example`, `## Try it`, and links `[[ch05]]`, `[[term:id]]`, `[[kb:id]]` |
+| `symbols.md` | "Reading the symbols": `## Group`, then Markdown tables whose first column is the symbol; a row whose symbol ends `{#id}` is a term's entry (its card reads the row's "Read it", "What it means" and "Example") |
+| `sections.ts` | Pure: a chapter's sections (its `##` headings, marked sections, worked example, Try it), each with its id (`{#id}` or the heading's slug); `storyAt` (the chapter and section that absorb an article, `absorbs: [article@section]`), `readAddress` (`book:ch01#id`), the plain text the search reads |
+| `intervals.ts`, `figures/intervalTable.ts` | Pure: the rows of the intervals table (F37) from the core (`stepRatio`, `fret`, `pcTD`, the scales); the figure `interval-table`, drawn in Chapter 5 and in the lookup's "The intervals at a glance" (`{{intervalTable}}`), playing pure then fret |
 | `contents.ts` | Pure: the five parts and all 24 chapters planned (docs/BOOK_OUTLINE.md §2), with their numbers, titles and short questions; a written chapter's own title and question replace them |
 | `book.ts` | Pure: bundles the chapters and reads them into blocks; a directive or section it does not know is an error in the tests; at load (`loadChapter`) such a file becomes a draft holding its error, so a chapter in progress never stops the app. A chapter that asks for a figure or sound not built yet (or says `draft: true`) is a **draft** (decision 13): `CHAPTERS` holds only the finished ones, which the build shows; the dev server also opens drafts, with a quiet placeholder for each missing figure or sound. `startsOpen` decides what a section shows on arrival; `linksOf` lists every link a chapter makes (the tests resolve each); `storyOf` finds the chapter that absorbs an article |
 | `lookup.ts` | Pure: the lookup. **One source of truth for a term:** its id names either a knowledge-base article (`src/kb/<id>.md`; the card shows its title and summary, and leads to the full entry) or an entry of `symbols.md` (the card shows the symbol and its first paragraph), never both (a test). Where a term is taught is not written anywhere: it is the first chapter in reading order whose `terms` list it. A term with no entry yet is shown as plain text |
@@ -93,9 +95,14 @@ Three rules hold the structure together:
 | `figures/state.ts` | What a chapter's figures share (pluck point, switches, touch, what is sounding) and the one animation loop, which runs only while something sounds and only for figures on screen |
 | `figures/string.ts`, `harmonicRows.ts`, `spectrogram.ts`, `plate.ts` | The string (drag to pluck, eight modes with bars and switches, the light touch), the fingerprint on a pitch line, the computed spectrogram (canvas), and the recorded plate, shown only if `src/book/plates/<chapter>.<png/jpg/webp>` exists |
 
-The drawer (`kb.ts`) opens a chapter as `book:<id>` (also `?kb=book:ch01`) and "Reading the symbols" as
-`book:symbols`; its start page is the book's contents (parts, chapters with their questions and level marks, the
-ones to come listed quietly) above the reference. Its Markdown makes the book's links live. `main.ts` gives the
+The drawer (`kb.ts`) is the book (decision 39). Its addresses, in its history and in `?kb=`: `book:<chapter>` and
+`book:<chapter>#<section>`, `book:symbols[#id]`, `book:terms[#id]` (the A–Z of terms, each article as its card),
+`entry:<article>` (an article's own page), or an article's id, which `resolve` turns into the section of the chapter
+that absorbs it (that chapter's top if the section is missing), or else its entry. Every link in the app (ⓘ "More",
+help cards, panel terms, `[[kb:id]]`) goes through `open(id)`, so through `resolve`. Opening a section opens the
+folded sections it is in, scrolls it to the top and lights it briefly; the explorer lights the section being read as
+the page scrolls, and Back returns to it. The start page is the book's own opening: the contents and places to
+begin. Its Markdown makes the book's links live; a heading's `{#id}` becomes its `data-sec`. `main.ts` gives the
 book the level and `showIn(view, key, chord)` (`setBook`): the Key view with the chord picked (a triad on the map, any
 other chord as if typed), with the neck dock opened for `neck`, or the Blues view in that root. The book is the only
 part of the app that makes sound.

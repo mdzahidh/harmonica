@@ -1336,9 +1336,10 @@ window.addEventListener('resize', () => draw());
 setPanel(false); syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
-{ // ?kb=modes opens the knowledge base at that article
-  const k = new URLSearchParams(location.search).get('kb');
-  if (k) openKB(k);
+{ // ?kb=modes opens the book where that article is told; ?kb=book:ch01#many-ways at that section (decision 39: the
+  // section may arrive as the page's own #fragment, when the link was not encoded)
+  const k = new URLSearchParams(location.search).get('kb'), sec = location.hash.match(/^#([a-z][\w-]*)$/)?.[1];
+  if (k) openKB(k.startsWith('book:') && !k.includes('#') && sec ? `${k}#${sec}` : k);
 }
 { // a link can open a chord: ?chord=Am selects it on the map (Key view)
   const c = new URLSearchParams(location.search).get('chord')?.match(/^([A-G][♯♭#b]?)(m?)$/);

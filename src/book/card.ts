@@ -2,7 +2,7 @@
 // page, so the reader does not lose the thread: the term, its definition, the chapter that teaches it and, for an
 // article, the way to the full entry. One card at a time; a click elsewhere, ✕ or Esc closes it.
 import { H, closeButton } from '../view/svg';
-import { chapterNo } from './book';
+import { chapterNo, storyOf } from './book';
 import { term as lookup } from './lookup';
 
 export interface CardNav {
@@ -38,7 +38,8 @@ function showCard(anchor: HTMLElement, id: string, nav: CardNav) {
   const link = (label: string, go: () => void) => { const a = H('a', { href: '#', class: 'kb-link' }, label); a.addEventListener('click', e => { e.preventDefault(); closeCard(); go(); }); return a; };
   const foot: Node[] = [];
   if (t.taught && t.taught.id !== nav.here()) foot.push(H('span', {}, 'Taught in ', link(`${chapterNo(t.taught)}, ${t.taught.title}`, () => nav.chapter(t.taught!.id))));
-  if (t.from === 'article') foot.push(link('The full entry', () => nav.article(id)));
+  // (decision 39: an article a chapter absorbs is read there; one no chapter absorbs, in its own entry)
+  if (t.from === 'article') foot.push(link(storyOf(id) ? 'Read it in the book' : 'The full entry', () => nav.article(id)));
   const x = closeButton('Close', 'Close (Esc)');
   x.addEventListener('click', () => { closeCard(); anchor.focus(); });
   const el = H('div', { class: 'book-card', role: 'dialog', 'aria-label': t.title },

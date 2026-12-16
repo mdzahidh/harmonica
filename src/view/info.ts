@@ -59,7 +59,7 @@ function show(key: string | InlineInfo, b: HTMLElement) {
   const kb = typeof key === 'string' ? key : null, a = kb ? article(kb)! : key as InlineInfo, fact = kb ? factOf(kb) : '';
   const x = closeButton('Close');
   x.addEventListener('click', close);
-  const more = H('button', { type: 'button', class: 'info-more' }, 'More in the knowledge base', arrow());
+  const more = H('button', { type: 'button', class: 'info-more' }, 'More in the book', arrow());
   more.addEventListener('click', () => { close(); if (kb) openKB(kb); });
   pop.replaceChildren(
     H('div', { class: 'info-head' }, H('h3', {}, a.title), x),

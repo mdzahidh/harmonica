@@ -33,6 +33,8 @@ const NECK: Spec = {
     ['blue3', 'blues']],
   tips: NECK_TIPS,
 };
+/** every article the help cards link to (the book's tests check each lands in the book, decision 39) */
+export const GUIDE_LINKS = [...MAP.links, ...NECK.links].map(([id]) => id);
 export const mapHelp = () => help(MAP);
 export const neckHelp = () => help(NECK, true);
 
