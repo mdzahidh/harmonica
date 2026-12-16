@@ -266,6 +266,15 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     return inBox(fr, b) && fingersFor(fr) ? { ...w, frets: fr, midi: w.midi.map(m => m + 12), pos: w.pos + 12, barre: null } : null;
   };
   const shownIn = (i: number) => { const q = shapesIn?.[i]; return q?.length ? q[allOn || all[i] !== bx ? 0 : Math.min(shapePick, q.length - 1)] : null; };
+  const ownUp = (): Voicing | null => {
+    // (the home chord only: its shape is the box's own, the one `up` sends up the neck, within the box's true
+    // frets an octave up, 11–15)
+    if (!all[0].up || !lowCopy || onePc !== homePc || minorChord !== home.minor) return null;
+    const want = all[0].shape;
+    return fit({ shape: all[0].shape, lo: lowCopy.lo - 1, hi: lowCopy.lo + 3 }).find(w => shapeOf(w, onePc, minorChord, want) === want) ?? null;
+  };
+  // (the shape in the copy, said under its button too)
+  const copyV = shapesIn && lowCopy ? ownUp() ?? octaveOf(shownIn(0), lowCopy) ?? copyShapes![0] ?? null : null;
   const why = v === 'chord' ? all.map((b, i) => {
     const shapeOn = !!shapesIn, triOn = triadsOn && !!triT;
     const c2 = i === 0 ? lowCopy : null;
@@ -287,7 +296,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         : shapesIn[i].length ? shapeOf(shownIn(i)!, onePc, minorChord, chordShapeIn(b, onePc, minorChord)) || chordShapeIn(b, onePc, minorChord) : ''),
         // (a minor chord with its perfect 5th, m, m6, m7, m(maj7), m9…, is in its "Em shape" (decision 28); a
         // diminished or half-diminished chord keeps the letter: players have no one name for its form)
-        minor: minorChord && c!.formula.includes('5') } : undefined,
+        minor: minorChord && c!.formula.includes('5'),
+        ...(lowCopy ? { again: copyV ? shapeOf(copyV, onePc, minorChord, chordShapeIn(all[0], onePc, minorChord)) || '' : !shapesIn ? chordShapeIn(all[0], onePc, minorChord) : '' } : {}) } : undefined,
       none: why });
   const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : (f >= b.lo && f <= b.hi) || (b === bx && !!copy && f >= copy.lo && f <= copy.hi));
   const bold = new Map<string, number>();       // "string,fret" → pitch class
@@ -322,14 +332,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const inThis = shapesIn![all.indexOf(bx)], pickV = shownIn(all.indexOf(bx));
     if (!allOn) gripNow = pickV;
     // (and in the lowest box's copy, the same shape an octave up: with that box picked, and with all boxes on)
-    const own = (): Voicing | null => {
-      // (the home chord only: its shape is the box's own, the one `up` sends up the neck, within the box's true
-      // frets an octave up, 11–15)
-      if (!all[0].up || !lowCopy || onePc !== homePc || minorChord !== home.minor) return null;
-      const want = all[0].shape;
-      return fit({ shape: all[0].shape, lo: lowCopy.lo - 1, hi: lowCopy.lo + 3 }).find(w => shapeOf(w, onePc, minorChord, want) === want) ?? null;
-    };
-    const upV = lowCopy && (allOn || copy) ? own() ?? octaveOf(shownIn(0), lowCopy) ?? copyShapes![0] ?? null : null;
+    const upV = allOn || copy ? copyV : null;
     const shown: Voicing[] = [...(allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : []), ...(upV ? [upV] : [])];
     for (const w of shown) {
       w.frets.forEach((f, s) => { if (f !== null) { bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); if (w === upV) again.add(`${s},${f}`); } });
