@@ -63,13 +63,13 @@ Three rules hold the structure together:
 
 | File | What it draws |
 |---|---|
-| `main.ts` | The shell: header (view, key, level), layers, the stage, settings kept in the browser, the address |
+| `main.ts` | The shell: header (view, key, level), the toolbar (layers, the Chord box, the color code: one row over the map and the panel), the stage, settings kept in the browser, the address. Its `fitPanels` sizes the stage to the window: on a laptop the map comes first (F33), the dock taking only what leaves the map the key's region at the readable size (`mapNeed`, from `readableMost`, which tries the map at one size after another as LAYOUT-1 measures names on screen), down to a neck 420px wide; the legend opens by itself only where the map has room for it |
 | `mapView.ts`, `rings.ts`, `panzoom.ts`, `lineDiagram.ts` | The map, the circle of fifths, zoom and pan, a move drawn as lines. The way to the circle (F23): mapView slides the rows on the flat map; then the same renderer draws `rings.ts`'s strip (stripModel, stripGeometry: straight, filling, rolling) and lastly the rings; panzoom's hold and tween keep the view still while it runs |
 | `tips.ts` | The help cards' tips, no DOM: each with its article, the lowest level that has the control it points at (`min`), and a Beginner wording where the standard one uses a term Beginner has not got (`plain`). `tipFits` and `tipText` decide what a level is offered; `guide.ts` only draws the cards. A Beginner's ⓘ popup takes its answer the same way, from `plain` in `infoFacts.ts` |
 | `plainWords.ts` | The chord panel's Beginner wording, no DOM: a chord type, a chord's job, a move's name and an outside chord's heading in words a first-year student has, each still true. Swept over every chord type, root and key by `tests/plainWords.test.ts` against `audit.json`'s `beginner_jargon` |
 | `chordPanel.ts`, `panel.ts`, `chordShapes.ts`, `notePanel.ts` | The right panel for a chord or a note |
 | `bluesPanel.ts` | The Blues view's panel |
-| `neckDock.ts`, `neck.ts` | The fretboard under the map |
+| `neckDock.ts`, `neck.ts` | The fretboard under the map: the key's column, the neck with its controls, and the lines saying what it shows (a grid: beside the neck, over the key's column, where the dock is wide; under it where it stacks) |
 | `info.ts`, `guide.ts` | The ⓘ popups (their facts are `infoFacts.ts`); the help cards and tips |
 | `kb.ts`, `kbData.ts`, `keyBasics.ts` | The knowledge-base drawer (opening on its start page), its articles, the live Key basics |
 

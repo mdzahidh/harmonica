@@ -40,7 +40,9 @@ let bluesFit: [number, number, number, number] | null = null;
 // ---------------------------------------------------------------- state (remembered per browser)
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
-const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false, legendOpen: true,
+const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
+  /** the legend opened or folded by the user's own click (null: open where the map has room for it beside the key, F33) */
+  legendPick: null as boolean | null,
   /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
   dockH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
@@ -61,7 +63,7 @@ try {
   if (LEVELS.includes(s.level)) settings.level = s.level;
   if (s.colorB === 'mm' || s.colorB === 'fn') settings.colorB = s.colorB;
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
-  if (typeof s.legendOpen === 'boolean') settings.legendOpen = s.legendOpen;
+  if (typeof s.legendPick === 'boolean') settings.legendPick = s.legendPick;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
@@ -133,7 +135,8 @@ const navBar = H('div', { class: 'mapnav', role: 'group', 'aria-label': 'Back an
 const legend = H('div', { class: 'legend' });
 // at the map's left: the legend; by the map's top-left corner, its help (articles, and a tip)
 const guideCard = mapHelp();
-// the legend: a button (a key's marks in a column) that opens or folds it, open at first, remembered
+// the legend: a button (a key's marks in a column) that opens or folds it, remembered once clicked; until then open
+// where the map has room for it (a tall map), folded on a short one, so the key's region keeps the room (F33)
 const legendIcon = () => {
   const g = S('svg', { viewBox: '0 0 20 20', width: 20, height: 20, 'aria-hidden': 'true' });
   g.append(S('path', { d: 'M3.2 6.2 L5.2 2.8 L7.2 6.2 Z M3.2 9.2 L7.2 9.2 L5.2 12.6 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
@@ -142,12 +145,14 @@ const legendIcon = () => {
 };
 const legendBtn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend' }, legendIcon());
 const mapSide = H('div', { class: 'mapside' }, legendBtn, legend);
+let legendRoom = true;
 const syncLegend = () => {
-  const o = settings.legendOpen;
+  const o = settings.legendPick ?? legendRoom;
   legend.hidden = !o; mapSide.classList.toggle('folded', !o);
   legendBtn.setAttribute('aria-expanded', String(o)); legendBtn.title = o ? 'Hide the legend' : 'Show the legend';
 };
-legendBtn.addEventListener('click', () => { settings.legendOpen = !settings.legendOpen; save(); syncLegend(); requestAnimationFrame(placeHelp); });
+// (opened or folded, the map is fitted again, clear of it: the legend never lies over the key's region)
+legendBtn.addEventListener('click', () => { settings.legendPick = !(settings.legendPick ?? legendRoom); save(); syncLegend(); requestAnimationFrame(fitPanels); });
 syncLegend();
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
@@ -293,8 +298,11 @@ const drawBluesNeck = () => {
 onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
 const homePick = H('span', { class: 'k' }, 'Home');
 const mapwrap = H('div', { class: 'mapwrap' }, svg, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
+// the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
+// one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)
+const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
 const stage = H('div', { class: 'stage three' },
-  H('section', { class: 'diagram' }, layerBar, bluesBar, mapwrap),
+  H('section', { class: 'diagram' }, mapwrap),
   rightCol, dock);
 
 // the learner's level: Beginner, Intermediate or Advanced
@@ -331,19 +339,34 @@ app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
     H('div', { class: 'hd-tools' }, levelSeg, kbButton(), levelHint)),
-  stage);
+  toolbar, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
 const wide = matchMedia('(min-width: 1101px)');
-const FOOT_H = 44;   // two lines under the neck (12px type), the room kept for them whatever they say (F20)
+const LEGEND_ROOM = 1.25;   // the map's free height, in the key's region's, from which the legend opens by itself
+const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px, their names still read (F33)
+const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
+const NECK_ROW = 56;    // side by side: the row of controls over the neck (28px and its margins) and the dock's padding
+/** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8), with the first
+ *  step's line under it: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
+ *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
+let needPx = 330;
+function mapNeed(): number {
+  if (settings.mode === 'key' && !ringMode && handle) {
+    const m = readableMost();
+    if (Number.isFinite(m) && m > 0) needPx = Math.ceil((handle.keyBox[3] / m + 4) / 10) * 10;
+  }
+  return needPx + stepRoom();
+}
 function fitPanels() {
-  // Wide screens: the map fills the window under the page's header (its box's controls over it measured), and
-  // the dock floats over the map's lower part, folded to its bar or open: it never resizes the map. Open, it is as
-  // tall as dragged, or as a neck the dock's full width needs beside the 260px text (the neck's drawing is 2.89
-  // times as wide as it is tall; the row over it, the lines under it and the padding take 125px) or as its text,
-  // whichever is taller, and always
-  // leaves the map's top 80px in view. The right column runs beside, as tall as the map's box
+  // Wide screens: the map fills the window under the page's header and toolbar, and the dock floats over the map's
+  // lower part, folded to its bar or open: it never resizes the map. Open, it is as tall as dragged, or by default as
+  // a neck the dock's full width needs (the neck's drawing is 2.89 times as wide as it is tall; its row of controls
+  // and the padding take NECK_ROW) or as the key's column beside it, whichever is taller, within half the map; and
+  // always (F33) short enough that the map above it holds the key's region at the readable size (mapNeed), down to
+  // the smallest neck that still reads (NECK_MIN). Dragged, up to the map's top 80px. The right column runs beside,
+  // as tall as the map's box
   const root = document.documentElement.style;
   const box = document.querySelector('.diagram'), map = document.querySelector('svg.map');
   if (box && map) {
@@ -351,41 +374,56 @@ function fitPanels() {
     root.setProperty('--map-chrome', `${Math.round(b.top + scrollY + (m.top - b.top) + (b.bottom - m.bottom) + 12)}px`);
   }
   if (wide.matches && map) {
-    const paneW = dock.clientWidth - 32, neckW = Math.max(480, paneW - 260 - 32);   // the neck is never narrower than 480px
+    const paneW = dock.clientWidth - 32, stacked = paneW < 772;
+    // side by side, the dock's title sits over the key's column (style.css), beside the neck's controls
+    dock.classList.toggle('side', !stacked);
+    const neckW = Math.max(NECK_MIN, paneW - 272 - 24);   // the neck's column (the key's is 272px, the gap 24px)
     const most = Math.max(160, map.getBoundingClientRect().height - 80 - 10 - (dock.offsetHeight - dockBody.offsetHeight));
-    // what it needs: the neck's height, or the text's beside it (the scale's table and modes) where that is taller
-    // (a narrow dock, under 772px inside, stacks the text under the neck: then both)
-    const text = dockBody.querySelector<HTMLElement>('.ds-text')?.scrollHeight ?? 0;      // whole, even where it scrolls
-    const neckNeed = neckW / 2.89 + 125, stacked = paneW < 772;
-    // by default: the text whole (it scrolls only where the window is too short for it), and the neck as tall as fits in half the map
-    // (the dock's bar and margins in it); dragged, up to the map's top 80px
+    // the key's column: its title's room (30px), what the neck shows (three lines kept, whatever they say: F20), the
+    // table and the modes whole (even where they scroll), and the padding
+    // (its content's height, not its box's: the box stretches with the dock)
+    const tx = dockBody.querySelector<HTMLElement>('.ds-text'), tr = tx?.getBoundingClientRect();
+    const text = (tx && tr ? Math.max(0, ...[...tx.children].map(c => c.getBoundingClientRect().bottom - tr.top + tx.scrollTop)) : 0) + 30 + FOOT_SIDE + 10 + 18;
+    const neckNeed = neckW / 2.89 + NECK_ROW;
     const mapH = map.getBoundingClientRect().height, chromeH = dock.offsetHeight - dockBody.offsetHeight + 10;
-    const auto = stacked ? Math.min(paneW / 2.89 + 125 + text + 20, mapH / 2 - chromeH) : Math.max(text + 26, Math.min(neckNeed, mapH / 2 - chromeH));
-    // never shorter than its text (side by side), dragged or not: the modes stay whole wherever the window allows
-    const floor = stacked ? 160 : Math.max(160, text + 26);
+    // the map comes first (F33): above the dock it keeps the key's region whole with every name at its readable size
+    // (what ⤢ keeps, LAYOUT-1, MAP-8); on a short window the dock gives way, down to the smallest neck that still reads
+    const spare = mapH - mapNeed() - chromeH;
+    const auto = Math.min(spare, stacked ? Math.min(paneW / 2.89 + 125 + text, mapH / 2 - chromeH) : Math.max(text, Math.min(neckNeed, mapH / 2 - chromeH)));
+    const floor = stacked ? 160 : NECK_MIN / 2.89 + NECK_ROW;
     root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(floor, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
-    // the neck as wide as lets it, the row over it and its lines under it fill the dock's height, ending 18px from
-    // its bottom (its drawing keeps its proportions; its column's width caps it). The lines under it are counted as
-    // two, whatever they say: the neck keeps its size as chords are picked (a third line takes the 18px; F20)
-    if (!stacked) {
-      const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg'), ft = nk?.querySelector<HTMLElement>('.ds-foot');
-      const r = ns?.getBoundingClientRect();
-      if (!nk || !ns || !r?.height) root.removeProperty('--neck-w');
-      else {
-        const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
-        const h = dockBody.clientHeight - 18 - top - (nk.getBoundingClientRect().height - r.height - (ft?.getBoundingClientRect().height ?? 0) + FOOT_H);
-        root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
-      }
+    // the legend, until clicked, opens where the map above the dock has room to spare beside the key's region
+    const roomy = mapH - dock.offsetHeight - 10 >= LEGEND_ROOM * mapNeed();
+    if (roomy !== legendRoom) { legendRoom = roomy; syncLegend(); }
+    // side by side: the neck as wide as lets it and its row of controls fill the dock's height down to the padding
+    // (its drawing keeps its proportions; its column's width caps it). The words about it are beside it, so it keeps
+    // its size as chords are picked (F20)
+    const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg'), r = ns?.getBoundingClientRect();
+    if (stacked || !nk || !ns || !r?.height) root.removeProperty('--neck-w');
+    else {
+      const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
+      const h = dockBody.clientHeight - 10 - top - (nk.getBoundingClientRect().height - r.height);
+      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
     }
-    if (stacked) root.removeProperty('--neck-w');
-  } else { root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); root.removeProperty('--neck-w'); }
+    markMore();
+  } else {
+    root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); root.removeProperty('--neck-w');
+    dock.classList.remove('side');
+    if (!legendRoom) { legendRoom = true; syncLegend(); }
+  }
   placeHelp();
   if (!wide.matches) rightCol.style.height = '';
   // from its top (12px off the window's, once scrolled) down to the stage's bottom, or to the window's
   else rightCol.style.height = `${Math.round(Math.min(innerHeight - 12, stage.getBoundingClientRect().bottom) - Math.max(12, rightCol.getBoundingClientRect().top))}px`;
   pz.refit();   // the map's free space changed: the key fitted again, unless the user moved the map (U1)
 }
+/** the key's column, where the dock cuts it, fades at its foot until scrolled to its end */
+function markMore() {
+  const tx = dockBody.querySelector<HTMLElement>('.ds-text');
+  tx?.classList.toggle('more', tx.scrollTop + tx.clientHeight < tx.scrollHeight - 2);
+}
+scaleBox.addEventListener('scroll', markMore, true);
 new ResizeObserver(fitPanels).observe(dock);
 // and when what the dock shows changes (its text's height sets the dock's own)
 new MutationObserver(() => requestAnimationFrame(fitPanels)).observe(scaleBox, { childList: true });
@@ -436,19 +474,41 @@ function resetView(): [[number, number, number, number], [number, number, number
  *  (LAYOUT-1: 11px and 9px, as `audit.json`'s `readable` checks): on a short screen the top three rows would need
  *  smaller names, so ⤢ and the opening keep their middle and let the outer rows' edges go (2026-12-15) */
 const READ_PX = { chord: 11, note: 9 };
-// measured once per drawing of the map: a pick adds labels of its own, and must not move the map (LAYOUT-6, F20)
+// measured once (the names' sizes are the same in every key, at every level and in every drawing): a pick adds labels
+// of its own, and must not move the map (LAYOUT-6, F20), nor a new key the map or the neck's dock (F24, F33)
 let readMost: number | null = null;
 function readableMost(): number {
   if (readMost !== null) return readMost;
   const m = measureReadable();
-  if (Number.isFinite(m)) readMost = m;   // (not yet measurable on a first layout: asked again at the next fit)
+  if (Number.isFinite(m) && m > 0) readMost = m;   // (not yet measurable on a first layout: asked again at the next fit)
   return m;
 }
 function measureReadable(): number {
-  // (each name's height in map units, from its own box: the flat map's names carry no transform)
-  const units = (sel: string) => Math.min(...[...svg.querySelectorAll<SVGTextElement>(sel)].filter(e => !/^[★\s]*$/.test(e.textContent ?? ''))
-    .map(e => e.getBBox().height).filter(h => h > 0));
-  return Math.min(units('g.tri text') / READ_PX.chord, units('g.note text') / READ_PX.note);
+  // as LAYOUT-1 measures it: the names' boxes on screen. Found by trying the map at one size after another, from the
+  // estimate their boxes in map units give, to the largest scale at which every name is still as large as READ_PX.
+  // (Chromium sizes a name's box by the size it is drawn at and to the whole pixel, WebKit does not; trying the sizes
+  // holds in both. Before the map has its first view, a unit is a pixel and the names far too small to measure.) The
+  // view is put back after
+  const r = svg.getBoundingClientRect(), vb = svg.getAttribute('viewBox');
+  const names = (sel: string) => [...svg.querySelectorAll<SVGTextElement>(sel)].filter(e => !/^[★\s]*$/.test(e.textContent ?? ''));
+  const chords = names('g.tri text'), notes = names('g.note text');
+  if (!r.width || !r.height || !chords.length || !notes.length) return NaN;
+  // (the smallest names by their boxes stand for all: tried at each size, they keep the search quick)
+  // (the least by their boxes and the least by their font size: Chromium's boxes of names drawn this small do not
+  // rank them reliably)
+  const least = (es: SVGTextElement[]) => { const q = es.map(e => [e, e.getBBox().height, parseFloat(getComputedStyle(e).fontSize)] as const).filter(([, h]) => h > 0);
+    return [...new Set([...[...q].sort((a, b) => a[1] - b[1]).slice(0, 8), ...[...q].sort((a, b) => a[2] - b[2] || a[1] - b[1]).slice(0, 8)])]; };
+  const lc = least(chords), ln = least(notes);
+  if (!lc.length || !ln.length) return NaN;
+  const est = Math.min(...lc.map(x => x[1] / READ_PX.chord), ...ln.map(x => x[1] / READ_PX.note));
+  const big = (es: (readonly [SVGTextElement, number, number])[], px: number) => es.every(([e]) => { const h = e.getBoundingClientRect().height; return !h || h >= px; });
+  const ok = (m: number) => { svg.setAttribute('viewBox', `0 0 ${r.width * m} ${r.height * m}`); return big(lc, READ_PX.chord) && big(ln, READ_PX.note); };
+  let lo = est * 0.8, hi = est * 1.25;
+  for (let i = 0; i < 8 && !ok(lo); i++) { hi = lo; lo *= 0.8; }
+  for (let i = 0; i < 8 && ok(hi); i++) { lo = hi; hi *= 1.25; }
+  for (let i = 0; i < 10; i++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
+  if (vb) svg.setAttribute('viewBox', vb); else svg.removeAttribute('viewBox');
+  return lo / 1.01;   // (1% to spare: a name's box drawn elsewhere on the map may fall a hair under, to the pixel)
 }
 /** ⤢ on the map (F27): the top three rows of chords and their notes, whole, centered on the middle of the home chord's
  *  major-third edge, which it shares with its relative (C (I) and Am (vi): C–E), so a key and its relative minor
@@ -467,7 +527,6 @@ function mapHomeView(): [number, number, number, number] {
 
 function draw() {
   const isBlues = settings.mode === 'blues';
-  readMost = null;
   layerBar.hidden = isBlues; bluesBar.hidden = !isBlues; keyGrid.hidden = isBlues; rootBtns.hidden = !isBlues;
   requestAnimationFrame(fitPanels);
   guideCard.setMode(isBlues); neckGuide.setMode(isBlues);
