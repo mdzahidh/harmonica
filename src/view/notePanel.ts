@@ -61,9 +61,15 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
   box.replaceChildren();
   const n = pretty(note), k = noteInKey(key, note), pc = pcOf(note), beginner = level === 'beginner', adv = level === 'advanced';
   // a minor key's raised 7th (G♯ in A minor) is off the natural-minor scale, yet the key's V and V7 hold it
+  // the chords built on it are named from a root players write: a note titled E♯, B♯, F♭, C♭ or with a double sharp or
+  // flat (a key's own 7th, say: B♯ in C♯ minor, C𝄪 in D♯ minor) has its list on F, C, E, B or D, one root for the whole
+  // list (R7E13, RR2E15). The title then carries that name as its "also", at every level, so the panel never changes
+  // a note's name unsaid (RR3H3); any other note of the key has one name, and Beginner one name for every other note
+  const root = plainName(note), rn = pretty(root);
+  const also = alt && !beginner ? pretty(alt) : rn !== n ? rn : undefined;
   const raised = key.kind === 'm' && mod(pc - pcOf(key.tonic), 12) === 11 && /7/.test(mapDegree);   // spelled as a 7th, not A♭
   box.append(
-    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, alt && !beginner ? `note · also ${pretty(alt)}` : 'note'))),
+    H('div', { class: 'phead' }, H('h2', {}, n, H('span', { class: 'sub' }, also ? `note · also ${also}` : 'note'))),
     H('p', { class: 'pkey' }, ...(raised ? [beginner ? `The raised 7th of ${keyName}` : `The raised 7th of ${keyName} · degree ${mapDegree}`]
       : k.onScale ? [beginner ? `Note ${mapDegree} of ${keyName}` : `Degree ${mapDegree} of ${keyName}`]
       : [H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`), ...(beginner ? [] : [H('span', { class: 'but' }, `· degree ${mapDegree}`)])])));
@@ -77,7 +83,7 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
     return H('li', {}, shows(b, { name: pretty(name), root: pcOf(root), shape: chordOn(root, t).shape }, ev));
   };
   const keyBody: Node[] = [];
-  if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not in the natural minor scale: raised a half step, it is the leading tone, the 3rd of the key’s major chord on the 5th.' : k.off ?? ''));
+  if (raised) keyBody.push(H('p', { class: 'prole' }, beginner ? 'Not one of the key’s seven notes: it is the key’s 7th note raised a half step, so that it sits one fret under home and leads up to it. It is the 3rd of the key’s major chord on the 5th.' : k.off ?? ''));
   else if (!k.onScale) keyBody.push(H('div', { class: 'outside' },
     H('p', {}, beginner ? 'It is not one of the key’s seven notes.' : k.off ?? 'A chromatic note here: it passes between the scale’s notes.')));
   else if (k.name && !beginner) keyBody.push(H('p', { class: 'prole' }, H('b', {}, k.name[0].toUpperCase() + k.name.slice(1)), `: ${k.tendency}.`));
@@ -94,9 +100,6 @@ export function renderNotePanel(box: HTMLElement, note: string, alt: string | un
 
   // ---- chords built on it, in any key (Beginner: the major and minor chords only)
   const groups = [...new Set(CHORD_TYPES.map(c => c.group))].filter(g => !beginner || g === 'Triads');
-  // (a note where a chord spelled from its name takes a triple sharp or flat, C♭°7's B𝄫♭ or F𝄪+'s C𝄪♯, has the whole
-  // list named from the plain root, B or G, so the list has one root: R7E13, RR2E15)
-  const root = CHORD_TYPES.some(c => chordOn(note, c).notes.some(x => /[♭𝄫]{2,}|[♯𝄪]{2,}/u.test(x))) ? plainName(note) : note, rn = pretty(root);
   const row = (c: ChordType) => {
     // (a chord whose spelling from this name takes a triple sharp or flat, C♭°7's B𝄫♭, is named from the plain
     // root, B°7: R7E13)

@@ -100,6 +100,21 @@ describe('the note panel and the map’s note names, all 24 keys at the three le
     expect(fifth.length).toBeGreaterThan(0);
     expect(some(fifth.filter(p => !/The key’s chords on \S+\n(.*\n)*?\S+\n\(V\)\n/.test(p.text)).map(p => `${p.key} ${p.title}`))).toBe('');
   });
+  it('RR3H3: the chord list is on a root players write, and a title that is not that root says so in its "also"', () => {
+    const listOn = (p: Shown) => p.text.match(/^Chords built on (\S+)$/m)?.[1] ?? p.text.match(/^Chords with (\S+) as the root/m)?.[1] ?? '';
+    expect(some(all.filter(p => /𝄪|𝄫|^[EB]♯|^[CF]♭/.test(listOn(p))).map(p => `${p.key} ${p.lv} ${p.title}: on ${listOn(p)}`))).toBe('');
+    expect(some(all.filter(p => listOn(p) !== p.title && p.text.split('\n')[1] !== `note · also ${listOn(p)}`).map(p => `${p.key} ${p.lv} ${p.title}: on ${listOn(p)}, ${p.text.split('\n')[1]}`))).toBe('');
+    // C♯ minor's raised 7th at Beginner: titled B♯ (the key's V is G♯ B♯ D♯), also C, its chords built on C
+    const b = all.find(p => p.key === 'C♯m' && p.lv === 'beginner' && p.title === 'B♯')!;
+    expect(b.text).toMatch(/^B♯\nnote · also C\nThe raised 7th of C♯ minor/);
+    expect(b.text).toMatch(/^Chords built on C$/m);
+    // E♯ is treated as B♯ is: F♯ major's 7th lists F's chords, and no chord on E♯ with its G𝄪
+    const e = all.find(p => p.key === 'F♯' && p.lv === 'intermediate' && p.title === 'E♯')!;
+    expect(e.text).toMatch(/^Chords with F as the root/m);
+    expect(e.text.slice(e.text.indexOf('Chords with F as the root'))).not.toMatch(/G𝄪/);
+    // a note whose title is its list's root has no second name at Beginner
+    expect(some(all.filter(p => p.lv === 'beginner' && listOn(p) === p.title && p.text.split('\n')[1] !== 'note').map(p => `${p.key} ${p.title}`))).toBe('');
+  });
   it('RR2E15: the chords built on a note all have one root', () => {
     const bad = all.filter(p => p.lv === 'advanced').filter(p => {
       const rows = p.text.split('\n').filter((_, i, a) => /^(major|minor|dominant 7th|augmented|diminished)$/.test(a[i + 1] ?? '')), roots = new Set(rows.map(x => x.match(/^[A-G](𝄪|𝄫|♯|♭)?/)?.[0]));

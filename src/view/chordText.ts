@@ -183,6 +183,8 @@ function fromSymbol(s: string): ReadResult {
     if ((m = eat(/^(no|omit)(3|5)/))) { if (m[2] === '3') third = null; else fifth = null; continue; }
     if (!sev && (m = eat(/^(13|11|9|7)/))) { number(m[0]); continue; }
     const at = norm.length - q.length;
+    // (7alt is a standard lead-sheet symbol, the altered dominant, but it names no one set of notes: RR3H8)
+    if (/^alt/i.test(q)) return fail(`“alt” leaves the altered notes to the player: write the ones you want, like ${pretty(root)}7♯9♭13.`);
     return fail(`Can’t read “${q}”${at > 0 ? ` after “${pretty(root)}${norm.slice(0, at)}”` : ''}.`);
   }
   const degs = ['1', third, fifth, sev, ...ext].filter((d): d is string => !!d && !!DEG[d]);

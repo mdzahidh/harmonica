@@ -10,6 +10,21 @@ describe('resolutions', () => {
     expect(res('D♭7')[4]).toBe('♭II7 → I: C');
     expect(res('E7')[0]).toBe('V7 → I: A');
   });
+  it('RR3H2: a tritone substitute resolves to a chord players write (E7 → E♭, never D♯), as the ♭VI beside it is written', () => {
+    const sub = (n: string) => res(n)[4].replace('♭II7 → I: ', '');
+    expect(['E7', 'A7', 'B7', 'D7'].map(sub)).toEqual(['E♭', 'A♭', 'B♭', 'D♭']);
+    // every dominant 7th: a half step below its root, and never a major chord on D♯, G♯, A♯ or C♯ (the row beside it
+    // writes ♭VI with flats), nor on E♯, B♯, F♭, C♭
+    for (const n of ['C', 'C♯', 'D♭', 'D', 'D♯', 'E♭', 'E', 'F', 'F♯', 'G♭', 'G', 'G♯', 'A♭', 'A', 'A♯', 'B♭', 'B']) {
+      const r = readChord(n + '7'), t = readChord(sub(n + '7'));
+      if (!r.ok || !t.ok) throw new Error(n);
+      expect(t.chord.shape.length, n).toBe(3);
+      expect(sub(n + '7'), n).toMatch(/^(C|D♭|D|E♭|E|F|F♯|G|A♭|A|B♭|B)$/);
+    }
+    // in a key that writes the chord itself, the key's name stands: C♯ minor's V is G♯
+    const a7 = readChord('A7'); if (!a7.ok) throw new Error('A7');
+    expect(resolutions(a7.chord, root => root === 'G♯')[4].chord.name).toBe('G♯');
+  });
   it('ii goes to V (a 7th to a 7th), the half-diminished to the dominant 7th', () => {
     expect(res('Dm7')[0]).toBe('ii → V7: G7');
     expect(res('Dm')[0]).toBe('ii → V: G');

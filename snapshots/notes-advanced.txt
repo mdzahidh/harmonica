@@ -2822,111 +2822,111 @@ On the lattice this point is F: the same fret as E♯, reached by another chain 
 From C♯: 32/25 (5⁻² on the lattice), 427.4¢ above C♯, octaves folded.
 Its fret is 400¢ above C♯: the pure note is 27.4¢ above it.
 Any key
-Chords with E♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
 Triads
-E♯
+F
 major
-E♯ · G𝄪 · B♯
+F · A · C
 1 3 5
 Bright and stable: home in a major key, and its I, IV and V.
-E♯m
+Fm
 minor
-E♯ · G♯ · B♯
+F · A♭ · C
 1 ♭3 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Sevenths
-E♯7
+F7
 dominant 7th
-E♯ · G𝄪 · B♯ · D♯
+F · A · C · E♭
 1 3 5 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-E♯maj7
+Fmaj7
 major 7th
-E♯ · G𝄪 · B♯ · D𝄪
+F · A · C · E
 1 3 5 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-E♯m7
+Fm7
 minor 7th
-E♯ · G♯ · B♯ · D♯
+F · A♭ · C · E♭
 1 ♭3 5 ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
 Sus, 6 and add9
-E♯sus4
+Fsus4
 suspended 4th
-E♯ · A♯ · B♯
+F · B♭ · C
 1 4 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
-E♯sus2
+Fsus2
 suspended 2nd
-E♯ · F𝄪 · B♯
+F · G · C
 1 2 5
 No 3rd, open and airy: rock and pop guitar.
-E♯6
+F6
 major 6th
-E♯ · G𝄪 · B♯ · C𝄪
+F · A · C · D
 1 3 5 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
-E♯m6
+Fm6
 minor 6th
-E♯ · G♯ · B♯ · C𝄪
+F · A♭ · C · D
 1 ♭3 5 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
-E♯add9
+Fadd9
 added 9th
-E♯ · G𝄪 · B♯ · F𝄪
+F · A · C · G
 1 3 5 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
 Diminished and augmented
-E♯°
+F°
 diminished
-E♯ · G♯ · B
+F · A♭ · C♭
 1 ♭3 ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
-E♯ø7
+Fø7
 half-diminished 7th (m7♭5)
-E♯ · G♯ · B · D♯
+F · A♭ · C♭ · E♭
 1 ♭3 ♭5 ♭7
 ii of a minor key: the minor ii–V–i starts here.
-E♯°7
+F°7
 diminished 7th
-E♯ · G♯ · B · D
+F · A♭ · C♭ · E𝄫
 1 ♭3 ♭5 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
-E♯+
+F+
 augmented
-E♯ · G𝄪 · B𝄪
+F · A · C♯
 1 3 ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Extended
-E♯9
+F9
 dominant 9th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪
+F · A · C · E♭ · G
 1 3 5 ♭7 9
 A dominant 7th with a 9 on top: funk, soul, blues.
-E♯maj9
+Fmaj9
 major 9th
-E♯ · G𝄪 · B♯ · D𝄪 · F𝄪
+F · A · C · E · G
 1 3 5 7 9
 Lush: a jazz and neo-soul tonic.
-E♯m9
+Fm9
 minor 9th
-E♯ · G♯ · B♯ · D♯ · F𝄪
+F · A♭ · C · E♭ · G
 1 ♭3 5 ♭7 9
 Smooth: jazz and R&B minor.
-E♯7♭9
+F7♭9
 dominant 7th ♭9
-E♯ · G𝄪 · B♯ · D♯ · F♯
+F · A · C · E♭ · G♭
 1 3 5 ♭7 ♭9
 The tense dominant of minor keys: its top four notes are a diminished 7th.
-E♯13
+F13
 dominant 13th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪 · C𝄪
+F · A · C · E♭ · G · D
 1 3 5 ♭7 9 13
 The big band and jazz dominant (the 11 left out).
 
 ### B♯ (7) in C♯m
 B♯
-note
+note · also C
 The raised 7th of C♯ minor · degree 7
 Note B♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
@@ -4964,111 +4964,111 @@ From C♯: 5/4 (5 on the lattice), 386.3¢ above C♯, octaves folded.
 E♯ is the 5th harmonic of C♯, folded into the octave.
 Its fret is 400¢ above C♯: the pure note is 13.7¢ below it.
 Any key
-Chords with E♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
 Triads
-E♯
+F
 major
-E♯ · G𝄪 · B♯
+F · A · C
 1 3 5
 Bright and stable: home in a major key, and its I, IV and V.
-E♯m
+Fm
 minor
-E♯ · G♯ · B♯
+F · A♭ · C
 1 ♭3 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Sevenths
-E♯7
+F7
 dominant 7th
-E♯ · G𝄪 · B♯ · D♯
+F · A · C · E♭
 1 3 5 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-E♯maj7
+Fmaj7
 major 7th
-E♯ · G𝄪 · B♯ · D𝄪
+F · A · C · E
 1 3 5 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-E♯m7
+Fm7
 minor 7th
-E♯ · G♯ · B♯ · D♯
+F · A♭ · C · E♭
 1 ♭3 5 ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
 Sus, 6 and add9
-E♯sus4
+Fsus4
 suspended 4th
-E♯ · A♯ · B♯
+F · B♭ · C
 1 4 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
-E♯sus2
+Fsus2
 suspended 2nd
-E♯ · F𝄪 · B♯
+F · G · C
 1 2 5
 No 3rd, open and airy: rock and pop guitar.
-E♯6
+F6
 major 6th
-E♯ · G𝄪 · B♯ · C𝄪
+F · A · C · D
 1 3 5 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
-E♯m6
+Fm6
 minor 6th
-E♯ · G♯ · B♯ · C𝄪
+F · A♭ · C · D
 1 ♭3 5 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
-E♯add9
+Fadd9
 added 9th
-E♯ · G𝄪 · B♯ · F𝄪
+F · A · C · G
 1 3 5 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
 Diminished and augmented
-E♯°
+F°
 diminished
-E♯ · G♯ · B
+F · A♭ · C♭
 1 ♭3 ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
-E♯ø7
+Fø7
 half-diminished 7th (m7♭5)
-E♯ · G♯ · B · D♯
+F · A♭ · C♭ · E♭
 1 ♭3 ♭5 ♭7
 ii of a minor key: the minor ii–V–i starts here.
-E♯°7
+F°7
 diminished 7th
-E♯ · G♯ · B · D
+F · A♭ · C♭ · E𝄫
 1 ♭3 ♭5 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
-E♯+
+F+
 augmented
-E♯ · G𝄪 · B𝄪
+F · A · C♯
 1 3 ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Extended
-E♯9
+F9
 dominant 9th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪
+F · A · C · E♭ · G
 1 3 5 ♭7 9
 A dominant 7th with a 9 on top: funk, soul, blues.
-E♯maj9
+Fmaj9
 major 9th
-E♯ · G𝄪 · B♯ · D𝄪 · F𝄪
+F · A · C · E · G
 1 3 5 7 9
 Lush: a jazz and neo-soul tonic.
-E♯m9
+Fm9
 minor 9th
-E♯ · G♯ · B♯ · D♯ · F𝄪
+F · A♭ · C · E♭ · G
 1 ♭3 5 ♭7 9
 Smooth: jazz and R&B minor.
-E♯7♭9
+F7♭9
 dominant 7th ♭9
-E♯ · G𝄪 · B♯ · D♯ · F♯
+F · A · C · E♭ · G♭
 1 3 5 ♭7 ♭9
 The tense dominant of minor keys: its top four notes are a diminished 7th.
-E♯13
+F13
 dominant 13th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪 · C𝄪
+F · A · C · E♭ · G · D
 1 3 5 ♭7 9 13
 The big band and jazz dominant (the 11 left out).
 
 ### B♯ (7) in C♯m
 B♯
-note
+note · also C
 The raised 7th of C♯ minor · degree 7
 Note B♯: in the context of the key of C♯ minor
 Degrees count from the tonic, C♯, against the major scale.
@@ -8116,7 +8116,7 @@ The big band and jazz dominant (the 11 left out).
 
 ### B♯ (6) in D♯m
 B♯
-note
+note · also C
 Outside D♯ minor
 · degree 6
 Note B♯: in the context of the key of D♯ minor
@@ -8346,7 +8346,7 @@ The big band and jazz dominant (the 11 left out).
 
 ### C𝄪 (7) in D♯m
 C𝄪
-note
+note · also D
 The raised 7th of D♯ minor · degree 7
 Note C𝄪: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
@@ -9870,7 +9870,7 @@ The big band and jazz dominant (the 11 left out).
 
 ### E♯ (2) in D♯m
 E♯
-note
+note · also F
 Degree 2 of D♯ minor
 Note E♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
@@ -9904,111 +9904,111 @@ From D♯: 9/8 (3² on the lattice), 203.9¢ above D♯, octaves folded.
 E♯ is the 9th harmonic of D♯, folded into the octave.
 Its fret is 200¢ above D♯: the pure note is 3.9¢ above it.
 Any key
-Chords with E♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
 Triads
-E♯
+F
 major
-E♯ · G𝄪 · B♯
+F · A · C
 1 3 5
 Bright and stable: home in a major key, and its I, IV and V.
-E♯m
+Fm
 minor
-E♯ · G♯ · B♯
+F · A♭ · C
 1 ♭3 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Sevenths
-E♯7
+F7
 dominant 7th
-E♯ · G𝄪 · B♯ · D♯
+F · A · C · E♭
 1 3 5 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-E♯maj7
+Fmaj7
 major 7th
-E♯ · G𝄪 · B♯ · D𝄪
+F · A · C · E
 1 3 5 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-E♯m7
+Fm7
 minor 7th
-E♯ · G♯ · B♯ · D♯
+F · A♭ · C · E♭
 1 ♭3 5 ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
 Sus, 6 and add9
-E♯sus4
+Fsus4
 suspended 4th
-E♯ · A♯ · B♯
+F · B♭ · C
 1 4 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
-E♯sus2
+Fsus2
 suspended 2nd
-E♯ · F𝄪 · B♯
+F · G · C
 1 2 5
 No 3rd, open and airy: rock and pop guitar.
-E♯6
+F6
 major 6th
-E♯ · G𝄪 · B♯ · C𝄪
+F · A · C · D
 1 3 5 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
-E♯m6
+Fm6
 minor 6th
-E♯ · G♯ · B♯ · C𝄪
+F · A♭ · C · D
 1 ♭3 5 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
-E♯add9
+Fadd9
 added 9th
-E♯ · G𝄪 · B♯ · F𝄪
+F · A · C · G
 1 3 5 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
 Diminished and augmented
-E♯°
+F°
 diminished
-E♯ · G♯ · B
+F · A♭ · C♭
 1 ♭3 ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
-E♯ø7
+Fø7
 half-diminished 7th (m7♭5)
-E♯ · G♯ · B · D♯
+F · A♭ · C♭ · E♭
 1 ♭3 ♭5 ♭7
 ii of a minor key: the minor ii–V–i starts here.
-E♯°7
+F°7
 diminished 7th
-E♯ · G♯ · B · D
+F · A♭ · C♭ · E𝄫
 1 ♭3 ♭5 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
-E♯+
+F+
 augmented
-E♯ · G𝄪 · B𝄪
+F · A · C♯
 1 3 ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Extended
-E♯9
+F9
 dominant 9th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪
+F · A · C · E♭ · G
 1 3 5 ♭7 9
 A dominant 7th with a 9 on top: funk, soul, blues.
-E♯maj9
+Fmaj9
 major 9th
-E♯ · G𝄪 · B♯ · D𝄪 · F𝄪
+F · A · C · E · G
 1 3 5 7 9
 Lush: a jazz and neo-soul tonic.
-E♯m9
+Fm9
 minor 9th
-E♯ · G♯ · B♯ · D♯ · F𝄪
+F · A♭ · C · E♭ · G
 1 ♭3 5 ♭7 9
 Smooth: jazz and R&B minor.
-E♯7♭9
+F7♭9
 dominant 7th ♭9
-E♯ · G𝄪 · B♯ · D♯ · F♯
+F · A · C · E♭ · G♭
 1 3 5 ♭7 ♭9
 The tense dominant of minor keys: its top four notes are a diminished 7th.
-E♯13
+F13
 dominant 13th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪 · C𝄪
+F · A · C · E♭ · G · D
 1 3 5 ♭7 9 13
 The big band and jazz dominant (the 11 left out).
 
 ### B♯ (6) in D♯m
 B♯
-note
+note · also C
 Outside D♯ minor
 · degree 6
 Note B♯: in the context of the key of D♯ minor
@@ -10122,7 +10122,7 @@ The big band and jazz dominant (the 11 left out).
 
 ### E♯ (2) in D♯m
 E♯
-note
+note · also F
 Degree 2 of D♯ minor
 Note E♯: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
@@ -10155,111 +10155,111 @@ Pure pitch
 From D♯: 10/9 (3⁻²·5 on the lattice), 182.4¢ above D♯, octaves folded.
 Its fret is 200¢ above D♯: the pure note is 17.6¢ below it.
 Any key
-Chords with E♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
 Triads
-E♯
+F
 major
-E♯ · G𝄪 · B♯
+F · A · C
 1 3 5
 Bright and stable: home in a major key, and its I, IV and V.
-E♯m
+Fm
 minor
-E♯ · G♯ · B♯
+F · A♭ · C
 1 ♭3 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Sevenths
-E♯7
+F7
 dominant 7th
-E♯ · G𝄪 · B♯ · D♯
+F · A · C · E♭
 1 3 5 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-E♯maj7
+Fmaj7
 major 7th
-E♯ · G𝄪 · B♯ · D𝄪
+F · A · C · E
 1 3 5 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-E♯m7
+Fm7
 minor 7th
-E♯ · G♯ · B♯ · D♯
+F · A♭ · C · E♭
 1 ♭3 5 ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
 Sus, 6 and add9
-E♯sus4
+Fsus4
 suspended 4th
-E♯ · A♯ · B♯
+F · B♭ · C
 1 4 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
-E♯sus2
+Fsus2
 suspended 2nd
-E♯ · F𝄪 · B♯
+F · G · C
 1 2 5
 No 3rd, open and airy: rock and pop guitar.
-E♯6
+F6
 major 6th
-E♯ · G𝄪 · B♯ · C𝄪
+F · A · C · D
 1 3 5 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
-E♯m6
+Fm6
 minor 6th
-E♯ · G♯ · B♯ · C𝄪
+F · A♭ · C · D
 1 ♭3 5 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
-E♯add9
+Fadd9
 added 9th
-E♯ · G𝄪 · B♯ · F𝄪
+F · A · C · G
 1 3 5 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
 Diminished and augmented
-E♯°
+F°
 diminished
-E♯ · G♯ · B
+F · A♭ · C♭
 1 ♭3 ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
-E♯ø7
+Fø7
 half-diminished 7th (m7♭5)
-E♯ · G♯ · B · D♯
+F · A♭ · C♭ · E♭
 1 ♭3 ♭5 ♭7
 ii of a minor key: the minor ii–V–i starts here.
-E♯°7
+F°7
 diminished 7th
-E♯ · G♯ · B · D
+F · A♭ · C♭ · E𝄫
 1 ♭3 ♭5 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
-E♯+
+F+
 augmented
-E♯ · G𝄪 · B𝄪
+F · A · C♯
 1 3 ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Extended
-E♯9
+F9
 dominant 9th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪
+F · A · C · E♭ · G
 1 3 5 ♭7 9
 A dominant 7th with a 9 on top: funk, soul, blues.
-E♯maj9
+Fmaj9
 major 9th
-E♯ · G𝄪 · B♯ · D𝄪 · F𝄪
+F · A · C · E · G
 1 3 5 7 9
 Lush: a jazz and neo-soul tonic.
-E♯m9
+Fm9
 minor 9th
-E♯ · G♯ · B♯ · D♯ · F𝄪
+F · A♭ · C · E♭ · G
 1 ♭3 5 ♭7 9
 Smooth: jazz and R&B minor.
-E♯7♭9
+F7♭9
 dominant 7th ♭9
-E♯ · G𝄪 · B♯ · D♯ · F♯
+F · A · C · E♭ · G♭
 1 3 5 ♭7 ♭9
 The tense dominant of minor keys: its top four notes are a diminished 7th.
-E♯13
+F13
 dominant 13th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪 · C𝄪
+F · A · C · E♭ · G · D
 1 3 5 ♭7 9 13
 The big band and jazz dominant (the 11 left out).
 
 ### B♯ (6) in D♯m
 B♯
-note
+note · also C
 Outside D♯ minor
 · degree 6
 Note B♯: in the context of the key of D♯ minor
@@ -10488,7 +10488,7 @@ The big band and jazz dominant (the 11 left out).
 
 ### C𝄪 (7) in D♯m
 C𝄪
-note
+note · also D
 The raised 7th of D♯ minor · degree 7
 Note C𝄪: in the context of the key of D♯ minor
 Degrees count from the tonic, D♯, against the major scale.
@@ -11069,7 +11069,7 @@ The big band and jazz dominant (the 11 left out).
 
 ### E♯ (7) in F♯m
 E♯
-note
+note · also F
 The raised 7th of F♯ minor · degree 7
 Note E♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
@@ -11086,105 +11086,105 @@ On the lattice this point is F: the same fret as E♯, reached by another chain 
 From F♯: 48/25 (3·5⁻² on the lattice), 1129.3¢ above F♯, octaves folded.
 Its fret is 1100¢ above F♯: the pure note is 29.3¢ above it.
 Any key
-Chords with E♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
 Triads
-E♯
+F
 major
-E♯ · G𝄪 · B♯
+F · A · C
 1 3 5
 Bright and stable: home in a major key, and its I, IV and V.
-E♯m
+Fm
 minor
-E♯ · G♯ · B♯
+F · A♭ · C
 1 ♭3 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Sevenths
-E♯7
+F7
 dominant 7th
-E♯ · G𝄪 · B♯ · D♯
+F · A · C · E♭
 1 3 5 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-E♯maj7
+Fmaj7
 major 7th
-E♯ · G𝄪 · B♯ · D𝄪
+F · A · C · E
 1 3 5 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-E♯m7
+Fm7
 minor 7th
-E♯ · G♯ · B♯ · D♯
+F · A♭ · C · E♭
 1 ♭3 5 ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
 Sus, 6 and add9
-E♯sus4
+Fsus4
 suspended 4th
-E♯ · A♯ · B♯
+F · B♭ · C
 1 4 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
-E♯sus2
+Fsus2
 suspended 2nd
-E♯ · F𝄪 · B♯
+F · G · C
 1 2 5
 No 3rd, open and airy: rock and pop guitar.
-E♯6
+F6
 major 6th
-E♯ · G𝄪 · B♯ · C𝄪
+F · A · C · D
 1 3 5 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
-E♯m6
+Fm6
 minor 6th
-E♯ · G♯ · B♯ · C𝄪
+F · A♭ · C · D
 1 ♭3 5 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
-E♯add9
+Fadd9
 added 9th
-E♯ · G𝄪 · B♯ · F𝄪
+F · A · C · G
 1 3 5 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
 Diminished and augmented
-E♯°
+F°
 diminished
-E♯ · G♯ · B
+F · A♭ · C♭
 1 ♭3 ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
-E♯ø7
+Fø7
 half-diminished 7th (m7♭5)
-E♯ · G♯ · B · D♯
+F · A♭ · C♭ · E♭
 1 ♭3 ♭5 ♭7
 ii of a minor key: the minor ii–V–i starts here.
-E♯°7
+F°7
 diminished 7th
-E♯ · G♯ · B · D
+F · A♭ · C♭ · E𝄫
 1 ♭3 ♭5 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
-E♯+
+F+
 augmented
-E♯ · G𝄪 · B𝄪
+F · A · C♯
 1 3 ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Extended
-E♯9
+F9
 dominant 9th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪
+F · A · C · E♭ · G
 1 3 5 ♭7 9
 A dominant 7th with a 9 on top: funk, soul, blues.
-E♯maj9
+Fmaj9
 major 9th
-E♯ · G𝄪 · B♯ · D𝄪 · F𝄪
+F · A · C · E · G
 1 3 5 7 9
 Lush: a jazz and neo-soul tonic.
-E♯m9
+Fm9
 minor 9th
-E♯ · G♯ · B♯ · D♯ · F𝄪
+F · A♭ · C · E♭ · G
 1 ♭3 5 ♭7 9
 Smooth: jazz and R&B minor.
-E♯7♭9
+F7♭9
 dominant 7th ♭9
-E♯ · G𝄪 · B♯ · D♯ · F♯
+F · A · C · E♭ · G♭
 1 3 5 ♭7 ♭9
 The tense dominant of minor keys: its top four notes are a diminished 7th.
-E♯13
+F13
 dominant 13th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪 · C𝄪
+F · A · C · E♭ · G · D
 1 3 5 ♭7 9 13
 The big band and jazz dominant (the 11 left out).
 
@@ -13211,7 +13211,7 @@ The big band and jazz dominant (the 11 left out).
 
 ### E♯ (7) in F♯m
 E♯
-note
+note · also F
 The raised 7th of F♯ minor · degree 7
 Note E♯: in the context of the key of F♯ minor
 Degrees count from the tonic, F♯, against the major scale.
@@ -13228,105 +13228,105 @@ From F♯: 15/8 (3·5 on the lattice), 1088.3¢ above F♯, octaves folded.
 E♯ is the 15th harmonic of F♯, folded into the octave.
 Its fret is 1100¢ above F♯: the pure note is 11.7¢ below it.
 Any key
-Chords with E♯ as the root, the most common first. Each shape is the chord on the map’s lattice.
+Chords with F as the root, the most common first. Each shape is the chord on the map’s lattice.
 Triads
-E♯
+F
 major
-E♯ · G𝄪 · B♯
+F · A · C
 1 3 5
 Bright and stable: home in a major key, and its I, IV and V.
-E♯m
+Fm
 minor
-E♯ · G♯ · B♯
+F · A♭ · C
 1 ♭3 5
 The darker twin: home in a minor key, and ii, iii, vi in a major one.
 Sevenths
-E♯7
+F7
 dominant 7th
-E♯ · G𝄪 · B♯ · D♯
+F · A · C · E♭
 1 3 5 ♭7
 Its tritone (3 and ♭7) wants to resolve: it leads to the chord a fifth below. The blues’ I, IV and V.
-E♯maj7
+Fmaj7
 major 7th
-E♯ · G𝄪 · B♯ · D𝄪
+F · A · C · E
 1 3 5 7
 Soft and open: I and IV in jazz, ballads and bossa nova.
-E♯m7
+Fm7
 minor 7th
-E♯ · G♯ · B♯ · D♯
+F · A♭ · C · E♭
 1 ♭3 5 ♭7
 Mellow: ii in ii–V–I, and the funk and soul vamp.
 Sus, 6 and add9
-E♯sus4
+Fsus4
 suspended 4th
-E♯ · A♯ · B♯
+F · B♭ · C
 1 4 5
 No 3rd: neither major nor minor. The 4 usually falls to 3 (Vsus4–V).
-E♯sus2
+Fsus2
 suspended 2nd
-E♯ · F𝄪 · B♯
+F · G · C
 1 2 5
 No 3rd, open and airy: rock and pop guitar.
-E♯6
+F6
 major 6th
-E♯ · G𝄪 · B♯ · C𝄪
+F · A · C · D
 1 3 5 6
 Sweet and settled, most often as the home chord: swing endings and old pop.
-E♯m6
+Fm6
 minor 6th
-E♯ · G♯ · B♯ · C𝄪
+F · A♭ · C · D
 1 ♭3 5 6
 Minor with a major 6th (the Dorian 6th): bittersweet, often a jazz minor home chord; film noir.
-E♯add9
+Fadd9
 added 9th
-E♯ · G𝄪 · B♯ · F𝄪
+F · A · C · G
 1 3 5 9
 Major with a 9 and no 7th: shimmering pop and worship guitar.
 Diminished and augmented
-E♯°
+F°
 diminished
-E♯ · G♯ · B
+F · A♭ · C♭
 1 ♭3 ♭5
 Two minor 3rds; its ♭5 is a tritone: vii° of a major key, a dominant without its root.
-E♯ø7
+Fø7
 half-diminished 7th (m7♭5)
-E♯ · G♯ · B · D♯
+F · A♭ · C♭ · E♭
 1 ♭3 ♭5 ♭7
 ii of a minor key: the minor ii–V–i starts here.
-E♯°7
+F°7
 diminished 7th
-E♯ · G♯ · B · D
+F · A♭ · C♭ · E𝄫
 1 ♭3 ♭5 𝄫7
 Three minor 3rds splitting the octave in four, two tritones: a passing and leading-tone chord.
-E♯+
+F+
 augmented
-E♯ · G𝄪 · B𝄪
+F · A · C♯
 1 3 ♯5
 Two major 3rds: the ♯5 pushes up, a step toward the next chord.
 Extended
-E♯9
+F9
 dominant 9th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪
+F · A · C · E♭ · G
 1 3 5 ♭7 9
 A dominant 7th with a 9 on top: funk, soul, blues.
-E♯maj9
+Fmaj9
 major 9th
-E♯ · G𝄪 · B♯ · D𝄪 · F𝄪
+F · A · C · E · G
 1 3 5 7 9
 Lush: a jazz and neo-soul tonic.
-E♯m9
+Fm9
 minor 9th
-E♯ · G♯ · B♯ · D♯ · F𝄪
+F · A♭ · C · E♭ · G
 1 ♭3 5 ♭7 9
 Smooth: jazz and R&B minor.
-E♯7♭9
+F7♭9
 dominant 7th ♭9
-E♯ · G𝄪 · B♯ · D♯ · F♯
+F · A · C · E♭ · G♭
 1 3 5 ♭7 ♭9
 The tense dominant of minor keys: its top four notes are a diminished 7th.
-E♯13
+F13
 dominant 13th
-E♯ · G𝄪 · B♯ · D♯ · F𝄪 · C𝄪
+F · A · C · E♭ · G · D
 1 3 5 ♭7 9 13
 The big band and jazz dominant (the 11 left out).
 

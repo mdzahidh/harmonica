@@ -302,7 +302,7 @@ D
 F
 Tense and unstable: it does not rest, it leads on to another chord.
 In C major: the chord on the 7th degree
-The tension chord: it pulls you home.
+A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
 The chords B° likes to move to, the most natural first.
 C
@@ -608,7 +608,7 @@ F
 A
 Dark and tense: in a minor key it starts the run-up to home.
 In C major: the chord on the 7th degree
-The tension chord: it pulls you home.
+A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
 The chords Bø7 likes to move to, the most natural first.
 C
@@ -1845,7 +1845,7 @@ F
 A♭
 Tense and unstable: it does not rest, it leads on to another chord.
 In E♭ major: the chord on the 7th degree
-The tension chord: it pulls you home.
+A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
 The chords D° likes to move to, the most natural first.
 E♭
@@ -2151,7 +2151,7 @@ A♭
 C
 Dark and tense: in a minor key it starts the run-up to home.
 In E♭ major: the chord on the 7th degree
-The tension chord: it pulls you home.
+A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
 The chords Dø7 likes to move to, the most natural first.
 E♭
@@ -3784,7 +3784,7 @@ G♯
 B
 Tense and unstable: it does not rest, it leads on to another chord.
 In F♯ minor: the chord on the raised 7th
-The tension chord: it pulls you home.
+A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
 The chords E♯° likes to move to, the most natural first.
 F♯m
@@ -4906,7 +4906,7 @@ B
 D
 Tense and unstable: it does not rest, it leads on to another chord.
 In A minor: the chord on the raised 7th
-The tension chord: it pulls you home.
+A tension chord too: like the major chord on the 5th, it pulls you home.
 Where it goes
 The chords G♯° likes to move to, the most natural first.
 Am

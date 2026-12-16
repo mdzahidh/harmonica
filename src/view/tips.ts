@@ -39,7 +39,7 @@ export const MAP_TIPS: Tip[] = [
     { text: 'Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.', kb: 'moves' },
     { text: 'Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.', kb: 'comma' },
     { text: 'A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.', kb: 'tuning' },
-    { text: 'Each edge of the map is drawn at its pure tonal distance (TD): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).', kb: 'td' },
+    { text: 'Each edge of the map is drawn at its pure tonal distance (TD, the app’s own measure): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).', kb: 'td' },
   ]),
   ...pool('blues', 'app', [
     { text: 'Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.', kb: 'twelveBar' },
@@ -75,7 +75,7 @@ export const NECK_TIPS: Tip[] = [
     { text: '“Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.', kb: 'modes', min: 'intermediate' },
     { text: '“Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.', kb: 'modes', min: 'intermediate' },
     { text: 'Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.', kb: 'closeTriads' },
-    { text: 'In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.', kb: 'inversion' },
+    { text: 'In an inversion the lowest note is not the root but the 3rd or the 5th (in a 7th chord, the 7th too): the same chord, lighter on its feet.', kb: 'inversion' },
   ]),
   ...pool('blues', 'app', [
     { text: 'Pick a scale beside the neck: minor pentatonic, blues scale or major pentatonic. The dim backdrop holds all of them at once.', kb: 'pentatonic', min: 'intermediate' },

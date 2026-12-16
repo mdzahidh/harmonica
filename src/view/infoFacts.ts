@@ -283,8 +283,9 @@ const RAW: Record<string, Entry> = {
     },
   },
   harmonic7: {
-    // F♯ is 900¢ above A; 7/4 is 968.8¢: 69¢ up, and 31¢ under the fretted ♭7 (G, 1000¢)
-    fact: () => 'Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).',
+    // the 6th is 900¢ above the root; 7/4 is 968.8¢: 69¢ up, and 31¢ under the fretted ♭7 (1000¢). Named in the blues
+    // on screen, as blue3 and fit are (RR3H6): in A, F♯ over A7 and G
+    fact: c => { const r = bluesRoot(c); return `Bend the 6th (${spellUp(r, 5, 9)} over ${r}7) up about 69¢, two thirds of a half step, and it reaches ${r}’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (${spellUp(r, 6, 10)}).`; },
   },
   keyFundamentals: {
     fact: c => {

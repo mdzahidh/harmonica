@@ -7,6 +7,7 @@ import { latticeOf, type TypedChord } from './chordText';
 import { info } from './info';
 import { H, S, warnIcon } from './svg';
 import { pcOf, pretty } from './theory';
+import { memberName } from './resolutions';
 import type { Key } from './transitions';
 import { boxes, fretString, triadOver, type Voicing } from './voicings';
 import { boxIndex } from './neck';
@@ -32,20 +33,22 @@ export function upperGroup(c: TypedChord, key: Key, keyName: string, ev: ShapeEv
   });
   const avoids = sc.notes.filter(n => n.avoid);
   const bx = boxes(pcOf(key.tonic), !!key.kind)[boxIndex()];
-  const i3 = c.formula.findIndex(f => f === '3' || f === '♭3'), third = i3 >= 0 ? c.notes[i3] : undefined;
+  // (the chart is the root and the triad only: the chord's own notes it leaves out are said, by member and by name, as
+  // the dock says them (decision 24), so "Am over D → Dm9" is not taken for a full Dm9 (G18), nor "Em over G → G7(13)",
+  // which sounds G B E, for a chord with its ♭7 (RR3H1). The 5th, the note a voicing drops first, is not listed)
+  const left = (tp: Set<number>) => c.notes.map((n, i) => ({ n: pretty(n), f: c.formula[i] })).filter(x => x.f !== '1' && x.f !== '5' && !tp.has(pcOf(x.n)));
+  const list = (xs: string[]) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
   const triadRow = (t: OverTriad) => {
     const lab = new Map<number, string>([[r, '1'], ...t.notes.map((n, i) => [pcOf(n), t.labels[i]] as [number, string])]);
-    const tp = new Set(t.notes.map(pcOf)), v = triadOver(r, [...tp], bx.lo);
+    const tp = new Set(t.notes.map(pcOf)), v = triadOver(r, [...tp], bx.lo), out = left(tp);
     const b = H('button', { type: 'button', class: 'trow' + (t.avoid ? ' avoid' : ''), 'aria-pressed': 'false' },
       ...(v ? [diagram(v, m => lab.get(mod(m, 12)) ?? '', r, m => tp.has(mod(m, 12)) && mod(m, 12) !== r)] : []),
       H('span', { class: 'mtxt' },
         H('b', {}, `${t.name} over ${pretty(c.root)}`),
         H('span', { class: 'res' }, t.inside ? 'in the chord' : `→ ${t.result}`),
         H('small', {}, t.notes.join(' · '), ' ', H('span', { class: 'formula' }, t.labels.join(' '))),
-        // (the chart holds the root and the triad only: where the triad leaves out the chord's 3rd, the chart says so,
-        // so "Am over D → Dm9" is not taken for a full Dm9: G18)
         ...(v ? [H('small', { class: 'fs' }, fretString(v))] : []),
-        ...(v && third && !tp.has(pcOf(third)) ? [H('small', {}, `Without the 3rd, ${pretty(third)}`)] : []),
+        ...(v && out.length ? [H('small', {}, `Without the ${list(out.map(x => memberName(x.f)))}, ${list(out.map(x => x.n))}`)] : []),
         ...(t.avoid ? [H('span', { class: 'avoid-why' }, warnIcon(14), `${t.avoid.label}: ${t.avoid.why}`)] : [])));
     b.title = 'Click to show it on the map';
     const shape: Shape = { name: t.inside ? c.name : t.result, root: r, shape: t.tones.map(([s, f]) => latticeOf(s, f)) };

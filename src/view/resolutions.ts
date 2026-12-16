@@ -98,8 +98,14 @@ const SIMPLE: Record<string, string> = { 'F♭': 'E', 'C♭': 'B', 'E♯': 'F', 
  *  double sharp or flat, the flat name (the V7 of A♯ is F7, not E♯7; of D♯, B♭7, not A♯7 with its C𝄪) */
 const plainDom = (v: string) => /𝄪|𝄫|♯♯|♭♭/.test([v, spellUp(v, 2, 4), spellUp(v, 4, 7), spellUp(v, 6, 10)].join()) || SIMPLE[v] ? FLAT[pcOf(v)] : v;
 
-/** the chord's resolutions, the commonest first */
-export function resolutions(c: TypedChord): Resolution[] {
+/** the chord a tritone substitute resolves to, as players write it: E7, read as ♭II7, stands for B♭7 and goes to E♭,
+ *  A7 to A♭, B7 to B♭, D7 to D♭; not to the D♯, G♯, A♯ or C♯ the letter below would give, major chords read as
+ *  keys of 9, 8, 10 and 7 sharps (RR3H2). The row beside it writes ♭VI with flats too */
+const SUB_TARGET = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+
+/** the chord's resolutions, the commonest first. `own`: in a key, whether the key writes a major chord on this root
+ *  itself (C♯ minor's V is G♯, so there A7 slides to G♯, not A♭) */
+export function resolutions(c: TypedChord, own?: (root: string) => boolean): Resolution[] {
   const fam = family(c);
   if (!fam) return [];
   // a minor 7th goes to the dominant 7th (ii7 → V7); a plain minor triad to the plain V
@@ -113,6 +119,7 @@ export function resolutions(c: TypedChord): Resolution[] {
     let root = spellUp(c.root, mod(steps, 7), mod(semis, 12));
     if (/♯♯|♭♭|𝄪|𝄫/.test(root)) root = FLAT[pcOf(root)];
     root = SIMPLE[root] ?? root;
+    if (numerals === '♭II7 → I' && !own?.(root)) root = SUB_TARGET[pcOf(root)];
     const r = readChord(root + sym);
     const [n0, n1] = numerals.split(' → ').map(x => x.replace(/maj7|7/, ''));
     const nums = fam === 'majColor' ? `${n0}${c.name.slice(c.root.length).replace(/\/.*$/, '')} → ${n1}${sym === 'maj7' ? 'maj7' : sym === 'm7' ? '7' : ''}`

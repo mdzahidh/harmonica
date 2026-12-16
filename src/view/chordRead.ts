@@ -300,7 +300,7 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
       ...voiceMoves(c.notes, yc.notes), home: to === 'I', rank: i }); });
   }
   // (the tritone sub's own resolution, down a half step to a chord outside the key, is for Advanced)
-  for (const r of foreign ? [] : resolutions(c)) {
+  for (const r of foreign ? [] : resolutions(c, root => inKey(key, [root, spellUp(root, 2, 4), spellUp(root, 4, 7)]))) {
     // (G7 read as ♭II7 of F♯ is not where G7 goes in C: only a substitute that lands in the key, D♭7 → C)
     if (r.term === 'Tritone substitute' && (!adv || !inKey(key, r.chord.notes))) continue;
     // (a ii°–V that points at a minor chord the key does not hold is not where it goes: C° → F in C would be the ii–V of

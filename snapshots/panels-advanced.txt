@@ -1804,7 +1804,7 @@ Am over B
 A · C · E
 ♭7 ♭9 11
 x2x210
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 ♭9: a half step above the root
 1
 ♭9
@@ -1813,7 +1813,7 @@ C over B
 C · E · G
 ♭9 11 ♭13
 x2x010
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 ♭9: a half step above the root
 1
 Em over B
@@ -1821,13 +1821,14 @@ Em over B
 E · G · B
 11 ♭13 1
 x2x000
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 1
 G over B
 → B°(♭13)
 G · B · D
 ♭13 1 ♭3
 x2000x
+Without the 5th, F
 B° on its own, in any key
 Resolves to
 Where B° goes when it resolves, read from its own root; the commonest first.
@@ -2009,6 +2010,7 @@ in the chord
 C · E · G
 1 3 5
 x3x010
+Without the 7th, B
 1
 Em over C
 in the chord
@@ -2042,7 +2044,7 @@ Dm over C
 D · F · A
 9 11 13
 x3x231
-Without the 3rd, E
+Without the 3rd and 7th, E and B
 11: a half step above the 3
 1
 13
@@ -2053,7 +2055,7 @@ F over C
 F · A · C
 11 13 1
 x3x211
-Without the 3rd, E
+Without the 3rd and 7th, E and B
 11: a half step above the 3
 1
 13
@@ -2063,6 +2065,7 @@ Am over C
 A · C · E
 13 1 3
 x3x210
+Without the 7th, B
 Cmaj7 on its own, in any key
 Resolves to
 Where Cmaj7 goes when it resolves, read from its own root; the commonest first.
@@ -2222,6 +2225,7 @@ in the chord
 D · F · A
 1 ♭3 5
 xx0231
+Without the 7th, C
 5
 ♭7
 ♭3
@@ -2250,7 +2254,7 @@ Em over D
 E · G · B
 9 11 13
 xx0000
-Without the 3rd, F
+Without the 3rd and 7th, F and C
 3
 1
 13
@@ -2261,7 +2265,7 @@ G over D
 G · B · D
 11 13 1
 x5x433
-Without the 3rd, F
+Without the 3rd and 7th, F and C
 3
 1
 ♭3
@@ -2272,6 +2276,7 @@ B° over D
 B · D · F
 13 1 ♭3
 x5343x
+Without the 7th, C
 Dm7 on its own, in any key
 Resolves to
 Where Dm7 goes when it resolves, read from its own root; the commonest first.
@@ -2419,6 +2424,7 @@ in the chord
 E · G · B
 1 ♭3 5
 xx2000
+Without the 7th, D
 G over E
 in the chord
 G · B · D
@@ -2453,7 +2459,7 @@ F over E
 F · A · C
 ♭9 11 ♭13
 0xx211
-Without the 3rd, G
+Without the 3rd and 7th, G and D
 ♭9: a half step above the root
 1
 11
@@ -2463,7 +2469,7 @@ Am over E
 A · C · E
 11 ♭13 1
 xx2210
-Without the 3rd, G
+Without the 3rd and 7th, G and D
 ♭13: a half step above the 5
 1
 ♭13
@@ -2472,6 +2478,7 @@ C over E
 C · E · G
 ♭13 1 ♭3
 xx2010
+Without the 7th, D
 ♭13: a half step above the 5
 Em7 on its own, in any key
 Resolves to
@@ -2638,6 +2645,7 @@ in the chord
 F · A · C
 1 3 5
 xx3211
+Without the 7th, E
 1
 3
 5
@@ -2667,7 +2675,7 @@ G over F
 G · B · D
 9 ♯11 13
 1x000x
-Without the 3rd, A
+Without the 3rd and 7th, A and E
 1
 ♯11
 13
@@ -2677,7 +2685,7 @@ B° over F
 B · D · F
 ♯11 13 1
 xx3431
-Without the 3rd, A
+Without the 3rd and 7th, A and E
 1
 3
 13
@@ -2687,6 +2695,7 @@ Dm over F
 D · F · A
 13 1 3
 xx3231
+Without the 7th, E
 Fmaj7 on its own, in any key
 Resolves to
 Where Fmaj7 goes when it resolves, read from its own root; the commonest first.
@@ -2857,6 +2866,7 @@ in the chord
 G · B · D
 1 3 5
 3x000x
+Without the 7th, F
 1
 3
 5
@@ -2895,7 +2905,7 @@ Am over G
 A · C · E
 9 11 13
 3xx210
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 11: a half step above the 3
 1
 11
@@ -2904,7 +2914,7 @@ C over G
 C · E · G
 11 13 1
 3xx010
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 11: a half step above the 3
 1
 Em over G
@@ -2912,6 +2922,7 @@ Em over G
 E · G · B
 13 1 3
 3xx000
+Without the 7th, F
 G7 on its own, in any key
 Resolves to
 Where G7 goes when it resolves, read from its own root; the commonest first.
@@ -3076,6 +3087,7 @@ in the chord
 A · C · E
 1 ♭3 5
 x0x210
+Without the 7th, G
 ♭3
 C over A
 in the chord
@@ -3104,7 +3116,7 @@ B° over A
 B · D · F
 9 11 ♭13
 5x343x
-Without the 3rd, C
+Without the 3rd and 7th, C and G
 ♭13: a half step above the 5
 1
 11
@@ -3114,7 +3126,7 @@ Dm over A
 D · F · A
 11 ♭13 1
 x0x231
-Without the 3rd, C
+Without the 3rd and 7th, C and G
 ♭13: a half step above the 5
 1
 ♭3
@@ -3124,6 +3136,7 @@ F over A
 F · A · C
 ♭13 1 ♭3
 x0x211
+Without the 7th, G
 ♭13: a half step above the 5
 Am7 on its own, in any key
 Resolves to
@@ -3260,6 +3273,7 @@ in the chord
 B · D · F
 1 ♭3 ♭5
 x2x431
+Without the 7th, A
 1
 ♭7
 ♭3
@@ -3288,7 +3302,7 @@ Am over B
 A · C · E
 ♭7 ♭9 11
 x2x210
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 ♭9: a half step above the root
 1
 ♭9
@@ -3297,7 +3311,7 @@ C over B
 C · E · G
 ♭9 11 ♭13
 x2x010
-Without the 3rd, D
+Without the 3rd, 5th and 7th, D, F and A
 ♭9: a half step above the root
 1
 Em over B
@@ -3305,13 +3319,14 @@ Em over B
 E · G · B
 11 ♭13 1
 x2x000
-Without the 3rd, D
+Without the 3rd, 5th and 7th, D, F and A
 1
 G over B
 → Bø7(♭13)
 G · B · D
 ♭13 1 ♭3
 x2000x
+Without the 5th and 7th, F and A
 Bø7 on its own, in any key
 Resolves to
 Where Bø7 goes when it resolves, read from its own root; the commonest first.
@@ -6310,6 +6325,7 @@ in the chord
 D · F♯ · A
 1 3 5
 xx0232
+Without the 7th, C
 5
 ♭7
 3
@@ -6339,7 +6355,7 @@ Em over D
 E · G · B
 9 11 13
 xx0000
-Without the 3rd, F♯
+Without the 3rd and 7th, F♯ and C
 11: a half step above the 3
 3
 1
@@ -6351,7 +6367,7 @@ G over D
 G · B · D
 11 13 1
 x5x433
-Without the 3rd, F♯
+Without the 3rd and 7th, F♯ and C
 11: a half step above the 3
 2
 1
@@ -6363,6 +6379,7 @@ Bm over D
 B · D · F♯
 13 1 3
 x5x432
+Without the 7th, C
 D7 on its own, in any key
 Resolves to
 Where D7 goes when it resolves, read from its own root; the commonest first.
@@ -6379,7 +6396,7 @@ V7 → ♭VI
 E♭
 Deceptive cadence to ♭VI
 ♭II7 → I
-C♯
+D♭
 Tritone substitute
 
 ### E7 in C
@@ -6503,6 +6520,7 @@ in the chord
 E · G♯ · B
 1 3 5
 xx2100
+Without the 7th, D
 3
 G♯° over E
 in the chord
@@ -6537,7 +6555,7 @@ F over E
 F · A · C
 ♭9 11 ♭13
 0xx211
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 11: a half step above the 3
 1
 11
@@ -6547,7 +6565,7 @@ Am over E
 A · C · E
 11 ♭13 1
 xx2210
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 11: a half step above the 3
 1
 3
@@ -6557,6 +6575,7 @@ C+ over E
 C · E · G♯
 ♭13 1 3
 xx2110
+Without the 7th, D
 E7 on its own, in any key
 Resolves to
 Where E7 goes when it resolves, read from its own root; the commonest first.
@@ -6573,7 +6592,7 @@ V7 → ♭VI
 F
 Deceptive cadence to ♭VI
 ♭II7 → I
-D♯
+E♭
 Tritone substitute
 
 ### A7 in C
@@ -6697,6 +6716,7 @@ in the chord
 A · C♯ · E
 1 3 5
 x0x220
+Without the 7th, G
 3
 C♯° over A
 in the chord
@@ -6726,7 +6746,7 @@ B° over A
 B · D · F
 9 11 ♭13
 5x343x
-Without the 3rd, C♯
+Without the 3rd and 7th, C♯ and G
 11: a half step above the 3
 1
 11
@@ -6736,7 +6756,7 @@ Dm over A
 D · F · A
 11 ♭13 1
 x0x231
-Without the 3rd, C♯
+Without the 3rd and 7th, C♯ and G
 11: a half step above the 3
 1
 3
@@ -6746,6 +6766,7 @@ F+ over A
 F · A · C♯
 ♭13 1 3
 x0x221
+Without the 7th, G
 A7 on its own, in any key
 Resolves to
 Where A7 goes when it resolves, read from its own root; the commonest first.
@@ -6762,7 +6783,7 @@ V7 → ♭VI
 B♭
 Deceptive cadence to ♭VI
 ♭II7 → I
-G♯
+A♭
 Tritone substitute
 
 ### C7 in C
@@ -6891,6 +6912,7 @@ in the chord
 C · E · G
 1 3 5
 x3x010
+Without the 7th, B♭
 3
 1
 ♭7
@@ -6931,7 +6953,7 @@ Dm over C
 D · F · A
 9 11 13
 x3x231
-Without the 3rd, E
+Without the 3rd and 7th, E and B♭
 11: a half step above the 3
 1
 13
@@ -6942,7 +6964,7 @@ F over C
 F · A · C
 11 13 1
 x3x211
-Without the 3rd, E
+Without the 3rd and 7th, E and B♭
 11: a half step above the 3
 1
 13
@@ -6952,6 +6974,7 @@ Am over C
 A · C · E
 13 1 3
 x3x210
+Without the 7th, B♭
 C7 on its own, in any key
 Resolves to
 Where C7 goes when it resolves, read from its own root; the commonest first.
@@ -7087,6 +7110,7 @@ in the chord
 D♭ · F · A♭
 1 3 5
 x4312x
+Without the 7th, C♭
 4
 1
 ♭7
@@ -7126,7 +7150,7 @@ E♭ over D♭
 E♭ · G · B♭
 9 ♯11 13
 x4x343
-Without the 3rd, F
+Without the 3rd and 7th, F and C♭
 1
 13
 1
@@ -7136,7 +7160,7 @@ G° over D♭
 G · B♭ · D♭
 ♯11 13 1
 x4x323
-Without the 3rd, F
+Without the 3rd and 7th, F and C♭
 1
 13
 1
@@ -7146,6 +7170,7 @@ B♭m over D♭
 B♭ · D♭ · F
 13 1 3
 x4x321
+Without the 7th, C♭
 D♭7 on its own, in any key
 Resolves to
 Where D♭7 goes when it resolves, read from its own root; the commonest first.
@@ -7280,6 +7305,7 @@ in the chord
 A♭ · C · E♭
 1 3 5
 4x111x
+Without the 7th, G♭
 2
 1
 3
@@ -7319,7 +7345,7 @@ B♭ over A♭
 B♭ · D · F
 9 ♯11 13
 4xx331
-Without the 3rd, C
+Without the 3rd and 7th, C and G♭
 1
 1
 ♯11
@@ -7329,7 +7355,7 @@ D° over A♭
 D · F · A♭
 ♯11 13 1
 4xx131
-Without the 3rd, C
+Without the 3rd and 7th, C and G♭
 1
 1
 3
@@ -7339,6 +7365,7 @@ Fm over A♭
 F · A♭ · C
 13 1 3
 4xx111
+Without the 7th, G♭
 A♭7 on its own, in any key
 Resolves to
 Where A♭7 goes when it resolves, read from its own root; the commonest first.
@@ -7467,6 +7494,7 @@ in the chord
 F♯ · A · C
 1 ♭3 ♭5
 xx4212
+Without the 𝄫7, E♭
 1
 𝄫7
 ♭3
@@ -7493,7 +7521,7 @@ E♭+ over F♯
 E♭ · G · B
 𝄫7 ♭9 11
 2x100x
-Without the 3rd, A
+Without the 3rd and 5th, A and C
 ♭9: a half step above the root
 1
 G over F♯
@@ -7501,7 +7529,7 @@ G over F♯
 G · B · D
 ♭9 11 ♭13
 2x000x
-Without the 3rd, A
+Without the 3rd, 5th and 𝄫7, A, C and E♭
 ♭9: a half step above the root
 1
 11
@@ -7512,7 +7540,7 @@ Bm over F♯
 B · D · F♯
 11 ♭13 1
 xx4432
-Without the 3rd, A
+Without the 3rd, 5th and 𝄫7, A, C and E♭
 1
 ♭3
 ♭13
@@ -7522,6 +7550,7 @@ D over F♯
 D · F♯ · A
 ♭13 1 ♭3
 xx4232
+Without the 5th and 𝄫7, C and E♭
 F♯°7 on its own, in any key
 Resolves to
 Where F♯°7 goes when it resolves, read from its own root; the commonest first.
@@ -7711,19 +7740,21 @@ in the chord
 C · E · G
 1 3 5
 x3x010
+Without the 6th, A
 1
 Em over C
 → Cmaj7(13)
 E · G · B
 3 5 7
 x3x000
+Without the 6th, A
 1
 G over C
 → Cmaj13
 G · B · D
 5 7 9
 x3000x
-Without the 3rd, E
+Without the 3rd and 6th, E and A
 1
 7
 9
@@ -7733,7 +7764,7 @@ B° over C
 B · D · F
 7 9 11
 x3x431
-Without the 3rd, E
+Without the 3rd and 6th, E and A
 11: a half step above the 3
 1
 6
@@ -7945,6 +7976,7 @@ in the chord
 F · A · C
 1 3 5
 xx3211
+Without the 6th, D
 1
 3
 5
@@ -7953,6 +7985,7 @@ Am over F
 A · C · E
 3 5 7
 xx3210
+Without the 6th, D
 1
 5
 C over F
@@ -7960,14 +7993,14 @@ C over F
 C · E · G
 5 7 9
 xx3010
-Without the 3rd, A
+Without the 3rd and 6th, A and D
 1
 Em over F
 → Fmaj13(♯11)
 E · G · B
 7 9 ♯11
 xx3000
-Without the 3rd, A
+Without the 3rd and 6th, A and D
 1
 G over F
 → F6(9, ♯11)
@@ -8148,12 +8181,14 @@ in the chord
 C · E · G
 1 3 5
 x3x010
+Without the 9th, D
 1
 Em over C
 → Cmaj9
 E · G · B
 3 5 7
 x3x000
+Without the 9th, D
 1
 G over C
 → Cmaj9
@@ -8192,7 +8227,7 @@ F over C
 F · A · C
 11 13 1
 x3x211
-Without the 3rd, E
+Without the 3rd and 9th, E and D
 11: a half step above the 3
 1
 13
@@ -8202,6 +8237,7 @@ Am over C
 A · C · E
 13 1 3
 x3x210
+Without the 9th, D
 Cadd9 on its own, in any key
 Resolves to
 Where Cadd9 goes when it resolves, read from its own root; the commonest first.
@@ -8276,6 +8312,7 @@ G over G
 G · B · D
 1 3 5
 3x000x
+Without the 4th, C
 3: it would cancel the suspension
 1
 3
@@ -8286,6 +8323,7 @@ B° over G
 B · D · F
 3 5 ♭7
 3xx431
+Without the 4th, C
 3: it would cancel the suspension
 1
 9
@@ -8296,6 +8334,7 @@ Dm over G
 D · F · A
 5 ♭7 9
 3xx231
+Without the 4th, C
 1
 9
 4
@@ -8326,6 +8365,7 @@ Em over G
 E · G · B
 13 1 3
 3xx000
+Without the 4th, C
 3: it would cancel the suspension
 Gsus4 on its own, in any key
 Resolves to
@@ -8393,6 +8433,7 @@ G over G
 G · B · D
 1 3 5
 3x000x
+Without the 4th and 7th, C and F
 3: it would cancel the suspension
 1
 3
@@ -8403,6 +8444,7 @@ B° over G
 B · D · F
 3 5 ♭7
 3xx431
+Without the 4th, C
 3: it would cancel the suspension
 1
 9
@@ -8413,6 +8455,7 @@ Dm over G
 D · F · A
 5 ♭7 9
 3xx231
+Without the 4th, C
 1
 9
 4
@@ -8430,6 +8473,7 @@ Am over G
 A · C · E
 9 4 13
 3xx210
+Without the 7th, F
 1
 4
 C over G
@@ -8437,12 +8481,14 @@ C over G
 C · E · G
 4 13 1
 3xx010
+Without the 7th, F
 1
 Em over G
 → G7sus4(13, 3)
 E · G · B
 13 1 3
 3xx000
+Without the 4th and 7th, C and F
 3: it would cancel the suspension
 G7sus4 on its own, in any key
 Resolves to
@@ -10415,7 +10461,7 @@ Cm over D
 C · E♭ · G
 ♭7 ♭9 11
 x5x543
-Without the 3rd, F
+Without the 3rd and 5th, F and A♭
 ♭9: a half step above the root
 3
 1
@@ -10427,7 +10473,7 @@ E♭ over D
 E♭ · G · B♭
 ♭9 11 ♭13
 x5x343
-Without the 3rd, F
+Without the 3rd and 5th, F and A♭
 ♭9: a half step above the root
 ♭13
 1
@@ -10437,7 +10483,7 @@ Gm over D
 G · B♭ · D
 11 ♭13 1
 xx0333
-Without the 3rd, F
+Without the 3rd and 5th, F and A♭
 ♭13
 1
 ♭3
@@ -10446,6 +10492,7 @@ B♭ over D
 B♭ · D · F
 ♭13 1 ♭3
 xx0331
+Without the 5th, A♭
 D° on its own, in any key
 Resolves to
 Where D° goes when it resolves, read from its own root; the commonest first.
@@ -10629,6 +10676,7 @@ in the chord
 E♭ · G · B♭
 1 3 5
 xx1343
+Without the 7th, D
 1
 5
 7
@@ -10668,7 +10716,7 @@ Fm over E♭
 F · A♭ · C
 9 11 13
 xx1111
-Without the 3rd, G
+Without the 3rd and 7th, G and D
 11: a half step above the 3
 4
 1
@@ -10680,7 +10728,7 @@ A♭ over E♭
 A♭ · C · E♭
 11 13 1
 x6x544
-Without the 3rd, G
+Without the 3rd and 7th, G and D
 11: a half step above the 3
 3
 1
@@ -10692,6 +10740,7 @@ Cm over E♭
 C · E♭ · G
 13 1 3
 x6x543
+Without the 7th, D
 E♭maj7 on its own, in any key
 Resolves to
 Where E♭maj7 goes when it resolves, read from its own root; the commonest first.
@@ -10852,6 +10901,7 @@ in the chord
 F · A♭ · C
 1 ♭3 5
 xx3111
+Without the 7th, E♭
 1
 ♭7
 ♭3
@@ -10886,7 +10936,7 @@ Gm over F
 G · B♭ · D
 9 11 13
 1100xx
-Without the 3rd, A♭
+Without the 3rd and 7th, A♭ and E♭
 1
 11
 13
@@ -10896,7 +10946,7 @@ B♭ over F
 B♭ · D · F
 11 13 1
 xx3331
-Without the 3rd, A♭
+Without the 3rd and 7th, A♭ and E♭
 1
 ♭3
 13
@@ -10906,6 +10956,7 @@ D° over F
 D · F · A♭
 13 1 ♭3
 xx3131
+Without the 7th, E♭
 Fm7 on its own, in any key
 Resolves to
 Where Fm7 goes when it resolves, read from its own root; the commonest first.
@@ -11054,6 +11105,7 @@ in the chord
 G · B♭ · D
 1 ♭3 5
 3100xx
+Without the 7th, F
 1
 ♭3
 5
@@ -11094,7 +11146,7 @@ A♭ over G
 A♭ · C · E♭
 ♭9 11 ♭13
 3x111x
-Without the 3rd, B♭
+Without the 3rd and 7th, B♭ and F
 ♭9: a half step above the root
 1
 ♭13
@@ -11104,7 +11156,7 @@ Cm over G
 C · E♭ · G
 11 ♭13 1
 3x101x
-Without the 3rd, B♭
+Without the 3rd and 7th, B♭ and F
 ♭13: a half step above the 5
 1
 ♭3
@@ -11114,6 +11166,7 @@ E♭ over G
 E♭ · G · B♭
 ♭13 1 ♭3
 3110xx
+Without the 7th, F
 ♭13: a half step above the 5
 Gm7 on its own, in any key
 Resolves to
@@ -11280,6 +11333,7 @@ in the chord
 A♭ · C · E♭
 1 3 5
 4x111x
+Without the 7th, G
 3
 1
 3
@@ -11320,7 +11374,7 @@ B♭ over A♭
 B♭ · D · F
 9 ♯11 13
 4xx331
-Without the 3rd, C
+Without the 3rd and 7th, C and G
 1
 1
 ♯11
@@ -11330,7 +11384,7 @@ D° over A♭
 D · F · A♭
 ♯11 13 1
 4xx131
-Without the 3rd, C
+Without the 3rd and 7th, C and G
 1
 1
 3
@@ -11340,6 +11394,7 @@ Fm over A♭
 F · A♭ · C
 13 1 3
 4xx111
+Without the 7th, G
 A♭maj7 on its own, in any key
 Resolves to
 Where A♭maj7 goes when it resolves, read from its own root; the commonest first.
@@ -11513,6 +11568,7 @@ in the chord
 B♭ · D · F
 1 3 5
 x1333x
+Without the 7th, A♭
 1
 ♭7
 3
@@ -11551,7 +11607,7 @@ Cm over B♭
 C · E♭ · G
 9 11 13
 x1101x
-Without the 3rd, D
+Without the 3rd and 7th, D and A♭
 11: a half step above the 3
 1
 1
@@ -11562,7 +11618,7 @@ E♭ over B♭
 E♭ · G · B♭
 11 13 1
 x1x343
-Without the 3rd, D
+Without the 3rd and 7th, D and A♭
 11: a half step above the 3
 1
 1
@@ -11573,6 +11629,7 @@ Gm over B♭
 G · B♭ · D
 13 1 3
 x1x333
+Without the 7th, A♭
 B♭7 on its own, in any key
 Resolves to
 Where B♭7 goes when it resolves, read from its own root; the commonest first.
@@ -11738,6 +11795,7 @@ in the chord
 C · E♭ · G
 1 ♭3 5
 x3101x
+Without the 7th, B♭
 1
 ♭7
 ♭3
@@ -11776,7 +11834,7 @@ D° over C
 D · F · A♭
 9 11 ♭13
 x3x131
-Without the 3rd, E♭
+Without the 3rd and 7th, E♭ and B♭
 ♭13: a half step above the 5
 1
 ♭13
@@ -11787,7 +11845,7 @@ Fm over C
 F · A♭ · C
 11 ♭13 1
 x3x111
-Without the 3rd, E♭
+Without the 3rd and 7th, E♭ and B♭
 ♭13: a half step above the 5
 1
 ♭3
@@ -11798,6 +11856,7 @@ A♭ over C
 A♭ · C · E♭
 ♭13 1 ♭3
 x3111x
+Without the 7th, B♭
 ♭13: a half step above the 5
 Cm7 on its own, in any key
 Resolves to
@@ -11933,6 +11992,7 @@ in the chord
 D · F · A♭
 1 ♭3 ♭5
 xx0131
+Without the 7th, C
 ♭5
 ♭7
 ♭3
@@ -11963,7 +12023,7 @@ Cm over D
 C · E♭ · G
 ♭7 ♭9 11
 x5x543
-Without the 3rd, F
+Without the 3rd and 5th, F and A♭
 ♭9: a half step above the root
 3
 1
@@ -11975,7 +12035,7 @@ E♭ over D
 E♭ · G · B♭
 ♭9 11 ♭13
 x5x343
-Without the 3rd, F
+Without the 3rd, 5th and 7th, F, A♭ and C
 ♭9: a half step above the root
 ♭13
 1
@@ -11985,7 +12045,7 @@ Gm over D
 G · B♭ · D
 11 ♭13 1
 xx0333
-Without the 3rd, F
+Without the 3rd, 5th and 7th, F, A♭ and C
 ♭13
 1
 ♭3
@@ -11994,6 +12054,7 @@ B♭ over D
 B♭ · D · F
 ♭13 1 ♭3
 xx0331
+Without the 5th and 7th, A♭ and C
 Dø7 on its own, in any key
 Resolves to
 Where Dø7 goes when it resolves, read from its own root; the commonest first.
@@ -14954,6 +15015,7 @@ in the chord
 F · A · C
 1 3 5
 xx3211
+Without the 7th, E♭
 1
 ♭7
 3
@@ -14989,7 +15051,7 @@ Gm over F
 G · B♭ · D
 9 11 13
 1100xx
-Without the 3rd, A
+Without the 3rd and 7th, A and E♭
 11: a half step above the 3
 1
 11
@@ -15000,7 +15062,7 @@ B♭ over F
 B♭ · D · F
 11 13 1
 xx3331
-Without the 3rd, A
+Without the 3rd and 7th, A and E♭
 11: a half step above the 3
 1
 3
@@ -15011,6 +15073,7 @@ Dm over F
 D · F · A
 13 1 3
 xx3231
+Without the 7th, E♭
 F7 on its own, in any key
 Resolves to
 Where F7 goes when it resolves, read from its own root; the commonest first.
@@ -15150,6 +15213,7 @@ in the chord
 G · B · D
 1 3 5
 3x000x
+Without the 7th, F
 1
 3
 5
@@ -15189,7 +15253,7 @@ A♭ over G
 A♭ · C · E♭
 ♭9 11 ♭13
 3x111x
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 11: a half step above the 3
 1
 ♭13
@@ -15199,7 +15263,7 @@ Cm over G
 C · E♭ · G
 11 ♭13 1
 3x101x
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 11: a half step above the 3
 1
 ♭13
@@ -15208,6 +15272,7 @@ E♭+ over G
 E♭ · G · B
 ♭13 1 3
 3x100x
+Without the 7th, F
 G7 on its own, in any key
 Resolves to
 Where G7 goes when it resolves, read from its own root; the commonest first.
@@ -15348,6 +15413,7 @@ in the chord
 C · E · G
 1 3 5
 x3x010
+Without the 7th, B♭
 3
 1
 ♭7
@@ -15388,7 +15454,7 @@ D° over C
 D · F · A♭
 9 11 ♭13
 x3x131
-Without the 3rd, E
+Without the 3rd and 7th, E and B♭
 11: a half step above the 3
 1
 ♭13
@@ -15399,7 +15465,7 @@ Fm over C
 F · A♭ · C
 11 ♭13 1
 x3x111
-Without the 3rd, E
+Without the 3rd and 7th, E and B♭
 11: a half step above the 3
 1
 ♭13
@@ -15409,6 +15475,7 @@ A♭+ over C
 A♭ · C · E
 ♭13 1 3
 x3x110
+Without the 7th, B♭
 C7 on its own, in any key
 Resolves to
 Where C7 goes when it resolves, read from its own root; the commonest first.
@@ -15556,6 +15623,7 @@ in the chord
 E♭ · G · B♭
 1 3 5
 xx1343
+Without the 7th, D♭
 1
 5
 ♭7
@@ -15595,7 +15663,7 @@ Fm over E♭
 F · A♭ · C
 9 11 13
 xx1111
-Without the 3rd, G
+Without the 3rd and 7th, G and D♭
 11: a half step above the 3
 4
 1
@@ -15607,7 +15675,7 @@ A♭ over E♭
 A♭ · C · E♭
 11 13 1
 x6x544
-Without the 3rd, G
+Without the 3rd and 7th, G and D♭
 11: a half step above the 3
 3
 1
@@ -15619,6 +15687,7 @@ Cm over E♭
 C · E♭ · G
 13 1 3
 x6x543
+Without the 7th, D♭
 E♭7 on its own, in any key
 Resolves to
 Where E♭7 goes when it resolves, read from its own root; the commonest first.
@@ -15752,6 +15821,7 @@ in the chord
 E · G♯ · B
 1 3 5
 xx2100
+Without the 7th, D
 3
 G♯° over E
 in the chord
@@ -15785,7 +15855,7 @@ F♯ over E
 F♯ · A♯ · C♯
 9 ♯11 13
 0xx322
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 1
 ♯11
 13
@@ -15794,7 +15864,7 @@ A♯° over E
 A♯ · C♯ · E
 ♯11 13 1
 xx2320
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 1
 3
 13
@@ -15803,6 +15873,7 @@ C♯m over E
 C♯ · E · G♯
 13 1 3
 xx2120
+Without the 7th, D
 E7 on its own, in any key
 Resolves to
 Where E7 goes when it resolves, read from its own root; the commonest first.
@@ -15819,7 +15890,7 @@ V7 → ♭VI
 F
 Deceptive cadence to ♭VI
 ♭II7 → I
-D♯
+E♭
 Tritone substitute
 
 ### B7 in E♭
@@ -15937,6 +16008,7 @@ in the chord
 B · D♯ · F♯
 1 3 5
 x2444x
+Without the 7th, A
 1
 ♭7
 3
@@ -15975,7 +16047,7 @@ C♯ over B
 C♯ · E♯ · G♯
 9 ♯11 13
 x2x121
-Without the 3rd, D♯
+Without the 3rd and 7th, D♯ and A
 1
 13
 ♯11
@@ -15984,7 +16056,7 @@ E♯° over B
 E♯ · G♯ · B
 ♯11 13 1
 x2x101
-Without the 3rd, D♯
+Without the 3rd and 7th, D♯ and A
 1
 3
 13
@@ -15993,6 +16065,7 @@ G♯m over B
 G♯ · B · D♯
 13 1 3
 x2110x
+Without the 7th, A
 B7 on its own, in any key
 Resolves to
 Where B7 goes when it resolves, read from its own root; the commonest first.
@@ -16009,7 +16082,7 @@ V7 → ♭VI
 C
 Deceptive cadence to ♭VI
 ♭II7 → I
-A♯
+B♭
 Tritone substitute
 
 ### A°7 in E♭
@@ -16120,6 +16193,7 @@ in the chord
 A · C · E♭
 1 ♭3 ♭5
 x0121x
+Without the 𝄫7, G♭
 2
 1
 ♭3
@@ -16150,7 +16224,7 @@ G♭+ over A
 G♭ · B♭ · D
 𝄫7 ♭9 11
 x0x332
-Without the 3rd, C
+Without the 3rd and 5th, C and E♭
 ♭9: a half step above the root
 ♭9
 11
@@ -16160,7 +16234,7 @@ B♭ over A
 B♭ · D · F
 ♭9 11 ♭13
 x0x331
-Without the 3rd, C
+Without the 3rd, 5th and 𝄫7, C, E♭ and G♭
 ♭9: a half step above the root
 1
 11
@@ -16170,7 +16244,7 @@ Dm over A
 D · F · A
 11 ♭13 1
 x0x231
-Without the 3rd, C
+Without the 3rd, 5th and 𝄫7, C, E♭ and G♭
 1
 ♭3
 ♭13
@@ -16179,6 +16253,7 @@ F over A
 F · A · C
 ♭13 1 ♭3
 x0x211
+Without the 5th and 𝄫7, E♭ and G♭
 A°7 on its own, in any key
 Resolves to
 Where A°7 goes when it resolves, read from its own root; the commonest first.
@@ -16370,6 +16445,7 @@ in the chord
 E♭ · G · B♭
 1 3 5
 xx1343
+Without the 6th, C
 1
 5
 7
@@ -16379,6 +16455,7 @@ Gm over E♭
 G · B♭ · D
 3 5 7
 xx1333
+Without the 6th, C
 1
 5
 7
@@ -16388,7 +16465,7 @@ B♭ over E♭
 B♭ · D · F
 5 7 9
 xx1331
-Without the 3rd, G
+Without the 3rd and 6th, G and C
 1
 11
 7
@@ -16398,7 +16475,7 @@ D° over E♭
 D · F · A♭
 7 9 11
 xx1131
-Without the 3rd, G
+Without the 3rd and 6th, G and C
 11: a half step above the 3
 1
 11
@@ -16613,6 +16690,7 @@ in the chord
 A♭ · C · E♭
 1 3 5
 4x111x
+Without the 6th, F
 3
 1
 3
@@ -16623,6 +16701,7 @@ Cm over A♭
 C · E♭ · G
 3 5 7
 xx6543
+Without the 6th, F
 1
 9
 5
@@ -16632,7 +16711,7 @@ E♭ over A♭
 E♭ · G · B♭
 5 7 9
 4xx343
-Without the 3rd, C
+Without the 3rd and 6th, C and F
 3
 1
 9
@@ -16643,7 +16722,7 @@ Gm over A♭
 G · B♭ · D
 7 9 ♯11
 xx6333
-Without the 3rd, C
+Without the 3rd and 6th, C and F
 1
 9
 ♯11
@@ -16829,6 +16908,7 @@ in the chord
 E♭ · G · B♭
 1 3 5
 xx1343
+Without the 9th, F
 1
 5
 7
@@ -16838,6 +16918,7 @@ Gm over E♭
 G · B♭ · D
 3 5 7
 xx1333
+Without the 9th, F
 1
 5
 7
@@ -16880,7 +16961,7 @@ A♭ over E♭
 A♭ · C · E♭
 11 13 1
 x6x544
-Without the 3rd, G
+Without the 3rd and 9th, G and F
 11: a half step above the 3
 3
 1
@@ -16892,6 +16973,7 @@ Cm over E♭
 C · E♭ · G
 13 1 3
 x6x543
+Without the 9th, F
 E♭add9 on its own, in any key
 Resolves to
 Where E♭add9 goes when it resolves, read from its own root; the commonest first.
@@ -16969,6 +17051,7 @@ B♭ over B♭
 B♭ · D · F
 1 3 5
 x1333x
+Without the 4th, E♭
 3: it would cancel the suspension
 1
 ♭7
@@ -16979,6 +17062,7 @@ D° over B♭
 D · F · A♭
 3 5 ♭7
 x1x131
+Without the 4th, E♭
 3: it would cancel the suspension
 1
 ♭7
@@ -16989,6 +17073,7 @@ Fm over B♭
 F · A♭ · C
 5 ♭7 9
 x1x111
+Without the 4th, E♭
 1
 4
 ♭7
@@ -17024,6 +17109,7 @@ Gm over B♭
 G · B♭ · D
 13 1 3
 x1x333
+Without the 4th, E♭
 3: it would cancel the suspension
 B♭sus4 on its own, in any key
 Resolves to
@@ -17094,6 +17180,7 @@ B♭ over B♭
 B♭ · D · F
 1 3 5
 x1333x
+Without the 4th and 7th, E♭ and A♭
 3: it would cancel the suspension
 1
 ♭7
@@ -17104,6 +17191,7 @@ D° over B♭
 D · F · A♭
 3 5 ♭7
 x1x131
+Without the 4th, E♭
 3: it would cancel the suspension
 1
 ♭7
@@ -17114,6 +17202,7 @@ Fm over B♭
 F · A♭ · C
 5 ♭7 9
 x1x111
+Without the 4th, E♭
 1
 4
 ♭7
@@ -17131,6 +17220,7 @@ Cm over B♭
 C · E♭ · G
 9 4 13
 x1101x
+Without the 7th, A♭
 1
 1
 4
@@ -17140,6 +17230,7 @@ E♭ over B♭
 E♭ · G · B♭
 4 13 1
 x1x343
+Without the 7th, A♭
 1
 1
 3
@@ -17149,6 +17240,7 @@ Gm over B♭
 G · B♭ · D
 13 1 3
 x1x333
+Without the 4th and 7th, E♭ and A♭
 3: it would cancel the suspension
 B♭7sus4 on its own, in any key
 Resolves to
@@ -17688,7 +17780,7 @@ F♯m over G♯
 F♯ · A · C♯
 ♭7 ♭9 11
 4xx222
-Without the 3rd, B
+Without the 3rd and 5th, B and D
 ♭9: a half step above the root
 1
 ♭13
@@ -17699,7 +17791,7 @@ A over G♯
 A · C♯ · E
 ♭9 11 ♭13
 4x222x
-Without the 3rd, B
+Without the 3rd and 5th, B and D
 ♭9: a half step above the root
 4
 1
@@ -17711,7 +17803,7 @@ C♯m over G♯
 C♯ · E · G♯
 11 ♭13 1
 xx6654
-Without the 3rd, B
+Without the 3rd and 5th, B and D
 1
 ♭3
 ♭13
@@ -17721,6 +17813,7 @@ E over G♯
 E · G♯ · B
 ♭13 1 ♭3
 4221xx
+Without the 5th, D
 G♯° on its own, in any key
 Resolves to
 Where G♯° goes when it resolves, read from its own root; the commonest first.
@@ -19594,6 +19687,7 @@ in the chord
 F♯ · A · C♯
 1 ♭3 5
 xx4222
+Without the 7th, E
 1
 ♭3
 5
@@ -19626,7 +19720,7 @@ G♯° over F♯
 G♯ · B · D
 9 11 ♭13
 2x010x
-Without the 3rd, A
+Without the 3rd and 7th, A and E
 ♭13: a half step above the 5
 1
 11
@@ -19637,7 +19731,7 @@ Bm over F♯
 B · D · F♯
 11 ♭13 1
 xx4432
-Without the 3rd, A
+Without the 3rd and 7th, A and E
 ♭13: a half step above the 5
 1
 ♭3
@@ -19648,6 +19742,7 @@ D over F♯
 D · F♯ · A
 ♭13 1 ♭3
 xx4232
+Without the 7th, E
 ♭13: a half step above the 5
 F♯m7 on its own, in any key
 Resolves to
@@ -19799,6 +19894,7 @@ in the chord
 G♯ · B · D
 1 ♭3 ♭5
 xx6434
+Without the 7th, F♯
 1
 ♭3
 ♭5
@@ -19828,7 +19924,7 @@ F♯m over G♯
 F♯ · A · C♯
 ♭7 ♭9 11
 4xx222
-Without the 3rd, B
+Without the 3rd and 5th, B and D
 ♭9: a half step above the root
 1
 ♭13
@@ -19839,7 +19935,7 @@ A over G♯
 A · C♯ · E
 ♭9 11 ♭13
 4x222x
-Without the 3rd, B
+Without the 3rd, 5th and 7th, B, D and F♯
 ♭9: a half step above the root
 4
 1
@@ -19851,7 +19947,7 @@ C♯m over G♯
 C♯ · E · G♯
 11 ♭13 1
 xx6654
-Without the 3rd, B
+Without the 3rd, 5th and 7th, B, D and F♯
 1
 ♭3
 ♭13
@@ -19861,6 +19957,7 @@ E over G♯
 E · G♯ · B
 ♭13 1 ♭3
 4221xx
+Without the 5th and 7th, D and F♯
 G♯ø7 on its own, in any key
 Resolves to
 Where G♯ø7 goes when it resolves, read from its own root; the commonest first.
@@ -20002,6 +20099,7 @@ in the chord
 A · C♯ · E
 1 3 5
 x0x220
+Without the 7th, G♯
 7
 3
 C♯m over A
@@ -20034,7 +20132,7 @@ Bm over A
 B · D · F♯
 9 11 13
 5xx432
-Without the 3rd, C♯
+Without the 3rd and 7th, C♯ and G♯
 11: a half step above the 3
 1
 11
@@ -20044,7 +20142,7 @@ D over A
 D · F♯ · A
 11 13 1
 x0x232
-Without the 3rd, C♯
+Without the 3rd and 7th, C♯ and G♯
 11: a half step above the 3
 1
 3
@@ -20054,6 +20152,7 @@ F♯m over A
 F♯ · A · C♯
 13 1 3
 x0x222
+Without the 7th, G♯
 Amaj7 on its own, in any key
 Resolves to
 Where Amaj7 goes when it resolves, read from its own root; the commonest first.
@@ -20214,6 +20313,7 @@ in the chord
 B · D · F♯
 1 ♭3 5
 x2x432
+Without the 7th, A
 1
 ♭7
 ♭3
@@ -20250,7 +20350,7 @@ C♯m over B
 C♯ · E · G♯
 9 11 13
 x2x120
-Without the 3rd, D
+Without the 3rd and 7th, D and A
 1
 13
 E over B
@@ -20258,7 +20358,7 @@ E over B
 E · G♯ · B
 11 13 1
 x2x100
-Without the 3rd, D
+Without the 3rd and 7th, D and A
 1
 13
 G♯° over B
@@ -20266,6 +20366,7 @@ G♯° over B
 G♯ · B · D
 13 1 ♭3
 x2010x
+Without the 7th, A
 Bm7 on its own, in any key
 Resolves to
 Where Bm7 goes when it resolves, read from its own root; the commonest first.
@@ -20452,6 +20553,7 @@ in the chord
 C♯ · E♯ · G♯
 1 3 5
 x4312x
+Without the 7th, B
 4
 1
 ♭7
@@ -20492,7 +20594,7 @@ D over C♯
 D · F♯ · A
 ♭9 11 ♭13
 x4x232
-Without the 3rd, E♯
+Without the 3rd and 7th, E♯ and B
 11: a half step above the 3
 1
 ♭13
@@ -20503,7 +20605,7 @@ F♯m over C♯
 F♯ · A · C♯
 11 ♭13 1
 x4x222
-Without the 3rd, E♯
+Without the 3rd and 7th, E♯ and B
 11: a half step above the 3
 1
 3
@@ -20514,6 +20616,7 @@ A+ over C♯
 A · C♯ · E♯
 ♭13 1 3
 x4322x
+Without the 7th, B
 C♯7 on its own, in any key
 Resolves to
 Where C♯7 goes when it resolves, read from its own root; the commonest first.
@@ -20681,6 +20784,7 @@ in the chord
 D · F♯ · A
 1 3 5
 xx0232
+Without the 7th, C♯
 5
 7
 3
@@ -20711,7 +20815,7 @@ E over D
 E · G♯ · B
 9 ♯11 13
 xx0100
-Without the 3rd, F♯
+Without the 3rd and 7th, F♯ and C♯
 3
 1
 13
@@ -20722,7 +20826,7 @@ G♯° over D
 G♯ · B · D
 ♯11 13 1
 x5x434
-Without the 3rd, F♯
+Without the 3rd and 7th, F♯ and C♯
 2
 1
 13
@@ -20733,6 +20837,7 @@ Bm over D
 B · D · F♯
 13 1 3
 x5x432
+Without the 7th, C♯
 Dmaj7 on its own, in any key
 Resolves to
 Where Dmaj7 goes when it resolves, read from its own root; the commonest first.
@@ -20896,6 +21001,7 @@ in the chord
 E · G♯ · B
 1 3 5
 xx2100
+Without the 7th, D
 3
 G♯° over E
 in the chord
@@ -20930,7 +21036,7 @@ F♯m over E
 F♯ · A · C♯
 9 11 13
 0xx222
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 11: a half step above the 3
 1
 11
@@ -20940,7 +21046,7 @@ A over E
 A · C♯ · E
 11 13 1
 xx2220
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 11: a half step above the 3
 1
 3
@@ -20950,6 +21056,7 @@ C♯m over E
 C♯ · E · G♯
 13 1 3
 xx2120
+Without the 7th, D
 E7 on its own, in any key
 Resolves to
 Where E7 goes when it resolves, read from its own root; the commonest first.
@@ -20966,7 +21073,7 @@ V7 → ♭VI
 F
 Deceptive cadence to ♭VI
 ♭II7 → I
-D♯
+E♭
 Tritone substitute
 
 ### E♯° in F♯m
@@ -21077,7 +21184,7 @@ D over E♯
 D · F♯ · A
 𝄫7 ♭9 ♭11
 1xx232
-Without the 3rd, G♯
+Without the 3rd and 5th, G♯ and B
 ♭9: a half step above the root
 1
 ♭11
@@ -21088,7 +21195,7 @@ F♯m over E♯
 F♯ · A · C♯
 ♭9 ♭11 ♭13
 1xx222
-Without the 3rd, G♯
+Without the 3rd and 5th, G♯ and B
 ♭9: a half step above the root
 1
 ♭11
@@ -21099,7 +21206,7 @@ A+ over E♯
 A · C♯ · E♯
 ♭11 ♭13 1
 xx3221
-Without the 3rd, G♯
+Without the 3rd and 5th, G♯ and B
 ♭11: a half step above the ♭3
 1
 ♭3
@@ -21110,6 +21217,7 @@ C♯ over E♯
 C♯ · E♯ · G♯
 ♭13 1 ♭3
 xx3121
+Without the 5th, B
 E♯° on its own, in any key
 Resolves to
 Where E♯° goes when it resolves, read from its own root; the commonest first.
@@ -22319,6 +22427,7 @@ in the chord
 G♯ · B♯ · D♯
 1 3 5
 4x111x
+Without the 7th, F♯
 2
 1
 3
@@ -22359,7 +22468,7 @@ A over G♯
 A · C♯ · E
 ♭9 11 ♭13
 4x222x
-Without the 3rd, B♯
+Without the 3rd and 7th, B♯ and F♯
 11: a half step above the 3
 4
 1
@@ -22371,7 +22480,7 @@ C♯m over G♯
 C♯ · E · G♯
 11 ♭13 1
 xx6654
-Without the 3rd, B♯
+Without the 3rd and 7th, B♯ and F♯
 11: a half step above the 3
 1
 3
@@ -22382,6 +22491,7 @@ E+ over G♯
 E · G♯ · B♯
 ♭13 1 3
 4321xx
+Without the 7th, F♯
 G♯7 on its own, in any key
 Resolves to
 Where G♯7 goes when it resolves, read from its own root; the commonest first.
@@ -22521,6 +22631,7 @@ in the chord
 D · F♯ · A
 1 3 5
 xx0232
+Without the 7th, C
 5
 ♭7
 3
@@ -22551,7 +22662,7 @@ E over D
 E · G♯ · B
 9 ♯11 13
 xx0100
-Without the 3rd, F♯
+Without the 3rd and 7th, F♯ and C
 3
 1
 13
@@ -22562,7 +22673,7 @@ G♯° over D
 G♯ · B · D
 ♯11 13 1
 x5x434
-Without the 3rd, F♯
+Without the 3rd and 7th, F♯ and C
 2
 1
 13
@@ -22573,6 +22684,7 @@ Bm over D
 B · D · F♯
 13 1 3
 x5x432
+Without the 7th, C
 D7 on its own, in any key
 Resolves to
 Where D7 goes when it resolves, read from its own root; the commonest first.
@@ -22589,7 +22701,7 @@ V7 → ♭VI
 E♭
 Deceptive cadence to ♭VI
 ♭II7 → I
-C♯
+D♭
 Tritone substitute
 
 ### G7 in F♯m
@@ -22706,6 +22818,7 @@ in the chord
 G · B · D
 1 3 5
 3x000x
+Without the 7th, F
 1
 3
 5
@@ -22743,7 +22856,7 @@ A over G
 A · C♯ · E
 9 ♯11 13
 3xx220
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 1
 ♯11
 C♯° over G
@@ -22751,13 +22864,14 @@ C♯° over G
 C♯ · E · G
 ♯11 13 1
 3xx020
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 1
 Em over G
 → G7(13)
 E · G · B
 13 1 3
 3xx000
+Without the 7th, F
 G7 on its own, in any key
 Resolves to
 Where G7 goes when it resolves, read from its own root; the commonest first.
@@ -22955,6 +23069,7 @@ in the chord
 F♯ · A · C♯
 1 ♭3 5
 xx4222
+Without the 6th, D♯
 1
 ♭3
 5
@@ -22963,6 +23078,7 @@ A over F♯
 A · C♯ · E
 ♭3 5 ♭7
 2xx220
+Without the 6th, D♯
 ♭7: a half step above the 6
 1
 9
@@ -22972,7 +23088,7 @@ C♯m over F♯
 C♯ · E · G♯
 5 ♭7 9
 2xx120
-Without the 3rd, A
+Without the 3rd and 6th, A and D♯
 ♭7: a half step above the 6
 1
 9
@@ -22981,7 +23097,7 @@ E over F♯
 E · G♯ · B
 ♭7 9 11
 2xx100
-Without the 3rd, A
+Without the 3rd and 6th, A and D♯
 ♭7: a half step above the 6
 1
 6
@@ -23132,6 +23248,7 @@ in the chord
 F♯ · A · C♯
 1 ♭3 5
 xx4222
+Without the 7th, E♯
 1
 ♭3
 5
@@ -23168,7 +23285,7 @@ G♯m over F♯
 G♯ · B · D♯
 9 11 13
 2x110x
-Without the 3rd, A
+Without the 3rd and 7th, A and E♯
 1
 11
 13
@@ -23178,7 +23295,7 @@ B over F♯
 B · D♯ · F♯
 11 13 1
 xx4442
-Without the 3rd, A
+Without the 3rd and 7th, A and E♯
 1
 ♭3
 13
@@ -23188,6 +23305,7 @@ D♯° over F♯
 D♯ · F♯ · A
 13 1 ♭3
 xx4242
+Without the 7th, E♯
 
 ### Em in F♯m
 Em
@@ -23837,7 +23955,7 @@ Am over B
 A · C · E
 ♭7 ♭9 11
 x2x210
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 ♭9: a half step above the root
 1
 ♭9
@@ -23846,7 +23964,7 @@ C over B
 C · E · G
 ♭9 11 ♭13
 x2x010
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 ♭9: a half step above the root
 1
 Em over B
@@ -23854,13 +23972,14 @@ Em over B
 E · G · B
 11 ♭13 1
 x2x000
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 1
 G over B
 → B°(♭13)
 G · B · D
 ♭13 1 ♭3
 x2000x
+Without the 5th, F
 B° on its own, in any key
 Resolves to
 Where B° goes when it resolves, read from its own root; the commonest first.
@@ -25706,6 +25825,7 @@ in the chord
 A · C · E
 1 ♭3 5
 x0x210
+Without the 7th, G
 ♭3
 C over A
 in the chord
@@ -25734,7 +25854,7 @@ B° over A
 B · D · F
 9 11 ♭13
 5x343x
-Without the 3rd, C
+Without the 3rd and 7th, C and G
 ♭13: a half step above the 5
 1
 11
@@ -25744,7 +25864,7 @@ Dm over A
 D · F · A
 11 ♭13 1
 x0x231
-Without the 3rd, C
+Without the 3rd and 7th, C and G
 ♭13: a half step above the 5
 1
 ♭3
@@ -25754,6 +25874,7 @@ F over A
 F · A · C
 ♭13 1 ♭3
 x0x211
+Without the 7th, G
 ♭13: a half step above the 5
 Am7 on its own, in any key
 Resolves to
@@ -25904,6 +26025,7 @@ in the chord
 B · D · F
 1 ♭3 ♭5
 x2x431
+Without the 7th, A
 1
 ♭7
 ♭3
@@ -25932,7 +26054,7 @@ Am over B
 A · C · E
 ♭7 ♭9 11
 x2x210
-Without the 3rd, D
+Without the 3rd and 5th, D and F
 ♭9: a half step above the root
 1
 ♭9
@@ -25941,7 +26063,7 @@ C over B
 C · E · G
 ♭9 11 ♭13
 x2x010
-Without the 3rd, D
+Without the 3rd, 5th and 7th, D, F and A
 ♭9: a half step above the root
 1
 Em over B
@@ -25949,13 +26071,14 @@ Em over B
 E · G · B
 11 ♭13 1
 x2x000
-Without the 3rd, D
+Without the 3rd, 5th and 7th, D, F and A
 1
 G over B
 → Bø7(♭13)
 G · B · D
 ♭13 1 ♭3
 x2000x
+Without the 5th and 7th, F and A
 Bø7 on its own, in any key
 Resolves to
 Where Bø7 goes when it resolves, read from its own root; the commonest first.
@@ -26097,6 +26220,7 @@ in the chord
 C · E · G
 1 3 5
 x3x010
+Without the 7th, B
 1
 Em over C
 in the chord
@@ -26130,7 +26254,7 @@ Dm over C
 D · F · A
 9 11 13
 x3x231
-Without the 3rd, E
+Without the 3rd and 7th, E and B
 11: a half step above the 3
 1
 13
@@ -26141,7 +26265,7 @@ F over C
 F · A · C
 11 13 1
 x3x211
-Without the 3rd, E
+Without the 3rd and 7th, E and B
 11: a half step above the 3
 1
 13
@@ -26151,6 +26275,7 @@ Am over C
 A · C · E
 13 1 3
 x3x210
+Without the 7th, B
 Cmaj7 on its own, in any key
 Resolves to
 Where Cmaj7 goes when it resolves, read from its own root; the commonest first.
@@ -26310,6 +26435,7 @@ in the chord
 D · F · A
 1 ♭3 5
 xx0231
+Without the 7th, C
 5
 ♭7
 ♭3
@@ -26338,7 +26464,7 @@ Em over D
 E · G · B
 9 11 13
 xx0000
-Without the 3rd, F
+Without the 3rd and 7th, F and C
 3
 1
 13
@@ -26349,7 +26475,7 @@ G over D
 G · B · D
 11 13 1
 x5x433
-Without the 3rd, F
+Without the 3rd and 7th, F and C
 3
 1
 ♭3
@@ -26360,6 +26486,7 @@ B° over D
 B · D · F
 13 1 ♭3
 x5343x
+Without the 7th, C
 Dm7 on its own, in any key
 Resolves to
 Where Dm7 goes when it resolves, read from its own root; the commonest first.
@@ -26544,6 +26671,7 @@ in the chord
 E · G♯ · B
 1 3 5
 xx2100
+Without the 7th, D
 3
 G♯° over E
 in the chord
@@ -26578,7 +26706,7 @@ F over E
 F · A · C
 ♭9 11 ♭13
 0xx211
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 11: a half step above the 3
 1
 11
@@ -26588,7 +26716,7 @@ Am over E
 A · C · E
 11 ♭13 1
 xx2210
-Without the 3rd, G♯
+Without the 3rd and 7th, G♯ and D
 11: a half step above the 3
 1
 3
@@ -26598,6 +26726,7 @@ C+ over E
 C · E · G♯
 ♭13 1 3
 xx2110
+Without the 7th, D
 E7 on its own, in any key
 Resolves to
 Where E7 goes when it resolves, read from its own root; the commonest first.
@@ -26614,7 +26743,7 @@ V7 → ♭VI
 F
 Deceptive cadence to ♭VI
 ♭II7 → I
-D♯
+E♭
 Tritone substitute
 
 ### Fmaj7 in Am
@@ -26766,6 +26895,7 @@ in the chord
 F · A · C
 1 3 5
 xx3211
+Without the 7th, E
 1
 3
 5
@@ -26795,7 +26925,7 @@ G over F
 G · B · D
 9 ♯11 13
 1x000x
-Without the 3rd, A
+Without the 3rd and 7th, A and E
 1
 ♯11
 13
@@ -26805,7 +26935,7 @@ B° over F
 B · D · F
 ♯11 13 1
 xx3431
-Without the 3rd, A
+Without the 3rd and 7th, A and E
 1
 3
 13
@@ -26815,6 +26945,7 @@ Dm over F
 D · F · A
 13 1 3
 xx3231
+Without the 7th, E
 Fmaj7 on its own, in any key
 Resolves to
 Where Fmaj7 goes when it resolves, read from its own root; the commonest first.
@@ -26977,6 +27108,7 @@ in the chord
 G · B · D
 1 3 5
 3x000x
+Without the 7th, F
 1
 3
 5
@@ -27015,7 +27147,7 @@ Am over G
 A · C · E
 9 11 13
 3xx210
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 11: a half step above the 3
 1
 11
@@ -27024,7 +27156,7 @@ C over G
 C · E · G
 11 13 1
 3xx010
-Without the 3rd, B
+Without the 3rd and 7th, B and F
 11: a half step above the 3
 1
 Em over G
@@ -27032,6 +27164,7 @@ Em over G
 E · G · B
 13 1 3
 3xx000
+Without the 7th, F
 G7 on its own, in any key
 Resolves to
 Where G7 goes when it resolves, read from its own root; the commonest first.
@@ -27163,7 +27296,7 @@ F over G♯
 F · A · C
 𝄫7 ♭9 ♭11
 4x321x
-Without the 3rd, B
+Without the 3rd and 5th, B and D
 ♭9: a half step above the root
 1
 ♭11
@@ -27174,7 +27307,7 @@ Am over G♯
 A · C · E
 ♭9 ♭11 ♭13
 4322xx
-Without the 3rd, B
+Without the 3rd and 5th, B and D
 ♭9: a half step above the root
 1
 ♭11
@@ -27185,7 +27318,7 @@ C+ over G♯
 C · E · G♯
 ♭11 ♭13 1
 4321xx
-Without the 3rd, B
+Without the 3rd and 5th, B and D
 ♭11: a half step above the ♭3
 1
 ♭3
@@ -27196,6 +27329,7 @@ E over G♯
 E · G♯ · B
 ♭13 1 ♭3
 4221xx
+Without the 5th, D
 G♯° on its own, in any key
 Resolves to
 Where G♯° goes when it resolves, read from its own root; the commonest first.
@@ -28388,6 +28522,7 @@ in the chord
 B · D♯ · F♯
 1 3 5
 x2444x
+Without the 7th, A
 1
 ♭7
 3
@@ -28424,7 +28559,7 @@ C over B
 C · E · G
 ♭9 11 ♭13
 x2x010
-Without the 3rd, D♯
+Without the 3rd and 7th, D♯ and A
 11: a half step above the 3
 1
 Em over B
@@ -28432,7 +28567,7 @@ Em over B
 E · G · B
 11 ♭13 1
 x2x000
-Without the 3rd, D♯
+Without the 3rd and 7th, D♯ and A
 11: a half step above the 3
 1
 3
@@ -28441,6 +28576,7 @@ G+ over B
 G · B · D♯
 ♭13 1 3
 x2100x
+Without the 7th, A
 B7 on its own, in any key
 Resolves to
 Where B7 goes when it resolves, read from its own root; the commonest first.
@@ -28457,7 +28593,7 @@ V7 → ♭VI
 C
 Deceptive cadence to ♭VI
 ♭II7 → I
-A♯
+B♭
 Tritone substitute
 
 ### F7 in Am
@@ -28581,6 +28717,7 @@ in the chord
 F · A · C
 1 3 5
 xx3211
+Without the 7th, E♭
 1
 ♭7
 3
@@ -28613,7 +28750,7 @@ G over F
 G · B · D
 9 ♯11 13
 1x000x
-Without the 3rd, A
+Without the 3rd and 7th, A and E♭
 1
 ♯11
 13
@@ -28623,7 +28760,7 @@ B° over F
 B · D · F
 ♯11 13 1
 xx3431
-Without the 3rd, A
+Without the 3rd and 7th, A and E♭
 1
 3
 13
@@ -28633,6 +28770,7 @@ Dm over F
 D · F · A
 13 1 3
 xx3231
+Without the 7th, E♭
 F7 on its own, in any key
 Resolves to
 Where F7 goes when it resolves, read from its own root; the commonest first.
@@ -28769,6 +28907,7 @@ in the chord
 B♭ · D · F
 1 3 5
 x1333x
+Without the 7th, A♭
 1
 ♭7
 3
@@ -28804,7 +28943,7 @@ C over B♭
 C · E · G
 9 ♯11 13
 x1x010
-Without the 3rd, D
+Without the 3rd and 7th, D and A♭
 3
 1
 1
@@ -28815,7 +28954,7 @@ E° over B♭
 E · G · B♭
 ♯11 13 1
 6xx353
-Without the 3rd, D
+Without the 3rd and 7th, D and A♭
 1
 1
 3
@@ -28825,6 +28964,7 @@ Gm over B♭
 G · B♭ · D
 13 1 3
 x1x333
+Without the 7th, A♭
 B♭7 on its own, in any key
 Resolves to
 Where B♭7 goes when it resolves, read from its own root; the commonest first.
@@ -29020,26 +29160,28 @@ in the chord
 A · C · E
 1 ♭3 5
 x0x210
+Without the 6th, F♯
 ♭3
 C over A
 → Am7(13)
 C · E · G
 ♭3 5 ♭7
 x0x010
+Without the 6th, F♯
 ♭7: a half step above the 6
 Em over A
 → Am13
 E · G · B
 5 ♭7 9
 x0x000
-Without the 3rd, C
+Without the 3rd and 6th, C and F♯
 ♭7: a half step above the 6
 G over A
 → Am13
 G · B · D
 ♭7 9 11
 x0000x
-Without the 3rd, C
+Without the 3rd and 6th, C and F♯
 ♭7: a half step above the 6
 2
 1
@@ -29188,6 +29330,7 @@ in the chord
 A · C · E
 1 ♭3 5
 x0x210
+Without the 7th, G♯
 7
 ♭3
 C+ over A
@@ -29219,7 +29362,7 @@ Bm over A
 B · D · F♯
 9 11 13
 5xx432
-Without the 3rd, C
+Without the 3rd and 7th, C and G♯
 1
 11
 13
@@ -29228,7 +29371,7 @@ D over A
 D · F♯ · A
 11 13 1
 x0x232
-Without the 3rd, C
+Without the 3rd and 7th, C and G♯
 1
 ♭3
 13
@@ -29237,6 +29380,7 @@ F♯° over A
 F♯ · A · C
 13 1 ♭3
 x0x212
+Without the 7th, G♯
 
 ### Gm in Am
 Gm

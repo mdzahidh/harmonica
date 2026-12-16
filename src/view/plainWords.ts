@@ -150,6 +150,8 @@ export function plainJob(j: Job, c: TypedChord, key: Key): string {
   if (j.inside) return j.isHome ? 'Where the music rests.'
     : j.core === 'VII' && has(c, '3') && has(c, '♭7') ? `The tension chord of ${spellUp(key.tonic, 2, 3)}, the relative major: it pulls there, not home.`
       : j.core === 'v' || j.core === 'VII' ? 'Leans toward home, more softly than the major chord on the 5th.'
+        // (the tension chord is the major chord on the 5th; the chord on the 7th does its job with it: RR3H10)
+        : j.fn === 'dominant' && /^vii/.test(j.core) ? 'A tension chord too: like the major chord on the 5th, it pulls you home.'
         : j.fn === 'tonic' ? `Restful: it shares ${WORD[shared]} notes with home and can stand in for it.` : PLAIN_FN[j.fn] ?? '';
   // (a °7 spelled from another of its notes that sounds as the key's own leading-tone 7th: D°7 in C minor is B°7)
   if (j.note && /leading-tone 7th/.test(j.note)) return 'The same notes as the key’s own diminished 7th chord: it leads home too.';

@@ -87,7 +87,7 @@ function help(spec: Spec, inBar = false): Guide {
     text.textContent = tipText(t, level);
     label.textContent = t.kind === 'app' ? 'Tip' : 'Did you know?';
     label.classList.toggle('lore', t.kind === 'lore');
-    more.title = `Read more in the knowledge base`; more.hidden = !t.kb || !ARTICLES.has(t.kb);
+    more.title = `Read more in the book`; more.hidden = !t.kb || !ARTICLES.has(t.kb);
     try { localStorage.setItem(TIP_STORE, String(i)); } catch { /* private mode */ }
   };
   const lastOf: Record<Tip['kind'], number> = { app: -1, lore: -1 };

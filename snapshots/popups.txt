@@ -59,7 +59,7 @@ keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).
 bluesScale: The blues scale is the minor pentatonic with the ♭5 added: 1 ♭3 4 ♭5 5 ♭7.
 twelveBar: The 12-bar blues: twelve bars, three chords, one loop.
-fit: In this app a lead note fits a chord when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root (its root, 5th, 3rd, ♭7 or 9th).
+fit: In this app a lead note fits a chord when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root (its root, 5th, 3rd, ♭7 or 9th); its 6th, the 13th, fits too, as a color tone.
 bends: Bends, curls and slides glide from one pitch to another; most blues bends start on a note that rubs and land on one that fits.
 blue3: The blue third is not one note but a pitch area between the minor and the major 3rd.
 harmonic7: The 7th harmonic (7/4) is not on this map, which is built from harmonics 3 and 5 alone.
@@ -98,7 +98,7 @@ keys: The keys that contain a chord, and the degree it has in each.
 function: A chord's function is its job in the key: tonic (home), subdominant (away) or dominant (pulling back home).
 bluesScale: The blues scale is the minor pentatonic with the ♭5 added: 1 ♭3 4 ♭5 5 ♭7.
 twelveBar: The 12-bar blues: twelve bars, three chords, one loop.
-fit: In this app a lead note fits a chord when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root (its root, 5th, 3rd, ♭7 or 9th).
+fit: In this app a lead note fits a chord when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord’s root (its root, 5th, 3rd, ♭7 or 9th); its 6th, the 13th, fits too, as a color tone.
 bends: Bends, curls and slides glide from one pitch to another; most blues bends start on a note that rubs and land on one that fits.
 blue3: The blue third is not one note but a pitch area between the minor and the major 3rd.
 harmonic7: The 7th harmonic (7/4) is not on this map, which is built from harmonics 3 and 5 alone.
@@ -130,7 +130,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In C major: F → C → G. They are the IV, I and V of a 12-bar blues in C.
 keyTriads: F A C, C E G and G B D: every note of C major, each once (only C and G twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -156,7 +156,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In C major: F → C → G. They are the IV, I and V of a 12-bar blues in C.
 keyTriads: F A C, C E G and G B D: every note of C major, each once (only C and G twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -181,7 +181,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In C major: F → C → G. They are the IV, I and V of a 12-bar blues in C.
 keyTriads: F A C, C E G and G B D: every note of C major, each once (only C and G twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -208,7 +208,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In C major: F → C → G. They are the IV, I and V of a 12-bar blues in C.
 keyTriads: F A C, C E G and G B D: every note of C major, each once (only C and G twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -233,7 +233,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In C major: F → C → G. They are the IV, I and V of a 12-bar blues in C.
 keyTriads: F A C, C E G and G B D: every note of C major, each once (only C and G twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -260,7 +260,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In C major: F → C → G. They are the IV, I and V of a 12-bar blues in C.
 keyTriads: F A C, C E G and G B D: every note of C major, each once (only C and G twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -284,7 +284,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -310,7 +310,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -335,7 +335,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -362,7 +362,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -387,7 +387,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -414,7 +414,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E♭ in a blues in C: over C7 it is the blue note (~), the chord’s ♭3 against its 3; over F7 it fits (✓), the chord’s ♭7; over G7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C it lives between E♭ and E: curl E♭ over C7, and leave it alone over F7, where E♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A over C7) up about 69¢, two thirds of a half step, and it reaches C’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -438,7 +438,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -464,7 +464,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -489,7 +489,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -516,7 +516,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -541,7 +541,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -568,7 +568,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭. They are the IV, I and V of a 12-bar blues in D♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -592,7 +592,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In E major: A → E → B.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -618,7 +618,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In E major: A → E → B.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -643,7 +643,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In E major: A → E → B.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -670,7 +670,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In E major: A → E → B.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -695,7 +695,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In E major: A → E → B.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -722,7 +722,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take E in a blues in C♯: over C♯7 it is the blue note (~), the chord’s ♭3 against its 3; over F♯7 it fits (✓), the chord’s ♭7; over G♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In C♯ it lives between E and E♯: curl E over C♯7, and leave it alone over F♯7, where E is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (A♯ over C♯7) up about 69¢, two thirds of a half step, and it reaches C♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (B).
 keyFundamentals: In E major: A → E → B.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -747,7 +747,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In D major: G → D → A. They are the IV, I and V of a 12-bar blues in D.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -774,7 +774,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In D major: G → D → A. They are the IV, I and V of a 12-bar blues in D.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -800,7 +800,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In D major: G → D → A. They are the IV, I and V of a 12-bar blues in D.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -828,7 +828,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In D major: G → D → A. They are the IV, I and V of a 12-bar blues in D.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -854,7 +854,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In D major: G → D → A. They are the IV, I and V of a 12-bar blues in D.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -882,7 +882,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In D major: G → D → A. They are the IV, I and V of a 12-bar blues in D.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -907,7 +907,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In F major: B♭ → F → C.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -934,7 +934,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In F major: B♭ → F → C.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -960,7 +960,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In F major: B♭ → F → C.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -988,7 +988,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In F major: B♭ → F → C.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1014,7 +1014,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In F major: B♭ → F → C.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1042,7 +1042,7 @@ twelveBar: In D, two of the three roots (D and A) are open bass strings.
 fit: Take F in a blues in D: over D7 it is the blue note (~), the chord’s ♭3 against its 3; over G7 it fits (✓), the chord’s ♭7; over A7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In D it lives between F and F♯: curl F over D7, and leave it alone over G7, where F is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (B over D7) up about 69¢, two thirds of a half step, and it reaches D’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (C).
 keyFundamentals: In F major: B♭ → F → C.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1066,7 +1066,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭. They are the IV, I and V of a 12-bar blues in E♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1092,7 +1092,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭. They are the IV, I and V of a 12-bar blues in E♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1117,7 +1117,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭. They are the IV, I and V of a 12-bar blues in E♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1144,7 +1144,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭. They are the IV, I and V of a 12-bar blues in E♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1169,7 +1169,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭. They are the IV, I and V of a 12-bar blues in E♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1196,7 +1196,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In E♭ major: A♭ → E♭ → B♭. They are the IV, I and V of a 12-bar blues in E♭.
 keyTriads: A♭ C E♭, E♭ G B♭ and B♭ D F: every note of E♭ major, each once (only E♭ and B♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1220,7 +1220,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In F♯ major: B → F♯ → C♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1246,7 +1246,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In F♯ major: B → F♯ → C♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1271,7 +1271,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In F♯ major: B → F♯ → C♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1298,7 +1298,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In F♯ major: B → F♯ → C♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1323,7 +1323,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In F♯ major: B → F♯ → C♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1350,7 +1350,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take G♭ in a blues in E♭: over E♭7 it is the blue note (~), the chord’s ♭3 against its 3; over A♭7 it fits (✓), the chord’s ♭7; over B♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E♭ it lives between G♭ and G: curl G♭ over E♭7, and leave it alone over A♭7, where G♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C over E♭7) up about 69¢, two thirds of a half step, and it reaches E♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D♭).
 keyFundamentals: In F♯ major: B → F♯ → C♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1375,7 +1375,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In E major: A → E → B. They are the IV, I and V of a 12-bar blues in E.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1402,7 +1402,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In E major: A → E → B. They are the IV, I and V of a 12-bar blues in E.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1428,7 +1428,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In E major: A → E → B. They are the IV, I and V of a 12-bar blues in E.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1456,7 +1456,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In E major: A → E → B. They are the IV, I and V of a 12-bar blues in E.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1482,7 +1482,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In E major: A → E → B. They are the IV, I and V of a 12-bar blues in E.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1510,7 +1510,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In E major: A → E → B. They are the IV, I and V of a 12-bar blues in E.
 keyTriads: A C♯ E, E G♯ B and B D♯ F♯: every note of E major, each once (only E and B twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1535,7 +1535,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In G major: C → G → D.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1562,7 +1562,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In G major: C → G → D.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1588,7 +1588,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In G major: C → G → D.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1616,7 +1616,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In G major: C → G → D.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1642,7 +1642,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In G major: C → G → D.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1670,7 +1670,7 @@ twelveBar: In E, two of the three roots (E and A) are open bass strings. B7 is a
 fit: Take G in a blues in E: over E7 it is the blue note (~), the chord’s ♭3 against its 3; over A7 it fits (✓), the chord’s ♭7; over B7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In E it lives between G and G♯: curl G over E7, and leave it alone over A7, where G is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (C♯ over E7) up about 69¢, two thirds of a half step, and it reaches E’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (D).
 keyFundamentals: In G major: C → G → D.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1694,7 +1694,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In F major: B♭ → F → C. They are the IV, I and V of a 12-bar blues in F.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1720,7 +1720,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In F major: B♭ → F → C. They are the IV, I and V of a 12-bar blues in F.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1745,7 +1745,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In F major: B♭ → F → C. They are the IV, I and V of a 12-bar blues in F.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1772,7 +1772,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In F major: B♭ → F → C. They are the IV, I and V of a 12-bar blues in F.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1797,7 +1797,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In F major: B♭ → F → C. They are the IV, I and V of a 12-bar blues in F.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1824,7 +1824,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In F major: B♭ → F → C. They are the IV, I and V of a 12-bar blues in F.
 keyTriads: B♭ D F, F A C and C E G: every note of F major, each once (only F and C twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1848,7 +1848,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1874,7 +1874,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1899,7 +1899,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1926,7 +1926,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1951,7 +1951,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -1978,7 +1978,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A♭ in a blues in F: over F7 it is the blue note (~), the chord’s ♭3 against its 3; over B♭7 it fits (✓), the chord’s ♭7; over C7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F it lives between A♭ and A: curl A♭ over F7, and leave it alone over B♭7, where A♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D over F7) up about 69¢, two thirds of a half step, and it reaches F’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2002,7 +2002,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In F♯ major: B → F♯ → C♯. They are the IV, I and V of a 12-bar blues in F♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2028,7 +2028,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In F♯ major: B → F♯ → C♯. They are the IV, I and V of a 12-bar blues in F♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2053,7 +2053,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In F♯ major: B → F♯ → C♯. They are the IV, I and V of a 12-bar blues in F♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2080,7 +2080,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In F♯ major: B → F♯ → C♯. They are the IV, I and V of a 12-bar blues in F♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2105,7 +2105,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In F♯ major: B → F♯ → C♯. They are the IV, I and V of a 12-bar blues in F♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2132,7 +2132,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In F♯ major: B → F♯ → C♯. They are the IV, I and V of a 12-bar blues in F♯.
 keyTriads: B D♯ F♯, F♯ A♯ C♯ and C♯ E♯ G♯: every note of F♯ major, each once (only F♯ and C♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2156,7 +2156,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In A major: D → A → E.
 keyTriads: D F♯ A, A C♯ E and E G♯ B: every note of A major, each once (only A and E twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2182,7 +2182,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In A major: D → A → E.
 keyTriads: D F♯ A, A C♯ E and E G♯ B: every note of A major, each once (only A and E twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2207,7 +2207,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In A major: D → A → E.
 keyTriads: D F♯ A, A C♯ E and E G♯ B: every note of A major, each once (only A and E twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2234,7 +2234,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In A major: D → A → E.
 keyTriads: D F♯ A, A C♯ E and E G♯ B: every note of A major, each once (only A and E twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2259,7 +2259,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In A major: D → A → E.
 keyTriads: D F♯ A, A C♯ E and E G♯ B: every note of A major, each once (only A and E twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2286,7 +2286,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take A in a blues in F♯: over F♯7 it is the blue note (~), the chord’s ♭3 against its 3; over B7 it fits (✓), the chord’s ♭7; over C♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In F♯ it lives between A and A♯: curl A over F♯7, and leave it alone over B7, where A is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (D♯ over F♯7) up about 69¢, two thirds of a half step, and it reaches F♯’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (E).
 keyFundamentals: In A major: D → A → E.
 keyTriads: D F♯ A, A C♯ E and E G♯ B: every note of A major, each once (only A and E twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2311,7 +2311,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In G major: C → G → D. They are the IV, I and V of a 12-bar blues in G.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2338,7 +2338,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In G major: C → G → D. They are the IV, I and V of a 12-bar blues in G.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2364,7 +2364,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In G major: C → G → D. They are the IV, I and V of a 12-bar blues in G.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2392,7 +2392,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In G major: C → G → D. They are the IV, I and V of a 12-bar blues in G.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2418,7 +2418,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In G major: C → G → D. They are the IV, I and V of a 12-bar blues in G.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2446,7 +2446,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In G major: C → G → D. They are the IV, I and V of a 12-bar blues in G.
 keyTriads: C E G, G B D and D F♯ A: every note of G major, each once (only G and D twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2471,7 +2471,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In B♭ major: E♭ → B♭ → F.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2498,7 +2498,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In B♭ major: E♭ → B♭ → F.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2524,7 +2524,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In B♭ major: E♭ → B♭ → F.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2552,7 +2552,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In B♭ major: E♭ → B♭ → F.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2578,7 +2578,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In B♭ major: E♭ → B♭ → F.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2606,7 +2606,7 @@ twelveBar: In G, one of the three roots (D) is an open bass string.
 fit: Take B♭ in a blues in G: over G7 it is the blue note (~), the chord’s ♭3 against its 3; over C7 it fits (✓), the chord’s ♭7; over D7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In G it lives between B♭ and B: curl B♭ over G7, and leave it alone over C7, where B♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (E over G7) up about 69¢, two thirds of a half step, and it reaches G’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (F).
 keyFundamentals: In B♭ major: E♭ → B♭ → F.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2630,7 +2630,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭. They are the IV, I and V of a 12-bar blues in A♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2656,7 +2656,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭. They are the IV, I and V of a 12-bar blues in A♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2681,7 +2681,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭. They are the IV, I and V of a 12-bar blues in A♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2708,7 +2708,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭. They are the IV, I and V of a 12-bar blues in A♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2733,7 +2733,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭. They are the IV, I and V of a 12-bar blues in A♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2760,7 +2760,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In A♭ major: D♭ → A♭ → E♭. They are the IV, I and V of a 12-bar blues in A♭.
 keyTriads: D♭ F A♭, A♭ C E♭ and E♭ G B♭: every note of A♭ major, each once (only A♭ and E♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2784,7 +2784,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In B major: E → B → F♯.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2810,7 +2810,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In B major: E → B → F♯.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2835,7 +2835,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In B major: E → B → F♯.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2862,7 +2862,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In B major: E → B → F♯.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2887,7 +2887,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In B major: E → B → F♯.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -2914,7 +2914,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take C♭ in a blues in A♭: over A♭7 it is the blue note (~), the chord’s ♭3 against its 3; over D♭7 it fits (✓), the chord’s ♭7; over E♭7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In A♭ it lives between C♭ and C: curl C♭ over A♭7, and leave it alone over D♭7, where C♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (F over A♭7) up about 69¢, two thirds of a half step, and it reaches A♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G♭).
 keyFundamentals: In B major: E → B → F♯.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3258,7 +3258,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In B♭ major: E♭ → B♭ → F. They are the IV, I and V of a 12-bar blues in B♭.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3284,7 +3284,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In B♭ major: E♭ → B♭ → F. They are the IV, I and V of a 12-bar blues in B♭.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3309,7 +3309,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In B♭ major: E♭ → B♭ → F. They are the IV, I and V of a 12-bar blues in B♭.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3336,7 +3336,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In B♭ major: E♭ → B♭ → F. They are the IV, I and V of a 12-bar blues in B♭.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3361,7 +3361,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In B♭ major: E♭ → B♭ → F. They are the IV, I and V of a 12-bar blues in B♭.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3388,7 +3388,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In B♭ major: E♭ → B♭ → F. They are the IV, I and V of a 12-bar blues in B♭.
 keyTriads: E♭ G B♭, B♭ D F and F A C: every note of B♭ major, each once (only B♭ and F twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3412,7 +3412,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3438,7 +3438,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3463,7 +3463,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3490,7 +3490,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3515,7 +3515,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3542,7 +3542,7 @@ bluesScale: The "minor" notes of the blues are not foreign to its major-sounding
 fit: Take D♭ in a blues in B♭: over B♭7 it is the blue note (~), the chord’s ♭3 against its 3; over E♭7 it fits (✓), the chord’s ♭7; over F7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B♭ it lives between D♭ and D: curl D♭ over B♭7, and leave it alone over E♭7, where D♭ is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G over B♭7) up about 69¢, two thirds of a half step, and it reaches B♭’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A♭).
 keyFundamentals: In D♭ major: G♭ → D♭ → A♭.
 keyTriads: G♭ B♭ D♭, D♭ F A♭ and A♭ C E♭: every note of D♭ major, each once (only D♭ and A♭ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3567,7 +3567,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In B major: E → B → F♯. They are the IV, I and V of a 12-bar blues in B.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3594,7 +3594,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In B major: E → B → F♯. They are the IV, I and V of a 12-bar blues in B.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3620,7 +3620,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In B major: E → B → F♯. They are the IV, I and V of a 12-bar blues in B.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3648,7 +3648,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In B major: E → B → F♯. They are the IV, I and V of a 12-bar blues in B.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3674,7 +3674,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In B major: E → B → F♯. They are the IV, I and V of a 12-bar blues in B.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3702,7 +3702,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In B major: E → B → F♯. They are the IV, I and V of a 12-bar blues in B.
 keyTriads: E G♯ B, B D♯ F♯ and F♯ A♯ C♯: every note of B major, each once (only B and F♯ twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3727,7 +3727,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In D major: G → D → A.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3754,7 +3754,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In D major: G → D → A.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3780,7 +3780,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In D major: G → D → A.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3808,7 +3808,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In D major: G → D → A.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3834,7 +3834,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In D major: G → D → A.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.
@@ -3862,7 +3862,7 @@ twelveBar: In B, one of the three roots (E) is an open bass string.
 fit: Take D in a blues in B: over B7 it is the blue note (~), the chord’s ♭3 against its 3; over E7 it fits (✓), the chord’s ♭7; over F♯7 it rubs (X). Same note, three marks.
 bends: The ♭3 curl over the I chord is the signature sound of the blues: it lives in the half step between the ♭3 and the chord’s 3rd.
 blue3: In B it lives between D and D♯: curl D over B7, and leave it alone over E7, where D is the chord’s own ♭7.
-harmonic7: Bend the 6th (F♯ over A7) up about 69¢, two thirds of a half step, and it reaches A’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (G).
+harmonic7: Bend the 6th (G♯ over B7) up about 69¢, two thirds of a half step, and it reaches B’s 7th harmonic, 7/4, 31¢ under the fretted ♭7 (A).
 keyFundamentals: In D major: G → D → A.
 keyTriads: G B D, D F♯ A and A C♯ E: every note of D major, each once (only D and A twice).
 keyScale: The two whole-tone sizes differ by the syntonic comma, 81/80 (21.5¢): the reason no fixed tuning gets every chord of a key pure.

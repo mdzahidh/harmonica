@@ -24,7 +24,7 @@ key app: Fingers shows how players finger the shape: 1 is the index, 4 the littl
 key lore: The strings are tuned a 4th apart, except G to B, a major 3rd: that is why every shape bends out of line on the B string.
 key lore: Every movable major chord shape on the guitar is one of five open chords, C A G E D, slid up the neck.
 key lore: Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.
-key lore: In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.
+key lore: In an inversion the lowest note is not the root but the 3rd or the 5th (in a 7th chord, the 7th too): the same chord, lighter on its feet.
 blues app: Pick a chord of the twelve bars, and the neck shows its shape in the box.
 blues lore: B.B. King said he could never play slide, so he shook his finger on the string to sound like one: his famous vibrato.
 blues lore: Albert King played a right-handed guitar flipped over, left-handed, so he bent strings by pulling them down, and bent them farther than almost anyone.
@@ -49,7 +49,7 @@ key lore: Radiohead’s “Creep” runs G → B → C → Cm. The last step, C 
 key lore: Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.
 key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.
 key lore: A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.
-key lore: Each edge of the map is drawn at its pure tonal distance (TD): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
+key lore: Each edge of the map is drawn at its pure tonal distance (TD, the app’s own measure): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
 blues app: Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.
 blues app: Lead over the chord marks every pentatonic note: ✓ fits the chord (at Advanced, its harmonic number), ~ is the blue note, X rubs.
 blues app: Turn on both pentatonics to see where the minor and the major one overlap, and where they part.
@@ -72,7 +72,7 @@ key lore: Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mod
 key lore: “Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.
 key lore: “Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.
 key lore: Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.
-key lore: In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.
+key lore: In an inversion the lowest note is not the root but the 3rd or the 5th (in a 7th chord, the 7th too): the same chord, lighter on its feet.
 blues app: Pick a scale beside the neck: minor pentatonic, blues scale or major pentatonic. The dim backdrop holds all of them at once.
 blues app: Pick a chord of the twelve bars, and the neck shows its shape in the box.
 blues lore: B.B. King said he could never play slide, so he shook his finger on the string to sound like one: his famous vibrato.
@@ -98,7 +98,7 @@ key lore: Radiohead’s “Creep” runs G → B → C → Cm. The last step, C 
 key lore: Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.
 key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.
 key lore: A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.
-key lore: Each edge of the map is drawn at its pure tonal distance (TD): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
+key lore: Each edge of the map is drawn at its pure tonal distance (TD, the app’s own measure): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
 blues app: Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.
 blues app: Lead over the chord marks every pentatonic note: ✓ fits the chord (at Advanced, its harmonic number), ~ is the blue note, X rubs.
 blues app: Turn on both pentatonics to see where the minor and the major one overlap, and where they part.
@@ -121,7 +121,7 @@ key lore: Santana’s “Oye Como Va” vamps Am7 to D9: A Dorian, the minor mod
 key lore: “Scarborough Fair” is a classic Dorian tune: minor, with a major 6th that brightens it.
 key lore: “Sweet Home Alabama” circles D, C and G: it is usually heard as D Mixolydian, the major mode with a ♭7; some hear it in G major.
 key lore: Soul and funk rhythm players comp with small triads on the top strings: they cut through a band where a full barre chord would muddy it.
-key lore: In an inversion the 3rd or the 5th is the lowest note: the same chord, lighter on its feet.
+key lore: In an inversion the lowest note is not the root but the 3rd or the 5th (in a 7th chord, the 7th too): the same chord, lighter on its feet.
 blues app: Pick a scale beside the neck: minor pentatonic, blues scale or major pentatonic. The dim backdrop holds all of them at once.
 blues app: Pick a chord of the twelve bars, and the neck shows its shape in the box.
 blues lore: B.B. King said he could never play slide, so he shook his finger on the string to sound like one: his famous vibrato.
