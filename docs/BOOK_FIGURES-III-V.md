@@ -305,6 +305,80 @@ x-10-12-12-12-10. Doubling: 320003 = G B D G B G (root 3, 3rd 2, 5th 1); 355433 
 
 ---
 
+## Chapter 19
+
+### `chord-scale` (19a) · interactive, the app's chord-scale strip and neck
+
+**Shows.** The chord's scale in the key as the app's strip of seven chips, from the chord's root: chord tones
+outlined, tensions plain, avoid notes dashed; under each chip, from Intermediate, its number from the chord's
+root (1, 9, 3, 11 …). Under the strip, the app's neck with the chord's shape in the box picked and the gap notes
+around it, an avoid note ringed.
+
+**The reader** clicks a gap note to hear the chord with that note held on top (voiced above the chord);
+picks another seventh chord of the key (the row of seven).
+
+**Parameters.** `key=C chord=Cmaj7`.
+
+**Numbers.** In C, each seventh chord's gap notes, by their distance above the chord tone below:
+
+| Chord | Chord tones | A whole step above a chord tone (tensions) | A half step above (avoid) |
+|---|---|---|---|
+| Cmaj7 | C E G B | D (9), A (13) | F (11), above E |
+| Dm7 | D F A C | E (9), G (11), B (13) | none |
+| Em7 | E G B D | A (11) | F (♭9), above E; C (♭13), above B |
+| Fmaj7 | F A C E | G (9), B (♯11), D (13) | none |
+| G7 | G B D F | A (9), E (13) | C (11), above B |
+| Am7 | A C E G | B (9), D (11) | F (♭13), above E |
+| Bø7 | B D F A | E (11), G (♭13) | C (♭9), above B |
+
+The key's two half steps are E–F and B–C, so only F and C can be a half step above a chord tone. (The app also
+dashes the 13 over ii as one school's avoid note; the figure follows the app and the caption of that chip says
+"by some schools".)
+
+**Reuse.** `src/view/chordScale.ts` (the strip, the tensions, the avoid notes); the neck with Avoid notes on.
+
+### `added-note` (19b) · interactive, small, built on Part I's harmonic rows
+
+**Shows.** Two rows of harmonics on one line of pitch: a chord tone below and an added note a 9th above it.
+Pairs of harmonics closer than a whole step and a half are joined and labeled with their gap ("a half step",
+"a whole step") and, on the frets, the difference in Hz.
+
+**The reader** switches between the notes named (`notes=D,F`: D against the chord's C; F against the chord's
+E); flips *pure / on the frets*; presses play for the two notes, or for the whole chord with the added note.
+
+**Parameters.** `chord=Cmaj7 notes=D,F`.
+
+**Numbers.** As gripped: E3 164.81 Hz and F4 349.23 Hz (x32001); C3 130.81 Hz and D4 293.66 Hz (x32430).
+- E3 against F4: E's harmonics 2, 4, 6 (329.63, 659.26, 988.88 Hz) against F's 1, 2, 3 (349.23, 698.46,
+  1047.68 Hz): 19.6, 39.2, 58.8 Hz apart, a half step each. Pure: F is 32/15 of E (1311.7¢); E's harmonic 2n
+  to F's harmonic n is 16/15 (111.7¢) for every n.
+- C3 against D4: C's harmonics 2, 4, 6 (261.63, 523.25, 784.88 Hz) against D's 1, 2, 3 (293.66, 587.33,
+  880.99 Hz): 32.0, 64.1, 96.1 Hz apart, a whole step each. Pure: D is 9/4 of C; C's harmonic 9 and D's
+  harmonic 4 coincide.
+- The summed roughness of each pair, from the model of `roughness-curve`, is shown as two bars; the sentence
+  "a whole step is … much gentler" in the chapter waits on this number (a verify comment there).
+
+**Reuse.** `two-notes` (the rows, the pairs, the beat marks) with the upper note above the octave.
+
+### `upper-triads` (19c) · still, the app's own chart
+
+**Shows.** The key's triads, each over the chord's root in the bass, as the app's chord grids, labeled with the
+slash name (from Advanced), the degrees the triad's notes are over the root, and the chord it makes; a triad that
+holds an avoid note is marked.
+
+**The reader** clicks one to hear it.
+
+**Parameters.** `key=C chord=Cmaj7`; `chord=G7` for the Advanced section's table.
+
+**Numbers.** Over C in the bass (the triads on the chord's 3, 5, 7, 9, 11, 13): Em (E G B: 3 5 7) = Cmaj7; G
+(G B D: 5 7 9) = Cmaj9 without its 3rd; B° (B D F: 7 9 11), Dm (D F A: 9 11 13) and F (F A C: 11 13 1) hold the
+avoid note F; Am (A C E: 13 1 3) = C6. Over G in the bass: B°/G (3 5 ♭7) = G7; Dm/G (5 ♭7 9) = G9 without its
+3rd; F/G (♭7 9 11) = G9sus4 without its 5th.
+
+**Reuse.** The app's upper-triads chart (`src/view/chordPanel.ts`, `triadOver` in `src/view/voicings.ts`).
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -320,3 +394,4 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `phrase-home` | 17 | Single notes in C's C box, 0.4 s each, the last 1.2 s. E4 F4 G4, G4 E4 D4 C4 (329.63, 349.23, 392.00; 392.00, 329.63, 293.66, 261.63 Hz). A pause. E4 F4 G4, G4 E4 C4 D4. Drawn on the box as dots lighting in turn. |
 | `three-forms` | 18 | On the frets, 1.5 s each: G3 C4 E4 (196.00, 261.63, 329.63 Hz); C4 E4 G4 (261.63, 329.63, 392.00); E4 G4 C5 (329.63, 392.00, 523.25). A pause. The same three, each over C3 (130.81 Hz). |
 | `sus-dominant` | 18 | 2 s a chord. F/G (3x321x: G2 98.00, F3 174.61, A3 220.00, C4 261.63 Hz), C (x32010). A pause. F/G, G7 (3x343x: G2, F3, B3 246.94, D4 293.66 Hz), C. The voice C4 → B3 → C4 is drawn. |
+| `clear-or-rub` | 19 | 2.5 s each. Cmaj7 (x32000: C3 130.81, E3 164.81, G3 196.00, B3 246.94, E4 329.63 Hz). With D (x32430: C3, E3, B3, D4 293.66, E4). With F (x32001: C3, E3, G3, B3, F4 349.23). |
