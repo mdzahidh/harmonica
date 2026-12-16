@@ -12,7 +12,7 @@ after:
   - find harmonic 7 on your A string, and hear how far its fret is from it
 terms: [twelve-bar-blues, harmonic-seventh, turnaround, quick-change, twelveBar, fundamentals, harmonic7, bluesBasics]
 next: ch21
-absorbs: [twelveBar@twelve-bars, fundamentals@three-roots, harmonic7@harmonic-7]
+absorbs: [bluesBasics, twelveBar@twelve-bars, fundamentals@three-roots, harmonic7@harmonic-7]
 ---
 
 ## A chord that should want to leave
