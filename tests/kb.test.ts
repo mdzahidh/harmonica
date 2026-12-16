@@ -280,7 +280,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
 // at any level, and not opened by its address: the app's article map holds the finished ones only.
 describe('draft articles are hidden', () => {
   it('no draft is in the article map, so none is listed, searched or opened by its address', () => {
-    expect(DRAFTS.sort()).toEqual(['bluesGreats', 'bluesLeads', 'harmonicsChords', 'kingdoms', 'scaleBuilt']);
+    expect(DRAFTS.sort()).toEqual(['bluesGreats', 'bluesLeads', 'harmonicsChords', 'intervalTable', 'kingdoms', 'scaleBuilt']);
     for (const d of DRAFTS) expect(ARTICLES.has(d), d).toBe(false);
     expect([...ARTICLES.values()].some(a => a.draft)).toBe(false);
   });
