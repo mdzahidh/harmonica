@@ -17,6 +17,8 @@ absorbs: [readingMap@grid]
 
 ## The grid you already drew {#grid}
 
+The tour showed you how to read the map and left one thing open, a name that appears twice; this chapter says what the map draws, how far it reaches, and why there are twins.
+
 You are looking at the grid of [[ch07]]. A step to the right is a 5th. A step up the slant is a major 3rd.
 
 So every solid line on the map joins a note to one of its two nearest relatives: its harmonic 3 or its harmonic 5. A line on the map is called an **edge**.

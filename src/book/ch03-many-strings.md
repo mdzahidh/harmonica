@@ -17,6 +17,8 @@ absorbs: [harmonicsChords@major-chord, inversion@root-and-bass]
 
 ## Six strings, one note
 
+The tour said the ear tends to take a major chord as one sound and did not say why; this chapter is the why, and it finds the chords that do not get the same treatment.
+
 Strum a full open E chord and let it ring. You played six strings. But what you hear is one big sound, and if someone asked you to hum "the note", you would hum an E.
 
 [[ch02]] explains why nothing in the chord rubs. It does not explain this. Smooth is one thing. *One* is another.
