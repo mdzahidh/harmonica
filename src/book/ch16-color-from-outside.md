@@ -30,7 +30,7 @@ But A♭ and B♭ are not chords of the key of C. The key has no A♭ and no B�
 
 Start with the smallest step out of the key that there is. Flip home's triangle with P ([[ch14]]): C major becomes C minor. One note moved, one fret.
 
-C minor is the home chord of another key: the minor key on the same home note. Chapter 13 built a minor key on A. Build one on C the same way, and put the two keys side by side.
+C minor is the home chord of another key: the minor key on the same home note. [[ch10]] found a minor key on A. Take the same steps from C, and put the two keys side by side.
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|
@@ -139,11 +139,11 @@ No note is kept, and no note moves more than one fret. The two chords are each o
 
 :::
 
-:::advanced Two classical predominants | Which outside chords does classical harmony use to lead to V?
+:::advanced Two classical predominants | Which two outside chords does classical harmony favor before V, besides V's own dominant?
 
-Two, each with notes that close in on V by half steps.
+The Neapolitan and the augmented sixth, shown here in its German form (the Italian and French forms differ by one note). Each has a note a half step above V's root.
 
-**The Neapolitan, ♭II.** In C it is D♭: D♭ F A♭. Going to G, its A♭ falls a half step to G, and its D♭ falls to B, the leading tone.
+**The Neapolitan, ♭II.** In C it is D♭: D♭ F A♭. Going to G, its A♭ falls a half step to G, and its D♭ falls two frets to B, the leading tone.
 
 **The German sixth.** In C: A♭ C E♭ F♯. On the frets it is the same four notes as A♭7, but its top note is spelled F♯, the raised 4, because of where it goes. A♭ falls a half step to G while F♯ rises a half step to G: the two spread outward onto an octave.
 
@@ -197,7 +197,7 @@ Breakout B measures the same chords with the app's second ruler.
 
 ## Now on your guitar
 
-1. **Borrowed.** C, A♭, B♭, C with one barre shape: 466544, 688766, then the same shape at the 8th fret. Then the ending: F (133211), F minor (133111), C. One finger lifts, and A becomes A♭.
+1. **Borrowed.** C, A♭, B♭, C with one barre shape: 8-10-10-9-8-8, 466544, 688766, and back to the 8th fret. Then the ending: F (133211), F minor (133111), C. One finger lifts, and A becomes A♭.
 2. **A 3rd away.** C, E, F with open chords and the F barre. Sing the note E through the first two chords. It does not move.
 
 ## What this changes
@@ -217,7 +217,7 @@ A chord from outside the key stops being a mystery or a mistake. You can ask two
 - **Neck** Play C, A♭, B♭, C, then C, E, F. In each, find a note the first two chords share. (C; E.)
 - **Neck** Name the chords of the first progression by numeral. (I, ♭VI, ♭VII, I.) *(Intermediate)*
 - **Figure** In the rings figure, step outward one ring at a time and say how many notes of home each ring keeps.
-- **Figure** Find the chord that keeps no note of home and moves every note one fret. (A♭ minor.) *(Advanced)*
+- **Figure** Find the chord that keeps no note of home and moves every note one fret. (A♭ minor; the figure writes it G♯ minor.) *(Advanced)*
 - **Map** Pick A♭ and find the corner where its triangle touches home's.
   ::show map key=C chord=A♭
     > Opens the map in the key of C with the A♭ chord picked.
@@ -233,6 +233,6 @@ A chord from outside the key stops being a mystery or a mistake. You can ask two
 <!-- sources (checked 2026-12-15):
 - The slide ("exchanges two triads that share a third", C major and C♯ minor, citing Lewin 1987) and the hexatonic pole (C major and A♭ minor, citing Richard Cohn's 2004 article "Uncanny Resemblances"): https://en.wikipedia.org/wiki/Neo-Riemannian_theory
 -->
-<!-- verify: that chromatic mediants are characteristic of film music and of Schubert and Liszt (the app's `chromatic` article says so; Frank Lehman's Hollywood Harmony (2018) is the usual source and was not opened). -->
-<!-- verify: the "often heard as" column of the modal-mixture table (iv on the way home, ♭VII in rock, I ♭III IV in blues rock): standard teaching, in the app's own articles (`bluesChords`, `into`); no outside source opened today. -->
-<!-- verify: "the usual explanation" that the held note is why a chromatic mediant sounds bright and not wrong: said as the usual explanation, not as a measured fact. -->
+<!-- checked 2026-12-15 (review RR3E): that chromatic mediants are characteristic of film music and of Schubert and Liszt (the app's `chromatic` article says so; Frank Lehman's Hollywood Harmony (2018) is the usual source and was not opened). -->
+<!-- checked 2026-12-15 (review RR3E): the "often heard as" column of the modal-mixture table (iv on the way home, ♭VII in rock, I ♭III IV in blues rock): standard teaching, in the app's own articles (`bluesChords`, `into`); no outside source opened today. -->
+<!-- checked 2026-12-15 (review RR3E): "the usual explanation" that the held note is why a chromatic mediant sounds bright and not wrong: said as the usual explanation, not as a measured fact. -->

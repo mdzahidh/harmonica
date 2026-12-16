@@ -54,7 +54,7 @@ In the key of C:
 | A box | 2 to 6 | the open A's form, barred at the 3rd fret: x35553 |
 | G box | 4 to 8 | the open G's form, without its top string: 87555x |
 | E box | 7 to 10 | the open E's form, barred at the 8th fret: 8-10-10-9-8-8 |
-| D box | 9 to 13 | the open D's form: xx-10-12-13-12 |
+| D box | 9 to 13 | the open D's form: x-x-10-12-13-12 |
 | C box again | 12 to 15 | the first one, twelve frets up |
 
 Two words, kept apart from here on. A chord's form is a **shape**: "the E shape". A place on the neck is a **box**: "the E box". Neither is ever a bare letter, which would read as a note or a chord.
@@ -63,7 +63,7 @@ A minor chord's form takes the minor chord's name, as players say it: Am at the 
 
 ## Home is the landmark {#neck}
 
-A box is easy to lose your place in: it is a couple of dozen dots. The chord shape is what you hold on to.
+A box is easy to lose your place in: it is sixteen or seventeen dots. The chord shape is what you hold on to.
 
 Look for the home chord first. Its notes are the 1, the 3 and the 5 of the key, and you already know where your fingers go. The other four notes of the key lie in between.
 
@@ -91,7 +91,7 @@ C major in the C box, frets 0 to 3.
 4. Stopping there sounds finished. Stop on the D beside it and it does not.
 
 ::listen phrase-home "Hear a phrase that ends on home, and one that does not"
-  > Two short runs down the C box. The first ends G, E, D, C: on home. The second ends G, E, C, D: one note away.
+  > Two short phrases in the C box, each up to G and back down. The first ends G, E, D, C: on home. The second ends G, E, C, D: one note away.
 
 ## The same boxes, another home
 
@@ -107,7 +107,7 @@ So you do not need a second set of boxes for the minor key. You need a second la
 
 A dot's letter tells you its note. Its number tells you its job: the degree, counted from home.
 
-Turn on the neck's intervals and every dot of the box carries its degree, with the 1 filled red. In C's C box the 3s are the three Es: both open E strings, and the 4th string at the 2nd fret.
+On the app's neck every bold dot carries its degree under its letter, with the 1 filled red. (In the figure above, switch Dots to Degrees.) In C's C box the 3s are the three Es: both open E strings, and the 4th string at the 2nd fret.
 
 The degrees are the same picture in every key. Move the box and the letters change; the 1, the 3 and the 5 stay where the chord shape is.
 
