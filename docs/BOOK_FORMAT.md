@@ -44,9 +44,36 @@ absorbs: [harmonics]            # knowledge-base articles this chapter replaces 
 - `::show map key=C chord=G7`, `::show neck key=C chord=C`, `::show blues key=A`: close the book on that view.
 - `## Worked example`: one case carried through.
 - `## Try it`: exercises as a list; each begins **Ear**, **Neck** or **Map**, and may end with *(Intermediate)* or
-  *(Advanced)*; one may end with a `::show` line.
+  *(Advanced)*; one may end with a `::show` line (on the line after it).
 - `## Key terms`: generated from `terms`; nothing to write.
-- Links: `[[ch05]]` to a chapter, `[[term:slash-chord]]` to the lookup, `[[kb:voicings]]` to an article.
+- Links: `[[ch05]]` to a chapter, `[[term:slash-chord]]` to the lookup, `[[kb:voicings]]` to an article. Each may
+  take its own text: `[[term:node|a node]]`. A link to a chapter not yet written shows its name without a link.
+- `draft: true` in the front matter keeps a chapter out of the app. A chapter that asks for a figure or a sound not
+  yet built is a draft too, until it is built: the dev server shows it with a quiet placeholder, the build leaves it
+  out, and the contents lists it as still to come.
+
+## The lookup
+
+A term (`terms`, `[[term:id]]`) is one entry in one place, never two: a knowledge-base article
+(`src/kb/<id>.md`: its title and summary are the term's card, and the card leads to the full entry), or an entry of
+`symbols.md`. Where a term is taught is not written: it is the first chapter whose `terms` list it. A term with no
+entry yet shows as plain text, and the book's tests list it as still to write.
+
+`symbols.md`, "Reading the symbols", groups the marks as the eye meets them:
+
+```
+---
+title: Reading the symbols
+---
+One or two sentences of introduction.
+
+## On a note
+
+### ♯ {#sharp}
+Read "sharp". The note a half step (one fret) above: C♯ is one fret above C. (This first paragraph is the card.)
+
+More, if needed.
+```
 
 ## Length (Zahid: "not too wordy … not a wall of text")
 

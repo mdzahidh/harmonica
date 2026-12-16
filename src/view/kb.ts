@@ -5,36 +5,50 @@
 import { H, S, closeButton } from './svg';
 
 import { ARTICLES, GROUPS, type Article } from './kbData';
-import { CHAPTERS, chapter, chapterNo, storyOf, type Chapter } from '../book/book';
-import { renderChapter, type Level } from '../book/render';
+import { chapter, chapterNo, entry, marksOf, readLink, storyOf, type Chapter, type Link, type Mark } from '../book/book';
+import { CONTENTS, type Entry } from '../book/contents';
+import { renderChapter, tag, type ChapterHooks, type Level } from '../book/render';
+import { closeCard, termButton, type CardNav } from '../book/card';
+import { SYMBOLS } from '../book/lookup';
 import { isMuted, onMute, setMuted, stopAll } from '../book/sound';
 export { ARTICLES, GROUPS, article, type Article } from './kbData';
 
 // ---------------------------------------------------------------- Markdown, the small part we use
-// blocks: ## headings, paragraphs, "- " and "1. " lists, | tables |; inline: **bold**, *italic*, `code`, [[id]] and
-// [[id|text]] links to other articles
+// blocks: ## headings, paragraphs, "- " and "1. " lists, | tables |; inline: **bold**, *italic*, `code`, and links,
+// each with an optional |text: [[id]] or [[kb:id]] to an article, [[ch05]] to a chapter of the book, [[term:id]] to a
+// term's card (the book's lookup)
 function inline(s: string, go: (id: string) => void): Node[] {
   const out: Node[] = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[\[([\w-]+)(?:\|(.+?))?\]\]/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[\[([\w:-]+)(?:\|(.+?))?\]\]/g;
   let at = 0, m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > at) out.push(document.createTextNode(s.slice(at, m.index)));
     if (m[1] != null) out.push(H('b', {}, ...inline(m[1], go)));
     else if (m[2] != null) out.push(H('i', {}, ...inline(m[2], go)));
     else if (m[3] != null) out.push(H('code', {}, m[3]));
-    else {
-      const id = m[4], a = ARTICLES.get(id), text = m[5] ?? a?.title ?? id;
-      if (a) {
-        const l = H('a', { href: `?kb=${id}`, class: 'kb-link', title: a.summary }, text);
-        l.addEventListener('click', e => { e.preventDefault(); go(id); });
-        out.push(l);
-      } else out.push(document.createTextNode(text));
-    }
+    else out.push(link(readLink(m[4]), m[5], go));
     at = re.lastIndex;
   }
   if (at < s.length) out.push(document.createTextNode(s.slice(at)));
   return out;
 }
+/** a link: a chapter not yet written, or an article not there, is its text alone */
+function link(l: Link, text: string | undefined, go: (id: string) => void): Node {
+  if (l.to === 'term') return termButton(l.id, text, cardNav);
+  if (l.to === 'chapter') {
+    const c = chapter(l.id), name = text ?? `${chapterNo({ id: l.id })}, ${c?.title ?? entry(l.id)?.title ?? l.id}`;
+    if (!c) return document.createTextNode(name);
+    const a = H('a', { href: `?kb=${BOOK}${c.id}`, class: 'kb-link', title: c.question }, name);
+    a.addEventListener('click', e => { e.preventDefault(); open(BOOK + c.id); });
+    return a;
+  }
+  const a = ARTICLES.get(l.id);
+  if (!a) return document.createTextNode(text ?? l.id);
+  const el = H('a', { href: `?kb=${l.id}`, class: 'kb-link', title: a.summary }, text ?? a.title);
+  el.addEventListener('click', e => { e.preventDefault(); go(l.id); });
+  return el;
+}
+const cardNav: CardNav = { markdown: t => markdown(t), chapter: id => open(BOOK + id), article: id => open(id), here: () => chapterAt(current)?.id ?? '' };
 // a block {{name}}: a live piece of the app, drawn for what is on screen (the Key basics for the home key)
 const widgets = new Map<string, (el: HTMLElement) => void>();
 export const setWidget = (name: string, draw: (el: HTMLElement) => void) => { widgets.set(name, draw); };
@@ -107,11 +121,13 @@ let history: string[] = [], current = '', opener: Element | null = null;
 export const kbOpen = () => !drawer.hidden;
 
 /** what the book needs from the app: the level, and a way to close the book on the app in a given state */
-let bookHooks: { level: () => Level; show: (key: string, chord: string) => void } = { level: () => 'intermediate', show: () => {} };
+let bookHooks: { level: () => Level; show: ChapterHooks['show'] } = { level: () => 'intermediate', show: () => {} };
 export const setBook = (h: typeof bookHooks) => { bookHooks = h; };
 /** a chapter's address in the drawer's history and in ?kb=: "book:ch01" */
 const BOOK = 'book:';
 const chapterAt = (id?: string) => (id?.startsWith(BOOK) ? chapter(id.slice(BOOK.length)) : undefined);
+/** the lookup's second door, "Reading the symbols": book:symbols */
+const SYMBOLS_AT = BOOK + 'symbols';
 /** the chapter on the page stops its sound and motion when the page changes */
 let leave = () => {};
 
@@ -119,20 +135,21 @@ let leave = () => {};
 export function open(id?: string, push = true) {
   const fresh = drawer.hidden;
   if (fresh) { opener = document.activeElement; history = []; current = START; }
-  const c = chapterAt(id), a = (!c && id && ARTICLES.get(id)) || null, next = c ? BOOK + c.id : a ? a.id : START;
+  const sym = id === SYMBOLS_AT && SYMBOLS ? SYMBOLS_AT : null;
+  const c = chapterAt(id), a = (!c && id && ARTICLES.get(id)) || null, next = c ? BOOK + c.id : a ? a.id : sym ?? START;
   if (push && !fresh && current !== next) history.push(current);
   current = next;
   drawer.hidden = false; scrim.hidden = false;
   document.documentElement.classList.add('kb-on');
-  leave(); leave = () => {};
-  drawList(); if (c) drawChapter(c); else if (a) drawPage(a); else drawStart();
+  leave(); leave = () => {}; closeCard();
+  drawList(); if (c) drawChapter(c); else if (a) drawPage(a); else if (sym) drawSymbols(); else drawStart();
   muteBtn.hidden = !c;
   backBtn.hidden = !history.length;
   page.scrollTop = 0;
   (drawer.querySelector('.kb-page h2') as HTMLElement | null)?.focus({ preventScroll: true });
 }
 export function close() {
-  leave(); leave = () => {}; stopAll();
+  leave(); leave = () => {}; stopAll(); closeCard();
   drawer.hidden = true; scrim.hidden = true;
   document.documentElement.classList.remove('kb-on');
   (opener as HTMLElement | null)?.focus?.();
@@ -140,7 +157,8 @@ export function close() {
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
 closeBtn.addEventListener('click', close);
 scrim.addEventListener('click', close);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && kbOpen()) { e.stopImmediatePropagation(); close(); } }, true);
+// (Esc closes a term's card first, then the drawer)
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && kbOpen()) { e.stopImmediatePropagation(); if (!closeCard()) close(); } }, true);
 search.addEventListener('input', () => drawList());
 search.addEventListener('keydown', e => {   // Enter opens the first match
   if (e.key !== 'Enter') return;
@@ -184,18 +202,46 @@ function drawStart() {
   const first = FIRST.map(id => ARTICLES.get(id)).filter((x): x is Article => !!x);
   const row = (a: Article) => { const b = H('button', { type: 'button', class: 'kb-start-item' }, H('b', {}, a.title), H('span', {}, lead(a.summary)));
     b.addEventListener('click', () => open(a.id)); return b; };
-  const chap = (c: Chapter) => { const b = H('button', { type: 'button', class: 'kb-chapter', 'data-chapter': c.id },
-    H('b', {}, `${chapterNo(c)} · ${c.title}`), H('span', {}, c.question));
-    b.addEventListener('click', () => open(BOOK + c.id)); return b; };
+  const symbols = SYMBOLS && (() => { const b = H('button', { type: 'button', class: 'kb-start-item', 'data-symbols': '' }, H('b', {}, SYMBOLS.title),
+    H('span', {}, 'The marks on the page, found by how they look: on a note, a chord, a numeral, the map, the neck.'));
+    b.addEventListener('click', () => open(SYMBOLS_AT)); return b; })();
   page.replaceChildren(
     H('h2', { tabindex: '-1' }, 'Start here'),
-    ...(CHAPTERS.length ? [H('h3', {}, 'The book'), H('div', { class: 'kb-start' }, ...CHAPTERS.map(chap)), H('h3', {}, 'The reference')] : []),
+    H('h3', {}, 'The book'), contents(), H('h3', {}, 'The reference'),
     H('p', { class: 'kb-summary' }, 'The terms and ideas the app uses, a page each. Pick one from the list or search for it, or begin here:'),
-    H('div', { class: 'kb-start' }, ...first.map(row)));
+    H('div', { class: 'kb-start' }, ...first.map(row), ...(symbols ? [symbols] : [])));
+}
+/** the book's contents (decision 35): its parts and every chapter planned, each with its question; a chapter written
+ *  opens, one still to come is listed quietly; the marks say which levels' sections a chapter holds */
+function contents() {
+  const row = (e: Entry) => {
+    const c = chapter(e.id), marks = c ? [...marksOf(c)].filter((m): m is Exclude<Mark, 'math'> => m !== 'math') : [];
+    const no = e.no, q = c?.question ?? e.question;
+    const kids = [H('span', { class: 'book-toc-no' }, no), H('span', { class: 'book-toc-main' },
+      H('span', { class: 'book-toc-title' }, H('b', {}, c?.title ?? e.title), ...(['intermediate', 'advanced'] as const).filter(m => marks.includes(m)).map(tag)),
+      ...(q ? [H('span', { class: 'book-toc-q' }, q)] : []))];
+    if (!c) return H('li', { class: 'book-toc-row unwritten', 'data-chapter': e.id, title: 'Still to be written' }, ...kids);
+    if (c.draft) kids[1].firstElementChild!.append(H('span', { class: 'book-tag', 'data-mark': 'draft' }, 'Draft'));   // (development only)
+    const b = H('button', { type: 'button', class: 'book-toc-row', 'data-chapter': e.id }, ...kids);
+    b.addEventListener('click', () => open(BOOK + e.id));
+    return H('li', {}, b);
+  };
+  return H('div', { class: 'book-toc' }, ...CONTENTS.map(p => H('section', { class: 'book-toc-part' },
+    H('h4', {}, `Part ${p.no} · ${p.title}`), H('ol', {}, ...p.chapters.map(row)))));
+}
+/** "Reading the symbols" (decision 34): the lookup's second door, src/book/symbols.md */
+function drawSymbols() {
+  const s = SYMBOLS!;
+  page.replaceChildren(
+    H('p', { class: 'kb-group-name' }, 'The lookup'),
+    H('h2', { tabindex: '-1' }, s.title),
+    ...markdown(s.intro),
+    ...s.groups.flatMap(g => [H('h3', {}, g.title), H('dl', { class: 'book-symbols' }, ...g.entries.flatMap(x => [
+      H('dt', { id: `sym-${x.id}`, 'data-term': x.id }, x.symbol), H('dd', {}, ...markdown(x.body))]))]));
 }
 function drawChapter(c: Chapter) {
   leave = renderChapter(page, c, { markdown: t => markdown(t, id => open(id)), level: bookHooks.level(), go: id => open(BOOK + id),
-    show: (key, chord) => { close(); bookHooks.show(key, chord); } });
+    show: (view, key, chord) => { close(); bookHooks.show(view, key, chord); } });
 }
 /** an entry whose story a chapter tells ends with one line that leads to it */
 function story(a: Article): Node[] {

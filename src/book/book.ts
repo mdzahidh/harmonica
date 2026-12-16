@@ -1,13 +1,23 @@
-// The book (F30): its chapters, src/book/<id>-*.md, bundled at build time and read into blocks. No DOM here: the
-// chapter page is drawn by render.ts, inside the knowledge-base drawer.
+// The book (F30, F31): its chapters, src/book/<id>-*.md, bundled at build time and read into blocks. No DOM here: the
+// chapter page is drawn by render.ts, inside the knowledge-base drawer. The source format is docs/BOOK_FORMAT.md
+// (decisions 33–38); in short:
 //
-// A chapter is Markdown with a front matter (`key: value` lines between `---`) and four kinds of directive line,
-// each followed by an indented `> caption` line:
-//   ::figure <id>                 an interactive figure (FIGURES)
-//   ::listen <id> "<label>"       a play button (LISTENS)
-//   ::show map key=A chord=A      "Show me on the map": the app in that key, with that chord picked
-// and two folded layers, `:::closer <title>` … `:::` and `:::math <title>` … `:::`. A directive the app does not know
-// is an error, so a chapter cannot ask for a figure that is silently left out.
+//   front matter   id, title, part, order, question, summary, needs [ids], after (a list), terms [ids], next,
+//                  absorbs [ids]
+//   ## Heading     the story, unmarked
+//   :::intermediate|advanced|math Heading | Teaser  …  :::     a marked section, in the flow
+//   {worked out} / {hearing research} / {practice}             a paragraph's kind, shown as a label
+//   ::figure <id> key=value …   ::listen <id> "<label>"   ::show map|neck|blues key=… chord=…   (each with a `> caption`)
+//   ## Worked example    one case carried through
+//   ## Try it            a list; each item begins **Ear**, **Neck** or **Map**, may end *(Intermediate)* or *(Advanced)*,
+//                        and may be followed by a ::show line
+//   ## Key terms         generated from `terms`: anything written under it is ignored
+//   [[ch05]] [[term:id]] [[kb:id]]   links to a chapter, to the lookup, to an article
+//
+// A directive the app does not know is an error. A figure or a sound not yet built parses (it is specified in
+// docs/BOOK_FIGURES.md first), and makes its chapter a draft (decision 13): the build leaves a draft out (the contents
+// lists it as still to come), and development shows it, with a quiet placeholder where the figure will be.
+import { CONTENTS, type Entry } from './contents';
 
 /** the figures the book can draw (src/book/figures/) */
 export const FIGURES = ['string', 'harmonic-rows', 'spectrogram', 'plate'] as const;
@@ -15,70 +25,182 @@ export const FIGURES = ['string', 'harmonic-rows', 'spectrogram', 'plate'] as co
 export const LISTENS = ['build-up', 'touch-12', 'solo-3', 'pluck-point'] as const;
 export type FigureId = typeof FIGURES[number];
 export type ListenId = typeof LISTENS[number];
-export type Layer = 'closer' | 'math';
+/** a marked section: a level's, or the strand "The math" */
+export type Mark = 'intermediate' | 'advanced' | 'math';
+export type Level = 'beginner' | 'intermediate' | 'advanced';
+/** the three kinds of statement (decision 34) */
+export const CLAIMS = ['worked out', 'hearing research', 'practice'] as const;
+export type Claim = typeof CLAIMS[number];
+export type TryMode = 'ear' | 'neck' | 'map';
+export type ShowView = 'map' | 'neck' | 'blues';
 
+export interface Show { kind: 'show'; view: ShowView; key: string; chord: string; caption: string }
+export interface TryItem { mode: TryMode; text: string; level: Exclude<Level, 'beginner'> | null; show?: Show }
 export type Block =
-  | { kind: 'md'; text: string }
-  | { kind: 'figure'; id: FigureId; caption: string }
-  | { kind: 'listen'; id: ListenId; label: string; caption: string }
-  | { kind: 'show'; view: 'map'; key: string; chord: string; caption: string }
-  | { kind: 'fold'; layer: Layer; title: string; blocks: Block[] };
+  | { kind: 'md'; text: string; claim?: Claim }
+  | { kind: 'figure'; id: string; params: Record<string, string>; caption: string }
+  | { kind: 'listen'; id: string; label: string; caption: string }
+  | Show
+  | { kind: 'section'; mark: Mark; title: string; teaser: string; blocks: Block[] }
+  | { kind: 'worked'; title: string; blocks: Block[] }
+  | { kind: 'try'; title: string; items: TryItem[] };
 
 export interface Chapter {
   id: string; title: string; part: string; order: number; question: string; summary: string;
+  /** You'll need: the chapters this one builds on */
+  needs: string[];
+  /** After this you can: two to four things to play, hear or name */
+  after: string[];
+  /** the key terms: lookup ids, listed at the chapter's end */
+  terms: string[];
   /** the chapter after this one (shown only if it exists) */
   next: string;
   /** the reference articles whose story this chapter tells: each gains a line "The story: …" */
   absorbs: string[];
   blocks: Block[];
+  /** not finished (decision 13): `draft: true`, or a figure or sound it asks for is not built yet */
+  draft: boolean;
 }
 
-const unquote = (s: string) => s.replace(/^"(.*)"$/, '$1');
+// ---------------------------------------------------------------- the front matter
+const unquote = (s: string) => s.replace(/^"(.*)"$/, '$1').replace(/^'(.*)'$/, '$1');
+/** `[a, b]`, or `a, b` */
+const list = (v: string | string[] | undefined): string[] =>
+  Array.isArray(v) ? v : (v ?? '').replace(/^\[|\]$/g, '').split(',').map(s => unquote(s.trim())).filter(Boolean);
+/** the small part of YAML a chapter uses: `key: value`, `key: [a, b]`, and `key:` followed by `  - item` lines;
+ *  a ` # comment` after a value is dropped */
+export function frontMatter(text: string): Record<string, string | string[]> {
+  const meta: Record<string, string | string[]> = {};
+  let open: string | null = null;
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/\s+#\s.*$/, '');
+    const item = line.match(/^\s+-\s+(.*)$/);
+    if (item && open) { (meta[open] as string[]).push(unquote(item[1].trim())); continue; }
+    const i = line.indexOf(':');
+    if (i <= 0 || /^\s/.test(line)) continue;
+    const k = line.slice(0, i).trim(), v = line.slice(i + 1).trim();
+    if (v) { meta[k] = unquote(v); open = null; } else { meta[k] = []; open = k; }
+  }
+  return meta;
+}
 
 /** a chapter file read into its front matter and blocks; an unknown directive throws */
 export function parseChapter(text: string): Chapter {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error('a chapter starts with its front matter');
-  const meta: Record<string, string> = {};
-  for (const line of m[1].split('\n')) { const i = line.indexOf(':'); if (i > 0) meta[line.slice(0, i).trim()] = unquote(line.slice(i + 1).trim()); }
-  if (!meta.id || !meta.title) throw new Error('a chapter needs an id and a title');
+  const meta = frontMatter(m[1]), s = (k: string) => (typeof meta[k] === 'string' ? meta[k] as string : '');
+  if (!s('id') || !s('title')) throw new Error('a chapter needs an id and a title');
   const body = m[2].replace(/<!--[\s\S]*?-->/g, '');
-  return { id: meta.id, title: meta.title, part: meta.part ?? '', order: meta.order ? +meta.order : 99, question: meta.question ?? '',
-    summary: meta.summary ?? '', next: meta.next ?? '', absorbs: (meta.absorbs ?? '').split(',').map(s => s.trim()).filter(Boolean),
-    blocks: parseBlocks(body.split('\n'), meta.id) };
+  const blocks = parseBlocks(body.split('\n'), s('id'));
+  return { id: s('id'), title: s('title'), part: s('part'), order: s('order') ? +s('order') : 99, question: s('question'),
+    summary: s('summary'), needs: list(meta.needs), after: list(meta.after), terms: list(meta.terms), next: s('next'),
+    absorbs: list(meta.absorbs), blocks, draft: s('draft') === 'true' || unbuilt(blocks).length > 0 };
+}
+
+// ---------------------------------------------------------------- the body
+const SECTION = /^:::(intermediate|advanced|math)\s+([^|]+?)\s*(?:\|\s*(.+))?$/;
+/** the line after a directive, indented, starting with ">" */
+const captionAt = (lines: string[], i: number) => (lines[i] ?? '').match(/^\s+>\s?(.*)$/);
+
+/** a directive line (::figure, ::listen, ::show) read into its block; an unknown one throws */
+function directive(t: string, caption: string, where: string): Block {
+  let g: RegExpMatchArray | null;
+  if ((g = t.match(/^::figure\s+([\w-]+)((?:\s+[\w-]+=\S+)*)\s*$/))) {
+    const params = Object.fromEntries([...g[2].matchAll(/([\w-]+)=(\S+)/g)].map(x => [x[1], unquote(x[2])]));
+    return { kind: 'figure', id: g[1], params, caption };
+  }
+  if ((g = t.match(/^::listen\s+([\w-]+)\s+"([^"]+)"$/))) return { kind: 'listen', id: g[1], label: g[2], caption };
+  if ((g = t.match(/^::show\s+(map|neck|blues)((?:\s+\w+=\S+)*)\s*$/))) {
+    const p = Object.fromEntries([...g[2].matchAll(/(\w+)=(\S+)/g)].map(x => [x[1], x[2]]));
+    const view = g[1] as ShowView;
+    if (!/^[A-G][♯♭]?m?$/.test(p.key ?? '')) throw new Error(`${where}: "${t}" needs a key (key=A, key=Am)`);
+    if (view !== 'blues' && !p.chord) throw new Error(`${where}: "${t}" needs a chord`);
+    return { kind: 'show', view, key: p.key, chord: p.chord ?? '', caption };
+  }
+  throw new Error(`${where}: unknown directive "${t}"`);
+}
+
+/** the end of a `## ` part (Worked example, Try it, Key terms): the next `## ` heading outside a marked section */
+function partEnd(lines: string[], from: number) {
+  let depth = 0;
+  for (let j = from; j < lines.length; j++) {
+    const t = lines[j].trim();
+    if (t === ':::') depth = Math.max(0, depth - 1); else if (t.startsWith(':::')) depth++;
+    else if (!depth && /^##\s/.test(t)) return j;
+  }
+  return lines.length;
+}
+
+const LEVEL_END = /\s*\*\((Intermediate|Advanced)\)\*\s*\.?$/;
+/** the exercises: list items, each beginning **Ear**, **Neck** or **Map**; a ::show line belongs to the item above it */
+function parseTries(lines: string[], where: string): TryItem[] {
+  const items: TryItem[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (!t) continue;
+    if (t.startsWith('::')) {
+      const c = captionAt(lines, i + 1), b = directive(t, c ? c[1].trim() : '', where);
+      if (b.kind !== 'show' || !items.length) throw new Error(`${where}: in Try it, only a ::show line, after an exercise`);
+      items[items.length - 1].show = b; if (c) i++; continue;
+    }
+    const li = t.match(/^(?:-|\d+\.)\s+(.*)$/);
+    if (!li) { if (!items.length) throw new Error(`${where}: Try it is a list`); items[items.length - 1].text += ' ' + t; continue; }
+    const m = li[1].match(/^\*\*(Ear|Neck|Map)[.:]?\*\*[.:·]?\s*(.*)$/);
+    if (!m) throw new Error(`${where}: an exercise begins **Ear**, **Neck** or **Map**: "${li[1].slice(0, 40)}"`);
+    items.push({ mode: m[1].toLowerCase() as TryMode, text: m[2], level: null });
+  }
+  for (const it of items) {
+    const lv = it.text.match(LEVEL_END);
+    if (lv) { it.level = lv[1].toLowerCase() as TryItem['level']; it.text = it.text.replace(LEVEL_END, '').trim(); }
+  }
+  return items;
+}
+
+/** Markdown text split at its labeled paragraphs: `{worked out} …` is a block of its own, with its kind */
+function prose(text: string, where: string): Block[] {
+  const out: Block[] = [];
+  let run: string[] = [];
+  const flush = () => { const t = run.join('\n\n').trim(); if (t) out.push({ kind: 'md', text: t }); run = []; };
+  for (const para of text.split(/\n\s*\n/)) {
+    const k = para.trim().match(/^\{([^}]+)\}\s*([\s\S]*)$/);
+    if (k && !/^\{\{/.test(para.trim())) {   // ({{widget}} is the knowledge base's own)
+      const claim = k[1].trim().toLowerCase();
+      if (!(CLAIMS as readonly string[]).includes(claim)) throw new Error(`${where}: unknown label "{${k[1]}}"`);
+      flush(); out.push({ kind: 'md', text: k[2].trim(), claim: claim as Claim });
+    } else run.push(para);
+  }
+  flush();
+  return out;
 }
 
 function parseBlocks(lines: string[], where: string): Block[] {
   const out: Block[] = [];
   let md: string[] = [];
-  const flush = () => { const t = md.join('\n').trim(); if (t) out.push({ kind: 'md', text: t }); md = []; };
+  const flush = () => { const t = md.join('\n').trim(); if (t) out.push(...prose(t, where)); md = []; };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i], t = line.trim();
     if (t.startsWith(':::')) {
-      const f = t.match(/^:::(closer|math)\s+(.+)$/);
-      if (!f) throw new Error(`${where}: unknown layer "${t}"`);
-      let j = i + 1;
-      while (j < lines.length && lines[j].trim() !== ':::') j++;
-      if (j >= lines.length) throw new Error(`${where}: the layer "${f[2]}" is not closed with :::`);
+      const f = t.match(SECTION);
+      if (!f) throw new Error(`${where}: unknown section "${t}"`);
+      let j = i + 1, depth = 0;
+      for (; j < lines.length; j++) { const u = lines[j].trim(); if (u === ':::') { if (!depth) break; depth--; } else if (u.startsWith(':::')) depth++; }
+      if (j >= lines.length) throw new Error(`${where}: the section "${f[2]}" is not closed with :::`);
       flush();
-      out.push({ kind: 'fold', layer: f[1] as Layer, title: f[2].trim(), blocks: parseBlocks(lines.slice(i + 1, j), where) });
+      out.push({ kind: 'section', mark: f[1] as Mark, title: f[2].trim(), teaser: (f[3] ?? '').trim(), blocks: parseBlocks(lines.slice(i + 1, j), where) });
       i = j; continue;
     }
+    const part = t.match(/^##\s+(Worked example|Try it|Key terms)\b(.*)$/i);
+    if (part) {
+      flush();
+      const end = partEnd(lines, i + 1), inner = lines.slice(i + 1, end), name = part[1].toLowerCase(), title = (part[1] + part[2]).trim();
+      if (name === 'worked example') out.push({ kind: 'worked', title, blocks: parseBlocks(inner, where) });
+      else if (name === 'try it') out.push({ kind: 'try', title, items: parseTries(inner, where) });
+      // (Key terms: generated from the front matter)
+      i = end - 1; continue;
+    }
     if (t.startsWith('::')) {
-      // the caption: the next line, indented, starting with ">"
-      const c = (lines[i + 1] ?? '').match(/^\s+>\s?(.*)$/);
-      const caption = c ? c[1].trim() : '';
-      let b: Block | null = null, g: RegExpMatchArray | null;
-      if ((g = t.match(/^::figure\s+([\w-]+)$/))) {
-        if (!(FIGURES as readonly string[]).includes(g[1])) throw new Error(`${where}: unknown figure "${g[1]}"`);
-        b = { kind: 'figure', id: g[1] as FigureId, caption };
-      } else if ((g = t.match(/^::listen\s+([\w-]+)\s+"([^"]+)"$/))) {
-        if (!(LISTENS as readonly string[]).includes(g[1])) throw new Error(`${where}: unknown sound "${g[1]}"`);
-        b = { kind: 'listen', id: g[1] as ListenId, label: g[2], caption };
-      } else if ((g = t.match(/^::show\s+map\s+key=([A-G][♯♭]?m?)\s+chord=([A-G][♯♭]?m?)$/))) {
-        b = { kind: 'show', view: 'map', key: g[1], chord: g[2], caption };
-      } else throw new Error(`${where}: unknown directive "${t}"`);
-      flush(); out.push(b);
+      const c = captionAt(lines, i + 1);
+      flush(); out.push(directive(t, c ? c[1].trim() : '', where));
       if (c) i++;
       continue;
     }
@@ -88,11 +210,60 @@ function parseBlocks(lines: string[], where: string): Block[] {
   return out;
 }
 
-const FILES = import.meta.glob('./*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-/** the chapters, in reading order */
-export const CHAPTERS: Chapter[] = Object.values(FILES).map(parseChapter).sort((a, b) => a.order - b.order);
-export const chapter = (id: string) => CHAPTERS.find(c => c.id === id);
+// ---------------------------------------------------------------- walking a chapter
+/** every block, the sections' and the worked example's own included, in reading order */
+export function allBlocks(bs: Block[]): Block[] {
+  return bs.flatMap(b => (b.kind === 'section' || b.kind === 'worked' ? [b, ...allBlocks(b.blocks)] : [b]));
+}
+/** the figures and sounds a chapter asks for that are not built yet ("figure two-notes", "sound beat-slow") */
+export function unbuilt(bs: Block[]): string[] {
+  return allBlocks(bs).flatMap(b => b.kind === 'figure' && !(FIGURES as readonly string[]).includes(b.id) ? [`figure ${b.id}`]
+    : b.kind === 'listen' && !(LISTENS as readonly string[]).includes(b.id) ? [`sound ${b.id}`] : []);
+}
+/** the marks a chapter's sections carry (the contents shows the levels') */
+export const marksOf = (c: Chapter) => new Set(allBlocks(c.blocks).flatMap(b => (b.kind === 'section' ? [b.mark] : [])));
+/** a link in the book's text: [[ch05]], [[term:id]], [[kb:id]], or an article's own [[id]]; each with an optional |text */
+export const LINK = /\[\[([\w:-]+)(?:\|(.+?))?\]\]/g;
+export type Link = { to: 'chapter' | 'term' | 'article'; id: string };
+export function readLink(target: string): Link {
+  if (/^(ch\d\d|br[A-Z])$/.test(target)) return { to: 'chapter', id: target };
+  if (target.startsWith('term:')) return { to: 'term', id: target.slice(5) };
+  if (target.startsWith('kb:')) return { to: 'article', id: target.slice(3) };
+  return { to: 'article', id: target };
+}
+/** every link a chapter's text makes, and the ids in its front matter */
+export function linksOf(c: Chapter): Link[] {
+  const texts = allBlocks(c.blocks).flatMap(b => b.kind === 'md' ? [b.text] : b.kind === 'try' ? b.items.flatMap(i => [i.text, i.show?.caption ?? ''])
+    : 'caption' in b ? [b.caption] : b.kind === 'section' ? [b.teaser] : []);
+  return [...texts.flatMap(t => [...t.matchAll(LINK)].map(m => readLink(m[1]))),
+    ...c.needs.map(id => ({ to: 'chapter' as const, id })), ...c.terms.map(id => ({ to: 'term' as const, id })),
+    ...c.absorbs.map(id => ({ to: 'article' as const, id })), ...(c.next ? [{ to: 'chapter' as const, id: c.next }] : [])];
+}
+
+// ---------------------------------------------------------------- what starts open
+/** is a marked section open when the page loads? A level's from that level up; the math only once the reader has
+ *  opened some (remembered); everything when "Open everything" is on */
+export function startsOpen(mark: Mark, level: Level, o: { math: boolean; all: boolean }) {
+  if (o.all) return true;
+  if (mark === 'math') return o.math;
+  return mark === 'intermediate' ? level !== 'beginner' : level === 'advanced';
+}
+
+// ---------------------------------------------------------------- the chapters
+const FILES = import.meta.glob('./ch*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const BREAKOUTS = import.meta.glob('./br*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+/** every chapter file, finished or a draft, in reading order */
+export const ALL_CHAPTERS: Chapter[] = [...Object.values(FILES), ...Object.values(BREAKOUTS)].map(parseChapter).sort((a, b) => a.order - b.order);
+/** the chapters finished: what the build shows */
+export const CHAPTERS = ALL_CHAPTERS.filter(c => !c.draft);
+/** the drafts (decision 13): left out of the build; shown while developing, so the writer can read them in place */
+export const DRAFT_CHAPTERS = ALL_CHAPTERS.filter(c => c.draft);
+const READABLE = import.meta.env.DEV && import.meta.env.MODE !== 'test' ? ALL_CHAPTERS : CHAPTERS;
+/** a chapter the reader can open, by id */
+export const chapter = (id: string) => READABLE.find(c => c.id === id);
 /** the chapter that tells an article's story, if one does */
 export const storyOf = (article: string) => CHAPTERS.find(c => c.absorbs.includes(article));
-/** "Chapter 1" */
-export const chapterNo = (c: Chapter) => `Chapter ${c.order}`;
+/** the contents' entry for a chapter id (written or not) */
+export const entry = (id: string): Entry | undefined => CONTENTS.flatMap(p => p.chapters).find(e => e.id === id);
+/** "Chapter 1", "Breakout A" */
+export const chapterNo = (c: { id: string }) => { const e = entry(c.id); return e && /^[A-Z]$/.test(e.no) ? `Breakout ${e.no}` : `Chapter ${e?.no ?? +c.id.slice(2)}`; };

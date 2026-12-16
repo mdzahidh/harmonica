@@ -75,25 +75,35 @@ Three rules hold the structure together:
 
 | `svg.ts`, `style.css` | Shared SVG helpers (among them the one close button and the drawn home star) and the one stylesheet. Its first block is the design tokens (colors, type, corners, shadow), the app's one look, Nouveau (F22); the SVG helper sets a `var(--…)` value as a style, so the map's neutral marks follow them. Colors with meaning (the colour code, the major/minor and function fills, home's red, the warnings) are not tokens (F15, ART-3) |
 
-**The book (`src/book/`, F30)**
+**The book (`src/book/`, F30, F31; the source format is docs/BOOK_FORMAT.md, decisions 33–38)**
 
 | File | What it holds |
 |---|---|
-| `*.md` | The chapters: front matter (`id`, `title`, `part`, `order`, `question`, `summary`, `next`, `absorbs`), Markdown, directive lines (`::figure`, `::listen`, `::show map`, each with an indented `> caption`) and two folded layers (`:::closer`, `:::math`) |
-| `book.ts` | Pure: bundles the chapters and reads them into blocks; a directive, figure, sound or layer it does not know is an error. `storyOf` finds the chapter that absorbs an article (the entry then ends with "The story: …") |
+| `ch*.md`, `br*.md` | The chapters and breakouts: front matter (`id`, `title`, `part`, `order`, `question`, `summary`, `needs`, `after`, `terms`, `next`, `absorbs`, optionally `draft`), the story in Markdown, marked sections in the flow (`:::intermediate\|advanced\|math Heading \| Teaser` … `:::`), labeled paragraphs (`{worked out}`, `{hearing research}`, `{practice}`), directive lines (`::figure <id> key=value`, `::listen`, `::show map\|neck\|blues`, each with an indented `> caption`), `## Worked example`, `## Try it`, and links `[[ch05]]`, `[[term:id]]`, `[[kb:id]]` |
+| `symbols.md` | "Reading the symbols", once written: `## Group`, then `### <symbol> {#id}` entries |
+| `contents.ts` | Pure: the five parts and all 24 chapters planned (docs/BOOK_OUTLINE.md §2), with their numbers, titles and short questions; a written chapter's own title and question replace them |
+| `book.ts` | Pure: bundles the chapters and reads them into blocks; a directive or section it does not know is an error. A chapter that asks for a figure or sound not built yet (or says `draft: true`) is a **draft** (decision 13): `CHAPTERS` holds only the finished ones, which the build shows; the dev server also opens drafts, with a quiet placeholder for each missing figure or sound. `startsOpen` decides what a section shows on arrival; `linksOf` lists every link a chapter makes (the tests resolve each); `storyOf` finds the chapter that absorbs an article |
+| `lookup.ts` | Pure: the lookup. **One source of truth for a term:** its id names either a knowledge-base article (`src/kb/<id>.md`; the card shows its title and summary, and leads to the full entry) or an entry of `symbols.md` (the card shows the symbol and its first paragraph), never both (a test). Where a term is taught is not written anywhere: it is the first chapter in reading order whose `terms` list it. A term with no entry yet is shown as plain text |
+| `prefs.ts` | What the book remembers, as the mute is remembered (local storage): the math shown (`tonnetz-book-math`: set by opening a math section, cleared by closing one) and "Open everything" (`tonnetz-book-open-all`) |
 | `modes.ts` | Pure: the ideal string of Chapter 1: pluck strengths aₙ = 2·sin(nπp)/(n²π²p(1−p)), the light touch (only modes with a node there survive), nodes in frets, the harmonics' notes; one decay rate for every harmonic (the model, as the chapter says) |
 | `listen.ts` | Pure: what each play button sounds (notes as harmonic strengths over the open A) and the one loudness curve both the sound and the spectrogram use |
 | `sound.ts` | Web Audio, made on the first click that asks for sound: additive sines at n × 110 Hz, each note's harmonics scaled to sum to 1, master −18 dBFS and a limiter; every note ends by itself; the book's one mute, remembered |
-| `render.ts` | Draws a chapter in the drawer's page: head, story, figures, play buttons, "Show me on the map", the layers open by level; returns the function that stops its sound and motion |
+| `render.ts`, `book.css` | Draws a chapter in the drawer's page: the head (part and number, title, question; You'll need, After this you can; "Open everything"), the story, the marked sections (folded to heading, level tag and italic teaser above the reader's level), kind labels, figures, play buttons, "Show me", the worked example, Try it (Ear, Neck, Map drawn), the key terms; returns the function that stops its sound and motion. `book.css` holds the page's own rules (the reading measure, about 70 characters) |
+| `card.ts` | A term's card: a `[[term:id]]` opens it in place over the page (definition, "Taught in", the full entry); one at a time; ✕, Esc or a click elsewhere closes it |
 | `figures/state.ts` | What a chapter's figures share (pluck point, switches, touch, what is sounding) and the one animation loop, which runs only while something sounds and only for figures on screen |
 | `figures/string.ts`, `harmonicRows.ts`, `spectrogram.ts`, `plate.ts` | The string (drag to pluck, eight modes with bars and switches, the light touch), the fingerprint on a pitch line, the computed spectrogram (canvas), and the recorded plate, shown only if `src/book/plates/<chapter>.<png/jpg/webp>` exists |
 
-The drawer (`kb.ts`) opens a chapter as `book:<id>` (also `?kb=book:ch01`); `main.ts` gives it the level and
-`showOnMap` (`setBook`). The book is the only part of the app that makes sound.
+The drawer (`kb.ts`) opens a chapter as `book:<id>` (also `?kb=book:ch01`) and "Reading the symbols" as
+`book:symbols`; its start page is the book's contents (parts, chapters with their questions and level marks, the
+ones to come listed quietly) above the reference. Its Markdown makes the book's links live. `main.ts` gives the
+book the level and `showIn(view, key, chord)` (`setBook`): the Key view with the chord picked (a triad on the map, any
+other chord as if typed), with the neck dock opened for `neck`, or the Blues view in that root. The book is the only
+part of the app that makes sound.
 
 ## 3. State and the address
 
-- **Level, view, layers, panel sizes** are kept in the browser's local storage. Nothing leaves the browser.
+- **Level, view, layers, panel sizes**, and the book's mute, math and "Open everything", are kept in the browser's
+  local storage. Nothing leaves the browser.
 - **The address** carries the key as `#<root 0–11><m for minor>` and accepts `?view=blues`, `?chord=G`,
   `?note=C♯` and `?kb=<article>` (or `?kb=book:<chapter>`). It does not yet carry the level (requirement DO-7).
 

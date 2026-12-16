@@ -926,12 +926,8 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .kb-page h3 + .kb-start { margin-top: 8px; }
 .kb-chapter b { font-family: var(--font-display); font-style: var(--display-style); font-weight: var(--display-weight); font-size: 18px; }
 .kb-story { margin-top: 18px; }
-.kb-page.book-page { font-size: 16px; line-height: 1.68; }
-.kb-page.book-page > * { max-width: 66ch; }
-.book-page p { margin: 12px 0; }
-.book-page ol { padding-left: 24px; }
+.book-page ol { padding-left: 24px; }   /* (the page's measure, sections and labels: src/book/book.css) */
 .book-page ol li { margin: 6px 0; }
-.book-page h3 { margin-top: 34px; font-size: 22px; }
 .book-page h4 { margin: 24px 0 4px; font-size: 16px; }
 .book-question { margin: 6px 0 18px; font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.4; color: var(--ink-2); }
 .book-gist { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid var(--line-strong); background: var(--soft); border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 1.5; }
@@ -985,14 +981,4 @@ svg.book-string { touch-action: none; user-select: none; -webkit-user-select: no
 .book-show { padding: 8px 18px 8px 14px; border: 0; background: var(--selected); color: var(--on-ink); }
 .book-show:hover { background: var(--accent-strong); }
 .book-listen:focus-visible, .book-show:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* the folded layers: a clear chevron that turns when open */
-details.book-fold { margin: 28px 0 8px; border-top: 1px solid var(--line-strong); padding-top: 12px; }
-details.book-fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px;
-  font-family: var(--font-display); font-style: var(--display-style); font-size: 21px; color: var(--ink); }
-details.book-fold > summary::-webkit-details-marker { display: none; }
-details.book-fold > summary::before { content: ''; flex: none; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; margin-left: 2px; }
-details.book-fold[open] > summary::before { transform: rotate(45deg); }
-details.book-fold > summary:hover { color: var(--accent-strong); }
-details.book-fold > :not(summary) { max-width: 66ch; }
-.book-next { margin-top: 30px; }
 .kb-mute[hidden] { display: none; }
