@@ -14,6 +14,8 @@ import { spectrogram } from './figures/spectrogram';
 import { plateFor } from './figures/plate';
 import './figures/figures.css';
 import { partOne } from './figures/partOne';
+import { partTwo } from './figures/partTwo';
+import { stripFor } from './figures/circleStrip';
 import { listenStrip } from './figures/strip';
 import { program } from './listen';
 
@@ -82,8 +84,8 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
           const url = plateFor(c.id);
           if (!url) return [];   // no recording supplied: say less
           fig = H('div', { class: 'book-plate' }, H('span', { class: 'book-rec' }, 'Recording'), H('img', { src: url, alt: 'A recorded spectrogram of one plucked note on a guitar' }));
-        } else if ((fig = partOne(b.id, st, b.params, hooks.level))) {
-          // (Chapters 2 to 8: figures/partOne.ts)
+        } else if ((fig = partTwo(b.id, st, b.params, hooks.level, c.id)) || (fig = partOne(b.id, st, b.params, hooks.level))) {
+          // (Chapters 9 to 13: figures/partTwo.ts; Chapters 2 to 8: figures/partOne.ts)
         } else if (import.meta.env.DEV) {
           // a figure not built yet (docs/BOOK_FIGURES.md): a quiet placeholder while writing; the tests fail until it is
           fig = H('div', { class: 'book-missing' }, `Figure “${b.id}”, still to be built`);
@@ -105,7 +107,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
         btn.addEventListener('click', () => st.listen(id));
         st.watch(sync); sync();
         // (a sound of several voices is drawn under its button: its pitches as bars, a beat as its swell)
-        const steps = program(id), strip = steps.some(x => x.voices) ? [listenStrip(st, id, steps)] : [];
+        const steps = program(id), strip = steps.some(x => x.voices) ? [stripFor(st, id, steps) ?? listenStrip(st, id, steps)] : [];
         return [H('div', { class: 'book-listenbox' }, btn, ...strip, H('p', { class: 'book-cap' }, ...inline(b.caption)))];
       }
       case 'show':
