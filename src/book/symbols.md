@@ -24,6 +24,35 @@ Other conventions. Classical theory names the same twelve as intervals (minor 3r
 |---|---|---|---|---|
 | C, G, E | "C", or "C major" | a letter alone is the major chord on that note | C is C E G | [[ch06]], story |
 | m | minor | after a letter: the minor chord on that note | Am, "A minor", is A C E | [[ch06]], story |
+| ° | diminished | after a letter or a numeral: the diminished chord, two minor 3rds stacked (1 ♭3 ♭5) | B°, "B diminished", is B D F | [[ch10]], story |
+| 7 | "seven" | after a letter: that major chord with a ♭7 added, the dominant 7th chord. The bare 7 in a chord's name is the ♭7, not the 7 | G7, "G seven", is G B D F | [[ch11]], story; the four kinds in [[ch12]], story |
+| maj7 | "major seven" | a major chord with the 7 added: the major 7th chord (1 3 5 7) | Cmaj7 is C E G B | [[ch12]], story |
+| m7 | "minor seven" | a minor chord with the ♭7 added: the minor 7th chord (1 ♭3 5 ♭7) | Am7 is A C E G | [[ch12]], story |
+| ø7 | "half-diminished" | a diminished chord with the ♭7 added (1 ♭3 ♭5 ♭7) | Bø7 is B D F A | [[ch12]], story |
+| m7♭5 | "minor seven flat five" | another spelling of ø7: a minor 7th chord with its 5 lowered a fret | Bm7♭5 is Bø7 | [[ch12]], Intermediate |
+| 6 | "six" | a chord with the 6 added in place of a 7 | C6 is C E G A; Am6 is A C E F♯ | [[ch12]], story |
+| sus4, sus2 | "sus four", "sus two" | the 3 replaced by the 4 (or by the 2): neither major nor minor | Csus4 is C F G; Csus2 is C D G | [[ch12]], story |
+| mMaj7 | "minor major seven" | a minor chord with the 7 added: the minor-major 7th chord (1 ♭3 5 7) | AmMaj7 is A C E G♯ | [[ch13]], story |
+| + | augmented | after a letter or a numeral: the augmented chord, two major 3rds stacked (1 3 ♯5) | C+ is C E G♯ | [[ch13]], Intermediate |
+| °7 | "diminished seven" | the diminished 7th chord: four notes a minor 3rd apart, which on the frets cut the octave in four | G♯°7 is G♯ B D F | [[ch13]], Advanced |
+
+Other conventions. maj7 is also written M7 or Δ; m7 is also −7 or min7; mMaj7 is also m(maj7). This book writes each as the app does.
+
+## In a key
+
+| Symbol | Read it | What it means | Example | First taught |
+|---|---|---|---|---|
+| I, IV, V | "one", "four", "five" | a Roman numeral: the chord that stands on that note of the key's scale. A capital numeral is a major chord | in C: I is C, IV is F, V is G | [[ch09]], story |
+| ii, iii, vi | "two", "three", "six" | a small numeral is a minor chord | in C: ii is Dm, iii is Em, vi is Am | [[ch10]], story |
+| vii°, ii° | "seven diminished" | ° after a numeral: the diminished chord on that note | in C: vii° is B°; in A minor: ii° is B° | [[ch10]], story |
+| ♭III, ♭VI, ♭VII | "flat three", "flat six", "flat seven" | a flat before a numeral: the chord stands on that lowered degree, counted against the major scale of the home note | in A minor: ♭III is C, ♭VI is F, ♭VII is G | [[ch10]], story |
+| i, iv, v | "one", "four", "five" | in a minor key: the minor chords on the 1, the 4 and the 5 | in A minor: Am, Dm, Em | [[ch10]], story |
+| V7 | "five seven" | the dominant 7th chord on the key's 5: the chord that pulls home. Its 3 and ♭7 are the key's 7 and 4, the key's tritone | in C: G7; in A minor: E7, with the borrowed G♯ | [[ch11]], story |
+| Imaj7, ii7, viiø7 | "one major seven", "two seven" … | a numeral with a chord's ending: the seventh chord on that note. A small numeral with a 7 is a minor 7th chord | in C: ii7 is Dm7 | [[ch12]], Intermediate |
+| ♭III+ | "flat three augmented" | + after a numeral: the augmented chord on that note | in A harmonic minor: C+ | [[ch13]], Intermediate |
+| → | "to" | one chord moving to the next | V7 → I is G7 to C in the key of C | [[ch11]], Intermediate |
+
+Other conventions. Classical textbooks count a minor key's chords on the minor scale's own steps and write III, VI and VII with no flat for the same chords. Some books write every numeral as a capital and add "m". The names tonic, subdominant and dominant (Chapter 9, Intermediate; Chapter 11, story) say a chord's job; the numeral says where it stands.
 
 ## In numbers
 

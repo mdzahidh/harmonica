@@ -99,14 +99,14 @@ Use the book's two measures: fused or not ([[ch03]]), rough or smooth ([[ch02]])
 
 The major 7th.
 
-| Kind | In C | Ratios | The fourth note |
-|---|---|---|---|
-| Major 7th | C E G B | 8 : 10 : 12 : 15 | the root's harmonic 15, a half step (16/15, 111.7¢) under its octave |
-| Minor 7th | A C E G | 10 : 12 : 15 : 18 | no half step in the chord; its top three notes are 4 : 5 : 6 |
-| Dominant 7th | G B D F | 4 : 5 : 6 : 7; with the key's own F, 36 : 45 : 54 : 64 | makes the tritone with the 3; the key's F is 27.3¢ above harmonic 7, the fret's 31.2¢ |
-| Half-diminished | B D F A | 5 : 6 : 7 : 9 of G; in the key, 45 : 54 : 64 : 80 | G9 without its root (below) |
+| Kind | In C | Ratios | 2s folded out | The fourth note |
+|---|---|---|---|---|
+| Major 7th | C E G B | 8 : 10 : 12 : 15 | 1 : 5 : 3 : 15 | the root's harmonic 15, a half step (16/15, 111.7¢) under its octave |
+| Minor 7th | A C E G | 10 : 12 : 15 : 18 | 5 : 3 : 15 : 9 | no half step in the chord; its top three notes are 4 : 5 : 6 |
+| Dominant 7th | G B D F | 4 : 5 : 6 : 7; with the key's own F, 36 : 45 : 54 : 64 | 1 : 5 : 3 : 7 | makes the tritone with the 3; the key's F is 27.3¢ above harmonic 7, the fret's 31.2¢ |
+| Half-diminished | B D F A | 5 : 6 : 7 : 9 of G; in the key, 45 : 54 : 64 : 80 | 5 : 3 : 7 : 9 | G9 without its root (below) |
 
-The major 7th's series starts three octaves under its root, on the root's own letter. The minor 7th's starts on a note outside the chord: A C E G are planks 10, 12, 15 and 18 of an F.
+Fold out the 2s (Chapter 3) and the table reads itself. In the major 7th and the dominant 7th the root holds the 1: every other note is one of its harmonics, and the series starts on the root's own letter. In the minor 7th and the half-diminished no note holds the 1: the series starts outside the chord, on F for A C E G and on G for B D F A.
 
 :::
 
@@ -191,7 +191,7 @@ The half-diminished chord is the exception. Its lowered 5 is what makes it what 
 
 You need the open C and Am chords.
 
-::figure chord-grids chords=C,Cmaj7,C7,Am,Am7 marks=C>B,G>B♭,A>G
+::figure chord-grids chords=C,Cmaj7,C7,Am,Am7 marks=C>B>B♭>A>G
   > Five grids. From C, one finger lifted gives Cmaj7 and one finger added gives C7. From Am, one finger lifted gives Am7. The note that changes is marked in each.
 
 1. **C to Cmaj7.** Hold C (x32010). Lift your first finger: the C on the B string becomes the open B. That is Cmaj7 (x32000). Listen for the sting, one fret under the root.

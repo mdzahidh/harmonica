@@ -42,7 +42,7 @@ Two of them, vi and iii, share an edge with home. Each has two of the C chord's 
 
 :::advanced Whose series? | A, C and E are all harmonics of one note of the key. Which?
 
-F. A C E is 10 : 12 : 15, and with F underneath it is 8 : 10 : 12 : 15: F A C E. So vi sits on IV's series. In the same way iii, E G B, sits on I's: C E G B.
+F. A C E is 10 : 12 : 15, which folds to 5 : 3 : 15 (Chapter 3): no note of the chord holds the 1. With F underneath it is 8 : 10 : 12 : 15, F A C E, and F holds it. So vi sits on IV's series. In the same way iii, E G B, sits on I's: C E G B.
 
 ii is the odd one. D F A is the top of 8 : 10 : 12 : 15 on B♭, and B♭ is not a note of the key.
 
@@ -137,7 +137,7 @@ Take the same seven notes and treat A as home. Nothing on the map moves except t
 
 This is the **relative minor**: the minor key on the 6 of a major key, with the same seven notes. A minor is the relative minor of C major, and C major is the relative major of A minor.
 
-::listen two-homes "Hear the same notes rest on C, then on A minor"
+::listen two-rests "Hear the same notes rest on C, then on A minor"
   > C, F, G, C. Then Am, Dm, Em, Am. One set of seven notes, two homes.
 
 ## Counting from the new home

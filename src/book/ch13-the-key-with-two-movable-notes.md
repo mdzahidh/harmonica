@@ -26,7 +26,7 @@ Yet songs in A minor are full of E and E7 chords, and those hold a G♯. The not
 
 Play the minor key's three main chords: Am, Dm, Em. They are i, iv and v, and all three are minor.
 
-Now end a phrase with them: Em, then Am. It arrives, softly. The G in E minor climbs to A by a whole step, and nothing in the chord is asking to move. There is no leading tone, and no tritone ([[ch11]]).
+Now end a phrase with them: Em, then Am. It arrives, softly. The G in E minor climbs to A by a whole step. No note of the chord is one fret under home: there is no leading tone, and there is no tritone ([[ch11]]).
 
 ## Borrow a leading tone
 
@@ -176,11 +176,11 @@ One finger has visited both movable notes, in both of their positions: G♯ and 
 
 Inside AmMaj7, leave out the A: C E G♯. That is ♭III+ of harmonic minor.
 
-Pure, it is 16 : 20 : 25: two major 3rds, 1 : 5/4 : 25/16. Its series starts four octaves under its root, and it has no note on harmonic 3: no perfect 5th. Its outer interval is 772.6¢, 27.4¢ under the fret's 800¢.
+Pure, it is 16 : 20 : 25: two major 3rds, 1 : 5/4 : 25/16. With the 2s folded out it is 1 : 5 : 25: the root, its harmonic 5, and that note's own harmonic 5. Its series starts four octaves under its root, and it has no note on harmonic 3: no perfect 5th. Its outer interval is 772.6¢, 27.4¢ under the fret's 800¢.
 
 On the frets it is 4 + 4 + 4 = 12: three equal steps round the octave (Breakout A). Every note of it is a major 3rd from the next, so the shape is the same from each of its notes, and any of the three can be taken as the root. Pure, the third 3rd that would close the octave is 32/25, 427.4¢: too wide by the 41.1¢ of Chapter 7.
 
-AmMaj7 as a whole is 40 : 48 : 60 : 75. Its series starts five octaves and a major 3rd under A, on an F.
+AmMaj7 as a whole is 40 : 48 : 60 : 75, which folds to 5 : 3 : 15 : 75. Its series starts five octaves and a major 3rd under A: on an F again, two octaves below the one A minor stands on.
 
 :::
 

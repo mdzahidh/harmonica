@@ -458,3 +458,264 @@ of its own under the button (the pitches as bars, a beat as a swell).
 3. **`::show`.** Chapters 2 to 8 use `::show map key=… chord=…` and, in Chapter 4, `::show neck key=E chord=E`.
 4. **The frame's non-chapter needs** (a tuner, a tape measure, the open E chord) are said in the story, since
    `needs` holds chapter ids only.
+
+---
+
+# Part II
+
+The figures and sounds asked for by Chapters 9 to 13 and Breakout A, written 2026-12-15 with those chapters. The
+rules and conventions at the head of this page hold unchanged. From here on the sound is the outline's one simple
+thing: a figure that shows a chord, a scale or a move has a play button that sounds it **on the frets** (a chord
+strummed low to high, a move as its two chords with the moving notes brought out, a scale note by note), since
+these chapters are about what the guitar plays. Pure tuning is heard only where a figure says so (`platform`,
+`twins`).
+
+Part II's chapters name their notes for the key of C (Chapters 9 to 12, Breakout A) and A minor (Chapter 13).
+Breakout A asks for no figure of its own: the app already rolls the map into the circle, so the page uses
+`::show map key=C chord=C` and tells the reader to press "Circle of 5ths" in the toolbar. (The outline's slider
+between the flat map and the circle would be that toggle with a handle; not specified here.)
+
+## New figures
+
+### `key-build` (9a) · stepped; the map's own drawing
+
+**Shows.** A piece of the map for the key, built in three steps with a *Next* button (and *Back*): (1) the three
+roots on the key's row, F C G, joined by their two level edges; (2) each root's up-pointing triangle, with its
+numeral (IV, I, V); (3) every corner lit and named, with a count "7 notes" and the two shared corners (C and G)
+ringed.
+
+**The reader** presses Next and Back; clicks a note or a triangle to hear it.
+
+**Parameter.** `key=C`.
+
+**Numbers.** In C: F (−1, 0), C (0, 0), G (1, 0), D (2, 0), A (−1, 1), E (0, 1), B (1, 1). F A C, C E G, G B D;
+nine corners, seven notes. Each chord of the key holds: C in I and IV; D in V; E in I; F in IV; G in I and V; A
+in IV; B in V.
+
+**Reuse.** `map-piece` with a step counter; today's *Key basics* stepped drawing.
+
+### `scale-string` (9b) · still; the app's neck
+
+**Shows.** One string of the app's neck, frets 0 to 13, with the key's seven notes marked and named, and a
+bracket over each step saying "whole" (two frets) or "half" (one fret).
+
+**The reader** clicks a note to hear it; a play button runs the scale up.
+
+**Parameters.** `key=C string=B`.
+
+**Numbers.** On the B string: C 1, D 3, E 5, F 6, G 8, A 10, B 12, C 13. Steps in frets 2 2 1 2 2 2 1. The half
+steps are E–F and B–C. Sounded on the frets: C4 261.63, D4 293.66, E4 329.63, F4 349.23, G4 392.00, A4 440.00,
+B4 493.88, C5 523.25 Hz.
+
+**Reuse.** The neck renderer (`src/view/neck*.ts`), one string.
+
+### `chord-grids` (9c, 10c, 11c, 12b, 13d) · still; the app's chord grids
+
+**Shows.** A row of chord grids from the app's own shapes, each with its name, its numeral in the key where the
+chapter gives one, and the note of each sounding string named under it.
+
+**The reader** clicks a grid to hear it strummed; where `marks=` is given, a second button plays only the marked
+notes, one grid after the next.
+
+**Parameters.** `chords=F,C,G` (the app's names: `Am`, `B°`, `G7`, `Cmaj7`, `Bø7`, `AmMaj7`, `Am6`). `marks=`
+names the note to ring in each grid, in order: `B>C,F>E` rings B and F in the first grid and C and E in the
+second; `A>G♯>G>F♯>F` rings one note in each of five grids.
+
+**The grips the chapters name** (the figure should show these; all others are the app's first open shape):
+
+| Chord | Grip | Notes, low to high |
+|---|---|---|
+| C | x32010 | C3 E3 G3 C4 E4 |
+| F | xx3211 | F3 A3 C4 F4 |
+| G | 320003 | G2 B2 D3 G3 B3 G4 |
+| G7 | 320001 | G2 B2 D3 G3 B3 F4 |
+| Am | x02210 | A2 E3 A3 C4 E4 |
+| Dm | xx0231 | D3 A3 D4 F4 |
+| Em | 022000 | E2 B2 E3 G3 B3 E4 |
+| E | 022100 | E2 B2 E3 G♯3 B3 E4 |
+| E7 | 020100 | E2 B2 D3 G♯3 B3 E4 |
+| B° | xxx431 | B3 D4 F4 |
+| Cmaj7 | x32000 | C3 E3 G3 B3 E4 |
+| C7 | x32310 | C3 E3 B♭3 C4 E4 |
+| Am7 | x02010 | A2 E3 G3 C4 E4 |
+| AmMaj7 | x02110 | A2 E3 G♯3 C4 E4 |
+| Am6 | x04210 | A2 F♯3 A3 C4 E4 |
+| Fmaj7 | xx3210 | F3 A3 C4 E4 |
+
+Checks the text depends on: in G7 and C the top two strings are B3 + F4, then C4 + E4 (the tritone closing onto
+a major 3rd, one finger changing strings); from C, x32000 changes C4 to B3 and x32310 changes G3 to B♭3; from Am,
+x02010 changes A3 to G3 and leaves G3 C4 E4 on the top three strings; the walking line is A3, G♯3, G3 on the G
+string (frets 2, 1, 0), then F♯3, F3 on the D string (frets 4, 3).
+
+**Reuse.** `src/view/grips.ts` and the chord-grid drawing.
+
+### `key-chords` (10a) · stepped; the map's own drawing
+
+**Shows.** The key's patch of the map in three steps: (1) the three major triangles with numerals; (2) the three
+minor triangles between them (vi, iii, ii), each new shared edge lit as it appears; (3) the diminished chord as
+the map draws it, a straight chain of two dotted edges, and around everything the app's scale boundary.
+
+**The reader** presses Next and Back; clicks a triangle to hear it.
+
+**Parameter.** `key=C`.
+
+**Numbers.** Am = A (−1, 1), C (0, 0), E (0, 1): shares A–C with F and C–E with C. Em = E (0, 1), G (1, 0),
+B (1, 1): shares E–G with C and G–B with G. Dm = D (−2, 1), F (−1, 0), A (−1, 1): shares F–A with F. Its D is
+(−2, 1), 10/9; G's D is (2, 0), 9/8; they are twins, 81/80 (21.5¢) apart pure and one fret (Chapter 8). B° is
+B (1, 1), D (2, 0) and the F at (3, −1), the twin of the key's F (−1, 0): the chain's two edges are pure minor
+3rds (6/5), and its F is 27/20, a comma above 4/3. With the key's own notes the chord is 45 : 54 : 64 (B–D 6/5,
+D–F 32/27, B–F 64/45).
+
+**Reuse.** `map-piece`; the map's scale boundary and diminished chain (`src/view/mapView.ts`).
+
+### `two-homes` (10b) · interactive, small
+
+**Shows.** The key's seven chords on the map patch of `key-chords`, with numerals. One switch moves the star
+between I and vi. Only the star and the numerals change.
+
+**The reader** flips the switch; clicks a chord to hear it; a play button sounds I–IV–V–I for the home shown
+(C F G C, or Am Dm Em Am).
+
+**Parameter.** `key=C`.
+
+**Numbers.** From C: I ii iii IV V vi vii° = C Dm Em F G Am B°. From A: ♭III iv v ♭VI ♭VII i ii° for the same
+chords. Degrees against A's major scale: C ♭3, F ♭6, G ♭7.
+
+**Reuse.** `map-piece`; the app's numerals for a major and a minor home (the one count, decision 26).
+
+### `functions` (11a) · still; the map's function colors
+
+**Shows.** The key's seven chords on the map patch, filled with the map's own function colors and a three-line
+key: rest (tonic), away (subdominant), pull (dominant).
+
+**The reader** clicks a chord to hear it; clicks two in turn to hear one after the other.
+
+**Parameter.** `key=C`.
+
+**Numbers.** Tonic: C, Am, Em (I, vi, iii). Subdominant: F, Dm (IV, ii). Dominant: G, B° (V, vii°). Shared
+notes: vi–I C E; iii–I E G; ii–IV F A; vii°–V B D; also vi–IV A C and iii–V G B.
+
+**Reuse.** The map's "function" color mode (`src/view/main.ts`).
+
+### `move` (11b, 13b) · interactive; the app's move diagram
+
+**Shows.** Two chords side by side as rows of notes, a line from each note of the first to where it goes in the
+second: level for a note that stays, sloped for one that moves, labeled with the distance in frets. The
+tritone's two notes are drawn heavier.
+
+**The reader** presses play (the two chords, on the frets), then *the two notes* (only the notes that move by a
+half step, then where they land); picks another move from a short list beside the figure.
+
+**Parameters.** `key=C from=G7 to=C` (list: G7 → C, F → C, G7 → Am); `key=Am from=Em to=Am` (list: Em → Am,
+E → Am, E7 → Am, shown side by side when there is room).
+
+**Numbers.**
+
+| Move | Stays | Moves |
+|---|---|---|
+| G7 → C | G | B → C (+1 fret), F → E (−1), D → C or E (2) |
+| F → C | C | F → E (−1), A → G (−2) |
+| G7 → Am | | B → C (+1), F → E (−1), G → A (+2), D → C or E (2) |
+| Em → Am | E | G → A (+2), B → C (+1) |
+| E → Am | E | G♯ → A (+1), B → C (+1) |
+| E7 → Am | E | G♯ → A (+1), D → C (−2), B → C (+1) |
+
+Sounded for *the two notes*: B3 246.94 + F4 349.23, then C4 261.63 + E4 329.63 Hz; in A minor G♯3 207.65 +
+D4 293.66, then A3 220.00 + C4 261.63 Hz. Pure, in the key: B → C and F → E are 16/15 each (111.7¢); the tritone
+64/45 (609.8¢) closes onto 5/4. Into A minor: G♯ → A is 16/15, D → C is 10/9 (182.4¢); G → A is 10/9.
+
+**Reuse.** The move diagram of the Key view's transitions (`src/view/transitions.ts`).
+
+### `add-seventh` (12a) · interactive; a piece of the map
+
+**Shows.** One chord of the key as its triangle on the map patch. A switch, *add the 7*, lights the fourth note
+and the second triangle it completes, and names the chord (C → Cmaj7).
+
+**The reader** flips the switch; plays the chord with and without the 7; picks another chord of the key.
+
+**Parameters.** `key=C chord=C`.
+
+**Numbers.** Cmaj7 = C + Em (sharing E–G); Dm7 = Dm + F (F–A); Em7 = Em + G (G–B); Fmaj7 = F + Am (A–C); G7 =
+G + B° (B–D); Am7 = Am + C (C–E); Bø7 = B° + Dm (D–F). Imaj7 shares three notes with iii7 and with vi7.
+
+**Reuse.** `map-piece`.
+
+### `two-switches` (13a) · interactive; the book's one new figure of Part II
+
+**Shows.** A minor key with two switches, one for the 6 (♭6 / 6) and one for the 7 (♭7 / 7). For the setting
+chosen: its name; the scale on one position of the app's neck, the two movable notes ringed; the key's seven
+chords in a row with their numerals in the one count, the chords that the last switch changed marked.
+
+**The reader** throws a switch; plays the scale (up and down) and the home cadence of the setting (v → i or
+V → i); clicks a chord to hear it.
+
+**Parameter.** `key=Am`.
+
+**Numbers.**
+
+| ♭6 / 6 | ♭7 / 7 | Name | Notes | Steps in frets | Chords |
+|---|---|---|---|---|---|
+| F | G | natural minor | A B C D E F G | 2 1 2 2 1 2 2 | Am B° C Dm Em F G = i ii° ♭III iv v ♭VI ♭VII |
+| F | G♯ | harmonic minor | A B C D E F G♯ | 2 1 2 2 1 3 1 | Am B° C+ Dm E F G♯° = i ii° ♭III+ iv V ♭VI vii° |
+| F♯ | G♯ | melodic (jazz) minor | A B C D E F♯ G♯ | 2 1 2 2 2 2 1 | Am Bm C+ D E F♯° G♯° = i ii ♭III+ IV V vi° vii° |
+| F♯ | G | Dorian | A B C D E F♯ G | 2 1 2 2 2 1 2 | Am Bm C D Em F♯° G = i ii ♭III IV v vi° ♭VII |
+
+Raising the 7 changes the chords on ♭3, 5 and 7; raising the 6 changes those on 2, 4 and 6. Melodic minor
+played downward sounds the same notes as upward (the jazz form); the classical "plain coming down" is said in
+the text, not played.
+
+**Reuse.** The neck renderer; the chord row of the Key panel; the app's scale and numeral code for the four
+settings (`src/core`), so the names and numerals are the app's own.
+
+## New presets of `platform` (10, 12c, 13c)
+
+All given as ratios, as the Chapter 3 specification requires.
+
+- `diminished` (Chapter 10): B D F on a low G. Planks of G2 = 98.00 Hz: 5 → 490.00, 6 → 588.00, 7 → 686.00 Hz.
+  A switch for the F: *harmonic 7* (686.00 Hz, 5 : 6 : 7), *the key's F* (16/9 above G: 696.89 Hz, 27.3¢ above
+  plank 7; the chord is then 45 : 54 : 64, and *find the platform* moves to an F five octaves and a tritone
+  under the B), *the fret's F* (F5 698.46 Hz, 31.2¢ above plank 7). On the frets B4 is 493.88 Hz (13.7¢ above
+  plank 5) and D5 587.33 Hz (2.0¢ under plank 6).
+- `major-7th` (Chapter 12), with a selector for the other three kinds:
+  - major 7th, C E G B = 8 : 10 : 12 : 15 (folded 1 : 5 : 3 : 15) on C. With C3 = 130.81 Hz at plank 8, plank 1
+    is 16.35 Hz; plank 15 is 245.27 Hz (the fret's B3, 246.94 Hz, is 11.7¢ above it) and plank 16 is 261.63 Hz,
+    marked "the root's octave", 16/15 (111.7¢) above plank 15. The pair 15–16 is marked as a rub.
+  - minor 7th, A C E G = 10 : 12 : 15 : 18 (folded 5 : 3 : 15 : 9) on F; the top three are 12 : 15 : 18 =
+    4 : 5 : 6.
+  - dominant 7th, G B D F = 4 : 5 : 6 : 7 (folded 1 : 5 : 3 : 7); with the key's F, 36 : 45 : 54 : 64; the
+    tritone B–F marked (7/5, 582.5¢; in the key 64/45, 609.8¢; on the frets 600¢).
+  - half-diminished, B D F A = 5 : 6 : 7 : 9 on G (folded 5 : 3 : 7 : 9); in the key 45 : 54 : 64 : 80.
+- `minor-with-floor` (Chapter 13): A3 C4 E4 = 220, 264, 330 Hz, planks 10, 12 and 15 of 22 Hz (an F). The button
+  *add the floor* sounds plank 8, 176 Hz (F3; the fret's is 174.61 Hz): 8 : 10 : 12 : 15, an F major 7th chord.
+  A second button swaps E's neighbor in: A C E G♯ = 40 : 48 : 60 : 75 (folded 5 : 3 : 15 : 75), whose platform
+  starts two octaves lower, at 5.5 Hz; inside it C E G♯ = 16 : 20 : 25 (folded 1 : 5 : 25; outer interval
+  772.6¢, 27.4¢ under the fret).
+
+## The sounds of Part II (`::listen`)
+
+String tones on the frets, chords strummed low to high over about 0.15 s, in the grips of the `chord-grids`
+table, unless a line says otherwise. A fretted note n half steps from A4 is 440·2^(n/12).
+
+| id | Chapter | What plays |
+|---|---|---|
+| `three-chords` | 9 | F, C, G, C, 1.5 s each. Then C4 261.63, D4 293.66, E4 329.63, F4 349.23, G4 392.00, A4 440.00, B4 493.88, C5 523.25 Hz, 0.5 s each, the last 1.5 s. |
+| `twins` | 10 (and 8) | As specified for Chapter 8; Chapter 10 gives it a label of its own. |
+| `dim-on-g` | 10 | B3 246.94 + D4 293.66 + F4 349.23 Hz, 3 s. Then the same with G2 98.00 Hz underneath, 3 s (G7 without a doubled root). |
+| `two-rests` | 10 | C, F, G, C, then Am, Dm, Em, Am: 1.2 s each, the last chord of each four 2.5 s. |
+| `around-the-circle` | A | 261.63, 392.00, 293.66, 440.00, 329.63, 493.88, 369.99, 277.18, 415.30, 311.13, 466.16, 349.23, 261.63 Hz (C G D A E B F♯ C♯ G♯ D♯ A♯ F C, each brought into the octave C4–B4), 0.5 s each; then the first and the last together, 2 s: one note, no beat. Drawn as thirteen marks round a ring. |
+| `three-jobs` | 11 | C, F, G, 1.5 s each; 2 s of silence (drawn as a gap); C, 3 s. |
+| `three-endings` | 11 | C F G7 C; C Am F C; C F G7 Am: 1.2 s a chord, the last of each phrase 2.5 s, 1 s between phrases. |
+| `four-sevenths` | 12 | On C3 130.81 Hz, close position, 2 s each: Cmaj7 (+ E3 164.81, G3 196.00, B3 246.94); C7 (B♭3 233.08 in place of B3); Cm7 (E♭3 155.56, G3, B♭3); Cø7 (E♭3, G♭3 185.00, B♭3). |
+| `sus-and-six` | 12 | C (x32010), Csus4 (x33011: C3 F3 G3 C4 F4), C, 1.5 s each. Then C6 (x32210: C3 E3 A3 C4 E4), 2 s, and Am7 (x02010), 2 s. |
+| `three-endings-minor` | 13 | Am Dm Em Am; Am Dm E Am; Am Dm E7 Am: timing as `three-endings`. |
+| `am-to-f` | 13 | Am F G C; Am F E7 Am; F B♭ C7 Am F (B♭ as x13331: B♭2 F3 B♭3 D4 F4): timing as `three-endings`. |
+| `walking-line` | 13 | Am, AmMaj7, Am7, Am6, Fmaj7 in the grips of the table, 1.5 s each, the moving note (A3 220.00, G♯3 207.65, G3 196.00, F♯3 185.00, F3 174.61 Hz) a little louder than the rest. |
+
+## Open points for the builder (Part II)
+
+1. **`::show`.** Part II uses `::show map key=C chord=G7`, `chord=Cmaj7`, `key=Am chord=E7` and `key=G chord=G`:
+   chord names beyond a letter and `m`, which today's parser (`src/book/book.ts`) does not read.
+2. **The circle.** Breakout A's `::show map key=C chord=C` opens the flat map and asks the reader to press
+   "Circle of 5ths". A `view=circle` option would let the page open the circle directly.
+3. **`chord-grids marks=`** is new syntax (`>` between grids, `,` between marked notes).
+4. **Exercises on one's own figure** use the **Figure** kind; none needs a sound of its own.
