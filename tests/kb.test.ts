@@ -237,7 +237,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
     chromatic: /chromatic moves/, circle: /circle of fifths/, closeTriads: /triads on the neck/, color: /color code/, comma: /comma/,
     fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/,
     harmonics: /harmonics/, harmonicsChords: /harmonics and chords/, intervals: /degrees and intervals/, into: /lead into a chord/,
-    inversion: /inversion/, keyBasics: /key basics/, keyChords: /chords between/, keyFundamentals: /three roots/, keyNeck: /neck/,
+    intervalTable: /every fret from a root to its octave/, inversion: /inversion/, keyBasics: /key basics/, keyChords: /chords between/, keyFundamentals: /three roots/, keyNeck: /neck/,
     keyRelative: /relative minor/, keyScale: /seven notes of a major key/, keyTriads: /major triad/, keys: /keys that contain a chord/,
     kingdoms: /relative minor/, majorPentatonic: /major pentatonic/, modes: /mode/, moves: /p, r and l/, pentatonic: /minor pentatonic/,
     readingMap: /reading the map/, readings: /readings/, scale: /scale boundary/, scaleBuilt: /how a scale is built/,
@@ -280,7 +280,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
 // at any level, and not opened by its address: the app's article map holds the finished ones only.
 describe('draft articles are hidden', () => {
   it('no draft is in the article map, so none is listed, searched or opened by its address', () => {
-    expect(DRAFTS.sort()).toEqual(['bluesGreats', 'bluesLeads', 'harmonicsChords', 'intervalTable', 'kingdoms', 'scaleBuilt']);
+    expect(DRAFTS.sort()).toEqual(['bluesGreats', 'bluesLeads', 'harmonicsChords', 'kingdoms', 'scaleBuilt']);
     for (const d of DRAFTS) expect(ARTICLES.has(d), d).toBe(false);
     expect([...ARTICLES.values()].some(a => a.draft)).toBe(false);
   });

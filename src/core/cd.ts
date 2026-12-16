@@ -91,7 +91,7 @@ export const spell = (a: number, b: number) => {
 };
 const KEY_TRIS: [TriKind, number, number, string][] = [['up', 0, 0, 'I'], ['up', -1, 0, 'IV'], ['up', 1, 0, 'V'], ['dn', -1, 0, 'vi'], ['dn', 0, 0, 'iii'], ['dn', -2, 0, 'ii']];
 const MINOR_RN: Record<string, string> = { I: 'III', ii: 'iv', iii: 'v', IV: 'VI', V: 'VII', vi: 'i', 'vii°': 'ii°' };
-const STEPS = { '': [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
+export const STEPS = { '': [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] };
 /** scale degree of the note named nm at absolute fret f, in the key of the home triad */
 export function degreeOf(nm: string, f: number, root: number, kind: '' | 'm') {
   const t = chord(root, kind)[0], L = (s: string) => 'CDEFGAB'.indexOf(s[0]);

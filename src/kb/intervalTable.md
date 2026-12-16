@@ -3,7 +3,6 @@ title: The intervals at a glance
 summary: One table of every fret from a root to its octave: its degree, its interval name, the pure ratio it stands for, whether the fret is sharp or flat of that, and the scales it belongs to.
 group: Scales and modes
 see: intervals, inversion, cents, td, vl
-draft: true
 ---
 
 {{intervalTable}}

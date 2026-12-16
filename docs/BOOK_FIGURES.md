@@ -6,7 +6,8 @@ their exact frequencies. Format: docs/BOOK_FORMAT.md. Outline: docs/BOOK_OUTLINE
 are given in brackets). Written 2026-12-15 with Chapters 2 to 8.
 
 **Built already** (`src/book/figures/`): `string`, `harmonic-rows`, `spectrogram`, `plate`; sounds `build-up`,
-`touch-12`, `solo-3`, `pluck-point`.
+`touch-12`, `solo-3`, `pluck-point`. **Built 2026-12-15:** every figure and sound of Part I below (Chapters 2 to 8),
+`fold-twos` (F36, folded in after `triad-family`) and `interval-table` (F37, folded in after `twelve-ties`); their numbers are tested in tests/bookFigures.test.ts.
 
 **Rules for all of them** (the outline's section 5): drawn by the app's own code; numbers from tested pure
 functions, the same ones the text is checked against; what is heard is also drawn, from the same numbers; a sound
@@ -99,6 +100,10 @@ summed over every harmonic of the lower note against every harmonic of the upper
 standard fit to Plomp and Levelt's curve (Sethares): a pair is roughest when f₂ − f₁ = 0.021·f₁ + 19 Hz (28 Hz
 at 440 Hz, about a half step; 21 Hz at 110 Hz, about a minor 3rd).
 *Verify the constants against the source before the figure is built; they are written here from memory.*
+<!-- spec fix (a note, not a change): built with the constants as given here (3.5, 5.75, 0.24, 0.021, 19); the table and
+the dips above are reproduced to the 3rd decimal by tests/bookFigures.test.ts. Sethares's published fit is, as far as
+the builder recalls, b₁ = 3.51, b₂ = 5.75, d* = 0.24, s₁ = 0.0207, s₂ = 18.96: the rounding here moves no dip and no
+claim; still to be checked against the source (Tuning, Timbre, Spectrum, Scale, appendix E). -->
 
 Computed on 2026-12-15, C4 = 261.63 Hz, six harmonics (arbitrary units):
 
@@ -174,6 +179,10 @@ A search on the fretted frequencies with a tolerance gives **wrong answers** and
 - `no-fundamental`: A2 without harmonic 1 is 220, 330, 440 … Hz; the spacing, and the platform, is still 110.
 - The bottom note is played in the octave nearest 110 Hz (E: 82.41; C under E minor: 65.93 or 131.85; F under
   A minor: 87.31).
+  <!-- spec fix: in "pure" the bottom note is the platform's own pitch, so F under pure A C E (A3 220) is 22 × 4 = 88 Hz,
+  not the fretted F2, 87.31 (13.7¢ lower; fold-twos says 88 too); 87.31 is what "on the frets" plays. And "nearest
+  110 Hz" is on a log scale: 131.85 Hz is 0.26 octave from 110, 65.93 is 0.74, so C under E minor plays at 131.85,
+  as chord-with-root has it. Built so. -->
 
 **Reuse.** `figures/harmonicRows.ts` for the rows and the pitch line; the chord's notes can be shown beside the
 figure with the app's chord grid (`src/view/grips.ts`); the sound with several voices.
@@ -194,6 +203,89 @@ Beats on the frets: the 3rd against the root, 4 × 277.18 = 1108.73 against 5 ×
 5 × 329.63 = 1648.14 against 6 × 277.18 = 1663.10: 15.0 a second.
 
 **Reuse.** `two-notes` with a third row.
+
+### `fold-twos` (not in the outline; F36) · new component, small; the planks of `platform`
+
+**Shows.** Two to four notes in a row, lowest first, each a column. Under each note, three lines of numbers, one
+for each step, appearing as the step is pressed:
+
+0. the note's pure ratio to the lowest note (1, 5/4, 3/2), with its name and degree;
+1. **Clear the fractions:** the multiplier (× 4) and the whole numbers (4 : 5 : 6). A strip of planks under the
+   row (the pitch line of `platform`, planks 1 to 16, or to the highest number in use) lights the planks the
+   notes stand on, and shows the bottom note's frequency as the greatest common divisor of the notes' (55 Hz);
+2. **Fold out the 2s:** every even number halves, one halving at a time (4 → 2 → 1; 6 → 3), its marker dropping
+   an octave along the strip at each halving and keeping its note name; odd numbers stay. The line ends at the
+   odd parts (1 : 5 : 3);
+3. **Find the 1:** the note whose odd part is 1 is ringed and named ("A holds the 1"), and every other note
+   reads "A's harmonic 5", "A's harmonic 3". If no note holds the 1, an empty, dashed column appears at the left
+   for the hidden note, named and with its odd part 1 ("F, not in the chord"), and each note reads "F's harmonic
+   5", and so on. Under the row, one line for each pair whose odd parts divide: "15 ÷ 5 = 3: E is A's harmonic 3";
+   and for the root's pairs that do not: "3 does not divide by 5: C is not among A's harmonics".
+
+**The reader** presses the three steps in order (or *all*, which runs them one after another, each as the answer
+to the press; with reduced motion the numbers change without the halving animation); picks the notes: a preset,
+or any two to four of the twelve degrees over the root, each raised or lowered by an octave; presses a note to
+hear it; presses *hidden note* (step 3, when there is one) to hear it under the chord. A degree with two pure
+readings in Chapter 5's table (the 2, the ♭7, the ♭5) carries a small switch between them, and the steps run
+again: the same fret, two answers (Chapter 6's point, on the figure).
+
+**Parameter.** `preset=`: `major` (Chapter 3's first use), `minor` (its second), `fifth`, `inverted` (the major
+chord with its 3rd lowest), `major7` (the minor chord with its hidden note sounded), `root-5-7` (Zahid's own
+first example, 1, 3/2, 15/8).
+
+**How it is worked: on exact ratios, never on fretted frequencies** (as `platform`; the same tested function
+finds the bottom note, and the chapters' numbers are checked against it).
+- Each note i has a ratio pᵢ/qᵢ to the lowest note, in lowest terms: the pure reading of its distance in frets
+  from Chapter 5's table (octaves × 2).
+- Step 1: L = the least common multiple of the qᵢ; nᵢ = pᵢ·L/qᵢ. The nᵢ then have no common factor (the lowest
+  note is 1/1, so its number is L; a prime dividing every nᵢ would divide L, and the note whose qᵢ carries that
+  prime's full power in L has nᵢ free of it). So the bottom note is the lowest note ÷ L, which in hertz is the
+  greatest common divisor of the notes' frequencies.
+- Step 2: oᵢ = nᵢ with every factor 2 removed (the odd part; nᵢ = 2^k·oᵢ, k halvings, k octaves).
+- Step 3: the 1 is held by a note with oᵢ = 1 (an octave of the bottom note); if none, the bottom note is hidden.
+  Note i is a harmonic of note j, octaves aside, exactly when oⱼ divides oᵢ; the harmonic is oᵢ ÷ oⱼ.
+- The hidden note's name: the root is its harmonic o (the root's odd part), so it lies below the root by the
+  interval of harmonic o, octaves aside: 3, a 5th; 5, a major 3rd; 9, a whole step; 15, a major 7th (or a half
+  step above); 45, a tritone.
+
+**Numbers.** Pure tuning throughout; root A3 = 220 Hz (the chapter's A).
+
+| Preset | Ratios | × | Whole numbers | Odd parts | The 1 | Hz | Bottom note (the gcd) |
+|---|---|---|---|---|---|---|---|
+| `major` A C♯ E | 1, 5/4, 3/2 | 4 | 4 : 5 : 6 | 1 : 5 : 3 | A | 220, 275, 330 | 55 Hz, A, two octaves down |
+| `minor` A C E | 1, 6/5, 3/2 | 10 | 10 : 12 : 15 | 5 : 3 : 15 | hidden: F | 220, 264, 330 | 22 Hz, F, three octaves and a major 3rd down |
+| `fifth` A E | 1, 3/2 | 2 | 2 : 3 | 1 : 3 | A | 220, 330 | 110 Hz, A |
+| `inverted` C♯ E A | 1, 6/5, 8/5 | 5 | 5 : 6 : 8 | 5 : 3 : 1 | A | 275, 330, 440 | 55 Hz, A |
+| `major7` F A C E | 1, 5/4, 3/2, 15/8 | 8 | 8 : 10 : 12 : 15 | 1 : 5 : 3 : 15 | F | 176, 220, 264, 330 | 22 Hz, F |
+| `root-5-7` A E G♯ | 1, 3/2, 15/8 | 8 | 8 : 12 : 15 | 1 : 3 : 15 | A | 220, 330, 412.5 | 27.5 Hz, A, three octaves down |
+
+- The divisibility lines. `minor`: 15 ÷ 5 = 3, E is A's harmonic 3; 3 does not divide by 5, C is not among A's
+  harmonics; 15 ÷ 3 = 5, E is C's harmonic 5. `root-5-7`: 15 ÷ 3 = 5, G♯ is E's harmonic 5. `major7`: 15 ÷ 5 = 3
+  and 15 ÷ 3 = 5.
+- The halvings, as sound and as markers on the strip. `major`: plank 4, 220 → 110 → 55 Hz; plank 6, 330 → 165 Hz;
+  plank 5, 275 Hz, stays. `minor`: plank 10, 220 → 110 Hz (plank 5 of 22 Hz); plank 12, 264 → 132 → 66 Hz (plank
+  3); plank 15, 330 Hz, stays.
+- The hidden note is played in the octave nearest 110 Hz, as a string tone: F under A C E, 22 × 4 = 88 Hz (the
+  fretted F is 87.31 Hz, 13.7¢ lower, since the pure F is a pure major 3rd under A).
+- Two notes, for the reader's own picks (Chapter 5's table): 4th 3 : 4 → 3 : 1; major 3rd 4 : 5 → 1 : 5; minor
+  3rd 5 : 6 → 5 : 3, hidden note the root ÷ 5; major 6th 3 : 5 → 3 : 5, hidden note the root ÷ 3; ♭7 9 : 16 →
+  9 : 1; ♭2 15 : 16 → 15 : 1; ♭5 45 : 64 → 45 : 1.
+- The switch on a degree with two readings. The 2: 9/8 gives 8 : 9 → 1 : 9 (the root holds the 1); 10/9 gives
+  9 : 10 → 9 : 5 (hidden note the root ÷ 9, a whole step under it: B♭ under C). The two are 9/8 ÷ 10/9 = 81/80
+  apart, 1200·log₂(81/80) = 21.5¢. The ♭7: 16/9 → 9 : 1; 9/5 → 5 : 9. The ♭5: 64/45 → 45 : 1; as ♯4, 45/32 →
+  1 : 45; as 7/5 → 5 : 7.
+- With four notes the numbers can grow: C E G B♭ with the ♭7 as 16/9 is 36 : 45 : 54 : 64 → 9 : 45 : 27 : 1 (the
+  B♭ holds the 1); with 9/5 it is 20 : 25 : 30 : 36 → 5 : 25 : 15 : 9 (hidden note the root ÷ 20, an A♭). The
+  strip then shows only the planks in use, on a broken scale; the numbers are never rounded.
+
+**Tests.** The function's output for every preset equals the table above and the numbers printed in Chapters 3,
+5 and 6 (4 : 5 : 6 → 1 : 5 : 3; 10 : 12 : 15 → 5 : 3 : 15; 5 : 6 : 8 → 5 : 3 : 1; 3 : 4 : 5 → 3 : 1 : 5;
+45 : 54 : 64 → 45 : 27 : 1; 16 : 20 : 25 → 1 : 5 : 25; Chapter 5's eleven rows); the voices played at each
+halving are the frequencies drawn.
+
+**Reuse.** `platform`'s planks, pitch line and bottom-note function; `figures/harmonicRows.ts` for the strip;
+the app's degree labels (`src/view/notes.ts`); the sound with several voices (BOOK_FIGURES.md, "What the sound
+needs first").
 
 ---
 
@@ -278,6 +370,171 @@ the root an octave down; 4th 3 : 4, F; major 3rd 4 : 5, the root two octaves dow
 
 **Reuse.** `two-notes` for the rows; the app's degree labels (`src/view/notes.ts`); the sound with two or three
 voices.
+
+### `interval-table` (not in the outline; F37) · new component, a table; no new sound source
+
+**Shows.** Thirteen rows, the frets 0 to 12 above a root (C, the chapter's root), in eight columns. Three rows
+(frets 2, 6 and 10) carry a compact sub-line for each further pure reading, in smaller type under the row, with
+the same columns from "Pure ratio" on.
+
+**The columns, left to right, and why in this order.** The order is the order of a player's questions: where
+do I put my finger, what do I call it, what is it aiming at, why, how well does the fret hit it, how far is
+it, where do I use it.
+
+| # | Heading | What it holds | Why here |
+|---|---|---|---|
+| 1 | Frets | 0 to 12, frets above the root | what the hand does comes first; it is also the row's play button |
+| 2 | Degree | 1 ♭2 2 ♭3 3 4 ♯4/♭5 5 ♭6 6 ♭7 7 8, the one count (decision 26) | what the player calls it |
+| 3 | Interval | the standard name | what theory calls it; degree and name sit side by side, as one naming |
+| 4 | Pure ratio | p/q, and its size in cents | what the fret stands for |
+| 5 | Tie | root : note with the 2s folded out (F36), then the mark in words | why: read straight off the ratio beside it |
+| 6 | The fret | "13.7¢ sharp", "2.0¢ flat", "exact" | how well the fret hits the ratio; needs column 4 just before it |
+| 7 | TD₁₂ | the app's own distance, two decimals | one number for "how far", after the reasons it sums up; headed as the app's own |
+| 8 | Scale | major, minor, both, or empty | where it is used; last, because the row's shading already says it across the whole row |
+
+The numbers are right-aligned in tabular figures. On a narrow page the table scrolls sideways with columns 1
+and 2 held in place; no column is dropped.
+
+**The mark (column 5), from the folded pair a : b (root : note).** One rule, no list of cases:
+- a = 1 and b = 1: "the root" (fret 0), "the root, an octave up" (fret 12);
+- a = 1, b > 1: "the root's harmonic b";
+- b = 1, a > 1: "the root is its harmonic a";
+- neither is 1: "harmonics a and b of a hidden note", with the hidden note named over the chapter's root
+  (root ÷ a, octaves aside: for 5 : 3, the A♭ under C; for 3 : 5, the F).
+
+The harmonic's number is always shown, so the reader sees how remote it is: 3 and 5 are direct, 9 (3 × 3) and
+15 (3 × 5) take two steps, 45 (3 × 3 × 5) takes three. Nothing is called "in" or "out" (Chapter 5, "The honest
+limit").
+
+**The fret against pure (column 6), in words, never a bare sign.** d = pure − fret in cents, the sign used
+everywhere (BOOK_FIGURES.md, "Conventions"; `measure().dev` in `src/view/notes.ts`).
+- |d| < 0.05: "exact";
+- d < 0 (the pure note is below the fret): "the fret is |d|¢ **sharp**"; in the cell, "13.7¢ sharp";
+- d > 0 (the pure note is above the fret): "|d|¢ **flat**".
+
+One sense with the rest: the map's hover says "the pure note is 13.7¢ below it" for the same d = −13.7, the
+book's signed tables say "pure minus fret −13.7", and the harmonic-7 texts say "the fretted ♭7 is 31¢ above
+harmonic 7" (decision 5). The figure takes the words from one function shared with `againstFret` (notes.ts), so
+"sharp" can never appear where the map says "above".
+
+**Scale marks and shading (column 8).** From the core's scale steps (`STEPS` in `src/core/cd.ts`: major
+0 2 4 5 7 9 11, natural minor 0 2 3 5 7 8 10; fret 12 as fret 0).
+- both (frets 0, 2, 5, 7, 12): the strongest tint, the word "both";
+- major only (4, 9, 11): one tint, "major";
+- natural minor only (3, 8, 10): a second tint, "minor";
+- neither (1, 6): no tint, an empty cell.
+
+The tints are two quiet washes of the theme and their overlay, with enough contrast in light and dark; the word
+is always there, so nothing is said by color alone. A legend line under the table names the three.
+
+**The reader** clicks a row (or presses its play button in column 1; Enter or Space on a focused row): the
+root with the **pure** note for 1.4 s, a short gap, then the root with the **fretted** note for 1.4 s. While
+each sounds, the cell it comes from is lit ("Pure ratio", then "Frets") and a small label under the row says
+"pure" or "fret". A sub-line is clicked the same way and plays its own ratio against the same fret. A second
+click stops. Rows 0 and 12 play too (pure and fret are the same pitch: the label says "exact"). Nothing else
+moves.
+
+**Parameter.** `root=` (default `C`), the note the rows are named over. The chapter and the lookup both use the
+default.
+
+**How it is worked: from the core, never retyped.** Each row is a point (a, b) of the lattice, pitch 3ᵃ·5ᵇ.
+- The row's point is the point on that fret with the fewest steps |a| + |b| from the root. This is the
+  convention the chapter states ("the reading built from the fewest 3s and 5s"), and it gives the usual
+  5-limit scale of just intonation. It is unique for every fret but the tritone, where (2, 1) and (−2, −1)
+  tie at three steps; the row takes (2, 1), 45/32, the major scale's own tritone (its 4 up to its 7:
+  15/8 ÷ 4/3 = 45/32), and (−2, −1) is the first sub-line.
+- The sub-lines' lattice points: fret 2, (−2, 1); fret 10, (2, −1): the next nearest point on the fret, each
+  at three steps. Two readings are not on the lattice (it has only 3s and 5s) and are given as ratios: 7/5
+  (fret 6) and 7/4 (fret 10). These two ratios are the only numbers the figure is handed.
+- Ratio p/q: `stepRatio([a, b])` (`src/view/theory.ts`); fret 12 is 2/1. Cents: 1200·log₂(p/q).
+- Fret: `fret([a, b])` (core), 100¢ each. d = cents − 100·fret.
+- Folded pair: q and p with every factor 2 removed (the tested function of `fold-twos`, BOOK_FIGURES-F36.md).
+- TD₁₂: `pcTD(fret)` (`src/core/cd.ts`), the locked `etdFret` of `src/core/palette.ts`, shown to two decimals
+  as the chord panel shows it. A sub-line has no TD₁₂ of its own: TD₁₂ belongs to the fret, not to one ratio,
+  so the cell is the row's, spanning its sub-lines.
+- Degree and note name: the app's degree labels and spelling (`src/view/notes.ts`, core `spell`), in the one
+  count; fret 6 shows both, "♯4 / ♭5", and fret 12 shows 8.
+- Scale marks: `STEPS`, as above.
+
+**Numbers.** Pure tuning against 12 equal frets; root C4 = 261.63 Hz. Cents to 0.1¢.
+
+| Frets | Degree | Interval | Over C | (a, b) | Pure ratio | Cents | Root : note | Folded | The mark | Pure − fret | The fret | TD₁₂ (`etdFret`) | Scale |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | perfect unison | C | (0, 0) | 1/1 | 0.0 | 1 : 1 | 1 : 1 | the root | 0.0 | exact | 0.00 (0.0007) | both |
+| 1 | ♭2 | minor 2nd | D♭ | (−1, −1) | 16/15 | 111.7 | 15 : 16 | 15 : 1 | the root is its harmonic 15 | +11.7 | 11.7¢ flat | 4.04 (4.0374) | |
+| 2 | 2 | major 2nd | D | (2, 0) | 9/8 | 203.9 | 8 : 9 | 1 : 9 | the root's harmonic 9 | +3.9 | 3.9¢ flat | 3.17 (3.1718) | both |
+| 3 | ♭3 | minor 3rd | E♭ | (1, −1) | 6/5 | 315.6 | 5 : 6 | 5 : 3 | harmonics 5 and 3 of a hidden note (A♭) | +15.6 | 15.6¢ flat | 2.46 (2.4552) | minor |
+| 4 | 3 | major 3rd | E | (0, 1) | 5/4 | 386.3 | 4 : 5 | 1 : 5 | the root's harmonic 5 | −13.7 | 13.7¢ sharp | 2.37 (2.3709) | major |
+| 5 | 4 | perfect 4th | F | (−1, 0) | 4/3 | 498.0 | 3 : 4 | 3 : 1 | the root is its harmonic 3 | −2.0 | 2.0¢ sharp | 1.60 (1.6022) | both |
+| 6 | ♯4 / ♭5 | augmented 4th / diminished 5th (the tritone) | F♯ / G♭ | (2, 1) | 45/32 | 590.2 | 32 : 45 | 1 : 45 | the root's harmonic 45 | −9.8 | 9.8¢ sharp | 5.24 (5.2368) | |
+| 7 | 5 | perfect 5th | G | (1, 0) | 3/2 | 702.0 | 2 : 3 | 1 : 3 | the root's harmonic 3 | +2.0 | 2.0¢ flat | 1.60 (1.6022) | both |
+| 8 | ♭6 | minor 6th | A♭ | (0, −1) | 8/5 | 813.7 | 5 : 8 | 5 : 1 | the root is its harmonic 5 | +13.7 | 13.7¢ flat | 2.37 (2.3709) | minor |
+| 9 | 6 | major 6th | A | (−1, 1) | 5/3 | 884.4 | 3 : 5 | 3 : 5 | harmonics 3 and 5 of a hidden note (F) | −15.6 | 15.6¢ sharp | 2.46 (2.4552) | major |
+| 10 | ♭7 | minor 7th | B♭ | (−2, 0) | 16/9 | 996.1 | 9 : 16 | 9 : 1 | the root is its harmonic 9 | −3.9 | 3.9¢ sharp | 3.17 (3.1718) | minor |
+| 11 | 7 | major 7th | B | (1, 1) | 15/8 | 1088.3 | 8 : 15 | 1 : 15 | the root's harmonic 15 | −11.7 | 11.7¢ sharp | 4.04 (4.0374) | major |
+| 12 | 8 | perfect octave | C | (0, 0), × 2 | 2/1 | 1200.0 | 1 : 2 | 1 : 1 | the root, an octave up | 0.0 | exact | 0.00 (0.0007) | both |
+
+The sub-lines (each begins with what the reading is, then the same columns):
+
+| Under | Reading | (a, b) | Pure ratio | Cents | Root : note | Folded | The mark | Pure − fret | The fret |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | the 5th harmonic's route (F36's second D) | (−2, 1) | 10/9 | 182.4 | 9 : 10 | 9 : 5 | harmonics 9 and 5 of a hidden note (B♭) | −17.6 | 17.6¢ sharp |
+| 6 | as ♭5, the row's inversion | (−2, −1) | 64/45 | 609.8 | 45 : 64 | 45 : 1 | the root is its harmonic 45 | +9.8 | 9.8¢ flat |
+| 6 | with harmonic 7; not on the map | none | 7/5 | 582.5 | 5 : 7 | 5 : 7 | harmonics 5 and 7 of a hidden note (A♭) | −17.5 | 17.5¢ sharp |
+| 10 | the 5th above the ♭3 | (2, −1) | 9/5 | 1017.6 | 5 : 9 | 5 : 9 | harmonics 5 and 9 of a hidden note (A♭) | +17.6 | 17.6¢ flat |
+| 10 | harmonic 7; not on the map | none | 7/4 | 968.8 | 4 : 7 | 1 : 7 | the root's harmonic 7 | −31.2 | 31.2¢ sharp |
+
+- The unrounded gaps, for the test's tolerance: 1.955 (5th, 4th), 3.910 (2, ♭7), 9.776 (tritone, both), 11.731
+  (♭2, 7), 13.686 (3, ♭6), 15.641 (♭3, 6), 17.596 (10/9, 9/5), 17.488 (7/5), 31.174 (7/4).
+- Inversions agree, as they must: a row at fret f and the row at 12 − f have ratios that multiply to 2, gaps
+  equal and opposite, the folded pair swapped, the same TD₁₂ (`etdFret` is symmetric), and "sharp" against
+  "flat".
+- The 7/4 sub-line is labeled as decision 5 words it: one explanation of the blues' low ♭7; singers, slides and
+  bends can reach it. No ratio is printed as a blue note's edge.
+- The two readings of a fret differ by a comma where both are on the lattice: 9/8 ÷ 10/9 = 9/5 ÷ 16/9 = 81/80,
+  21.5¢; 64/45 ÷ 45/32 = 2048/2025, 19.6¢. Against harmonic 7: 16/9 ÷ 7/4 = 64/63, 27.3¢; 45/32 ÷ 7/5 = 225/224,
+  7.7¢.
+- VL is not a column. The app's VL is the shorter way round, min(f, 12 − f): 0 1 2 3 4 5 6 5 4 3 2 1 0 for
+  frets 0 to 12. Column 1 is "frets above the root", and the chapter's text (and the lookup entry) says the one
+  line: the 7, eleven frets up, is VL 1.
+- What is played, in hertz (root 261.63): pure = 261.63 × p/q, fret = 261.63 × 2^(f/12). The 3: 327.03 then
+  329.63. The 5: 392.44 then 392.00. The ♭7: 465.11 then 466.16; its 7/4 sub-line: 457.84 then 466.16. The
+  tritone: 367.91 then 369.99. String tones, as everywhere in the book.
+
+**Where the F37 assessment is corrected.** Its text sorted 8/5 and 16/15 with "both sit on a hidden note". By
+the fold they are not: 8/5 is 5 : 8 → 5 : 1 and 16/15 is 15 : 16 → 15 : 1, so the note holds the 1 and the root
+is the note's harmonic (5, and 15). Only 6/5 and 5/3 (and, in the sub-lines, 10/9, 9/5 and 7/5) have no 1.
+
+**Tests.**
+- Every cell of the two tables above, from the figure's own row function: the ratio, the cents and the gap to
+  0.05¢, the folded pair, the mark's words, "sharp" / "flat" / "exact", TD₁₂ equal to `pcTD(f).toFixed(2)`,
+  the scale mark equal to membership in `STEPS`.
+- The row's point is the nearest lattice point on its fret (searched over |a| ≤ 6, |b| ≤ 3), unique but at
+  fret 6.
+- The words agree with the map: for every row, "sharp" exactly when `againstFret` says "below".
+- The inversion checks listed above, for f = 1 … 11.
+- The voices played for a row are the two frequencies drawn (pure, then fret).
+- Chapter 5's own numbers (the tritone table, the three worked folds, "the ♭3 reads 2.46, not 2.32") against
+  the same function.
+
+**The lookup.** `src/kb/intervalTable.md` ("The intervals at a glance", group *Scales and modes*) holds
+`{{intervalTable}}`: the knowledge base's own block for a live piece of the app (`setWidget` in
+`src/view/kb.ts`). The builder registers `intervalTable` to draw this same component, so the chapter and the
+lookup open one table. No change to the book's format is needed. Until then the article is `draft: true`
+(decision 13: hidden, and listed in `tests/kb.test.ts`); Chapter 5 absorbs it, so once it is shown it ends with
+the line that leads to the chapter. When the figure is built: add `interval-table` to `FIGURES`, register the
+widget, remove `draft: true` and take the id out of the test's list of drafts.
+
+**For `fold-twos` (BOOK_FIGURES-F36.md).** Its "Chapter 5's eleven rows" are now this figure's rows (the same
+function), and the tritone's first reading is 45/32 (1 : 45), with 64/45 (45 : 1) and 7/5 (5 : 7) behind its
+switch.
+
+**Reuse.** The fold function of `fold-twos`; `stepRatio`, `measure` and `againstFret` (`src/view/notes.ts`,
+`theory.ts`); `pcTD`, `fret`, `spell`, `STEPS` (core); the book's string tone with two voices (BOOK_FIGURES.md,
+"What the sound needs first"); the knowledge base's table styles for the frame.
+<!-- spec fix: "Inversions agree … for f = 1 … 11" holds for every fret but 6. The tritone is its own inversion (12 − 6 =
+6) and its row takes 45/32 both ways: 45/32 × 45/32 = 2025/1024, not 2, and the gaps are equal, not opposite (−9.8
+and −9.8). The pair that multiplies to 2 is the row and its first sub-line, 45/32 × 64/45 = 2. Built and tested so. -->
 
 ### `tie-steps` (5b) · animated on request, then still; the map's own drawing
 

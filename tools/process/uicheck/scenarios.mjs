@@ -367,6 +367,55 @@ export const SCENARIOS = [
         check(await pg.$eval('.dock-body', e => !e.hidden && e.getBoundingClientRect().height > 60), '"Show me on the neck" leaves the neck folded');
         check(await title(pg) === chord, `the chord picked is "${await title(pg)}", not ${chord}`); } } },
 
+  // (Part I's figures and sounds, Chapters 2 to 8: docs/BOOK_FIGURES.md)
+  { name: 'book-figures', does: 'At Beginner, at 1440×790, open each of Chapters 2 to 8: every figure is drawn, no two of its labels overlap or touch, and its main control answers (a stop picked, a degree clicked, a step pressed, the finger moved, a lap played): what it shows changes. Nothing makes a sound, or even starts the browser\'s audio, until a click asks for it; a figure\'s play button then starts it. Each figure is saved as a picture under .ui-check/shots/book-figures/.',
+    async run(t) {
+      const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => { window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (A) window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } } });
+      await pg.click('button[data-level=beginner]');
+      const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
+      // each figure's main control: what to do, in the figure
+      const MAIN = { 'two-notes': f => f.locator('.book-stops button[data-stop=M3]').click(), 'roughness-curve': f => f.locator('.book-seg button[data-v="1"]').click(),
+        platform: f => f.locator('.book-chip button').first().click(), 'triad-family': f => f.locator('.book-seg button[data-v=frets]').click(),
+        'fold-twos': f => f.locator('.book-figbar .book-btn').first().click(), ruler: async f => { await f.locator('.book-finger').focus(); await pg.keyboard.press('ArrowRight'); },
+        'open-strings': f => f.locator('.book-ostr').first().click(), 'twelve-ties': f => f.locator('.book-deg[data-fret="4"]').click(),
+        'tie-steps': f => f.locator('g.note').nth(2).click(), 'comma-loop': f => f.locator('.book-btn-play').click(), 'price-list': f => f.locator('.book-price').nth(3).click(),
+        walk: f => f.locator('.book-btn[aria-label^="A step right"], .book-btn:has-text("Both Ds")').first().click(), 'map-piece': f => f.locator('g.note').first().click(),
+        window: f => f.locator('.book-seg button[data-v=frets]').click(), 'interval-table': f => f.locator('tr.book-ivt-row[data-f="4"]').click() };
+      const overlaps = el => { const ts = [...el.querySelectorAll('svg text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden'), bad = [];
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
+          if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }
+        return bad; };
+      let seen = 0;
+      for (const ch of ['ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08']) {
+        await pg.goto(new URL(pg.url()).origin + `/?kb=book:${ch}`); await pg.waitForSelector('.kb-page.book-page h2'); await pg.waitForTimeout(250);
+        check(!(await pg.$('.book-missing')), `${ch}: a figure or a sound is still a placeholder`);
+        await pg.evaluate(() => document.querySelectorAll('details.book-sec').forEach(d => { d.open = true; }));   // (the figures in folded sections too)
+        const figs = await pg.$$('figure.book-fig');
+        check(figs.length > 0, `${ch}: no figure drawn`);
+        // first every figure looked at, scrolled past, and nothing clicked: drawn, no labels overlapping, no audio
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue; seen++;
+          await f.evaluate(e => e.scrollIntoView({ block: 'center' })); await pg.waitForTimeout(120);
+          const box = await f.boundingBox(); check(box && box.height > 80 && box.width > 300, `${ch}: the figure ${id} is not drawn (${JSON.stringify(box)})`);
+          const bad = await f.evaluate(overlaps); check(!bad.length, `${ch}: in ${id}, ${bad.slice(0, 3).join('; ')}`);
+          await f.screenshot({ path: `${dir}${ch}-${k + 1}-${id}-${t.target}.png`, timeout: 4000 }).catch(e => check(false, `${ch}: ${id} cannot be pictured: ${String(e.message).split('\n')[0]}`));
+        }
+        check(await pg.evaluate(() => window.__ac) === 0, `${ch}: the audio started before any click`);
+        // then each one's main control
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue;
+          await f.scrollIntoViewIfNeeded();
+          const before = await f.innerHTML(); await MAIN[id](pg.locator('figure.book-fig').nth(k)); await pg.waitForTimeout(350);
+          check(await f.innerHTML() !== before, `${ch}: the figure ${id} does not answer its main control`);
+        }
+        for (const s of await pg.$$('.book-stripbox')) { await s.scrollIntoViewIfNeeded(); await s.screenshot({ path: `${dir}${ch}-listen-${await s.getAttribute('data-strip')}-${t.target}.png` }); }
+      }
+      check(seen >= 17, `only ${seen} of Part I's figures were found`);
+      // a figure's play button starts the sound
+      await pg.goto(new URL(pg.url()).origin + '/?kb=book:ch03'); await pg.waitForSelector('figure[data-fig=triad-family]');
+      const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=triad-family] .book-btn-play').click(); await pg.waitForTimeout(150);
+      check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a figure\'s play button starts no sound'); } },
+
   { name: 'blues', does:'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
     async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
       check(roots.length === 12, `${roots.length} roots offered`);

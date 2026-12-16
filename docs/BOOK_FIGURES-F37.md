@@ -1,5 +1,8 @@
 # The book's figures: `interval-table` (F37)
 
+**Folded into docs/BOOK_FIGURES.md** (Chapter 5, after `twelve-ties`) when the figure was built, 2026-12-15; that copy is
+the living one. This file is kept as the record of F37.
+
 One figure, asked for by Chapter 5 (`::figure interval-table`) and by the lookup's entry "The intervals at a
 glance" (`src/kb/intervalTable.md`, `{{intervalTable}}`), in the shape of docs/BOOK_FIGURES.md; its rules and
 conventions (drawn by the app's own code, numbers from tested pure functions, what is heard is also drawn, a
