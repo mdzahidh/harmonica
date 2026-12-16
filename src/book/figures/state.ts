@@ -2,8 +2,8 @@
 // now (a pluck, or a play button's notes). One state per chapter page; the figures draw from it, and one animation
 // loop runs them only while something moves and only for figures on screen.
 import { DUR, N, TAU, pluck, sounding, survives } from '../modes';
-import { envelope, length, program, stepAt, type Step } from '../listen';
-import { play, type Playing } from '../sound';
+import { envelope, length, program, stepAt, tauOf, type Step, type Voice } from '../listen';
+import { hold, play, type Held, type Playing } from '../sound';
 import type { ListenId } from '../book';
 
 export interface Event { at: number; steps: Step[]; pull: number; listen: ListenId | null; handle: Playing }
@@ -21,6 +21,10 @@ export class BookState {
   private subs = new Set<() => void>();
   private raf = 0;
   private timer = 0;
+  /** a figure's own sound (Chapters 2 to 8): one at a time on the page, with the play buttons' */
+  private fig: Playing | null = null;
+  private drones = new Set<Held>();
+  private own = new Set<() => void>();
   private io: IntersectionObserver | null = typeof IntersectionObserver === 'function'
     ? new IntersectionObserver(es => { for (const e of es) for (const f of this.figs) if (f.el === e.target) f.visible = e.isIntersecting; this.kick(); }) : null;
 
@@ -41,7 +45,7 @@ export class BookState {
     const t = (now - e.at) / 1000, s = stepAt(e.steps, Math.max(0, t));
     if (!s) return null;
     const amps = e.listen ? s.step.amps : s.step.amps.map((a, i) => (this.on[i] && survives(i + 1, this.touch) ? a : 0));
-    return { e, t, local: t - s.t0, step: s.step, i: s.i, amps, env: envelope(Math.max(t - s.t0, 0.02), s.step.dur, TAU) };
+    return { e, t, local: t - s.t0, step: s.step, i: s.i, amps, env: envelope(Math.max(t - s.t0, 0.02), s.step.dur, tauOf(s.step, TAU)) };
   }
   /** the highest strength in what is sounding, so a play button's bars are drawn to one scale */
   eventScale(e: Event) { return Math.max(...e.steps.flatMap(s => s.amps.map(Math.abs))) || 1; }
@@ -56,7 +60,7 @@ export class BookState {
   /** a play button: its notes, drawn as they sound */
   listen(id: ListenId) {
     const was = this.event?.listen;
-    this.stopEvent();
+    this.stopEvent(); this.quiet();
     if (was === id) { this.changed(); return; }
     const steps = program(id);
     this.event = { at: performance.now() + 30, steps, pull: 0.55, listen: id, handle: play(steps) };
@@ -82,5 +86,17 @@ export class BookState {
     };
     if (this.active(performance.now()) && [...this.figs].some(f => f.visible)) this.raf = requestAnimationFrame(tick);
   }
-  dispose() { this.stopEvent(); if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; this.io?.disconnect(); this.figs.clear(); this.subs.clear(); }
+  /** a figure plays its own notes (several voices, a glide): whatever else the page was playing stops first */
+  voice(steps: Step[], gain = 1): Playing {
+    if (this.event) { this.stopEvent(); this.changed(); }
+    this.quiet(); this.fig = play(steps, undefined, gain); return this.fig;
+  }
+  /** stop the figure's own notes */
+  quiet() { this.fig?.stop(); this.fig = null; }
+  /** a held tone (a drone), stopped by its handle, when its figure leaves the screen, at the latest after 30 s, and
+   *  when the page closes */
+  drone(v: Voice[], gain: number): Held { const h = hold(v, gain); this.drones.add(h); const stop = h.stop; h.stop = () => { stop(); this.drones.delete(h); }; return h; }
+  /** something a figure runs (a timer, a frame loop, an observer), ended when the page closes */
+  onDispose(f: () => void) { this.own.add(f); }
+  dispose() { this.quiet(); for (const d of [...this.drones]) d.stop(); for (const f of this.own) f(); this.own.clear(); this.stopEvent(); if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; this.io?.disconnect(); this.figs.clear(); this.subs.clear(); }
 }
