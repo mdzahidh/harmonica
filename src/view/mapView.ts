@@ -10,6 +10,8 @@ import { S, HOME, homeStar } from './svg';
 import { drawn, keyNameIn, noteLines, ordered } from './homeMap';
 import { pureHover } from './notes';
 import { functionOf, type Mark } from './theory';
+/** a map note a figure names itself (the book): drawn by the names it carries */
+export type NamedNote = MapNote & { asNamed?: boolean };
 
 /** A triangle's two names, the fret's plain one first: a root spelled with a double sharp or flat, or as E♯, B♯,
  *  F♭ or C♭, comes second, as the notes' do (RB8). */
@@ -414,7 +416,8 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     const sh = n.root ? 0.15 : 0, y0 = (one ? -0.12 : -0.36) + (dist ? 0 : 0.2) + sh;
     if (n.root) g.append(homeStar(x, y + NR * (y0 - 0.36), FS * 0.95));
     // (the names drawn, a level's: homeMap's noteLines, which the note panel's title follows)
-    const f = fret([n.a, n.b]), { lines, swapped } = noteLines(n.names, f, n.used, L.level ?? 'intermediate', L.home);
+    // (a note a figure names itself, asNamed: its names as given, no level's or key's renaming; the book's flips)
+    const f = fret([n.a, n.b]), { lines, swapped } = (n as NamedNote).asNamed ? { lines: n.names, swapped: false } : noteLines(n.names, f, n.used, L.level ?? 'intermediate', L.home);
     lines.forEach((txt, i) => {
       const lattice = swapped && i === 1 && !beginner;
       g.append(S('text', { x, y: y + NR * (y0 + i * 0.4), 'font-size': FS * 0.8, 'font-weight': lattice ? 500 : 600, 'font-style': lattice ? 'italic' : 'normal',

@@ -233,6 +233,16 @@ describe('the figures in a page answer their controls', () => {
     expect(el.querySelector('.book-move svg')!.getAttribute('aria-label')).toMatch(/^Am to F:/);
     (el.querySelector('.book-btn') as HTMLButtonElement).click(); expect(el.querySelector('.book-move')).toBeNull();
   });
+  it('flip: a note outside the key goes by its chord\'s spelling (the A triangle\'s corner is C♯, not D♭), at every level', async () => {
+    for (const level of ['beginner', 'intermediate', 'advanced'] as const) {
+      const { el } = await mount('flip', { key: 'C', chord: 'C' }, level);
+      (el.querySelector('g.book-edge[data-move=R]') as SVGGElement).dispatchEvent(new Event('click'));   // C → Am: its P neighbour is A major
+      const texts = [...el.querySelectorAll('svg.book-map text')].map(t => t.textContent ?? '');
+      expect(texts.some(t => t.startsWith('C♯')), `${level}: ${texts.join(' | ')}`).toBe(true);
+      expect(texts.some(t => /D♭/.test(t)), `${level}: ${texts.join(' | ')}`).toBe(false);
+      el.remove();
+    }
+  });
   it('neck-triads steps; dominant-of, rings, two-rulers and chord-scale redraw on a pick', async () => {
     const n = await mount('neck-triads', { key: 'C', chords: 'C,Am,F,Dm', set: '3-1' });
     (n.el.querySelector('.book-btn[aria-label="Next step"]') as HTMLButtonElement).click();

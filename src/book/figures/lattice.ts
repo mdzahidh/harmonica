@@ -10,9 +10,13 @@ import type { Level } from '../book';
 import { countMinor } from '../../view/transitions';
 
 /** a lattice point as the map holds it, named and numbered from home (r0, major) */
-export function mapNote([a, b]: Pt, r0: number, home: Pt): MapNote {
+export function mapNote([a, b]: Pt, r0: number, home: Pt, ownSpelling = false): MapNote {
   const f = fret([a - home[0], b - home[1]]);
-  return { a, b, xy: Pflat([a, b]), names: names([a, b]).map(n => `${n} (${degreeOf(n, fret([a, b]), r0, '')})`),
+  // (ownSpelling: a note outside the key goes by the grid's own spelling alone, the one its chords spell it by: the
+  // A major triangle's top corner is C♯, its 3rd, not the key's ♭2, D♭; Chapter 14's flips)
+  const nm = names([a, b])[0], deg = degreeOf(nm, fret([a, b]), r0, '');
+  const own = ownSpelling && /[♯♭]/.test(deg) ? [nm] : null;
+  return { ...(own ? { asNamed: true } : {}), a, b, xy: Pflat([a, b]), names: own ?? names([a, b]).map(n => `${n} (${degreeOf(n, fret([a, b]), r0, '')})`),
     vl: Math.min(f, 12 - f), td12: 0, used: true, root: a === home[0] && b === home[1], tritoneEnd: false };
 }
 /** the map's triangles for a key (its own places, no repeats), by chord name: "C", "Am" */
@@ -23,7 +27,9 @@ export function keyTriangles(r0: number, kind: '' | 'm' = ''): Map<string, MapTr
 
 export interface LatticeOpts { tris?: MapTriangle[]; onNote?: (p: Pt) => void; onTri?: (t: MapTriangle) => void; color?: 'off' | 'mm' | 'fn';
   /** (Part II) the key's scale boundary and its diminished chord's chain, as the map draws them; a click on that chord's name */
-  scale?: boolean; pickDim?: () => void }
+  scale?: boolean; pickDim?: () => void;
+  /** a note outside the key by the grid's own spelling, no degree (the chords around it spell it so) */
+  ownSpelling?: boolean }
 export interface Lattice { svg: SVGSVGElement; handle: MapHandle; over: SVGGElement; /** a layer under the notes, over the triangles */ under(): SVGGElement; draw(points: Pt[], o?: LatticeOpts): void; fit(points: Pt[], pad?: number, minW?: number): void }
 
 /** the map drawn on the points given (home: r0's point), and a layer over it for the figure's own marks */
@@ -38,7 +44,7 @@ export function lattice(label: string, r0: number, home: Pt, level: Level, kind:
     svg, over, get handle() { return handle; },
     under() { return (svg.querySelector('g.tris') ?? svg) as SVGGElement; },
     draw(points, o = {}) {
-      const model: MapModel = { ...base, notes: points.map(p => mapNote(p, r0, home)), triangles: o.tris ?? [] };
+      const model: MapModel = { ...base, notes: points.map(p => mapNote(p, r0, home, !!o.ownSpelling)), triangles: o.tris ?? [] };
       handle = renderMap(svg, model, DEFAULT_ENCODING, { ...L, color: o.color ?? 'mm', scale: !!o.scale, pickDim: o.pickDim }, t => o.onTri?.(t), o.onNote ? p => o.onNote!(p) : undefined);
       svg.append(over);
     },

@@ -37,7 +37,7 @@ export function flip(st: BookState, p: Record<string, string>, level: Level): HT
   const draw = (moved = false) => {
     const ms = moves(cur), all = [cur, ...ms.map(m => m.target)];
     const pts = [...new Map(all.flatMap(t => tri(...t.place)).map(q => [q.join(), q as Pt])).values()];
-    lat.draw(pts, { tris: all.map(t => triangleOf(t, r0)), onTri: t => { const m = ms.find(x => x.target.place.join() === t.place.join()); if (m) go(m); } });
+    lat.draw(pts, { ownSpelling: true, tris: all.map(t => triangleOf(t, r0)), onTri: t => { const m = ms.find(x => x.target.place.join() === t.place.join()); if (m) go(m); } });
     lat.fit(pts, 0.45);
     lat.svg.querySelectorAll('g.tris > g.tri').forEach((g, i) => { g.classList.toggle('book-ghost', i > 0); if (i === 0 && moved && !still()) g.classList.add('book-flipin'); });
     // each edge of the chord: a wide target, and its letter at its middle
