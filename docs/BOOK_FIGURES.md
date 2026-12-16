@@ -747,7 +747,8 @@ rounding of G2 = 97.999 Hz, whose fifth harmonic is 489.99 Hz):
 - `add-seventh`: Bø7's Dm is drawn on the chain's D–F edge, the triangle (dn, 2, −1), whose A is 27/16, a comma above the
   key's A (5/3); G7's F is the chain's own (3, −1).
 - `platform`: `diminished` has a three-way switch for the F (harmonic 7, the key's, the fret's) beside *pure / on the
-  frets*; `major-7th` offers six tunings (the dominant and the half-diminished each with harmonic 7 and in the key), all
+  frets*; the key's F is drawn on G's platform like the fret's, with its distance from plank 7 said (27.3¢; RR3C1), and
+  *Find the platform* still finds its own 45 : 54 : 64; `major-7th` offers six tunings (the dominant and the half-diminished each with harmonic 7 and in the key), all
   on C3 = 130.81 Hz, so the minor 7th's A is 5/3 of C3 (218.02 Hz) and its floor 21.80 Hz; `minor-with-floor` is a
   three-way switch (A C E, add the floor, add G♯). The inner C E G♯ = 16 : 20 : 25 is in the text only.
 - `around-the-circle`: the thirteen marks round a ring replace the play button's strip. `dim-on-g` and `four-sevenths`
@@ -803,9 +804,9 @@ notes, one grid after the next.
 **Parameters.** `chords=F,C,G` (the app's names: `Am`, `B°`, `G7`, `Cmaj7`, `Bø7`, `AmMaj7`, `Am6`). `marks=`
 names the note to ring in each grid, in order: `B>C,F>E` rings B and F in the first grid and C and E in the
 second; `A>G♯>G>F♯>F` rings one note in each of five grids.
-
 `numerals=off` shows the names only, for a row the chapter does not read in its key (Chapter 12's C7, which the
 text calls the V7 of F; Chapter 13's walking line, one chord throughout).
+
 **The grips the chapters name** (the figure should show these; all others are the app's first open shape):
 
 | Chord | Grip | Notes, low to high |
@@ -858,8 +859,8 @@ D–F 32/27, B–F 64/45).
 **Shows.** The key's seven chords on the map patch of `key-chords`, with numerals. One switch moves the star
 between I and vi. Only the star and the numerals change.
 
-**The reader** flips the switch; clicks a chord to hear it; a play button sounds I–IV–V–I for the home shown
-(C F G C, or Am Dm Em Am).
+**The reader** flips the switch; clicks a chord to hear it; a play button sounds the chords on the home's 1, 4 and 5 and
+home again, and is named by their numerals: *Play I–IV–V–I* (C F G C) or *Play i–iv–v–i* (Am Dm Em Am) (RR3C2).
 
 **Parameter.** `key=C`.
 
@@ -987,7 +988,7 @@ table, unless a line says otherwise. A fretted note n half steps from A4 is 440�
 | `twins` | 10 (and 8) | As specified for Chapter 8; Chapter 10 gives it a label of its own. |
 | `dim-on-g` | 10 | B3 246.94 + D4 293.66 + F4 349.23 Hz, 3 s. Then the same with G2 98.00 Hz underneath, 3 s (G7 without a doubled root). |
 | `two-rests` | 10 | C, F, G, C, then Am, Dm, Em, Am: 1.2 s each, the last chord of each four 2.5 s. |
-| `around-the-circle` | A | 261.63, 392.00, 293.66, 440.00, 329.63, 493.88, 369.99, 277.18, 415.30, 311.13, 466.16, 349.23, 261.63 Hz (C G D A E B F♯ C♯ G♯ D♯ A♯ F C, each brought into the octave C4–B4), 0.5 s each; then the first and the last together, 2 s: one note, no beat. Drawn as thirteen marks round a ring. |
+| `around-the-circle` | A | 261.63, 392.00, 293.66, 440.00, 329.63, 493.88, 369.99, 277.18, 415.30, 311.13, 466.16, 349.23, 261.63 Hz (C G D A E B F♯ D♭ A♭ E♭ B♭ F C, named as the app's circle names them (RR3C3), each brought into the octave C4–B4), 0.5 s each; then the first and the last together, 2 s: one note, no beat. Drawn as thirteen marks round a ring. |
 | `three-jobs` | 11 | C, F, G, 1.5 s each; 2 s of silence (drawn as a gap); C, 3 s. |
 | `three-endings` | 11 | C F G7 C; C Am F C; C F G7 Am: 1.2 s a chord, the last of each phrase 2.5 s, 1 s between phrases. |
 | `four-sevenths` | 12 | On C3 130.81 Hz, close position, 2 s each: Cmaj7 (+ E3 164.81, G3 196.00, B3 246.94); C7 (B♭3 233.08 in place of B3); Cm7 (E♭3 155.56, G3, B♭3); Cø7 (E♭3, G♭3 185.00, B♭3). |

@@ -86,7 +86,7 @@ Its outer notes, B and F, are six frets apart. That is the tritone of [[ch05]], 
 Now use the platform. B and D are planks 5 and 6 of a low G: they are the G chord's own 3 and 5. And F is close to G's plank 7.
 
 ::figure platform preset=diminished
-  > B, D and F on the series of a low G. B and D stand on planks 5 and 6. Plank 7 is drawn where G's harmonic 7 really is; the F stands a little above it. Switch between "the key's F" and "the fret's F" to see how far.
+  > B, D and F on the series of a low G. B and D stand on planks 5 and 6, and the figure opens with F on plank 7, G's harmonic 7. Switch to "The key's F" and "The fret's F" to see how far above it each one stands.
 
 Close, and not on it. The key's own F is a little over a quarter of a fret above plank 7, and the fretted F nearly a third.
 
@@ -109,7 +109,7 @@ The map draws a third. Its chain of two dotted edges is two pure minor 3rds, 25 
 
 The first reading is why the chord is heard as part of G's. The second is what the key's own notes give. Its series starts on an F five octaves and a tritone below the B: far too deep a platform to fuse on.
 
-{practice} Reading vii° as V7 without its root is the standard textbook reading.
+{practice} Reading vii° as V7 without its root is a standard textbook reading.
 
 :::
 
@@ -161,7 +161,7 @@ Against A's major scale, C is the ♭3, F is the ♭6 and G is the ♭7. So the 
 
 Three minor chords, on i, iv and v. Those are the minor key's own three.
 
-The G in v is two frets under home, with nothing to lead up to it. So minor-key music usually borrows a G♯ at an ending, which turns v into E or E7. That chord lies just outside the scale boundary, and [[ch13]] is about it.
+The G in v is two frets under home: the key has no note one fret under A to lead up to it. So minor-key music usually borrows a G♯ at an ending, which turns v into E or E7. That chord lies just outside the scale boundary, and [[ch13]] is about it.
 
 {practice} Classical textbooks count the minor scale's own steps and write III, VI and VII for the same three chords. It is the same harmony, counted another way.
 
@@ -177,14 +177,14 @@ On the map the relative minor is the same patch with the star moved. The paralle
 
 :::math The minor scale from its own home | What are the pure ratios of A minor, counted from A?
 
-The key's notes over C are 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8. Divide each by A = 5/3 and bring it into one octave:
+The key's notes over C are 1, 9/8 (or 10/9: the two Ds), 5/4, 4/3, 3/2, 5/3, 15/8. Take D = 10/9, divide each by A = 5/3 and bring it into one octave:
 
 | Note | A | B | C | D | E | F | G |
 |---|---|---|---|---|---|---|---|
 | Degree | 1 | 2 | ♭3 | 4 | 5 | ♭6 | ♭7 |
 | Ratio | 1 | 9/8 | 6/5 | 4/3 | 3/2 | 8/5 | 9/5 |
 
-This is the **natural minor** scale. The 4 comes out as 4/3 only with D = 10/9, the lower of the two Ds: (2 × 10/9) ÷ 5/3 = 4/3. With it, i, iv and v are all 10 : 12 : 15.
+This is the **natural minor** scale. The 4 comes out as 4/3 only with the lower of the two Ds: (2 × 10/9) ÷ 5/3 = 4/3. With it, i, iv and v are all 10 : 12 : 15.
 
 The key's tritone: F above B is 8/3 ÷ 15/8 = 64/45 (609.8¢); B above F is 15/8 ÷ 4/3 = 45/32 (590.2¢). On the frets both are 600¢: the tritone is the one interval that is its own inversion.
 
@@ -192,7 +192,7 @@ The key's tritone: F above B is 8/3 ÷ 15/8 = 64/45 (609.8¢); B above F is 15/8
 
 ## Now on your guitar
 
-You need the open C, Dm, Em, F, G and Am chords.
+You need the first-position C, Dm, Em, F, G and Am chords.
 
 1. **Up the scale.** Play C, Dm, Em, F, G, Am, one strum each, and say the numerals as you go. For B°, play only the top three strings: xxx431.
 2. **Home on C.** Play C, F, G, C. Let the last chord ring.
@@ -224,11 +224,11 @@ The key's row of the map runs F, C, G, D, a 5th at each step. Keep going and som
 
 ## In short
 
-{worked out} The key's seven notes make seven chords: three major, three minor, one diminished. ii needs the lower of the key's two Ds. The diminished chord's outer notes are the key's only tritone; its notes are planks 5, 6 and 7 of the key's 5, with the F above plank 7. The relative minor has the same notes and the same chords.
+{worked out} The key's seven notes make seven chords: three major, three minor, one diminished. ii needs the lower of the key's two Ds. The diminished chord's outer notes are the key's only tritone; its B and D are planks 5 and 6 of the key's 5, and its F is close to plank 7, a little above it. The relative minor has the same notes and the same chords.
 
 {hearing research} A minor chord is smooth and less firmly one note than a major chord (Chapter 3).
 
 {practice} Which of the two homes a piece takes is the music's choice. Small numerals for minor chords, ° for diminished, and a flat before a numeral in a minor key are conventions; this book counts every key against the major scale of its home note.
 
-<!-- verify: the outline's hearing-research line "the diminished chord has the least certain root of the seven" is not printed: no source was opened for it. The chapter says only what is derived (its series; that it has no perfect 5th is implied by the tritone) and the textbook reading as practice. -->
-<!-- verify: "Reading vii° as V7 without its root is the standard textbook reading" is stated as practice without a source opened today (it is in the app's own v7 and function articles). -->
+<!-- checked 2026-12-15 (review RR3C): the outline's hearing-research line "the diminished chord has the least certain root of the seven" is not printed: no source was opened for it. The chapter says only what is derived (its series; that it has no perfect 5th is implied by the tritone) and the textbook reading as practice. -->
+<!-- checked 2026-12-15 (review RR3C): "Reading vii° as V7 without its root is a standard textbook reading" is stated as practice. It is one standard reading (Riemann's dominant 7th with its root omitted; Piston's incomplete dominant 7th); other textbooks treat vii°6 as its own chord, so the chapter says "a", not "the". -->

@@ -12,7 +12,10 @@ import type { BookState } from './state';
 /** one note: its name, its fret (half steps from A4) and its pure pitch as a ratio to the preset's reference */
 export interface RNote { name: string; n: number; r: Ratio; /** sounded on its fret in either tuning (the fret's F) */ fretted?: true }
 /** a tuning of the chord: its notes; marks: a plank named ("the root's octave"), a pair marked as a rub, a tritone */
-export interface Variant { id: string; label: string; notes: RNote[]; mark?: { plank?: [number, string]; rub?: [number, number]; tritone?: [string, string] } }
+export interface Variant { id: string; label: string; notes: RNote[];
+  /** drawn on another tuning's platform, not its own: that tuning's id, and what its notes off a plank are called ("The key’s") */
+  on?: { variant: string; say: string };
+  mark?: { plank?: [number, string]; rub?: [number, number]; tritone?: [string, string] } }
 export interface RPreset { id: string; name: string; ref: number; variants: Variant[] }
 const nt = (name: string, n: number, p: number, q = 1): RNote => ({ name, n, r: reduce([p, q]) });
 /** half steps from A4 */
@@ -21,7 +24,7 @@ export const RATIO_PRESETS: Record<string, RPreset> = {
   // Chapter 10: B D F on G2, harmonics 5, 6, 7; or with the key's F (16/9 above G, 45 : 54 : 64)
   diminished: { id: 'diminished', name: 'B° on a low G', ref: fretHz(G2), variants: [
     { id: 'h7', label: 'F as harmonic 7', notes: [nt('B', 2, 5), nt('D', 5, 6), nt('F', 8, 7)] },
-    { id: 'key', label: 'The key’s F', notes: [nt('B', 2, 5), nt('D', 5, 6), nt('F', 8, 64, 9)] },
+    { id: 'key', label: 'The key’s F', notes: [nt('B', 2, 5), nt('D', 5, 6), nt('F', 8, 64, 9)], on: { variant: 'h7', say: 'The key’s' } },
     { id: 'fret', label: 'The fret’s F', notes: [nt('B', 2, 5), nt('D', 5, 6), { ...nt('F', 8, 7), fretted: true }] },
   ] },
   // Chapter 12: the four kinds of 7th chord
@@ -45,6 +48,17 @@ export function ratioPlatform(pre: RPreset, v: Variant) {
   const p = platform(v.notes.map(x => x.r)), lowest = Math.min(...v.notes.map(x => val(x.r)));
   return { planks: p.planks, base: (pre.ref * lowest) / Math.min(...p.planks), odd: p.planks.map(k => oddPart(k).odd) };
 }
+/** the platform a tuning is drawn on: its own, or the one it is measured against (the key's F against G's planks 5 : 6 : 7) */
+export function shownPlatform(pre: RPreset, v: Variant) {
+  return ratioPlatform(pre, (v.on && pre.variants.find(x => x.id === v.on!.variant)) || v);
+}
+/** the notes of a tuning that stand off the planks it is drawn on, each with its distance in cents from the nearest:
+ *  the fret's F (31.2¢ above plank 7) and the key's F (27.3¢ above it) */
+export function offPlanks(pre: RPreset, v: Variant) {
+  const pl = shownPlatform(pre, v);
+  return v.notes.map(x => { const p = pitchOf(pre, x, true) / pl.base, k = Math.round(p); return { name: x.name, who: x.fretted ? 'The fret’s' : v.on?.say ?? '', plank: k, cents: ct(p / k) }; })
+    .filter(x => x.who && Math.abs(x.cents) >= 1);
+}
 /** a note's pitch: pure (its ratio to the reference), or its fret */
 export const pitchOf = (pre: RPreset, x: RNote, pure: boolean) => (pure && !x.fretted ? pre.ref * val(x.r) : fretHz(x.n));
 export { centsWords };
@@ -66,14 +80,15 @@ export function platformTwo(st: BookState, params: Record<string, string>): HTML
   const find = button('Find the platform', null, () => {
     const pl = ratioPlatform(pre, v), b = nearA2(pl.base), f = pure ? b : fretHz(Math.round(12 * Math.log2(b / 440)));
     st.voice([{ amps: [], dur: 2.5, voices: [tone(f)] }]);
-    draw(`The bottom note: ${pl.base.toFixed(2)} Hz (plank 1), played ${f.toFixed(2)} Hz. The notes stand on planks ${pl.planks.join(' : ')}.`);
+    draw(`The bottom note: ${pl.base.toFixed(2)} Hz (plank 1), played ${f.toFixed(2)} Hz. The notes stand on planks ${pl.planks.join(' : ')}.`, true);
   }, { cls: 'book-btn-main' });
   const pick = choice('Tuning', pre.variants.map(x => [x.id, x.label] as [string, string]), v.id, id => { v = pre.variants.find(x => x.id === id)!; draw(); });
   const mode = choice('Pitch', [['pure', 'Pure'], ['frets', 'On the frets']], 'pure', m => { pure = m === 'pure'; draw(); });
 
-  function draw(say = '') {
+  /** `self`: on the tuning's own platform (what "Find the platform" found), where it is otherwise drawn on another's */
+  function draw(say = '', self = false) {
     g.replaceChildren();
-    const pl = ratioPlatform(pre, v), fs = v.notes.map(x => pitchOf(pre, x, pure)), pos = fs.map(f => f / pl.base);
+    const pl = self ? ratioPlatform(pre, v) : shownPlatform(pre, v), fs = v.notes.map(x => pitchOf(pre, x, pure)), pos = fs.map(f => f / pl.base);
     const extra = v.mark?.plank?.[0] ?? 0;
     const top = Math.min(128, Math.max(16, 2 ** Math.ceil(Math.log2(Math.max(...pos, extra) * 1.02))));
     const X = logX(0.85, top * 1.04, X0, X1), AY = 40 + fs.length * 30;
@@ -112,7 +127,7 @@ export function platformTwo(st: BookState, params: Record<string, string>): HTML
       tt = ` The tritone ${mk.tritone.join('–')}: ${ratio}${c.toFixed(1)}¢.`;
     }
     const folded = pl.odd.join(' : ');
-    const off = order.filter(i => v.notes[i].fretted).map(i => ` The fret’s ${v.notes[i].name} is ${centsWords(ct(pos[i] / Math.round(pos[i])))} plank ${Math.round(pos[i])}.`).join('');
+    const off = offPlanks(pre, v).map(x => ` ${x.who} ${x.name} is ${centsWords(x.cents)} plank ${x.plank}.`).join('');
     out.textContent = say || (pure ? `Planks ${pl.planks.join(' : ')} of ${pl.base.toFixed(2)} Hz (folded ${folded}).${off}${tt}` + (mk?.rub ? ` Planks ${mk.rub.join(' and ')} are a half step apart: a rub.` : '')
       : `On the frets: ${notesSaid.join(', ')}.${tt}`);
     pb.sync();

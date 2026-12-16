@@ -17,7 +17,7 @@ absorbs: [keyBasics@three-chords, keyFundamentals@three-roots, keyTriads@three-t
 
 ## Three chords, a thousand songs {#three-chords}
 
-You know songs that use three chords and never need a fourth. Folk songs, hymns, the blues, most of early rock and roll.
+You know songs that use three chords and never need a fourth. Folk songs, hymns, most of early rock and roll.
 
 It is not laziness. Those three chords hold every note of the key the song is in. This chapter builds them, and the scale falls out on the way.
 
@@ -42,7 +42,7 @@ Now give each root its own harmonics 3 and 5. That is the major chord of [[ch03]
 | C | E | G | C E G |
 | G | B | D | G B D |
 
-Three chords, and each one fuses. On the map they are the three triangles you found at the end of [[ch08]].
+Three chords, and each one fuses. On the map they are the three triangles of the worked example in [[ch08]].
 
 ## Count the notes {#count-the-notes}
 
@@ -153,7 +153,7 @@ C is note 1 of its scale, F is note 4 and G is note 5. So the three chords are *
 | In G | G | C | D |
 | In A | A | D | E |
 
-The numerals say what the letters cannot: the job is the same in every key. "One, four, five" in G is G, C and D, built the same way: C E G, G B D and D F♯ A. The map marks every chord of the key with its numeral.
+The numerals say what the letters cannot: the job is the same in every key. "One, four, five" in G is G, C and D, built the same way: G B D, C E G and D F♯ A. The map marks every chord of the key with its numeral.
 
 :::intermediate Why numerals | Why number a key's chords instead of naming them?
 
@@ -180,7 +180,7 @@ The key of C, from nothing but three chords.
 
 ## Now on your guitar
 
-You need the open C, F and G chords.
+You need the first-position C, F and G chords.
 
 1. **Three chords.** Play C, F, G, C, four slow strums each.
 2. **Seven notes.** Hold each chord and pick its strings one at a time, saying the notes: C E G, then F A C, then G B D. You have just said the whole scale.
@@ -222,5 +222,5 @@ Look again at the map. Between the three triangles that point up, there are tria
 <!-- sources (checked 2026-12-15):
 - Roman numerals: https://en.wikipedia.org/wiki/Roman_numeral_analysis ("The earliest usage of Roman numerals may be found in the first volume of Johann Kirnberger's Die Kunst des reinen Satzes in 1774"; Vogler 1778; "Gottfried Weber's Versuch einer geordneten Theorie der Tonsetzkunst (1817–21) is often credited with popularizing the method"; he "introduced the usage of large capital numerals for major chords, small capitals for minor"). The chapter says "late 18th century" and "usually credited", and names no first user.
 -->
-<!-- verify: "Which came first" names no person and no date. The outline's "Rameau and after" for reading the scale as three chords, and any date for Pythagorean tuning's use in practice, were not opened in a source and are not printed. -->
-<!-- verify: "subdominant" explained as "the dominant below" (the 5th under the tonic) is the reading most textbooks give and the one Rameau's sous-dominante is usually said to carry; no source was opened for the word's history, and the chapter gives no name or date for it. -->
+<!-- checked 2026-12-15 (review RR3C): "Which came first" names no person and no date. The outline's "Rameau and after" for reading the scale as three chords, and any date for Pythagorean tuning's use in practice, were not opened in a source and are not printed. -->
+<!-- checked 2026-12-15 (review RR3C): "subdominant" explained as "the dominant below" (the 5th under the tonic) is the reading most textbooks give and the one Rameau's sous-dominante is usually said to carry; no source was opened for the word's history, and the chapter gives no name or date for it. -->

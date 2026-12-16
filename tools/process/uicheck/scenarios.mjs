@@ -516,6 +516,9 @@ export const SCENARIOS = [
           await f.scrollIntoViewIfNeeded();
           const before = await f.innerHTML(); await MAIN[id](pg.locator('figure.book-fig').nth(k)); await pg.waitForTimeout(350);
           check(await f.innerHTML() !== before, `${ch}: the figure ${id} does not answer its main control`);
+          // (RR3C2, RR3C1) with A minor as home the button names what it plays; the key's F is said against plank 7
+          if (id === 'two-homes') { const b = (await f.$eval('.book-btn-play', e => e.textContent)).trim(); check(b === 'Play i–iv–v–i', `${ch}: with A minor as home the play button reads "${b}"`); }
+          if (id === 'platform' && ch === 'ch10') { const r = await f.$eval('.book-readout', e => e.textContent); check(/The key’s F is 27\.3¢ above plank 7\./.test(r), `${ch}: the key’s F is not said against plank 7: "${r}"`); }
           await f.screenshot({ path: `${dir}${ch}-${k + 1}-${id}-after-${t.target}.png`, timeout: 4000 }).catch(() => {});
         }
         for (const s of await pg.$$('.book-stripbox[data-strip=around-the-circle]')) { await s.scrollIntoViewIfNeeded(); await s.screenshot({ path: `${dir}${ch}-ring-${t.target}.png` }); }

@@ -18,9 +18,9 @@ absorbs: [circle@one-ring]
 
 The key's row of the map runs F, C, G, D: a 5th to the right at every step. Nothing stops it there. Keep stepping right from C:
 
-**C G D A E B F♯ C♯ G♯ D♯ A♯ F C**
+**C G D A E B F♯ D♭ A♭ E♭ B♭ F C**
 
-Twelve steps, and on your guitar you are back on C. Twelve 5ths are 12 × 7 = 84 frets, and 84 frets are exactly seven octaves.
+Twelve steps, and on your guitar you are back on C. (At F♯ the names change sides: on the frets F♯ and G♭ are one note, and the row goes on from G♭ in flats.) Twelve 5ths are 12 × 7 = 84 frets, and 84 frets are exactly seven octaves.
 
 ::listen around-the-circle "Hear twelve 5ths on the frets come home"
   > Twelve steps of a 5th from C, each note brought back into one octave. The thirteenth note is the C you started on.
@@ -42,9 +42,9 @@ The result is the **circle of fifths**, the diagram players already know. It is 
 
 The app keeps the triangles when it rolls the map up, so its circle has three rings of notes.
 
-The middle ring is the 5ths. Outside it are the major 3rds, so the chords there are the ones the map shows above the key's row: the key's six chords sit together at the top, outlined, with their numerals. Inside are the minor 3rds, with the chords of the parallel minor: in C, Cm, Fm, A♭ and E♭.
+The middle ring is the 5ths. Outside it are the major 3rds, so the chords there are the ones the map shows above the key's row: the key's six chords sit together at the top, with their numerals. Turn on **Scale boundary** as well, and an outline rings the six. Inside are the minor 3rds, with the chords of the parallel minor: in C, Cm, Fm, A♭ and E♭.
 
-Cross the middle ring and a chord flips between major and minor: G and Gm. The key's diminished chord is the straight red line on the right.
+Cross the middle ring and a chord flips between major and minor: G and Gm. With Scale boundary on, the key's diminished chord is the straight red band at the upper right, from B through D to F.
 
 ## Reading the circle
 
@@ -54,9 +54,9 @@ Cross the middle ring and a chord flips between major and minor: G and Gm. The k
 
 **The ends of the seven are the tritone.** F and B are six steps apart on a ring of twelve: straight across from each other. The key's one tritone ([[ch10]]) is its two ends.
 
-:::intermediate Sharps and flats, counted | How many sharps does a key have?
+:::intermediate Sharps and flats, counted | How many sharps does a major key have?
 
-As many as its steps clockwise from C. Each step adds one, and the new sharp is always the new key's 7.
+As many as its home's steps clockwise from C. (A minor key has its relative major's.) Each step adds one, and the new sharp is always the new key's 7.
 
 | Clockwise from C | G | D | A | E | B | F♯ |
 |---|---|---|---|---|---|---|
@@ -68,7 +68,7 @@ As many as its steps clockwise from C. Each step adds one, and the new sharp is 
 | Flats | 1 | 2 | 3 | 4 | 5 | 6 |
 | The newest | B♭ | E♭ | A♭ | D♭ | G♭ | C♭ |
 
-At the bottom of the circle, F♯ with six sharps and G♭ with six flats are the same six frets. The list of a key's sharps or flats, written at the start of a line of music, is its **key signature**.
+At the bottom of the circle, F♯ with six sharps and G♭ with six flats are the same seven frets under two sets of names. The list of a key's sharps or flats, written at the start of a line of music, is its **key signature**.
 
 :::
 
@@ -125,7 +125,7 @@ Each key is seven in a row with its home second from the left. The two keys shar
 
 - **Map** Roll the map into the circle and back. Watch where the key's row goes, and where the row above it lands.
 - **Map** On the circle, find the two notes straight across from each other inside the key on screen. Which chord of the key holds both? (vii°.)
-- **Neck** Walk the circle with one finger: A string fret 3 (C), E string fret 3 (G), A string fret 5 (D), E string fret 5 (A), and on up, two frets higher each pair. After twelve steps you are on the A string at fret 15: C again.
+- **Neck** Walk the circle with one finger: A string fret 3 (C), low E string fret 3 (G), A string fret 5 (D), low E string fret 5 (A), and on up, two frets higher each pair. Each step is a 5th by name: on the neck it goes up a 5th or down a 4th. After twelve steps you are on the A string at fret 15: C again.
 - **Ear** Play "Hear twelve 5ths on the frets come home", then Chapter 7's "Hear twelve pure 5ths arrive, beside home". Which walk closes?
 - **Map** Read the relative minor off the circle: from a major key's home, how many steps clockwise is the note its relative minor rests on? (Three: C, G, D, A.) *(Intermediate)*
 

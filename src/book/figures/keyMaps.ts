@@ -152,15 +152,20 @@ export function homesOf(key: string) {
   const maj = patch(key), rel = scaleOf(key)[5], min = patch(rel + 'm');
   return { maj, min, seven: { [key]: sevenChords(maj), [rel + 'm']: sevenChords(min) } as Record<string, ReturnType<typeof sevenChords>> };
 }
+/** home, away, pull, home: the chords on a home's 1, 4 and 5 (sevenChords counts from home), each with the numeral
+ *  the key gives it, and the button's words made of those numerals: I–IV–V–I in major, i–iv–v–i in minor (RR3C2) */
+export function homeRound(seven: { name: string; numeral: string }[]) {
+  const cs = [0, 3, 4, 0].map(i => seven[i]);
+  return { names: cs.map(c => c.name), numerals: cs.map(c => c.numeral), label: `Play ${cs.map(c => c.numeral).join('–')}` };
+}
 export function twoHomes(st: BookState, params: Record<string, string>, level: Level): HTMLElement {
   const key = params.key ?? 'C', h = homesOf(key), keys = Object.keys(h.seven) as [string, string];
   let on = keys[0];
   const out = readout(), host = H('div', { class: 'book-latbox' });
-  const cadence = (k: string) => ['I', 'IV', 'V', 'I'].map(n => { const sv = h.seven[k]; const want = k.endsWith('m') ? { I: 'i', IV: 'iv', V: 'v' }[n as 'I'] : n; return sv.find(c => c.numeral === want)!.name; });
   let playing = false;
-  const pb = playButton('Play I–IV–V–I', () => {
+  const pb = playButton(homeRound(h.seven[on]).label, () => {
     if (playing) { st.quiet(); playing = false; pb.sync(); return; }
-    const names = cadence(on);
+    const names = homeRound(h.seven[on]).names;
     st.voice(names.map((n, i) => strumGrip(n, i === 3 ? 2.5 : 1.2)));
     playing = true; pb.sync(); out.textContent = `${names.join(', ')}: home is ${on.endsWith('m') ? `${on.replace(/m$/, '')} minor` : on}.`;
     const t = window.setTimeout(() => { playing = false; pb.sync(); }, (1.2 * 3 + 2.5) * 1000); st.onDispose(() => clearTimeout(t));
@@ -175,7 +180,9 @@ export function twoHomes(st: BookState, params: Record<string, string>, level: L
     if (!out.textContent) out.textContent = sv.map(c => `${c.name} ${c.numeral}`).join(' · ');
   };
   const sw = choice('Home', keys.map(k => [k, k.endsWith('m') ? `${k.replace(/m$/, '')} minor` : `${k} major`] as [string, string]), on, v => {
-    on = v; out.textContent = h.seven[on].map(c => `${c.name} ${c.numeral}`).join(' · '); draw();
+    if (playing) { st.quiet(); playing = false; pb.sync(); }
+    on = v; pb.el.querySelector('span')!.textContent = homeRound(h.seven[on]).label;
+    out.textContent = h.seven[on].map(c => `${c.name} ${c.numeral}`).join(' · '); draw();
   }, true);
   draw();
   return frame('book-fig-twohomes', host, bar(sw.el, pb.el), out);

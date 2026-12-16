@@ -5,6 +5,7 @@ import type { ListenTwoId } from './book';
 import type { Step } from './listen';
 import { gripOf, midiHz, rest, scaleOf, strum, strumGrip } from './keyTheory';
 import { pcOf } from '../view/theory';
+import { spell } from '../core/cd';
 
 const C4 = 60;
 /** a note held alone, a string tone */
@@ -16,6 +17,10 @@ const phrases = (ps: string[][], each = 1.2, last = 2.5, gap = 1) => ps.flatMap(
 /** the scale of C from C4 to C5, by letter */
 const scaleUp = () => { const s = scaleOf('C'); return [...s.map(n => C4 + pcOf(n)), C4 + 12].map((m, i) => ({ m, name: `${i < 7 ? s[i] : 'C'}${i < 7 ? 4 : 5}` })); };
 
+/** twelve 5ths from C and home again, named as the app's circle names them (plainCircle, rings.ts): the line of 5ths
+ *  with at most six accidentals, so sharps as far as F♯ and flats from D♭ on: C G D A E B F♯ D♭ A♭ E♭ B♭ F C */
+export const CIRCLE_ROW = Array.from({ length: 13 }, (_, k) => spell(k % 12 > 6 ? (k % 12) - 12 : k % 12, 0));
+
 export const PART_TWO: Record<ListenTwoId, () => Step[]> = {
   // ---- Chapter 9: F, C, G, C; then the scale they hold, C4 to C5
   'three-chords': () => [...phrase(['F', 'C', 'G', 'C'], 1.5, 1.5), ...scaleUp().map((x, i, a) => note(x.m, i === a.length - 1 ? 1.5 : 0.5, x.name))],
@@ -26,7 +31,7 @@ export const PART_TWO: Record<ListenTwoId, () => Step[]> = {
   // ---- Breakout A: twelve 5ths from C, each brought into C4–B4; the thirteenth is C again; then the first and the last together
   'around-the-circle': () => {
     const ms = Array.from({ length: 13 }, (_, k) => C4 + ((7 * k) % 12));
-    return [...ms.map(m => note(m, 0.5, ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'][m - C4] + 4)),
+    return [...ms.map((m, k) => note(m, 0.5, CIRCLE_ROW[k] + 4)),
       strum([ms[0], ms[12]], 2, `the first and the last together: ${midiHz(ms[0]).toFixed(2)} + ${midiHz(ms[12]).toFixed(2)} Hz, one note`)];
   },
   // ---- Chapter 11
