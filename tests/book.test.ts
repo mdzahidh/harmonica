@@ -32,7 +32,9 @@ describe('the book: chapters and directives', () => {
     expect(bs.filter(b => b.kind === 'figure').map(b => b.kind === 'figure' && b.id).sort()).toEqual([...FIGURES].sort());
     expect(bs.filter(b => b.kind === 'listen').map(b => b.kind === 'listen' && b.id).sort()).toEqual([...LISTENS].sort());
     expect(bs.filter(b => b.kind === 'show')).toEqual([expect.objectContaining({ key: 'A', chord: 'A', view: 'map' })]);
-    expect(bs.filter(b => b.kind === 'fold').map(b => b.kind === 'fold' && b.layer)).toEqual(['closer', 'math']);
+    // (decision 33: marked sections in the flow, several a chapter, each read as a closer look or the math)
+    const folds = bs.filter(b => b.kind === 'fold').map(b => b.kind === 'fold' && b.layer);
+    expect(folds.length).toBeGreaterThan(1); expect(folds.every(l => l === 'closer' || l === 'math')).toBe(true); expect(folds).toContain('math');
     // every directive line in the file was read as one (none left in the text), and every one has its caption
     expect(text.split('\n').filter(l => /^::\w/.test(l.trim())).length).toBe(bs.filter(b => !['md', 'fold'].includes(b.kind)).length);
     for (const b of bs) if (b.kind !== 'md' && b.kind !== 'fold') expect(b.caption.length, JSON.stringify(b)).toBeGreaterThan(20);

@@ -44,7 +44,7 @@ export function parseChapter(text: string): Chapter {
   if (!meta.id || !meta.title) throw new Error('a chapter needs an id and a title');
   const body = m[2].replace(/<!--[\s\S]*?-->/g, '');
   return { id: meta.id, title: meta.title, part: meta.part ?? '', order: meta.order ? +meta.order : 99, question: meta.question ?? '',
-    summary: meta.summary ?? '', next: meta.next ?? '', absorbs: (meta.absorbs ?? '').split(',').map(s => s.trim()).filter(Boolean),
+    summary: meta.summary ?? '', next: meta.next ?? '', absorbs: (meta.absorbs ?? '').replace(/^\[|\]$/g, '').split(',').map(s => s.trim()).filter(Boolean),
     blocks: parseBlocks(body.split('\n'), meta.id) };
 }
 
@@ -55,7 +55,9 @@ function parseBlocks(lines: string[], where: string): Block[] {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i], t = line.trim();
     if (t.startsWith(':::')) {
-      const f = t.match(/^:::(closer|math)\s+(.+)$/);
+      // (the new format's marked sections, docs/BOOK_FORMAT.md, read as the old layers until the page is rebuilt)
+      const g = t.match(/^:::(closer|math|intermediate|advanced)\s+([^|]+?)(?:\s*\|.*)?$/);
+      const f = g && [g[0], g[1] === 'intermediate' || g[1] === 'advanced' ? 'closer' : g[1], g[2]];
       if (!f) throw new Error(`${where}: unknown layer "${t}"`);
       let j = i + 1;
       while (j < lines.length && lines[j].trim() !== ':::') j++;
@@ -88,7 +90,8 @@ function parseBlocks(lines: string[], where: string): Block[] {
   return out;
 }
 
-const FILES = import.meta.glob('./*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+// (Chapter 1 only until the page reads the new format: the chapters Fable is writing name figures not built yet)
+const FILES = import.meta.glob('./ch01-*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 /** the chapters, in reading order */
 export const CHAPTERS: Chapter[] = Object.values(FILES).map(parseChapter).sort((a, b) => a.order - b.order);
 export const chapter = (id: string) => CHAPTERS.find(c => c.id === id);
