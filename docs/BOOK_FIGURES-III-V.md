@@ -414,6 +414,63 @@ A0 = 27.5 Hz.
 
 ---
 
+## Chapter 21
+
+### `blues-box` (21b, and the scale's build) · interactive, the app's neck
+
+**Shows.** The app's neck with the minor pentatonic of the blues on the root named, in box 1 (the E box of the
+minor key, where the home minor chord would take its Em shape), each dot with its letter and, from
+Intermediate, its number from the root.
+
+- `marks=build`: a stepper through I7, IV7, V7. Each step lights that chord's root and its ♭7 in the box and
+  names them ("D7: root D, ♭7 C"); after the third step every dot is lit.
+- `marks=bends`: the three staple bends over I7 as the Blues view draws bends: an arc from the start note to
+  the pitch it reaches, the end green where it fits the chord, the curl as a short arc that stops between two
+  frets.
+
+**The reader** steps (build), or clicks a bend to hear it glide (bends): the start note, the glide over about
+0.4 s, the held end, over the chord.
+
+**Parameters.** `key=A marks=build|bends`.
+
+**Numbers.** A minor pentatonic, box 1, strings 6 to 1: frets 5 8 (A C); 5 7 (D E); 5 7 (G A); 5 7 (C D); 5 8
+(E G); 5 8 (A C). Build: A7 → A, G; D7 → D, C; E7 → E, D; together A C D E G = 1 ♭3 4 5 ♭7. Bends over A7: 3rd
+string, fret 7, D → E, a whole step (200¢), from a note that rubs to the chord's 5th; 2nd string, fret 8, G → A,
+a whole step, the ♭7 to the root; 3rd string, fret 5, C → toward C♯, the curl, drawn to about a quarter tone
+(50¢), half way to the next fret, and labeled "about" (a teaching convention; no ratio is printed, decision 5).
+The blues scale's ♭5 (E♭): the 5th string at fret 6 and the 3rd string at fret 8. The major pentatonic (A B C♯ E
+F♯) lies in the same shape three frets lower (frets 2 to 5).
+
+**Reuse.** `bluesInBox` (`src/view/voicings.ts`), the Blues view's neck and its bend arcs
+(`src/view/bluesPanel.ts`).
+
+### `blues-fit` (21a) · interactive, the Blues view's own marks
+
+**Shows.** The 12-bar strip of `twelve-bars` and, under it, the five notes on the neck in box 1. With a bar
+picked, each note carries the Blues view's mark for that bar's chord: a green ✓ (fits), a blue ~ (the chord's
+♭3), an orange X (rubs); and the line "3 of 5 fit". From Intermediate each dot also shows its number from the
+chord's root.
+
+**The reader** picks a bar; clicks a note to hear it held over the bar's chord.
+
+**Parameters.** `key=A`.
+
+**Numbers** (`markOf` and `harmonicOf` in `src/view/theory.ts`, computed 2026-12-15).
+
+| Over | A | C | D | E | G | Fit |
+|---|---|---|---|---|---|---|
+| A7 | fits (1) | blue (♭3) | rubs (4) | fits (5) | fits (♭7) | 3 of 5 |
+| D7 | fits (5) | fits (♭7) | fits (1) | fits (9) | rubs (4) | 4 of 5 |
+| E7 | rubs (4) | rubs (♭6) | fits (♭7) | fits (1) | blue (♭3) | 2 of 5 |
+
+The rule (the app's own): a note fits when its fret is that of harmonic 1, 3, 5, 7 or 9 of the chord's root.
+Each rub is a half step above a chord tone (the 4 above the 3; the ♭6 above the 5). The scale's D as root of
+IV7 (4/3 above A, 498.0¢) and as harmonic 7 of E (21/16, 470.8¢) are 27.3¢ apart pure, and one fret.
+
+**Reuse.** The Blues view (`src/view/bluesPanel.ts`, `bluesContext.ts`, `theory.ts`).
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -432,3 +489,4 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `clear-or-rub` | 19 | 2.5 s each. Cmaj7 (x32000: C3 130.81, E3 164.81, G3 196.00, B3 246.94, E4 329.63 Hz). With D (x32430: C3, E3, B3, D4 293.66, E4). With F (x32001: C3, E3, G3, B3, F4 349.23). |
 | `seventh-pure-fret` | 20 | Pure, 4 s: 220, 275, 330, 385 Hz (harmonics 4, 5, 6, 7 of 55 Hz). Then on the frets, 4 s: 220.00, 277.18, 329.63, 392.00 Hz. Eight harmonics each. |
 | `seven-and-its-fret` | 20 | A plain tone at 770 Hz (harmonic 7 of the 110 Hz string), 2 s; the fretted G5, 783.99 Hz, a string tone, 2 s; both, 3 s (14.0 Hz apart). |
+| `curl` | 21 | A7 (x02020: A2 110.00, E3 164.81, G3 196.00, C♯4 277.18, E4 329.63 Hz) held 6 s in all. Over it C5 (523.25 Hz) at its fret, 2.5 s; then the same C5 gliding up over 1 s to 538.58 Hz (50¢ higher, half way to C♯5 at 554.37 Hz) and held 2.5 s. The glide is drawn as an arc between the two frets. |
