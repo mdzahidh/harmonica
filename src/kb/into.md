@@ -1,6 +1,6 @@
 ---
 title: Moves that pull toward this chord, in this key
-summary: Moves that lead into a chord in the home key: the chords that lead here, the strongest or most common first.
+summary: Moves that lead into a chord in the home key: its own dominant 7th first, then the chords that most often lead here in the key.
 group: Moving between chords
 ---
 
@@ -10,4 +10,4 @@ The modal names, Mixolydian, subtonic and Aeolian cadence, come from rock and po
 
 ## The math
 
-The order follows common-practice and pop teaching: root motion down a fifth and the leading tone’s half step are the strongest pulls, then steps, then moves that keep two notes. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.
+The chord’s own dominant 7th comes first: root motion down a fifth with the leading tone’s half step is the strongest pull into any chord. The other moves follow in the order they are most used in the key. Each row shows the voice leading the map’s VL would choose: every voice the short way round, the fewest frets in total.

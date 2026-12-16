@@ -385,7 +385,10 @@ export function readIn(c: TypedChord, ctx: ChordCtx, lv: Level): ChordReading {
     const dom = i.quality === '7' && pcOf(i.root) === mod(pcOf(c.root) + 7, 12);
     return oc ? [{ dir: 'in' as const, other: otherOf(oc), nums: `${i.numeral} → ${num}`, term: i.term, why: i.why, story: i.story, ...vm, landsHome: isHome,
       ...(dom && cq !== '°' ? { tritone: tt } : {}) }] : [];
-  });
+  })
+    // the chord's own dominant 7th first, at every level: the strongest pull into a chord (Beginner meets dominant
+    // 7ths already: G7 into C, the blues); the rest keep the key's order (Zahid, 2026-12-16)
+    .map((m, k) => ({ m, k })).sort((a, b) => +!!b.m.tritone - +!!a.m.tritone || a.k - b.k).map(({ m }) => m);
 
   // ---- smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
   const smooth: MoveData[] = [];

@@ -172,12 +172,12 @@ Now trade G7 for D♭7. Take the shape of an open C7 and move it up one fret, le
 
 A chord's own dominant is the strongest way into it. It is not the only one.
 
-Pick any chord in the app and the panel lists what leads there: the chords of the key that usually come before it, and its own dominant 7th. Beginner shows only the first three rows, so the dominant 7th may be waiting one level up. At Advanced it adds the tritone substitute.
+Pick any chord in the app and the panel lists what leads there: its own dominant 7th first, then the chords of the key that usually come before it. At Advanced it adds the tritone substitute.
 
 {practice} The order of the list is the app's own ranking for the key, drawn from how tonal harmony and pop harmony are taught. It is a guide to what players reach for. It is not a measurement, and it is not an order of strength: a chord's own dominant 7th is often the last row.
 
 ::show map key=C chord=Dm
-  > Opens the map in the key of C with D minor picked. The panel lists what leads into it. Find A7 in the list (from Intermediate), click it, and see C♯ drawn outside the key.
+  > Opens the map in the key of C with D minor picked. The panel lists what leads into it. A7 is first in the list: click it, and see C♯ drawn outside the key.
 
 :::intermediate The list, read | Why is the same chord reached differently in different keys?
 

@@ -44,19 +44,16 @@ describe('Chapters 15 to 17 say of the panels only what the panels do', () => {
     for (const lv of ['beginner', 'intermediate', 'advanced'] as const)
       expect(panel('Dm', lv).secs.get('Smoothest moves')!.slice(0, 3).sort(), lv).toEqual(['B♭', 'D', 'F']);
   });
-  it('RR3E2, RR3E3: "What leads here" has the key’s chords and the chord’s own dominant 7th; the tritone substitute at Advanced only; the dominant 7th is not first', () => {
+  it('RR3E2, RR3E3: "What leads here" lists the chord’s own dominant 7th first at every level, then the key’s chords; the tritone substitute at Advanced only (Zahid, 2026-12-16)', () => {
+    expect(ch15).toMatch(/its own dominant 7th first, then the chords of the key/);
     expect(ch15).toMatch(/At Advanced it adds the tritone substitute\./);
-    expect(ch15).toMatch(/Beginner shows only the first three rows/);
-    expect(panel('Dm', 'beginner').secs.get('What leads here')).not.toContain('A7');
-    expect(panel('Dm', 'beginner').all).toMatch(/1 more in Intermediate/);
-    expect(ch15).not.toMatch(/strongest or most common first: its dominant 7th/);
+    expect(ch15).not.toMatch(/Beginner shows only the first three rows/);
     expect(ch15).not.toMatch(/lists the moves with the strongest first/);
     for (const [chord, dom, sub] of [['Dm', 'A7', 'E♭7'], ['Em', 'B7', 'F7'], ['F', 'C7', 'G♭7'], ['G', 'D7', 'A♭7'], ['Am', 'E7', 'B♭7']]) {
       for (const lv of ['beginner', 'intermediate', 'advanced'] as const) {
         const leads = panel(chord, lv).secs.get('What leads here')!;
-        // (Beginner shows the first three rows, and says how many more the next level has: the chapter says so)
         if (lv === 'beginner') expect(leads.length, chord).toBeLessThanOrEqual(3);
-        else expect(leads.indexOf(dom), `${chord} ${lv}`).toBeGreaterThan(0);
+        expect(leads[0], `${chord} ${lv}`).toBe(dom);
         expect(leads.includes(sub), `${chord} ${lv}`).toBe(lv === 'advanced');
       }
     }

@@ -72,15 +72,15 @@ Rises a 5th: a soft, light move
 keeps A · D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into Dm.
+A7
+Its own pull chord
+keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
 Am
 Falls a 5th: a strong, natural move
 keeps A · C → D (+2), E → F (+1)
 C
 Up a whole step
 C → D (+2), E → F (+1), G → A (+2)
-F
-Same job, one more chord before the tension chord
-keeps F–A · C → D (+2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -118,15 +118,15 @@ A move from Pachelbel’s Canon
 E → F (+1), G → A (+2), B → C (+1)
 What leads here
 Chords that lead nicely into Em.
+B7
+Its own pull chord
+keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 C
 Home to a stand-in for it
 keeps E–G · C → B (−1)
 Am
 A move from Pachelbel’s Canon
 keeps E · A → G (−2), C → B (−1)
-B7
-Its own pull chord
-keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 Smoothest moves
 One note moves; the others stay.
 P
@@ -168,12 +168,12 @@ keeps F–A · C → D (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into F.
-C
-Leaving home
-keeps C · E → F (+1), G → A (+2)
 C7
 Its own pull chord
 keeps C · E → F (+1), G → F (−2), B♭ → A (−1)
+C
+Leaving home
+keeps C · E → F (+1), G → A (+2)
 Am
 A close neighbor: two notes shared
 keeps A–C · E → F (+1)
@@ -218,15 +218,15 @@ Down to the 4 chord, the rock way
 G → F (−2), B → A (−2), D → C (−2)
 What leads here
 Chords that lead nicely into G.
+D7
+Its own pull chord
+keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 Dm
 The run-up to the tension chord
 keeps D · F → G (+2), A → B (+2)
 F
 The run-up to the tension chord
 F → G (+2), A → B (+2), C → D (+2)
-C
-Straight to the tension chord
-keeps G · C → B (−1), E → D (−2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -267,15 +267,15 @@ A move from Pachelbel’s Canon
 keeps E · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Am.
+E7
+Its own pull chord
+keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
 G7
 Surprise: you expect home and get Am instead
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 C
 Its relative: most notes shared, other mood
 keeps C–E · G → A (+2)
-Em
-Falls a 5th: a strong, natural move
-keeps E · G → A (+2), B → C (+1)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -395,15 +395,15 @@ Rises a 5th: a soft, light move
 keeps A–C · D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into Dm7.
+A7
+Its own pull chord
+keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
 Am
 Falls a 5th: a strong, natural move
 keeps A–C · E → F (+1)
 C
 Up a whole step
 keeps C · E → F (+1), G → F (−2)
-F
-Same job, one more chord before the tension chord
-keeps F–A–C
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -437,15 +437,15 @@ Falls a 5th: a strong, natural move
 keeps E · G → A (+2), B → C (+1), D → C (−2)
 What leads here
 Chords that lead nicely into Em7.
+B7
+Its own pull chord
+keeps B · D♯ → D (−1), F♯ → E (−2), A → G (−2)
 C
 Home to a stand-in for it
 keeps E–G · C → B (−1)
 Am
 A move from Pachelbel’s Canon
 keeps E · A → G (−2), C → B (−1)
-B7
-Its own pull chord
-keeps B · D♯ → D (−1), F♯ → E (−2), A → G (−2)
 Smoothest moves
 One note moves; the others stay.
 G7
@@ -486,12 +486,12 @@ keeps F–A · C → D (+2), E → F (+1)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into Fmaj7.
-C
-Leaving home
-keeps C–E · G → F (−2)
 C7
 Its own pull chord
 keeps C–E · G → F (−2), B♭ → A (−1)
+C
+Leaving home
+keeps C–E · G → F (−2)
 Am
 A close neighbor: three notes shared
 keeps A–C–E
@@ -529,15 +529,15 @@ Surprise: you expect home and get Am instead
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into G7.
+D7
+Its own pull chord
+keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 Dm
 The run-up to the tension chord
 keeps D–F · A → G (−2)
 F
 The run-up to the tension chord
 keeps F · A → G (−2), C → B (−1)
-C
-Straight to the tension chord
-keeps G · C → B (−1), E → F (+1)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -574,15 +574,15 @@ Rises a 5th: a soft, light move
 keeps E–G · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Am7.
+E7
+Its own pull chord
+keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
 G7
 Surprise: you expect home and get Am7 instead
 keeps G · B → A (−2), D → C (−2), F → E (−1)
 C
 Its relative: most notes shared, other mood
 keeps C–E–G
-Em
-Falls a 5th: a strong, natural move
-keeps E–G · B → C (+1)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -699,15 +699,15 @@ home
 keeps C · F → E (−1), A♭ → G (−1)
 What leads here
 Chords that lead nicely into Fm.
+C7
+Its own pull chord
+keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 F
 Turns minor: a darker shade
 keeps F–C · A → A♭ (−1)
 C
 To a darker chord, borrowed from the minor
 keeps C · E → F (+1), G → A♭ (+1)
-C7
-Its own pull chord
-keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 Smoothest moves
 One note moves; the others stay.
 P
@@ -736,15 +736,15 @@ Outside C major
 Borrowed from C minor: it borrows two notes from outside the key.
 What leads here
 Chords that lead nicely into A♭.
+E♭7
+Its own pull chord
+keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
 C
 To a darker chord, borrowed from the minor
 keeps C · E → E♭ (−1), G → A♭ (+1)
 G7
 Surprise: you expect home and get A♭ instead
 G → A♭ (+1), B → C (+1), D → E♭ (+1), F → E♭ (−2)
-Fm
-A close neighbor: two notes shared
-keeps A♭–C · F → E♭ (−2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -1406,12 +1406,12 @@ keeps F–A–D · C → D (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into F6.
-C
-Leaving home
-keeps C · E → F (+1), G → F (−2)
 C7
 Its own pull chord
 keeps C · E → D (−2), G → F (−2), B♭ → A (−1)
+C
+Leaving home
+keeps C · E → F (+1), G → F (−2)
 Am
 A close neighbor: two notes shared
 keeps A–C · E → F (+1)
@@ -1615,15 +1615,15 @@ Rises a 5th: a soft, light move
 keeps C · F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords that lead nicely into Fm.
+C7
+Its own pull chord
+keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
 Cm
 Falls a 5th: a strong, natural move
 keeps C · E♭ → F (+2), G → A♭ (+1)
 E♭
 Up a whole step
 E♭ → F (+2), G → A♭ (+1), B♭ → C (+2)
-A♭
-Same job, one more chord before the tension chord
-keeps A♭–C · E♭ → F (+2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -1661,15 +1661,15 @@ A move from Pachelbel’s Canon
 G → A♭ (+1), B♭ → C (+2), D → E♭ (+1)
 What leads here
 Chords that lead nicely into Gm.
+D7
+Its own pull chord
+keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 E♭
 Home to a stand-in for it
 keeps G–B♭ · E♭ → D (−1)
 Cm
 A move from Pachelbel’s Canon
 keeps G · C → B♭ (−2), E♭ → D (−1)
-D7
-Its own pull chord
-keeps D · F♯ → G (+1), A → B♭ (+1), C → B♭ (−2)
 Smoothest moves
 One note moves; the others stay.
 P
@@ -1711,12 +1711,12 @@ keeps A♭–C · E♭ → F (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into A♭.
-E♭
-Leaving home
-keeps E♭ · G → A♭ (+1), B♭ → C (+2)
 E♭7
 Its own pull chord
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
+E♭
+Leaving home
+keeps E♭ · G → A♭ (+1), B♭ → C (+2)
 Cm
 A close neighbor: two notes shared
 keeps C–E♭ · G → A♭ (+1)
@@ -1761,15 +1761,15 @@ Down to the 4 chord, the rock way
 B♭ → A♭ (−2), D → C (−2), F → E♭ (−2)
 What leads here
 Chords that lead nicely into B♭.
+F7
+Its own pull chord
+keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
 Fm
 The run-up to the tension chord
 keeps F · A♭ → B♭ (+2), C → D (+2)
 A♭
 The run-up to the tension chord
 A♭ → B♭ (+2), C → D (+2), E♭ → F (+2)
-E♭
-Straight to the tension chord
-keeps B♭ · E♭ → D (−1), G → F (−2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -1810,15 +1810,15 @@ A move from Pachelbel’s Canon
 keeps G · C → B♭ (−2), E♭ → D (−1)
 What leads here
 Chords that lead nicely into Cm.
+G7
+Its own pull chord
+keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 B♭7
 Surprise: you expect home and get Cm instead
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 E♭
 Its relative: most notes shared, other mood
 keeps E♭–G · B♭ → C (+2)
-Gm
-Falls a 5th: a strong, natural move
-keeps G · B♭ → C (+2), D → E♭ (+1)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -1938,15 +1938,15 @@ Rises a 5th: a soft, light move
 keeps C–E♭ · F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords that lead nicely into Fm7.
+C7
+Its own pull chord
+keeps C · E → E♭ (−1), G → F (−2), B♭ → A♭ (−2)
 Cm
 Falls a 5th: a strong, natural move
 keeps C–E♭ · G → A♭ (+1)
 E♭
 Up a whole step
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
-A♭
-Same job, one more chord before the tension chord
-keeps A♭–C–E♭
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -1980,15 +1980,15 @@ Falls a 5th: a strong, natural move
 keeps G · B♭ → C (+2), D → E♭ (+1), F → E♭ (−2)
 What leads here
 Chords that lead nicely into Gm7.
+D7
+Its own pull chord
+keeps D · F♯ → F (−1), A → G (−2), C → B♭ (−2)
 E♭
 Home to a stand-in for it
 keeps G–B♭ · E♭ → D (−1)
 Cm
 A move from Pachelbel’s Canon
 keeps G · C → B♭ (−2), E♭ → D (−1)
-D7
-Its own pull chord
-keeps D · F♯ → F (−1), A → G (−2), C → B♭ (−2)
 Smoothest moves
 One note moves; the others stay.
 B♭7
@@ -2029,12 +2029,12 @@ keeps A♭–C · E♭ → F (+2), G → A♭ (+1)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into A♭maj7.
-E♭
-Leaving home
-keeps E♭–G · B♭ → A♭ (−2)
 E♭7
 Its own pull chord
 keeps E♭–G · B♭ → A♭ (−2), D♭ → C (−1)
+E♭
+Leaving home
+keeps E♭–G · B♭ → A♭ (−2)
 Cm
 A close neighbor: three notes shared
 keeps C–E♭–G
@@ -2072,15 +2072,15 @@ Surprise: you expect home and get Cm instead
 B♭ → C (+2), D → E♭ (+1), F → E♭ (−2), A♭ → G (−1)
 What leads here
 Chords that lead nicely into B♭7.
+F7
+Its own pull chord
+keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
 Fm
 The run-up to the tension chord
 keeps F–A♭ · C → B♭ (−2)
 A♭
 The run-up to the tension chord
 keeps A♭ · C → B♭ (−2), E♭ → D (−1)
-E♭
-Straight to the tension chord
-keeps B♭ · E♭ → D (−1), G → A♭ (+1)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -2117,15 +2117,15 @@ Rises a 5th: a soft, light move
 keeps G–B♭ · C → B♭ (−2), E♭ → D (−1)
 What leads here
 Chords that lead nicely into Cm7.
+G7
+Its own pull chord
+keeps G · B → B♭ (−1), D → C (−2), F → E♭ (−2)
 B♭7
 Surprise: you expect home and get Cm7 instead
 keeps B♭ · D → C (−2), F → E♭ (−2), A♭ → G (−1)
 E♭
 Its relative: most notes shared, other mood
 keeps E♭–G–B♭
-Gm
-Falls a 5th: a strong, natural move
-keeps G–B♭ · D → E♭ (+1)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -2242,15 +2242,15 @@ home
 keeps E♭ · A♭ → G (−1), C♭ → B♭ (−1)
 What leads here
 Chords that lead nicely into A♭m.
+E♭7
+Its own pull chord
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 A♭
 Turns minor: a darker shade
 keeps A♭–E♭ · C → C♭ (−1)
 E♭
 To a darker chord, borrowed from the minor
 keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
-E♭7
-Its own pull chord
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1), D♭ → C♭ (−2)
 Smoothest moves
 One note moves; the others stay.
 P
@@ -2279,15 +2279,15 @@ Outside E♭ major
 Borrowed from E♭ minor: it borrows two notes from outside the key.
 What leads here
 Chords that lead nicely into B.
+F♯7
+Its own pull chord
+keeps F♯ · A♯ → B (+1), C♯ → B (−2), E → D♯ (−1)
 E♭
 To a darker chord, borrowed from the minor
 G → F♯ (−1), B♭ → B (+1)
 B♭7
 Surprise: you expect home and get B instead
 B♭ → B (+1), D → D♯ (+1), F → F♯ (+1), A♭ → F♯ (−2)
-A♭m
-A close neighbor: two notes shared
-A♭ → F♯ (−2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -2943,12 +2943,12 @@ keeps A♭–C–F · E♭ → F (+2)
 1 more in Intermediate
 What leads here
 Chords that lead nicely into A♭6.
-E♭
-Leaving home
-keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
 E♭7
 Its own pull chord
 keeps E♭ · G → F (−2), B♭ → A♭ (−2), D♭ → C (−1)
+E♭
+Leaving home
+keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
 Cm
 A close neighbor: two notes shared
 keeps C–E♭ · G → A♭ (+1)
@@ -3238,12 +3238,12 @@ keeps B · D → E (+2), F♯ → G♯ (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into Bm.
-F♯m
-Leaving home
-keeps F♯ · A → B (+2), C♯ → D (+1)
 F♯7
 Its own pull chord
 keeps F♯ · A♯ → B (+1), C♯ → D (+1), E → D (−2)
+F♯m
+Leaving home
+keeps F♯ · A → B (+2), C♯ → D (+1)
 D
 A close neighbor: two notes shared
 keeps D–F♯ · A → B (+2)
@@ -3281,15 +3281,15 @@ home
 keeps C♯ · E → F♯ (+2), G♯ → A (+1)
 What leads here
 Chords that lead nicely into C♯m.
+G♯7
+Its own pull chord
+keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 Bm
 Up a whole step
 B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
 F♯m
 Leaving home
 keeps C♯ · F♯ → E (−2), A → G♯ (−1)
-G♯7
-Its own pull chord
-keeps G♯ · B♯ → C♯ (+1), D♯ → E (+1), F♯ → E (−2)
 Smoothest moves
 One note moves; the others stay.
 P
@@ -3327,15 +3327,15 @@ Surprise: you expect home and get D instead
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1)
 What leads here
 Chords that lead nicely into C♯.
+G♯7
+Its own pull chord
+keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Bm
 The run-up to the tension chord
 B → G♯ (−3), D → C♯ (−1), F♯ → E♯ (−1)
 D
 Down a half step
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
-G♯°
-The run-up to the tension chord
-keeps G♯ · B → C♯ (+2), D → E♯ (+3)
 2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -3427,15 +3427,15 @@ Down a whole step
 E → D (−2), G♯ → F♯ (−2), B → A (−2)
 What leads here
 Chords that lead nicely into E.
+B7
+Its own pull chord
+keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 F♯m
 Down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → B (−2)
 D
 Up a whole step, rock style
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
-Bm
-Falls a 5th: a strong, natural move
-keeps B · D → E (+2), F♯ → G♯ (+2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -3616,12 +3616,12 @@ Falls a 5th: a strong, natural move
 keeps B–D · F♯ → E (−2), A → G♯ (−1)
 What leads here
 Chords that lead nicely into Bm7.
-F♯m
-Leaving home
-keeps F♯–A · C♯ → D (+1)
 F♯7
 Its own pull chord
 keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D (−2)
+F♯m
+Leaving home
+keeps F♯–A · C♯ → D (+1)
 D
 A close neighbor: three notes shared
 keeps D–F♯–A
@@ -3661,15 +3661,15 @@ Surprise: you expect home and get D instead
 C♯ → D (+1), E♯ → F♯ (+1), G♯ → A (+1), B → A (−2)
 What leads here
 Chords that lead nicely into C♯7.
+G♯7
+Its own pull chord
+keeps G♯ · B♯ → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Bm
 The run-up to the tension chord
 keeps B · D → C♯ (−1), F♯ → E♯ (−1)
 D
 Down a half step
 D → C♯ (−1), F♯ → E♯ (−1), A → G♯ (−1)
-G♯°
-The run-up to the tension chord
-keeps G♯–B · D → C♯ (−1)
 2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -3752,15 +3752,15 @@ home
 E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
 Chords that lead nicely into E7.
+B7
+Its own pull chord
+keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 F♯m
 Down a whole step
 F♯ → E (−2), A → G♯ (−1), C♯ → D (+1)
 D
 Up a whole step, rock style
 keeps D · F♯ → E (−2), A → G♯ (−1)
-Bm
-Falls a 5th: a strong, natural move
-keeps B–D · F♯ → E (−2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -4360,12 +4360,12 @@ keeps D · F → G (+2), A → B (+2)
 2 more in Intermediate
 What leads here
 Chords that lead nicely into Dm.
-Am
-Leaving home
-keeps A · C → D (+2), E → F (+1)
 A7
 Its own pull chord
 keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
+Am
+Leaving home
+keeps A · C → D (+2), E → F (+1)
 F
 A close neighbor: two notes shared
 keeps F–A · C → D (+2)
@@ -4403,15 +4403,15 @@ home
 keeps E · G → A (+2), B → C (+1)
 What leads here
 Chords that lead nicely into Em.
+B7
+Its own pull chord
+keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 Dm
 Up a whole step
 D → E (+2), F → G (+2), A → B (+2)
 Am
 Leaving home
 keeps E · A → G (−2), C → B (−1)
-B7
-Its own pull chord
-keeps B · D♯ → E (+1), F♯ → G (+1), A → G (−2)
 Smoothest moves
 One note moves; the others stay.
 P
@@ -4449,15 +4449,15 @@ Surprise: you expect home and get F instead
 E → F (+1), G♯ → A (+1), B → C (+1)
 What leads here
 Chords that lead nicely into E.
+B7
+Its own pull chord
+keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
 Dm
 The run-up to the tension chord
 D → B (−3), F → E (−1), A → G♯ (−1)
 F
 Down a half step
 F → E (−1), A → G♯ (−1), C → B (−1)
-B°
-The run-up to the tension chord
-keeps B · D → E (+2), F → G♯ (+3)
 2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -4549,15 +4549,15 @@ Down a whole step
 G → F (−2), B → A (−2), D → C (−2)
 What leads here
 Chords that lead nicely into G.
+D7
+Its own pull chord
+keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
 Am
 Down a whole step
 A → G (−2), C → B (−1), E → D (−2)
 F
 Up a whole step, rock style
 F → G (+2), A → B (+2), C → D (+2)
-Dm
-Falls a 5th: a strong, natural move
-keeps D · F → G (+2), A → B (+2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -4738,12 +4738,12 @@ Falls a 5th: a strong, natural move
 keeps D–F · A → G (−2), C → B (−1)
 What leads here
 Chords that lead nicely into Dm7.
-Am
-Leaving home
-keeps A–C · E → F (+1)
 A7
 Its own pull chord
 keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
+Am
+Leaving home
+keeps A–C · E → F (+1)
 F
 A close neighbor: three notes shared
 keeps F–A–C
@@ -4783,15 +4783,15 @@ Surprise: you expect home and get F instead
 E → F (+1), G♯ → A (+1), B → C (+1), D → C (−2)
 What leads here
 Chords that lead nicely into E7.
+B7
+Its own pull chord
+keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 Dm
 The run-up to the tension chord
 keeps D · F → E (−1), A → G♯ (−1)
 F
 Down a half step
 F → E (−1), A → G♯ (−1), C → B (−1)
-B°
-The run-up to the tension chord
-keeps B–D · F → E (−1)
 2 more in Intermediate
 Smoothest moves
 One note moves; the others stay.
@@ -4874,15 +4874,15 @@ home
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Chords that lead nicely into G7.
+D7
+Its own pull chord
+keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 Am
 Down a whole step
 A → G (−2), C → B (−1), E → F (+1)
 F
 Up a whole step, rock style
 keeps F · A → G (−2), C → B (−1)
-Dm
-Falls a 5th: a strong, natural move
-keeps D–F · A → G (−2)
 1 more in Intermediate
 Smoothest moves
 One note moves; the others stay.

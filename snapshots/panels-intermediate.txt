@@ -46,7 +46,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 C → B (−1), E → D (−2), G → F (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 G7
 V7 → I
 Authentic cadence
@@ -216,7 +216,19 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps A · D → C (−2), F → E (−1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
+A7
+V7 of ii → ii
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
+tritone: 6 half steps
++1
+−2
+C♯
+G
+D
+F
 Am
 vi → ii
 Descending fifth
@@ -232,18 +244,6 @@ IV → ii
 Within the predominant
 IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps F–A · C → D (+2)
-A7
-V7 of ii → ii
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps A · C♯ → D (+1), E → F (+1), G → F (−2)
-tritone: 6 half steps
-+1
-−2
-C♯
-G
-D
-F
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -360,18 +360,7 @@ iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 E → F (+1), G → A (+2), B → C (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
-C
-I → iii
-Tonic substitute
-iii shares two notes with I and can stand in for it, a shade darker.
-keeps E–G · C → B (−1)
-Am
-vi → iii
-Pachelbel step
-The root rises a fifth, as in I–V–vi–iii.
-Pachelbel's step: down a fourth
-keeps E · A → G (−2), C → B (−1)
+Its own dominant 7th first, then the moves most used in C major.
 B7
 V7 of iii → iii
 Secondary dominant
@@ -384,6 +373,17 @@ D♯
 A
 E
 G
+C
+I → iii
+Tonic substitute
+iii shares two notes with I and can stand in for it, a shade darker.
+keeps E–G · C → B (−1)
+Am
+vi → iii
+Pachelbel step
+The root rises a fifth, as in I–V–vi–iii.
+Pachelbel's step: down a fourth
+keeps E · A → G (−2), C → B (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -511,12 +511,7 @@ Predominant to dominant
 IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi.
 keeps F · A → B (+2), C → D (+2)
 What leads here
-Ranked for C major: the moves most used in this key first.
-C
-I → IV
-Tonic to subdominant
-Home to the subdominant: the first move of I–IV–V–I.
-keeps C · E → F (+1), G → A (+2)
+Its own dominant 7th first, then the moves most used in C major.
 C7
 V7 of IV → IV
 Secondary dominant
@@ -529,6 +524,11 @@ E
 B♭
 F
 A
+C
+I → IV
+Tonic to subdominant
+Home to the subdominant: the first move of I–IV–V–I.
+keeps C · E → F (+1), G → A (+2)
 Am
 vi → IV
 relative step
@@ -679,7 +679,19 @@ Authentic cadence, minor
 The major V of a minor key (its raised 7th) pulls into the minor home.
 keeps G · B → C (+1), D → E♭ (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
+D7
+V7 of V → V
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
+tritone: 6 half steps
++1
+−1
+F♯
+C
+G
+B
 Dm
 ii → V
 Predominant to dominant
@@ -695,18 +707,6 @@ I → V
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps G · C → B (−1), E → D (−2)
-D7
-V7 of V → V
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
-tritone: 6 half steps
-+1
-−1
-F♯
-C
-G
-B
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -834,7 +834,19 @@ The root rises a fifth, as in I–V–vi–iii.
 Pachelbel's step: down a fourth
 keeps E · A → G (−2), C → B (−1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
+E7
+V7 of vi → vi
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
+tritone: 6 half steps
++1
+−2
+G♯
+D
+A
+C
 G7
 V7 → vi
 Deceptive cadence
@@ -850,18 +862,6 @@ iii → vi
 Descending fifth
 iii–vi in the circle of fifths.
 keeps E · G → A (+2), B → C (+1)
-E7
-V7 of vi → vi
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps E · G♯ → A (+1), B → C (+1), D → C (−2)
-tritone: 6 half steps
-+1
-−2
-G♯
-D
-A
-C
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -1154,6 +1154,11 @@ The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps A–C · D → C (−2), F → E (−1)
 What leads here
 Ranked for C major: the moves most used in this key first.
+A7
+V7 of ii → ii7
+Secondary dominant
+Its 3rd, C♯, falls a half step to the new 7th, C: the guide-tone line of jazz.
+keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
 Am
 vi → ii7
 Descending fifth
@@ -1169,11 +1174,6 @@ IV → ii7
 Within the predominant
 IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps F–A–C
-A7
-V7 of ii → ii7
-Secondary dominant
-Its 3rd, C♯, falls a half step to the new 7th, C: the guide-tone line of jazz.
-keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1246,6 +1246,11 @@ The root falls a 5th (up a 4th): the strongest root motion, one step around the 
 keeps E · G → A (+2), B → C (+1), D → C (−2)
 What leads here
 Ranked for C major: the moves most used in this key first.
+B7
+V7 of iii → iii7
+Secondary dominant
+Its 3rd, D♯, falls a half step to the new 7th, D: the guide-tone line of jazz.
+keeps B · D♯ → D (−1), F♯ → E (−2), A → G (−2)
 C
 I → iii7
 Tonic substitute
@@ -1257,11 +1262,6 @@ Pachelbel step
 The root rises a fifth, as in I–V–vi–iii.
 Pachelbel's step: down a fourth
 keeps E · A → G (−2), C → B (−1)
-B7
-V7 of iii → iii7
-Secondary dominant
-Its 3rd, D♯, falls a half step to the new 7th, D: the guide-tone line of jazz.
-keeps B · D♯ → D (−1), F♯ → E (−2), A → G (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1355,16 +1355,16 @@ IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; a
 keeps F · A → B (+2), C → B (−1), E → D (−2)
 What leads here
 Ranked for C major: the moves most used in this key first.
-C
-I → IVmaj7
-Tonic to subdominant
-Home to the subdominant: the first move of I–IV–V–I.
-keeps C–E · G → F (−2)
 C7
 V7 of IV → IVmaj7
 Secondary dominant
 Its leading tone, E, is held as the new major 7th.
 keeps C–E · G → F (−2), B♭ → A (−1)
+C
+I → IVmaj7
+Tonic to subdominant
+Home to the subdominant: the first move of I–IV–V–I.
+keeps C–E · G → F (−2)
 Am
 vi → IVmaj7
 relative step
@@ -1449,6 +1449,11 @@ The same pull into a minor home: the ♭7 falls a whole step to the ♭3.
 keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
 What leads here
 Ranked for C major: the moves most used in this key first.
+D7
+V7 of V → V7
+Secondary dominant
+Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
+keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 Dm
 ii → V7
 Predominant to dominant
@@ -1464,11 +1469,6 @@ I → V7
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps G · C → B (−1), E → F (+1)
-D7
-V7 of V → V7
-Secondary dominant
-Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
-keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1552,6 +1552,11 @@ The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps E–G · A → G (−2), C → B (−1)
 What leads here
 Ranked for C major: the moves most used in this key first.
+E7
+V7 of vi → vi7
+Secondary dominant
+Its 3rd, G♯, falls a half step to the new 7th, G: the guide-tone line of jazz.
+keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
 G7
 V7 → vi7
 Deceptive cadence
@@ -1567,11 +1572,6 @@ iii → vi7
 Descending fifth
 iii–vi in the circle of fifths.
 keeps E–G · B → C (+1)
-E7
-V7 of vi → vi7
-Secondary dominant
-Its 3rd, G♯, falls a half step to the new 7th, G: the guide-tone line of jazz.
-keeps E · G♯ → G (−1), B → A (−2), D → C (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -1725,7 +1725,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps G · C → B (−1), E♭ → D (−1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 G7
 V7 → i
 Authentic cadence
@@ -1854,17 +1854,7 @@ Plagal cadence, minor
 In a minor key, iv falls back to i: the minor “Amen”.
 keeps C · F → E♭ (−2), A♭ → G (−1)
 What leads here
-Ranked for C major: the moves most used in this key first.
-F
-IV → iv
-Modal mixture
-IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home.
-keeps F–C · A → A♭ (−1)
-C
-I → iv
-Borrowed subdominant
-Home to the minor iv of the parallel key.
-keeps C · E → F (+1), G → A♭ (+1)
+Its own dominant 7th first, then the moves most used in C major.
 C7
 V7 of iv → iv
 Secondary dominant
@@ -1877,6 +1867,16 @@ E
 B♭
 F
 A♭
+F
+IV → iv
+Modal mixture
+IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home.
+keeps F–C · A → A♭ (−1)
+C
+I → iv
+Borrowed subdominant
+Home to the minor iv of the parallel key.
+keeps C · E → F (+1), G → A♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -1994,7 +1994,19 @@ home
 Two major chords a major 3rd apart share one note, C, the tonic. A♭ falls to G and E♭ rises to E: the minor key’s colors turn back into the major’s.
 keeps C · A♭ → G (−1), E♭ → E (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
+E♭7
+V7 of ♭VI → ♭VI
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
+tritone: 6 half steps
++1
+−1
+G
+D♭
+A♭
+C
 C
 I → ♭VI
 Borrowed ♭VI
@@ -2010,18 +2022,6 @@ iv → ♭VI
 relative step
 iv and ♭VI share two notes, both from the parallel minor.
 keeps A♭–C · F → E♭ (−2)
-E♭7
-V7 of ♭VI → ♭VI
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2), D♭ → C (−1)
-tritone: 6 half steps
-+1
-−1
-G
-D♭
-A♭
-C
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -2390,7 +2390,7 @@ Neapolitan to dominant
 A predominant a half step above home, usually in first inversion: its ♭2 (D♭) falls to the leading tone (B) and its ♭6 to 5 (G). Dark and dramatic, mostly in minor keys.
 D♭ → B (−2), F → D (−3), A♭ → G (−1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 A♭7
 V7 of ♭II → ♭II
 Secondary dominant
@@ -2518,7 +2518,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 D → E (+2), F♯ → G (+1), A → B (+2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 A7
 V7 of II → II
 Secondary dominant
@@ -2647,7 +2647,7 @@ Up a half step
 The root rises a half step.
 E → F (+1), G♯ → A (+1), B → C (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 B7
 V7 of III → III
 Secondary dominant
@@ -2769,7 +2769,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A · C♯ → D (+1), E → F (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 E7
 V7 of VI → VI
 Secondary dominant
@@ -2894,7 +2894,7 @@ home
 The root rises a half step.
 B → C (+1), D♯ → E (+1), F♯ → G (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 F♯7
 Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.
@@ -3024,7 +3024,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps G · B♭ → C (+2), D → E♭ (+1)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 D7
 V7 of v → v
 Secondary dominant
@@ -3837,15 +3837,15 @@ IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; a
 keeps F–D · A → B (+2), C → B (−1)
 What leads here
 Ranked for C major: the moves most used in this key first.
+C7
+V7 of IV → IV6
+Secondary dominant
+keeps C · E → D (−2), G → F (−2), B♭ → A (−1)
 C
 I → IV6
 Tonic to subdominant
 Home to the subdominant: the first move of I–IV–V–I.
 keeps C · E → F (+1), G → F (−2)
-C7
-V7 of IV → IV6
-Secondary dominant
-keeps C · E → D (−2), G → F (−2), B♭ → A (−1)
 Am
 vi → IV6
 relative step
@@ -3962,7 +3962,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 keeps D · C → B (−1), E → F (+1), G → F (−2)
 What leads here
-Ranked for C major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in C major.
 G7
 V7 → Iadd9
 Authentic cadence
@@ -4191,7 +4191,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 E♭ → D (−1), G → F (−2), B♭ → A♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 B♭7
 V7 → I
 Authentic cadence
@@ -4361,7 +4361,19 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps C · F → E♭ (−2), A♭ → G (−1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
+C7
+V7 of ii → ii
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
+tritone: 6 half steps
++1
+−2
+E
+B♭
+F
+A♭
 Cm
 vi → ii
 Descending fifth
@@ -4377,18 +4389,6 @@ IV → ii
 Within the predominant
 IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps A♭–C · E♭ → F (+2)
-C7
-V7 of ii → ii
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps C · E → F (+1), G → A♭ (+1), B♭ → A♭ (−2)
-tritone: 6 half steps
-+1
-−2
-E
-B♭
-F
-A♭
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -4505,18 +4505,7 @@ iii–IV: the bass rises a half step, as in …vi–iii–IV–I.
 Pachelbel's climb: 3 rises a half step to 4
 G → A♭ (+1), B♭ → C (+2), D → E♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
-E♭
-I → iii
-Tonic substitute
-iii shares two notes with I and can stand in for it, a shade darker.
-keeps G–B♭ · E♭ → D (−1)
-Cm
-vi → iii
-Pachelbel step
-The root rises a fifth, as in I–V–vi–iii.
-Pachelbel's step: down a fourth
-keeps G · C → B♭ (−2), E♭ → D (−1)
+Its own dominant 7th first, then the moves most used in E♭ major.
 D7
 V7 of iii → iii
 Secondary dominant
@@ -4529,6 +4518,17 @@ F♯
 C
 G
 B♭
+E♭
+I → iii
+Tonic substitute
+iii shares two notes with I and can stand in for it, a shade darker.
+keeps G–B♭ · E♭ → D (−1)
+Cm
+vi → iii
+Pachelbel step
+The root rises a fifth, as in I–V–vi–iii.
+Pachelbel's step: down a fourth
+keeps G · C → B♭ (−2), E♭ → D (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -4656,12 +4656,7 @@ Predominant to dominant
 IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; also a step in the fifths sequence IV–vii°–iii–vi.
 keeps A♭ · C → D (+2), E♭ → F (+2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
-E♭
-I → IV
-Tonic to subdominant
-Home to the subdominant: the first move of I–IV–V–I.
-keeps E♭ · G → A♭ (+1), B♭ → C (+2)
+Its own dominant 7th first, then the moves most used in E♭ major.
 E♭7
 V7 of IV → IV
 Secondary dominant
@@ -4674,6 +4669,11 @@ G
 D♭
 A♭
 C
+E♭
+I → IV
+Tonic to subdominant
+Home to the subdominant: the first move of I–IV–V–I.
+keeps E♭ · G → A♭ (+1), B♭ → C (+2)
 Cm
 vi → IV
 relative step
@@ -4824,7 +4824,19 @@ Authentic cadence, minor
 The major V of a minor key (its raised 7th) pulls into the minor home.
 keeps B♭ · D → E♭ (+1), F → G♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
+F7
+V7 of V → V
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
+tritone: 6 half steps
++1
+−1
+A
+E♭
+B♭
+D
 Fm
 ii → V
 Predominant to dominant
@@ -4840,18 +4852,6 @@ I → V
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps B♭ · E♭ → D (−1), G → F (−2)
-F7
-V7 of V → V
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps F · A → B♭ (+1), C → B♭ (−2), E♭ → D (−1)
-tritone: 6 half steps
-+1
-−1
-A
-E♭
-B♭
-D
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -4979,7 +4979,19 @@ The root rises a fifth, as in I–V–vi–iii.
 Pachelbel's step: down a fourth
 keeps G · C → B♭ (−2), E♭ → D (−1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
+G7
+V7 of vi → vi
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
+tritone: 6 half steps
++1
+−2
+B
+F
+C
+E♭
 B♭7
 V7 → vi
 Deceptive cadence
@@ -4995,18 +5007,6 @@ iii → vi
 Descending fifth
 iii–vi in the circle of fifths.
 keeps G · B♭ → C (+2), D → E♭ (+1)
-G7
-V7 of vi → vi
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps G · B → C (+1), D → E♭ (+1), F → E♭ (−2)
-tritone: 6 half steps
-+1
-−2
-B
-F
-C
-E♭
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -5299,6 +5299,11 @@ The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps C–E♭ · F → E♭ (−2), A♭ → G (−1)
 What leads here
 Ranked for E♭ major: the moves most used in this key first.
+C7
+V7 of ii → ii7
+Secondary dominant
+Its 3rd, E, falls a half step to the new 7th, E♭: the guide-tone line of jazz.
+keeps C · E → E♭ (−1), G → F (−2), B♭ → A♭ (−2)
 Cm
 vi → ii7
 Descending fifth
@@ -5314,11 +5319,6 @@ IV → ii7
 Within the predominant
 IV and ii share two notes and the same function: IV–ii adds motion before V.
 keeps A♭–C–E♭
-C7
-V7 of ii → ii7
-Secondary dominant
-Its 3rd, E, falls a half step to the new 7th, E♭: the guide-tone line of jazz.
-keeps C · E → E♭ (−1), G → F (−2), B♭ → A♭ (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -5391,6 +5391,11 @@ The root falls a 5th (up a 4th): the strongest root motion, one step around the 
 keeps G · B♭ → C (+2), D → E♭ (+1), F → E♭ (−2)
 What leads here
 Ranked for E♭ major: the moves most used in this key first.
+D7
+V7 of iii → iii7
+Secondary dominant
+Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
+keeps D · F♯ → F (−1), A → G (−2), C → B♭ (−2)
 E♭
 I → iii7
 Tonic substitute
@@ -5402,11 +5407,6 @@ Pachelbel step
 The root rises a fifth, as in I–V–vi–iii.
 Pachelbel's step: down a fourth
 keeps G · C → B♭ (−2), E♭ → D (−1)
-D7
-V7 of iii → iii7
-Secondary dominant
-Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
-keeps D · F♯ → F (−1), A → G (−2), C → B♭ (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -5500,16 +5500,16 @@ IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; a
 keeps A♭ · C → D (+2), E♭ → D (−1), G → F (−2)
 What leads here
 Ranked for E♭ major: the moves most used in this key first.
-E♭
-I → IVmaj7
-Tonic to subdominant
-Home to the subdominant: the first move of I–IV–V–I.
-keeps E♭–G · B♭ → A♭ (−2)
 E♭7
 V7 of IV → IVmaj7
 Secondary dominant
 Its leading tone, G, is held as the new major 7th.
 keeps E♭–G · B♭ → A♭ (−2), D♭ → C (−1)
+E♭
+I → IVmaj7
+Tonic to subdominant
+Home to the subdominant: the first move of I–IV–V–I.
+keeps E♭–G · B♭ → A♭ (−2)
 Cm
 vi → IVmaj7
 relative step
@@ -5594,6 +5594,11 @@ The same pull into a minor home: the ♭7 falls a whole step to the ♭3.
 keeps B♭ · D → E♭ (+1), F → G♭ (+1), A♭ → G♭ (−2)
 What leads here
 Ranked for E♭ major: the moves most used in this key first.
+F7
+V7 of V → V7
+Secondary dominant
+Its 3rd, A, falls a half step to the new 7th, A♭: the guide-tone line of jazz.
+keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
 Fm
 ii → V7
 Predominant to dominant
@@ -5609,11 +5614,6 @@ I → V7
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps B♭ · E♭ → D (−1), G → A♭ (+1)
-F7
-V7 of V → V7
-Secondary dominant
-Its 3rd, A, falls a half step to the new 7th, A♭: the guide-tone line of jazz.
-keeps F · A → A♭ (−1), C → B♭ (−2), E♭ → D (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -5697,6 +5697,11 @@ The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps G–B♭ · C → B♭ (−2), E♭ → D (−1)
 What leads here
 Ranked for E♭ major: the moves most used in this key first.
+G7
+V7 of vi → vi7
+Secondary dominant
+Its 3rd, B, falls a half step to the new 7th, B♭: the guide-tone line of jazz.
+keeps G · B → B♭ (−1), D → C (−2), F → E♭ (−2)
 B♭7
 V7 → vi7
 Deceptive cadence
@@ -5712,11 +5717,6 @@ iii → vi7
 Descending fifth
 iii–vi in the circle of fifths.
 keeps G–B♭ · D → E♭ (+1)
-G7
-V7 of vi → vi7
-Secondary dominant
-Its 3rd, B, falls a half step to the new 7th, B♭: the guide-tone line of jazz.
-keeps G · B → B♭ (−1), D → C (−2), F → E♭ (−2)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -5870,7 +5870,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps B♭ · E♭ → D (−1), G♭ → F (−1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 B♭7
 V7 → i
 Authentic cadence
@@ -5999,17 +5999,7 @@ Plagal cadence, minor
 In a minor key, iv falls back to i: the minor “Amen”.
 keeps E♭ · A♭ → G♭ (−2), C♭ → B♭ (−1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
-A♭
-IV → iv
-Modal mixture
-IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home.
-keeps A♭–E♭ · C → C♭ (−1)
-E♭
-I → iv
-Borrowed subdominant
-Home to the minor iv of the parallel key.
-keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
+Its own dominant 7th first, then the moves most used in E♭ major.
 E♭7
 V7 of iv → iv
 Secondary dominant
@@ -6022,6 +6012,16 @@ G
 D♭
 A♭
 C♭
+A♭
+IV → iv
+Modal mixture
+IV–iv: the 3rd falls a half step (the key’s 6 to ♭6): the subdominant darkens on its way home.
+keeps A♭–E♭ · C → C♭ (−1)
+E♭
+I → iv
+Borrowed subdominant
+Home to the minor iv of the parallel key.
+keeps E♭ · G → A♭ (+1), B♭ → C♭ (+1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -6134,7 +6134,19 @@ home
 Two major chords a major 3rd apart share one note, E♭, the tonic. C♭ falls to B♭ and G♭ rises to G: the minor key’s colors turn back into the major’s.
 keeps E♭ · C♭ → B♭ (−1), G♭ → G (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
+G♭7
+V7 of ♭VI → ♭VI
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps G♭ · B♭ → C♭ (+1), D♭ → C♭ (−2), F♭ → E♭ (−1)
+tritone: 6 half steps
++1
+−1
+B♭
+F♭
+C♭
+E♭
 E♭
 I → ♭VI
 Borrowed ♭VI
@@ -6150,18 +6162,6 @@ iv → ♭VI
 relative step
 iv and ♭VI share two notes, both from the parallel minor.
 keeps C♭–E♭ · A♭ → G♭ (−2)
-G♭7
-V7 of ♭VI → ♭VI
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps G♭ · B♭ → C♭ (+1), D♭ → C♭ (−2), F♭ → E♭ (−1)
-tritone: 6 half steps
-+1
-−1
-B♭
-F♭
-C♭
-E♭
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↓
@@ -6502,7 +6502,7 @@ Neapolitan to dominant
 A predominant a half step above home, usually in first inversion: its ♭2 (F♭) falls to the leading tone (D) and its ♭6 to 5 (B♭). Dark and dramatic, mostly in minor keys.
 F♭ → D (−2), A♭ → F (−3), C♭ → B♭ (−1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 B7
 V7 of ♭II → ♭II
 Secondary dominant
@@ -6605,7 +6605,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 F → G (+2), A → B♭ (+1), C → D (+2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 C7
 V7 of II → II
 Secondary dominant
@@ -6734,7 +6734,7 @@ Up a half step
 The root rises a half step.
 G → A♭ (+1), B → C (+1), D → E♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 D7
 V7 of III → III
 Secondary dominant
@@ -6856,7 +6856,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps C · E → F (+1), G → A♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 G7
 V7 of VI → VI
 Secondary dominant
@@ -6981,7 +6981,7 @@ home
 The root rises a half step.
 D → E♭ (+1), F♯ → G (+1), A → B♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 A7
 Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.
@@ -7111,7 +7111,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps B♭ · D♭ → E♭ (+2), F → G♭ (+1)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 F7
 V7 of v → v
 Secondary dominant
@@ -7924,15 +7924,15 @@ IV–vii°: vii° is V7 without its root, so this is IV–V7 in lighter dress; a
 keeps A♭–F · C → D (+2), E♭ → D (−1)
 What leads here
 Ranked for E♭ major: the moves most used in this key first.
+E♭7
+V7 of IV → IV6
+Secondary dominant
+keeps E♭ · G → F (−2), B♭ → A♭ (−2), D♭ → C (−1)
 E♭
 I → IV6
 Tonic to subdominant
 Home to the subdominant: the first move of I–IV–V–I.
 keeps E♭ · G → A♭ (+1), B♭ → A♭ (−2)
-E♭7
-V7 of IV → IV6
-Secondary dominant
-keeps E♭ · G → F (−2), B♭ → A♭ (−2), D♭ → C (−1)
 Cm
 vi → IV6
 relative step
@@ -8049,7 +8049,7 @@ Passing chord
 A passing chord between two positions of home: under I, vii° and I again the bass walks up by step, 1–2–3.
 keeps F · E♭ → D (−1), G → A♭ (+1), B♭ → A♭ (−2)
 What leads here
-Ranked for E♭ major: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in E♭ major.
 B♭7
 V7 → Iadd9
 Authentic cadence
@@ -8281,7 +8281,7 @@ Home to the predominant, on the way to V.
 F♯ → G♯ (+2), A → B (+2), C♯ → D (+1)
 1 more in Advanced
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
 C♯7
 V7 → i
 Authentic cadence
@@ -8665,12 +8665,7 @@ Minor plagal cadence
 The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps F♯ · B → A♯ (−1), D → C♯ (−1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
-F♯m
-i → iv
-Tonic to subdominant
-Home to the subdominant.
-keeps F♯ · A → B (+2), C♯ → D (+1)
+Its own dominant 7th first, then the moves most used in F♯ minor.
 F♯7
 V7 of iv → iv
 Secondary dominant
@@ -8683,6 +8678,11 @@ A♯
 E
 B
 D
+F♯m
+i → iv
+Tonic to subdominant
+Home to the subdominant.
+keeps F♯ · A → B (+2), C♯ → D (+1)
 D
 ♭VI → iv
 relative step
@@ -8810,18 +8810,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps C♯ · E → F♯ (+2), G♯ → A♯ (+2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
-Bm
-iv → v
-step up
-iv–v: predominant to the natural-minor dominant.
-a whole step up between minor chords: motion without a pull
-B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
-F♯m
-i → v
-Tonic to minor dominant
-Home to v; without a leading tone v will not pull back strongly.
-keeps C♯ · F♯ → E (−2), A → G♯ (−1)
+Its own dominant 7th first, then the moves most used in F♯ minor.
 G♯7
 V7 of v → v
 Secondary dominant
@@ -8834,6 +8823,17 @@ B♯
 F♯
 C♯
 E
+Bm
+iv → v
+step up
+iv–v: predominant to the natural-minor dominant.
+a whole step up between minor chords: motion without a pull
+B → C♯ (+2), D → E (+2), F♯ → G♯ (+2)
+F♯m
+i → v
+Tonic to minor dominant
+Home to v; without a leading tone v will not pull back strongly.
+keeps C♯ · F♯ → E (−2), A → G♯ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -8957,7 +8957,19 @@ Authentic cadence
 The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it.
 keeps C♯ · E♯ → F♯ (+1), G♯ → A♯ (+2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
+G♯7
+V7 of V → V
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
+tritone: 6 half steps
++1
+−1
+B♯
+F♯
+C♯
+E♯
 Bm
 iv → V
 Predominant to dominant
@@ -8978,18 +8990,6 @@ i → V
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
-G♯7
-V7 of V → V
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps G♯ · B♯ → C♯ (+1), D♯ → C♯ (−2), F♯ → E♯ (−1)
-tritone: 6 half steps
-+1
-−1
-B♯
-F♯
-C♯
-E♯
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9285,7 +9285,19 @@ Mixolydian cadence
 The rock close: up a whole step to home, as in ♭VI → ♭VII → I.
 E → F♯ (+2), G♯ → A♯ (+2), B → C♯ (+2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
+B7
+V7 of ♭VII → ♭VII
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
+tritone: 6 half steps
++1
+−1
+D♯
+A
+E
+G♯
 F♯m
 i → ♭VII
 Down a whole step
@@ -9302,18 +9314,6 @@ iv → ♭VII
 Descending fifth
 iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps B · D → E (+2), F♯ → G♯ (+2)
-B7
-V7 of ♭VII → ♭VII
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
-tritone: 6 half steps
-+1
-−1
-D♯
-A
-E
-G♯
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -9731,16 +9731,16 @@ The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. 
 keeps F♯ · B → A♯ (−1), D → C♯ (−1), A → A♯ (+1)
 What leads here
 Ranked for F♯ minor: the moves most used in this key first.
-F♯m
-i → iv7
-Tonic to subdominant
-Home to the subdominant.
-keeps F♯–A · C♯ → D (+1)
 F♯7
 V7 of iv → iv7
 Secondary dominant
 Its 3rd, A♯, falls a half step to the new 7th, A: the guide-tone line of jazz.
 keeps F♯ · A♯ → A (−1), C♯ → B (−2), E → D (−2)
+F♯m
+i → iv7
+Tonic to subdominant
+Home to the subdominant.
+keeps F♯–A · C♯ → D (+1)
 D
 ♭VI → iv7
 relative step
@@ -9835,6 +9835,11 @@ The tritone closes in: the 3rd rises a half step to the new root, the ♭7 falls
 keeps C♯ · E♯ → F♯ (+1), G♯ → F♯ (−2), B → A♯ (−1)
 What leads here
 Ranked for F♯ minor: the moves most used in this key first.
+G♯7
+V7 of V → V7
+Secondary dominant
+Its 3rd, B♯, falls a half step to the new 7th, B: the guide-tone line of jazz.
+keeps G♯ · B♯ → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Bm
 iv → V7
 Predominant to dominant
@@ -9855,11 +9860,6 @@ i → V7
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps C♯ · F♯ → E♯ (−1), A → G♯ (−1)
-G♯7
-V7 of V → V7
-Secondary dominant
-Its 3rd, B♯, falls a half step to the new 7th, B: the guide-tone line of jazz.
-keeps G♯ · B♯ → B (−1), D♯ → C♯ (−2), F♯ → E♯ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -10054,6 +10054,11 @@ It points at the chord a 5th below, but the bass steps up to F♯m instead.
 E → F♯ (+2), G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
 Ranked for F♯ minor: the moves most used in this key first.
+B7
+V7 of ♭VII → ♭VII7
+Secondary dominant
+Its 3rd, D♯, falls a half step to the new 7th, D: the guide-tone line of jazz.
+keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 F♯m
 i → ♭VII7
 Down a whole step
@@ -10070,11 +10075,6 @@ iv → ♭VII7
 Descending fifth
 iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps B–D · F♯ → E (−2)
-B7
-V7 of ♭VII → ♭VII7
-Secondary dominant
-Its 3rd, D♯, falls a half step to the new 7th, D: the guide-tone line of jazz.
-keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -10210,7 +10210,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps F♯ · A♯ → B (+1), C♯ → D (+1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
 C♯7
 V7 → I
 Authentic cadence
@@ -10360,7 +10360,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 B → C♯ (+2), D♯ → E♯ (+2), F♯ → G♯ (+2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
 F♯7
 V7 of IV → IV
 Secondary dominant
@@ -10493,7 +10493,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 G → A (+2), B → C♯ (+2), D → E (+2)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
 D7
 V7 of ♭II → ♭II
 Secondary dominant
@@ -10625,7 +10625,7 @@ Up a half step
 The root rises a half step.
 G♯ → A (+1), B♯ → C♯ (+1), D♯ → E (+1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
 D♯7
 V7 of II → II
 Secondary dominant
@@ -11174,7 +11174,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps B · E → D (−2), G → F♯ (−1)
 What leads here
-Ranked for F♯ minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in F♯ minor.
 B7
 Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.
@@ -11310,7 +11310,7 @@ Home to the predominant, on the way to V.
 A → B (+2), C → D (+2), E → F (+1)
 1 more in Advanced
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
 E7
 V7 → i
 Authentic cadence
@@ -11694,12 +11694,7 @@ Minor plagal cadence
 The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. A wistful “Amen”.
 keeps A · D → C♯ (−1), F → E (−1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
-Am
-i → iv
-Tonic to subdominant
-Home to the subdominant.
-keeps A · C → D (+2), E → F (+1)
+Its own dominant 7th first, then the moves most used in A minor.
 A7
 V7 of iv → iv
 Secondary dominant
@@ -11712,6 +11707,11 @@ C♯
 G
 D
 F
+Am
+i → iv
+Tonic to subdominant
+Home to the subdominant.
+keeps A · C → D (+2), E → F (+1)
 F
 ♭VI → iv
 relative step
@@ -11839,18 +11839,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps E · G → A (+2), B → C♯ (+2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
-Dm
-iv → v
-step up
-iv–v: predominant to the natural-minor dominant.
-a whole step up between minor chords: motion without a pull
-D → E (+2), F → G (+2), A → B (+2)
-Am
-i → v
-Tonic to minor dominant
-Home to v; without a leading tone v will not pull back strongly.
-keeps E · A → G (−2), C → B (−1)
+Its own dominant 7th first, then the moves most used in A minor.
 B7
 V7 of v → v
 Secondary dominant
@@ -11863,6 +11852,17 @@ D♯
 A
 E
 G
+Dm
+iv → v
+step up
+iv–v: predominant to the natural-minor dominant.
+a whole step up between minor chords: motion without a pull
+D → E (+2), F → G (+2), A → B (+2)
+Am
+i → v
+Tonic to minor dominant
+Home to v; without a leading tone v will not pull back strongly.
+keeps E · A → G (−2), C → B (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -11986,7 +11986,19 @@ Authentic cadence
 The strongest close in tonal music: the root falls a 5th to home, the 3rd (the leading tone) rises to it.
 keeps E · G♯ → A (+1), B → C♯ (+2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
+B7
+V7 of V → V
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
+tritone: 6 half steps
++1
+−1
+D♯
+A
+E
+G♯
 Dm
 iv → V
 Predominant to dominant
@@ -12007,18 +12019,6 @@ i → V
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps E · A → G♯ (−1), C → B (−1)
-B7
-V7 of V → V
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps B · D♯ → E (+1), F♯ → E (−2), A → G♯ (−1)
-tritone: 6 half steps
-+1
-−1
-D♯
-A
-E
-G♯
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12314,7 +12314,19 @@ Mixolydian cadence
 The rock close: up a whole step to home, as in ♭VI → ♭VII → I.
 G → A (+2), B → C♯ (+2), D → E (+2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
+D7
+V7 of ♭VII → ♭VII
+Secondary dominant
+Its own leading tone rises to the root: for a moment this chord sounds like home.
+keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
+tritone: 6 half steps
++1
+−1
+F♯
+C
+G
+B
 Am
 i → ♭VII
 Down a whole step
@@ -12331,18 +12343,6 @@ iv → ♭VII
 Descending fifth
 iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps D · F → G (+2), A → B (+2)
-D7
-V7 of ♭VII → ♭VII
-Secondary dominant
-Its own leading tone rises to the root: for a moment this chord sounds like home.
-keeps D · F♯ → G (+1), A → G (−2), C → B (−1)
-tritone: 6 half steps
-+1
-−1
-F♯
-C
-G
-B
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 P
@@ -12760,16 +12760,16 @@ The minor iv: its ♭3 (the key’s ♭6) sinks a half step to the 5th of home. 
 keeps A · D → C♯ (−1), F → E (−1), C → C♯ (+1)
 What leads here
 Ranked for A minor: the moves most used in this key first.
-Am
-i → iv7
-Tonic to subdominant
-Home to the subdominant.
-keeps A–C · E → F (+1)
 A7
 V7 of iv → iv7
 Secondary dominant
 Its 3rd, C♯, falls a half step to the new 7th, C: the guide-tone line of jazz.
 keeps A · C♯ → C (−1), E → D (−2), G → F (−2)
+Am
+i → iv7
+Tonic to subdominant
+Home to the subdominant.
+keeps A–C · E → F (+1)
 F
 ♭VI → iv7
 relative step
@@ -12864,6 +12864,11 @@ The tritone closes in: the 3rd rises a half step to the new root, the ♭7 falls
 keeps E · G♯ → A (+1), B → A (−2), D → C♯ (−1)
 What leads here
 Ranked for A minor: the moves most used in this key first.
+B7
+V7 of V → V7
+Secondary dominant
+Its 3rd, D♯, falls a half step to the new 7th, D: the guide-tone line of jazz.
+keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 Dm
 iv → V7
 Predominant to dominant
@@ -12884,11 +12889,6 @@ i → V7
 To the dominant
 Home straight to the dominant; a phrase that stops on V is a half cadence.
 keeps E · A → G♯ (−1), C → B (−1)
-B7
-V7 of V → V7
-Secondary dominant
-Its 3rd, D♯, falls a half step to the new 7th, D: the guide-tone line of jazz.
-keeps B · D♯ → D (−1), F♯ → E (−2), A → G♯ (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -13083,6 +13083,11 @@ It points at the chord a 5th below, but the bass steps up to Am instead.
 G → A (+2), B → C (+1), D → C (−2), F → E (−1)
 What leads here
 Ranked for A minor: the moves most used in this key first.
+D7
+V7 of ♭VII → ♭VII7
+Secondary dominant
+Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
+keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 Am
 i → ♭VII7
 Down a whole step
@@ -13099,11 +13104,6 @@ iv → ♭VII7
 Descending fifth
 iv–♭VII–♭III: the circle of fifths toward the relative major.
 keeps D–F · A → G (−2)
-D7
-V7 of ♭VII → ♭VII7
-Secondary dominant
-Its 3rd, F♯, falls a half step to the new 7th, F: the guide-tone line of jazz.
-keeps D · F♯ → F (−1), A → G (−2), C → B (−1)
 Smoothest moves
 Voice leading: one note moves, the rest stay, whatever the key.
 ↑
@@ -13239,7 +13239,7 @@ Down a 5th
 The root falls a 5th (up a 4th): the strongest root motion, one step around the circle of 5ths.
 keeps A · C♯ → D (+1), E → F (+1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
 E7
 V7 → I
 Authentic cadence
@@ -13389,7 +13389,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 D → E (+2), F♯ → G♯ (+2), A → B (+2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
 A7
 V7 of IV → IV
 Secondary dominant
@@ -13522,7 +13522,7 @@ Up a whole step
 The root rises a whole step: no note is shared, every voice moves.
 B♭ → C (+2), D → E (+2), F → G (+2)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
 F7
 V7 of ♭II → ♭II
 Secondary dominant
@@ -13654,7 +13654,7 @@ Up a half step
 The root rises a half step.
 B → C (+1), D♯ → E (+1), F♯ → G (+1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
 F♯7
 V7 of II → II
 Secondary dominant
@@ -14203,7 +14203,7 @@ Up a 5th
 The root rises a 5th: the circle of 5ths run backward, a softer, lighter move.
 keeps D · G → F (−2), B♭ → A (−1)
 What leads here
-Ranked for A minor: the moves most used in this key first.
+Its own dominant 7th first, then the moves most used in A minor.
 D7
 Dominant 7th
 Its own leading tone rises to the root: for a moment this chord sounds like home.

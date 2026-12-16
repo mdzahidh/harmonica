@@ -184,12 +184,14 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
       else expect(m[2]).toBe(beginnerChordName(m[2], keyOf(home)));
     }
     expect(n).toBeGreaterThan(500);
-    // C major: G7 leads into Am as a surprise, in the panel's words
-    expect(INFO.into.plain!.fact!(at([0, ''], triadAt('dn', -1, 0), 'beginner'))).toBe('In C major, the first chord that leads into Am is G7. Surprise: you expect home and get Am instead.');
+    // C major: Am's own pull chord, E7, leads into it first, in the panel's words (its own dominant 7th first, 2026-12-16)
+    expect(INFO.into.plain!.fact!(at([0, ''], triadAt('dn', -1, 0), 'beginner'))).toBe('In C major, the first chord that leads into Am is E7. Its own pull chord.');
   }, 60000);
   it('RSB2: at every level a move "leads to" its chord; none "pulls toward" it (G7 pulls toward C, and lands on Am)', () => {
     for (const home of KEYS) for (const t of TRIADS) expect(INFO.into.fact(ctx(home, t))).not.toMatch(/pulls toward/);
-    expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toBe('In C major, the first move that leads to Am is G7 (V7): deceptive cadence.');
+    expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toBe('In C major, the first move that leads to Am is E7 (V7/vi): secondary dominant.');
+    // (the deceptive cadence still leads there, and still says "leads", not "pulls toward")
+    expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).not.toMatch(/pulls toward/);
   });
 
   it('RSB3, R7E4: the loop of P and L starts and ends on the picked chord, is a true loop, and is spelled from the key', () => {

@@ -133,7 +133,7 @@ export function renderChordPanel(box: HTMLElement, typed: TypedChord, ctx: Chord
 
   // ---- 4. what leads here
   if (rd.leads.length) box.append(section('What leads here', 'into',
-    H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : `Ranked for ${ctx.keyName}: the moves most used in this key first.`),
+    H('p', { class: 'about' }, beginner ? `Chords that lead nicely into ${c.name}.` : (rd.leads[0]?.tritone ? `Its own dominant 7th first, then the moves most used in ${ctx.keyName}.` : `Ranked for ${ctx.keyName}: the moves most used in this key first.`)),
     list(rd.leads.map(l => moveRow(l, lv, ev, near)), lv, more)));
 
   // ---- 5. smoothest moves: P, R, L for a triad on the map; any chord's half-step moves
