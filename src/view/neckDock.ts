@@ -12,11 +12,11 @@ import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } fr
 import { parts } from './chordShapes';
 import type { TypedChord } from './chordText';
 import { info } from './info';
-import { bandX, boxIndex, FW, neckFrame, pcAt, X0 } from './neck';
+import { bandX, boxIndex, copyOf, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
 import type { Key } from './transitions';
-import { bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, scaleInBox, shapeOf, TUNING, type Voicing } from './voicings';
+import { bluesInBox, boxes, boxShapes, chordShapeIn, closeTriads, fingersFor, fretString, inBox, scaleInBox, shapeOf, TUNING, type Box, type Voicing } from './voicings';
 
 
 
@@ -219,6 +219,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // pentatonic: F♯ minor's, A major's), two notes on every string (G14)
   const majPent = bl && v === 'scale' && BLUES_SCALES[bluesPick][0] === 'major pentatonic';
   const all = boxes(pcOf(home.name), home.minor && !majPent), bx = all[boxIndex()];
+  // the lowest box comes again an octave up (F35): picking it lights both, and what is drawn in it is drawn in both
+  const copy = copyOf(bx, all), lowCopy = all[0].again ?? null;
+  const inPicked = (frets: (number | null)[]) => inBox(frets, bx) || (!!copy && inBox(frets, copy));
   const one = v === 'chord' ? c!.root : modeRoot;
   const onePc = pcOf(one), homePc = pcOf(home.name);
   // a chord tone as the chord spells it; any other note of the key as the key does (F, not G♯ Dorian's E♯); the rest
@@ -245,24 +248,34 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   if (own.length && triadFor !== c!.name) { triadFor = c!.name; triadPick = 0; }
   const triT = own.length ? own[Math.min(triadPick, own.length - 1)] : null;
   const triAll = triT ? closeTriads(triT.pcs) : [];
-  const here = triAll.filter(tr => allOn || inBox(tr.frets, bx));
+  const here = triAll.filter(tr => allOn || inPicked(tr.frets));
   const hasSet = SETS.map((_, k) => here.some(tr => tr.set === k));
   const setNow = st.set < 0 ? (here.length ? -1 : null) : hasSet[st.set] ? st.set : (k => k >= 0 ? k : null)(hasSet.indexOf(true));
   // the shape picked belongs to this chord in this box: a new chord or box starts from its first
   if (v === 'chord' && shapeOn) { const sel = `${c!.name}|${bx.lo}`; if (shapeFor !== sel) { shapeFor = sel; shapePick = 0; } }
   const minorChord = v === 'chord' && c!.formula.includes('♭3') && !c!.formula.includes('3');
+  // the shape in the copy: the one drawn at the nut moved up an octave, where it fits there (its open strings then
+  // fretted at the 12th: the open C x32010 becomes x-15-14-12-13-12); else the copy's own first shape (where the home
+  // chord's shape would need frets below the nut, B major's C shape, it is played only up there: R7F3)
+  const copyShapes = shapesIn && lowCopy ? fit(lowCopy) : null;
+  const octaveOf = (w: Voicing | null, b: Box): Voicing | null => {
+    if (!w) return null;
+    const fr = w.frets.map(f => (f === null ? null : f + 12));
+    return inBox(fr, b) && fingersFor(fr) ? { ...w, frets: fr, midi: w.midi.map(m => m + 12), pos: w.pos + 12, barre: null } : null;
+  };
   const shownIn = (i: number) => { const q = shapesIn?.[i]; return q?.length ? q[allOn || all[i] !== bx ? 0 : Math.min(shapePick, q.length - 1)] : null; };
   const why = v === 'chord' ? all.map((b, i) => {
     const shapeOn = !!shapesIn, triOn = triadsOn && !!triT;
-    const noShape = shapeOn && !shapesIn![i].length, noTri = triOn && !triAll.some(tr => inBox(tr.frets, b));
+    const c2 = i === 0 ? lowCopy : null;
+    const noShape = shapeOn && !shapesIn![i].length && !(c2 && copyShapes!.length), noTri = triOn && !triAll.some(tr => inBox(tr.frets, b) || (!!c2 && inBox(tr.frets, c2)));
     if ((shapeOn && !noShape) || (triOn && !noTri) || (!shapeOn && !triOn)) return null;
     const bass = pretty(c!.bass ?? c!.root);
     return [noShape ? `no ${c!.name} shape with ${bass} in the bass fits` : '', noTri ? `no ${triT!.name} triad lies in` : '']
       .filter(Boolean).join(', and ').replace(/^n/, 'N') + ` the ${b.shape} box (frets ${b.lo}–${b.hi})`;
   }) : undefined;
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
-    `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box`}`,
-    FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
+    `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box${copy ? ', and again an octave up' : ''}`}`,
+    FW, { sp: 30, shade: !allOn, frames: allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
       // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the Em-shape barre 799777)
       // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
@@ -274,15 +287,17 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         // diminished or half-diminished chord keeps the letter: players have no one name for its form)
         minor: minorChord && c!.formula.includes('5') } : undefined,
       none: why });
-  const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : f >= b.lo && f <= b.hi);
+  const inside = (f: number, b = bx) => (f === 0 ? b.lo === 0 : (f >= b.lo && f <= b.hi) || (b === bx && !!copy && f >= copy.lo && f <= copy.hi));
   const bold = new Map<string, number>();       // "string,fret" → pitch class
   const tri = new Set<string>();                // of those, the triads' notes not in the shape
+  const again = new Set<string>();              // of those, the ones in the lowest box's copy an octave up (F35)
   const under: SVGElement[] = [];               // drawn under the dots: triads' links, barres
   const invTags: SVGElement[] = [];             // over them (Advanced): each triad's inversion
   const tagged: { set: number; frets: number[]; inv: number }[] = [];
   const starEls: SVGElement[] = [], linked: { set: number; frets: number[] }[] = [];
   let avoidSeen = false;                        // an avoid note ringed (Advanced): the key under the neck says what it is
   const muted: number[] = [];
+  let mutedFar: number[] | null = null;          // past the last fret, where the copy's shape differs (F35)
   const fingerAt = new Map<string, number>();     // "string,fret" → the finger on it (the overlay), once per barre
   let caption: Node[] = [];
 
@@ -294,7 +309,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // learn its boxes: RR2F4)
     const notes: [number, number][] = allOn
       ? [0, 1, 2, 3, 4, 5].flatMap(s => [...Array(16).keys()].filter(f => showPcs.includes(pcAt(s, f))).map(f => [s, f] as [number, number]))
-      : bl && BLUES_SCALES[bluesPick][0] === 'blues scale' ? bluesInBox(pcOf(modeRoot), bx) : scaleInBox(showPcs, bx);
+      : [bx, ...(copy ? [copy] : [])].flatMap(b => (bl && BLUES_SCALES[bluesPick][0] === 'blues scale' ? bluesInBox(pcOf(modeRoot), b) : scaleInBox(showPcs, b))
+        .map(([s, f]) => { if (b === copy) again.add(`${s},${f}`); return [s, f] as [number, number]; }));
     for (const [s, f] of notes) bold.set(`${s},${f}`, pcAt(s, f));
   }
   const alts: [string, boolean, () => void][] = [];     // [frets, shown, pick]
@@ -303,9 +319,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // the first shape in the box (boxShapes' order); in all boxes, each box's own
     const inThis = shapesIn![all.indexOf(bx)], pickV = shownIn(all.indexOf(bx));
     if (!allOn) gripNow = pickV;
-    const shown: Voicing[] = allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : [];
+    // (and in the lowest box's copy, the same shape an octave up: with that box picked, and with all boxes on)
+    const upV = lowCopy && (allOn || copy) ? octaveOf(shownIn(0), lowCopy) ?? copyShapes![0] ?? null : null;
+    const shown: Voicing[] = [...(allOn ? all.map((_, i) => shownIn(i)).filter((q): q is Voicing => !!q) : pickV ? [pickV] : []), ...(upV ? [upV] : [])];
     for (const w of shown) {
-      w.frets.forEach((f, s) => { if (f !== null) bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); });
+      w.frets.forEach((f, s) => { if (f !== null) { bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); if (w === upV) again.add(`${s},${f}`); } });
       // the hand on it: a barre where the index lies across strings (F 133211, and xx3211's two top strings)
       const g = fingersFor(w.frets) ?? [], on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
       if (on1.length > 1) {
@@ -314,7 +332,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       }
       if (st.fingers && !allOn) g.forEach((k, s) => { if (k !== null && !(k === 1 && s !== on1[0])) fingerAt.set(`${s},${w.frets[s]}`, k); });
     }
+    // (a muted string's mark at the nut is the shape's there; past the last fret, the copy's, which is next to it)
     if (!allOn && pickV) pickV.frets.forEach((f, s) => { if (f === null) muted.push(s); });
+    if (!allOn && upV) { mutedFar = upV.frets.flatMap((f, s) => (f === null ? [s] : [])); if (!pickV) muted.push(...mutedFar); }
     // the neck shows the shape; under it only what it cannot: that no shape fits here
     // (no shape here: its box is dimmed, its name saying why.) The other shapes this box holds: numbered beside
     // Chord Shape in the row over the neck
@@ -329,6 +349,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         tr.frets.forEach((f, i) => {
           const at = `${tr.set + i},${f}`;
           if (!bold.has(at)) { bold.set(at, pcAt(tr.set + i, f)); if (shapeOn) tri.add(at); }
+          if (!allOn && copy && inBox(tr.frets, copy) && !inBox(tr.frets, bx)) again.add(at);
         });
         const ln = S('polyline', { points: tr.frets.map((f, i) => `${x(f)},${y(tr.set + i)}`).join(' '), class: 'fd-link' });
         ln.append(S('title', {}, INV[tr.inv] + (tr.stretch ? `: ${STRETCH}` : ''))); under.push(ln);
@@ -368,14 +389,14 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // a muted string: a red x at both its ends, by the nut and past the last fret, so it reads from anywhere on the neck
   // and its line dotted (the frame draws the six strings low E first)
   const strs = svg.querySelectorAll('.fd-str');
-  for (const s of muted) strs[s]?.classList.add('muted');
-  for (const s of muted) for (const cx of [X0 - 14, X0 + FW * 15 + 11]) {
-    const cy = y(s);
-    svg.append(S('path', { d: `M${cx - 3.5} ${cy - 3.5}l7 7M${cx + 3.5} ${cy - 3.5}l-7 7`, class: 'fd-x' }));
-  }
+  const far = mutedFar ?? muted;
+  for (const s of muted) if (far.includes(s)) strs[s]?.classList.add('muted');
+  const xMark = (cx: number, s: number) => { const cy = y(s); svg.append(S('path', { d: `M${cx - 3.5} ${cy - 3.5}l7 7M${cx + 3.5} ${cy - 3.5}l-7 7`, class: 'fd-x' })); };
+  for (const s of new Set([...muted])) xMark(X0 - 14, s);
+  for (const s of new Set([...far])) xMark(X0 + FW * 15 + 11, s);
   for (const [at, pc] of bold) {
     const [s, f] = at.split(',').map(Number);
-    const cls = (pc === onePc ? ' one' : pc === homePc ? ' home' : '') + (tri.has(at) ? ' tri' : '');
+    const cls = (pc === onePc ? ' one' : pc === homePc ? ' home' : '') + (tri.has(at) ? ' tri' : '') + (again.has(at) ? ' again' : '');
     const g = S('g', { class: 'sc-note' + cls });
     g.append(S('title', {}, `${nameOf(pc)}: ${ivOf(pc)} from ${pretty(one)}${pc === homePc && pc !== onePc ? `; the key’s home` : ''} (string ${6 - s}, fret ${f})`),
       // the note's name over its interval, both in the dot
@@ -408,8 +429,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       [x(t.frets[i]), y(t.set + i), x(f), y(t.set + i + 1)] as [number, number, number, number]));
     segs.push([X0, y(0), X0, y(5)]);                           // the nut
     if (!allOn) {                                              // the box's outline
-      const [bx1, bx2] = bandX(bx), t0 = y(5) - 9, t1 = y(0) + 9;
-      segs.push([bx1, t0, bx2, t0], [bx1, t1, bx2, t1], [bx1, t0, bx1, t1], [bx2, t0, bx2, t1]);
+      for (const b of [bx, ...(copy ? [copy] : [])]) {
+        const [bx1, bx2] = bandX(b), t0 = y(5) - 9, t1 = y(0) + 9;
+        segs.push([bx1, t0, bx2, t0], [bx1, t1, bx2, t1], [bx1, t0, bx1, t1], [bx2, t0, bx2, t1]);
+      }
     }
     const segDist = (px: number, py: number, [ax, ay, bx2, by2]: [number, number, number, number]) => {
       const dx = bx2 - ax, dy = by2 - ay, l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
