@@ -97,7 +97,8 @@ export function parseChapter(text: string): Chapter {
   const blocks = parseBlocks(body.split('\n'), s('id'));
   return { id: s('id'), title: s('title'), part: s('part'), order: s('order') ? +s('order') : 99, question: s('question'),
     summary: s('summary'), needs: list(meta.needs), after: list(meta.after), terms: list(meta.terms), next: s('next'),
-    absorbs: list(meta.absorbs), blocks, draft: s('draft') === 'true' || unbuilt(blocks).length > 0 };
+    absorbs: list(meta.absorbs).map(a => a.split('@')[0]), blocks,   // (article@section: the section is read by the explorer, decision 39)
+    draft: s('draft') === 'true' || unbuilt(blocks).length > 0 };
 }
 
 // ---------------------------------------------------------------- the body
