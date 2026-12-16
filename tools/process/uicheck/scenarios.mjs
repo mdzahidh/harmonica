@@ -291,7 +291,7 @@ export const SCENARIOS = [
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(80);
       // a term in the Key basics lands on Chapter 1's section
       await pg.click('button[data-level=beginner]');
-      const k = await t.open('/?kb=keyBasics'); await k.waitForTimeout(150);
+      const k = await t.open('/?kb=entry:keyBasics'); await k.waitForTimeout(150);   // (the article's own page: its link now opens Chapter 9, which tells it)
       await k.click('button[data-level=beginner]').catch(() => {});
       const term = k.locator('.kb-page .kb-term[data-kb=harmonics]').first(); await term.click(); await k.waitForTimeout(250);
       const kh2 = (await k.textContent('.kb-page h2')).trim();
@@ -781,7 +781,7 @@ export const SCENARIOS = [
       if (!onSh) bad.push('with G on the neck the picked box’s shape is missing, or drawn in the pill’s own white');
       const boxNums = await pg.$$eval('.dock-body g.boxlab:not(.all) .n', e => e.length);
       if (boxNums !== 6) bad.push(`with G on the neck ${boxNums} of the 6 box buttons (five boxes, the first again 12 frets up) carry their number`);
-      { const m = await t.open('/?kb=keyBasics#9m'); await m.waitForTimeout(250); const kb = ((await m.textContent('aside.kb')) ?? '').replace(/\s+/g, ' ');
+      { const m = await t.open('/?kb=entry:keyBasics#9m'); await m.waitForTimeout(250); const kb = ((await m.textContent('aside.kb')) ?? '').replace(/\s+/g, ' ');
         if (!kb.includes('Three roots of C major (I, IV, V)')) bad.push('A minor: the first step is not headed "Three roots of C major (I, IV, V)"');
         if (!kb.includes('C major’s home')) bad.push('A minor: C is not called "C major’s home"'); await m.close().catch(() => {}); }
       const fs = pg.locator('.mapwrap svg g.note', { hasText: /^F♯/ }).first();
