@@ -84,7 +84,7 @@ So a seventh chord is not a new object on the map. It is two neighbors heard at 
 
 Use the book's two measures: fused or not ([[ch03]]), rough or smooth ([[ch02]]).
 
-**Major 7th: fused, with a rub in it.** C, E, G and B are planks 8, 10, 12 and 15 of a low C. All four stand on the root's own series, so the chord fuses. But B is one fret under the root's octave, and a half step is the roughest interval there is. One sound, with a sting inside: that is the bittersweet color of a major 7th chord.
+**Major 7th: fused, with a rub in it.** C, E, G and B are planks 8, 10, 12 and 15 of a low C. All four stand on the root's own series, so the chord fuses. But B is one fret under the root's octave, where the root's harmonic 2 sounds, and a half step is the roughest spacing there is. One sound, with a sting inside: that is the bittersweet color of a major 7th chord.
 
 ::figure platform preset=major-7th
   > C, E, G and B on the series of a low C, at planks 8, 10, 12 and 15. Plank 16, the root's octave, is marked: the B stands one fret under it. Switch to the other kinds and watch where the fourth note lands.
@@ -222,7 +222,7 @@ Two seventh chords have not appeared: the one with a minor chord below and a 7 o
 
 {worked out} Each chord of the key takes one more note of the scale: seven seventh chords of four kinds, and V is the only one with a major chord and a ♭7. Each is two triangles that share an edge. The major 7th's four notes are planks 8, 10, 12 and 15 of its root; the minor 7th has a major chord as its top three notes; the dominant 7th and the half-diminished hold the key's tritone.
 
-{hearing research} A half step is the roughest interval (Chapter 2), so the major 7th chord is fused with one rough pair in it. The minor 7th has no such pair.
+{hearing research} A half step is the roughest spacing (Chapter 2), and the major 7th chord's 7 lies a half step under its root's harmonic 2: the chord is fused, with one rough pair in it. The minor 7th has no such pair.
 
 {practice} The names and their spellings (maj7, M7, Δ; m7, −7; ø7, m7♭5) are conventions. Whether four notes are called a 6 chord or a minor 7th depends on the bass and the key. Which notes a grip leaves out is the player's choice.
 
