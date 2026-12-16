@@ -12,7 +12,7 @@ after:
   - see on the map which outside chords are near home and which are far
 terms: [borrowed-chord, modal-mixture, chromatic-mediant, slide, hexatonic-pole, chromatic]
 next: brB
-absorbs: [chromatic]
+absorbs: [chromatic@mediants]
 ---
 
 ## Three chords, two of them strangers
@@ -85,7 +85,7 @@ Borrow F minor in the key of C, and take it home.
 ::listen borrowed-ending "Hear two endings: F to C, then F minor to C"
   > F then C. Then F minor then C. In the second, listen for the note that slides down one fret onto the 5th of home.
 
-## A 3rd away, one note kept
+## A 3rd away, one note kept {#mediants}
 
 Now look a little further out. Take the major chords whose roots are a 3rd above or below C, major 3rd or minor 3rd. There are four.
 
@@ -136,6 +136,25 @@ One move goes further on less. C major to A♭ minor: C E G to A♭ C♭ E♭.
 No note is kept, and no note moves more than one fret. The two chords are each other's **hexatonic pole**. On the map they are three flips apart: P, L, P.
 
 {practice} Richard Cohn's 2004 study of this pair of chords is titled "Uncanny Resemblances", after the use composers have put it to.
+
+:::
+
+:::advanced Two classical predominants | Which outside chords does classical harmony use to lead to V?
+
+Two, each with notes that close in on V by half steps.
+
+**The Neapolitan, ♭II.** In C it is D♭: D♭ F A♭. Going to G, its A♭ falls a half step to G, and its D♭ falls to B, the leading tone.
+
+**The German sixth.** In C: A♭ C E♭ F♯. On the frets it is the same four notes as A♭7, but its top note is spelled F♯, the raised 4, because of where it goes. A♭ falls a half step to G while F♯ rises a half step to G: the two spread outward onto an octave.
+
+| Chord | Its notes | Into G |
+|---|---|---|
+| D♭ (♭II) | D♭ F A♭ | A♭ to G; D♭ to B |
+| German sixth | A♭ C E♭ F♯ | A♭ to G; F♯ to G |
+
+{practice} Taken straight to V, the German sixth's A♭ and E♭ move to G and D in parallel 5ths, which textbook part-writing avoids. So it usually passes through the home chord with its 5th in the bass first, and then to V.
+
+The app lists both, at Advanced, under "Where it goes" for the chords that can play these parts.
 
 :::
 

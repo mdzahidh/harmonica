@@ -12,7 +12,7 @@ after:
   - start the same notes from the 6 and hear the relative minor
 terms: [box, position, caged, shape, mode, boxes, keyNeck, modes]
 next: ch18
-absorbs: [boxes, keyNeck, modes]
+absorbs: [boxes@boxes, keyNeck@neck, modes@modes]
 ---
 
 ## Seven notes, 138 places
@@ -35,7 +35,7 @@ Six strings, seven notes: 6 × 7 = 42 places. After that it all comes round agai
 
 That second fact is the useful one. It means the key's notes do not run along the neck in a line. Wherever your hand is, all seven are within reach, across the strings.
 
-## Five places for the hand
+## Five places for the hand {#boxes}
 
 A stretch of four or five frets where the key's notes run from the lowest string to the highest without a gap is called a **position**, or a **box**.
 
@@ -61,7 +61,7 @@ Two words, kept apart from here on. A chord's form is a **shape**: "the E shape"
 
 A minor chord's form takes the minor chord's name, as players say it: Am at the 5th fret, 577555, is in its Em shape.
 
-## Home is the landmark
+## Home is the landmark {#neck}
 
 A box is easy to lose your place in: it is a couple of dozen dots. The chord shape is what you hold on to.
 
@@ -115,7 +115,7 @@ With a chord on screen, the numbers count from the chord's root instead. With a 
 
 :::
 
-:::intermediate The modes, by name | The same seven notes with a different home: what is each one called?
+:::intermediate The modes, by name {#modes} | The same seven notes with a different home: what is each one called?
 
 | Home on the key's | Mode | Counted from its own home | In the key of C |
 |---|---|---|---|

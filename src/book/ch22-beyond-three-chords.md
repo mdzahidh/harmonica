@@ -11,7 +11,7 @@ after:
   - say which way the two notes move at each change
   - slip one substitute chord into the form, and say what it pulls toward
 terms: [guide-tone, shell, substitute, turnaround, quick-change, bluesMoves, bluesSubs, bluesChords]
-absorbs: [bluesMoves, bluesSubs, bluesChords, bluesGreats]
+absorbs: [bluesMoves@blues-moves, bluesSubs@blues-subs, bluesChords@blues-chords, bluesGreats@players]
 ---
 
 ## What actually changes?
@@ -104,7 +104,7 @@ Put the root back under them and you have Chapter 12's three-note grips. The roo
 
 :::
 
-:::intermediate The five changes | Which way do the guide tones move at each change of the twelve bars?
+:::intermediate The five changes {#blues-moves} | Which way do the guide tones move at each change of the twelve bars?
 
 | Change | Bars | The guide tones | Its usual name |
 |---|---|---|---|
@@ -122,7 +122,7 @@ A quick-change blues goes to D7 in bar 2 and back in bar 3: the first two rows, 
 
 :::
 
-:::advanced The usual substitutes | What does a chord slipped into bar 4 pull toward?
+:::advanced The usual substitutes {#blues-subs} | What does a chord slipped into bar 4 pull toward?
 
 Toward D7, the chord of bar 5. Each of the common substitutes is a pull into I7, IV7 or V7.
 
@@ -141,7 +141,7 @@ Try each one in guide tones first. Em7's are G and D; they become A7's G and Câ™
 
 :::
 
-:::advanced Other chords in the blues | Which other chords do blues styles add, and where?
+:::advanced Other chords in the blues {#blues-chords} | Which other chords do blues styles add, and where?
 
 Each style adds a few, and each keeps its job in every key, so it is named by its numeral from the blues' root.
 
@@ -158,7 +158,7 @@ Each style adds a few, and each keeps its job in every key, so it is named by it
 
 :::
 
-## Learning it from the players
+## Learning it from the players {#players}
 
 Everything in these three chapters is the frame: the form, the scale, the two notes that move. What great blues players do inside that frame is the music, and it is not in a diagram.
 

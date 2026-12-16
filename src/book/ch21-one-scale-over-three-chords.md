@@ -12,7 +12,7 @@ after:
   - bend to a note that fits
 terms: [minor-pentatonic, blue-note, bend, curl, chord-tone, blues-scale, major-pentatonic, pentatonic, fit, blue3, bends, bluesScale, majorPentatonic]
 next: ch22
-absorbs: [pentatonic, majorPentatonic, bluesScale, fit, blue3, bends]
+absorbs: [pentatonic@pentatonic, majorPentatonic@major-pentatonic, bluesScale@blues-scale, fit@fit, blue3@blue-3rd, bends@bends, bluesLeads@leads]
 ---
 
 ## Five notes that never change
@@ -27,7 +27,7 @@ The band goes from A7 to D7 to E7, and the lead keeps the same five notes all th
 
 And it does not all sit comfortably. Hold the C while the band plays A7 and it stings. So why these five, and why does it work?
 
-## Three roots and their 7ths
+## Three roots and their 7ths {#pentatonic}
 
 Take the three chords of [[ch20]] and write down two notes of each: its root and its ♭7.
 
@@ -46,7 +46,7 @@ Counted from A they are 1, ♭3, 4, 5 and ♭7. The standard name is the **minor
 
 So the scale is not a stranger to the chords. It is made of the two notes of each chord that say the most about a blues: where the bass is, and the 7th that Chapter 20 was about.
 
-## The chord changes, so the note changes
+## The chord changes, so the note changes {#fit}
 
 The five notes stay. The chord under them does not. So each note keeps changing its job.
 
@@ -85,7 +85,7 @@ The five notes over A7, one at a time.
 
 Three fit, one is blue, one rubs.
 
-## The sting is on purpose
+## The sting is on purpose {#blue-3rd}
 
 Look again at C over A7. The scale has a ♭3. The chord has a major 3rd. They are a half step apart.
 
@@ -98,7 +98,7 @@ And it is not played as one fixed pitch. Players push the C a little sharp, towa
 ::listen curl "Hear the C over A7, fretted, then curled"
   > A7, with C held on top at its fret. Then the same C pushed slowly upward, about half way to C♯, and held there.
 
-## Bends reach between the frets
+## Bends reach between the frets {#bends}
 
 A bend pushes the string sideways to raise its pitch. It is how a guitar gets at the notes the frets leave out, and at the slide from one note into another.
 
@@ -114,6 +114,8 @@ Most blues bends start on a note of the scale and land on a note that fits the c
 | a curl | 3rd string, 5th fret | C, the blue 3rd | toward C♯ |
 
 The first one is the whole chapter in a gesture. It starts on the one note that rubs, and resolves it by hand.
+
+A bend can only go up. A full bend raises the note a whole step, to the pitch two frets higher; a half bend raises it one fret. Both aim at a fret's pitch, because that is where the band's chord is. A curl stops between two frets on purpose. A slide runs along the string and passes through every fret on the way.
 
 :::intermediate Chord tone and tension | Why does the same C sting over A7 and sit still over D7?
 
@@ -137,7 +139,7 @@ And each ♭3 is a blue note: C over A7, and G over E7, where it lies a half ste
 
 :::
 
-:::intermediate The blues scale | What is the sixth note players add to the five?
+:::intermediate The blues scale {#blues-scale} | What is the sixth note players add to the five?
 
 The ♭5: in A, E♭. With it the five become the **blues scale**: A C D E♭ E G, or 1 ♭3 4 ♭5 5 ♭7.
 
@@ -145,9 +147,11 @@ In the box it is on the 5th string at the 6th fret and on the 3rd string at the 
 
 It fits none of the three chords, and nobody holds it for long.
 
+It is counted ♭5 in every key. Where that spelling would need an F♭ or a C♭, the app writes the same fret's plain name: E in a blues in B♭.
+
 :::
 
-:::intermediate The major pentatonic | Is there a pentatonic with the chord's own 3rd in it?
+:::intermediate The major pentatonic {#major-pentatonic} | Is there a pentatonic with the chord's own 3rd in it?
 
 Yes: 1 2 3 5 6, the **major pentatonic**. In A it is A B C♯ E F♯.
 
@@ -179,6 +183,8 @@ Over D7: D is harmonic 1, A is 3, F♯ is 5, C is 7, E is 9. The scale holds D, 
 
 It is judged by the fret. The ♭7's fret is 31.2¢ above harmonic 7 and still counts.
 
+One note outside the rule is still welcome: the chord's 6, F♯ over A7, a color note that the app marks apart. It is not among the five notes, so over the three chords the marks stay three.
+
 The rule stops at 9 on purpose. Go high enough and every fret lies near some harmonic (harmonic 19 is 2.5¢ from the ♭3's fret), so a rule with no limit would let every note fit.
 
 **Two Ds.** The scale's D is the root of IV7 and the ♭7 of V7. Pure, those are not one pitch. From A, the root D is a 4th, 4/3: 498.0¢. Harmonic 7 of E is 3/2 × 7/4 = 21/8, an octave above 21/16: 470.8¢. They are 27.3¢ apart, and one fret.
@@ -195,7 +201,7 @@ Strum an open A7 and let it ring under each step, or use the Blues view for the 
 2. **The sting.** Hold C, on the 3rd string at the 5th fret, over A7. Then push the string up a little and hold it. Then over D7, play the same C straight.
 3. **The bend.** On the 3rd string at the 7th fret, bend D up until it sounds like the E two frets higher. Check it against the fretted E at the 9th fret.
 
-## What this changes
+## What this changes {#leads}
 
 You stop thinking of the pentatonic as five safe notes. Over each chord some of them are home, one may be blue, and one or two are leaning on a chord note.
 

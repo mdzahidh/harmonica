@@ -12,7 +12,7 @@ after:
   - read a slash chord, and say which note is lowest
 terms: [inversion, root-position, string-set, bass, slash-chord, sus-dominant, closeTriads, voicings, chordText]
 next: ch19
-absorbs: [closeTriads, voicings, chordText]
+absorbs: [closeTriads@triads, voicings@shapes, chordText@typing]
 ---
 
 ## Three notes, six strings
@@ -23,7 +23,7 @@ Your open C chord, x32010, sounds five strings: C, E, G, C, E. A barre chord sou
 
 They are all the same triangle. So what decides which strings, and which note goes where?
 
-## Start with exactly three
+## Start with exactly three {#triads}
 
 Take the chord at its smallest: three notes on three neighboring strings. Guitarists call the three strings a **string set**.
 
@@ -117,6 +117,29 @@ Every doubled note is an octave of a note already there, so it lands on a plank 
 
 In the app, type any chord and the neck shows the shapes a hand can hold, in the box you have picked.
 
+:::intermediate Typing a chord {#typing} | How do I write a chord so that the app reads it?
+
+As on a lead sheet. The root first: a letter from A to G, then # for a sharp or b for a flat (F#, Bb).
+
+Then the kind of chord.
+
+| You type | You get |
+|---|---|
+| C, Cm, C5 | major, minor, the two-note power chord |
+| C7, Cmaj7, Cm7, CmM7 | the seventh chords |
+| C6, Cm6, C6/9 | sixth chords |
+| Cdim, Cdim7, Cm7b5, Caug | diminished, diminished 7th, half-diminished, augmented |
+| Csus4, Csus2, C7sus4 | suspended chords |
+| C9, C11, C13 | the 7th and the lower added notes come with them |
+| b5, #5, b9, #9, #11, b13; add9; no3, no5 | after the chord: to alter, to add, to leave out |
+| C/E, Am7/G | a bass note after a slash |
+
+Or type the notes from the bottom, with spaces: C E G Bb. If they spell a chord in any inversion the app names it: E G C is C/E.
+
+A bass note that is not in the chord is added to it. And a chord that sounds the same from any of its notes, a diminished 7th or an augmented chord, is named by the way you spelled it.
+
+:::
+
 :::intermediate Slash chords | How do you read C/E?
 
 "C over E." It is a C chord with E as its lowest note: the first inversion.
@@ -156,7 +179,7 @@ There is no B. The chord is a G dominant with its 3rd left out and the 4 in its 
 
 :::
 
-:::math How the app chooses shapes | Which shapes does the app offer, and in what order?
+:::math How the app chooses shapes {#shapes} | Which shapes does the app offer, and in what order?
 
 This is the app's own rule. It lists the shapes that pass a test of the hand, and ranks them.
 

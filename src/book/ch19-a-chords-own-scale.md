@@ -12,7 +12,7 @@ after:
   - add a note that rings to a chord you know
 terms: [chord-scale, tension, avoid-note, upper-triad, chordScale, tensions, avoidNote, upperTriads]
 next: ch20
-absorbs: [chordScale, tensions, avoidNote, upperTriads]
+absorbs: [chordScale@chord-scale, tensions@tensions, avoidNote@avoid-note, upperTriads@upper-triads]
 ---
 
 ## Two notes, two results
@@ -28,7 +28,7 @@ Go back, and add an F on the top string instead: x32001. Something grinds. It is
 
 Why does one of the key's notes sit on this chord, and another fight it?
 
-## Fill the gaps
+## Fill the gaps {#chord-scale}
 
 Cmaj7 uses four of the key's seven notes: C, E, G and B. Three are left over: D, F and A. Each lies in a gap between two notes of the chord.
 
@@ -77,7 +77,7 @@ C major 7th in the key of C, gap by gap.
 4. A is a whole step above G. It rings. Added on the top string, x32005.
 5. So over this chord, hold D or A, and pass through F.
 
-## Colors that come ready made
+## Colors that come ready made {#upper-triads}
 
 Tensions can be added one at a time. They also come in threes.
 
@@ -88,7 +88,7 @@ Over a C in the bass, the notes of a G chord, G, B and D, give the 5th, the 7th 
 ::figure upper-triads key=C chord=Cmaj7
   > The key's triads, each over a C in the bass, as chord grids. Each is labeled with the chord it makes; a triad that holds the avoid note is marked. Click one to hear it.
 
-:::intermediate Tensions, numbered | Why is a D added over C called a 9 and not a 2?
+:::intermediate Tensions, numbered {#tensions} | Why is a D added over C called a 9 and not a 2?
 
 Because chords are counted in 3rds. Root, 3, 5, 7: every other note of the scale. Keep going past the octave and the next three are the gap notes, an octave up: the 2 becomes the **9**, the 4 the **11**, the 6 the **13**. (2 + 7 = 9, and so on.)
 
@@ -108,7 +108,7 @@ In C6/9 the slash is neither "over" nor "of". It only separates two numbers.
 
 :::
 
-:::intermediate The avoid note | Which note of the key rubs against each chord?
+:::intermediate The avoid note {#avoid-note} | Which note of the key rubs against each chord?
 
 Apply the test to every seventh chord of the key of C.
 

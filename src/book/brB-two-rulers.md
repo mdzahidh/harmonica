@@ -11,7 +11,7 @@ after:
   - find a change that is near by one ruler and far by the other
 terms: [vl, td, color, odd-limit]
 next: ch17
-absorbs: [td, color]
+absorbs: [td@td, color@color]
 ---
 
 ## Two meanings of "near"
@@ -28,7 +28,7 @@ This is **VL**, from [[ch14]]. Send each note to a different note of the next ch
 
 It is the hand's ruler. A fret is a fret, whatever the two notes are to each other.
 
-## The second ruler: how simple the intervals are
+## The second ruler: how simple the intervals are {#td}
 
 The second ruler starts from Part I. Some intervals are simple ties (the 5th, the 3rds) and some are remote (the half step, the tritone). [[ch05]] sorted the twelve that way.
 
@@ -82,7 +82,7 @@ C to G, by both rulers.
 2. **TD₁₂.** Hold G. Move C up a whole step to D (3.17) and E up a 5th to B (1.60). Total: 4.77.
 3. The two rulers have paired the notes differently. VL sent C to B, the nearest fret. TD₁₂ sent C to D, because a whole step is cheaper than a half step on its list.
 
-:::intermediate How the map shows both | What do the colors and the dots mean?
+:::intermediate How the map shows both {#color} | What do the colors and the dots mean?
 
 Color the map by tonal distance and every chord is painted by its TD₁₂ from home: dark blue near, through green, to bright yellow far. The app sorts the numbers into three bands.
 

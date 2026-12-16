@@ -12,7 +12,7 @@ after:
   - swap a dominant 7th for the one a tritone away, and say why that works
 terms: [secondary-dominant, tritone-substitution, tritone, tonicization, modulation, pivot-chord, into, toAny]
 next: ch16
-absorbs: [into, toAny, sub, keys]
+absorbs: [into@into, toAny@portable, sub@sub, keys@keys]
 ---
 
 ## Passing through, or arriving
@@ -26,7 +26,7 @@ Now play C, then A7, then D minor. This time D minor *arrives*. Something before
 
 A7 is not a chord of the key of C. So where did it come from, and why does it work?
 
-## The pull is portable
+## The pull is portable {#portable}
 
 Chapter 11 found what makes G7 lean toward C. Three things:
 
@@ -90,7 +90,7 @@ Between two numerals, the slash reads "of". The numeral on the left is counted i
 
 :::
 
-:::intermediate Visiting, or moving in | When does a borrowed dominant change the key?
+:::intermediate Visiting, or moving in {#keys} | When does a borrowed dominant change the key?
 
 A secondary dominant makes its target sound like home for a moment, and then the music goes on in the old key. The standard word is **tonicization**.
 
@@ -118,7 +118,7 @@ So D♭7 leans on C just as G7 does. Trading one for the other is the **tritone 
 ::listen tritone-swap "Hear G7 traded for D♭7"
   > D minor, G7, C. Then D minor, D♭7, C. The two middle chords share B and F. Listen to the lowest note: in the second, it walks down one fret at a time.
 
-:::advanced The tritone substitution | Why can D♭7 stand in for G7?
+:::advanced The tritone substitution {#sub} | Why can D♭7 stand in for G7?
 
 Because the two notes that resolve are the same frets, with their jobs exchanged.
 
@@ -166,7 +166,7 @@ Play C, A7, Dm, G7, C. Two pulls in a row: A7 into D minor, then G7 into C.
 
 Now trade G7 for D♭7. Take the shape of an open C7 and move it up one fret, leaving out the top string: x4342x. Play Dm, D♭7, C, and listen to the bass. It goes D, D♭, C.
 
-## What leads into a chord
+## What leads into a chord {#into}
 
 A chord's own dominant is the strongest way into it. It is not the only one.
 
@@ -176,6 +176,22 @@ Pick any chord in the app and the panel lists what leads there, strongest or mos
 
 ::show map key=C chord=Dm
   > Opens the map in the key of C with D minor picked. The panel lists what leads into it. Find A7 in the list, click it, and see C♯ drawn outside the key.
+
+:::intermediate The list, read | Why is the same chord reached differently in different keys?
+
+Because what leads into a chord depends on its job in the key.
+
+**Home** is reached by cadences: V7 to I, and IV to I (Chapter 11).
+
+**Any other chord** is reached by the usual flow of a key, from home to IV or ii, on to V, and back; and by its own dominant 7th, which makes it sound like home for a moment.
+
+So G is approached one way in G major, where it is home, another in C major, where it is V, and another in A minor, where it is ♭VII.
+
+The app lists the moves with the strongest first: a root falling a 5th and a leading tone's half step, then moves by step, then moves that keep two notes. Under "in any key" it lists what leads to the chord whatever the key: its own dominant 7th, the tritone substitute, and the three flips of [[ch14]], which work in both directions.
+
+{practice} Some rows carry names from rock and pop analysis, not from the common-practice textbooks: Mixolydian, subtonic, Aeolian cadence. A label in lower case ("rock cadence", "Pachelbel step") is the app's own description, not a textbook term.
+
+:::
 
 ## What this changes
 

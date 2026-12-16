@@ -12,7 +12,7 @@ after:
   - find harmonic 7 on your A string, and hear how far its fret is from it
 terms: [twelve-bar-blues, harmonic-seventh, turnaround, quick-change, twelveBar, fundamentals, harmonic7, bluesBasics]
 next: ch21
-absorbs: [bluesBasics, twelveBar, fundamentals, harmonic7]
+absorbs: [bluesBasics, twelveBar@twelve-bars, fundamentals@three-roots, harmonic7@harmonic-7]
 ---
 
 ## A chord that should want to leave
@@ -25,7 +25,7 @@ Now play a blues in A. A7 lasts four whole bars before anything changes, and nob
 
 Same grip, same four notes. How can a chord that pulls be a place to rest?
 
-## Three roots, three 7th chords
+## Three roots, three 7th chords {#three-roots}
 
 A blues in A moves between three bass notes: D, A and E.
 
@@ -38,7 +38,7 @@ By number they are **I7**, **IV7** and **V7**, read "one-seven, four-seven, five
 ::figure chord-grids chords=A7,D7,E7
   > The three chords of a blues in A, in the open position: A7 (x02020), D7 (xx0212) and E7 (020100).
 
-## Twelve bars
+## Twelve bars {#twelve-bars}
 
 {practice} The commonest blues form is twelve bars long, in three lines of four. This is the plainest version.
 
@@ -86,9 +86,9 @@ A7, on a low A of 110 Hz.
 2. The fretted A, C♯ and E are close to their planks: the 3rd's small miss is the bargain of [[ch06]].
 3. The fretted G is 784 Hz. Plank 7 is 770 Hz. The fret is about a third of a fret too high.
 
-## The fret misses, and the blues reaches
+## The fret misses, and the blues reaches {#harmonic-7}
 
-That last line is the catch. Harmonic 7 is the one low harmonic with no fret of its own ([[ch05]]), and the one the map has no place for ([[ch08]]).
+That last line is the catch. Harmonic 7 is the one low harmonic with no fret of its own ([[ch05]]), and the one the map has no place for ([[ch08]]). The map draws each blues chord's ♭7 at the nearest point it has, at the end of a dotted line: a stand-in for a note it cannot show.
 
 So on a guitar, A7 is near its platform and not on it. The chord you fret is a little rougher and a little less of one piece than the chord the planks describe.
 
