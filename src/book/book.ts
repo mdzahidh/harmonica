@@ -23,12 +23,19 @@ import { CONTENTS, TOUR, type Entry } from './contents';
 /** the figures the book can draw (src/book/figures/) */
 export const FIGURES = ['string', 'harmonic-rows', 'spectrogram', 'plate',
   'two-notes', 'roughness-curve', 'platform', 'triad-family', 'ruler', 'open-strings', 'twelve-ties', 'tie-steps', 'comma-loop',
-  'price-list', 'walk', 'map-piece', 'window', 'fold-twos', 'interval-table'] as const;
+  'price-list', 'walk', 'map-piece', 'window', 'fold-twos', 'interval-table',
+  // Part II (figures/partTwo.ts)
+  'key-build', 'scale-string', 'chord-grids', 'key-chords', 'two-homes', 'functions', 'move', 'add-seventh', 'two-switches'] as const;
 /** the sounds the book can play (listen.ts) */
-export const LISTENS = ['build-up', 'touch-12', 'solo-3', 'pluck-point',
+const LISTENS_ONE = ['build-up', 'touch-12', 'solo-3', 'pluck-point',
   'beat-slow', 'third-pure-fret', 'draw-apart', 'missing-fundamental', 'series-to-chord', 'chord-with-root', 'octaves', 'equal-length-scale',
   'with-parent', 'two-tensions', 'home-after-five', 'sour-fifth', 'twelve-fifths', 'three-thirds', 'twins'] as const;
+/** Part II's sounds (listenTwo.ts) */
+export const LISTENS_TWO = ['three-chords', 'dim-on-g', 'two-rests', 'around-the-circle', 'three-jobs', 'three-endings', 'four-sevenths',
+  'sus-and-six', 'three-endings-minor', 'am-to-f', 'walking-line'] as const;
+export const LISTENS = [...LISTENS_ONE, ...LISTENS_TWO] as const;
 export type FigureId = typeof FIGURES[number];
+export type ListenTwoId = typeof LISTENS_TWO[number];
 export type ListenId = typeof LISTENS[number];
 /** a marked section: a level's, or the strand "The math" */
 export type Mark = 'intermediate' | 'advanced' | 'math';

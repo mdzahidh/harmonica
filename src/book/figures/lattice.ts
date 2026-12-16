@@ -7,6 +7,7 @@ import { buildMap, type MapModel, type MapNote, type MapTriangle } from '../../c
 import { DEFAULT_ENCODING } from '../../core/colour';
 import { Pflat, renderMap, type MapHandle } from '../../view/mapView';
 import type { Level } from '../book';
+import { countMinor } from '../../view/transitions';
 
 /** a lattice point as the map holds it, named and numbered from home (r0, major) */
 export function mapNote([a, b]: Pt, r0: number, home: Pt): MapNote {
@@ -15,27 +16,30 @@ export function mapNote([a, b]: Pt, r0: number, home: Pt): MapNote {
     vl: Math.min(f, 12 - f), td12: 0, used: true, root: a === home[0] && b === home[1], tritoneEnd: false };
 }
 /** the map's triangles for a key (its own places, no repeats), by chord name: "C", "Am" */
-export function keyTriangles(r0: number): Map<string, MapTriangle> {
-  const m = buildMap(r0, '');
+export function keyTriangles(r0: number, kind: '' | 'm' = ''): Map<string, MapTriangle> {
+  const m = buildMap(r0, kind);
   return new Map(m.triangles.filter(t => !t.faded).map(t => [t.chord, t]));
 }
 
-export interface LatticeOpts { tris?: MapTriangle[]; onNote?: (p: Pt) => void; onTri?: (t: MapTriangle) => void; color?: 'off' | 'mm' }
+export interface LatticeOpts { tris?: MapTriangle[]; onNote?: (p: Pt) => void; onTri?: (t: MapTriangle) => void; color?: 'off' | 'mm' | 'fn';
+  /** (Part II) the key's scale boundary and its diminished chord's chain, as the map draws them; a click on that chord's name */
+  scale?: boolean; pickDim?: () => void }
 export interface Lattice { svg: SVGSVGElement; handle: MapHandle; over: SVGGElement; /** a layer under the notes, over the triangles */ under(): SVGGElement; draw(points: Pt[], o?: LatticeOpts): void; fit(points: Pt[], pad?: number, minW?: number): void }
 
 /** the map drawn on the points given (home: r0's point), and a layer over it for the figure's own marks */
-export function lattice(label: string, r0: number, home: Pt, level: Level): Lattice {
+export function lattice(label: string, r0: number, home: Pt, level: Level, kind: '' | 'm' = ''): Lattice {
   const svg = S('svg', { class: 'book-map', role: 'img', 'aria-label': label }) as SVGSVGElement;
-  const base = buildMap(r0, '');
+  // (a minor home, Part II: the app's minor map, its numerals in the one count, ♭III ♭VI ♭VII, as the Key view draws them)
+  const base = buildMap(r0, kind);
   let handle!: MapHandle;
   const over = S('g', { class: 'book-over', 'pointer-events': 'none' });
-  const L = { scale: false, vl: false, td: false, color: 'mm' as const, level, home: [r0, ''] as [number, ''] };
+  const L = { scale: false, vl: false, td: false, color: 'mm' as const, level, home: [r0, kind] as [number, '' | 'm'], ...(kind ? { numeralAs: countMinor } : {}) };
   const api: Lattice = {
     svg, over, get handle() { return handle; },
     under() { return (svg.querySelector('g.tris') ?? svg) as SVGGElement; },
     draw(points, o = {}) {
       const model: MapModel = { ...base, notes: points.map(p => mapNote(p, r0, home)), triangles: o.tris ?? [] };
-      handle = renderMap(svg, model, DEFAULT_ENCODING, { ...L, color: o.color ?? 'mm' }, t => o.onTri?.(t), o.onNote ? p => o.onNote!(p) : undefined);
+      handle = renderMap(svg, model, DEFAULT_ENCODING, { ...L, color: o.color ?? 'mm', scale: !!o.scale, pickDim: o.pickDim }, t => o.onTri?.(t), o.onNote ? p => o.onNote!(p) : undefined);
       svg.append(over);
     },
     /** the view: the points' bounds, padded, at least minW lattice units wide */

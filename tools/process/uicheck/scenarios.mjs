@@ -291,7 +291,7 @@ export const SCENARIOS = [
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(80);
       // a term in the Key basics lands on Chapter 1's section
       await pg.click('button[data-level=beginner]');
-      const k = await t.open('/?kb=keyBasics'); await k.waitForTimeout(150);
+      const k = await t.open('/?kb=entry:keyBasics'); await k.waitForTimeout(150);   // (the article's own page: its link now opens Chapter 9, which tells it)
       await k.click('button[data-level=beginner]').catch(() => {});
       const term = k.locator('.kb-page .kb-term[data-kb=harmonics]').first(); await term.click(); await k.waitForTimeout(250);
       const kh2 = (await k.textContent('.kb-page h2')).trim();
@@ -481,6 +481,49 @@ export const SCENARIOS = [
       await pg.goto(new URL(pg.url()).origin + '/?kb=book:ch03'); await pg.waitForSelector('figure[data-fig=triad-family]');
       const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=triad-family] .book-btn-play').click(); await pg.waitForTimeout(150);
       check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a figure\'s play button starts no sound'); } },
+
+  { name: 'book-figures-2', does: 'At Intermediate, at 1440×790, open each of Chapters 9 to 13 and Breakout A: no placeholder; every figure is drawn, no two of its own labels overlap or touch, and its main control answers (Next pressed, a note or a grid played, the home switched, a chord clicked, a move played, the 7 added, a switch thrown, a tuning picked): what it shows changes. Nothing makes a sound, or even starts the browser\'s audio, until a click asks for it; a chord grid then starts it. Each figure, before and after its control, and the ring of 5ths are saved as pictures under .ui-check/shots/book-figures-2/.',
+    async run(t) {
+      const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => { window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (A) window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } } });
+      await pg.click('button[data-level=intermediate]');
+      const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures-2/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
+      const next = f => f.locator('.book-btn:has-text("Next")').click();
+      const MAIN = { 'key-build': next, 'key-chords': next, 'scale-string': f => f.locator('.book-snote').nth(2).click(), 'chord-grids': f => f.locator('.book-grid').first().click(),
+        'two-homes': f => f.locator('.book-seg button').nth(1).click(), functions: f => f.locator('g.tri').first().click(), move: f => f.locator('.book-btn-play').first().click(),
+        'add-seventh': f => f.locator('.book-seg button[data-v=on]').click(), 'two-switches': f => f.locator('.book-seg').nth(1).locator('button').nth(1).click(),
+        platform: f => f.locator('.book-seg').first().locator('button').nth(1).click() };
+      // (the figure's own drawings: the map's labels are the app's, checked by its own scenarios)
+      const overlaps = el => { const ts = [...el.querySelectorAll('svg:not(.book-map) text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden'), bad = [];
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
+          if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }
+        return bad; };
+      let seen = 0;
+      for (const ch of ['ch09', 'ch10', 'brA', 'ch11', 'ch12', 'ch13']) {
+        await pg.goto(new URL(pg.url()).origin + `/?kb=book:${ch}`); await pg.waitForSelector('.kb-page.book-page h2'); await pg.waitForTimeout(250);
+        check(!(await pg.$('.book-missing')), `${ch}: a figure or a sound is still a placeholder`);
+        await pg.evaluate(() => document.querySelectorAll('details.book-sec').forEach(d => { d.open = true; }));
+        const figs = await pg.$$('figure.book-fig');
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue; seen++;
+          await f.evaluate(e => e.scrollIntoView({ block: 'center' })); await pg.waitForTimeout(120);
+          const box = await f.boundingBox(); check(box && box.height > 80 && box.width > 300, `${ch}: the figure ${id} is not drawn (${JSON.stringify(box)})`);
+          const bad = await f.evaluate(overlaps); check(!bad.length, `${ch}: in ${id}, ${bad.slice(0, 3).join('; ')}`);
+          await f.screenshot({ path: `${dir}${ch}-${k + 1}-${id}-${t.target}.png`, timeout: 4000 }).catch(e => check(false, `${ch}: ${id} cannot be pictured: ${String(e.message).split('\n')[0]}`));
+        }
+        check(await pg.evaluate(() => window.__ac) === 0, `${ch}: the audio started before any click`);
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue;
+          await f.scrollIntoViewIfNeeded();
+          const before = await f.innerHTML(); await MAIN[id](pg.locator('figure.book-fig').nth(k)); await pg.waitForTimeout(350);
+          check(await f.innerHTML() !== before, `${ch}: the figure ${id} does not answer its main control`);
+          await f.screenshot({ path: `${dir}${ch}-${k + 1}-${id}-after-${t.target}.png`, timeout: 4000 }).catch(() => {});
+        }
+        for (const s of await pg.$$('.book-stripbox[data-strip=around-the-circle]')) { await s.scrollIntoViewIfNeeded(); await s.screenshot({ path: `${dir}${ch}-ring-${t.target}.png` }); }
+      }
+      check(seen >= 17, `only ${seen} of Part II's figures were found`);
+      await pg.goto(new URL(pg.url()).origin + '/?kb=book:ch09'); await pg.waitForSelector('figure[data-fig=chord-grids]');
+      const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=chord-grids] .book-grid').first().click(); await pg.waitForTimeout(150);
+      check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a chord grid starts no sound'); } },
 
   { name: 'blues', does:'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
     async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
@@ -745,7 +788,7 @@ export const SCENARIOS = [
       if (!onSh) bad.push('with G on the neck the picked box’s shape is missing, or drawn in the pill’s own white');
       const boxNums = await pg.$$eval('.dock-body g.boxlab:not(.all) .n', e => e.length);
       if (boxNums !== 6) bad.push(`with G on the neck ${boxNums} of the 6 box buttons (five boxes, the first again 12 frets up) carry their number`);
-      { const m = await t.open('/?kb=keyBasics#9m'); await m.waitForTimeout(250); const kb = ((await m.textContent('aside.kb')) ?? '').replace(/\s+/g, ' ');
+      { const m = await t.open('/?kb=entry:keyBasics#9m'); await m.waitForTimeout(250); const kb = ((await m.textContent('aside.kb')) ?? '').replace(/\s+/g, ' ');
         if (!kb.includes('Three roots of C major (I, IV, V)')) bad.push('A minor: the first step is not headed "Three roots of C major (I, IV, V)"');
         if (!kb.includes('C major’s home')) bad.push('A minor: C is not called "C major’s home"'); await m.close().catch(() => {}); }
       const fs = pg.locator('.mapwrap svg g.note', { hasText: /^F♯/ }).first();

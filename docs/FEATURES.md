@@ -128,6 +128,7 @@ these tables, so keep the format exactly.
 | book-frame | A chapter's frame: You'll need, After this you can, kind labels, the worked example, Try it, key terms (`book.ts`, `render.ts`) | KB-8 |
 | book-lookup | The lookup: a term's card in place, "Reading the symbols" (its tables), the A–Z of terms, "The intervals at a glance" (`lookup.ts`, `card.ts`) | KB-9 |
 | book-figures | Part I's figures and sounds, Chapters 2 to 8: two notes and their beats, the roughness curve, the platform, the triad's family, the 2s folded out, the ruler, the open strings, the twelve ties and their steps, the comma loop, the price list, the walk, the window, pieces of the map and the intervals at a glance (also the lookup's entry); sounds of several notes, a glide, a held drone with its stop (`figures/`, `tuning.ts`, `listen.ts`, `sound.ts`) | KB-6, KB-11 |
+| book-figures-2 | Part II's figures and sounds, Chapters 9 to 13 and Breakout A: the key built from three chords, the scale on one string, chord grids with marked notes, the key's chords and its diminished chain, two homes, the functions, a move and the minor key's three endings, a chord with its 7th, the minor key's two switches, the platform's Part II presets, the ring of 5ths; chords strummed on the frets (`figures/partTwo.ts` and its figures, `keyTheory.ts`, `listenTwo.ts`) | KB-6, KB-14 |
 
 ### PANEL — The chord look-up
 

@@ -728,6 +728,29 @@ these chapters are about what the guitar plays. Pure tuning is heard only where 
 `twins`).
 
 Part II's chapters name their notes for the key of C (Chapters 9 to 12, Breakout A) and A minor (Chapter 13).
+**Built 2026-12-15:** every figure and sound below, and the `::show` lines (the parser reads any chord name; the app opens it as if typed). Where the builder departed from the text, it is said in the figure's own entry (*Built*, below). Tested in tests/bookFigures.test.ts and the ui-check scenario `book-figures-2`.
+
+*Built*, where the figures depart from or add to the entries below (every spec number checked; all hold, to the
+rounding of G2 = 97.999 Hz, whose fifth harmonic is 489.99 Hz):
+- `chord-grids`: Dm7 and Em7 take the app's first open shapes (xx0211, 020000); Bø7 takes the A-form half-diminished
+  grip x2323x, since the app's first open shape (x20201) is no standard grip. A figure line with no `key=` names its
+  numerals in its chapter's key (C; A minor in Chapter 13). A mark rings its note on the highest string that sounds it.
+- `move`: *the two notes* are the first chord's tritone where it has one (G7, E7), else the notes a half step from where
+  they land (E → Am: G♯ and B; Em → Am and F → C have one, and the button reads *the moving note*). A tritone's notes
+  resolve one way (the 3rd up, the 7th down: E7 → Am, D falls to C); another note as near two targets goes to either
+  (G7 → C: D to C or E). In C the three moves are picked one at a time; in A minor they stand side by side.
+- `key-chords`: at Intermediate and Advanced the readout adds ii's twin D (10/9 against 9/8, 21.5¢) and the chain's F
+  (27/20, 21.5¢ above the key's 4/3).
+- `add-seventh`: Bø7's Dm is drawn on the chain's D–F edge, the triangle (dn, 2, −1), whose A is 27/16, a comma above the
+  key's A (5/3); G7's F is the chain's own (3, −1).
+- `platform`: `diminished` has a three-way switch for the F (harmonic 7, the key's, the fret's) beside *pure / on the
+  frets*; `major-7th` offers six tunings (the dominant and the half-diminished each with harmonic 7 and in the key), all
+  on C3 = 130.81 Hz, so the minor 7th's A is 5/3 of C3 (218.02 Hz) and its floor 21.80 Hz; `minor-with-floor` is a
+  three-way switch (A C E, add the floor, add G♯). The inner C E G♯ = 16 : 20 : 25 is in the text only.
+- `around-the-circle`: the thirteen marks round a ring replace the play button's strip. `dim-on-g` and `four-sevenths`
+  are strummed like the rest.
+- `::show`: no `view=circle` was added; Breakout A's text asks the reader to press "Circle of 5ths".
+
 Breakout A asks for no figure of its own: the app already rolls the map into the circle, so the page uses
 `::show map key=C chord=C` and tells the reader to press "Circle of 5ths" in the toolbar. (The outline's slider
 between the flat map and the circle would be that toggle with a handle; not specified here.)

@@ -3,6 +3,7 @@
 import type { ListenId } from './book';
 import { BRIDGE, F1, N, pluck } from './modes';
 import { C4, L_MM, WIRE, fretHz } from './tuning';
+import { PART_TWO } from './listenTwo';
 
 /** one voice of a step: its fundamental, its harmonics' strengths, and, for a glide, the fundamental it ends on
  *  (evenly in hertz); `at`: when it enters, seconds into the step */
@@ -101,6 +102,9 @@ export const PROGRAMS: Record<ListenId, () => Step[]> = {
   twins: () => { const a = C4 * 9 / 8, b = C4 * 10 / 9;
     return [step(1.5, [tone(a)], `D, 9/8: ${hz(a)} Hz`), step(1.5, [tone(b)], `D, 10/9: ${hz(b)} Hz`),
       step(3, [tone(a), tone(b)], 'both', beat(a, b)), step(2, [tone(fretHz(-7))], `the fretted D: ${hz(fretHz(-7))} Hz`)]; },
+
+  // ---- Part II, Chapters 9 to 13 and Breakout A (listenTwo.ts)
+  ...PART_TWO,
 };
 export const program = (id: ListenId) => PROGRAMS[id]();
 export const length = (steps: Step[]) => steps.reduce((s, x) => s + x.dur, 0);

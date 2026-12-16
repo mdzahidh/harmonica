@@ -352,3 +352,242 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
     expect(s.map(x => x.voices.map(v => +v.f.toFixed(2)))).toEqual([[261.63, 327.03], [], [261.63, 329.63]]);
   });
 });
+
+// ---------------------------------------------------------------------------------------------------- Part II
+// Chapters 9 to 13 and Breakout A (docs/BOOK_FIGURES.md, Part II): every name, numeral, place, grip, ratio and pitch the
+// figures show or the sounds play, against the spec's tables and their derivation.
+describe('Part II: grips, keys, moves, sevenths, the two switches', async () => {
+  const K = await import('../src/book/keyTheory');
+  const M = await import('../src/book/figures/keyMaps');
+  const { pcOf } = await import('../src/view/theory');
+  const { names } = await import('../src/core/cd');
+  const nm = (p: [number, number]) => names(p)[0];
+  const { tri, degreeOf } = await import('../src/core/cd');
+  const { moveWords } = await import('../src/book/figures/moveFigure');
+  const { scaleRun } = await import('../src/book/figures/twoSwitches');
+  const { scaleOnString } = await import('../src/book/figures/scaleString');
+  const { gridsOf, parseMarks } = await import('../src/book/figures/chordGrids');
+  it('every grip spells its chord, can be held, and sounds the spec’s notes', () => {
+    const want: Record<string, string> = { C: 'C3 E3 G3 C4 E4', F: 'F3 A3 C4 F4', G: 'G2 B2 D3 G3 B3 G4', G7: 'G2 B2 D3 G3 B3 F4', Am: 'A2 E3 A3 C4 E4',
+      Dm: 'D3 A3 D4 F4', Em: 'E2 B2 E3 G3 B3 E4', E: 'E2 B2 E3 G♯3 B3 E4', E7: 'E2 B2 D3 G♯3 B3 E4', 'B°': 'B3 D4 F4', Cmaj7: 'C3 E3 G3 B3 E4',
+      C7: 'C3 E3 B♭3 C4 E4', Am7: 'A2 E3 G3 C4 E4', AmMaj7: 'A2 E3 G♯3 C4 E4', Am6: 'A2 F♯3 A3 C4 E4', Fmaj7: 'F3 A3 C4 E4',
+      Csus4: 'C3 F3 G3 C4 F4', C6: 'C3 E3 A3 C4 E4', 'B♭': 'B♭2 F3 B♭3 D4 F4' };
+    for (const [n, s] of Object.entries(want)) expect(K.gripOf(n).names.join(' '), n).toBe(s);
+    for (const n of Object.keys(K.GRIPS)) {
+      // every note the chord's; every note of it there, but the 5th, which a four-note grip may leave out (C7 x32310)
+      const g = K.gripOf(n), pcs = new Set(g.midi.map(m => m % 12)), all = g.chord.notes.map(pcOf), five = g.chord.formula.indexOf('5');
+      expect([...pcs].every(x => all.includes(x)), n).toBe(true);
+      expect(all.filter((x, i) => !pcs.has(x) && !(i === five && all.length > 3)), n).toEqual([]); expect(K.holdable(g.frets), n).toBe(true);
+    }
+    // the checks the text depends on: G7 then C on the top two strings; one finger changes in each pair
+    expect(K.gripOf('G7').names.slice(-2)).toEqual(['B3', 'F4']); expect(K.gripOf('C').names.slice(-2)).toEqual(['C4', 'E4']);
+    const diff = (a: string, b: string) => K.gripOf(a).frets.flatMap((f, s) => (f !== K.gripOf(b).frets[s] ? [s] : []));
+    expect(diff('C', 'Cmaj7')).toEqual([4]); expect(diff('C', 'C7')).toEqual([3]); expect(diff('Am', 'Am7')).toEqual([3]);
+    expect(K.gripOf('Am7').names.slice(-3)).toEqual(['G3', 'C4', 'E4']);
+    expect(['Am', 'AmMaj7', 'Am7', 'Am6', 'Fmaj7'].map(n => { const g = K.gripOf(n), s = g.frets.findIndex((f, i) => f !== null && g.names[g.frets.slice(0, i + 1).filter(x => x !== null).length - 1] === ['A3', 'G♯3', 'G3', 'F♯3', 'F3'][['Am', 'AmMaj7', 'Am7', 'Am6', 'Fmaj7'].indexOf(n)]); return [s, g.frets[s]]; }))
+      .toEqual([[3, 2], [3, 1], [3, 0], [2, 4], [2, 3]]);
+  });
+  it('key-build: F C G on the key’s row, their chords, seven notes, C and G in two chords each', () => {
+    const b = M.buildSteps('C');
+    expect(b.majors.map(c => [c.name, c.numeral])).toEqual([['F', 'IV'], ['C', 'I'], ['G', 'V']]);
+    expect(b.roots).toEqual([[-1, 0], [0, 0], [1, 0]]);
+    const at = Object.fromEntries(b.pts.map(p => [b.nameOf(p), p]));
+    expect(at).toEqual({ F: [-1, 0], A: [-1, 1], C: [0, 0], E: [0, 1], G: [1, 0], B: [1, 1], D: [2, 0] });
+    expect(b.shared.map(b.nameOf).sort()).toEqual(['C', 'G']);
+    expect(b.pts.map(p => `${b.nameOf(p)}:${b.holds(p).map(c => c.numeral).join('+')}`).sort()).toEqual(['A:IV', 'B:V', 'C:IV+I', 'D:V', 'E:I', 'F:IV', 'G:I+V']);
+  });
+  it('key-chords: the minors between, their shared edges, the diminished chain and its comma', () => {
+    const s = M.chordSteps('C');
+    expect(s.minors.map(c => [c.name, c.numeral])).toEqual([['Dm', 'ii'], ['Em', 'iii'], ['Am', 'vi']]);
+    const e = (c: string) => s.shared.filter(x => x.chord === c).map(x => x.e.map(nm).sort().join('–')).sort();
+    expect([e('Am'), e('Em'), e('Dm')]).toEqual([['A–C', 'C–E'], ['B–G', 'E–G'], ['A–F']]);
+    expect(tri0(s, 'Dm')).toEqual([[-2, 1], [-1, 0], [-1, 1]]);
+    expect(s.p.chain).toEqual([[1, 1], [2, 0], [3, -1]]); expect(s.p.chain.map(nm)).toEqual(['B', 'D', 'F']);
+    expect([T.gridRatio(-2, 1), T.gridRatio(2, 0), T.gridRatio(3, -1), T.gridRatio(-1, 0)]).toEqual([[10, 9], [9, 8], [27, 20], [4, 3]]);
+    near(T.ct((9 / 8) / (10 / 9)), 21.5, 0.05); near(T.ct((27 / 20) / (4 / 3)), 21.5, 0.05);
+    // B° with the key's own notes, B (15/8), D (9/8), F (4/3): 45 : 54 : 64; B–D 6/5, D–F 32/27, B–F 64/45
+    expect(T.platform([[15, 8], [9, 4], [8, 3]]).planks).toEqual([45, 54, 64]);
+    expect([T.reduce([54, 45]), T.reduce([64, 54]), T.reduce([64, 45])]).toEqual([[6, 5], [32, 27], [64, 45]]);
+  });
+  const tri0 = (s: ReturnType<typeof M.chordSteps>, n: string) => tri(...s.seven.find(c => c.name === n)!.tri!.place);
+  it('two-homes: one count from C and from A; I–IV–V–I for each home', () => {
+    const h = M.homesOf('C');
+    expect(h.seven.C.map(c => `${c.name} ${c.numeral}`)).toEqual(['C I', 'Dm ii', 'Em iii', 'F IV', 'G V', 'Am vi', 'B° vii°']);
+    expect(h.seven.Am.map(c => `${c.name} ${c.numeral}`)).toEqual(['Am i', 'B° ii°', 'C ♭III', 'Dm iv', 'Em v', 'F ♭VI', 'G ♭VII']);
+    // the same chords on the same notes: the minor patch is the major one moved by (4, −1), a comma, drawn the same
+    expect(h.min.corners.length).toBe(h.maj.corners.length);
+    // degrees against A's major scale: C ♭3, F ♭6, G ♭7
+    expect(['C', 'F', 'G'].map(n => degreeOf(n, pcOf(n), 9, '').replace(/\u0302/g, ''))).toEqual(['♭3', '♭6', '♭7']);
+  });
+  it('functions: tonic C Am Em, subdominant Dm F, dominant G B°; the notes neighbors share', () => {
+    expect(M.functionsOf('C').groups.map(g => [g.f, g.chords.map(c => c.name)])).toEqual([['tonic', ['C', 'Em', 'Am']], ['subdominant', ['Dm', 'F']], ['dominant', ['G', 'B°']]]);
+    expect([['Am', 'C'], ['Em', 'C'], ['Dm', 'F'], ['B°', 'G'], ['Am', 'F'], ['Em', 'G']].map(([a, b]) => M.sharedNotes(a, b).join(' ')))
+      .toEqual(['C E', 'E G', 'F A', 'B D', 'A C', 'G B']);
+  });
+  it('add-seventh: each chord, its 7th, the triad the 7th completes, the shared edge, the name and numeral', () => {
+    const rows = ['C', 'Dm', 'Em', 'F', 'G', 'Am', 'B°'].map(n => { const s = M.seventhOf('C', n); return [s.name, s.numeral, s.upper.name, s.sharedPts.map(nm).join('–')]; });
+    expect(rows).toEqual([['Cmaj7', 'Imaj7', 'Em', 'E–G'], ['Dm7', 'ii7', 'F', 'F–A'], ['Em7', 'iii7', 'G', 'G–B'], ['Fmaj7', 'IVmaj7', 'Am', 'A–C'],
+      ['G7', 'V7', 'B°', 'B–D'], ['Am7', 'vi7', 'C', 'C–E'], ['Bø7', 'viiø7', 'Dm', 'D–F']]);
+    // the 7th's place: Cmaj7's B is (1, 1), the key's; G7's F the chain's (3, −1); Bø7's Dm the copy on the chain's D–F edge
+    expect(M.seventhOf('C', 'C').sevPt).toEqual([1, 1]); expect(M.seventhOf('C', 'G').sevPt).toEqual([3, -1]);
+    expect(M.seventhOf('C', 'B°').upperTri!.place).toEqual(['dn', 2, -1]); expect(M.seventhOf('C', 'C').upperTri!.place).toEqual(['dn', 0, 0]);
+    expect(M.seventhOf('C', 'C').threes).toEqual(['Em7', 'Am7']);
+  });
+  it('move: what stays, what moves and by how many frets; the two notes’ pitches', () => {
+    expect(moveWords('G7', 'C')).toBe('G stays. B rises 1 fret to C. D moves 2 frets, to C or E. F falls 1 fret to E.');
+    expect(moveWords('F', 'C')).toBe('C stays. F falls 1 fret to E. A falls 2 frets to G.');
+    expect(moveWords('G7', 'Am')).toBe('G rises 2 frets to A. B rises 1 fret to C. D moves 2 frets, to C or E. F falls 1 fret to E.');
+    expect(moveWords('Em', 'Am')).toBe('E stays. G rises 2 frets to A. B rises 1 fret to C.');
+    expect(moveWords('E', 'Am')).toBe('E stays. G♯ rises 1 fret to A. B rises 1 fret to C.');
+    expect(moveWords('E7', 'Am')).toBe('E stays. G♯ rises 1 fret to A. B rises 1 fret to C. D falls 2 frets to C.');
+    const hz = (ms: number[]) => ms.map(m => +K.midiHz(m).toFixed(2));
+    const g = K.featured('G7', 'C'), e = K.featured('E7', 'Am');
+    expect([hz(g.from), hz(g.to)]).toEqual([[246.94, 349.23], [261.63, 329.63]]);
+    expect([hz(e.from), hz(e.to)]).toEqual([[207.65, 293.66], [220, 261.63]]);
+    // pure, in the key: B → C and F → E 16/15 (111.7¢); the tritone 64/45 (609.8¢) onto 5/4; G♯ → A 16/15, D → C and G → A 10/9
+    near(T.ct(16 / 15), 111.7, 0.05); near(T.ct(64 / 45), 609.8, 0.05); near(T.ct(10 / 9), 182.4, 0.05);
+    near((5 / 3) / (25 / 16), 16 / 15, 1e-12); near((3 / 2) / (5 / 4) * (64 / 45) / (64 / 45), 6 / 5, 1e-12);
+  });
+  it('two-switches: the four settings, their steps, chords and numerals; what each switch changes', () => {
+    const rows = [[false, false], [false, true], [true, true], [true, false]].map(([a, b]) => K.minorSetting('A', a, b));
+    expect(rows.map(r => [r.name, r.notes.join(' '), r.steps.join(' '), r.chords.map(c => c.name).join(' '), r.chords.map(c => c.numeral).join(' ')])).toEqual([
+      ['natural minor', 'A B C D E F G', '2 1 2 2 1 2 2', 'Am B° C Dm Em F G', 'i ii° ♭III iv v ♭VI ♭VII'],
+      ['harmonic minor', 'A B C D E F G♯', '2 1 2 2 1 3 1', 'Am B° C+ Dm E F G♯°', 'i ii° ♭III+ iv V ♭VI vii°'],
+      ['melodic minor (the jazz form)', 'A B C D E F♯ G♯', '2 1 2 2 2 2 1', 'Am Bm C+ D E F♯° G♯°', 'i ii ♭III+ IV V vi° vii°'],
+      ['Dorian', 'A B C D E F♯ G', '2 1 2 2 2 1 2', 'Am Bm C D Em F♯° G', 'i ii ♭III IV v vi° ♭VII']]);
+    // the one count agrees with the app's numerals wherever the app names the chord in A minor
+    for (const r of rows) for (const c of r.chords) { const a = K.numeralIn('Am', c.name); if (a) expect(a, c.name).toBe(c.numeral); }
+    // raising the 7 changes the chords on ♭3, 5 and 7; raising the 6, those on 2, 4 and 6
+    const changed = (x: typeof rows[0], y: typeof rows[0]) => x.chords.flatMap((c, i) => (c.name !== y.chords[i].name ? [i + 1] : []));
+    expect(changed(rows[0], rows[1])).toEqual([3, 5, 7]); expect(changed(rows[0], rows[3])).toEqual([2, 4, 6]);
+    expect(scaleRun(rows[2]).map((m: number) => K.noteName(m, rows[2].notes)).join(' ')).toBe('A3 B3 C4 D4 E4 F♯4 G♯4 A4 G♯4 F♯4 E4 D4 C4 B3 A3');
+  });
+  it('scale-string: C on the B string, its frets and steps, its pitches', () => {
+    const s = scaleOnString('C', 'B');
+    expect(s.notes.map((n: { name: string; fret: number }) => `${n.name.replace(/\d/, '')} ${n.fret}`)).toEqual(['C 1', 'D 3', 'E 5', 'F 6', 'G 8', 'A 10', 'B 12', 'C 13']);
+    expect(s.steps).toEqual([2, 2, 1, 2, 2, 2, 1]);
+    expect(s.notes.map((n: { midi: number }) => +K.midiHz(n.midi).toFixed(2))).toEqual([261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25]);
+  });
+  it('chord-grids: names, numerals in the chapter’s key, the marked notes', () => {
+    const row = (cs: string, key: string, marks?: string) => gridsOf(cs.split(','), parseMarks(marks), key).map((r: { g: { name: string; names: string[]; midi: number[] }; numeral: string; rings: number[] }) => [r.g.name, r.numeral, r.rings.map(m => r.g.names[r.g.midi.indexOf(m)]).join('+')]);
+    expect(row('C,Dm,Em,F,G,Am,B°', 'C').map((r: string[]) => r[1])).toEqual(['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°']);
+    expect(row('Cmaj7,Dm7,Em7,Fmaj7,G7,Am7,Bø7', 'C').map((r: string[]) => r[1])).toEqual(['Imaj7', 'ii7', 'iii7', 'IVmaj7', 'V7', 'vi7', 'viiø7']);
+    expect(row('G7,C', 'C', 'B>C,F>E')).toEqual([['G7', 'V7', 'B3+F4'], ['C', 'I', 'C4+E4']]);
+    expect(row('C,Cmaj7,C7,Am,Am7', 'C', 'C>B>B♭>A>G').map((r: string[]) => r[2])).toEqual(['C4', 'B3', 'B♭3', 'A3', 'G3']);
+    expect(row('Am,AmMaj7,Am7,Am6,Fmaj7', 'Am', 'A>G♯>G>F♯>F')).toEqual([['Am', 'i', 'A3'], ['AmMaj7', 'i(maj7)', 'G♯3'], ['Am7', 'i7', 'G3'], ['Am6', 'i6', 'F♯3'], ['Fmaj7', '♭VImaj7', 'F3']]);
+  });
+  it('the platform’s Part II presets: planks, bottom notes, the frets against the planks', async () => {
+    const { RATIO_PRESETS: P, ratioPlatform, pitchOf } = await import('../src/book/figures/platformTwo');
+    const pl = (p: string, v: string) => { const pre = P[p], va = pre.variants.find(x => x.id === v)!; return { pre, va, ...ratioPlatform(pre, va) }; };
+    const d = pl('diminished', 'h7'); expect(d.planks).toEqual([5, 6, 7]); near(d.base, 98, 0.005);
+    d.va.notes.forEach((x, i) => near(pitchOf(d.pre, x, true), [490, 588, 686][i], 0.01));
+    const cents = (x: { va: { notes: { n: number }[] }; base: number }, i: number) => { const p = T.fretHz(x.va.notes[i].n) / x.base; return T.ct(p / Math.round(p)); };
+    near(cents(d, 0), 13.7, 0.05); near(cents(d, 1), -2.0, 0.05); near(cents(d, 2), 31.2, 0.05);
+    const dk = pl('diminished', 'key'); expect(dk.planks).toEqual([45, 54, 64]); near(dk.base, 490 / 45, 0.005); near(pitchOf(dk.pre, dk.va.notes[2], true), 696.89, 0.01);
+    near(T.ct(696.89 / 686), 27.3, 0.05);
+    const m7 = pl('major-7th', 'maj7'); expect(m7.planks).toEqual([8, 10, 12, 15]); expect(m7.odd).toEqual([1, 5, 3, 15]); near(m7.base, 16.35, 0.005);
+    near(15 * m7.base, 245.27, 0.005); near(16 * m7.base, 261.63, 0.005); near(T.ct(246.94 / (15 * m7.base)), 11.7, 0.05);
+    expect(pl('major-7th', 'm7').planks).toEqual([10, 12, 15, 18]); expect(pl('major-7th', 'm7').odd).toEqual([5, 3, 15, 9]);
+    expect(pl('major-7th', 'dom7').planks).toEqual([4, 5, 6, 7]); expect(pl('major-7th', 'dom7key').planks).toEqual([36, 45, 54, 64]);
+    expect(pl('major-7th', 'hdim').planks).toEqual([5, 6, 7, 9]); expect(pl('major-7th', 'hdimkey').planks).toEqual([45, 54, 64, 80]);
+    near(T.ct(7 / 5), 582.5, 0.05);
+    const am = pl('minor-with-floor', 'am'), fl = pl('minor-with-floor', 'floor'), gs = pl('minor-with-floor', 'gsharp');
+    expect([am.planks, fl.planks, gs.planks]).toEqual([[10, 12, 15], [8, 10, 12, 15], [40, 48, 60, 75]]); near(am.base, 22); near(fl.base, 22); near(gs.base, 5.5);
+    expect(fl.va.notes.map(x => +pitchOf(fl.pre, x, true).toFixed(2))).toEqual([176, 220, 264, 330]); expect(gs.odd).toEqual([5, 3, 15, 75]);
+    near(T.ct(25 / 16), 772.6, 0.05);
+    // the fret's F: B and D pure, F on its fret, 31.2¢ above plank 7
+    const df = pl('diminished', 'fret'); expect(df.planks).toEqual([5, 6, 7]); near(T.ct(pitchOf(df.pre, df.va.notes[2], true) / (7 * df.base)), 31.2, 0.05);
+  });
+  it('every “Show me” of Part II opens a key and a chord the app reads', async () => {
+    const { CHAPTERS, allBlocks } = await import('../src/book/book');
+    const { readChord } = await import('../src/view/chordText');
+    const shows = CHAPTERS.filter(c => c.part.startsWith('II ')).flatMap(c => allBlocks(c.blocks).flatMap(b => (b.kind === 'show' ? [b] : b.kind === 'try' ? b.items.flatMap(i => (i.show ? [i.show] : [])) : [])));
+    expect(shows.length).toBeGreaterThanOrEqual(6);
+    for (const s of shows) { expect(s.key).toMatch(/^[A-G][♯♭]?m?$/); if (s.chord) expect(readChord(s.chord).ok, s.chord).toBe(true); }
+    expect(shows.map(s => s.chord)).toEqual(expect.arrayContaining(['G7', 'Cmaj7', 'E7']));
+  });
+  it('the sounds of Part II: their notes, as the spec lists them', () => {
+    const f = (id: keyof typeof PROGRAMS) => program(id).map(fs);
+    const tc = f('three-chords'); expect(tc.slice(0, 4).map(x => x.length)).toEqual([4, 5, 6, 5]);
+    expect(tc.slice(4).flat()).toEqual([261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25]);
+    expect(program('three-chords').map(s => s.dur)).toEqual([1.5, 1.5, 1.5, 1.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.5]);
+    expect(f('dim-on-g')).toEqual([[246.94, 293.66, 349.23], [98, 246.94, 293.66, 349.23]]);
+    expect(program('two-rests').map(s => [s.label!.split(':')[0], s.dur])).toEqual([['C', 1.2], ['F', 1.2], ['G', 1.2], ['C', 2.5], ['Am', 1.2], ['Dm', 1.2], ['Em', 1.2], ['Am', 2.5]]);
+    expect(f('around-the-circle').flat()).toEqual([261.63, 392, 293.66, 440, 329.63, 493.88, 369.99, 277.18, 415.3, 311.13, 466.16, 349.23, 261.63, 261.63, 261.63]);
+    expect(program('three-jobs').map(s => [s.label!.split(':')[0] || '|', s.dur])).toEqual([['C', 1.5], ['F', 1.5], ['G', 1.5], ['|', 2], ['C', 3]]);
+    const chords = (id: keyof typeof PROGRAMS) => program(id).map(s => s.label!.split(':')[0] || '|').join(' ');
+    expect(chords('three-endings')).toBe('C F G7 C | C Am F C | C F G7 Am');
+    expect(chords('three-endings-minor')).toBe('Am Dm Em Am | Am Dm E Am | Am Dm E7 Am');
+    expect(chords('am-to-f')).toBe('Am F G C | Am F E7 Am | F B♭ C7 Am F');
+    expect(f('four-sevenths')).toEqual([[130.81, 164.81, 196, 246.94], [130.81, 164.81, 196, 233.08], [130.81, 155.56, 196, 233.08], [130.81, 155.56, 185, 233.08]]);
+    expect(chords('sus-and-six')).toBe('C Csus4 C C6 Am7'); expect(fs(program('sus-and-six')[1])).toEqual([130.81, 174.61, 196, 261.63, 349.23]);
+    // the walking line: the moving note brought out, A3 G♯3 G3 F♯3 F3
+    const loud = program('walking-line').map(s => { const v = s.voices!, top = Math.max(...v.map(x => x.amps[0])); return +v.find(x => x.amps[0] === top)!.f.toFixed(2); });
+    expect(loud).toEqual([220, 207.65, 196, 185, 174.61]);
+    // strummed low to high over 0.15 s
+    expect(program('three-chords')[1].voices!.map(v => +v.at!.toFixed(4))).toEqual([0, 0.0375, 0.075, 0.1125, 0.15]);
+  });
+});
+
+describe('Part II in a page: every chapter finished, every figure drawn and answering', () => {
+  const hooks = { markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level: 'intermediate' as const, show() {}, go() {} };
+  it('Chapters 9 to 13 and Breakout A are finished: no placeholder, every figure drawn', async () => {
+    const { renderChapter } = await import('../src/book/render');
+    const { CHAPTERS, DRAFT_CHAPTERS } = await import('../src/book/book');
+    for (const id of ['ch09', 'ch10', 'brA', 'ch11', 'ch12', 'ch13']) {
+      expect(DRAFT_CHAPTERS.map(c => c.id), id).not.toContain(id);
+      const c = CHAPTERS.find(x => x.id === id)!, page = document.createElement('article'); document.body.append(page);
+      const stop = renderChapter(page, c, hooks);
+      expect(page.querySelector('.book-missing'), id).toBeNull();
+      for (const f of page.querySelectorAll('figure.book-fig')) expect(f.children.length, `${id} ${f.getAttribute('data-fig')}`).toBeGreaterThan(0);
+      stop(); page.remove();
+    }
+  });
+  it('each figure’s controls answer, and what it plays is what it shows', async () => {
+    const { BookState } = await import('../src/book/figures/state');
+    const { partTwo } = await import('../src/book/figures/partTwo');
+    const heard: Step[][] = [], st = new BookState();
+    st.voice = (steps: Step[]) => { heard.push(steps); return { stop() {}, mask() {}, sounding: false }; };
+    const mk = (id: string, p: Record<string, string>, ch = 'ch09') => { const el = partTwo(id, st, p, 'intermediate', ch) as HTMLElement; document.body.append(el); return el; };
+    const say = (el: Element) => el.querySelector('.book-readout')!.textContent;
+    // key-build: three steps
+    const kb = mk('key-build', { key: 'C' }); const next = () => [...kb.querySelectorAll<HTMLButtonElement>('.book-btn')].find(b => b.textContent === 'Next')!.click();
+    expect(say(kb)).toBe('F, C, G: three roots a 5th apart, on the key’s row.');
+    next(); next(); expect(say(kb)).toBe('7 notes: C D E F G A B. C is in F and C; G is in C and G.'); expect(kb.querySelectorAll('.book-ring').length).toBe(2);
+    // key-chords: step 3 names the chain and its comma
+    const kc = mk('key-chords', { key: 'C' }); const n2 = () => [...kc.querySelectorAll<HTMLButtonElement>('.book-btn')].find(b => b.textContent === 'Next')!.click();
+    n2(); expect(say(kc)).toContain('Dm’s D is not G’s: 10/9 and 9/8 of C, 21.5¢ apart pure, one fret on the guitar.'); expect(kc.querySelectorAll('.book-shared').length).toBe(5);
+    n2(); expect(say(kc)).toContain('B° (vii°) has no triangle: B, D, F'); expect(say(kc)).toContain('27/20, 21.5¢ above the key’s F (4/3)');
+    // two-homes: the switch moves the numerals; I–IV–V–I for the home shown
+    const th = mk('two-homes', { key: 'C' });
+    th.querySelector<HTMLButtonElement>('.book-seg button[data-v="Am"]')!.click();
+    expect(say(th)).toBe('Am i · B° ii° · C ♭III · Dm iv · Em v · F ♭VI · G ♭VII');
+    th.querySelector<HTMLButtonElement>('.book-btn-play')!.click();
+    expect(heard.at(-1)!.map(s => s.label!.split(':')[0])).toEqual(['Am', 'Dm', 'Em', 'Am']);
+    // chord-grids: a grid strums its grip; the marked notes in turn
+    const cg = mk('chord-grids', { chords: 'G7,C', marks: 'B>C,F>E' }, 'ch11');
+    cg.querySelector<HTMLButtonElement>('.book-grid')!.click(); expect(heard.at(-1)![0].voices!.map(v => +v.f.toFixed(2))).toEqual([98, 123.47, 146.83, 196, 246.94, 349.23]);
+    cg.querySelector<HTMLButtonElement>('.book-btn-play')!.click(); expect(heard.at(-1)!.map(fs)).toEqual([[246.94, 349.23], [261.63, 329.63]]);
+    expect(cg.querySelectorAll('.book-gridring').length).toBe(4);
+    // move: the two notes
+    const mv = mk('move', { key: 'C', from: 'G7', to: 'C' }, 'ch11');
+    [...mv.querySelectorAll<HTMLButtonElement>('.book-btn-play')][1].click(); expect(heard.at(-1)!.map(fs)).toEqual([[246.94, 349.23], [261.63, 329.63]]);
+    expect(say(mv)).toBe('B3 and F4, then C4 and E4: the tritone closes.');
+    // add-seventh: the switch adds the 7th and names the chord
+    const as = mk('add-seventh', { key: 'C', chord: 'C' }, 'ch12');
+    as.querySelector<HTMLButtonElement>('.book-seg button[data-v="on"]')!.click();
+    expect(say(as)).toBe('C + B = Cmaj7 (Imaj7): C and Em sharing E–G. It shares three notes with Em7 and with Am7.');
+    // two-switches: raising the 7 marks ♭III, v, ♭VII as changed
+    const ts = mk('two-switches', { key: 'Am' }, 'ch13');
+    ts.querySelectorAll<HTMLElement>('.book-seg')[1].querySelector<HTMLButtonElement>('button[data-v="r"]')!.click();
+    expect([...ts.querySelectorAll('.book-chordchip.changed')].map(b => b.getAttribute('data-chord'))).toEqual(['C+', 'E', 'G♯°']);
+    expect(say(ts)).toBe('Changed: C → C+ (♭III+), Em → E (V), G → G♯° (vii°).');
+    // the platform's Part II preset: the frets against the planks, in words
+    const pf = mk('platform', { preset: 'diminished' }, 'ch10');
+    expect(say(pf)).toBe('Planks 5 : 6 : 7 of 98.00 Hz (folded 5 : 3 : 7).');
+    pf.querySelectorAll<HTMLElement>('.book-seg')[1].querySelector<HTMLButtonElement>('button[data-v="frets"]')!.click();
+    expect(say(pf)).toBe('On the frets: B 13.7¢ above plank 5, D 2.0¢ below plank 6, F 31.2¢ above plank 7.');
+    expect(mk('platform', { preset: 'major' }, 'ch03') ?? null).toBeNull;
+    st.dispose();
+  });
+});
