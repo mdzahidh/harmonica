@@ -155,7 +155,8 @@ describe('the book: every link, term and figure resolves', () => {
       expect(planned.has(c.id), c.id).toBe(true);
       const part = CONTENTS.find(p => p.chapters.some(e => e.id === c.id))!;
       expect(c.part, c.id).toBe(`${part.no} · ${part.title}`);
-      expect(chapterNo(c)).toBe(`Chapter ${entry(c.id)!.no}`);
+      const no = entry(c.id)!.no;
+      expect(chapterNo(c)).toBe(/^[A-Z]$/.test(no) ? `Breakout ${no}` : `Chapter ${no}`);
     }
     expect(chapterNo({ id: 'brA' })).toBe('Breakout A');
   });
