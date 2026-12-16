@@ -67,11 +67,12 @@ export interface Halo {
  *  smoothly to nothing (1 − smoothstep of the distance from the window, measured in the halo's own reach across and
  *  up), so the window reads as a view on an endless plane. Nothing the window draws is repeated: the halo's points
  *  are the ones outside it, and its edges each touch at least one of them. */
-export function haloLattice(window: Pt[], cover: Pt[] = []): Halo {
+export function haloLattice(window: Pt[], cover: Pt[] = [], under = false): Halo {
   if (!window.length) return { dots: [], lines: [] };
   const fl = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
-  // (cover: another window the halo spans whole, the fade measured from both: the old key's on a slide, F34)
-  const ws = [...window, ...cover].map(fl), has = new Set(window.map(idf));
+  // (cover: another window the halo spans whole, the fade measured from both: the old key's on a slide, F34. under:
+  // the plane is drawn under the windows too, at full strength, for a window gliding over it: F39)
+  const ws = [...window, ...cover].map(fl), has = new Set(under ? [] : window.map(idf));
   const x0 = Math.min(...ws.map(p => p[0])), x1 = Math.max(...ws.map(p => p[0]));
   const y0 = Math.min(...ws.map(p => p[1])), y1 = Math.max(...ws.map(p => p[1]));
   const rowH = Math.abs(fl([0, 1])[1]), HX = HALO_FIFTHS * Math.log2(3), HY = HALO_ROWS * rowH;
@@ -180,7 +181,11 @@ export interface MapHandle {
   /** the halo past the window (F32), widened to span `cover` too (lattice points: the old key's window on a slide,
    *  F34); null: back to the window's own */
   halo(cover: Pt[] | null): void;
+  /** the drawing's parts, for a key's window gliding over the plane (F39): the whole, its patterns, the halo and the
+   *  layers over it */
+  layers(): MapLayers;
 }
+export interface MapLayers { root: SVGGElement; defs: SVGDefsElement; halo: SVGGElement; content: SVGGElement[] }
 
 export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Layers, onPick: (t: MapTriangle) => void,
   onPickNote?: (p: Pt) => void, geo?: RingGeo): MapHandle {
@@ -313,7 +318,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   //     (twelve steps, below what the eye tells apart), so pan and zoom stay as fast as without it
   function drawHalo(cover: Pt[] = []) {
     gHalo.replaceChildren();
-    const halo = haloLattice(m.notes.map(n => [n.a, n.b] as Pt), cover), STEPS = 12;
+    const halo = haloLattice(m.notes.map(n => [n.a, n.b] as Pt), cover, cover.length > 0), STEPS = 12;
     const q = (o: number) => Math.max(1, Math.round(o * STEPS));
     const paths = new Map<string, string[]>(), add = (k: string, d: string) => { const l = paths.get(k); if (l) l.push(d); else paths.set(k, [d]); };
     for (const l of halo.lines) {
@@ -864,5 +869,6 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   const keyBox: [number, number, number, number] = kp.length ? [x0, y0, Math.max(...kx) + pad - x0, Math.max(...ky) + pad - y0] : box;
   // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
   const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
-  return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, halo, moveAt: () => moveQ };
+  const layers = () => ({ root, defs: svg.querySelector('defs')!, halo: gHalo, content: [...root.children].filter(g => g !== gHalo) as SVGGElement[] });
+  return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, halo, layers, moveAt: () => moveQ };
 }

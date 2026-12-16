@@ -11,7 +11,7 @@ import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
 import { bookIcon, open as openKB, setBook, setWidget, term } from './kb';
-import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type TransitionView } from './mapView';
+import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
 import { saysLess } from './chordRead';
@@ -28,6 +28,7 @@ import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
 import { panZoom, slideMs, type Limit } from './panzoom';
+import { keyGlide } from './keyGlide';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, stripGeometry, stripModel, tonicK, turnedRings, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
@@ -629,14 +630,19 @@ function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
     if (lastFocus && lastKind === kind) {
       const dx = focus[0] - lastFocus[0], dy = focus[1] - lastFocus[1];
       if (kind.endsWith('rings') && lastTk !== null) { pz.shift(dx, dy); turnRings(ringTurnDeg(lastTk, keyMap().tk)); }
-      else if (kind.endsWith('map') && lastWindow) {
+      else if (kind.endsWith('map') && lastWindow && lastLayers) {
+        // (F39) the key's window glides with the view: the old map and the new one together on the plane, the bright
+        // window moving from the old home to the new one as the view does, the old fading out over the new
         slideCover = [...(pz.sliding() && slideCover ? slideCover : []), ...lastWindow];
-        handle.halo(slideCover);
-        pz.slide(dx, dy, () => { slideCover = null; handle.halo(null); });
+        const moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (moving) { handle.halo(slideCover); glide.start(lastLayers, lastBox!, handle.layers(), handle.box); }
+        pz.slide(dx, dy, () => { slideCover = null; glide.end(); handle.halo(null); }, p => glide.frame(p));
+        if (!moving) slideCover = null;
       } else pz.shift(dx, dy);
     } else pz.fit(...resetView());
-  } else if (slideCover) handle.halo(slideCover);        // redrawn on the way (a pick): the halo still spans the way
+  } else if (slideCover) { handle.halo(slideCover); glide.redraw(handle.layers()); }   // redrawn on the way (a pick): the window still glides
   lastHome = key; lastKind = kind; lastFocus = focus; lastWindow = model.notes.map(n => [n.a, n.b] as Pt);
+  lastLayers = kind.endsWith('map') ? handle.layers() : null; lastBox = handle.box;
   lastTk = settings.mode === 'key' ? keyMap().tk : null;
 }
 /** On the rings a new key turns the circle (F34): drawn from where the old tonic stood, at 12 o'clock, and turned till
@@ -659,6 +665,9 @@ function turnRings(deg: number) {
 }
 /** the window the view last showed (lattice points), and while a key slides, what the halo spans (F34) */
 let lastWindow: Pt[] | null = null, slideCover: Pt[] | null = null;
+/** the map drawn last, and its box: what glides out when the key changes (F39) */
+let lastLayers: MapLayers | null = null, lastBox: [number, number, number, number] | null = null;
+const glide = keyGlide(svg);
 
 // ---------------------------------------------------------------- the blues view
 // Home is the blues' minor key, drawn on its relative major's map (A minor: C major's). On it: the three

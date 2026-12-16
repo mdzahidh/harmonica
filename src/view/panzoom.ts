@@ -25,14 +25,16 @@ export interface PanZoom {
   shift(dx: number, dy: number): void;
   tween(box: [number, number, number, number], t: number, focus?: [number, number, number, number]): void;
   /** shift(), eased across the plane (F34): a new key slides the window to its home, the zoom kept; done() at the end
-   *  (or when a gesture stops it). At once where the system asks for less motion */
-  slide(dx: number, dy: number, done?: () => void): void;
+   *  (or when a gesture stops it); step(e) on each frame, with the eased progress 0 … 1 the view has made, for what
+   *  moves with it (the key's window, F39). At once where the system asks for less motion */
+  slide(dx: number, dy: number, done?: () => void, step?: (e: number) => void): void;
   /** whether a slide is under way */
   sliding(): boolean;
 }
 
-/** a slide's length (F34), from its distance as a share of the view's width: longer for a longer way, 0.4 … 0.8 s */
-export const slideMs = (d: number) => Math.round(Math.min(800, 400 + 500 * Math.max(0, d)));
+/** a slide's length (F34, F39), from its distance as a share of the view's width: quick, longer for a longer way,
+ *  0.45 … 0.8 s */
+export const slideMs = (d: number) => Math.round(Math.min(800, 450 + 350 * Math.max(0, d)));
 
 /** inset(): the screen pixels at the map's left and bottom that something lies over (the legend, the dock): a fit
  *  keeps the map clear of them */
@@ -183,7 +185,7 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
       stop(); slideTo = null; vb = [vb[0] + dx, vb[1] + dy, vb[2], vb[3]]; home = [home[0] + dx, home[1] + dy, home[2], home[3]];
       last = [last[0] + dx, last[1] + dy, last[2], last[3]]; set();
     },
-    slide(dx, dy, done) {
+    slide(dx, dy, done, frame) {
       // the end is shift()'s exactly; on the way, the view glides across the plane (F34). A slide under way is
       // retargeted from where the view is: its end moves on by (dx, dy), so a run of keys ends where shifts would
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.shift(dx, dy); done?.(); return; }
@@ -195,7 +197,10 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
       slideTo = to; slideDone = done ?? null; svg.classList.add('sliding');
       const step = (t: number) => {
         const p = Math.min(1, (t - t0) / T), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // ease in and out
-        vb = p < 1 ? from.map((v, k) => v + (to[k] - v) * e) : [...to]; set();
+        // (the zoom is the same all the way: only the viewBox changes, no hairline to widen, F39)
+        vb = p < 1 ? from.map((v, k) => v + (to[k] - v) * e) : [...to];
+        if (p < 1) svg.setAttribute('viewBox', vb.join(' ')); else set();
+        frame?.(e);
         if (p < 1) raf = requestAnimationFrame(step);
         else { raf = 0; slideTo = null; svg.classList.remove('sliding'); const f = slideDone; slideDone = null; f?.(); }
       };

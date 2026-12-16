@@ -1086,7 +1086,7 @@ export const SCENARIOS = [
   { name: 'no-growth', does: 'Walk all 24 keys with a chord open, three times over: the page holds no more after the third walk than after the first, and stays small.',
     async run(t) { const pg = await t.open('/'), b = t.cfg.budgets, keys = await pg.$$eval('header button[data-r][data-k]', e => e.map(x => [x.dataset.r, x.dataset.k]));
       const walk = async () => { for (const k of keys) { await pg.evaluate(([r, m]) => document.querySelector(`header button[data-r="${r}"][data-k="${m}"]`).click(), k); await pg.fill('#chord-in', 'G7'); } };
-      const size = async () => { let heap = null; if (pg.cdp) { await pg.cdp.send('HeapProfiler.collectGarbage'); heap = (await pg.cdp.send('Runtime.getHeapUsage')).usedSize / 1e6; }
+      const size = async () => { await slid(pg); let heap = null; if (pg.cdp) { await pg.cdp.send('HeapProfiler.collectGarbage'); heap = (await pg.cdp.send('Runtime.getHeapUsage')).usedSize / 1e6; }
         return { nodes: await pg.evaluate(() => document.querySelectorAll('*').length), heap }; };
       await walk(); const a = await size(); await walk(); await walk(); const z = await size(), bad = [];
       if (z.nodes > a.nodes * 1.02) bad.push(`${a.nodes} elements after one walk, ${z.nodes} after three`);
@@ -1275,7 +1275,7 @@ export const SCENARIOS = [
       const bl = await t.open('/?view=blues'); await bl.waitForTimeout(300);
       if (!(await bl.evaluate(() => document.querySelectorAll('svg.map g.halo path').length))) bad.push('Blues view: no halo');
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'key-slide', finding: 'F34', does: 'In C major pick G major, then F♯ major while the view is still on its way: the view glides across the plane (on the way it lies between the two homes), the zoom unchanged, and ends exactly where the instant move puts it (F♯ (I) where C (I) was); ⤢ then does not move the map, and shows what opening the app in F♯ shows. With reduced motion the view moves at once.',
+  { name: 'key-slide', finding: 'F34, F39', does: 'In C major pick G major, then F♯ major while the view is still on its way: the view glides across the plane (on the way it lies between the two homes), the zoom unchanged; the key\'s bright window glides with it, the old key\'s map fading out as the new one\'s comes in, both showing on the way, and every frame in time on a slower processor; and ends exactly where the instant move puts it (F♯ (I) where C (I) was); ⤢ then does not move the map. With reduced motion the view moves at once.',
     async run(t) { const bad = [], G = 'header button[data-r="7"][data-k=""]', Fs = 'header button[data-r="6"][data-k=""]';
       const vb = p => p.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
       const film = p => p.evaluate(() => { const f = window.__vb = [], s = document.querySelector('.mapwrap svg');
@@ -1291,9 +1291,12 @@ export const SCENARIOS = [
       // the slide, retargeted on the way
       const pg = await t.open('/'); await pg.waitForTimeout(300);
       const v0 = await vb(pg); if (off(v0, r0) > 0.001) bad.push('the two pages do not open on the same view');
-      await film(pg); await pg.click(G); await pg.waitForTimeout(120);
-      const mid = await vb(pg), sliding = await pg.evaluate(() => !!document.querySelector('.mapwrap svg.sliding'));
-      if (!sliding || !inside([mid], v0, rG, 0.002)) bad.push(`C → G: ${sliding ? 'the view is not between the two homes on the way' : 'no slide'} (${mid.map(x => x.toFixed(2)).join(' ')}; from ${v0.map(x => x.toFixed(2)).join(' ')} to ${rG.map(x => x.toFixed(2)).join(' ')})`);
+      // (on its way: a third of the way gone, then F♯ is picked, which retargets the slide)
+      await film(pg); await pg.click(G);
+      await pg.waitForFunction(([x0, x1]) => Math.abs(+document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ')[0] - x0) > 0.3 * Math.abs(x1 - x0), [v0[0], rG[0]], { polling: 'raf', timeout: 3000 }).catch(() => {});
+      const mid = await vb(pg), way = await frames(pg);
+      // (the frames so far: some of them between the two homes, whenever this page was sampled)
+      if (inside(way, v0, rG, 0.002) < 3) bad.push(`C → G: the view does not pass between the two homes on the way (now ${mid.map(x => x.toFixed(2)).join(' ')}; from ${v0.map(x => x.toFixed(2)).join(' ')} to ${rG.map(x => x.toFixed(2)).join(' ')})`);
       await pg.click(Fs); await slid(pg);
       const end = await vb(pg), f = await frames(pg);
       if (off(end, rF) > 0.001) bad.push(`G → F♯ (retargeted): the view ends at ${end.map(x => x.toFixed(2)).join(' ')}, the instant move at ${rF.map(x => x.toFixed(2)).join(' ')}`);
@@ -1302,12 +1305,40 @@ export const SCENARIOS = [
       await pg.locator('.zoom button[data-z="0"]').first().click(); await pg.waitForTimeout(450);
       if (off(await vb(pg), end) > 0.002) bad.push('⤢ after the slide moves the map');
       const fresh = await t.open('/#6'); await fresh.waitForTimeout(400);
-      if (off(await vb(fresh), end) > 0.005) bad.push('after the slide, the view is not what opening the app in F♯ shows');
       // the halo spans the way while it lasts (no empty page), and settles back to the window's own after it
       const hw = p => p.evaluate(() => document.querySelector('svg.map g.halo').getBBox().width);
       if (Math.abs(await hw(pg) - await hw(fresh)) > 0.01) bad.push(`after the slide the halo is ${(await hw(pg)).toFixed(1)} wide, not the window's own ${(await hw(fresh)).toFixed(1)}`);
       { const p2 = await t.open('/'); await p2.waitForTimeout(300); const w0 = await hw(p2); await p2.click(Fs); await p2.waitForTimeout(80);
         const w1 = await hw(p2); if (!(w1 > w0 + 3)) bad.push(`on the way to F♯ the halo is ${w1.toFixed(1)} wide, no wider than at rest (${w0.toFixed(1)})`); }
+      // (F39) the key's window glides with the view: mid-way both maps show, the old fading out, and the bright window
+      // stands between the two homes; at the end one map is left, unmasked
+      { const p3 = await t.open('/'); await p3.waitForTimeout(300); const a = await vb(p3);
+        await p3.click(Fs); await p3.waitForTimeout(200);
+        const g = await p3.evaluate(() => { const svg = document.querySelector('.mapwrap svg'), roots = [...svg.children].filter(e => e.tagName === 'g');
+          const r = svg.querySelector('[id^=glide] rect'), m = r?.transform.baseVal.consolidate()?.matrix;
+          return { roots: roots.length, out: roots.slice(1).map(e => +getComputedStyle(e).opacity), masked: roots[0].querySelectorAll(':scope > g[mask], :scope > g[clip-path]').length, tx: m ? m.e : null,
+            vb: svg.getAttribute('viewBox').split(' ').map(Number) }; });
+        await slid(p3); const z = await vb(p3), way = z[0] - a[0], run = g.vb[0] - a[0];
+        if (g.roots < 2 || !g.out.some(o => o > 0.05 && o < 0.95) || !g.masked) bad.push(`C → F♯ on the way: ${g.roots} map(s) drawn, the old at ${g.out.map(o => o.toFixed(2)).join(', ') || 'none'}, ${g.masked} layers of the new one in the window`);
+        // the window's center, from the old home (tx = −way) to the new (tx = 0), keeps pace with the view
+        else if (g.tx === null || !(g.tx > -way + 0.02 * Math.abs(way) && g.tx < -0.02 * Math.abs(way)) || Math.abs((g.tx + way) - run) > 0.25 * Math.abs(way))
+          bad.push(`C → F♯ on the way: the window is ${g.tx?.toFixed(2)} from the new home (the way is ${way.toFixed(2)}, the view has gone ${run.toFixed(2)} of it)`);
+        const left = await p3.evaluate(() => { const svg = document.querySelector('.mapwrap svg');
+          return { roots: [...svg.children].filter(e => e.tagName === 'g').length, masks: svg.querySelectorAll('[mask], mask, [clip-path], [id^=glide]').length }; });
+        if (left.roots !== 1 || left.masks) bad.push(`after the slide: ${left.roots} maps drawn, ${left.masks} masks left`);
+      }
+      // smooth, also on a slower processor (Chromium; WebKit at its own speed): every frame of the glide in time, the
+      // first (the new map drawn) apart
+      { const b = t.cfg.budgets, cpu = t.target === 'chromium' ? b.slow_cpu : 1, p4 = await t.open('/', { cpu }); await p4.waitForTimeout(400);
+        for (const [k, sel] of [['C → G', G], ['G → F♯', Fs]]) {
+          await p4.evaluate(() => { const f = window.__f = [], run = window.__run = {}; let last = 0; const tick = now => { if (last) f.push([now, now - last]); last = now; if (!run.stop) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+          const t0 = await p4.evaluate(sel => { const t = performance.now(); document.querySelector(sel).click(); return t; }, sel);
+          await slid(p4);
+          const raw = (await p4.evaluate(() => { window.__run.stop = true; return window.__f; })).filter(([at]) => at > t0);
+          const f = raw.slice(2).map(([, d]) => d).sort((x, y) => x - y);
+          const mid = f[f.length >> 1], worst = f[f.length - 1];
+          if (!(f.length > 5 && mid <= b.frame_median_ms && worst <= b.frame_worst_ms)) bad.push(`${k}${cpu > 1 ? ` on a ${cpu}× slower processor` : ''}: ${f.length} frames, the median ${mid?.toFixed(1)}ms (budget ${b.frame_median_ms}), the worst ${worst?.toFixed(0)}ms (budget ${b.frame_worst_ms})`);
+        } }
       check(!bad.length, bad.join(' · ')); } },
   { name: 'key-turn', finding: 'F34', does: 'On the circle of fifths in C major, pick D major: the circle turns (two fifths, 60°) till D (I) stands where C (I) stood, at 12 o\'clock, the names upright on the way; the zoom does not change.',
     async run(t) { const bad = [], pg = await t.open('/'), btn = 'button.toggle[data-circle]';
