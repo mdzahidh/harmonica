@@ -149,3 +149,31 @@ describe('F35: the lowest box again, 12 frets up (NECK-4)', () => {
     expect(shape('B', 'B', 0)[1]).toBe('x 14 13 11 12 11');
   });
 });
+
+describe('a string a triad shown plays is never marked muted (Zahid, 2026-12-15)', () => {
+  it('in six keys (A minor first, where it was seen), the shape and the triads on each string set in every box: no x on a string with a triad note', async () => {
+    const bad: string[] = [];
+    let seen = 0;
+    for (let set = 0; set < 4; set++) {
+      // (the neck reads its settings once, as it loads)
+      localStorage.setItem('harmonica-neck', JSON.stringify({ shape: true, triads: true, triadSet: set, all: false }));
+      vi.resetModules();
+      const dock = await import('../src/view/neckDock'), nk = await import('../src/view/neck'), text = await import('../src/view/chordText');
+      for (const [tonic, minor] of [['A', true], ['C', false], ['E♭', false], ['F♯', true], ['B♭', false], ['E', true]] as const) for (const name of ['D♯m', 'C', 'G7']) {
+        const r = text.readChord(name); if (!r.ok) throw new Error(name);
+        for (let box = 0; box < 5; box++) {
+          const el = document.createElement('div');
+          nk.pickBox(box); dock.showOnNeck('chord');
+          dock.renderDock(el, { T: tonic, home: { name: tonic, minor }, key: { tonic, kind: minor ? 'm' : '' }, keyName: `${tonic} ${minor ? 'minor' : 'major'}`, chord: r.chord, level: 'intermediate' });
+          const xs = new Set([...el.querySelectorAll('path.fd-x')].map(p => Math.round(Number(/^M[\d.-]+ ([\d.-]+)/.exec(p.getAttribute('d')!)![1]) + 3.5)));
+          const triY = new Set([...el.querySelectorAll('polyline.fd-link')].flatMap(l => l.getAttribute('points')!.split(' ').map(q => Math.round(Number(q.split(',')[1])))));
+          if (xs.size && triY.size) seen++;
+          for (const yy of triY) if (xs.has(yy)) bad.push(`${name} in ${tonic}${minor ? 'm' : ''}, box ${box}, set ${set}: a string with a triad note is marked muted`);
+        }
+      }
+    }
+    localStorage.removeItem('harmonica-neck');
+    expect(seen).toBeGreaterThan(0);
+    expect(bad.slice(0, 5)).toEqual([]);
+  }, 60000);     // (a sweep over keys, boxes and sets)
+});

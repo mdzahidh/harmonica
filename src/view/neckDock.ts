@@ -375,6 +375,15 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     } else caption.push(H('p', { class: 'cc-shape' }, `${c!.name} holds no triad.`));
   }
 
+  // (a string a triad shown plays is not muted: the shape's x marks only what nothing on the neck plays, so with the
+  // triads on 5–3 over a shape on the top four strings, the 5th string carries the triad's note and no x; Zahid,
+  // 2026-12-15)
+  if (linked.length) {
+    const plays = new Set(linked.flatMap(tr => tr.frets.map((_, i) => tr.set + i)));
+    const keep = (xs: number[]) => xs.filter(st => !plays.has(st));
+    muted.splice(0, muted.length, ...keep(muted));
+    if (mutedFar) mutedFar = keep(mutedFar);
+  }
   // ---- the dots: the backdrop (the key's notes, small and dim), then the notes shown
   const label = nameOf;
   // the key's home note: the map's mark, a red star, at the dot's upper left (clear of the finger badge and the
