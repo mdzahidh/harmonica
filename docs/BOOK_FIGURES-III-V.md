@@ -303,6 +303,38 @@ x-10-12-12-12-10. Doubling: 320003 = G B D G B G (root 3, 3rd 2, 5th 1); 355433 
 
 **Reuse.** The app's chord grids (`src/view/grips.ts`), `boxVoicings`, `fingersFor`.
 
+### `neck-sixths` (18c, F43) · interactive, the app's neck · **not built yet**
+
+**Shows.** The app's neck from the nut to fret 12 with the key's scale walked in 6ths on the 3rd (G) and 1st
+(high E) strings: each pair's two notes lit and joined, the 2nd string drawn muted (x) between them. Under the
+pair: its two notes and, from Intermediate, "major 6th" or "minor 6th" and the chord whose 3rd and root it is.
+
+**The reader** steps along with next / back (the pair before stays faintly lit); a click sounds the pair.
+
+**Parameters.** `key=C`.
+
+**Numbers.** Open strings G3 (MIDI 55) and E4 (64), nine frets apart: both fingers at one fret is 9 frets, a
+major 6th; the G string one fret higher is 8, a minor 6th. For each scale note on the top string, the lower note
+is the scale note a 6th under it (five scale steps down).
+
+| Frets (3rd, 1st) | Notes | Frets apart | 6th | The chord (3rd under root) |
+|---|---|---|---|---|
+| 0 0 | G3 E4 | 9 | major | Em |
+| 2 1 | A3 F4 | 8 | minor | F |
+| 4 3 | B3 G4 | 8 | minor | G |
+| 5 5 | C4 A4 | 9 | major | Am |
+| 7 7 | D4 B4 | 9 | major | B° |
+| 9 8 | E4 C5 | 8 | minor | C |
+| 10 10 | F4 D5 | 9 | major | Dm |
+| 12 12 | G4 E5 | 9 | major | Em |
+
+With the 2nd string put back, each pair is a first-inversion triad (frets on strings 3, 2, 1): 0 0 0 Em/G, 2 1 1
+F/A, 4 3 3 G/B, 5 5 5 Am/C, 7 6 7 B°/D, 9 8 8 C/E, 10 10 10 Dm/F, 12 12 12 Em/G (`neck-triads`' own forms).
+The chapter's 3rds on strings 2 and 1 (a table, no figure): 1 0, 3 1, 5 3, 6 5, 8 7, 10 8, 12 10, 13 12 = C E, D F,
+E G, F A, G B, A C, B D, C E; the B string one fret higher is a major 3rd (4 frets), two higher a minor 3rd (3).
+
+**Reuse.** The neck and its Triads layer (`src/view/neckDock.ts`), as `neck-triads` does; the scale from the key.
+
 ---
 
 ## Chapter 19
@@ -510,6 +542,10 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `phrase-home` | 17 | Single notes in C's C box, 0.4 s each, the last 1.2 s. E4 F4 G4, G4 E4 D4 C4 (329.63, 349.23, 392.00; 392.00, 329.63, 293.66, 261.63 Hz). A pause. E4 F4 G4, G4 E4 C4 D4. Drawn on the box as dots lighting in turn. |
 | `three-forms` | 18 | On the frets, 1.5 s each: G3 C4 E4 (196.00, 261.63, 329.63 Hz); C4 E4 G4 (261.63, 329.63, 392.00); E4 G4 C5 (329.63, 392.00, 523.25). A pause. The same three, each over C3 (130.81 Hz). |
 | `sus-dominant` | 18 | 2 s a chord. F/G (3x321x: G2 98.00, F3 174.61, A3 220.00, C4 261.63 Hz), C (x32010). A pause. F/G, G7 (3x343x: G2, F3, B3 246.94, D4 293.66 Hz), C. The voice C4 → B3 → C4 is drawn. |
+| `bass-takes-turns` | 18 (F43, not built yet) | 2.5 s each, strummed low to high. C (x32010: C3 130.81, E3 164.81, G3 196.00, C4 261.63, E4 329.63 Hz). C/E (032010: E2 82.41 Hz under the same five). C/G (332010: G2 98.00 Hz under the same five). Only the lowest note changes. |
+| `inversion-endings` | 18 (F43, not built yet) | 1.5 s then 2.5 s, three times with a pause between. G7 (320001: G2 98.00, B2 123.47, D3 146.83, G3 196.00, B3 246.94, F4 349.23 Hz), then C: x32010; then 032010; then 332010 (as `bass-takes-turns`). |
+| `sixths-walk` | 18 (F43, not built yet) | Two string tones together, 0.6 s a pair, the last 1.2 s; up and back down. Strings 3 and 1 at frets 0 0, 2 1, 4 3, 5 5, 7 7, 9 8, 10 10, 12 12: G3 196.00 + E4 329.63; A3 220.00 + F4 349.23; B3 246.94 + G4 392.00; C4 261.63 + A4 440.00; D4 293.66 + B4 493.88; E4 329.63 + C5 523.25; F4 349.23 + D5 587.33; G4 392.00 + E5 659.26 Hz. Drawn on `neck-sixths`, the pair sounding lit. |
+| `bass-walks-down` | 18 (F43, not built yet) | 1.5 s a chord. C (x32010), G/B (x20003: B2 123.47, D3 146.83, G3 196.00, B3 246.94, G4 392.00 Hz), Am (x02210: A2 110.00, E3 164.81, A3 220.00, C4 261.63, E4 329.63 Hz). A pause. C, G (320003: G2 98.00, B2 123.47, D3 146.83, G3 196.00, B3 246.94, G4 392.00 Hz), Am. The lowest notes are drawn: C3 B2 A2 (130.81, 123.47, 110.00), then C3 G2 A2. |
 | `clear-or-rub` | 19 | 2.5 s each. Cmaj7 (x32000: C3 130.81, E3 164.81, G3 196.00, B3 246.94, E4 329.63 Hz). With D (x32430: C3, E3, B3, D4 293.66, E4). With F (x32001: C3, E3, G3, B3, F4 349.23). |
 | `seventh-pure-fret` | 20 | Pure, 4 s: 220, 275, 330, 385 Hz (harmonics 4, 5, 6, 7 of 55 Hz). Then on the frets, 4 s: 220.00, 277.18, 329.63, 392.00 Hz. Eight harmonics each. |
 | `seven-and-its-fret` | 20 | A plain tone at 770 Hz (harmonic 7 of the 110 Hz string), 2 s; the fretted G5, 783.99 Hz, a string tone, 2 s; both, 3 s (14.0 Hz apart). |

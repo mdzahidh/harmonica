@@ -4,11 +4,13 @@ title: Chords you can hold
 part: "IV · The neck"
 order: 18
 question: The map says a chord is three notes. My hand needs to know which strings, and which note goes where?
-summary: On three neighboring strings a three-note chord has three forms, by which of its notes is lowest (its inversions), and they chain up the neck. All three stand on one harmonic series, so the root does not change when the lowest note does. Full grips double some notes and may leave one out. A chord written with a slash names its lowest note.
+summary: On three neighboring strings a three-note chord has three forms, by which of its notes is lowest (its inversions), and they chain up the neck. All three stand on one harmonic series, so the root does not change when the lowest note does; what changes is whether the lowest note is that root, and with it how finished the chord sounds. Two notes of a chord turned over give the 6ths and 3rds players walk along a key. Full grips double some notes and may leave one out. A chord written with a slash names its lowest note.
 needs: [ch03, ch12, ch14, ch17]
 after:
   - play any three-note chord in its three forms on one set of strings, and chain them up the neck
   - play I, IV and V without moving your hand more than a fret or two
+  - hear what a chord gains and loses when its 3rd or its 5th is lowest
+  - walk a key in 6ths on the G string and the top string
   - read a slash chord, and say which note is lowest
 terms: [inversion, root-position, string-set, bass, slash-chord, sus-dominant, closeTriads, voicings, chordText]
 next: ch19
@@ -73,6 +75,91 @@ One form is a stretch. The diminished chord B°, root lowest, on strings 6 to 4 
 
 :::
 
+## What the lowest note changes {#how-they-sound}
+
+One chord, three forms. Do they sound the same? Nearly. Keep the open C chord ringing and put each of its notes underneath in turn.
+
+::listen bass-takes-turns "Hear C with each of its notes lowest"
+  > The open C chord three times. First as it is, C lowest. Then with the open low E string under it. Then with a low G under it.
+
+| Lowest note | Grip | Players say it sounds |
+|---|---|---|
+| C, the root | x32010 | at rest |
+| E, the 3rd | 032010 | lighter, on its way somewhere |
+| G, the 5th | 332010 | hanging, waiting for the next chord |
+
+The notes are the same, so the chord is the same: bright, major, a C. With C lowest, the note at the bottom is also the root the three notes point to. With E or G lowest, the bottom and the root are two different notes. That is the whole difference, and you can hear it.
+
+It is clearest at an ending.
+
+::listen inversion-endings "Hear each form end a phrase"
+  > G7 to C, three times. The last chord has C lowest, then E, then G. Listen for the one that sounds finished.
+
+{practice} So a song ends with the root lowest. The other two forms belong inside a phrase, where a chord should keep moving.
+
+:::intermediate Counting from the new lowest note {#recount} | C up to E is a 3rd. What is E up to C?
+
+A minor 6th. Move C up an octave and the same two notes are measured from the other end. That is the interval inversion of [[ch05]] ("A tie read upside down"): the two numbers add up to 9, and major trades with minor. 3 ↔ ♭6, ♭3 ↔ 6, 4 ↔ 5.
+
+Count each form of C from its own lowest note.
+
+| Form | Notes | Counted from the lowest note | Above the lowest note |
+|---|---|---|---|
+| root position | C E G | 1 3 5 | a major 3rd and a perfect 5th |
+| first inversion | E G C | 1 ♭3 ♭6 | a minor 3rd and a minor 6th |
+| second inversion | G C E | 1 4 6 | a perfect 4th and a major 6th |
+
+Every pair whose lower note went up an octave has turned over. C–E, a 3, is now E–C, a ♭6. C–G, a 5, is now G–C, a 4. E–G, a ♭3, is now G–E, a 6.
+
+Only root position has a 5th above its lowest note.
+
+This count is for hearing what stands over the bass. The chord's own count does not move: E is the 3 of C in all three forms.
+
+:::
+
+:::advanced The bass and the root {#bass-and-root} | The second inversion has the smallest numbers of the three, 3 : 4 : 5. Why is it the least stable?
+
+{worked out} Take the bass note's own harmonics 3 and 5: its 5th and its major 3rd.
+
+| Lowest note | Its harmonics 3 and 5 | Against the chord |
+|---|---|---|
+| C | G and E | the chord's own notes |
+| E | B and G♯ | B a half step under C; G♯ a half step over G |
+| G | D and B | B a half step under C; D a whole step under E |
+
+In root position the bass's harmonics are the chord. In the inversions they lie a step from it. Over a bass G, the chord's C and E sit just above B and D, the notes of G's own chord.
+
+{practice} Common-practice harmony hears them exactly so. It treats the 4th above the bass as a dissonance that falls by step: C to B, and E to D with it. That is the **cadential six-four** of [[ch11]]: C/G, G, C (332010, 320003, x32010), where C/G is heard as V with two notes still to fall.
+
+{practice} The first inversion is used freely inside a phrase, to lighten a chord and to let the bass move by step. Pieces do not end on it. "Six-three" and "six-four" are the old names of the two inversions, from the intervals above the bass.
+
+The arithmetic shows where the rub is. That it has to resolve is the style's rule.
+
+:::
+
+:::math The forms in ratios and cents {#forms-in-numbers} | What are the three forms of a minor chord, as planks?
+
+An interval of ratio r turns over to 2/r, so the two multiply to 2. In cents they add up to 1200.
+
+| Turned over | Ratios | Cents, pure |
+|---|---|---|
+| 3 ↔ ♭6 | 5/4 ↔ 8/5 | 386.3 + 813.7 |
+| ♭3 ↔ 6 | 6/5 ↔ 5/3 | 315.6 + 884.4 |
+| 5 ↔ 4 | 3/2 ↔ 4/3 | 702.0 + 498.0 |
+
+To invert a chord, double its lowest plank and divide out any common factor.
+
+| | Root position | First inversion | Second inversion |
+|---|---|---|---|
+| Major (C E G) | 4 : 5 : 6 | 5 : 6 : 8 | 6 : 8 : 10 = 3 : 4 : 5 |
+| Minor (A C E) | 10 : 12 : 15 | 12 : 15 : 20 | 15 : 20 : 24 |
+
+Doubling a plank stays on the platform, so each row has one hidden note: C for the major chord, F for the minor ([[ch03]]).
+
+The bass's harmonics 3 and 5, as planks of that platform: from plank 4 they are 12 and 20, octaves of 6 and 5. From plank 5 they are 15 and 25, beside the chord's 16 and 24 (16/15 is 111.7¢, 25/24 is 70.7¢). From plank 3 they are 9 and 15, beside 8, 10 and 16 (9/8 is 203.9¢, 10/9 is 182.4¢).
+
+:::
+
 ## Worked example
 
 C in its three forms, on the top three strings.
@@ -97,6 +184,72 @@ Stay between the 3rd and 6th frets on the top three strings.
 | G (V) | 4 3 3 | B D G | the 3rd |
 
 From C to F the C stays where it is, on the G string. From C to G the G stays, on the top string. Those are the smallest moves of [[ch14]], three frets each, now under your fingers.
+
+## Two notes of a chord: 6ths {#sixths}
+
+Take the third form of C, 9 8 8, and leave out the middle string. E is on the G string and C on the top string: the chord's 3rd, underneath its root.
+
+From E up to C is six letter names, E F G A B C. So players call the pair a **6th**.
+
+Now move both notes up to the next note of the key, and again.
+
+::figure neck-sixths key=C
+  > The key of C in 6ths on the G string and the top string, from the open strings to the 12th fret. Step along. There are two shapes: both fingers at one fret, or the G string one fret higher.
+
+| Frets (strings 3, 1) | 0 0 | 2 1 | 4 3 | 5 5 | 7 7 | 9 8 | 10 10 | 12 12 |
+|---|---|---|---|---|---|---|---|---|
+| Notes | G E | A F | B G | C A | D B | E C | F D | G E |
+
+Pluck the two strings together, with two fingers or with the pick and a finger. Let a fretting finger lean on the B string to keep it quiet.
+
+::listen sixths-walk "Hear the key of C in 6ths"
+  > The eight pairs of the table, up and back down.
+
+{worked out} E under C is the same two notes as C under E, the chord's root and 3rd ([[ch05]]), with more room between them. And each pair is the top and bottom of a three-note chord with its 3rd lowest. So the walk is a row of the key's chords, in outline.
+
+{practice} This walk is one of the guitar's most used sounds: fills between sung lines, intros, endings.
+
+<!-- listen-ref candidate: a guitar lesson that walks diatonic 6ths on strings 3 and 1 (G and high E), in C or in any key, slowly and with the frets shown; and a soul or country rhythm-guitar intro whose fill is that walk, played clean. -->
+
+:::intermediate Two shapes, two 6ths {#major-and-minor-sixths} | Why does the shape change as the pair climbs?
+
+Both fingers at one fret is a major 6th, nine frets wide. The G string one fret higher is a minor 6th, eight frets.
+
+Each pair is the 3rd and the root of one of the key's chords, turned over.
+
+| Pair | E C | F D | G E | A F | B G | C A | D B |
+|---|---|---|---|---|---|---|---|
+| Chord | C | Dm | Em | F | G | Am | B° |
+| Its 3rd | 3 | ♭3 | ♭3 | 3 | 3 | ♭3 | ♭3 |
+| The 6th | minor | major | major | minor | minor | major | major |
+
+A major chord's 3 turns over to a minor 6th; a minor or diminished chord's ♭3 turns over to a major 6th. It is the rule of 9 at work.
+
+:::
+
+:::advanced A row of first inversions {#parallel-six-threes} | Why can these chords slide in parallel when root-position chords should not?
+
+Put the B string back: 9 8 8, 10 10 10, 12 12 12, 14 13 13, 16 15 15. That is C/E, Dm/F, Em/G, F/A, G/B: the key's chords, all in first inversion.
+
+{worked out} In a first inversion the three pairs of notes are a 3rd, a 4th and a 6th: E–G, G–C, E–C. There is no 5th.
+
+{practice} Common-practice writing avoids two voices moving in parallel 5ths, so root-position chords do not slide as a block. First inversions do. Textbooks call the row parallel six-three chords. Its ancestor is fauxbourdon, a 15th-century way of singing a tune with a 6th and a 4th under it.
+
+:::
+
+## And turned back over: 3rds {#thirds}
+
+Put the lower note of a 6th up an octave and it lands just above the other one. C under E: a 3rd, on two neighboring strings.
+
+| Frets (strings 2, 1) | 1 0 | 3 1 | 5 3 | 6 5 | 8 7 | 10 8 | 12 10 | 13 12 |
+|---|---|---|---|---|---|---|---|---|
+| Notes | C E | D F | E G | F A | G B | A C | B D | C E |
+
+Two shapes again: the B string one fret higher, or two.
+
+{practice} Players use 3rds to harmonize a melody: the tune on top, the same tune a 3rd lower beneath it. They sound closer and thicker than 6ths, so high on the neck they sing, and low on the neck most players open them out into 6ths.
+
+<!-- listen-ref candidate: a guitar lesson on harmonizing a major scale in 3rds as double-stops on strings 2 and 1; and a recording with a melody played in 3rds on one guitar (a Latin or country lead, or a rock intro in double-stops). -->
 
 ## Fuller chords double notes
 
@@ -156,6 +309,13 @@ After a chord's letter, the slash reads "over", and the letter after it is one n
 Slash chords are how a chart asks for a bass line. C, G/B, Am puts C, B, A in the bass: a line that steps down while the chords change above it.
 
 On the guitar: C is x32010, G/B is x20003, and Am is x02210. The bass walks down the 5th string: 3rd fret, 2nd fret, open.
+
+::listen bass-walks-down "Hear C, G/B, Am"
+  > C, G over B, A minor. Then C, G with its root lowest, A minor. In the first the bass steps down; in the second it jumps.
+
+{practice} This is the first inversion's commonest job. With G lowest the bass would leap down to G and up again. With B lowest it steps C, B, A, and G/B, the lighter form, passes between two chords at rest.
+
+<!-- listen-ref candidate: a song-accompaniment lesson on the C – G/B – Am descending bass in open position; and a well-known acoustic ballad whose verse opens with exactly that bass line, C B A, under those three chords. -->
 
 :::
 
@@ -221,6 +381,11 @@ Your hand is on a chord, in a box, with the key's other notes all around it. Whi
 - **Neck** Play C, F and G between the 3rd and 6th frets, as in the table. Which note stays from C to F? (C, on the G string.)
 - **Neck** Name each form by its lowest note: root position, first inversion, second inversion. *(Intermediate)*
 - **Neck** Play F/G (3x321x), then C. Then F/G, G7 (3x343x), C. *(Advanced)*
+- **Ear** Play "Hear each form end a phrase". Which ending sounds finished? (The first, with C lowest.)
+- **Neck** Play C as x32010, 032010 and 332010. Then G7 (320001) before each. Listen to the lowest string.
+- **Neck** Walk the key of C in 6ths on the G string and the top string, 0 0 up to 12 12 and back. Then in 3rds on the top two strings.
+- **Neck** Count C/E from E, and C/G from G. (1 ♭3 ♭6; 1 4 6.) *(Intermediate)*
+- **Neck** Play C/G, G, C: 332010, 320003, x32010. On the 5th and 4th strings, hear C fall to B and E to D. *(Advanced)*
 - **Ear** Play "Hear C in its three forms". Is it one chord, or three? Which note is lowest in each? (One chord; the 5th, the root, the 3rd.)
 - **Map** Pick C on the map and look at its triangle. Then open the neck and step through its three forms. The triangle does not change.
   ::show map key=C chord=C
@@ -228,10 +393,10 @@ Your hand is on a chord, in a box, with the key's other notes all around it. Whi
 
 ## In short
 
-{worked out} Three notes on three neighboring strings have three forms: root lowest (planks 4, 5, 6), 3rd lowest (5, 6, 8), 5th lowest (3, 4, 5), all on one platform. On the top three strings C is 0 1 0, 5 5 3 and 9 8 8. A full grip doubles notes at the octave: the open C has two roots, two 3rds and one 5th. F/G is G, F, A, C: counted from G, the 1, ♭7, 9 and 4.
+{worked out} Three notes on three neighboring strings have three forms: root lowest (planks 4, 5, 6), 3rd lowest (5, 6, 8), 5th lowest (3, 4, 5), all on one platform. On the top three strings C is 0 1 0, 5 5 3 and 9 8 8. A full grip doubles notes at the octave: the open C has two roots, two 3rds and one 5th. F/G is G, F, A, C: counted from G, the 1, ♭7, 9 and 4. Counted from its lowest note, C is 1 3 5, then 1 ♭3 ♭6, then 1 4 6. Only with the root lowest are the bass's harmonics 3 and 5 notes of the chord. The key of C in 6ths on strings 3 and 1 runs 0 0, 2 1, 4 3, 5 5, 7 7, 9 8, 10 10, 12 12.
 
 {hearing research} The three forms fit one harmonic series, so they are heard as one chord with one root (Chapter 3).
 
-{practice} The names of the inversions, the grips players are taught, leaving out the 5th, and how slash chords are written are practice. Reading F/G as a sus dominant is jazz and pop usage. Which shapes the app offers, and in what order, is the app's own rule.
+{practice} That the root lowest sounds at rest, the 3rd lowest lighter and the 5th lowest unsettled is how players and textbooks describe them, and common practice ends with the root lowest and resolves the 5th-lowest form. Walking a key in 6ths and 3rds, and the bass that steps down through G/B, are players' habits. The names of the inversions, the grips players are taught, leaving out the 5th, and how slash chords are written are practice. Reading F/G as a sus dominant is jazz and pop usage. Which shapes the app offers, and in what order, is the app's own rule.
 
-<!-- verify: "with the root lowest it sounds most settled" is given as practice (the app's `inversion` article: "root position is the most stable, 2nd inversion the least"); no hearing study was opened, so it is not labeled hearing research. -->
+<!-- verify: "with the root lowest it sounds most settled" is given as practice (the app's `inversion` article: "root position is the most stable, 2nd inversion the least"); no hearing study was opened, so it is not labeled hearing research. F43 (2026-12-15): the same holds for "at rest / lighter / hanging": given as what players say, and the bass-harmonics table is arithmetic only; no claim is made that it is the cause. "One of the guitar's most used sounds" for the 6ths walk is practice, from teaching; the listen-ref candidates wait on F41's check by ear. -->

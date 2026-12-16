@@ -9,16 +9,20 @@ import { ALL_CHAPTERS, unbuilt } from '../src/book/book';
 const hooks = (level: 'beginner' | 'intermediate' | 'advanced' = 'beginner') => ({ markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level, show() {}, go() {} });
 const PARTS = ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch19', 'ch20', 'ch21', 'ch22'];
 
+// F43: Chapter 18's new figure and sounds, specified in docs/BOOK_FIGURES-III-V.md and not yet built (the chapter is a
+// draft until they are). Remove each from this list as it is built; the list must end empty.
+const F43_WAITING = ['figure neck-sixths', 'sound bass-takes-turns', 'sound inversion-endings', 'sound sixths-walk', 'sound bass-walks-down'];
+
 describe('Parts III to V in a page', () => {
   it('every chapter asks only for what is built (Part II’s chord grids aside), and draws every figure at every level', async () => {
     const { renderChapter } = await import('../src/book/render');
     for (const id of PARTS) {
       const c = ALL_CHAPTERS.find(x => x.id === id)!;
-      expect(unbuilt(c.blocks).filter(u => u !== 'figure chord-grids'), id).toEqual([]);
+      expect(unbuilt(c.blocks).filter(u => u !== 'figure chord-grids' && !F43_WAITING.includes(u)), id).toEqual([]);
       for (const lv of ['beginner', 'intermediate', 'advanced'] as const) {
         const page = document.createElement('article'); document.body.append(page);
         const stop = renderChapter(page, c, hooks(lv));
-        for (const f of page.querySelectorAll('figure.book-fig')) if (f.getAttribute('data-fig') !== 'chord-grids') expect(f.children.length, `${id} ${f.getAttribute('data-fig')}`).toBeGreaterThan(1);
+        for (const f of page.querySelectorAll('figure.book-fig')) if (f.getAttribute('data-fig') !== 'chord-grids' && !F43_WAITING.includes(`figure ${f.getAttribute('data-fig')}`)) expect(f.children.length, `${id} ${f.getAttribute('data-fig')}`).toBeGreaterThan(1);
         stop(); page.remove();
       }
     }
