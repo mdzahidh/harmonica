@@ -209,7 +209,9 @@ Pluck the two strings together, with two fingers or with the pick and a finger. 
 
 {practice} This walk is one of the guitar's most used sounds: fills between sung lines, intros, endings.
 
-<!-- listen-ref candidate: a guitar lesson that walks diatonic 6ths on strings 3 and 1 (G and high E), in C or in any key, slowly and with the frets shown; and a soul or country rhythm-guitar intro whose fill is that walk, played clean. -->
+**Watch it played:** [A major scale harmonized in 6ths](https://www.youtube.com/watch?v=5RpKauRUrCc), a major scale walked in 6ths, in A (a video lesson; opens in a new tab).
+
+<!-- listen-ref: picked by Zahid 2026-12-15 from the candidates; no time given, the link opens at the start. -->
 
 :::intermediate Two shapes, two 6ths {#major-and-minor-sixths} | Why does the shape change as the pair climbs?
 
@@ -249,7 +251,9 @@ Two shapes again: the B string one fret higher, or two.
 
 {practice} Players use 3rds to harmonize a melody: the tune on top, the same tune a 3rd lower beneath it. They sound closer and thicker than 6ths, so high on the neck they sing, and low on the neck most players open them out into 6ths.
 
-<!-- listen-ref candidate: a guitar lesson on harmonizing a major scale in 3rds as double-stops on strings 2 and 1; and a recording with a melody played in 3rds on one guitar (a Latin or country lead, or a rock intro in double-stops). -->
+**Watch it played:** [Playing scales in 3rds](https://www.youtube.com/watch?v=RmX9fmw96o4), a scale walked in 3rds (a video lesson; opens in a new tab).
+
+<!-- listen-ref: picked by Zahid 2026-12-15 from the candidates; no time given, the link opens at the start. -->
 
 ## Fuller chords double notes
 
@@ -315,7 +319,9 @@ On the guitar: C is x32010, G/B is x20003, and Am is x02210. The bass walks down
 
 {practice} This is the first inversion's commonest job. With G lowest the bass would leap down to G and up again. With B lowest it steps C, B, A, and G/B, the lighter form, passes between two chords at rest.
 
-<!-- listen-ref candidate: a song-accompaniment lesson on the C – G/B – Am descending bass in open position; and a well-known acoustic ballad whose verse opens with exactly that bass line, C B A, under those three chords. -->
+**Watch it played:** [C, G/B, Am](https://www.youtube.com/shorts/K8MAPZJamJY), this progression, the bass stepping down (a video lesson; opens in a new tab).
+
+<!-- listen-ref: picked by Zahid 2026-12-15 from the candidates; no time given, the link opens at the start. -->
 
 :::
 

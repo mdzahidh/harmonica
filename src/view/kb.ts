@@ -25,18 +25,26 @@ export { ARTICLES, GROUPS, article, type Article } from './kbData';
 // term's card (the book's lookup)
 function inline(s: string, go: (id: string) => void): Node[] {
   const out: Node[] = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[\[([\w:-]+)(?:\|(.+?))?\]\]/g;
+  const re = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[\[([\w:-]+)(?:\|(.+?))?\]\]|\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;
   let at = 0, m: RegExpExecArray | null;
   while ((m = re.exec(s))) {
     if (m.index > at) out.push(document.createTextNode(s.slice(at, m.index)));
     if (m[1] != null) out.push(H('b', {}, ...inline(m[1], go)));
     else if (m[2] != null) out.push(H('i', {}, ...inline(m[2], go)));
     else if (m[3] != null) out.push(H('code', {}, m[3]));
+    else if (m[6] != null) out.push(webLink(m[6], m[7]));
     else out.push(link(readLink(m[4]), m[5], go));
     at = re.lastIndex;
   }
   if (at < s.length) out.push(document.createTextNode(s.slice(at)));
   return out;
+}
+/** a link to a video or page elsewhere ([text](https://…), F41): a new tab, marked by a drawn play mark in the text
+ *  color, so it reads as leaving the book */
+function webLink(text: string, url: string): Node {
+  const mark = S('svg', { viewBox: '0 0 16 16', width: 14, height: 14, class: 'kb-ext-mark', 'aria-hidden': 'true' });
+  mark.append(S('circle', { cx: 8, cy: 8, r: 6.6, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6 }), S('path', { d: 'M6.6 5.4 10.8 8 6.6 10.6Z', fill: 'currentColor' }));
+  return H('a', { href: url, class: 'kb-link kb-ext', target: '_blank', rel: 'noopener noreferrer', title: `Opens in a new tab: ${new URL(url).hostname.replace(/^www\./, '')}` }, mark, text);
 }
 /** a link: a chapter not yet written, or an article not there, is its text alone */
 function link(l: Link, text: string | undefined, go: (id: string) => void): Node {

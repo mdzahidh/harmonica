@@ -112,3 +112,23 @@ describe('the knowledge base is the book: the drawer', () => {
     expect(kbAt()).toMatch(/^book:ch01/);
   });
 });
+
+describe('a link to a video elsewhere (F41)', async () => {
+  const { markdown } = await import('../src/view/kb');
+  it('[text](https://…) opens in a new tab, marked by a drawn play mark; anything not https stays text', () => {
+    const p = markdown('**Watch it played:** [Playing scales in 3rds](https://www.youtube.com/watch?v=RmX9fmw96o4), a scale.')[0] as HTMLElement;
+    const a = p.querySelector('a.kb-ext') as HTMLAnchorElement;
+    expect(a.getAttribute('href')).toBe('https://www.youtube.com/watch?v=RmX9fmw96o4');
+    expect(a.target).toBe('_blank');
+    expect(a.rel).toContain('noopener');
+    expect(a.querySelector('svg.kb-ext-mark')).not.toBeNull();
+    expect(a.textContent).toBe('Playing scales in 3rds');
+    const q = markdown('[bad](http://example.com) and [x](javascript:alert(1))')[0] as HTMLElement;
+    expect(q.querySelector('a')).toBeNull();
+  });
+  it('Chapter 18 links the three videos Zahid picked', () => {
+    const c = CHAPTERS.find(x => x.id === 'ch18')!;
+    const urls = allBlocks(c.blocks).flatMap(b => b.kind === 'md' ? [...b.text.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m => m[1]) : []);
+    expect(urls).toEqual(['https://www.youtube.com/watch?v=5RpKauRUrCc', 'https://www.youtube.com/watch?v=RmX9fmw96o4', 'https://www.youtube.com/shorts/K8MAPZJamJY']);
+  });
+});
