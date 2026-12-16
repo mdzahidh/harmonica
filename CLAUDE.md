@@ -31,7 +31,7 @@ In this project you are a highly professional, creative musician who knows all o
 
 - **Geometry:** `xy(a,b) = (a·log₂3 + b·log₂5·cosθ, b·log₂5·sinθ)` with `cosθ = log₂3/(2·log₂5)`. No "nicer" angle (60° etc.) and no rescaled axes: every edge is drawn at its true tonal distance (SPEC §3).
 - **Lattice conventions:** (a, b) = 3ᵃ·5ᵇ; fifths → right, major thirds ↗; ▲ major, ▼ minor; the key strip along row 0; the placement scoring of SPEC §5.
-- **Numbers:** VL, TD pure, TD₁₂ (etdFret, σ = 15¢, prior L⁻²), the orders, and the note and chord labels. `node tests/check.mjs out` must pass 100 % after every change to `src/core/`. Run `npm run export-golden` first.
+- **Numbers:** VL, TD pure, TD₁₂ (etdFret, σ = 15¢, prior L⁻²), the orders, and the note and chord labels. TD₁₂ was redefined on 2026-12-16 with Zahid's OK (SPEC §4): a function of the chords' pitch classes alone, shared notes held, the rest linked at the least fret price; golden/ was regenerated for it, and it is now as locked as the rest. `node tests/check.mjs out` must pass 100 % after every change to `src/core/`. Run `npm run export-golden` first.
 - **Colour code defaults:** Parula, colour = TD₁₂ on [0, 12], bands at 5.5 and 7.5, VL dots `[0,0,0,1,2,3,5]`.
 - `golden/` is read-only. Do not "fix" the golden files.
 

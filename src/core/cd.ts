@@ -73,10 +73,23 @@ export function td(X: Pt[], Y: Pt[], win = 4): TDResult {
 }
 
 export const etdFret: readonly number[] = PALETTE.etdFret;
-/** TD in 12-TET: td's pairing, each move priced at its tempered size */
+/** TD in 12-TET, TD₁₂: the distance on the guitar's frets (redefined 2026-12-16 with Zahid; SPEC §4). On the frets a note
+ *  is one fret: its octaves, its comma twins on the map (81/80) and its other names (C♯ = D♭, 128/125) are the same
+ *  note. So TD₁₂ is a function of the two chords' pitch classes alone: the notes they share are held (cost 0), and the
+ *  rest are linked one to one in the way that costs least, each link priced by its fret distance, etdFret[(to − from)
+ *  mod 12]. (Holding the shared notes is a rule, not a result: etdFret breaks the triangle inequality, 2.37 + 1.60 <
+ *  4.04, so a free minimum could let a shared note go. The links are not voice leading; that is VL.) `pure` is TD
+ *  pure, for the book's comparison. */
 export function td12(X: Pt[], Y: Pt[]) {
-  const t = td(X, Y), moves = t.moves.map(m => ({ ...m, cost12: etdFret[mod(m.toF - m.fromF, 12)] }));
-  return { total: moves.reduce((a, m) => a + m.cost12, 0), moves, pure: t.total };
+  const fx = X.map(fret), fy = Y.map(fret), shared = new Set(fx.filter(f => fy.includes(f)));
+  const from = fx.filter(f => !shared.has(f)), to = fy.filter(f => !shared.has(f));
+  let total = Infinity, links: [number, number][] = [];
+  for (const P of perms(to)) {
+    const c = from.reduce((a, f, i) => a + etdFret[mod(P[i] - f, 12)], 0);
+    if (c < total - 1e-9) { total = c; links = from.map((f, i) => [f, P[i]]); }
+  }
+  const moves = links.map(([a, b]) => ({ from: NAMES[a], to: NAMES[b], fromF: a, toF: b, cost12: etdFret[mod(b - a, 12)] }));
+  return { total, moves, held: [...shared].map(f => NAMES[f]), pure: td(X, Y).total };
 }
 export const group = (v: number, t: number) => (v <= 2 ? 'smooth' : 'leap') + ', ' + (t < 5.5 ? 'near' : t < 7.5 ? 'far' : 'remote');
 

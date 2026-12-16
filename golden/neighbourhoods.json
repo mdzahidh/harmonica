@@ -146,9 +146,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C>B:1",
     "E>D:2",
@@ -176,9 +176,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C>D:2",
     "E>F:1",
@@ -245,6 +245,34 @@
    ]
   },
   {
+   "chord": "Fm",
+   "alt": "",
+   "root": 5,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -1,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "E>F:1",
+    "G>A♭:1"
+   ],
+   "tdMoves": [
+    "E>F:15",
+    "G>A♭:15"
+   ]
+  },
+  {
    "chord": "Gm",
    "alt": "",
    "root": 7,
@@ -288,9 +316,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>C♯:1",
     "G>A:2"
@@ -298,64 +326,6 @@
    "tdMoves": [
     "C>A:5",
     "G>C♯:25"
-   ]
-  },
-  {
-   "chord": "Fm",
-   "alt": "",
-   "root": 5,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -1,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "E>F:1",
-    "G>A♭:1"
-   ],
-   "tdMoves": [
-    "E>F:15",
-    "G>A♭:15"
-   ]
-  },
-  {
-   "chord": "Bm",
-   "alt": "",
-   "root": 11,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    1,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>B:1",
-    "E>D:2",
-    "G>F♯:1"
-   ],
-   "tdMoves": [
-    "C>B:15",
-    "E>F♯:9",
-    "G>D:3"
    ]
   },
   {
@@ -374,9 +344,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>B♭:2",
     "E>D:2",
@@ -404,9 +374,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>D:2",
     "E>F♯:2",
@@ -416,6 +386,36 @@
     "C>D:9",
     "E>F♯:9",
     "G>A:9"
+   ]
+  },
+  {
+   "chord": "Bm",
+   "alt": "",
+   "root": 11,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    1,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C>B:1",
+    "E>D:2",
+    "G>F♯:1"
+   ],
+   "tdMoves": [
+    "C>B:15",
+    "E>F♯:9",
+    "G>D:3"
    ]
   },
   {
@@ -477,6 +477,36 @@
    ]
   },
   {
+   "chord": "B♭m",
+   "alt": "A♯m",
+   "root": 10,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -2,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "C>C♯:1",
+    "E>F:1",
+    "G>B♭:3"
+   ],
+   "tdMoves": [
+    "C>C♯:27",
+    "E>F:27",
+    "G>B♭:5"
+   ]
+  },
+  {
    "chord": "E♭",
    "alt": "D♯",
    "root": 3,
@@ -492,9 +522,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>B♭:2",
     "E>E♭:1"
@@ -520,7 +550,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -530,6 +560,66 @@
    "tdMoves": [
     "C>C♯:25",
     "G>A♭:25"
+   ]
+  },
+  {
+   "chord": "B",
+   "alt": "",
+   "root": 11,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    1,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C>B:1",
+    "E>E♭:1",
+    "G>F♯:1"
+   ],
+   "tdMoves": [
+    "C>B:15",
+    "E>E♭:15",
+    "G>F♯:15"
+   ]
+  },
+  {
+   "chord": "D♭",
+   "alt": "C♯",
+   "root": 1,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -1,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C>C♯:1",
+    "E>F:1",
+    "G>A♭:1"
+   ],
+   "tdMoves": [
+    "C>C♯:15",
+    "E>F:15",
+    "G>A♭:15"
    ]
   },
   {
@@ -560,96 +650,6 @@
     "C>A:5",
     "E>C♯:5",
     "G>F♯:27"
-   ]
-  },
-  {
-   "chord": "B♭m",
-   "alt": "A♯m",
-   "root": 10,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -2,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>C♯:1",
-    "E>F:1",
-    "G>B♭:3"
-   ],
-   "tdMoves": [
-    "C>C♯:27",
-    "E>F:27",
-    "G>B♭:5"
-   ]
-  },
-  {
-   "chord": "B",
-   "alt": "",
-   "root": 11,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    1,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>B:1",
-    "E>E♭:1",
-    "G>F♯:1"
-   ],
-   "tdMoves": [
-    "C>B:15",
-    "E>E♭:15",
-    "G>F♯:15"
-   ]
-  },
-  {
-   "chord": "D♭",
-   "alt": "C♯",
-   "root": 1,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -1,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>C♯:1",
-    "E>F:1",
-    "G>A♭:1"
-   ],
-   "tdMoves": [
-    "C>C♯:15",
-    "E>F:15",
-    "G>A♭:15"
    ]
   },
   {
@@ -698,7 +698,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -860,9 +860,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C>B♭:2",
     "E♭>D:1",
@@ -890,9 +890,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C>D:2",
     "E♭>F:2",
@@ -959,6 +959,34 @@
    ]
   },
   {
+   "chord": "G",
+   "alt": "",
+   "root": 7,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    1,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "C>B:1",
+    "E♭>D:1"
+   ],
+   "tdMoves": [
+    "C>B:15",
+    "E♭>D:15"
+   ]
+  },
+  {
    "chord": "F",
    "alt": "",
    "root": 5,
@@ -1002,9 +1030,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>B♭:2",
     "G>F♯:1"
@@ -1012,64 +1040,6 @@
    "tdMoves": [
     "C>F♯:25",
     "G>B♭:5"
-   ]
-  },
-  {
-   "chord": "G",
-   "alt": "",
-   "root": 7,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    1,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "C>B:1",
-    "E♭>D:1"
-   ],
-   "tdMoves": [
-    "C>B:15",
-    "E♭>D:15"
-   ]
-  },
-  {
-   "chord": "D♭",
-   "alt": "C♯",
-   "root": 1,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -1,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>C♯:1",
-    "E♭>F:2",
-    "G>A♭:1"
-   ],
-   "tdMoves": [
-    "C>C♯:15",
-    "E♭>A♭:3",
-    "G>F:9"
    ]
   },
   {
@@ -1088,9 +1058,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>B♭:2",
     "E♭>C♯:2",
@@ -1118,9 +1088,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>D:2",
     "E♭>F:2",
@@ -1130,6 +1100,36 @@
     "C>D:9",
     "E♭>F:9",
     "G>A:9"
+   ]
+  },
+  {
+   "chord": "D♭",
+   "alt": "C♯",
+   "root": 1,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -1,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C>C♯:1",
+    "E♭>F:2",
+    "G>A♭:1"
+   ],
+   "tdMoves": [
+    "C>C♯:15",
+    "E♭>A♭:3",
+    "G>F:9"
    ]
   },
   {
@@ -1191,6 +1191,36 @@
    ]
   },
   {
+   "chord": "D",
+   "alt": "",
+   "root": 2,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    2,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "C>A:3",
+    "E♭>D:1",
+    "G>F♯:1"
+   ],
+   "tdMoves": [
+    "C>A:5",
+    "E♭>D:27",
+    "G>F♯:27"
+   ]
+  },
+  {
    "chord": "Am",
    "alt": "",
    "root": 9,
@@ -1206,9 +1236,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>E:1",
     "G>A:2"
@@ -1234,7 +1264,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -1244,6 +1274,66 @@
    "tdMoves": [
     "C>B:25",
     "G>F♯:25"
+   ]
+  },
+  {
+   "chord": "D♭m",
+   "alt": "C♯m",
+   "root": 1,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -1,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C>C♯:1",
+    "E♭>E:1",
+    "G>A♭:1"
+   ],
+   "tdMoves": [
+    "C>C♯:15",
+    "E♭>E:15",
+    "G>A♭:15"
+   ]
+  },
+  {
+   "chord": "Bm",
+   "alt": "",
+   "root": 11,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    1,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C>B:1",
+    "E♭>D:1",
+    "G>F♯:1"
+   ],
+   "tdMoves": [
+    "C>B:15",
+    "E♭>D:15",
+    "G>F♯:15"
    ]
   },
   {
@@ -1274,96 +1364,6 @@
     "C>C♯:27",
     "E♭>F♯:5",
     "G>B♭:5"
-   ]
-  },
-  {
-   "chord": "D",
-   "alt": "",
-   "root": 2,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    2,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>A:3",
-    "E♭>D:1",
-    "G>F♯:1"
-   ],
-   "tdMoves": [
-    "C>A:5",
-    "E♭>D:27",
-    "G>F♯:27"
-   ]
-  },
-  {
-   "chord": "Bm",
-   "alt": "",
-   "root": 11,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    1,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>B:1",
-    "E♭>D:1",
-    "G>F♯:1"
-   ],
-   "tdMoves": [
-    "C>B:15",
-    "E♭>D:15",
-    "G>F♯:15"
-   ]
-  },
-  {
-   "chord": "D♭m",
-   "alt": "C♯m",
-   "root": 1,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -1,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C>C♯:1",
-    "E♭>E:1",
-    "G>A♭:1"
-   ],
-   "tdMoves": [
-    "C>C♯:15",
-    "E♭>E:15",
-    "G>A♭:15"
    ]
   },
   {
@@ -1412,7 +1412,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -1574,9 +1574,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C♯>C:1",
     "F>E♭:2",
@@ -1604,9 +1604,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C♯>E♭:2",
     "F>F♯:1",
@@ -1673,6 +1673,34 @@
    ]
   },
   {
+   "chord": "G♭m",
+   "alt": "F♯m",
+   "root": 6,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -6,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "F>F♯:1",
+    "A♭>A:1"
+   ],
+   "tdMoves": [
+    "F>F♯:15",
+    "A♭>A:15"
+   ]
+  },
+  {
    "chord": "A♭m",
    "alt": "G♯m",
    "root": 8,
@@ -1716,9 +1744,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>D:1",
     "A♭>B♭:2"
@@ -1726,64 +1754,6 @@
    "tdMoves": [
     "C♯>B♭:5",
     "A♭>D:25"
-   ]
-  },
-  {
-   "chord": "G♭m",
-   "alt": "F♯m",
-   "root": 6,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -6,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "F>F♯:1",
-    "A♭>A:1"
-   ],
-   "tdMoves": [
-    "F>F♯:15",
-    "A♭>A:15"
-   ]
-  },
-  {
-   "chord": "Cm",
-   "alt": "",
-   "root": 0,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -4,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>C:1",
-    "F>E♭:2",
-    "A♭>G:1"
-   ],
-   "tdMoves": [
-    "C♯>C:15",
-    "F>G:9",
-    "A♭>E♭:3"
    ]
   },
   {
@@ -1802,9 +1772,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>B:2",
     "F>E♭:2",
@@ -1832,9 +1802,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>E♭:2",
     "F>G:2",
@@ -1844,6 +1814,36 @@
     "C♯>E♭:9",
     "F>G:9",
     "A♭>B♭:9"
+   ]
+  },
+  {
+   "chord": "Cm",
+   "alt": "",
+   "root": 0,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -4,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C♯>C:1",
+    "F>E♭:2",
+    "A♭>G:1"
+   ],
+   "tdMoves": [
+    "C♯>C:15",
+    "F>G:9",
+    "A♭>E♭:3"
    ]
   },
   {
@@ -1905,6 +1905,36 @@
    ]
   },
   {
+   "chord": "C♭m",
+   "alt": "Bm",
+   "root": 11,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -7,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "C♯>D:1",
+    "F>F♯:1",
+    "A♭>B:3"
+   ],
+   "tdMoves": [
+    "C♯>D:27",
+    "F>F♯:27",
+    "A♭>B:5"
+   ]
+  },
+  {
    "chord": "F♭",
    "alt": "E",
    "root": 4,
@@ -1920,9 +1950,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>B:2",
     "F>E:1"
@@ -1948,7 +1978,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -1958,6 +1988,66 @@
    "tdMoves": [
     "C♯>D:25",
     "A♭>A:25"
+   ]
+  },
+  {
+   "chord": "C",
+   "alt": "",
+   "root": 0,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -4,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C♯>C:1",
+    "F>E:1",
+    "A♭>G:1"
+   ],
+   "tdMoves": [
+    "C♯>C:15",
+    "F>E:15",
+    "A♭>G:15"
+   ]
+  },
+  {
+   "chord": "E♭♭",
+   "alt": "D",
+   "root": 2,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -6,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C♯>D:1",
+    "F>F♯:1",
+    "A♭>A:1"
+   ],
+   "tdMoves": [
+    "C♯>D:15",
+    "F>F♯:15",
+    "A♭>A:15"
    ]
   },
   {
@@ -1988,96 +2078,6 @@
     "C♯>B♭:5",
     "F>D:5",
     "A♭>G:27"
-   ]
-  },
-  {
-   "chord": "C♭m",
-   "alt": "Bm",
-   "root": 11,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -7,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>D:1",
-    "F>F♯:1",
-    "A♭>B:3"
-   ],
-   "tdMoves": [
-    "C♯>D:27",
-    "F>F♯:27",
-    "A♭>B:5"
-   ]
-  },
-  {
-   "chord": "C",
-   "alt": "",
-   "root": 0,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -4,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>C:1",
-    "F>E:1",
-    "A♭>G:1"
-   ],
-   "tdMoves": [
-    "C♯>C:15",
-    "F>E:15",
-    "A♭>G:15"
-   ]
-  },
-  {
-   "chord": "E♭♭",
-   "alt": "D",
-   "root": 2,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -6,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>D:1",
-    "F>F♯:1",
-    "A♭>A:1"
-   ],
-   "tdMoves": [
-    "C♯>D:15",
-    "F>F♯:15",
-    "A♭>A:15"
    ]
   },
   {
@@ -2126,7 +2126,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -2288,9 +2288,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C♯>B:2",
     "E>E♭:1",
@@ -2318,9 +2318,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "C♯>E♭:2",
     "E>F♯:2",
@@ -2387,6 +2387,34 @@
    ]
   },
   {
+   "chord": "A♭",
+   "alt": "G♯",
+   "root": 8,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -4,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "C♯>C:1",
+    "E>E♭:1"
+   ],
+   "tdMoves": [
+    "C♯>C:15",
+    "E>E♭:15"
+   ]
+  },
+  {
    "chord": "G♭",
    "alt": "F♯",
    "root": 6,
@@ -2430,9 +2458,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>B:2",
     "A♭>G:1"
@@ -2440,64 +2468,6 @@
    "tdMoves": [
     "C♯>G:25",
     "A♭>B:5"
-   ]
-  },
-  {
-   "chord": "A♭",
-   "alt": "G♯",
-   "root": 8,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -4,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "C♯>C:1",
-    "E>E♭:1"
-   ],
-   "tdMoves": [
-    "C♯>C:15",
-    "E>E♭:15"
-   ]
-  },
-  {
-   "chord": "E♭♭",
-   "alt": "D",
-   "root": 2,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -6,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>D:1",
-    "E>F♯:2",
-    "A♭>A:1"
-   ],
-   "tdMoves": [
-    "C♯>D:15",
-    "E>A:3",
-    "A♭>F♯:9"
    ]
   },
   {
@@ -2516,9 +2486,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>B:2",
     "E>D:2",
@@ -2546,9 +2516,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>E♭:2",
     "E>F♯:2",
@@ -2558,6 +2528,36 @@
     "C♯>E♭:9",
     "E>F♯:9",
     "A♭>B♭:9"
+   ]
+  },
+  {
+   "chord": "E♭♭",
+   "alt": "D",
+   "root": 2,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -6,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C♯>D:1",
+    "E>F♯:2",
+    "A♭>A:1"
+   ],
+   "tdMoves": [
+    "C♯>D:15",
+    "E>A:3",
+    "A♭>F♯:9"
    ]
   },
   {
@@ -2619,6 +2619,36 @@
    ]
   },
   {
+   "chord": "E♭",
+   "alt": "D♯",
+   "root": 3,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -3,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "C♯>B♭:3",
+    "E>E♭:1",
+    "A♭>G:1"
+   ],
+   "tdMoves": [
+    "C♯>B♭:5",
+    "E>E♭:27",
+    "A♭>G:27"
+   ]
+  },
+  {
    "chord": "B♭m",
    "alt": "A♯m",
    "root": 10,
@@ -2634,9 +2664,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>F:1",
     "A♭>B♭:2"
@@ -2662,7 +2692,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -2672,6 +2702,66 @@
    "tdMoves": [
     "C♯>C:25",
     "A♭>G:25"
+   ]
+  },
+  {
+   "chord": "E♭♭m",
+   "alt": "Dm",
+   "root": 2,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -6,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C♯>D:1",
+    "E>F:1",
+    "A♭>A:1"
+   ],
+   "tdMoves": [
+    "C♯>D:15",
+    "E>F:15",
+    "A♭>A:15"
+   ]
+  },
+  {
+   "chord": "Cm",
+   "alt": "",
+   "root": 0,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -4,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "C♯>C:1",
+    "E>E♭:1",
+    "A♭>G:1"
+   ],
+   "tdMoves": [
+    "C♯>C:15",
+    "E>E♭:15",
+    "A♭>G:15"
    ]
   },
   {
@@ -2702,96 +2792,6 @@
     "C♯>D:27",
     "E>G:5",
     "A♭>B:5"
-   ]
-  },
-  {
-   "chord": "E♭",
-   "alt": "D♯",
-   "root": 3,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -3,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>B♭:3",
-    "E>E♭:1",
-    "A♭>G:1"
-   ],
-   "tdMoves": [
-    "C♯>B♭:5",
-    "E>E♭:27",
-    "A♭>G:27"
-   ]
-  },
-  {
-   "chord": "Cm",
-   "alt": "",
-   "root": 0,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -4,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>C:1",
-    "E>E♭:1",
-    "A♭>G:1"
-   ],
-   "tdMoves": [
-    "C♯>C:15",
-    "E>E♭:15",
-    "A♭>G:15"
-   ]
-  },
-  {
-   "chord": "E♭♭m",
-   "alt": "Dm",
-   "root": 2,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -6,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "C♯>D:1",
-    "E>F:1",
-    "A♭>A:1"
-   ],
-   "tdMoves": [
-    "C♯>D:15",
-    "E>F:15",
-    "A♭>A:15"
    ]
   },
   {
@@ -2840,7 +2840,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -3002,9 +3002,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "D>C♯:1",
     "F♯>E:2",
@@ -3032,9 +3032,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "D>E:2",
     "F♯>G:1",
@@ -3101,6 +3101,34 @@
    ]
   },
   {
+   "chord": "Gm",
+   "alt": "",
+   "root": 7,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    1,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "F♯>G:1",
+    "A>B♭:1"
+   ],
+   "tdMoves": [
+    "F♯>G:15",
+    "A>B♭:15"
+   ]
+  },
+  {
    "chord": "Am",
    "alt": "",
    "root": 9,
@@ -3144,9 +3172,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>E♭:1",
     "A>B:2"
@@ -3154,64 +3182,6 @@
    "tdMoves": [
     "D>B:5",
     "A>E♭:25"
-   ]
-  },
-  {
-   "chord": "Gm",
-   "alt": "",
-   "root": 7,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    1,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "F♯>G:1",
-    "A>B♭:1"
-   ],
-   "tdMoves": [
-    "F♯>G:15",
-    "A>B♭:15"
-   ]
-  },
-  {
-   "chord": "C♯m",
-   "alt": "D♭m",
-   "root": 1,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    3,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>C♯:1",
-    "F♯>E:2",
-    "A>A♭:1"
-   ],
-   "tdMoves": [
-    "D>C♯:15",
-    "F♯>A♭:9",
-    "A>E:3"
    ]
   },
   {
@@ -3230,9 +3200,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>C:2",
     "F♯>E:2",
@@ -3260,9 +3230,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>E:2",
     "F♯>A♭:2",
@@ -3272,6 +3242,36 @@
     "D>E:9",
     "F♯>A♭:9",
     "A>B:9"
+   ]
+  },
+  {
+   "chord": "C♯m",
+   "alt": "D♭m",
+   "root": 1,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    3,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "D>C♯:1",
+    "F♯>E:2",
+    "A>A♭:1"
+   ],
+   "tdMoves": [
+    "D>C♯:15",
+    "F♯>A♭:9",
+    "A>E:3"
    ]
   },
   {
@@ -3333,6 +3333,36 @@
    ]
   },
   {
+   "chord": "Cm",
+   "alt": "",
+   "root": 0,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    0,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "D>E♭:1",
+    "F♯>G:1",
+    "A>C:3"
+   ],
+   "tdMoves": [
+    "D>E♭:27",
+    "F♯>G:27",
+    "A>C:5"
+   ]
+  },
+  {
    "chord": "F",
    "alt": "",
    "root": 5,
@@ -3348,9 +3378,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>C:2",
     "F♯>F:1"
@@ -3376,7 +3406,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -3386,6 +3416,66 @@
    "tdMoves": [
     "D>E♭:25",
     "A>B♭:25"
+   ]
+  },
+  {
+   "chord": "C♯",
+   "alt": "D♭",
+   "root": 1,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    3,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "D>C♯:1",
+    "F♯>F:1",
+    "A>A♭:1"
+   ],
+   "tdMoves": [
+    "D>C♯:15",
+    "F♯>F:15",
+    "A>A♭:15"
+   ]
+  },
+  {
+   "chord": "E♭",
+   "alt": "D♯",
+   "root": 3,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    1,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "D>E♭:1",
+    "F♯>G:1",
+    "A>B♭:1"
+   ],
+   "tdMoves": [
+    "D>E♭:15",
+    "F♯>G:15",
+    "A>B♭:15"
    ]
   },
   {
@@ -3416,96 +3506,6 @@
     "D>B:5",
     "F♯>E♭:5",
     "A>A♭:27"
-   ]
-  },
-  {
-   "chord": "Cm",
-   "alt": "",
-   "root": 0,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    0,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>E♭:1",
-    "F♯>G:1",
-    "A>C:3"
-   ],
-   "tdMoves": [
-    "D>E♭:27",
-    "F♯>G:27",
-    "A>C:5"
-   ]
-  },
-  {
-   "chord": "C♯",
-   "alt": "D♭",
-   "root": 1,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    3,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>C♯:1",
-    "F♯>F:1",
-    "A>A♭:1"
-   ],
-   "tdMoves": [
-    "D>C♯:15",
-    "F♯>F:15",
-    "A>A♭:15"
-   ]
-  },
-  {
-   "chord": "E♭",
-   "alt": "D♯",
-   "root": 3,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    1,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>E♭:1",
-    "F♯>G:1",
-    "A>B♭:1"
-   ],
-   "tdMoves": [
-    "D>E♭:15",
-    "F♯>G:15",
-    "A>B♭:15"
    ]
   },
   {
@@ -3554,7 +3554,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -3716,9 +3716,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "D>C:2",
     "F>E:1",
@@ -3746,9 +3746,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "D>E:2",
     "F>G:2",
@@ -3815,6 +3815,34 @@
    ]
   },
   {
+   "chord": "A",
+   "alt": "",
+   "root": 9,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    3,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "D>C♯:1",
+    "F>E:1"
+   ],
+   "tdMoves": [
+    "D>C♯:15",
+    "F>E:15"
+   ]
+  },
+  {
    "chord": "G",
    "alt": "",
    "root": 7,
@@ -3858,9 +3886,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>C:2",
     "A>A♭:1"
@@ -3868,64 +3896,6 @@
    "tdMoves": [
     "D>A♭:25",
     "A>C:5"
-   ]
-  },
-  {
-   "chord": "A",
-   "alt": "",
-   "root": 9,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    3,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "D>C♯:1",
-    "F>E:1"
-   ],
-   "tdMoves": [
-    "D>C♯:15",
-    "F>E:15"
-   ]
-  },
-  {
-   "chord": "E♭",
-   "alt": "D♯",
-   "root": 3,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    1,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>E♭:1",
-    "F>G:2",
-    "A>B♭:1"
-   ],
-   "tdMoves": [
-    "D>E♭:15",
-    "F>B♭:3",
-    "A>G:9"
    ]
   },
   {
@@ -3944,9 +3914,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>C:2",
     "F>E♭:2",
@@ -3974,9 +3944,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>E:2",
     "F>G:2",
@@ -3986,6 +3956,36 @@
     "D>E:9",
     "F>G:9",
     "A>B:9"
+   ]
+  },
+  {
+   "chord": "E♭",
+   "alt": "D♯",
+   "root": 3,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    1,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "D>E♭:1",
+    "F>G:2",
+    "A>B♭:1"
+   ],
+   "tdMoves": [
+    "D>E♭:15",
+    "F>B♭:3",
+    "A>G:9"
    ]
   },
   {
@@ -4047,6 +4047,36 @@
    ]
   },
   {
+   "chord": "E",
+   "alt": "",
+   "root": 4,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    4,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "D>B:3",
+    "F>E:1",
+    "A>A♭:1"
+   ],
+   "tdMoves": [
+    "D>B:5",
+    "F>E:27",
+    "A>A♭:27"
+   ]
+  },
+  {
    "chord": "Bm",
    "alt": "",
    "root": 11,
@@ -4062,9 +4092,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>F♯:1",
     "A>B:2"
@@ -4090,7 +4120,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -4100,6 +4130,66 @@
    "tdMoves": [
     "D>C♯:25",
     "A>A♭:25"
+   ]
+  },
+  {
+   "chord": "E♭m",
+   "alt": "D♯m",
+   "root": 3,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    1,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "D>E♭:1",
+    "F>F♯:1",
+    "A>B♭:1"
+   ],
+   "tdMoves": [
+    "D>E♭:15",
+    "F>F♯:15",
+    "A>B♭:15"
+   ]
+  },
+  {
+   "chord": "C♯m",
+   "alt": "D♭m",
+   "root": 1,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    3,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "D>C♯:1",
+    "F>E:1",
+    "A>A♭:1"
+   ],
+   "tdMoves": [
+    "D>C♯:15",
+    "F>E:15",
+    "A>A♭:15"
    ]
   },
   {
@@ -4130,96 +4220,6 @@
     "D>E♭:27",
     "F>A♭:5",
     "A>C:5"
-   ]
-  },
-  {
-   "chord": "E",
-   "alt": "",
-   "root": 4,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    4,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>B:3",
-    "F>E:1",
-    "A>A♭:1"
-   ],
-   "tdMoves": [
-    "D>B:5",
-    "F>E:27",
-    "A>A♭:27"
-   ]
-  },
-  {
-   "chord": "C♯m",
-   "alt": "D♭m",
-   "root": 1,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    3,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>C♯:1",
-    "F>E:1",
-    "A>A♭:1"
-   ],
-   "tdMoves": [
-    "D>C♯:15",
-    "F>E:15",
-    "A>A♭:15"
-   ]
-  },
-  {
-   "chord": "E♭m",
-   "alt": "D♯m",
-   "root": 3,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    1,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "D>E♭:1",
-    "F>F♯:1",
-    "A>B♭:1"
-   ],
-   "tdMoves": [
-    "D>E♭:15",
-    "F>F♯:15",
-    "A>B♭:15"
    ]
   },
   {
@@ -4268,7 +4268,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -4430,9 +4430,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E♭>D:1",
     "G>F:2",
@@ -4460,9 +4460,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E♭>F:2",
     "G>A♭:1",
@@ -4529,6 +4529,34 @@
    ]
   },
   {
+   "chord": "A♭m",
+   "alt": "G♯m",
+   "root": 8,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -4,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "G>A♭:1",
+    "B♭>B:1"
+   ],
+   "tdMoves": [
+    "G>A♭:15",
+    "B♭>B:15"
+   ]
+  },
+  {
    "chord": "B♭m",
    "alt": "A♯m",
    "root": 10,
@@ -4572,9 +4600,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>E:1",
     "B♭>C:2"
@@ -4582,64 +4610,6 @@
    "tdMoves": [
     "E♭>C:5",
     "B♭>E:25"
-   ]
-  },
-  {
-   "chord": "A♭m",
-   "alt": "G♯m",
-   "root": 8,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -4,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "G>A♭:1",
-    "B♭>B:1"
-   ],
-   "tdMoves": [
-    "G>A♭:15",
-    "B♭>B:15"
-   ]
-  },
-  {
-   "chord": "Dm",
-   "alt": "",
-   "root": 2,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -2,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>D:1",
-    "G>F:2",
-    "B♭>A:1"
-   ],
-   "tdMoves": [
-    "E♭>D:15",
-    "G>A:9",
-    "B♭>F:3"
    ]
   },
   {
@@ -4658,9 +4628,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>C♯:2",
     "G>F:2",
@@ -4688,9 +4658,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>F:2",
     "G>A:2",
@@ -4700,6 +4670,36 @@
     "E♭>F:9",
     "G>A:9",
     "B♭>C:9"
+   ]
+  },
+  {
+   "chord": "Dm",
+   "alt": "",
+   "root": 2,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -2,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E♭>D:1",
+    "G>F:2",
+    "B♭>A:1"
+   ],
+   "tdMoves": [
+    "E♭>D:15",
+    "G>A:9",
+    "B♭>F:3"
    ]
   },
   {
@@ -4761,6 +4761,36 @@
    ]
   },
   {
+   "chord": "D♭m",
+   "alt": "C♯m",
+   "root": 1,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -5,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "E♭>E:1",
+    "G>A♭:1",
+    "B♭>C♯:3"
+   ],
+   "tdMoves": [
+    "E♭>E:27",
+    "G>A♭:27",
+    "B♭>C♯:5"
+   ]
+  },
+  {
    "chord": "G♭",
    "alt": "F♯",
    "root": 6,
@@ -4776,9 +4806,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>C♯:2",
     "G>F♯:1"
@@ -4804,7 +4834,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -4814,6 +4844,66 @@
    "tdMoves": [
     "E♭>E:25",
     "B♭>B:25"
+   ]
+  },
+  {
+   "chord": "D",
+   "alt": "",
+   "root": 2,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -2,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E♭>D:1",
+    "G>F♯:1",
+    "B♭>A:1"
+   ],
+   "tdMoves": [
+    "E♭>D:15",
+    "G>F♯:15",
+    "B♭>A:15"
+   ]
+  },
+  {
+   "chord": "F♭",
+   "alt": "E",
+   "root": 4,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -4,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E♭>E:1",
+    "G>A♭:1",
+    "B♭>B:1"
+   ],
+   "tdMoves": [
+    "E♭>E:15",
+    "G>A♭:15",
+    "B♭>B:15"
    ]
   },
   {
@@ -4844,96 +4934,6 @@
     "E♭>C:5",
     "G>E:5",
     "B♭>A:27"
-   ]
-  },
-  {
-   "chord": "D♭m",
-   "alt": "C♯m",
-   "root": 1,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -5,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>E:1",
-    "G>A♭:1",
-    "B♭>C♯:3"
-   ],
-   "tdMoves": [
-    "E♭>E:27",
-    "G>A♭:27",
-    "B♭>C♯:5"
-   ]
-  },
-  {
-   "chord": "D",
-   "alt": "",
-   "root": 2,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -2,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>D:1",
-    "G>F♯:1",
-    "B♭>A:1"
-   ],
-   "tdMoves": [
-    "E♭>D:15",
-    "G>F♯:15",
-    "B♭>A:15"
-   ]
-  },
-  {
-   "chord": "F♭",
-   "alt": "E",
-   "root": 4,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -4,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>E:1",
-    "G>A♭:1",
-    "B♭>B:1"
-   ],
-   "tdMoves": [
-    "E♭>E:15",
-    "G>A♭:15",
-    "B♭>B:15"
    ]
   },
   {
@@ -4982,7 +4982,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -5144,9 +5144,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E♭>C♯:2",
     "F♯>F:1",
@@ -5174,9 +5174,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E♭>F:2",
     "F♯>A♭:2",
@@ -5243,6 +5243,34 @@
    ]
   },
   {
+   "chord": "B♭",
+   "alt": "A♯",
+   "root": 10,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -2,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "E♭>D:1",
+    "F♯>F:1"
+   ],
+   "tdMoves": [
+    "E♭>D:15",
+    "F♯>F:15"
+   ]
+  },
+  {
    "chord": "A♭",
    "alt": "G♯",
    "root": 8,
@@ -5286,9 +5314,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>C♯:2",
     "B♭>A:1"
@@ -5296,64 +5324,6 @@
    "tdMoves": [
     "E♭>A:25",
     "B♭>C♯:5"
-   ]
-  },
-  {
-   "chord": "B♭",
-   "alt": "A♯",
-   "root": 10,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -2,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "E♭>D:1",
-    "F♯>F:1"
-   ],
-   "tdMoves": [
-    "E♭>D:15",
-    "F♯>F:15"
-   ]
-  },
-  {
-   "chord": "F♭",
-   "alt": "E",
-   "root": 4,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -4,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>E:1",
-    "F♯>A♭:2",
-    "B♭>B:1"
-   ],
-   "tdMoves": [
-    "E♭>E:15",
-    "F♯>B:3",
-    "B♭>A♭:9"
    ]
   },
   {
@@ -5372,9 +5342,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>C♯:2",
     "F♯>E:2",
@@ -5402,9 +5372,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E♭>F:2",
     "F♯>A♭:2",
@@ -5414,6 +5384,36 @@
     "E♭>F:9",
     "F♯>A♭:9",
     "B♭>C:9"
+   ]
+  },
+  {
+   "chord": "F♭",
+   "alt": "E",
+   "root": 4,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -4,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E♭>E:1",
+    "F♯>A♭:2",
+    "B♭>B:1"
+   ],
+   "tdMoves": [
+    "E♭>E:15",
+    "F♯>B:3",
+    "B♭>A♭:9"
    ]
   },
   {
@@ -5475,6 +5475,36 @@
    ]
   },
   {
+   "chord": "F",
+   "alt": "",
+   "root": 5,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -1,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "E♭>C:3",
+    "F♯>F:1",
+    "B♭>A:1"
+   ],
+   "tdMoves": [
+    "E♭>C:5",
+    "F♯>F:27",
+    "B♭>A:27"
+   ]
+  },
+  {
    "chord": "Cm",
    "alt": "",
    "root": 0,
@@ -5490,9 +5520,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>G:1",
     "B♭>C:2"
@@ -5518,7 +5548,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -5528,6 +5558,66 @@
    "tdMoves": [
     "E♭>D:25",
     "B♭>A:25"
+   ]
+  },
+  {
+   "chord": "F♭m",
+   "alt": "Em",
+   "root": 4,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -4,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E♭>E:1",
+    "F♯>G:1",
+    "B♭>B:1"
+   ],
+   "tdMoves": [
+    "E♭>E:15",
+    "F♯>G:15",
+    "B♭>B:15"
+   ]
+  },
+  {
+   "chord": "Dm",
+   "alt": "",
+   "root": 2,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -2,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E♭>D:1",
+    "F♯>F:1",
+    "B♭>A:1"
+   ],
+   "tdMoves": [
+    "E♭>D:15",
+    "F♯>F:15",
+    "B♭>A:15"
    ]
   },
   {
@@ -5558,96 +5648,6 @@
     "E♭>E:27",
     "F♯>A:5",
     "B♭>C♯:5"
-   ]
-  },
-  {
-   "chord": "F",
-   "alt": "",
-   "root": 5,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -1,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>C:3",
-    "F♯>F:1",
-    "B♭>A:1"
-   ],
-   "tdMoves": [
-    "E♭>C:5",
-    "F♯>F:27",
-    "B♭>A:27"
-   ]
-  },
-  {
-   "chord": "Dm",
-   "alt": "",
-   "root": 2,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -2,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>D:1",
-    "F♯>F:1",
-    "B♭>A:1"
-   ],
-   "tdMoves": [
-    "E♭>D:15",
-    "F♯>F:15",
-    "B♭>A:15"
-   ]
-  },
-  {
-   "chord": "F♭m",
-   "alt": "Em",
-   "root": 4,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -4,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E♭>E:1",
-    "F♯>G:1",
-    "B♭>B:1"
-   ],
-   "tdMoves": [
-    "E♭>E:15",
-    "F♯>G:15",
-    "B♭>B:15"
    ]
   },
   {
@@ -5696,7 +5696,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -5858,9 +5858,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E>E♭:1",
     "A♭>F♯:2",
@@ -5888,9 +5888,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E>F♯:2",
     "A♭>A:1",
@@ -5957,6 +5957,34 @@
    ]
   },
   {
+   "chord": "Am",
+   "alt": "",
+   "root": 9,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    3,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "A♭>A:1",
+    "B>C:1"
+   ],
+   "tdMoves": [
+    "A♭>A:15",
+    "B>C:15"
+   ]
+  },
+  {
    "chord": "Bm",
    "alt": "",
    "root": 11,
@@ -6000,9 +6028,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>F:1",
     "B>C♯:2"
@@ -6010,64 +6038,6 @@
    "tdMoves": [
     "E>C♯:5",
     "B>F:25"
-   ]
-  },
-  {
-   "chord": "Am",
-   "alt": "",
-   "root": 9,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    3,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "A♭>A:1",
-    "B>C:1"
-   ],
-   "tdMoves": [
-    "A♭>A:15",
-    "B>C:15"
-   ]
-  },
-  {
-   "chord": "D♯m",
-   "alt": "E♭m",
-   "root": 3,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    5,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>E♭:1",
-    "A♭>F♯:2",
-    "B>B♭:1"
-   ],
-   "tdMoves": [
-    "E>E♭:15",
-    "A♭>B♭:9",
-    "B>F♯:3"
    ]
   },
   {
@@ -6086,9 +6056,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>D:2",
     "A♭>F♯:2",
@@ -6116,9 +6086,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>F♯:2",
     "A♭>B♭:2",
@@ -6128,6 +6098,36 @@
     "E>F♯:9",
     "A♭>B♭:9",
     "B>C♯:9"
+   ]
+  },
+  {
+   "chord": "D♯m",
+   "alt": "E♭m",
+   "root": 3,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    5,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E>E♭:1",
+    "A♭>F♯:2",
+    "B>B♭:1"
+   ],
+   "tdMoves": [
+    "E>E♭:15",
+    "A♭>B♭:9",
+    "B>F♯:3"
    ]
   },
   {
@@ -6189,6 +6189,36 @@
    ]
   },
   {
+   "chord": "Dm",
+   "alt": "",
+   "root": 2,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    2,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "E>F:1",
+    "A♭>A:1",
+    "B>D:3"
+   ],
+   "tdMoves": [
+    "E>F:27",
+    "A♭>A:27",
+    "B>D:5"
+   ]
+  },
+  {
    "chord": "G",
    "alt": "",
    "root": 7,
@@ -6204,9 +6234,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>D:2",
     "A♭>G:1"
@@ -6232,7 +6262,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -6242,6 +6272,66 @@
    "tdMoves": [
     "E>F:25",
     "B>C:25"
+   ]
+  },
+  {
+   "chord": "D♯",
+   "alt": "E♭",
+   "root": 3,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    5,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E>E♭:1",
+    "A♭>G:1",
+    "B>B♭:1"
+   ],
+   "tdMoves": [
+    "E>E♭:15",
+    "A♭>G:15",
+    "B>B♭:15"
+   ]
+  },
+  {
+   "chord": "F",
+   "alt": "",
+   "root": 5,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    3,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E>F:1",
+    "A♭>A:1",
+    "B>C:1"
+   ],
+   "tdMoves": [
+    "E>F:15",
+    "A♭>A:15",
+    "B>C:15"
    ]
   },
   {
@@ -6272,96 +6362,6 @@
     "E>C♯:5",
     "A♭>F:5",
     "B>B♭:27"
-   ]
-  },
-  {
-   "chord": "Dm",
-   "alt": "",
-   "root": 2,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    2,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>F:1",
-    "A♭>A:1",
-    "B>D:3"
-   ],
-   "tdMoves": [
-    "E>F:27",
-    "A♭>A:27",
-    "B>D:5"
-   ]
-  },
-  {
-   "chord": "D♯",
-   "alt": "E♭",
-   "root": 3,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    5,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>E♭:1",
-    "A♭>G:1",
-    "B>B♭:1"
-   ],
-   "tdMoves": [
-    "E>E♭:15",
-    "A♭>G:15",
-    "B>B♭:15"
-   ]
-  },
-  {
-   "chord": "F",
-   "alt": "",
-   "root": 5,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    3,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>F:1",
-    "A♭>A:1",
-    "B>C:1"
-   ],
-   "tdMoves": [
-    "E>F:15",
-    "A♭>A:15",
-    "B>C:15"
    ]
   },
   {
@@ -6410,7 +6410,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -6572,9 +6572,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E>D:2",
     "G>F♯:1",
@@ -6602,9 +6602,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "E>F♯:2",
     "G>A:2",
@@ -6671,6 +6671,34 @@
    ]
   },
   {
+   "chord": "B",
+   "alt": "",
+   "root": 11,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    5,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "E>E♭:1",
+    "G>F♯:1"
+   ],
+   "tdMoves": [
+    "E>E♭:15",
+    "G>F♯:15"
+   ]
+  },
+  {
    "chord": "A",
    "alt": "",
    "root": 9,
@@ -6714,9 +6742,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>D:2",
     "B>B♭:1"
@@ -6724,64 +6752,6 @@
    "tdMoves": [
     "E>B♭:25",
     "B>D:5"
-   ]
-  },
-  {
-   "chord": "B",
-   "alt": "",
-   "root": 11,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    5,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "E>E♭:1",
-    "G>F♯:1"
-   ],
-   "tdMoves": [
-    "E>E♭:15",
-    "G>F♯:15"
-   ]
-  },
-  {
-   "chord": "F",
-   "alt": "",
-   "root": 5,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    3,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>F:1",
-    "G>A:2",
-    "B>C:1"
-   ],
-   "tdMoves": [
-    "E>F:15",
-    "G>C:3",
-    "B>A:9"
    ]
   },
   {
@@ -6800,9 +6770,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>D:2",
     "G>F:2",
@@ -6830,9 +6800,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "E>F♯:2",
     "G>A:2",
@@ -6842,6 +6812,36 @@
     "E>F♯:9",
     "G>A:9",
     "B>C♯:9"
+   ]
+  },
+  {
+   "chord": "F",
+   "alt": "",
+   "root": 5,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    3,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E>F:1",
+    "G>A:2",
+    "B>C:1"
+   ],
+   "tdMoves": [
+    "E>F:15",
+    "G>C:3",
+    "B>A:9"
    ]
   },
   {
@@ -6903,6 +6903,36 @@
    ]
   },
   {
+   "chord": "F♯",
+   "alt": "G♭",
+   "root": 6,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    6,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "E>C♯:3",
+    "G>F♯:1",
+    "B>B♭:1"
+   ],
+   "tdMoves": [
+    "E>C♯:5",
+    "G>F♯:27",
+    "B>B♭:27"
+   ]
+  },
+  {
    "chord": "C♯m",
    "alt": "D♭m",
    "root": 1,
@@ -6918,9 +6948,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>A♭:1",
     "B>C♯:2"
@@ -6946,7 +6976,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -6956,6 +6986,66 @@
    "tdMoves": [
     "E>E♭:25",
     "B>B♭:25"
+   ]
+  },
+  {
+   "chord": "Fm",
+   "alt": "",
+   "root": 5,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    3,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E>F:1",
+    "G>A♭:1",
+    "B>C:1"
+   ],
+   "tdMoves": [
+    "E>F:15",
+    "G>A♭:15",
+    "B>C:15"
+   ]
+  },
+  {
+   "chord": "D♯m",
+   "alt": "E♭m",
+   "root": 3,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    5,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "E>E♭:1",
+    "G>F♯:1",
+    "B>B♭:1"
+   ],
+   "tdMoves": [
+    "E>E♭:15",
+    "G>F♯:15",
+    "B>B♭:15"
    ]
   },
   {
@@ -6986,96 +7076,6 @@
     "E>F:27",
     "G>B♭:5",
     "B>D:5"
-   ]
-  },
-  {
-   "chord": "F♯",
-   "alt": "G♭",
-   "root": 6,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    6,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>C♯:3",
-    "G>F♯:1",
-    "B>B♭:1"
-   ],
-   "tdMoves": [
-    "E>C♯:5",
-    "G>F♯:27",
-    "B>B♭:27"
-   ]
-  },
-  {
-   "chord": "D♯m",
-   "alt": "E♭m",
-   "root": 3,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    5,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>E♭:1",
-    "G>F♯:1",
-    "B>B♭:1"
-   ],
-   "tdMoves": [
-    "E>E♭:15",
-    "G>F♯:15",
-    "B>B♭:15"
-   ]
-  },
-  {
-   "chord": "Fm",
-   "alt": "",
-   "root": 5,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    3,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "E>F:1",
-    "G>A♭:1",
-    "B>C:1"
-   ],
-   "tdMoves": [
-    "E>F:15",
-    "G>A♭:15",
-    "B>C:15"
    ]
   },
   {
@@ -7124,7 +7124,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -7286,9 +7286,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F>E:1",
     "A>G:2",
@@ -7316,9 +7316,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F>G:2",
     "A>B♭:1",
@@ -7385,6 +7385,34 @@
    ]
   },
   {
+   "chord": "B♭m",
+   "alt": "A♯m",
+   "root": 10,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -2,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "A>B♭:1",
+    "C>C♯:1"
+   ],
+   "tdMoves": [
+    "A>B♭:15",
+    "C>C♯:15"
+   ]
+  },
+  {
    "chord": "Cm",
    "alt": "",
    "root": 0,
@@ -7428,9 +7456,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>F♯:1",
     "C>D:2"
@@ -7438,64 +7466,6 @@
    "tdMoves": [
     "F>D:5",
     "C>F♯:25"
-   ]
-  },
-  {
-   "chord": "B♭m",
-   "alt": "A♯m",
-   "root": 10,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -2,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "A>B♭:1",
-    "C>C♯:1"
-   ],
-   "tdMoves": [
-    "A>B♭:15",
-    "C>C♯:15"
-   ]
-  },
-  {
-   "chord": "Em",
-   "alt": "",
-   "root": 4,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    0,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>E:1",
-    "A>G:2",
-    "C>B:1"
-   ],
-   "tdMoves": [
-    "F>E:15",
-    "A>B:9",
-    "C>G:3"
    ]
   },
   {
@@ -7514,9 +7484,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>E♭:2",
     "A>G:2",
@@ -7544,9 +7514,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>G:2",
     "A>B:2",
@@ -7556,6 +7526,36 @@
     "F>G:9",
     "A>B:9",
     "C>D:9"
+   ]
+  },
+  {
+   "chord": "Em",
+   "alt": "",
+   "root": 4,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    0,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F>E:1",
+    "A>G:2",
+    "C>B:1"
+   ],
+   "tdMoves": [
+    "F>E:15",
+    "A>B:9",
+    "C>G:3"
    ]
   },
   {
@@ -7617,6 +7617,36 @@
    ]
   },
   {
+   "chord": "E♭m",
+   "alt": "D♯m",
+   "root": 3,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -3,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "F>F♯:1",
+    "A>B♭:1",
+    "C>E♭:3"
+   ],
+   "tdMoves": [
+    "F>F♯:27",
+    "A>B♭:27",
+    "C>E♭:5"
+   ]
+  },
+  {
    "chord": "A♭",
    "alt": "G♯",
    "root": 8,
@@ -7632,9 +7662,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>E♭:2",
     "A>A♭:1"
@@ -7660,7 +7690,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -7670,6 +7700,66 @@
    "tdMoves": [
     "F>F♯:25",
     "C>C♯:25"
+   ]
+  },
+  {
+   "chord": "E",
+   "alt": "",
+   "root": 4,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    0,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F>E:1",
+    "A>A♭:1",
+    "C>B:1"
+   ],
+   "tdMoves": [
+    "F>E:15",
+    "A>A♭:15",
+    "C>B:15"
+   ]
+  },
+  {
+   "chord": "G♭",
+   "alt": "F♯",
+   "root": 6,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -2,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F>F♯:1",
+    "A>B♭:1",
+    "C>C♯:1"
+   ],
+   "tdMoves": [
+    "F>F♯:15",
+    "A>B♭:15",
+    "C>C♯:15"
    ]
   },
   {
@@ -7700,96 +7790,6 @@
     "F>D:5",
     "A>F♯:5",
     "C>B:27"
-   ]
-  },
-  {
-   "chord": "E♭m",
-   "alt": "D♯m",
-   "root": 3,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -3,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>F♯:1",
-    "A>B♭:1",
-    "C>E♭:3"
-   ],
-   "tdMoves": [
-    "F>F♯:27",
-    "A>B♭:27",
-    "C>E♭:5"
-   ]
-  },
-  {
-   "chord": "E",
-   "alt": "",
-   "root": 4,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    0,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>E:1",
-    "A>A♭:1",
-    "C>B:1"
-   ],
-   "tdMoves": [
-    "F>E:15",
-    "A>A♭:15",
-    "C>B:15"
-   ]
-  },
-  {
-   "chord": "G♭",
-   "alt": "F♯",
-   "root": 6,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -2,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>F♯:1",
-    "A>B♭:1",
-    "C>C♯:1"
-   ],
-   "tdMoves": [
-    "F>F♯:15",
-    "A>B♭:15",
-    "C>C♯:15"
    ]
   },
   {
@@ -7838,7 +7838,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -8000,9 +8000,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F>E♭:2",
     "A♭>G:1",
@@ -8030,9 +8030,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F>G:2",
     "A♭>B♭:2",
@@ -8099,6 +8099,34 @@
    ]
   },
   {
+   "chord": "C",
+   "alt": "",
+   "root": 0,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    0,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "F>E:1",
+    "A♭>G:1"
+   ],
+   "tdMoves": [
+    "F>E:15",
+    "A♭>G:15"
+   ]
+  },
+  {
    "chord": "B♭",
    "alt": "A♯",
    "root": 10,
@@ -8142,9 +8170,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>E♭:2",
     "C>B:1"
@@ -8152,64 +8180,6 @@
    "tdMoves": [
     "F>B:25",
     "C>E♭:5"
-   ]
-  },
-  {
-   "chord": "C",
-   "alt": "",
-   "root": 0,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    0,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "F>E:1",
-    "A♭>G:1"
-   ],
-   "tdMoves": [
-    "F>E:15",
-    "A♭>G:15"
-   ]
-  },
-  {
-   "chord": "G♭",
-   "alt": "F♯",
-   "root": 6,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -2,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>F♯:1",
-    "A♭>B♭:2",
-    "C>C♯:1"
-   ],
-   "tdMoves": [
-    "F>F♯:15",
-    "A♭>C♯:3",
-    "C>B♭:9"
    ]
   },
   {
@@ -8228,9 +8198,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>E♭:2",
     "A♭>F♯:2",
@@ -8258,9 +8228,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F>G:2",
     "A♭>B♭:2",
@@ -8270,6 +8240,36 @@
     "F>G:9",
     "A♭>B♭:9",
     "C>D:9"
+   ]
+  },
+  {
+   "chord": "G♭",
+   "alt": "F♯",
+   "root": 6,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -2,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F>F♯:1",
+    "A♭>B♭:2",
+    "C>C♯:1"
+   ],
+   "tdMoves": [
+    "F>F♯:15",
+    "A♭>C♯:3",
+    "C>B♭:9"
    ]
   },
   {
@@ -8331,6 +8331,36 @@
    ]
   },
   {
+   "chord": "G",
+   "alt": "",
+   "root": 7,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    1,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "F>D:3",
+    "A♭>G:1",
+    "C>B:1"
+   ],
+   "tdMoves": [
+    "F>D:5",
+    "A♭>G:27",
+    "C>B:27"
+   ]
+  },
+  {
    "chord": "Dm",
    "alt": "",
    "root": 2,
@@ -8346,9 +8376,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>A:1",
     "C>D:2"
@@ -8374,7 +8404,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -8384,6 +8414,66 @@
    "tdMoves": [
     "F>E:25",
     "C>B:25"
+   ]
+  },
+  {
+   "chord": "G♭m",
+   "alt": "F♯m",
+   "root": 6,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -2,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F>F♯:1",
+    "A♭>A:1",
+    "C>C♯:1"
+   ],
+   "tdMoves": [
+    "F>F♯:15",
+    "A♭>A:15",
+    "C>C♯:15"
+   ]
+  },
+  {
+   "chord": "Em",
+   "alt": "",
+   "root": 4,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    0,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F>E:1",
+    "A♭>G:1",
+    "C>B:1"
+   ],
+   "tdMoves": [
+    "F>E:15",
+    "A♭>G:15",
+    "C>B:15"
    ]
   },
   {
@@ -8414,96 +8504,6 @@
     "F>F♯:27",
     "A♭>B:5",
     "C>E♭:5"
-   ]
-  },
-  {
-   "chord": "G",
-   "alt": "",
-   "root": 7,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    1,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>D:3",
-    "A♭>G:1",
-    "C>B:1"
-   ],
-   "tdMoves": [
-    "F>D:5",
-    "A♭>G:27",
-    "C>B:27"
-   ]
-  },
-  {
-   "chord": "Em",
-   "alt": "",
-   "root": 4,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    0,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>E:1",
-    "A♭>G:1",
-    "C>B:1"
-   ],
-   "tdMoves": [
-    "F>E:15",
-    "A♭>G:15",
-    "C>B:15"
-   ]
-  },
-  {
-   "chord": "G♭m",
-   "alt": "F♯m",
-   "root": 6,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -2,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F>F♯:1",
-    "A♭>A:1",
-    "C>C♯:1"
-   ],
-   "tdMoves": [
-    "F>F♯:15",
-    "A♭>A:15",
-    "C>C♯:15"
    ]
   },
   {
@@ -8552,7 +8552,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -8714,9 +8714,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F♯>F:1",
     "B♭>A♭:2",
@@ -8744,9 +8744,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F♯>A♭:2",
     "B♭>B:1",
@@ -8813,6 +8813,34 @@
    ]
   },
   {
+   "chord": "Bm",
+   "alt": "",
+   "root": 11,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    5,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "B♭>B:1",
+    "C♯>D:1"
+   ],
+   "tdMoves": [
+    "B♭>B:15",
+    "C♯>D:15"
+   ]
+  },
+  {
    "chord": "C♯m",
    "alt": "D♭m",
    "root": 1,
@@ -8856,9 +8884,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>G:1",
     "C♯>E♭:2"
@@ -8866,64 +8894,6 @@
    "tdMoves": [
     "F♯>E♭:5",
     "C♯>G:25"
-   ]
-  },
-  {
-   "chord": "Bm",
-   "alt": "",
-   "root": 11,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    5,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "B♭>B:1",
-    "C♯>D:1"
-   ],
-   "tdMoves": [
-    "B♭>B:15",
-    "C♯>D:15"
-   ]
-  },
-  {
-   "chord": "E♯m",
-   "alt": "Fm",
-   "root": 5,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    7,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>F:1",
-    "B♭>A♭:2",
-    "C♯>C:1"
-   ],
-   "tdMoves": [
-    "F♯>F:15",
-    "B♭>C:9",
-    "C♯>A♭:3"
    ]
   },
   {
@@ -8942,9 +8912,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>E:2",
     "B♭>A♭:2",
@@ -8972,9 +8942,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>A♭:2",
     "B♭>C:2",
@@ -8984,6 +8954,36 @@
     "F♯>A♭:9",
     "B♭>C:9",
     "C♯>E♭:9"
+   ]
+  },
+  {
+   "chord": "E♯m",
+   "alt": "Fm",
+   "root": 5,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    7,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F♯>F:1",
+    "B♭>A♭:2",
+    "C♯>C:1"
+   ],
+   "tdMoves": [
+    "F♯>F:15",
+    "B♭>C:9",
+    "C♯>A♭:3"
    ]
   },
   {
@@ -9045,6 +9045,36 @@
    ]
   },
   {
+   "chord": "Em",
+   "alt": "",
+   "root": 4,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    4,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "F♯>G:1",
+    "B♭>B:1",
+    "C♯>E:3"
+   ],
+   "tdMoves": [
+    "F♯>G:27",
+    "B♭>B:27",
+    "C♯>E:5"
+   ]
+  },
+  {
    "chord": "A",
    "alt": "",
    "root": 9,
@@ -9060,9 +9090,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>E:2",
     "B♭>A:1"
@@ -9088,7 +9118,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -9098,6 +9128,66 @@
    "tdMoves": [
     "F♯>G:25",
     "C♯>D:25"
+   ]
+  },
+  {
+   "chord": "E♯",
+   "alt": "F",
+   "root": 5,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    7,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F♯>F:1",
+    "B♭>A:1",
+    "C♯>C:1"
+   ],
+   "tdMoves": [
+    "F♯>F:15",
+    "B♭>A:15",
+    "C♯>C:15"
+   ]
+  },
+  {
+   "chord": "G",
+   "alt": "",
+   "root": 7,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    5,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F♯>G:1",
+    "B♭>B:1",
+    "C♯>D:1"
+   ],
+   "tdMoves": [
+    "F♯>G:15",
+    "B♭>B:15",
+    "C♯>D:15"
    ]
   },
   {
@@ -9128,96 +9218,6 @@
     "F♯>E♭:5",
     "B♭>G:5",
     "C♯>C:27"
-   ]
-  },
-  {
-   "chord": "Em",
-   "alt": "",
-   "root": 4,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    4,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>G:1",
-    "B♭>B:1",
-    "C♯>E:3"
-   ],
-   "tdMoves": [
-    "F♯>G:27",
-    "B♭>B:27",
-    "C♯>E:5"
-   ]
-  },
-  {
-   "chord": "E♯",
-   "alt": "F",
-   "root": 5,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    7,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>F:1",
-    "B♭>A:1",
-    "C♯>C:1"
-   ],
-   "tdMoves": [
-    "F♯>F:15",
-    "B♭>A:15",
-    "C♯>C:15"
-   ]
-  },
-  {
-   "chord": "G",
-   "alt": "",
-   "root": 7,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    5,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>G:1",
-    "B♭>B:1",
-    "C♯>D:1"
-   ],
-   "tdMoves": [
-    "F♯>G:15",
-    "B♭>B:15",
-    "C♯>D:15"
    ]
   },
   {
@@ -9266,7 +9266,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -9428,9 +9428,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F♯>A♭:2",
     "A>B:2",
@@ -9458,9 +9458,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "F♯>E:2",
     "A>A♭:1",
@@ -9527,6 +9527,34 @@
    ]
   },
   {
+   "chord": "C♯",
+   "alt": "D♭",
+   "root": 1,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    7,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "F♯>F:1",
+    "A>A♭:1"
+   ],
+   "tdMoves": [
+    "F♯>F:15",
+    "A>A♭:15"
+   ]
+  },
+  {
    "chord": "B",
    "alt": "",
    "root": 11,
@@ -9570,9 +9598,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>E:2",
     "C♯>C:1"
@@ -9580,64 +9608,6 @@
    "tdMoves": [
     "F♯>C:25",
     "C♯>E:5"
-   ]
-  },
-  {
-   "chord": "C♯",
-   "alt": "D♭",
-   "root": 1,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    7,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "F♯>F:1",
-    "A>A♭:1"
-   ],
-   "tdMoves": [
-    "F♯>F:15",
-    "A>A♭:15"
-   ]
-  },
-  {
-   "chord": "G",
-   "alt": "",
-   "root": 7,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    5,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>G:1",
-    "A>B:2",
-    "C♯>D:1"
-   ],
-   "tdMoves": [
-    "F♯>G:15",
-    "A>D:3",
-    "C♯>B:9"
    ]
   },
   {
@@ -9656,9 +9626,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>E:2",
     "A>G:2",
@@ -9686,9 +9656,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "F♯>A♭:2",
     "A>B:2",
@@ -9698,6 +9668,36 @@
     "F♯>A♭:9",
     "A>B:9",
     "C♯>E♭:9"
+   ]
+  },
+  {
+   "chord": "G",
+   "alt": "",
+   "root": 7,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    5,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F♯>G:1",
+    "A>B:2",
+    "C♯>D:1"
+   ],
+   "tdMoves": [
+    "F♯>G:15",
+    "A>D:3",
+    "C♯>B:9"
    ]
   },
   {
@@ -9759,6 +9759,36 @@
    ]
   },
   {
+   "chord": "G♯",
+   "alt": "A♭",
+   "root": 8,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    8,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "F♯>E♭:3",
+    "A>A♭:1",
+    "C♯>C:1"
+   ],
+   "tdMoves": [
+    "F♯>E♭:5",
+    "A>A♭:27",
+    "C♯>C:27"
+   ]
+  },
+  {
    "chord": "D♯m",
    "alt": "E♭m",
    "root": 3,
@@ -9774,9 +9804,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>B♭:1",
     "C♯>E♭:2"
@@ -9802,7 +9832,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -9812,6 +9842,66 @@
    "tdMoves": [
     "F♯>F:25",
     "C♯>C:25"
+   ]
+  },
+  {
+   "chord": "Gm",
+   "alt": "",
+   "root": 7,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    5,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F♯>G:1",
+    "A>B♭:1",
+    "C♯>D:1"
+   ],
+   "tdMoves": [
+    "F♯>G:15",
+    "A>B♭:15",
+    "C♯>D:15"
+   ]
+  },
+  {
+   "chord": "E♯m",
+   "alt": "Fm",
+   "root": 5,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    7,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "F♯>F:1",
+    "A>A♭:1",
+    "C♯>C:1"
+   ],
+   "tdMoves": [
+    "F♯>F:15",
+    "A>A♭:15",
+    "C♯>C:15"
    ]
   },
   {
@@ -9842,96 +9932,6 @@
     "F♯>G:27",
     "A>C:5",
     "C♯>E:5"
-   ]
-  },
-  {
-   "chord": "G♯",
-   "alt": "A♭",
-   "root": 8,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    8,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>E♭:3",
-    "A>A♭:1",
-    "C♯>C:1"
-   ],
-   "tdMoves": [
-    "F♯>E♭:5",
-    "A>A♭:27",
-    "C♯>C:27"
-   ]
-  },
-  {
-   "chord": "E♯m",
-   "alt": "Fm",
-   "root": 5,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    7,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>F:1",
-    "A>A♭:1",
-    "C♯>C:1"
-   ],
-   "tdMoves": [
-    "F♯>F:15",
-    "A>A♭:15",
-    "C♯>C:15"
-   ]
-  },
-  {
-   "chord": "Gm",
-   "alt": "",
-   "root": 7,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    5,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "F♯>G:1",
-    "A>B♭:1",
-    "C♯>D:1"
-   ],
-   "tdMoves": [
-    "F♯>G:15",
-    "A>B♭:15",
-    "C♯>D:15"
    ]
   },
   {
@@ -9980,7 +9980,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -10142,9 +10142,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "G>A:2",
     "B>C:1",
@@ -10172,9 +10172,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "G>F♯:1",
     "B>A:2",
@@ -10241,6 +10241,34 @@
    ]
   },
   {
+   "chord": "Cm",
+   "alt": "",
+   "root": 0,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    0,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "B>C:1",
+    "D>E♭:1"
+   ],
+   "tdMoves": [
+    "B>C:15",
+    "D>E♭:15"
+   ]
+  },
+  {
    "chord": "Dm",
    "alt": "",
    "root": 2,
@@ -10284,9 +10312,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>A♭:1",
     "D>E:2"
@@ -10294,64 +10322,6 @@
    "tdMoves": [
     "G>E:5",
     "D>A♭:25"
-   ]
-  },
-  {
-   "chord": "Cm",
-   "alt": "",
-   "root": 0,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    0,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "B>C:1",
-    "D>E♭:1"
-   ],
-   "tdMoves": [
-    "B>C:15",
-    "D>E♭:15"
-   ]
-  },
-  {
-   "chord": "F♯m",
-   "alt": "G♭m",
-   "root": 6,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    2,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>F♯:1",
-    "B>A:2",
-    "D>C♯:1"
-   ],
-   "tdMoves": [
-    "G>F♯:15",
-    "B>C♯:9",
-    "D>A:3"
    ]
   },
   {
@@ -10370,9 +10340,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>A:2",
     "B>C♯:2",
@@ -10400,9 +10370,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>F:2",
     "B>A:2",
@@ -10412,6 +10382,36 @@
     "G>F:9",
     "B>A:9",
     "D>C:9"
+   ]
+  },
+  {
+   "chord": "F♯m",
+   "alt": "G♭m",
+   "root": 6,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    2,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "G>F♯:1",
+    "B>A:2",
+    "D>C♯:1"
+   ],
+   "tdMoves": [
+    "G>F♯:15",
+    "B>C♯:9",
+    "D>A:3"
    ]
   },
   {
@@ -10473,6 +10473,36 @@
    ]
   },
   {
+   "chord": "Fm",
+   "alt": "",
+   "root": 5,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -1,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "G>A♭:1",
+    "B>C:1",
+    "D>F:3"
+   ],
+   "tdMoves": [
+    "G>A♭:27",
+    "B>C:27",
+    "D>F:5"
+   ]
+  },
+  {
    "chord": "B♭",
    "alt": "A♯",
    "root": 10,
@@ -10488,9 +10518,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>F:2",
     "B>B♭:1"
@@ -10516,7 +10546,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -10526,6 +10556,66 @@
    "tdMoves": [
     "G>A♭:25",
     "D>E♭:25"
+   ]
+  },
+  {
+   "chord": "A♭",
+   "alt": "G♯",
+   "root": 8,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    0,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "G>A♭:1",
+    "B>C:1",
+    "D>E♭:1"
+   ],
+   "tdMoves": [
+    "G>A♭:15",
+    "B>C:15",
+    "D>E♭:15"
+   ]
+  },
+  {
+   "chord": "F♯",
+   "alt": "G♭",
+   "root": 6,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    2,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "G>F♯:1",
+    "B>B♭:1",
+    "D>C♯:1"
+   ],
+   "tdMoves": [
+    "G>F♯:15",
+    "B>B♭:15",
+    "D>C♯:15"
    ]
   },
   {
@@ -10556,96 +10646,6 @@
     "G>E:5",
     "B>A♭:5",
     "D>C♯:27"
-   ]
-  },
-  {
-   "chord": "Fm",
-   "alt": "",
-   "root": 5,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -1,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>A♭:1",
-    "B>C:1",
-    "D>F:3"
-   ],
-   "tdMoves": [
-    "G>A♭:27",
-    "B>C:27",
-    "D>F:5"
-   ]
-  },
-  {
-   "chord": "A♭",
-   "alt": "G♯",
-   "root": 8,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    0,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>A♭:1",
-    "B>C:1",
-    "D>E♭:1"
-   ],
-   "tdMoves": [
-    "G>A♭:15",
-    "B>C:15",
-    "D>E♭:15"
-   ]
-  },
-  {
-   "chord": "F♯",
-   "alt": "G♭",
-   "root": 6,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    2,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>F♯:1",
-    "B>B♭:1",
-    "D>C♯:1"
-   ],
-   "tdMoves": [
-    "G>F♯:15",
-    "B>B♭:15",
-    "D>C♯:15"
    ]
   },
   {
@@ -10694,7 +10694,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -10856,9 +10856,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "G>A:2",
     "B♭>C:2",
@@ -10886,9 +10886,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "G>F:2",
     "B♭>A:1",
@@ -10955,6 +10955,34 @@
    ]
   },
   {
+   "chord": "D",
+   "alt": "",
+   "root": 2,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    2,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "G>F♯:1",
+    "B♭>A:1"
+   ],
+   "tdMoves": [
+    "G>F♯:15",
+    "B♭>A:15"
+   ]
+  },
+  {
    "chord": "C",
    "alt": "",
    "root": 0,
@@ -10998,9 +11026,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>F:2",
     "D>C♯:1"
@@ -11008,64 +11036,6 @@
    "tdMoves": [
     "G>C♯:25",
     "D>F:5"
-   ]
-  },
-  {
-   "chord": "D",
-   "alt": "",
-   "root": 2,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    2,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "G>F♯:1",
-    "B♭>A:1"
-   ],
-   "tdMoves": [
-    "G>F♯:15",
-    "B♭>A:15"
-   ]
-  },
-  {
-   "chord": "A♭",
-   "alt": "G♯",
-   "root": 8,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    0,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>A♭:1",
-    "B♭>C:2",
-    "D>E♭:1"
-   ],
-   "tdMoves": [
-    "G>A♭:15",
-    "B♭>E♭:3",
-    "D>C:9"
    ]
   },
   {
@@ -11084,9 +11054,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>A:2",
     "B♭>C:2",
@@ -11114,9 +11084,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "G>F:2",
     "B♭>A♭:2",
@@ -11125,6 +11095,36 @@
    "tdMoves": [
     "G>F:9",
     "B♭>A♭:9",
+    "D>C:9"
+   ]
+  },
+  {
+   "chord": "A♭",
+   "alt": "G♯",
+   "root": 8,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    0,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "G>A♭:1",
+    "B♭>C:2",
+    "D>E♭:1"
+   ],
+   "tdMoves": [
+    "G>A♭:15",
+    "B♭>E♭:3",
     "D>C:9"
    ]
   },
@@ -11187,6 +11187,36 @@
    ]
   },
   {
+   "chord": "A",
+   "alt": "",
+   "root": 9,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    3,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "G>E:3",
+    "B♭>A:1",
+    "D>C♯:1"
+   ],
+   "tdMoves": [
+    "G>E:5",
+    "B♭>A:27",
+    "D>C♯:27"
+   ]
+  },
+  {
    "chord": "Em",
    "alt": "",
    "root": 4,
@@ -11202,9 +11232,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>B:1",
     "D>E:2"
@@ -11230,7 +11260,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -11240,6 +11270,66 @@
    "tdMoves": [
     "G>F♯:25",
     "D>C♯:25"
+   ]
+  },
+  {
+   "chord": "A♭m",
+   "alt": "G♯m",
+   "root": 8,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    0,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "G>A♭:1",
+    "B♭>B:1",
+    "D>E♭:1"
+   ],
+   "tdMoves": [
+    "G>A♭:15",
+    "B♭>B:15",
+    "D>E♭:15"
+   ]
+  },
+  {
+   "chord": "F♯m",
+   "alt": "G♭m",
+   "root": 6,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    2,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "G>F♯:1",
+    "B♭>A:1",
+    "D>C♯:1"
+   ],
+   "tdMoves": [
+    "G>F♯:15",
+    "B♭>A:15",
+    "D>C♯:15"
    ]
   },
   {
@@ -11270,96 +11360,6 @@
     "G>A♭:27",
     "B♭>C♯:5",
     "D>F:5"
-   ]
-  },
-  {
-   "chord": "A",
-   "alt": "",
-   "root": 9,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    3,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>E:3",
-    "B♭>A:1",
-    "D>C♯:1"
-   ],
-   "tdMoves": [
-    "G>E:5",
-    "B♭>A:27",
-    "D>C♯:27"
-   ]
-  },
-  {
-   "chord": "A♭m",
-   "alt": "G♯m",
-   "root": 8,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    0,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>A♭:1",
-    "B♭>B:1",
-    "D>E♭:1"
-   ],
-   "tdMoves": [
-    "G>A♭:15",
-    "B♭>B:15",
-    "D>E♭:15"
-   ]
-  },
-  {
-   "chord": "F♯m",
-   "alt": "G♭m",
-   "root": 6,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    2,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "G>F♯:1",
-    "B♭>A:1",
-    "D>C♯:1"
-   ],
-   "tdMoves": [
-    "G>F♯:15",
-    "B♭>A:15",
-    "D>C♯:15"
    ]
   },
   {
@@ -11408,7 +11408,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -11570,9 +11570,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A♭>B♭:2",
     "C>C♯:1",
@@ -11600,9 +11600,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A♭>G:1",
     "C>B♭:2",
@@ -11669,6 +11669,34 @@
    ]
   },
   {
+   "chord": "D♭m",
+   "alt": "C♯m",
+   "root": 1,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -5,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "C>C♯:1",
+    "E♭>E:1"
+   ],
+   "tdMoves": [
+    "C>C♯:15",
+    "E♭>E:15"
+   ]
+  },
+  {
    "chord": "E♭m",
    "alt": "D♯m",
    "root": 3,
@@ -11712,9 +11740,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>A:1",
     "E♭>F:2"
@@ -11722,64 +11750,6 @@
    "tdMoves": [
     "A♭>F:5",
     "E♭>A:25"
-   ]
-  },
-  {
-   "chord": "D♭m",
-   "alt": "C♯m",
-   "root": 1,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -5,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "C>C♯:1",
-    "E♭>E:1"
-   ],
-   "tdMoves": [
-    "C>C♯:15",
-    "E♭>E:15"
-   ]
-  },
-  {
-   "chord": "Gm",
-   "alt": "",
-   "root": 7,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -3,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>G:1",
-    "C>B♭:2",
-    "E♭>D:1"
-   ],
-   "tdMoves": [
-    "A♭>G:15",
-    "C>D:9",
-    "E♭>B♭:3"
    ]
   },
   {
@@ -11798,9 +11768,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>B♭:2",
     "C>D:2",
@@ -11828,9 +11798,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>F♯:2",
     "C>B♭:2",
@@ -11840,6 +11810,36 @@
     "A♭>F♯:9",
     "C>B♭:9",
     "E♭>C♯:9"
+   ]
+  },
+  {
+   "chord": "Gm",
+   "alt": "",
+   "root": 7,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -3,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A♭>G:1",
+    "C>B♭:2",
+    "E♭>D:1"
+   ],
+   "tdMoves": [
+    "A♭>G:15",
+    "C>D:9",
+    "E♭>B♭:3"
    ]
   },
   {
@@ -11901,6 +11901,36 @@
    ]
   },
   {
+   "chord": "G♭m",
+   "alt": "F♯m",
+   "root": 6,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -6,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "A♭>A:1",
+    "C>C♯:1",
+    "E♭>F♯:3"
+   ],
+   "tdMoves": [
+    "A♭>A:27",
+    "C>C♯:27",
+    "E♭>F♯:5"
+   ]
+  },
+  {
    "chord": "C♭",
    "alt": "B",
    "root": 11,
@@ -11916,9 +11946,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>F♯:2",
     "C>B:1"
@@ -11944,7 +11974,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -11954,6 +11984,66 @@
    "tdMoves": [
     "A♭>A:25",
     "E♭>E:25"
+   ]
+  },
+  {
+   "chord": "B♭♭",
+   "alt": "A",
+   "root": 9,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -5,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A♭>A:1",
+    "C>C♯:1",
+    "E♭>E:1"
+   ],
+   "tdMoves": [
+    "A♭>A:15",
+    "C>C♯:15",
+    "E♭>E:15"
+   ]
+  },
+  {
+   "chord": "G",
+   "alt": "",
+   "root": 7,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -3,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A♭>G:1",
+    "C>B:1",
+    "E♭>D:1"
+   ],
+   "tdMoves": [
+    "A♭>G:15",
+    "C>B:15",
+    "E♭>D:15"
    ]
   },
   {
@@ -11984,96 +12074,6 @@
     "A♭>F:5",
     "C>A:5",
     "E♭>D:27"
-   ]
-  },
-  {
-   "chord": "G♭m",
-   "alt": "F♯m",
-   "root": 6,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -6,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>A:1",
-    "C>C♯:1",
-    "E♭>F♯:3"
-   ],
-   "tdMoves": [
-    "A♭>A:27",
-    "C>C♯:27",
-    "E♭>F♯:5"
-   ]
-  },
-  {
-   "chord": "B♭♭",
-   "alt": "A",
-   "root": 9,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -5,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>A:1",
-    "C>C♯:1",
-    "E♭>E:1"
-   ],
-   "tdMoves": [
-    "A♭>A:15",
-    "C>C♯:15",
-    "E♭>E:15"
-   ]
-  },
-  {
-   "chord": "G",
-   "alt": "",
-   "root": 7,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -3,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>G:1",
-    "C>B:1",
-    "E♭>D:1"
-   ],
-   "tdMoves": [
-    "A♭>G:15",
-    "C>B:15",
-    "E♭>D:15"
    ]
   },
   {
@@ -12122,7 +12122,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -12284,9 +12284,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A♭>B♭:2",
     "B>C♯:2",
@@ -12314,9 +12314,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A♭>F♯:2",
     "B>B♭:1",
@@ -12383,6 +12383,34 @@
    ]
   },
   {
+   "chord": "E♭",
+   "alt": "D♯",
+   "root": 3,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -3,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "A♭>G:1",
+    "B>B♭:1"
+   ],
+   "tdMoves": [
+    "A♭>G:15",
+    "B>B♭:15"
+   ]
+  },
+  {
    "chord": "D♭",
    "alt": "C♯",
    "root": 1,
@@ -12426,9 +12454,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>F♯:2",
     "E♭>D:1"
@@ -12436,64 +12464,6 @@
    "tdMoves": [
     "A♭>D:25",
     "E♭>F♯:5"
-   ]
-  },
-  {
-   "chord": "E♭",
-   "alt": "D♯",
-   "root": 3,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -3,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "A♭>G:1",
-    "B>B♭:1"
-   ],
-   "tdMoves": [
-    "A♭>G:15",
-    "B>B♭:15"
-   ]
-  },
-  {
-   "chord": "B♭♭",
-   "alt": "A",
-   "root": 9,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -5,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>A:1",
-    "B>C♯:2",
-    "E♭>E:1"
-   ],
-   "tdMoves": [
-    "A♭>A:15",
-    "B>E:3",
-    "E♭>C♯:9"
    ]
   },
   {
@@ -12512,9 +12482,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>B♭:2",
     "B>C♯:2",
@@ -12542,9 +12512,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A♭>F♯:2",
     "B>A:2",
@@ -12553,6 +12523,36 @@
    "tdMoves": [
     "A♭>F♯:9",
     "B>A:9",
+    "E♭>C♯:9"
+   ]
+  },
+  {
+   "chord": "B♭♭",
+   "alt": "A",
+   "root": 9,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -5,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A♭>A:1",
+    "B>C♯:2",
+    "E♭>E:1"
+   ],
+   "tdMoves": [
+    "A♭>A:15",
+    "B>E:3",
     "E♭>C♯:9"
    ]
   },
@@ -12615,6 +12615,36 @@
    ]
   },
   {
+   "chord": "B♭",
+   "alt": "A♯",
+   "root": 10,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -2,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "A♭>F:3",
+    "B>B♭:1",
+    "E♭>D:1"
+   ],
+   "tdMoves": [
+    "A♭>F:5",
+    "B>B♭:27",
+    "E♭>D:27"
+   ]
+  },
+  {
    "chord": "Fm",
    "alt": "",
    "root": 5,
@@ -12630,9 +12660,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>C:1",
     "E♭>F:2"
@@ -12658,7 +12688,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -12668,6 +12698,66 @@
    "tdMoves": [
     "A♭>G:25",
     "E♭>D:25"
+   ]
+  },
+  {
+   "chord": "B♭♭m",
+   "alt": "Am",
+   "root": 9,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -5,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A♭>A:1",
+    "B>C:1",
+    "E♭>E:1"
+   ],
+   "tdMoves": [
+    "A♭>A:15",
+    "B>C:15",
+    "E♭>E:15"
+   ]
+  },
+  {
+   "chord": "Gm",
+   "alt": "",
+   "root": 7,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -3,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A♭>G:1",
+    "B>B♭:1",
+    "E♭>D:1"
+   ],
+   "tdMoves": [
+    "A♭>G:15",
+    "B>B♭:15",
+    "E♭>D:15"
    ]
   },
   {
@@ -12698,96 +12788,6 @@
     "A♭>A:27",
     "B>D:5",
     "E♭>F♯:5"
-   ]
-  },
-  {
-   "chord": "B♭",
-   "alt": "A♯",
-   "root": 10,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -2,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>F:3",
-    "B>B♭:1",
-    "E♭>D:1"
-   ],
-   "tdMoves": [
-    "A♭>F:5",
-    "B>B♭:27",
-    "E♭>D:27"
-   ]
-  },
-  {
-   "chord": "B♭♭m",
-   "alt": "Am",
-   "root": 9,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -5,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>A:1",
-    "B>C:1",
-    "E♭>E:1"
-   ],
-   "tdMoves": [
-    "A♭>A:15",
-    "B>C:15",
-    "E♭>E:15"
-   ]
-  },
-  {
-   "chord": "Gm",
-   "alt": "",
-   "root": 7,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -3,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A♭>G:1",
-    "B>B♭:1",
-    "E♭>D:1"
-   ],
-   "tdMoves": [
-    "A♭>G:15",
-    "B>B♭:15",
-    "E♭>D:15"
    ]
   },
   {
@@ -12836,7 +12836,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -12998,9 +12998,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A>A♭:1",
     "C♯>B:2",
@@ -13028,9 +13028,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A>B:2",
     "C♯>D:1",
@@ -13097,6 +13097,34 @@
    ]
   },
   {
+   "chord": "Dm",
+   "alt": "",
+   "root": 2,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    2,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "C♯>D:1",
+    "E>F:1"
+   ],
+   "tdMoves": [
+    "C♯>D:15",
+    "E>F:15"
+   ]
+  },
+  {
    "chord": "Em",
    "alt": "",
    "root": 4,
@@ -13140,9 +13168,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>B♭:1",
     "E>F♯:2"
@@ -13150,64 +13178,6 @@
    "tdMoves": [
     "A>F♯:5",
     "E>B♭:25"
-   ]
-  },
-  {
-   "chord": "Dm",
-   "alt": "",
-   "root": 2,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    2,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "C♯>D:1",
-    "E>F:1"
-   ],
-   "tdMoves": [
-    "C♯>D:15",
-    "E>F:15"
-   ]
-  },
-  {
-   "chord": "G♯m",
-   "alt": "A♭m",
-   "root": 8,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    4,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>A♭:1",
-    "C♯>B:2",
-    "E>E♭:1"
-   ],
-   "tdMoves": [
-    "A>A♭:15",
-    "C♯>E♭:9",
-    "E>B:3"
    ]
   },
   {
@@ -13226,9 +13196,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>B:2",
     "C♯>E♭:2",
@@ -13256,9 +13226,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>G:2",
     "C♯>B:2",
@@ -13268,6 +13238,36 @@
     "A>G:9",
     "C♯>B:9",
     "E>D:9"
+   ]
+  },
+  {
+   "chord": "G♯m",
+   "alt": "A♭m",
+   "root": 8,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    4,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A>A♭:1",
+    "C♯>B:2",
+    "E>E♭:1"
+   ],
+   "tdMoves": [
+    "A>A♭:15",
+    "C♯>E♭:9",
+    "E>B:3"
    ]
   },
   {
@@ -13329,6 +13329,36 @@
    ]
   },
   {
+   "chord": "Gm",
+   "alt": "",
+   "root": 7,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    1,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "A>B♭:1",
+    "C♯>D:1",
+    "E>G:3"
+   ],
+   "tdMoves": [
+    "A>B♭:27",
+    "C♯>D:27",
+    "E>G:5"
+   ]
+  },
+  {
    "chord": "C",
    "alt": "",
    "root": 0,
@@ -13344,9 +13374,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>G:2",
     "C♯>C:1"
@@ -13372,7 +13402,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -13382,6 +13412,66 @@
    "tdMoves": [
     "A>B♭:25",
     "E>F:25"
+   ]
+  },
+  {
+   "chord": "B♭",
+   "alt": "A♯",
+   "root": 10,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    2,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A>B♭:1",
+    "C♯>D:1",
+    "E>F:1"
+   ],
+   "tdMoves": [
+    "A>B♭:15",
+    "C♯>D:15",
+    "E>F:15"
+   ]
+  },
+  {
+   "chord": "G♯",
+   "alt": "A♭",
+   "root": 8,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    4,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A>A♭:1",
+    "C♯>C:1",
+    "E>E♭:1"
+   ],
+   "tdMoves": [
+    "A>A♭:15",
+    "C♯>C:15",
+    "E>E♭:15"
    ]
   },
   {
@@ -13412,96 +13502,6 @@
     "A>F♯:5",
     "C♯>B♭:5",
     "E>E♭:27"
-   ]
-  },
-  {
-   "chord": "Gm",
-   "alt": "",
-   "root": 7,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    1,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>B♭:1",
-    "C♯>D:1",
-    "E>G:3"
-   ],
-   "tdMoves": [
-    "A>B♭:27",
-    "C♯>D:27",
-    "E>G:5"
-   ]
-  },
-  {
-   "chord": "B♭",
-   "alt": "A♯",
-   "root": 10,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    2,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>B♭:1",
-    "C♯>D:1",
-    "E>F:1"
-   ],
-   "tdMoves": [
-    "A>B♭:15",
-    "C♯>D:15",
-    "E>F:15"
-   ]
-  },
-  {
-   "chord": "G♯",
-   "alt": "A♭",
-   "root": 8,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    4,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>A♭:1",
-    "C♯>C:1",
-    "E>E♭:1"
-   ],
-   "tdMoves": [
-    "A>A♭:15",
-    "C♯>C:15",
-    "E>E♭:15"
    ]
   },
   {
@@ -13550,7 +13550,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -13712,9 +13712,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A>B:2",
     "C>D:2",
@@ -13742,9 +13742,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "A>G:2",
     "C>B:1",
@@ -13811,6 +13811,34 @@
    ]
   },
   {
+   "chord": "E",
+   "alt": "",
+   "root": 4,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    4,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "A>A♭:1",
+    "C>B:1"
+   ],
+   "tdMoves": [
+    "A>A♭:15",
+    "C>B:15"
+   ]
+  },
+  {
    "chord": "D",
    "alt": "",
    "root": 2,
@@ -13854,9 +13882,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>G:2",
     "E>E♭:1"
@@ -13864,64 +13892,6 @@
    "tdMoves": [
     "A>E♭:25",
     "E>G:5"
-   ]
-  },
-  {
-   "chord": "E",
-   "alt": "",
-   "root": 4,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    4,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "A>A♭:1",
-    "C>B:1"
-   ],
-   "tdMoves": [
-    "A>A♭:15",
-    "C>B:15"
-   ]
-  },
-  {
-   "chord": "B♭",
-   "alt": "A♯",
-   "root": 10,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    2,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>B♭:1",
-    "C>D:2",
-    "E>F:1"
-   ],
-   "tdMoves": [
-    "A>B♭:15",
-    "C>F:3",
-    "E>D:9"
    ]
   },
   {
@@ -13940,9 +13910,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>B:2",
     "C>D:2",
@@ -13970,9 +13940,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "A>G:2",
     "C>B♭:2",
@@ -13981,6 +13951,36 @@
    "tdMoves": [
     "A>G:9",
     "C>B♭:9",
+    "E>D:9"
+   ]
+  },
+  {
+   "chord": "B♭",
+   "alt": "A♯",
+   "root": 10,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    2,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A>B♭:1",
+    "C>D:2",
+    "E>F:1"
+   ],
+   "tdMoves": [
+    "A>B♭:15",
+    "C>F:3",
     "E>D:9"
    ]
   },
@@ -14043,6 +14043,36 @@
    ]
   },
   {
+   "chord": "B",
+   "alt": "",
+   "root": 11,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    5,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "A>F♯:3",
+    "C>B:1",
+    "E>E♭:1"
+   ],
+   "tdMoves": [
+    "A>F♯:5",
+    "C>B:27",
+    "E>E♭:27"
+   ]
+  },
+  {
    "chord": "F♯m",
    "alt": "G♭m",
    "root": 6,
@@ -14058,9 +14088,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C>C♯:1",
     "E>F♯:2"
@@ -14086,7 +14116,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -14096,6 +14126,66 @@
    "tdMoves": [
     "A>A♭:25",
     "E>E♭:25"
+   ]
+  },
+  {
+   "chord": "B♭m",
+   "alt": "A♯m",
+   "root": 10,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    2,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A>B♭:1",
+    "C>C♯:1",
+    "E>F:1"
+   ],
+   "tdMoves": [
+    "A>B♭:15",
+    "C>C♯:15",
+    "E>F:15"
+   ]
+  },
+  {
+   "chord": "G♯m",
+   "alt": "A♭m",
+   "root": 8,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    4,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "A>A♭:1",
+    "C>B:1",
+    "E>E♭:1"
+   ],
+   "tdMoves": [
+    "A>A♭:15",
+    "C>B:15",
+    "E>E♭:15"
    ]
   },
   {
@@ -14126,96 +14216,6 @@
     "A>B♭:27",
     "C>E♭:5",
     "E>G:5"
-   ]
-  },
-  {
-   "chord": "B",
-   "alt": "",
-   "root": 11,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    5,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>F♯:3",
-    "C>B:1",
-    "E>E♭:1"
-   ],
-   "tdMoves": [
-    "A>F♯:5",
-    "C>B:27",
-    "E>E♭:27"
-   ]
-  },
-  {
-   "chord": "B♭m",
-   "alt": "A♯m",
-   "root": 10,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    2,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>B♭:1",
-    "C>C♯:1",
-    "E>F:1"
-   ],
-   "tdMoves": [
-    "A>B♭:15",
-    "C>C♯:15",
-    "E>F:15"
-   ]
-  },
-  {
-   "chord": "G♯m",
-   "alt": "A♭m",
-   "root": 8,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    4,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "A>A♭:1",
-    "C>B:1",
-    "E>E♭:1"
-   ],
-   "tdMoves": [
-    "A>A♭:15",
-    "C>B:15",
-    "E>E♭:15"
    ]
   },
   {
@@ -14264,7 +14264,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -14426,9 +14426,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B♭>A:1",
     "D>C:2",
@@ -14456,9 +14456,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B♭>C:2",
     "D>E♭:1",
@@ -14525,6 +14525,34 @@
    ]
   },
   {
+   "chord": "E♭m",
+   "alt": "D♯m",
+   "root": 3,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -3,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "D>E♭:1",
+    "F>F♯:1"
+   ],
+   "tdMoves": [
+    "D>E♭:15",
+    "F>F♯:15"
+   ]
+  },
+  {
    "chord": "Fm",
    "alt": "",
    "root": 5,
@@ -14568,9 +14596,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>B:1",
     "F>G:2"
@@ -14578,64 +14606,6 @@
    "tdMoves": [
     "B♭>G:5",
     "F>B:25"
-   ]
-  },
-  {
-   "chord": "E♭m",
-   "alt": "D♯m",
-   "root": 3,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -3,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "D>E♭:1",
-    "F>F♯:1"
-   ],
-   "tdMoves": [
-    "D>E♭:15",
-    "F>F♯:15"
-   ]
-  },
-  {
-   "chord": "Am",
-   "alt": "",
-   "root": 9,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -1,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>A:1",
-    "D>C:2",
-    "F>E:1"
-   ],
-   "tdMoves": [
-    "B♭>A:15",
-    "D>E:9",
-    "F>C:3"
    ]
   },
   {
@@ -14654,9 +14624,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>A♭:2",
     "D>C:2",
@@ -14684,9 +14654,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>C:2",
     "D>E:2",
@@ -14696,6 +14666,36 @@
     "B♭>C:9",
     "D>E:9",
     "F>G:9"
+   ]
+  },
+  {
+   "chord": "Am",
+   "alt": "",
+   "root": 9,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -1,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B♭>A:1",
+    "D>C:2",
+    "F>E:1"
+   ],
+   "tdMoves": [
+    "B♭>A:15",
+    "D>E:9",
+    "F>C:3"
    ]
   },
   {
@@ -14757,6 +14757,36 @@
    ]
   },
   {
+   "chord": "A♭m",
+   "alt": "G♯m",
+   "root": 8,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -4,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "B♭>B:1",
+    "D>E♭:1",
+    "F>A♭:3"
+   ],
+   "tdMoves": [
+    "B♭>B:27",
+    "D>E♭:27",
+    "F>A♭:5"
+   ]
+  },
+  {
    "chord": "D♭",
    "alt": "C♯",
    "root": 1,
@@ -14772,9 +14802,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>A♭:2",
     "D>C♯:1"
@@ -14800,7 +14830,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -14810,6 +14840,66 @@
    "tdMoves": [
     "B♭>B:25",
     "F>F♯:25"
+   ]
+  },
+  {
+   "chord": "A",
+   "alt": "",
+   "root": 9,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -1,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B♭>A:1",
+    "D>C♯:1",
+    "F>E:1"
+   ],
+   "tdMoves": [
+    "B♭>A:15",
+    "D>C♯:15",
+    "F>E:15"
+   ]
+  },
+  {
+   "chord": "C♭",
+   "alt": "B",
+   "root": 11,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -3,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B♭>B:1",
+    "D>E♭:1",
+    "F>F♯:1"
+   ],
+   "tdMoves": [
+    "B♭>B:15",
+    "D>E♭:15",
+    "F>F♯:15"
    ]
   },
   {
@@ -14840,96 +14930,6 @@
     "B♭>G:5",
     "D>B:5",
     "F>E:27"
-   ]
-  },
-  {
-   "chord": "A♭m",
-   "alt": "G♯m",
-   "root": 8,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -4,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>B:1",
-    "D>E♭:1",
-    "F>A♭:3"
-   ],
-   "tdMoves": [
-    "B♭>B:27",
-    "D>E♭:27",
-    "F>A♭:5"
-   ]
-  },
-  {
-   "chord": "A",
-   "alt": "",
-   "root": 9,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -1,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>A:1",
-    "D>C♯:1",
-    "F>E:1"
-   ],
-   "tdMoves": [
-    "B♭>A:15",
-    "D>C♯:15",
-    "F>E:15"
-   ]
-  },
-  {
-   "chord": "C♭",
-   "alt": "B",
-   "root": 11,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -3,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>B:1",
-    "D>E♭:1",
-    "F>F♯:1"
-   ],
-   "tdMoves": [
-    "B♭>B:15",
-    "D>E♭:15",
-    "F>F♯:15"
    ]
   },
   {
@@ -14978,7 +14978,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -15140,9 +15140,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B♭>A♭:2",
     "C♯>C:1",
@@ -15170,9 +15170,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B♭>C:2",
     "C♯>E♭:2",
@@ -15239,6 +15239,34 @@
    ]
   },
   {
+   "chord": "F",
+   "alt": "",
+   "root": 5,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -1,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "B♭>A:1",
+    "C♯>C:1"
+   ],
+   "tdMoves": [
+    "B♭>A:15",
+    "C♯>C:15"
+   ]
+  },
+  {
    "chord": "E♭",
    "alt": "D♯",
    "root": 3,
@@ -15282,9 +15310,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>A♭:2",
     "F>E:1"
@@ -15292,64 +15320,6 @@
    "tdMoves": [
     "B♭>E:25",
     "F>A♭:5"
-   ]
-  },
-  {
-   "chord": "F",
-   "alt": "",
-   "root": 5,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -1,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "B♭>A:1",
-    "C♯>C:1"
-   ],
-   "tdMoves": [
-    "B♭>A:15",
-    "C♯>C:15"
-   ]
-  },
-  {
-   "chord": "C♭",
-   "alt": "B",
-   "root": 11,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    -3,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>B:1",
-    "C♯>E♭:2",
-    "F>F♯:1"
-   ],
-   "tdMoves": [
-    "B♭>B:15",
-    "C♯>F♯:3",
-    "F>E♭:9"
    ]
   },
   {
@@ -15368,9 +15338,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>A♭:2",
     "C♯>B:2",
@@ -15398,9 +15368,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B♭>C:2",
     "C♯>E♭:2",
@@ -15410,6 +15380,36 @@
     "B♭>C:9",
     "C♯>E♭:9",
     "F>G:9"
+   ]
+  },
+  {
+   "chord": "C♭",
+   "alt": "B",
+   "root": 11,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    -3,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B♭>B:1",
+    "C♯>E♭:2",
+    "F>F♯:1"
+   ],
+   "tdMoves": [
+    "B♭>B:15",
+    "C♯>F♯:3",
+    "F>E♭:9"
    ]
   },
   {
@@ -15471,6 +15471,36 @@
    ]
   },
   {
+   "chord": "C",
+   "alt": "",
+   "root": 0,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    0,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "B♭>G:3",
+    "C♯>C:1",
+    "F>E:1"
+   ],
+   "tdMoves": [
+    "B♭>G:5",
+    "C♯>C:27",
+    "F>E:27"
+   ]
+  },
+  {
    "chord": "Gm",
    "alt": "",
    "root": 7,
@@ -15486,9 +15516,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "C♯>D:1",
     "F>G:2"
@@ -15514,7 +15544,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -15524,6 +15554,66 @@
    "tdMoves": [
     "B♭>A:25",
     "F>E:25"
+   ]
+  },
+  {
+   "chord": "C♭m",
+   "alt": "Bm",
+   "root": 11,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -3,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B♭>B:1",
+    "C♯>D:1",
+    "F>F♯:1"
+   ],
+   "tdMoves": [
+    "B♭>B:15",
+    "C♯>D:15",
+    "F>F♯:15"
+   ]
+  },
+  {
+   "chord": "Am",
+   "alt": "",
+   "root": 9,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    -1,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B♭>A:1",
+    "C♯>C:1",
+    "F>E:1"
+   ],
+   "tdMoves": [
+    "B♭>A:15",
+    "C♯>C:15",
+    "F>E:15"
    ]
   },
   {
@@ -15554,96 +15644,6 @@
     "B♭>B:27",
     "C♯>E:5",
     "F>A♭:5"
-   ]
-  },
-  {
-   "chord": "C",
-   "alt": "",
-   "root": 0,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    0,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>G:3",
-    "C♯>C:1",
-    "F>E:1"
-   ],
-   "tdMoves": [
-    "B♭>G:5",
-    "C♯>C:27",
-    "F>E:27"
-   ]
-  },
-  {
-   "chord": "Am",
-   "alt": "",
-   "root": 9,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -1,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>A:1",
-    "C♯>C:1",
-    "F>E:1"
-   ],
-   "tdMoves": [
-    "B♭>A:15",
-    "C♯>C:15",
-    "F>E:15"
-   ]
-  },
-  {
-   "chord": "C♭m",
-   "alt": "Bm",
-   "root": 11,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    -3,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B♭>B:1",
-    "C♯>D:1",
-    "F>F♯:1"
-   ],
-   "tdMoves": [
-    "B♭>B:15",
-    "C♯>D:15",
-    "F>F♯:15"
    ]
   },
   {
@@ -15692,7 +15692,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -15854,9 +15854,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B>B♭:1",
     "E♭>C♯:2",
@@ -15884,9 +15884,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B>C♯:2",
     "E♭>E:1",
@@ -15953,6 +15953,34 @@
    ]
   },
   {
+   "chord": "Em",
+   "alt": "",
+   "root": 4,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    4,
+    -1
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "E♭>E:1",
+    "F♯>G:1"
+   ],
+   "tdMoves": [
+    "E♭>E:15",
+    "F♯>G:15"
+   ]
+  },
+  {
    "chord": "F♯m",
    "alt": "G♭m",
    "root": 6,
@@ -15996,9 +16024,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>C:1",
     "F♯>A♭:2"
@@ -16006,64 +16034,6 @@
    "tdMoves": [
     "B>A♭:5",
     "F♯>C:25"
-   ]
-  },
-  {
-   "chord": "Em",
-   "alt": "",
-   "root": 4,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    4,
-    -1
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "E♭>E:1",
-    "F♯>G:1"
-   ],
-   "tdMoves": [
-    "E♭>E:15",
-    "F♯>G:15"
-   ]
-  },
-  {
-   "chord": "A♯m",
-   "alt": "B♭m",
-   "root": 10,
-   "kind": "m",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    6,
-    0
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>B♭:1",
-    "E♭>C♯:2",
-    "F♯>F:1"
-   ],
-   "tdMoves": [
-    "B>B♭:15",
-    "E♭>F:9",
-    "F♯>C♯:3"
    ]
   },
   {
@@ -16082,9 +16052,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>A:2",
     "E♭>C♯:2",
@@ -16112,9 +16082,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>C♯:2",
     "E♭>F:2",
@@ -16124,6 +16094,36 @@
     "B>C♯:9",
     "E♭>F:9",
     "F♯>A♭:9"
+   ]
+  },
+  {
+   "chord": "A♯m",
+   "alt": "B♭m",
+   "root": 10,
+   "kind": "m",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    6,
+    0
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B>B♭:1",
+    "E♭>C♯:2",
+    "F♯>F:1"
+   ],
+   "tdMoves": [
+    "B>B♭:15",
+    "E♭>F:9",
+    "F♯>C♯:3"
    ]
   },
   {
@@ -16185,6 +16185,36 @@
    ]
   },
   {
+   "chord": "Am",
+   "alt": "",
+   "root": 9,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    3,
+    -1
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "B>C:1",
+    "E♭>E:1",
+    "F♯>A:3"
+   ],
+   "tdMoves": [
+    "B>C:27",
+    "E♭>E:27",
+    "F♯>A:5"
+   ]
+  },
+  {
    "chord": "D",
    "alt": "",
    "root": 2,
@@ -16200,9 +16230,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>A:2",
     "E♭>D:1"
@@ -16228,7 +16258,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -16238,6 +16268,66 @@
    "tdMoves": [
     "B>C:25",
     "F♯>G:25"
+   ]
+  },
+  {
+   "chord": "A♯",
+   "alt": "B♭",
+   "root": 10,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    6,
+    1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B>B♭:1",
+    "E♭>D:1",
+    "F♯>F:1"
+   ],
+   "tdMoves": [
+    "B>B♭:15",
+    "E♭>D:15",
+    "F♯>F:15"
+   ]
+  },
+  {
+   "chord": "C",
+   "alt": "",
+   "root": 0,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    4,
+    -1
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B>C:1",
+    "E♭>E:1",
+    "F♯>G:1"
+   ],
+   "tdMoves": [
+    "B>C:15",
+    "E♭>E:15",
+    "F♯>G:15"
    ]
   },
   {
@@ -16268,96 +16358,6 @@
     "B>A♭:5",
     "E♭>C:5",
     "F♯>F:27"
-   ]
-  },
-  {
-   "chord": "Am",
-   "alt": "",
-   "root": 9,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    3,
-    -1
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>C:1",
-    "E♭>E:1",
-    "F♯>A:3"
-   ],
-   "tdMoves": [
-    "B>C:27",
-    "E♭>E:27",
-    "F♯>A:5"
-   ]
-  },
-  {
-   "chord": "A♯",
-   "alt": "B♭",
-   "root": 10,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    6,
-    1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>B♭:1",
-    "E♭>D:1",
-    "F♯>F:1"
-   ],
-   "tdMoves": [
-    "B>B♭:15",
-    "E♭>D:15",
-    "F♯>F:15"
-   ]
-  },
-  {
-   "chord": "C",
-   "alt": "",
-   "root": 0,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    4,
-    -1
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>C:1",
-    "E♭>E:1",
-    "F♯>G:1"
-   ],
-   "tdMoves": [
-    "B>C:15",
-    "E♭>E:15",
-    "F♯>G:15"
    ]
   },
   {
@@ -16406,7 +16406,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [
@@ -16568,9 +16568,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B>A:2",
     "D>C♯:1",
@@ -16598,9 +16598,9 @@
    "shared": 0,
    "vl": 5,
    "td": 7.9248,
-   "td12": 7.9458,
+   "td12": 4.8066,
    "tdKey": 0,
-   "group": "leap, remote",
+   "group": "leap, near",
    "vlMoves": [
     "B>C♯:2",
     "D>E:2",
@@ -16667,6 +16667,34 @@
    ]
   },
   {
+   "chord": "F♯",
+   "alt": "G♭",
+   "root": 6,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    6,
+    0
+   ],
+   "shared": 1,
+   "vl": 2,
+   "td": 7.8138,
+   "td12": 5.5427,
+   "tdKey": 4.6439,
+   "group": "smooth, far",
+   "vlMoves": [
+    "B>B♭:1",
+    "D>C♯:1"
+   ],
+   "tdMoves": [
+    "B>B♭:15",
+    "D>C♯:15"
+   ]
+  },
+  {
    "chord": "E",
    "alt": "",
    "root": 4,
@@ -16710,9 +16738,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 4.6439,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>A:2",
     "F♯>F:1"
@@ -16720,64 +16748,6 @@
    "tdMoves": [
     "B>F:25",
     "F♯>A:5"
-   ]
-  },
-  {
-   "chord": "F♯",
-   "alt": "G♭",
-   "root": 6,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    6,
-    0
-   ],
-   "shared": 1,
-   "vl": 2,
-   "td": 7.8138,
-   "td12": 8.0748,
-   "tdKey": 4.6439,
-   "group": "smooth, remote",
-   "vlMoves": [
-    "B>B♭:1",
-    "D>C♯:1"
-   ],
-   "tdMoves": [
-    "B>B♭:15",
-    "D>C♯:15"
-   ]
-  },
-  {
-   "chord": "C",
-   "alt": "",
-   "root": 0,
-   "kind": "",
-   "order": 1,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    4,
-    -1
-   ],
-   "shared": 0,
-   "vl": 4,
-   "td": 8.6618,
-   "td12": 8.8114,
-   "tdKey": 3.9069,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>C:1",
-    "D>E:2",
-    "F♯>G:1"
-   ],
-   "tdMoves": [
-    "B>C:15",
-    "D>G:3",
-    "F♯>E:9"
    ]
   },
   {
@@ -16796,9 +16766,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>A:2",
     "D>C:2",
@@ -16826,9 +16796,9 @@
    "shared": 0,
    "vl": 6,
    "td": 9.5098,
-   "td12": 9.5154,
+   "td12": 7.2292,
    "tdKey": 3.9069,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "B>C♯:2",
     "D>E:2",
@@ -16838,6 +16808,36 @@
     "B>C♯:9",
     "D>E:9",
     "F♯>A♭:9"
+   ]
+  },
+  {
+   "chord": "C",
+   "alt": "",
+   "root": 0,
+   "kind": "",
+   "order": 1,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    4,
+    -1
+   ],
+   "shared": 0,
+   "vl": 4,
+   "td": 8.6618,
+   "td12": 8.4412,
+   "tdKey": 3.9069,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B>C:1",
+    "D>E:2",
+    "F♯>G:1"
+   ],
+   "tdMoves": [
+    "B>C:15",
+    "D>G:3",
+    "F♯>E:9"
    ]
   },
   {
@@ -16899,6 +16899,36 @@
    ]
   },
   {
+   "chord": "C♯",
+   "alt": "D♭",
+   "root": 1,
+   "kind": "",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "up",
+    7,
+    0
+   ],
+   "shared": 0,
+   "vl": 5,
+   "td": 11.8317,
+   "td12": 6.5126,
+   "tdKey": 6.9658,
+   "group": "leap, far",
+   "vlMoves": [
+    "B>A♭:3",
+    "D>C♯:1",
+    "F♯>F:1"
+   ],
+   "tdMoves": [
+    "B>A♭:5",
+    "D>C♯:27",
+    "F♯>F:27"
+   ]
+  },
+  {
    "chord": "G♯m",
    "alt": "A♭m",
    "root": 8,
@@ -16914,9 +16944,9 @@
    "shared": 1,
    "vl": 3,
    "td": 6.9658,
-   "td12": 7.692,
+   "td12": 7.2092,
    "tdKey": 6.9658,
-   "group": "leap, remote",
+   "group": "leap, far",
    "vlMoves": [
     "D>E♭:1",
     "F♯>A♭:2"
@@ -16942,7 +16972,7 @@
    "shared": 1,
    "vl": 2,
    "td": 9.2877,
-   "td12": 8.0748,
+   "td12": 7.6077,
    "tdKey": 6.9658,
    "group": "smooth, remote",
    "vlMoves": [
@@ -16952,6 +16982,66 @@
    "tdMoves": [
     "B>B♭:25",
     "F♯>F:25"
+   ]
+  },
+  {
+   "chord": "Cm",
+   "alt": "",
+   "root": 0,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    4,
+    -2
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B>C:1",
+    "D>E♭:1",
+    "F♯>G:1"
+   ],
+   "tdMoves": [
+    "B>C:15",
+    "D>E♭:15",
+    "F♯>G:15"
+   ]
+  },
+  {
+   "chord": "A♯m",
+   "alt": "B♭m",
+   "root": 10,
+   "kind": "m",
+   "order": 2,
+   "numeral": "",
+   "home": false,
+   "place": [
+    "dn",
+    6,
+    0
+   ],
+   "shared": 0,
+   "vl": 3,
+   "td": 11.7207,
+   "td12": 7.9979,
+   "tdKey": 6.9658,
+   "group": "leap, remote",
+   "vlMoves": [
+    "B>B♭:1",
+    "D>C♯:1",
+    "F♯>F:1"
+   ],
+   "tdMoves": [
+    "B>B♭:15",
+    "D>C♯:15",
+    "F♯>F:15"
    ]
   },
   {
@@ -16982,96 +17072,6 @@
     "B>C:27",
     "D>F:5",
     "F♯>A:5"
-   ]
-  },
-  {
-   "chord": "C♯",
-   "alt": "D♭",
-   "root": 1,
-   "kind": "",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "up",
-    7,
-    0
-   ],
-   "shared": 0,
-   "vl": 5,
-   "td": 11.8317,
-   "td12": 10.53,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>A♭:3",
-    "D>C♯:1",
-    "F♯>F:1"
-   ],
-   "tdMoves": [
-    "B>A♭:5",
-    "D>C♯:27",
-    "F♯>F:27"
-   ]
-  },
-  {
-   "chord": "A♯m",
-   "alt": "B♭m",
-   "root": 10,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    6,
-    0
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>B♭:1",
-    "D>C♯:1",
-    "F♯>F:1"
-   ],
-   "tdMoves": [
-    "B>B♭:15",
-    "D>C♯:15",
-    "F♯>F:15"
-   ]
-  },
-  {
-   "chord": "Cm",
-   "alt": "",
-   "root": 0,
-   "kind": "m",
-   "order": 2,
-   "numeral": "",
-   "home": false,
-   "place": [
-    "dn",
-    4,
-    -2
-   ],
-   "shared": 0,
-   "vl": 3,
-   "td": 11.7207,
-   "td12": 12.1122,
-   "tdKey": 6.9658,
-   "group": "leap, remote",
-   "vlMoves": [
-    "B>C:1",
-    "D>E♭:1",
-    "F♯>G:1"
-   ],
-   "tdMoves": [
-    "B>C:15",
-    "D>E♭:15",
-    "F♯>G:15"
    ]
   },
   {
@@ -17120,7 +17120,7 @@
    "shared": 0,
    "vl": 6,
    "td": 13.9316,
-   "td12": 15.7104,
+   "td12": 9.6644,
    "tdKey": 10.8727,
    "group": "leap, remote",
    "vlMoves": [

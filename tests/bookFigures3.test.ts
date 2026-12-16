@@ -157,7 +157,7 @@ describe('Chapter 16 and Breakout B: the rings, the two rulers', () => {
   it('the two rulers from C: VL, TD₁₂, TD pure and the band, as the chapter’s table', () => {
     const want: [string, number, number, number, string][] = [['Am', 2, 3.17, 3.17, 'near'], ['Cm', 1, 4.04, 4.64, 'near'], ['Em', 1, 4.04, 3.91, 'near'],
       ['E', 2, 4.74, 6.97, 'near'], ['A♭', 2, 4.74, 6.97, 'near'], ['F', 3, 4.77, 4.75, 'near'], ['G', 3, 4.77, 4.75, 'near'], ['A♭m', 3, 6.34, 10.87, 'far'],
-      ['E♭', 3, 7.69, 6.97, 'remote'], ['A', 3, 7.69, 6.97, 'remote'], ['Dm', 5, 7.95, 7.92, 'remote'], ['Fm', 2, 8.07, 7.81, 'remote'], ['C♯m', 2, 8.07, 9.29, 'remote'], ['B♭', 6, 9.52, 9.51, 'remote']];
+      ['E♭', 3, 7.21, 6.97, 'far'], ['A', 3, 7.21, 6.97, 'far'], ['Dm', 5, 4.81, 7.92, 'near'], ['Fm', 2, 5.54, 7.81, 'far'], ['C♯m', 2, 7.61, 9.29, 'remote'], ['B♭', 6, 7.23, 9.51, 'far']];   // (TD₁₂ redefined 2026-12-16, SPEC §4)
     for (const [to, v, t12, pure, band] of want) {
       const r = rulers('C', to);
       expect([to, r.vl, +r.td12.toFixed(2), +r.pure.toFixed(2), r.band]).toEqual([to, v, t12, pure, band]);
@@ -166,7 +166,9 @@ describe('Chapter 16 and Breakout B: the rings, the two rulers', () => {
     // the two pairings part: C to G, VL sends C to B, TD₁₂ sends C to D
     expect(rulers('C', 'G').vlMove.moves.map(m => `${m.from}→${m.to}`)).toEqual(['C→B', 'E→D']);
     expect(rulers('C', 'G').prices.map(m => `${m.from}→${m.to} ${m.price.toFixed(2)}`).sort()).toEqual(['C→D 3.17', 'E→B 1.60']);
-    expect(rulers('C', 'Fm').prices.map(m => m.price.toFixed(2))).toEqual(['4.04', '4.04']);
+    // F minor: C held; E to A♭ (4 frets, 2.37) and G to F (10 frets, 3.17). D minor: three 4ths and 5ths at 1.60
+    expect(rulers('C', 'Fm').prices.map(m => m.price.toFixed(2))).toEqual(['2.37', '3.17']);
+    expect(rulers('C', 'Dm').prices.map(m => m.price.toFixed(2))).toEqual(['1.60', '1.60', '1.60']);
   });
 });
 
@@ -310,7 +312,7 @@ describe('the figures in a page answer their controls', () => {
     expect(r.el.querySelector('.book-readout')!.textContent).toMatch(/^11 chords keep no note of C/);
     const t = await mount('two-rulers', { key: 'C' });
     (t.el.querySelector('.book-seg button[data-v="Fm"]') as HTMLButtonElement).click();
-    expect(t.el.querySelector(':scope > .book-readout')!.textContent).toMatch(/^C to Fm: VL 2, TD₁₂ 8\.07, remote/);
+    expect(t.el.querySelector(':scope > .book-readout')!.textContent).toMatch(/^C to Fm: VL 2, TD₁₂ 5\.54, far/);
     const x = await mount('neck-sixths', { key: 'C' }, 'intermediate');
     expect(x.el.querySelectorAll('.book-mute-x').length).toBe(1);
     for (let i = 0; i < 2; i++) (x.el.querySelector('.book-btn[aria-label="Next step"]') as HTMLButtonElement).click();

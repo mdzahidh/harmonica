@@ -35,7 +35,7 @@ Three rules hold the structure together:
 
 | File | What it holds |
 |---|---|
-| `cd.ts` | Chord distance: the lattice (a, b) = 3ᵃ·5ᵇ, spelling, VL, TD, TD₁₂, neighborhoods. A port of `CD` in `reference/book_widgets.js` |
+| `cd.ts` | Chord distance: the lattice (a, b) = 3ᵃ·5ᵇ, spelling, VL, TD, TD₁₂, neighborhoods. A port of `CD` in `reference/book_widgets.js`, except TD₁₂, redefined 2026-12-16 (SPEC §4): a function of the pitch classes alone, shared notes held, the rest linked at the least fret price (`tests/td12.test.ts` against a brute force); golden/ follows it |
 | `map.ts` | The drawn map for a home chord (SPEC §6), without the DOM |
 | `colour.ts`, `palette.ts` | The color code (SPEC §7) and its locked defaults |
 | `physics.ts` | The key-story maths, a port of `reference/key-story/physics.mjs` |

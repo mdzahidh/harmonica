@@ -1,12 +1,12 @@
 ---
 title: Tonal distance (TD and TD₁₂)
-summary: Tonal distance is this app's own measure of how far apart two notes or chords are, from the simplicity of the ratios between them; the figure on screen is its version on the frets, TD₁₂.
+summary: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
 group: The map
 ---
 
 TD is this app's own measure. For two notes it is log₂ of the interval's odd limit, a notion from Harry Partch; for two chords it adds that up over the voices. It is a model, not a standard unit.
 
-**The figure on screen is TD₁₂**, the same measure on the frets. A fret cannot tell G♯ from A♭, so each move is priced by its fret step, not by one pure ratio. Mostly the two agree closely (C → G: 4.75 pure, 4.77 on the frets). Where a fret step can stand for a simpler ratio than the spelling says, they part: C → E is TD 6.97 but TD₁₂ 4.74, because C → G♯ is 25/16 as spelled (log₂25 = 4.64) while its fret step, 8 frets, is priced with the simpler 8/5 in view (2.37). In this article plain TD is the pure measure.
+**The figure on screen is TD₁₂**, the same measure on the frets. On the guitar a note is one fret: the map may draw a note in more than one place (C major's two D's, a comma apart), and G♯ and A♭ are one fret, but on the neck each is one note. So TD₁₂ holds the notes two chords share, links the others at the least total price, and prices each link by its fret step, not by one pure ratio. Mostly the two agree closely (C → G: 4.75 pure, 4.77 on the frets). Where a fret step can stand for a simpler ratio than the spelling says, they part: C → E is TD 6.97 but TD₁₂ 4.74, because C → G♯ is 25/16 as spelled (log₂25 = 4.64) while its fret step, 8 frets, is priced with the simpler 8/5 in view (2.37). In this article plain TD is the pure measure.
 
 **Between two notes:** how simple the ratio between them is. Notes that sit low in one harmonic series have a small TD: C and G (a 5th), C and E (a major 3rd). A half step or a tritone has a large TD, even though it is a short reach on the neck.
 
@@ -27,4 +27,4 @@ TD is this app's own measure. For two notes it is log₂ of the interval's odd l
 
 - C → G: the cheapest pairing holds G and moves C up a whole step to D (9/8: log₂9 = 3.17) and E up a 5th to B (1.58): 3.17 + 1.58 = 4.75. Moving all three voices up a 5th costs the same; the app keeps the pairing that holds a note. VL’s pairing, C → B and E → D, would cost log₂15 + log₂9 = 3.91 + 3.17 = 7.08.
 
-**TD₁₂.** On the guitar (12-TET) each move is priced at the expected t of the ratios its fret step could stand for (σ = 15¢). That is why G♯ and A♭, one fret, cost the same. For C → G it is 4.77, against 4.75 pure.
+**TD₁₂.** On the guitar (12-TET) each link is priced at the expected t of the ratios its fret step could stand for (σ = 15¢). That is why G♯ and A♭, one fret, cost the same. The shared notes are held, and the rest are linked at the least total price, so TD₁₂ depends on the two chords' notes alone. For C → G it is 4.77, against 4.75 pure; for C → Dm it is 4.81 (three 4ths and 5ths), against 7.92 pure, where the D a 5th above G and the D under F and A are two points a comma apart.

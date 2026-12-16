@@ -192,7 +192,7 @@ either diagram to hear the change voiced by that pairing.
 
 **Parameters.** `key=C` (the home chord of the key is the first chord).
 
-**Numbers** (from `vl`, `td` and `td12` in `src/core/cd.ts`, computed 2026-12-15; the test compares the chapter's
+**Numbers** (from `vl`, `td` and `td12` in `src/core/cd.ts`, recomputed 2026-12-16 after TD₁₂'s redefinition, SPEC §4; the test compares the chapter's
 table with them).
 - Price of a move by its fret step, `etdFret`: 0 → 0.00; 1, 11 → 4.04; 2, 10 → 3.17; 3, 9 → 2.46; 4, 8 → 2.37;
   5, 7 → 1.60; 6 → 5.24.
@@ -208,12 +208,12 @@ table with them).
 | F | 3 | E → F, G → A | 4.77 | E → A (1.60), G → F (3.17) | 4.75 | near |
 | G | 3 | C → B, E → D | 4.77 | C → D (3.17), E → B (1.60) | 4.75 | near |
 | A♭m | 3 | C → B, E → E♭, G → A♭ | 6.34 | C → A♭ (2.37), E → B (1.60), G → E♭ (2.37) | 10.87 | far |
-| E♭ | 3 | C → B♭, E → E♭ | 7.69 | C → E♭ (2.46), E → B♭ (5.24) | 6.97 | remote |
-| A | 3 | C → C♯, G → A | 7.69 | C → A (2.46), G → C♯ (5.24) | 6.97 | remote |
-| Dm | 5 | C → D, E → F, G → A | 7.95 | C → D (3.17), E → A (1.60), G → F (3.17) | 7.92 | remote |
-| Fm | 2 | E → F, G → A♭ | 8.07 | E → F (4.04), G → A♭ (4.04) | 7.81 | remote |
-| C♯m | 2 | C → C♯, G → G♯ | 8.07 | C → C♯ (4.04), G → A♭ (4.04) | 9.29 | remote |
-| B♭ | 6 | each note down 2 | 9.52 | three whole steps (3.17 each) | 9.51 | remote |
+| E♭ | 3 | C → B♭, E → E♭ | 7.21 | C → B♭ (3.17), E → E♭ (4.04) | 6.97 | far |
+| A | 3 | C → C♯, G → A | 7.21 | C → C♯ (4.04), G → A (3.17) | 6.97 | far |
+| Dm | 5 | C → D, E → F, G → A | 4.81 | C → F (1.60), E → A (1.60), G → D (1.60) | 7.92 | near |
+| Fm | 2 | E → F, G → A♭ | 5.54 | E → A♭ (2.37), G → F (3.17) | 7.81 | far |
+| C♯m | 2 | C → C♯, G → G♯ | 7.61 | C → G♯ (2.37), G → C♯ (5.24) | 9.29 | remote |
+| B♭ | 6 | each note down 2 | 7.23 | C → F (1.60), E → D (3.17), G → B♭ (2.46) | 9.51 | far |
 
 - Bands: near under 5.5, far 5.5 to 7.5, remote over 7.5. VL up to 2 is "smooth".
 - Pure t = log₂(odd limit): 3/2 → 1.58; 5/4, 6/5 → 2.32; 9/8 → 3.17; 16/15 → 3.91; 25/16, 25/24 → 4.64.

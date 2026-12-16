@@ -197,7 +197,7 @@ subdominant
 From C:
 VL 5
 ·
-TD₁₂ 7.95
+TD₁₂ 4.81
 Where it goes
 What the ear expects next, the strongest and commonest first.
 G
@@ -1839,7 +1839,7 @@ Minor iv
 From C:
 VL 2
 ·
-TD₁₂ 8.07
+TD₁₂ 5.54
 Where it goes
 Where it can go next, the strongest first.
 C
@@ -2123,7 +2123,7 @@ Borrowed ♭VII
 From C:
 VL 6
 ·
-TD₁₂ 9.52
+TD₁₂ 7.23
 Where it goes
 Where it can go next, the strongest first.
 C
@@ -2261,7 +2261,7 @@ Borrowed ♭III
 From C:
 VL 3
 ·
-TD₁₂ 7.69
+TD₁₂ 7.21
 Where it goes
 Where it can go next, the strongest first.
 F
@@ -2381,7 +2381,7 @@ Neapolitan
 From C:
 VL 3
 ·
-TD₁₂ 12.11
+TD₁₂ 8.00
 Where it goes
 Where it can go next, the strongest first.
 G
@@ -2504,7 +2504,7 @@ V of V
 From C:
 VL 6
 ·
-TD₁₂ 9.52
+TD₁₂ 7.23
 Where it goes
 Where it can go next, the strongest first.
 G
@@ -2760,7 +2760,7 @@ V of ii
 From C:
 VL 3
 ·
-TD₁₂ 7.69
+TD₁₂ 7.21
 Where it goes
 Where it can go next, the strongest first.
 Dm
@@ -2881,7 +2881,7 @@ V of iii
 From C:
 VL 3
 ·
-TD₁₂ 12.11
+TD₁₂ 8.00
 Where it goes
 Where it can go next, the strongest first.
 Em
@@ -4342,7 +4342,7 @@ subdominant
 From E♭:
 VL 5
 ·
-TD₁₂ 7.95
+TD₁₂ 4.81
 Where it goes
 What the ear expects next, the strongest and commonest first.
 B♭
@@ -5984,7 +5984,7 @@ Minor iv
 From E♭:
 VL 2
 ·
-TD₁₂ 8.07
+TD₁₂ 5.54
 Where it goes
 Where it can go next, the strongest first.
 E♭
@@ -6238,7 +6238,7 @@ Borrowed ♭VII
 From E♭:
 VL 6
 ·
-TD₁₂ 9.52
+TD₁₂ 7.23
 Where it goes
 Where it can go next, the strongest first.
 E♭
@@ -6376,7 +6376,7 @@ Borrowed ♭III
 From E♭:
 VL 3
 ·
-TD₁₂ 7.69
+TD₁₂ 7.21
 Where it goes
 Where it can go next, the strongest first.
 A♭
@@ -6591,7 +6591,7 @@ V of V
 From E♭:
 VL 6
 ·
-TD₁₂ 9.52
+TD₁₂ 7.23
 Where it goes
 Where it can go next, the strongest first.
 B♭
@@ -6847,7 +6847,7 @@ V of ii
 From E♭:
 VL 3
 ·
-TD₁₂ 7.69
+TD₁₂ 7.21
 Where it goes
 Where it can go next, the strongest first.
 Fm
@@ -6968,7 +6968,7 @@ V of iii
 From E♭:
 VL 3
 ·
-TD₁₂ 12.11
+TD₁₂ 8.00
 Where it goes
 Where it can go next, the strongest first.
 Gm
@@ -8937,7 +8937,7 @@ Uses the raised 7th, E♯: the leading tone, a half step under F♯.
 From F♯m:
 VL 2
 ·
-TD₁₂ 8.07
+TD₁₂ 5.54
 Where it goes
 What the ear expects next, the strongest and commonest first.
 F♯m
@@ -9258,7 +9258,7 @@ No leading tone: a weak, modal pull home. It is also V of ♭III (E → A).
 From F♯m:
 VL 5
 ·
-TD₁₂ 7.95
+TD₁₂ 4.81
 Where it goes
 What the ear expects next, the strongest and commonest first.
 A
@@ -10474,7 +10474,7 @@ Neapolitan
 From F♯m:
 VL 4
 ·
-TD₁₂ 8.81
+TD₁₂ 8.44
 Where it goes
 Where it can go next, the strongest first.
 C♯
@@ -10606,7 +10606,7 @@ V of V
 From F♯m:
 VL 5
 ·
-TD₁₂ 10.53
+TD₁₂ 6.51
 Where it goes
 Where it can go next, the strongest first.
 C♯
@@ -11162,7 +11162,7 @@ Outside F♯ minor
 From F♯m:
 VL 6
 ·
-TD₁₂ 9.52
+TD₁₂ 7.23
 Where it goes
 Where it can go next, the strongest first.
 A
@@ -11966,7 +11966,7 @@ Uses the raised 7th, G♯: the leading tone, a half step under A.
 From Am:
 VL 2
 ·
-TD₁₂ 8.07
+TD₁₂ 5.54
 Where it goes
 What the ear expects next, the strongest and commonest first.
 Am
@@ -12287,7 +12287,7 @@ No leading tone: a weak, modal pull home. It is also V of ♭III (G → C).
 From Am:
 VL 5
 ·
-TD₁₂ 7.95
+TD₁₂ 4.81
 Where it goes
 What the ear expects next, the strongest and commonest first.
 C
@@ -13503,7 +13503,7 @@ Neapolitan
 From Am:
 VL 4
 ·
-TD₁₂ 8.81
+TD₁₂ 8.44
 Where it goes
 Where it can go next, the strongest first.
 E
@@ -13635,7 +13635,7 @@ V of V
 From Am:
 VL 5
 ·
-TD₁₂ 10.53
+TD₁₂ 6.51
 Where it goes
 Where it can go next, the strongest first.
 E
@@ -14191,7 +14191,7 @@ Outside A minor
 From Am:
 VL 6
 ·
-TD₁₂ 9.52
+TD₁₂ 7.23
 Where it goes
 Where it can go next, the strongest first.
 C

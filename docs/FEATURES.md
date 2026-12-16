@@ -47,7 +47,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| locked-map | The map's geometry, numbers and labels (`src/core/`, SPEC.md, `golden/`) | MODEL-1, MODEL-2 |
+| locked-map | The map's geometry, numbers and labels (`src/core/`, SPEC.md, `golden/`); TD₁₂, the distance on the frets | MODEL-1, MODEL-2, MODEL-6 |
 | physics-port | The key-story physics (`src/core/physics.ts`) | MODEL-3 |
 | read-only-sources | `reference/` and `golden/`, bundled at build time and never edited | MODEL-4 |
 | own-model-labels | TD, TD₁₂, the bands and coined names said to be the app's own | MODEL-5 |

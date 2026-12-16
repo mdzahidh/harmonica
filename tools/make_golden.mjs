@@ -1,6 +1,12 @@
 // Writes golden/*.json from the reference implementation (reference/book_widgets.js).
 // Run: node tools/make_golden.mjs        The new app must reproduce these numbers (tests/check.mjs).
+//
+// Since 2026-12-16 the TD₁₂ fields of golden/ (pairs' td12, the neighbourhoods' td12, group and order, the maps'
+// labels) follow TD₁₂'s redefinition (SPEC §4, agreed with Zahid): they were written by `npm run export-golden` and
+// copied in, after checking that every other value still equals this script's. The reference implementation keeps
+// the old TD₁₂, so running this script would undo the redefinition: it refuses unless given --reference-td12.
 import { createRequire } from 'module';
+if (!process.argv.includes('--reference-td12')) { console.error('make_golden: golden/ TD₁₂ follows the 2026-12-16 redefinition (SPEC §4); this script would restore the old one. Pass --reference-td12 only to compare.'); process.exit(1); }
 import { writeFileSync } from 'fs';
 const require = createRequire(import.meta.url);
 const CD = require('../reference/book_widgets.js');

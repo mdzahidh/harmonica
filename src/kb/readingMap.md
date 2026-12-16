@@ -43,4 +43,4 @@ Glue the grid along those two steps and it closes into a ring with a hole: a tor
 - **[[vl|Voice-leading distance]] (VL)** counts the fewest half steps the notes can move in all, each to a different note of the next chord.
 - **[[td|Tonal distance]] (TD₁₂ on screen)** is this app's own measure of how simple the ratios between the notes are: a model, not a standard unit.
 
-A move can be near for the hand and far in the model, or the reverse: C → Fm is VL 2 but TD₁₂ 8.07, while C → G is VL 3 and TD₁₂ 4.77.
+A move can be near for the hand and far in the model, or the reverse: C → Fm is VL 2 but TD₁₂ 5.54, while C → Dm is VL 5 and TD₁₂ 4.81.

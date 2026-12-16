@@ -77,7 +77,11 @@ This is log₂ of the odd limit of 3ᵏ·5ʲ ("Kees height"). The shared root of
 
 **TD pure between chords:** each chord is a **rigid** shape on the lattice. Slide Y's shape by every (da, db) with `7·da + 4·db ≡ 0 (mod 12)`, da ∈ [−12, 12], db ∈ [−4, 4]. Take the pairing and slide with the smallest Σ `kees(Δ)`. On a tie, prefer more held notes (zero moves). This spells notes by itself: Cm's E♭ comes out as 6/5, never as D♯.
 
-**TD in 12-TET (what the map shows):** keep the pure pairing, and price each moving voice at the tempered size of its fret interval, `etdFret[(to − from) mod 12]`.
+**TD in 12-TET, TD₁₂ (what the map shows; redefined 2026-12-16 with Zahid):** the distance on the guitar's frets. On the frets a note is one fret: its octaves, its comma twins on the map (81/80) and its other names (C♯ = D♭, 128/125) are the same note. So TD₁₂ is a function of the two chords' pitch classes alone:
+- the pitch classes the chords share are **held**, at cost 0 (a rule: `etdFret` breaks the triangle inequality, 2.37 + 1.60 < 4.04, so a free minimum could let a shared note go);
+- the rest are linked one to one in the way that costs least, each link priced by its fret distance, `etdFret[(to − from) mod 12]`.
+
+The links are not voice leading (that is VL). TD pure is unchanged; it keeps the spelled lattice, where the two D's of C major (9/8 and 10/9) are two points. (Until 2026-12-16 TD₁₂ priced TD pure's pairing on the frets; where two pure pairings tied, about half the moves, the search order chose, so C → Dm read 7.95 instead of 4.81. Held by `tests/td12.test.ts`: every pair of the 36 triads against a brute force, the shared notes held, symmetry, and the same value on every respelling.)
 
 **etdFret** is the expected tonal distance of each 12-TET fret (Appendix B of the book):
 - candidates rᵢ = 3ᵃ·5ᵇ, |a| ≤ 6, |b| ≤ 3, folded into one octave; cᵢ is the size in cents, tᵢ = kees(a, b);
@@ -149,13 +153,13 @@ Copy this exactly from the reference. It decides where chords such as B♭ and D
 | Am (vi) | 0 | 2 | 3.17 | 3.17 | 0 |
 | Em (iii) | 0 | 1 | 4.04 | 3.91 | 0 |
 | F (IV), G (V) | 0 | 3 | 4.77 | 4.75 | 0 |
-| Dm (ii), B° (vii°) | 0 | 5 | 7.95 | 7.92 | 0 |
+| Dm (ii), B° (vii°) | 0 | 5 | 4.81 | 7.92 | 0 |
 | Cm | 1 | 1 | 4.04 | 4.64 | 4.64 |
 | E | 1 | 2 | 4.74 | 6.97 | 4.64 |
-| B♭ / A♯ | 1 | 6 | 9.52 | 9.51 | 3.91 |
+| B♭ / A♯ | 1 | 6 | 7.23 | 9.51 | 3.91 |
 | A♭ / G♯ | 2 | 2 | 4.74 | 6.97 | 6.97 |
-| B | 2 | 3 | 12.11 | 11.72 | 6.97 |
+| B | 2 | 3 | 8.00 | 11.72 | 6.97 |
 | E♭m (D♯m) | 3 | 4 | 8.08 | 11.61 | 10.87 |
-| G♭ / F♯ | 3 | 6 | 15.71 | 13.93 | 10.87 |
+| G♭ / F♯ | 3 | 6 | 9.66 | 13.93 | 10.87 |
 
 Geometry checks: θ = 70.04°; |minor-third edge| = |major-third edge| = 2.3219; x(C) = x(C♯) on the map; the C map has 30 painted triangles and 24 notes.

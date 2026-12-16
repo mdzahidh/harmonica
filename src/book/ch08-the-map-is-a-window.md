@@ -97,6 +97,8 @@ That is why some notes and chords appear in the window twice. The app draws the 
 
 On the pure grid, twins are one of Chapter 7's commas apart. Under your fingers they are one place.
 
+So every point with the same name is the same fret, and the app measures the distance between chords on the frets, not on the endless grid: a note counts once, however many times the window draws it ([[brB]]).
+
 :::advanced No place for harmonic 7 | Where on this map is the 7th harmonic?
 
 Nowhere. Every point of the map is some 3s and 5s multiplied together, and 7 is another prime (Chapter 7). A map with harmonic 7 on it would need a third direction.

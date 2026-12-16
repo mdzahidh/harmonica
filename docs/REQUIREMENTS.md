@@ -43,6 +43,7 @@ Aliases (files in `tests/`):
 | book-format | tests/bookFormat.test.ts | book-figures | tests/bookFigures.test.ts |
 | book-figures-3 | tests/bookFigures3.test.ts | book-figures-5 | tests/bookFigures5.test.ts |
 | kb-book | tests/kbBook.test.ts | kb-link | tests/kbLink.test.ts |
+| td12 | tests/td12.test.ts | | |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -82,8 +83,9 @@ Aliases (files in `tests/`):
 | MODEL-1 | The map's geometry is the locked one (SPEC §3): every edge is drawn at its true tonal distance. | G1, G8 | M | ✅ | `core: geometry (SPEC §3)`, `audit: golden` |
 | MODEL-2 | VL, TD, TD₁₂, the orders and the note and chord labels agree with `golden/` in every value. | G1 | M | ✅ | `core: test vectors (SPEC §9, home = C)`, `audit: golden` |
 | MODEL-3 | The physics port passes the reference check. | G1, G8 | M | ✅ | `audit: story`, `story: noteName: 44 Hz is F1 (the Am virtual root), 440 Hz is A4` |
-| MODEL-4 | `reference/` and `golden/` are never edited, and the app reads nothing at run time: what it needs is bundled at build time. | G1 | M | ✅ | `audit: locked`, `audit: offline` |
+| MODEL-4 | `reference/` and `golden/` are never edited (golden/'s TD₁₂ values were regenerated once, 2026-12-16, for TD₁₂'s redefinition, at Zahid's word), and the app reads nothing at run time: what it needs is bundled at build time. | G1 | M | ✅ | `audit: locked`, `audit: offline` |
 | MODEL-5 | Where a measure or a term is the app's own (TD, TD₁₂, the map's bands, any coined name), the text says so and gives the standard term first. | G1, G8 | M | 🟡 | `audit: never-shown`, `ui-check: td-words`, `ui-check: one-name`, `facts: the VL and color facts count and call things what they are (R7E9, R7E10)`, `sweep: decision 30 (RR2D19): the app’s own move labels in lower case, the textbook cadences and the modal names keep theirs`, manual: review audit |
+| MODEL-6 | TD₁₂ is the distance on the frets (SPEC §4, redefined 2026-12-16): a function of the two chords' pitch classes alone, where a note is one fret whatever its octave, comma twin or name; the notes the chords share are held; the rest are linked one to one at the least total fret price. Pure TD keeps the spelled lattice. The book and the ⓘ say what TD₁₂ is, in plain words, and how it differs from pure TD. | G1, G8 | M | ✅ | `td12: is the least total fret price over the pairings that hold the shared notes (all 1,296 pairs, against a brute force)`, `td12: holds every shared note: no link starts or ends on one, and a chord to itself is 0`, `td12: is symmetric`, `td12: depends on the notes alone, not on where the map spells them: every comma twin, every other name, gives the same`, `td12: a link is priced by its fret distance alone: G → D is 7 frets, 1.60, whichever D`, `core: test vectors (SPEC §9, home = C)` |
 
 ### SAY — It says less rather than something wrong
 

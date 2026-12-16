@@ -46,57 +46,52 @@ describe('Breakout B: the two rulers, as the core computes them (RR3D1, RR3D2, R
     expect(prices).toEqual(['0', ...[5, 4, 3, 2, 1, 6].map(k => f2(etdFret[k]))]);
     for (const k of [1, 2, 3, 4, 5]) expect(etdFret[k]).toBeCloseTo(etdFret[12 - k], 9);
   });
-  it('RR3D2: TD₁₂ prices the pairing chosen on pure ratios; the list alone would give other totals', () => {
-    // what the page must not say: that the cheapest pairing is found on the price list
-    expect(brB).not.toMatch(/Priced on the frets, the total is/);
-    expect(brB).toContain('The list prices the moves; it does not choose them.');
-    expect(brB).toContain('TD₁₂ keeps TD\'s pairing and reprices its moves');
+  it('TD₁₂ (redefined 2026-12-16): shared notes held, the rest linked at the least fret price; the page says so, and its math holds', () => {
+    expect(brB).toContain('A note the two chords share stays where it is, free.');
+    expect(brB).toContain('Of all the ways to link them, the app keeps the cheapest.');
+    expect(brB).toContain('## One fret, one note {#one-fret}');
+    expect(brB).not.toContain('The list prices the moves; it does not choose them.');
+    expect(brB).not.toContain('TD₁₂ keeps TD\'s pairing and reprices its moves');
     const perms = (a: number[]): number[][] => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r])));
-    const byList = (name: string) => Math.min(...perms(pts(name).map(fret)).map(P => C.map(fret).reduce((s, x, i) => s + (x === P[i] ? 0 : etdFret[mod(P[i] - x, 12)]), 0)));
-    // by the list alone D minor would be near, F minor and B♭ far; the core calls all three remote
-    expect(f2(byList('Dm'))).toBe('4.81'); expect(f2(3 * etdFret[5])).toBe('4.81');
-    expect([byList('Dm'), byList('Fm'), byList('B♭')].map(t => group(0, t).split(', ')[1])).toEqual(['near', 'far', 'far']);
-    for (const n of ['Dm', 'Fm', 'B♭']) expect(group(0, td12(C, pts(n)).total), n).toBe('smooth, remote');
-    // td12 is td's moves, each priced by its frets
-    for (const n of ['Am', 'Cm', 'Em', 'E', 'A♭', 'F', 'G', 'Dm', 'Fm', 'B♭', 'B°']) {
-      const t = td(C, pts(n)), t12 = td12(C, pts(n));
-      expect(t12.moves.map(m => `${m.from}${m.to}`), n).toEqual(t.moves.map(m => `${m.from}${m.to}`));
-      expect(t12.total, n).toBeCloseTo(t.moves.reduce((s, m) => s + etdFret[mod(m.toF - m.fromF, 12)], 0), 9);
-    }
-    // C to D minor, as the math section tells it. Pure D minor with F and A pure 4ths over C and E: D = 10/9, i.e.
-    // (a, b) = (-2, 1); G = (1, 0). G to that D is 3^-3 · 5: odd limit 27.
-    const L3 = Math.log2(3), fourths = kees(-1, 0) * 2 + kees(-3, 1), steps = td(C, pts('Dm'));
+    // the page's rule, computed apart: hold the shared notes, the least sum over the rest
+    const byRule = (name: string) => Math.min(...perms(pts(name).map(fret)).filter(P => C.map(fret).every((x, i) => !P.includes(x) || P[i] === x))
+      .map(P => C.map(fret).reduce((s, x, i) => s + (x === P[i] ? 0 : etdFret[mod(P[i] - x, 12)]), 0)));
+    for (const n of ['Am', 'Cm', 'Em', 'E', 'A♭', 'F', 'G', 'Dm', 'Fm', 'B♭', 'B°']) expect(td12(C, pts(n)).total, n).toBeCloseTo(byRule(n), 9);
+    // C to D minor, as the math section tells it. Pure: F and A pure 4ths over C and E put D at 10/9, (a, b) = (-2, 1);
+    // G = (1, 0); G to that D is 3^-3 · 5, odd limit 27; it ties with the whole steps at 7.92. On the frets: 4.81.
+    const L3 = Math.log2(3), fourths = kees(-1, 0) * 2 + kees(-3, 1), pure = td(C, pts('Dm'));
     expect(kees(-3, 1)).toBeCloseTo(3 * L3, 9);
-    expect(f2(fourths)).toBe('7.92'); expect(f2(steps.total)).toBe('7.92'); expect(fourths).toBeCloseTo(steps.total, 9);
-    expect(steps.held).toBe(0);
-    expect(steps.moves.map(m => `${m.from}→${m.to} ${m.limit}`).sort()).toEqual(['C→D 9', 'E→A 3', 'G→F 9']);
-    expect(f2(td12(C, pts('Dm')).total)).toBe('7.95');
-    expect([kees(-1, 0), kees(-3, 1), kees(2, 0)].map(f2)).toEqual(['1.58', '4.75', '3.17']);
-    for (const s of ['three moves at 1.60, 4.81 in all', '1.58 + 1.58 + 4.75 = 7.92', '3.17 + 1.58 + 3.17 = 7.92', 'on the frets, 7.95', '40/27', 'odd limit 27, t = 4.75'])
+    expect(f2(fourths)).toBe('7.92'); expect(f2(pure.total)).toBe('7.92'); expect(fourths).toBeCloseTo(pure.total, 9);
+    expect(f2(kees(-1, 0) + 2 * kees(2, 0))).toBe('7.92');
+    const dm = td12(C, pts('Dm'));
+    expect(f2(dm.total)).toBe('4.81'); expect(f2(3 * etdFret[5])).toBe('4.81');
+    expect(dm.moves.map(m => `${m.from}→${m.to}`).sort()).toEqual(['C→F', 'E→A', 'G→D']);
+    expect(f2(etdFret[5] + 2 * etdFret[2])).toBe('7.95');
+    for (const s of ['three links at 1.60, 4.81 in all', '1.58 + 1.58 + 4.75 = 7.92', '1.58 + 3.17 + 3.17 = 7.92', 'The whole steps cost 7.95, so TD₁₂ is 4.81', '40/27', 'odd limit 27, t = 4.75'])
       expect(brB, s).toContain(s);
-    // C to F minor: two 4ths and E to A♭ = 32/25 (5^-2: odd limit 25) tie with two half steps (odd limit 15); C held wins
-    const fm = td(C, pts('Fm')), alt = 2 * kees(-1, 0) + kees(0, -2);
-    expect(alt).toBeCloseTo(fm.total, 9); expect(f2(fm.total)).toBe('7.81'); expect(fm.held).toBe(1);
-    expect(fm.moves.map(m => `${m.from}→${m.to} ${m.limit}`)).toEqual(['E→F 15', 'G→A♭ 15']);
-    expect([kees(0, -2), kees(-1, -1)].map(f2)).toEqual(['4.64', '3.91']);
-    expect(f2(td12(C, pts('Fm')).total)).toBe('8.07');
-    for (const s of ['32/25 (odd limit 25, t = 4.64)', '7.81 in all', 'two half steps at 3.91', 'on the frets, 8.07', 'at 4.04 each: 8.07 in all'])
+    // C to F minor: pure 7.81 (E to A♭ against a pure F minor is 32/25, odd limit 25); on the frets C held, E→A♭ 4 frets
+    // (2.37) and G→F 10 frets (3.17): 5.54
+    const fm = td(C, pts('Fm')), fm12 = td12(C, pts('Fm'));
+    expect(f2(fm.total)).toBe('7.81'); expect([kees(0, -2)].map(f2)).toEqual(['4.64']);
+    expect(f2(fm12.total)).toBe('5.54'); expect(fm12.held).toEqual(['C']);
+    expect(fm12.moves.map(m => `${m.from}→${m.to}`)).toEqual(['E→A♭', 'G→F']);
+    for (const s of ['32/25 (odd limit 25, t = 4.64)', 'the cheapest pairing is 7.81', 'with C held and G to F (3.17), 5.54'])
       expect(brB, s).toContain(s);
-    expect(brB).not.toContain('4.04 + 4.04 = 8.07');
+    // holding is a rule: free, C to E minor would let the shared E go (C→E, E→B: 2.37 + 1.60 < 4.04)
+    expect(etdFret[4] + etdFret[7]).toBeLessThan(etdFret[11]);
+    expect(brB).toContain('up 4 frets and then 7 (2.37 + 1.60 = 3.97) costs less than one fret down (4.04)');
   });
-  it('RR3D3: the chords of the key that TD₁₂ calls remote are D minor and B°, both 7.95', () => {
+  it('every chord of the key is near by TD₁₂: D minor and B° at 4.81, by 4ths and 5ths alone', () => {
     const own = ['Dm', 'Em', 'F', 'G', 'Am', 'B°'];
-    const remote = own.filter(n => td12(C, pts(n)).total > 7.5);
-    expect(remote).toEqual(['Dm', 'B°']);
-    expect(remote.map(n => f2(td12(C, pts(n)).total))).toEqual(['7.95', '7.95']);
-    expect(own.filter(n => td12(C, pts(n)).total < 5.5)).toEqual(['Em', 'F', 'G', 'Am']);
-    for (const n of remote) {
+    expect(own.filter(n => td12(C, pts(n)).total >= 5.5)).toEqual([]);
+    for (const n of ['Dm', 'B°']) {
+      expect(f2(td12(C, pts(n)).total), n).toBe('4.81');
       expect(pts(n).map(fret).filter(x => C.map(fret).includes(x)), n).toEqual([]);
-      expect(td(C, pts(n)).moves.filter(m => m.limit === 9).length, n).toBe(2);
+      expect(td12(C, pts(n)).moves.every(m => [5, 7].includes(mod(m.toF - m.fromF, 12))), n).toBe(true);
     }
-    expect(brB).toContain('D minor and B°, chords of the key, are remote at 7.95');
-    expect(brB).toContain('(D minor and B°, both 7.95.)');
-    expect(brB).not.toMatch(/Find the chord of the key that TD₁₂ calls remote/);
+    expect(brB).toContain('In C, by TD₁₂, every chord of the key is near');
+    expect(brB).toContain('(D minor and B°, both 4.81: each links to C by 4ths and 5ths alone.)');
+    expect(brB).not.toContain('remote at 7.95');
   });
 });
 
