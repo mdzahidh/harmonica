@@ -27,8 +27,8 @@ import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
 import { INTERVALS, TD_IS, plainName, spellUp, blues, fitOver, intervalNote, markOver, moves, moveTip, pcOf, pretty, qualityName, triadAt, triadName, type Move, type Triad } from './theory';
-import { panZoom, type Limit } from './panzoom';
-import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, stripGeometry, stripModel, tonicK, type RingGeo } from './rings';
+import { panZoom, slideMs, type Limit } from './panzoom';
+import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, stripGeometry, stripModel, tonicK, turnedRings, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
 
@@ -509,7 +509,7 @@ function drawKeyMap() {
   const { flat, box, tk, carried, strip } = keyMap();
   if (!ringMode) { ringGeo = null; model = flat; }
   else if (ringT < 2) { ringGeo = stripGeometry(box, tk, smooth(ringT - 1), smooth(ringT), carried); model = strip; }
-  else { ringGeo = ringGeometry(box, tk, 1); model = ringModel(flat, home[0], home[1], ringGeo); }
+  else { const g = ringGeometry(box, tk, 1); model = ringModel(flat, home[0], home[1], g); ringGeo = turnedRings(g, ringTurn); }
   handle = renderMap(svg, model, enc(), layersNow(), t => select(t), p => selectNote(p), ringGeo ?? undefined);
   return model;
 }
@@ -559,12 +559,44 @@ function fitOnce(focus: [number, number, number, number] = handle.keyBox) {
   // Another key in the same view never refits, before or after the way to the circle: the zoom stays and the view
   // moves by as much as the key's region did, so the new key sits where the old one was (Zahid, F24, F26). The other
   // view (Key, Blues) opens as its ⤢ would show it (F28)
+  // The move is a slide across the plane (Zahid, F34): every key's map is drawn in the same lattice coordinates (C at
+  // the origin), so the new map is drawn, the view starts where it was (the old key's region, same place on the
+  // plane) and eases to the new key's, the halo spanning both windows on the way so no empty page shows; its end is
+  // the old shift exactly. On the strip and the rings it stays a shift
   if (key !== lastHome) {
-    if (lastFocus && lastKind === kind) pz.shift(focus[0] - lastFocus[0], focus[1] - lastFocus[1]);
-    else pz.fit(...resetView());
-  }
-  lastHome = key; lastKind = kind; lastFocus = focus;
+    if (lastFocus && lastKind === kind) {
+      const dx = focus[0] - lastFocus[0], dy = focus[1] - lastFocus[1];
+      if (kind.endsWith('rings') && lastTk !== null) { pz.shift(dx, dy); turnRings(ringTurnDeg(lastTk, keyMap().tk)); }
+      else if (kind.endsWith('map') && lastWindow) {
+        slideCover = [...(pz.sliding() && slideCover ? slideCover : []), ...lastWindow];
+        handle.halo(slideCover);
+        pz.slide(dx, dy, () => { slideCover = null; handle.halo(null); });
+      } else pz.shift(dx, dy);
+    } else pz.fit(...resetView());
+  } else if (slideCover) handle.halo(slideCover);        // redrawn on the way (a pick): the halo still spans the way
+  lastHome = key; lastKind = kind; lastFocus = focus; lastWindow = model.notes.map(n => [n.a, n.b] as Pt);
+  lastTk = settings.mode === 'key' ? keyMap().tk : null;
 }
+/** On the rings a new key turns the circle (F34): drawn from where the old tonic stood, at 12 o'clock, and turned till
+ *  the new one is there (a fifth is 30°). The names stay upright; at once where the system asks for less motion.
+ *  The rings are drawn afresh each frame, as on the way to them (F23) */
+let ringTurn = 0, turnRaf = 0, lastTk: number | null = null;
+function turnRings(deg: number) {
+  cancelAnimationFrame(turnRaf);
+  const from = ringTurn + deg;
+  if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) { ringTurn = 0; return; }
+  const T = slideMs(Math.abs(from) / 180), t0 = performance.now();
+  ringTurn = from; drawKeyMap(); svg.classList.add('sliding');
+  const step = (now: number) => {
+    const p = Math.min(1, (now - t0) / T), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    if (!(ringMode && ringT === 2 && settings.mode === 'key')) { ringTurn = 0; svg.classList.remove('sliding'); return; }   // the circle left meanwhile
+    ringTurn = p < 1 ? from * (1 - e) : 0;
+    if (p < 1) { drawKeyMap(); turnRaf = requestAnimationFrame(step); } else { svg.classList.remove('sliding'); draw(); }
+  };
+  turnRaf = requestAnimationFrame(step);
+}
+/** the window the view last showed (lattice points), and while a key slides, what the halo spans (F34) */
+let lastWindow: Pt[] | null = null, slideCover: Pt[] | null = null;
 
 // ---------------------------------------------------------------- the blues view
 // Home is the blues' minor key, drawn on its relative major's map (A minor: C major's). On it: the three
