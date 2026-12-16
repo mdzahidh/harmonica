@@ -90,6 +90,12 @@ is what is built; the derivation is given so it can be judged. Numbers 1–10 ar
 | 30 | RR2D19: the app's own cadence labels ("Rock cadence", "Pachelbel step", "Aeolian rise") read as textbook terms. | Lower-case the app's own labels, no capital "Cadence" ("rock cadence (V–IV–I)", "Pachelbel step"), and one ⓘ line that "Mixolydian", "subtonic" and "Aeolian cadence" are names from rock and pop analysis, not the common-practice textbooks. The two wording slips in D19 are fixed with it. | agreed 2026-12-15 |
 | 31 | RR2D20: a home minor-major 7th (AmMaj7 in A minor) is given harmonic minor only. | Name melodic minor ("jazz minor") first, the jazz player's choice: its 6th is a whole step above the 5th, where harmonic minor's ♭6 is a half step above it and rubs (an avoid note); with melodic minor the 9, 11 and 13 are all available. Harmonic minor stays as the second scale. | agreed 2026-12-15 (Zahid: "I myself would love to learn about" it) |
 | 32 | RR2D11 (second half): F/G and Dm7/G in C are read as "In C major" and nothing more. | Read a major triad or m7 over the note a whole step above its root as the sus dominant on the bass: Dm7/G = G C D F A = G9sus4, F/G = G11 (no 5th); "V9sus4 in C major: the dominant without its leading tone, a softer pull home", resolving to I directly or through V7 (Gsus → G7 → C). | agreed 2026-12-15 |
+| 33 | F31: how the book shows its levels. | The story unmarked; "Intermediate" and "Advanced" sections in the flow, marked; a section above the reader's level folded to its heading and a one-line teaser, one click to open; "Open everything"; "The math" a strand of its own, closed at every level until opened; a higher level adds, never corrects. | agreed 2026-12-15 (Zahid: "yes to all") |
+| 34 | F31: the book's frame and stance. | Each chapter: You'll need, After this you can, the story, one worked example, Ear / Neck / Map exercises with level marks, summary, key terms; a lookup with two doors (A–Z, "Reading the symbols"). Harmonics is the spine; every claim is one of three kinds, labeled "Worked out · Hearing research · Practice"; research names and figures printed only once checked. | agreed 2026-12-15 |
+| 35 | F31: chapters added. | 3 "Many strings, one note" (fusion), 12 "The fourth note" (four-note chords), 13 "The key with two movable notes" (minor); 22 chapters and 2 breakouts (docs/BOOK_OUTLINE.md). | agreed 2026-12-15 |
+| 36 | F31: numerals in the book. | The book teaches Roman numerals in its story from Chapter 9, at every level: "a good way for Beginners to learn already". The app's Key panel keeps decision 25 for now. | agreed 2026-12-15 (Zahid) |
+| 37 | F31: the app's own harmonics text follows the book (decisions 5, 18 worded "One explanation"). | Rewritten to the book's stance, as its own task, each claim of its kind. | agreed 2026-12-15 |
+| 38 | The reviewer release. | The whole outline written as the book: readable, illustrated where it helps, never a wall of text; linked both ways with the app's views; with the laptop layout (F33). That is the first release for the reviewer. | agreed 2026-12-15 (Zahid) |
 
 ## RR0 · Ground
 
@@ -850,8 +856,10 @@ Done with Zahid, by day: he converges by reacting to a running build.
   neck, moves) are drawn by the app's own code; examples are in the key on screen (C major as the fallback); a
   reading order in chapters from the start page, the list kept for look-ups. The facts do not change; every claim
   is checked as before.
-- **Order:** the outline is docs/BOOK_OUTLINE.md (Fable). The sample is Chapter 1, "One string, many notes", for
-  Zahid's reaction; then Part I and Chapters 8–9 before the reviewer's link, the rest hidden until written.
+- **Order:** the outline is docs/BOOK_OUTLINE.md (Fable; decisions 33–38). All 22 chapters, the two breakouts and
+  the lookup are written for the reviewer release (decision 38): Part I first (it sets the voice), then Parts II–V;
+  the page format (marked sections, frame, lookup) and each part's figures are built as the text lands; then the
+  links both ways with the app (ⓘ to the chapter, "Show me" to the view).
 - **Test:** the kb unit tests (every figure renders in all 24 keys, every link resolves); the text snapshot of the
   articles; `kb-articles`; the fresh review (RR7.1) reads the new text.
 
