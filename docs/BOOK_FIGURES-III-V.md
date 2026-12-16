@@ -269,6 +269,42 @@ the 3rd string at fret 2.
 
 ---
 
+## Chapter 18
+
+`neck-triads` with `chords=C` is specified under Chapter 14.
+
+### `platform preset=inversions` (18, a new preset of Part I's `platform`)
+
+**Shows.** One platform on C2 = 65.41 Hz, and the C chord's three forms on the top three strings standing on it
+in turn. A stepper moves between them; the planks do not move.
+
+**Numbers.** Pure, as ratios to the platform: 0 1 0 = G3 C4 E4 = planks 3, 4, 5 (196.22, 261.63, 327.03 Hz with
+C4 = 261.63); 5 5 3 = C4 E4 G4 = planks 4, 5, 6 (261.63, 327.03, 392.44 Hz); 9 8 8 = E4 G4 C5 = planks 5, 6, 8
+(327.03, 392.44, 523.25 Hz). "Find the platform" gives the same bottom note for all three (played at C3,
+130.81 Hz). On the frets: G3 196.00, C4 261.63, E4 329.63, G4 392.00, C5 523.25 Hz (E 13.7¢ above its plank, G
+2.0¢ below). The open chords of the doubling table, as planks of their roots: C x32010 = C3 E3 G3 C4 E4 = planks
+4, 5, 6, 8, 10 of C1; E 022100 = planks 2, 3, 4, 5, 6, 8 of E1 (Chapter 3's `open-e`); G 320003 = G2 B2 D3 G3
+B3 G4 = planks 4, 5, 6, 8, 10, 16 of G0.
+
+### `box-grips` (18b) · still, chord grids from the app's neck
+
+**Shows.** One chord in each of the key's five boxes, as five chord grids in a row, each headed by its box and
+the shape the chord takes there ("A box · E shape"), with the fret number beside the grid and doubled notes
+marked by their degree (1, 3, 5) under each string.
+
+**The reader** clicks a grid to hear it (strummed low to high).
+
+**Parameters.** `key=C chord=G`.
+
+**Numbers** (`boxes`, `chordShapeIn`, `boxVoicings`, computed 2026-12-15). G in C's boxes: C box, G shape,
+320003; A box, E shape, 355433; G box, D shape, xx5787; E box, C shape, x-10-9-7-8-7; D box, A shape,
+x-10-12-12-12-10. Doubling: 320003 = G B D G B G (root 3, 3rd 2, 5th 1); 355433 = G D G B D G (root 3, 3rd 1,
+5th 2).
+
+**Reuse.** The app's chord grids (`src/view/grips.ts`), `boxVoicings`, `fingersFor`.
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -282,3 +318,5 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `borrowed-loop` | 16 | One barre shape, 1.5 s a chord, twice round: C (8-10-10-9-8-8), A♭ (466544: A♭2 E♭3 A♭3 C4 E♭4 A♭4), B♭ (688766), C. |
 | `borrowed-ending` | 16 | 2 s a chord. F (133211: F2 C3 F3 A3 C4 F4), C (x32010). A pause. Fm (133111: the A3, 220.00 Hz, becomes A♭3, 207.65 Hz), C. The moving voice A♭3 → G3 (196.00 Hz) is drawn. |
 | `phrase-home` | 17 | Single notes in C's C box, 0.4 s each, the last 1.2 s. E4 F4 G4, G4 E4 D4 C4 (329.63, 349.23, 392.00; 392.00, 329.63, 293.66, 261.63 Hz). A pause. E4 F4 G4, G4 E4 C4 D4. Drawn on the box as dots lighting in turn. |
+| `three-forms` | 18 | On the frets, 1.5 s each: G3 C4 E4 (196.00, 261.63, 329.63 Hz); C4 E4 G4 (261.63, 329.63, 392.00); E4 G4 C5 (329.63, 392.00, 523.25). A pause. The same three, each over C3 (130.81 Hz). |
+| `sus-dominant` | 18 | 2 s a chord. F/G (3x321x: G2 98.00, F3 174.61, A3 220.00, C4 261.63 Hz), C (x32010). A pause. F/G, G7 (3x343x: G2, F3, B3 246.94, D4 293.66 Hz), C. The voice C4 → B3 → C4 is drawn. |
