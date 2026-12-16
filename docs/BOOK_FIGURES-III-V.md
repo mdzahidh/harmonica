@@ -151,6 +151,33 @@ and r + 4.
 
 ---
 
+## Chapter 16
+
+### `rings` (16a) · interactive, the app's map with the scale boundary on
+
+**Shows.** The app's map for the key, scale boundary on, home picked. A stepper with four stops lights the major
+and minor chords by how many notes they share with the home chord: *the key* (its own six major and minor
+chords), *two notes kept*, *one note kept*, *none kept*. A lit chord shows the shared notes as filled corners.
+
+**The reader** steps outward and back; clicks a chord to hear home and then that chord, and to see its
+`move-diagram` under the map.
+
+**Parameters.** `key=C`.
+
+**Numbers.** Against C E G, of the 23 other major and minor chords:
+- two notes kept (3): Cm (C, G), Am (C, E), Em (E, G);
+- one note kept (9): F, Fm, A♭ (C); E, A, C♯m (E); G, Gm, E♭ (G);
+- none kept (11): D♭, D, F♯, B♭, B, and the minor chords on D, E♭, F♯, A♭, B♭, B.
+The key's own six: C, Dm, Em, F, G, Am (Dm keeps none; F and G keep one; Am and Em keep two).
+Borrowed from C minor (C D E♭ F G A♭ B♭): Cm, E♭, Fm, Gm, A♭, B♭ (and D°, not drawn in these rings).
+The four major chords a 3rd from C: E (L then P), A (R then P), E♭ (P then R), A♭ (P then L). C → C♯m keeps E
+and moves C → C♯, G → G♯. C → A♭m keeps none: C → C♭, E → E♭, G → A♭ (P, L, P). VL for each as in
+`move-diagram`'s table and the chapter's.
+
+**Reuse.** The map with its scale boundary (`src/view/mapView.ts`); `vl` for the moves.
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -161,3 +188,5 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `one-note-moves` | 14 | Three pairs, each pair twice, 1.5 s a chord, the two held notes not re-struck: G3 C4 E4 (196.00, 261.63, 329.63 Hz) → G3 C4 E♭4 (311.13): the top note moves; G3 C4 E4 → A3 C4 E4 (220.00): the bottom note moves; G3 C4 E4 → G3 B3 E4 (246.94): the middle note moves. |
 | `with-its-dominant` | 15 | Open-chord voicings, 1.5 s a chord. C (x32010: C3 E3 G3 C4 E4), Dm (xx0231: D3 A3 D4 F4). A pause. C, A7 (x02020: A2 E3 G3 C♯4 E4), Dm. |
 | `tritone-swap` | 15 | 1.5 s a chord. Dm (xx0231), G7 (320001: G2 B2 D3 G3 B3 F4), C (x32010). A pause. Dm, D♭7 (x4342x: D♭3 138.59, F3 174.61, B3 246.94, D♭4 277.18 Hz), C. The lowest notes of the second: D3, D♭3, C3. |
+| `borrowed-loop` | 16 | One barre shape, 1.5 s a chord, twice round: C (8-10-10-9-8-8), A♭ (466544: A♭2 E♭3 A♭3 C4 E♭4 A♭4), B♭ (688766), C. |
+| `borrowed-ending` | 16 | 2 s a chord. F (133211: F2 C3 F3 A3 C4 F4), C (x32010). A pause. Fm (133111: the A3, 220.00 Hz, becomes A♭3, 207.65 Hz), C. The moving voice A♭3 → G3 (196.00 Hz) is drawn. |
