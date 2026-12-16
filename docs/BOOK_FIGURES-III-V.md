@@ -379,6 +379,41 @@ avoid note F; Am (A C E: 13 1 3) = C6. Over G in the bass: B°/G (3 5 ♭7) = G7
 
 ---
 
+## Chapter 20
+
+### `twelve-bars` (20a) · interactive, the app's 12-bar strip
+
+**Shows.** The twelve bars of the blues on the root named, as the Blues view's strip: three lines of four bars,
+each bar with its chord and, from Intermediate, its numeral (I7, IV7, V7). Beside it, small: the bar's chord on a
+piece of the map (the three roots in one row, IV ← I → V) and as a chord grid.
+
+**The reader** clicks a bar to hear its chord and to move the map piece and the grid to it; presses play to hear
+the whole form (one strum a bar, about 1.2 s a bar, the bar sounding lit; a stop button; it ends after one
+chorus). A switch offers the quick change (IV7 in bar 2).
+
+**Parameters.** `key=A`.
+
+**Numbers.** A7 A7 A7 A7 | D7 D7 A7 A7 | E7 D7 A7 E7. I7 in bars 1–4, 7, 8, 11 (seven bars); IV7 in 5, 6, 10;
+V7 in 9, 12. Quick change: bar 2 is D7. A7 = A C♯ E G (x02020); D7 = D F♯ A C (xx0212); E7 = E G♯ B D
+(020100). The roots: D ← A → E, each a 5th from the next (D = (−1, 0), A = (0, 0), E = (1, 0) from A).
+
+**Reuse.** The Blues view's strip (`src/view/bluesPanel.ts`, `blues()` in `src/view/theory.ts`).
+
+### `platform preset=dominant-7th` (20b, a new preset of Part I's `platform`)
+
+**Shows.** A low A's platform (A1 = 55 Hz) with four notes on planks 4, 5, 6 and 7. The *pure / on the frets*
+switch moves each note to its fret and shows its distance from the plank; plank 7's is the one that shows.
+
+**Numbers.** Pure: 220, 275, 330, 385 Hz = 4, 5, 6, 7 × 55 Hz. On the frets: A3 220.00, C♯4 277.18 (13.7¢ above
+plank 5), E4 329.63 (2.0¢ below plank 6), G4 392.00 Hz (31.2¢ above plank 7; 7.0 Hz; 1.8 %). The chapter's
+table is the same chord an octave up, on A = 110 Hz: 440, 550, 660, 770 Hz against 440.00, 554.37, 659.26,
+783.99 Hz. 7/4 = 968.8¢; the tritone C♯–G pure is 7/5 = 582.5¢. Planks filled by the four notes' harmonics below
+16: 4, 5, 6, 7, 8, 10, 12, 14, 15. With the 2s folded out: 1 : 5 : 3 : 7. "Find the platform" works on the
+ratios (4 : 5 : 6 : 7), as for every preset. The open A7, x02020 (A2 E3 G3 C♯4 E4), is planks 4, 6, 7, 10, 12 of
+A0 = 27.5 Hz.
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -395,3 +430,5 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `three-forms` | 18 | On the frets, 1.5 s each: G3 C4 E4 (196.00, 261.63, 329.63 Hz); C4 E4 G4 (261.63, 329.63, 392.00); E4 G4 C5 (329.63, 392.00, 523.25). A pause. The same three, each over C3 (130.81 Hz). |
 | `sus-dominant` | 18 | 2 s a chord. F/G (3x321x: G2 98.00, F3 174.61, A3 220.00, C4 261.63 Hz), C (x32010). A pause. F/G, G7 (3x343x: G2, F3, B3 246.94, D4 293.66 Hz), C. The voice C4 → B3 → C4 is drawn. |
 | `clear-or-rub` | 19 | 2.5 s each. Cmaj7 (x32000: C3 130.81, E3 164.81, G3 196.00, B3 246.94, E4 329.63 Hz). With D (x32430: C3, E3, B3, D4 293.66, E4). With F (x32001: C3, E3, G3, B3, F4 349.23). |
+| `seventh-pure-fret` | 20 | Pure, 4 s: 220, 275, 330, 385 Hz (harmonics 4, 5, 6, 7 of 55 Hz). Then on the frets, 4 s: 220.00, 277.18, 329.63, 392.00 Hz. Eight harmonics each. |
+| `seven-and-its-fret` | 20 | A plain tone at 770 Hz (harmonic 7 of the 110 Hz string), 2 s; the fretted G5, 783.99 Hz, a string tone, 2 s; both, 3 s (14.0 Hz apart). |
