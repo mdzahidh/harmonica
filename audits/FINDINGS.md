@@ -23,7 +23,6 @@ caught it.
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
 | U3 | Medium | On a phone (390×844) a tap on a chord looks as if it did nothing: its panel opens far below the screen, and the page scrolls sideways (421px wide); the knowledge base's index shows 7 of its titles (from U7). (High until 2026-12-15: Zahid took the phone out of this version, desktop first; back to High when phone work starts) | LAYOUT-2 | b §12 | open |
-| U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | open |
 | U5 | Medium | Keyboard: the map's chords and notes cannot be reached by Tab; some controls take focus with no visible mark | FAM-2 | b §12 | open |
 | U6 | Medium | Small marks, against the rule for small controls | FAM-1 | b §12 | open |
 | U10 | Medium | Advanced is the longest panel (a median of 3,192 characters against Beginner's 592), though the player who knows the terms needs the least prose | LVL-4 | b §14 | open |
@@ -40,6 +39,7 @@ caught it.
 
 | ID | Sev | Finding | Requirement | Report | Status |
 |---|---|---|---|---|---|
+| U4 | Medium | Layout at 1440×900: the panel and the neck crowd the map | LAYOUT-1 | b §12 | fixed 2026-12-15 2632fa0 (F33: on laptop windows down to 1280 × 690 and 1366 × 650 the map keeps the key's region at the readable size: LAYOUT-8, `laptop-sizes`) |
 | RR2D-low | Low | Pass D's nine Low points (RR2D13–RR2D21): D13–D18 fixed (RR6.18); D19 (the app's own cadence labels in lower case, the modal cadence names said to be rock and pop analysis: decision 30), D20 (melodic minor first for a home minor-major 7th: decision 31) and D11's second half (F/G, Dm7/G read as the sus dominant: decision 32) fixed in RR6.22; D21 nothing wrong | THEORY-1 | fresh review RR7.1, second round (audits/review-rr7r2-d.md) | fixed 2026-12-15 RR6.22 |
 | RR2F-low | Low | Pass F's nine Low points (RR2F9–RR2F17): F9–F11, F13–F15 fixed (RR6.20, RR6.21); F12 (numerals in the Blues panel at Beginner, kept and written down as decision 25's exception: decision 27) and F16 ("Em shape" for a minor chord's form: decision 28) settled in RR6.22; F17 (C♯ or D♭ blues) kept as a convention | NECK-2 | fresh review RR7.1, second round (audits/review-rr7r2-f.md) | fixed 2026-12-15 RR6.22 |
 | RR2E1 | Medium | Beginner's note panel carries Roman numerals (decision 25) | LVL-3 | fresh review RR7.1, second round (audits/review-rr7r2-e.md) | fixed 2026-12-15 RR6.19 |

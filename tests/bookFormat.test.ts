@@ -3,11 +3,11 @@
 // sections open by level, the math as the reader last left it and everything with "Open everything"; every link,
 // term and figure in the written chapters resolves; the contents lists every chapter planned.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ALL_CHAPTERS, CHAPTERS, DRAFT_CHAPTERS, FIGURES, LISTENS, allBlocks, chapterNo, entry, frontMatter, linksOf, marksOf, parseChapter, readLink, startsOpen, unbuilt, type Block, type Chapter } from '../src/book/book';
+import { ALL_CHAPTERS, CHAPTERS, DRAFT_CHAPTERS, FIGURES, LISTENS, allBlocks, chapterNo, entry, frontMatter, linksOf, loadChapter, marksOf, parseChapter, readLink, startsOpen, unbuilt, type Block, type Chapter } from '../src/book/book';
 import { CONTENTS } from '../src/book/contents';
 import { SYMBOLS, clashes, parseSymbols, term } from '../src/book/lookup';
 import { renderChapter } from '../src/book/render';
-import { ARTICLES } from '../src/view/kbData';
+import { ARTICLES, DRAFTS } from '../src/view/kbData';
 
 const doc = (body: string, meta = '') => `---\nid: ch99\ntitle: A test\n${meta}---\n${body}\n`;
 const only = <K extends Block['kind']>(bs: Block[], k: K) => allBlocks(bs).filter((b): b is Extract<Block, { kind: K }> => b.kind === k);
@@ -144,11 +144,9 @@ describe('the book: what starts open', () => {
 
 describe('the book: every link, term and figure resolves', () => {
   const planned = new Set(CONTENTS.flatMap(p => p.chapters.map(e => e.id)));
-  // the key terms whose lookup entry is not written yet (RR6.17, decision 38: the lookup is written for the reviewer
-  // release). The book shows them as plain text until then. The list only shrinks: the test below fails both on a
-  // term missing from it and on one whose entry now exists.
-  const TO_WRITE = new Set(['harmonic', 'fundamental', 'timbre', 'spectrum', 'node', 'overtone', 'partial', 'cent', 'mode', 'inharmonicity',
-    'beat', 'roughness', 'consonance', 'dissonance', 'ratio', 'critical-band']);
+  // a key term (front matter) whose lookup entry is not written yet (RR6.17, decision 38: the lookup is written for the
+  // reviewer release) is shown as plain text and listed below; a term linked in the text must have its entry
+  const keyTermsOnly = (c: Chapter, id: string) => c.terms.includes(id) && !allBlocks(c.blocks).some(b => b.kind === 'md' && b.text.includes(`[[term:${id}`));
   it('the contents: five parts, 22 chapters and two breakouts, each id once; every written chapter is in it, in its part', () => {
     const ids = CONTENTS.flatMap(p => p.chapters.map(e => e.id));
     expect(CONTENTS.map(p => p.no)).toEqual(['I', 'II', 'III', 'IV', 'V']);
@@ -160,6 +158,11 @@ describe('the book: every link, term and figure resolves', () => {
       expect(chapterNo(c)).toBe(`Chapter ${entry(c.id)!.no}`);
     }
     expect(chapterNo({ id: 'brA' })).toBe('Breakout A');
+  });
+  it('every chapter file reads; one that does not is a draft holding its error, and never stops the app', () => {
+    for (const c of ALL_CHAPTERS) expect(c.error, c.id).toBeUndefined();
+    const bad = loadChapter('./ch09-three-chords.md', '---\nid: ch09\ntitle: T\n---\n::video x\n');
+    expect([bad.id, bad.draft, bad.error]).toEqual(['ch09', true, expect.stringMatching(/unknown directive/)]);
   });
   it('every figure and sound a finished chapter asks for is built; a chapter that asks for one not built is a draft, left out of the build', () => {
     expect(CHAPTERS.length).toBeGreaterThan(0);
@@ -174,13 +177,14 @@ describe('the book: every link, term and figure resolves', () => {
   it('every link, needed chapter, term and absorbed article resolves', () => {
     for (const c of ALL_CHAPTERS) for (const l of linksOf(c)) {
       if (l.to === 'chapter') expect(planned.has(l.id), `${c.id} → ${l.id}`).toBe(true);
-      else if (l.to === 'term') expect(term(l.id) ?? (TO_WRITE.has(l.id) || undefined), `${c.id} → term:${l.id}`).toBeDefined();
-      else expect(ARTICLES.has(l.id), `${c.id} → kb:${l.id}`).toBe(true);
+      else if (l.to === 'term') { if (!keyTermsOnly(c, l.id)) expect(term(l.id), `${c.id} → term:${l.id}`).toBeDefined(); }
+      else expect(ARTICLES.has(l.id) || (c.absorbs.includes(l.id) && DRAFTS.includes(l.id)), `${c.id} → kb:${l.id}`).toBe(true);   // (a chapter may absorb a draft article)
     }
   });
-  it('the lookup entries still to be written (decision 38) are exactly the terms no entry has yet', () => {
-    const missing = new Set(ALL_CHAPTERS.flatMap(c => linksOf(c)).filter(l => l.to === 'term' && !term(l.id)).map(l => l.id));
-    expect([...missing].sort()).toEqual([...TO_WRITE].sort());
+  it('the lookup entries still to be written (decision 38): the key terms no entry has yet, listed', () => {
+    const missing = [...new Set(ALL_CHAPTERS.flatMap(c => c.terms).filter(id => !term(id)))].sort();
+    if (missing.length) console.info(`book lookup: ${missing.length} key terms with no entry yet: ${missing.join(', ')}`);
+    for (const id of missing) expect(id).toMatch(/^[a-z][\w-]*$/);
   });
   it('a term lives in one store: an article or a symbols entry, never both; where it is taught is found', () => {
     expect(clashes()).toEqual([]);

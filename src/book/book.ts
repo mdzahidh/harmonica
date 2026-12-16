@@ -14,7 +14,8 @@
 //   ## Key terms         generated from `terms`: anything written under it is ignored
 //   [[ch05]] [[term:id]] [[kb:id]]   links to a chapter, to the lookup, to an article
 //
-// A directive the app does not know is an error. A figure or a sound not yet built parses (it is specified in
+// A directive the app does not know is an error (the tests fail on it; at load the chapter becomes a draft, so a
+// chapter in progress never stops the app). A figure or a sound not yet built parses (it is specified in
 // docs/BOOK_FIGURES.md first), and makes its chapter a draft (decision 13): the build leaves a draft out (the contents
 // lists it as still to come), and development shows it, with a quiet placeholder where the figure will be.
 import { CONTENTS, type Entry } from './contents';
@@ -60,6 +61,8 @@ export interface Chapter {
   blocks: Block[];
   /** not finished (decision 13): `draft: true`, or a figure or sound it asks for is not built yet */
   draft: boolean;
+  /** why the file could not be read, if it could not (it is then a draft) */
+  error?: string;
 }
 
 // ---------------------------------------------------------------- the front matter
@@ -250,10 +253,19 @@ export function startsOpen(mark: Mark, level: Level, o: { math: boolean; all: bo
 }
 
 // ---------------------------------------------------------------- the chapters
+/** a chapter file as the app loads it: a file the parser rejects never stops the app; it becomes a draft holding the
+ *  error (shown in development, left out of the build), and the book's tests fail on it */
+export function loadChapter(path: string, text: string): Chapter {
+  try { return parseChapter(text); } catch (e) {
+    const id = path.replace(/^.*\/|-.*$|\.md$/g, ''), error = (e as Error).message;
+    return { id, title: id, part: '', order: 99, question: '', summary: '', needs: [], after: [], terms: [], next: '', absorbs: [], draft: true, error,
+      blocks: [{ kind: 'md', text: `This chapter could not be read: ${error}` }] };
+  }
+}
 const FILES = import.meta.glob('./ch*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const BREAKOUTS = import.meta.glob('./br*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 /** every chapter file, finished or a draft, in reading order */
-export const ALL_CHAPTERS: Chapter[] = [...Object.values(FILES), ...Object.values(BREAKOUTS)].map(parseChapter).sort((a, b) => a.order - b.order);
+export const ALL_CHAPTERS: Chapter[] = Object.entries({ ...FILES, ...BREAKOUTS }).map(([path, text]) => loadChapter(path, text)).sort((a, b) => a.order - b.order);
 /** the chapters finished: what the build shows */
 export const CHAPTERS = ALL_CHAPTERS.filter(c => !c.draft);
 /** the drafts (decision 13): left out of the build; shown while developing, so the writer can read them in place */

@@ -122,7 +122,8 @@ export const SCENARIOS = [
       const measure = async where => { await pg.waitForTimeout(450);
         const h = await pg.evaluate(() => { const hs = sel => [...document.querySelectorAll(sel)].filter(e => !/^[★\s]*$/.test(e.textContent)).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
           return { chord: Math.min(...hs('.mapwrap svg g.tri text')), note: Math.min(...hs('.mapwrap svg g.note text')) }; });
-        if (!(h.chord >= want.chord_name_px && h.note >= want.note_name_px)) bad.push(`${where}: the smallest chord name is ${h.chord.toFixed(1)}px high (at least ${want.chord_name_px}) and the smallest note name ${h.note.toFixed(1)}px (at least ${want.note_name_px})`); };
+        // (a thousandth of a pixel to spare: Chromium draws a name's box to the whole pixel, and reads 11 as 10.99997)
+        if (!(h.chord >= want.chord_name_px - 0.001 && h.note >= want.note_name_px - 0.001)) bad.push(`${where}: the smallest chord name is ${h.chord.toFixed(1)}px high (at least ${want.chord_name_px}) and the smallest note name ${h.note.toFixed(1)}px (at least ${want.note_name_px})`); };
       await measure('as it opens');
       await pg.click('.rightcol .rc-fold'); await measure('with the details panel open');
       await pg.click('.dock-bar'); await measure('with the neck folded');
@@ -759,6 +760,38 @@ export const SCENARIOS = [
       if (!pop.length || !kb.length) bad.push(`close buttons found: ${pop.length} on the ⓘ, ${kb.length} on the knowledge base`);
       check(!bad.length, bad.join(' · ')); } },
 
+  { name: 'laptop-sizes', finding: 'U4', does: 'On a laptop\'s window (1280 × 690, 1366 × 650, 1440 × 790 and 1536 × 860: a 13" to 15" screen less the browser\'s own bars), in C major at Intermediate, type G7: the page does not scroll sideways; the key\'s six chords, C (I) to Am (vi), are each whole on the map above the neck, their names at the readable size, with nothing over them (the legend, the help, the zoom buttons); and the neck is whole in its dock, its dots at least 8.5px across (the neck is drawn no narrower than 420px, where they are 8.7px).',
+    async run(t) { const bad = [], want = t.cfg.readable;
+      for (const [w, h] of [[1280, 690], [1366, 650], [1440, 790], [1536, 860]]) {
+        const pg = await t.open('/', { viewport: { width: w, height: h } }); await type(pg, 'G7'); await pg.waitForTimeout(600);
+        const m = await pg.evaluate(() => {
+          const R = e => e?.getBoundingClientRect(), svg = R(document.querySelector('svg.map')), dock = R(document.querySelector('.dock'));
+          const free = { t: svg.top, b: dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom, l: svg.left, r: svg.right };
+          const inside = (r, f) => r.top >= f.t - 0.5 && r.bottom <= f.b + 0.5 && r.left >= f.l - 0.5 && r.right <= f.r + 0.5;
+          const hit = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+          // what floats over the map: the legend (its button and card), the help, the back/forward and zoom buttons
+          const over = ['.mapside .legend', '.mapside .lg-btn', '.mapwrap > .guide', '.mapwrap .zoom', '.mapwrap .mapnav']
+            .map(s => [s, R(document.querySelector(s))]).filter(([, r]) => r && r.width && r.height);
+          const six = ['I', 'ii', 'iii', 'IV', 'V', 'vi'], tris = [...document.querySelectorAll('svg.map g.tri')]
+            .map(g => ({ n: (g.textContent.match(/\(([ivIV]+)\)/) || [])[1], r: g.getBoundingClientRect() })).filter(x => six.includes(x.n));
+          const whole = six.map(n => tris.find(x => x.n === n && inside(x.r, free) && !over.some(([, c]) => hit(c, x.r))));
+          const names = [...document.querySelectorAll('svg.map g.tri text')].filter(e => !/^[★\s]*$/.test(e.textContent)).map(e => e.getBoundingClientRect())
+            .filter(r => r.height > 0 && inside(r, free)).map(r => r.height);
+          const neck = R(document.querySelector('.dock svg.fd.neck')), body = R(document.querySelector('.dock-body'));
+          const dot = R(document.querySelector('.dock svg.fd.neck .sc-dot'));
+          return { freeH: Math.round(free.b - free.t), missing: six.filter((n, i) => !whole[i]), chordPx: Math.min(...names),
+            under: whole.filter(Boolean).flatMap(x => over.filter(([, c]) => hit(c, x.r)).map(([s]) => s)),
+            wide: document.documentElement.scrollWidth - innerWidth, neck: neck && body ? inside(neck, { t: Math.max(0, body.top), b: Math.min(innerHeight, body.bottom), l: body.left, r: body.right }) : false,
+            neckW: Math.round(neck?.width ?? 0), dot: dot?.width ?? 0 }; });
+        const at = `${w}×${h}`;
+        if (m.wide > 0) bad.push(`${at}: the page scrolls ${m.wide}px sideways`);
+        if (m.missing.length) bad.push(`${at}: ${m.missing.map(n => `(${n})`).join(' ')} not whole on the map above the neck, clear of what floats over it (the map's free height ${m.freeH}px)`);
+        if (!(m.chordPx >= want.chord_name_px - 0.2)) bad.push(`${at}: chord names ${m.chordPx.toFixed(1)}px high (at least ${want.chord_name_px})`);
+        if (!m.neck) bad.push(`${at}: the neck is not whole in its dock`);
+        if (!(m.dot >= 8.5)) bad.push(`${at}: the neck's dots are ${m.dot.toFixed(1)}px (at least 8.5)`);
+      }
+      check(!bad.length, bad.join(' · ')); } },
+
   // ---- fast and light (GOALS G10): timed on the production build; the budgets are in audit.json, `budgets`
   { name: 'speed-first-view', does: 'Open the app: the map is drawn within the budget, also on a processor four times slower (the slow run in Chromium only).',
     async run(t) { const b = t.cfg.budgets, bad = [];
@@ -911,7 +944,7 @@ export const SCENARIOS = [
         if (look.bg !== 'rgb(245, 240, 228)' || look.h1 !== 'italic') bad.push(`${path}: the page is ${look.bg} with ${look.h1} titles, not Nouveau's cream and italics`);
         if (look.drawn < 20) bad.push(`${path}: the map is not drawn`); }
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'neck-steady', finding: 'F20', does: 'In C major and in E♭ major, at Intermediate, type one chord after another (C, Dm, G7, E7, A♭, F♯m7♭5, B♭, Cmaj7): the neck keeps its size and its place on screen, to the pixel, whatever the lines under it say, and those lines stay whole in the dock (none hidden under its edge); after the first pick (which opens the chord panel and so narrows the map once) the map does not move or zoom.',
+  { name: 'neck-steady', finding: 'F20', does: 'In C major and in E♭ major, at Intermediate, type one chord after another (C, Dm, G7, E7, A♭, F♯m7♭5, B♭, Cmaj7): the neck keeps its size and its place on screen, to the pixel, whatever the lines about it say (under it, or beside it over the key’s column where the dock is wide), and those lines stay whole in the dock (none hidden under its edge); after the first pick (which opens the chord panel and so narrows the map once) the map does not move or zoom.',
     async run(t) { const bad = [];
       for (const k of ['C', '3']) { const pg = await t.open('/#' + k); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
         let first = null, vb0 = null;
