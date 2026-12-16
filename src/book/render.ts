@@ -14,6 +14,7 @@ import { spectrogram } from './figures/spectrogram';
 import { plateFor } from './figures/plate';
 import './figures/figures.css';
 import { partOne } from './figures/partOne';
+import { partThree } from './figures/partThree';
 import { listenStrip } from './figures/strip';
 import { program } from './listen';
 
@@ -84,6 +85,8 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
           fig = H('div', { class: 'book-plate' }, H('span', { class: 'book-rec' }, 'Recording'), H('img', { src: url, alt: 'A recorded spectrogram of one plucked note on a guitar' }));
         } else if ((fig = partOne(b.id, st, b.params, hooks.level))) {
           // (Chapters 2 to 8: figures/partOne.ts)
+        } else if ((fig = partThree(b.id, st, b.params, hooks.level))) {
+          // (Chapters 14 to 22 and the breakouts: figures/partThree.ts)
         } else if (import.meta.env.DEV) {
           // a figure not built yet (docs/BOOK_FIGURES.md): a quiet placeholder while writing; the tests fail until it is
           fig = H('div', { class: 'book-missing' }, `Figure “${b.id}”, still to be built`);

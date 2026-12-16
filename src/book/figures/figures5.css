@@ -1,0 +1,43 @@
+/* Part V's figures, the blues: the 12-bar strip, the chord grid, the box's marks and bends, the guide tones. Every
+   color a token; what acts on a click has the pointer cursor and a visible focus ring. */
+.book-strip12 { display: grid; gap: 8px; }
+.book-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 560px; }
+.book-bars .book-bar { display: flex; align-items: baseline; gap: 8px; height: auto; min-height: 40px; overflow: visible; box-shadow: none; padding: 6px 10px; font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; text-align: left; }
+.book-bars .book-bar:hover { background: var(--soft); }
+.book-bars .book-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.book-bars .book-bar[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.book-bars .book-bar.now { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+.book-bars .book-bar.now .book-bar-n, .book-bars .book-bar.now .book-bar-num { color: var(--on-ink); }
+.book-bar-n { font-size: 11.5px; font-weight: 600; color: var(--mute); min-width: 1.2em; }
+.book-bar-num { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.book-12side { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.book-12side .book-rootrow { width: 300px; max-width: 100%; }
+.book-gridbox { width: 120px; }
+.book-gridsvg text { font-family: var(--font-ui); }
+.book-grid-name { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.book-grid-frets { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+.book-grid-dot { fill: var(--ink); }
+.book-grid-o { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.book-grid-x { stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+.book-dnum { font-size: 11.5px; font-weight: 600; fill: var(--ink-2); }
+.book-mark { stroke-width: 1.4; }
+.book-mark.fit { fill: #e6f4ea; stroke: #15803d; }
+.book-mark.blue { fill: #e5edfb; stroke: #1d4ed8; }
+.book-mark.rub, .book-mark.color { fill: var(--warn-bg); stroke: var(--warn); }
+.book-markg { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.book-markg.fit { stroke: #15803d; } .book-markg.blue { stroke: #1d4ed8; } .book-markg.rub, .book-markg.color { stroke: var(--warn); }
+.book-bend { cursor: pointer; }
+.book-bend-hit { fill: none; stroke: transparent; stroke-width: 14; }
+.book-bend-arc { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.book-bend:hover .book-bend-arc, .book-bend:focus-visible .book-bend-arc { stroke: var(--accent); }
+.book-bend-end { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.book-bend.fits .book-bend-end { fill: #15803d; stroke: #15803d; }
+.book-bend-stop { stroke: #1d4ed8; stroke-width: 2.2; stroke-linecap: round; }
+.book-bend.curl .book-bend-arc { stroke: #1d4ed8; }
+.book-bend-t { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+.book-bend.fits .book-bend-t { fill: #15803d; }
+.book-bend.curl .book-bend-t { fill: #1d4ed8; }
+.book-role { font-size: 12.5px; font-weight: 700; fill: var(--ink-2); }
+.book-fig-guide .book-neck { max-width: 520px; }
+.book-fig-bluesbox .book-neck, .book-fig-bluesfit .book-neck { max-width: 600px; }

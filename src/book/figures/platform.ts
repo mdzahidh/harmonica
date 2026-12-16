@@ -29,8 +29,16 @@ export const plankOf = (f: number, base: number) => f / base;
 export const onPlank = (x: number) => Math.abs(ct(x / Math.round(x))) < 1;
 
 export function platformFigure(st: BookState, params: Record<string, string>): HTMLElement {
-  const pre = PRESETS[params.preset ?? 'major'] ?? PRESETS.major;
-  let frets = [...pre.frets], pure = true, plat = platformOf(pre.low, frets);
+  const pset = PRESETS[params.preset ?? 'major'] ?? PRESETS.major;
+  // (a preset with its platform given, Parts III to V: its notes stand on the planks given, and with forms the reader
+  // steps from one chord to the next on the same platform)
+  let form = pset.forms ? Math.max(0, pset.forms.findIndex(f => f.low === pset.low)) : 0;
+  const given = (): typeof pset => (pset.forms ? { ...pset, ...pset.forms[form] } : pset);
+  let pre = given();
+  const fixed = pset.base !== undefined;
+  const platOf = (low: number, fr: number[]) => (fixed ? { planks: pre.planks!, base: pset.base! } : platformOf(low, fr));
+  const hzOf = (low: number, fr: number[], pu: boolean) => (fixed && pu ? pre.planks!.map(k => k * pset.base!) : notesHz(low, fr, pu));
+  let frets = [...pre.frets], pure = true, plat = platOf(pre.low, frets);
   const noFund = !!pre.noFundamental;
   const svg = svgBox(W, 250, 'A chord’s notes on the harmonic series of one low note: the planks', 'book-plat');
   const g = S('g'); svg.append(g);
@@ -38,22 +46,25 @@ export function platformFigure(st: BookState, params: Record<string, string>): H
   let playingChord = false;
   const pb = playButton('Play the chord', () => {
     if (playingChord) { st.quiet(); playingChord = false; pb.sync(); return; }
-    const fs = notesHz(pre.low, frets, pure);
+    const fs = hzOf(pre.low, frets, pure);
     st.voice([{ amps: [], dur: 3, voices: fs.map(f => (noFund ? { ...tone(f), amps: tone(f).amps.map((a, i) => (i ? a : 0)) } : tone(f))) }]);
     playingChord = true; pb.sync(); const t = window.setTimeout(() => { playingChord = false; pb.sync(); }, 3000); st.onDispose(() => clearTimeout(t));
   }, () => playingChord);
   const find = button('Find the platform', null, () => {
-    plat = platformOf(pre.low, frets);
+    plat = platOf(pre.low, frets);
     // its bottom note, in the octave nearest 110 Hz: pure, or the fret nearest it
     const b = nearA2(plat.base), f = pure ? b : fretHz(Math.round(12 * Math.log2(b / 440)));
     st.voice([{ amps: [], dur: 2.5, voices: [tone(f)] }]);
     draw(`The bottom note: ${pcName(f)}, ${plat.base.toFixed(2)} Hz, played ${f.toFixed(2)} Hz.`);
   }, { cls: 'book-btn-main' });
   const mode = choice('Tuning', [['pure', 'Pure'], ['frets', 'On the frets']], 'pure', v => { pure = v === 'pure'; draw(); });
+  const forms = choice('The form', (pset.forms ?? []).map((f, i) => [String(i), f.name] as [string, string]), String(form), v => {
+    form = +v; pre = given(); frets = [...pre.frets]; plat = platOf(pre.low, frets); st.quiet(); playingChord = false; draw();
+  }, true);
 
   function draw(say = '') {
     g.replaceChildren();
-    const fs = notesHz(pre.low, frets, pure), pos = fs.map(f => plankOf(f, plat.base));
+    const fs = hzOf(pre.low, frets, pure), pos = fs.map(f => plankOf(f, plat.base));
     const top = Math.min(64, Math.max(16, 2 ** Math.ceil(Math.log2(Math.max(...pos) * 2 + 0.01))));
     const X = logX(0.85, top * 1.04, X0, X1), AY = 34 + fs.length * 30;
     svg.setAttribute('viewBox', `0 0 ${W} ${AY + 30}`);
@@ -72,7 +83,7 @@ export function platformFigure(st: BookState, params: Record<string, string>): H
     const order = fs.map((_, i) => i).sort((a, b) => fs[a] - fs[b]), dy = 30;
     order.forEach((i, r) => {
       const y = AY - 30 - r * dy, p = pos[i], name = pcName(fretHz(pre.low + frets[i]));
-      const off = pure ? 0 : ct(fs[i] / notesHz(pre.low, frets, true)[i]);
+      const off = pure ? 0 : ct(fs[i] / hzOf(pre.low, frets, true)[i]);
       g.append(S('text', { x: X0 - 12, y: y + 4, 'text-anchor': 'end', class: 'book-note' }, name));
       g.append(S('line', { x1: X(p), y1: y, x2: X(Math.min(p * SIX, top)), y2: y, class: 'book-rowline' }));
       for (let m = 1; m <= SIX; m++) {
@@ -80,10 +91,12 @@ export function platformFigure(st: BookState, params: Record<string, string>): H
         const missing = noFund && m === 1, on = onPlank(x);
         g.append(S('circle', { cx: X(x), cy: y, r: m === 1 ? 6 : 4.5, class: 'book-hdot ' + (missing ? 'gone' : on ? 'on' : 'off'), 'data-note': i, 'data-m': m }));
       }
-      if (!pure && Math.abs(off) > 0.05) g.append(S('text', { x: X(p) + 10, y: y - 9, class: 'book-small' }, `${signed(off)}¢`));
+      if (!pure && Math.abs(off) > 0.05) g.append(S('text', { x: X(p) + 10, y: y - 9, class: 'book-small' },
+        fixed ? `the fret is ${Math.abs(off).toFixed(1)}¢ ${off > 0 ? 'sharp' : 'flat'}` : `${signed(off)}¢`));
     });
     // the chips: each note, a fret up or down, or taken away; a note added above the top one
-    chips.replaceChildren(...order.map(i => {
+    if (fixed) chips.replaceChildren(...(pset.forms ? [forms.el] : []));
+    else chips.replaceChildren(...order.map(i => {
       const nm = pcName(fretHz(pre.low + frets[i]));
       const dn = button('', ICON.minus, () => { frets[i]--; draw(); }, { label: `${nm} down a fret` });
       const upb = button('', ICON.plus, () => { frets[i]++; draw(); }, { label: `${nm} up a fret` });

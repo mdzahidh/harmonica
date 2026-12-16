@@ -20,8 +20,11 @@ export function listenStrip(st: BookState, id: ListenId, steps: Step[]): HTMLEle
     const g = S('g', { class: 'book-step' });
     g.append(S('rect', { x: X(t0) + 1, y: 2, width: Math.max(1, X(t0 + s.dur) - X(t0) - 2), height: HT - 4, rx: 4, class: 'book-stepbg' }));
     for (const v of voicesOf(s)) {
-      const a = X(t0 + (v.at ?? 0)) + 3, b = X(t0 + s.dur) - 3;
-      g.append(S('line', { x1: a, y1: Y(v.f), x2: b, y2: Y(v.to ?? v.f), class: 'book-vbar' }));
+      const a = X(t0 + (v.at ?? 0)) + 3, b = X(t0 + (v.until ?? s.dur)) - 3;
+      // (a late glide, the curl: level, then the rise, then held)
+      if (v.bend && v.to !== undefined) { const b0 = X(t0 + (v.at ?? 0) + v.bend.at), b1 = X(t0 + (v.at ?? 0) + v.bend.at + v.bend.dur);
+        g.append(S('path', { d: `M${a} ${Y(v.f)}L${b0} ${Y(v.f)}L${b1} ${Y(v.to)}L${b} ${Y(v.to)}`, class: 'book-vbar', fill: 'none' })); }
+      else g.append(S('line', { x1: a, y1: Y(v.f), x2: b, y2: Y(v.to ?? v.f), class: 'book-vbar' }));
     }
     if (s.beat) g.append(swell(X(t0) + 4, HT - 9, X(t0 + s.dur) - X(t0) - 8, 8, s.beat, s.dur));
     svg.append(g); cols.push(g);

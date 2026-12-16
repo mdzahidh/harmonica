@@ -19,15 +19,16 @@
 // docs/BOOK_FIGURES.md first), and makes its chapter a draft (decision 13): the build leaves a draft out (the contents
 // lists it as still to come), and development shows it, with a quiet placeholder where the figure will be.
 import { CONTENTS, TOUR, type Entry } from './contents';
+import { FIGURES_35, LISTENS_35 } from './ids35';
 
 /** the figures the book can draw (src/book/figures/) */
 export const FIGURES = ['string', 'harmonic-rows', 'spectrogram', 'plate',
   'two-notes', 'roughness-curve', 'platform', 'triad-family', 'ruler', 'open-strings', 'twelve-ties', 'tie-steps', 'comma-loop',
-  'price-list', 'walk', 'map-piece', 'window', 'fold-twos', 'interval-table'] as const;
+  'price-list', 'walk', 'map-piece', 'window', 'fold-twos', 'interval-table', ...FIGURES_35] as const;
 /** the sounds the book can play (listen.ts) */
 export const LISTENS = ['build-up', 'touch-12', 'solo-3', 'pluck-point',
   'beat-slow', 'third-pure-fret', 'draw-apart', 'missing-fundamental', 'series-to-chord', 'chord-with-root', 'octaves', 'equal-length-scale',
-  'with-parent', 'two-tensions', 'home-after-five', 'sour-fifth', 'twelve-fifths', 'three-thirds', 'twins'] as const;
+  'with-parent', 'two-tensions', 'home-after-five', 'sour-fifth', 'twelve-fifths', 'three-thirds', 'twins', ...LISTENS_35] as const;
 export type FigureId = typeof FIGURES[number];
 export type ListenId = typeof LISTENS[number];
 /** a marked section: a level's, or the strand "The math" */

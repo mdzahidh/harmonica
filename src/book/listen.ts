@@ -3,10 +3,15 @@
 import type { ListenId } from './book';
 import { BRIDGE, F1, N, pluck } from './modes';
 import { C4, L_MM, WIRE, fretHz } from './tuning';
+import { PROGRAMS_35 } from './listen35';
 
 /** one voice of a step: its fundamental, its harmonics' strengths, and, for a glide, the fundamental it ends on
  *  (evenly in hertz); `at`: when it enters, seconds into the step */
-export interface Voice { f: number; amps: number[]; to?: number; at?: number }
+export interface Voice { f: number; amps: number[]; to?: number; at?: number;
+  /** when it stops, seconds into the step (Parts III to V: a note that moves while two ring on); none: the step's end */
+  until?: number;
+  /** a glide that starts late and then holds (the curl): from `at + bend.at`, over `bend.dur` seconds, to `to` */
+  bend?: { at: number; dur: number } }
 /** one step: the strength of each of the N harmonics of the open A (0: silent), and how long it lasts, in seconds; or
  *  several voices at once, each over its own fundamental, held for the step (Chapters 2 to 8). A step's label and
  *  beat rate are drawn under its play button. */
@@ -32,6 +37,7 @@ const only = (a: number[], keep: (n: number) => boolean) => a.map((x, i) => (kee
 const bright = () => pluck(BRIDGE);
 
 export const PROGRAMS: Record<ListenId, () => Step[]> = {
+  ...PROGRAMS_35,
   /** harmonic 1 alone, then 2 … 8 added one by one */
   'build-up': () => Array.from({ length: N }, (_, k) => ({ amps: only(bright(), n => n <= k + 1), dur: 1.1 })),
   /** the full open A, then what a finger at the middle leaves: harmonics 2, 4, 6, 8 */
