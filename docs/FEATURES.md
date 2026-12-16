@@ -125,6 +125,7 @@ these tables, so keep the format exactly.
 | book-levels | The book's levels in the flow: marked sections folded to a teaser above the reader's level, the math on request, "Open everything" (`render.ts`, `prefs.ts`) | KB-7 |
 | book-frame | A chapter's frame: You'll need, After this you can, kind labels, the worked example, Try it, key terms (`book.ts`, `render.ts`) | KB-8 |
 | book-lookup | The lookup: a term's card in place, "Reading the symbols" (`lookup.ts`, `card.ts`) | KB-9 |
+| book-figures | Part I's figures and sounds, Chapters 2 to 8: two notes and their beats, the roughness curve, the platform, the triad's family, the 2s folded out, the ruler, the open strings, the twelve ties and their steps, the comma loop, the price list, the walk, the window and pieces of the map; sounds of several notes, a glide, a held drone with its stop (`figures/`, `tuning.ts`, `listen.ts`, `sound.ts`) | KB-6, KB-11 |
 
 ### PANEL — The chord look-up
 

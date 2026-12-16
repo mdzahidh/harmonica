@@ -86,122 +86,13 @@ Three rules hold the structure together:
 | `lookup.ts` | Pure: the lookup. **One source of truth for a term:** its id names either a knowledge-base article (`src/kb/<id>.md`; the card shows its title and summary, and leads to the full entry) or an entry of `symbols.md` (the card shows the symbol and its first paragraph), never both (a test). Where a term is taught is not written anywhere: it is the first chapter in reading order whose `terms` list it. A term with no entry yet is shown as plain text |
 | `prefs.ts` | What the book remembers, as the mute is remembered (local storage): the math shown (`tonnetz-book-math`: set by opening a math section, cleared by closing one) and "Open everything" (`tonnetz-book-open-all`) |
 | `modes.ts` | Pure: the ideal string of Chapter 1: pluck strengths aₙ = 2·sin(nπp)/(n²π²p(1−p)), the light touch (only modes with a node there survive), nodes in frets, the harmonics' notes; one decay rate for every harmonic (the model, as the chapter says) |
-| `listen.ts` | Pure: what each play button sounds (notes as harmonic strengths over the open A) and the one loudness curve both the sound and the spectrogram use |
-| `sound.ts` | Web Audio, made on the first click that asks for sound: additive sines at n × 110 Hz, each note's harmonics scaled to sum to 1, master −18 dBFS and a limiter; every note ends by itself; the book's one mute, remembered |
+| `listen.ts` | Pure: what each play button sounds: notes as harmonic strengths over the open A, or (Chapters 2 to 8) steps of several voices, each a fundamental with its harmonics' strengths, a glide's end, an entry time, a label and a beat rate; and the one loudness curve both the sound and the spectrogram use (a held step barely falls) |
+| `tuning.ts` | Pure: Part I's numbers: intervals as ratios and cents, fretted pitches, harmonics that meet or nearly meet and their beats, the roughness model (Sethares's fit, its constants marked "verify" in the spec), a chord's platform and its 2s folded out (on exact ratios, never fretted frequencies), the string's frets, still points and equal wires, the twelve ties, the pure grid (3ᵃ·5ᵇ, the dial, the drift from the fret), the comma loop and the price list |
+| `sound.ts` | Web Audio, made on the first click that asks for sound: additive sines, every partial of every voice of a step scaled to sum to at most 1 (to a share of it under a drone), master −18 dBFS and a limiter; a glide as a linear frequency ramp; a held tone (`hold`) with a stop, a smooth retune and an end after 30 s; a soft tick; every note ends by itself; the book's one mute, remembered |
 | `render.ts`, `book.css` | Draws a chapter in the drawer's page: the head (part and number, title, question; You'll need, After this you can; "Open everything"), the story, the marked sections (folded to heading, level tag and italic teaser above the reader's level), kind labels, figures, play buttons, "Show me", the worked example, Try it (Ear, Neck, Map drawn), the key terms; returns the function that stops its sound and motion. `book.css` holds the page's own rules (the reading measure, about 70 characters) |
 | `card.ts` | A term's card: a `[[term:id]]` opens it in place over the page (definition, "Taught in", the full entry); one at a time; ✕, Esc or a click elsewhere closes it |
 | `figures/state.ts` | What a chapter's figures share (pluck point, switches, touch, what is sounding) and the one animation loop, which runs only while something sounds and only for figures on screen |
 | `figures/string.ts`, `harmonicRows.ts`, `spectrogram.ts`, `plate.ts` | The string (drag to pluck, eight modes with bars and switches, the light touch), the fingerprint on a pitch line, the computed spectrogram (canvas), and the recorded plate, shown only if `src/book/plates/<chapter>.<png/jpg/webp>` exists |
-
-The drawer (`kb.ts`) opens a chapter as `book:<id>` (also `?kb=book:ch01`) and "Reading the symbols" as
-`book:symbols`; its start page is the book's contents (parts, chapters with their questions and level marks, the
-ones to come listed quietly) above the reference. Its Markdown makes the book's links live. `main.ts` gives the
-book the level and `showIn(view, key, chord)` (`setBook`): the Key view with the chord picked (a triad on the map, any
-other chord as if typed), with the neck dock opened for `neck`, or the Blues view in that root. The book is the only
-part of the app that makes sound.
-
-## 3. State and the address
-
-- **Level, view, layers, panel sizes**, and the book's mute, math and "Open everything", are kept in the browser's
-  local storage. Nothing leaves the browser.
-- **The address** carries the key as `#<root 0–11><m for minor>` and accepts `?view=blues`, `?chord=G`,
-  `?note=C♯` and `?kb=<article>` (or `?kb=book:<chapter>`). It does not yet carry the level (requirement DO-7).
-
-## 4. The knowledge base
-
-One Markdown file per article in `src/kb/`, with front matter: `title`, `summary` (one line, shown as the
-ⓘ's tooltip), `group`, and optionally `see`, `order`, `draft`. A draft is left out of the app's article map
-(`kbData.ts`), so nothing lists, links or opens it until it is finished. `[[id]]` links to another article. The app
-keeps its own text short and links here. An ⓘ opens its article's summary and "More"; where no article fits what it
-sits beside, it carries its own title and one line, and no "More" (`info.ts`, `InlineInfo`).
-
-## 5. The process tools (`tools/process/`, run through `bin/`)
-
-| Script | What it does | Reads | Writes |
-|---|---|---|---|
-| `bin/test` | Type check, unit tests, golden check, story check; `--changed [ref]` runs only what the change since ref needs (`changes.mjs`, `test-changed.mjs`) | | |
-| `bin/audit` | The automated audit (AUDIT.md) | `audit.json`, the docs, the last ui-check | `.audit/audit.json` |
-| `bin/ui-check` | Builds the app as a deploy would, serves that build, and walks its features in WebKit and Chromium like a user; times its speed and weight (`--dev` walks the dev server instead; `--changed [ref]` walks only the smoke set a change to the page's wiring or drawing needs; `--bisect <scenario> <ref>` finds the commit that broke a scenario, walking each with today's tools) | `tools/process/uicheck/scenarios.mjs`, `audit.json` | `.ui-check/results.json` |
-| `bin/goal-health` | Scores each goal and feature; builds the dashboard | `docs/`, `audits/FINDINGS.md`, the three results above | `.goal-health/index.html` |
-| `bin/release-check` | Says how far the current release is: its decisions, its tasks, the findings it must close, the last results | `docs/TASKS.md`, `audits/FINDINGS.md`, the results above | |
-| `bin/shot` | Opens an address of the app in WebKit and Chromium, light and dark (`--type` types a chord in the Chord box first; `--click a,b,…` clicks in turn, each followed by `--wait` ms), and saves the four pictures | | `.ui-check/shots/` |
-| `bin/nightly` | The night: inbox, night queue, full checks, fixes, docs review, report, tag; each model step's prompt (`tools/process/nightly_prompts/`) opens with the role and starts its judgments from `docs/MUSICIAN_BRIEF.md` (tested) | `docs/NIGHT_QUEUE.md`, `docs/FEEDBACK_INBOX.md` | `docs/NIGHTLY_LOG.md`, `reports/` |
-| `bin/deploy` | Checks everything (`--quick`: the ui-check's smoke set), then fast-forwards `main` and pushes; GitHub Actions publishes `main`. A check that passed on exactly this code is not run again (`tools/process/passed.mjs`: bin/test, bin/ui-check and bin/audit note each pass, on committed code only, in `.passed.json`) | | |
-| `bin/run` | The dev server, or the production build served locally | | |
-| `bin/tidy` | Removes the temporary files an agent names (`tests/zz-*`, `./zz-*`), in place of `rm`, which always asks for permission | | |
-| `changes.mjs` | Not a `bin/` script: sorts changed files into pure code, wiring, drawing, articles, and picks the checks each needs | `audit.json` (`ui_smoke`) | |
-| `caught.mjs` | Counts the commits' `Caught-by:` lines: what caught each fix | git log | |
-| `guard-bash.mjs` | Not a `bin/` script: the PreToolUse hook on Bash (`.claude/settings.json`). It refuses, with the reason, a command that would stop a batch run to ask Zahid: the sandbox turned off, `rm`, a browser tool chained to another command (CLAUDE.md, *Running commands*). Tested in `tests/guard.test.ts` | | |
-
-`tools/process/lib.mjs` defines the docs' table formats in one place: the audit, the health score and the
-unit test of the map (`tests/process.test.ts`) all read the docs through it. The result folders
-(`.audit/`, `.ui-check/`, `.goal-health/`, `.nightly/`, `reports/`) are rebuilt by the tools and not kept in
-git.
-
-**The in-process checks.** What the app says is checked without a browser: `tests/panels.test.ts` renders the real chord panel (happy-dom, a dev dependency) for every swept chord of all 24 keys at three levels and runs the sweep checks (`sweepList.mjs`, shared with the browser sweep); `tests/notePanel.test.ts` does the same for the note panel (every note drawn, 24 keys, three levels) and the map drawn with Scale boundary on; `tests/panels.test.ts`, `tests/notePanel.test.ts` and `tests/textsnap.test.ts` keep the text snapshot (`snapshots/`, in git): what the chord and note panels, popups and tips say in sample keys, which a change to the words must update on purpose.
-
-**A ui-check scenario** is a few lines in `scenarios.mjs`: its name, what a user does and sees in plain
-words, the finding it is known to fail on (if any), and the walk itself. The sweep scenarios open every chord
-of every swept key at the three levels once and then read that one pass: all 24 keys with `--full`, the
-sample in `audit.json` otherwise. Four scenarios run at once by default (`--jobs N`), each in its own browser
-context; the timed ones (`speed-*`, `idle-quiet`, `smooth-pan-zoom`, `no-growth`) run after them, alone, so their
-timings are not shared with other work.
-
-## 6. Branches and deploy
-
-Work happens on the working branch (`key-story` today). `main` is what is published:
-`.github/workflows/deploy.yml` runs the golden check, the tests and the build on every push to `main`, and
-publishes `dist/` to GitHub Pages. `bin/deploy` is the only way `main` moves.
-
-## 7. Decisions
-
-Each decision: what was decided, why, and what would reopen it.
-
-### D1. A pure browser app, with no backend server (2026-12-13, feedback F5)
-
-**Decided:** the app stays one static page. Everything is computed in the browser, nothing is fetched at run
-time, and no server stands behind it. GitHub Pages hosts it as it is.
-
-**Why:**
-- **It is what the goals ask for.** Every answer is computed on the spot with no network round trip (G10:
-  the slowest action takes about 50 ms today). It works offline once loaded, which a teacher in a classroom
-  with poor Wi-Fi needs (G2). Nothing a user does leaves their device.
-- **Nothing the app does needs a server.** The whole model is arithmetic on twelve pitch classes and a small
-  lattice; the slowest whole action measured, typing a chord (which reads it, ranks its moves, finds its
-  guitar voicings and draws the panel), takes about 50 ms.
-- **Nothing to run.** No hosting cost, no uptime to watch, no accounts or personal data to protect, no attack
-  surface. GitHub Pages serves static files only, so a backend would mean a second host, whatever else is
-  chosen.
-- **What comes next does not need one either:** sound (the browser's own audio engine, synthesized, or
-  samples loaded on demand), building and keeping a progression (kept in the browser, shared as a link,
-  exported as a file), a link that carries the whole state for a teacher, installing the app for offline use.
-
-**What a backend would add, and what it would cost:**
-
-| A backend would allow | It would cost |
-|---|---|
-| Accounts, and a user's progressions on every device they own | Sign-in, stored personal data and the duties that come with it |
-| A shared library: a teacher's lessons for their students | Hosting, uptime, backups, moderation |
-| A live classroom: the teacher's screen followed by the students' | A second host beside GitHub Pages, and a network round trip where it is used |
-| An AI tutor (its key must stay on a server) | A bill per use, and a path for a user's words to leave their device |
-| Knowing how the app is used | Tracking, and telling users about it |
-
-**What would reopen it:** a goal that needs one of the rows above. Then the backend is added for that feature
-alone, as a small service beside the static page, and the app must still work in full without it.
-
-**What keeps the door open at no cost today:** state stays serializable (a key, a view, a chord, a level and,
-later, a progression can be written as an address or a file), and the theory stays in pure modules with no
-DOM, which a server could run unchanged.
-
-**Held by:** requirement PLAT-5, the audit's `offline` check and ui-check's count of requests to other sites.
-
-### D2. Speed and weight are budgeted and measured on the production build (2026-12-13, feedback F6)
-
-**Decided:** the limits are numbers in `audit.json` (`budgets`), measured by ui-check on the same build a
-deploy publishes, in both browsers, and again on a processor four times slower. Measured that day: first view
-in under 0.2 s (0.25 s slowed), the slowest action 51 ms (117 ms slowed), nothing running at idle, 131 KB
-shipped compressed, about 5 MB of memory and 1,730 page elements, both steady over three walks of all keys.
-
-**Why budgets and not "as fast as possible":** a budget can fail a build. Each new feature (sound, a larger
-knowledge base, a progression editor) has to fit, or load on demand.
-
+| `figures/partOne.ts` | Chapters 2 to 8's figures by id (render.ts asks it for any figure Chapter 1's four are not) |
+| `figures/kit.ts`, `pitchRows.ts`, `lattice.ts`, `strip.ts`, `figures.css` | What they share: drawn controls (play/stop, a switch of choices, a drone with its stop), the readout, labels placed in lanes so none overlaps, a log pitch line, a beat's swell, reduced motion; rows of harmonics on one pitch line with their meetings and beats (two-notes, triad-family, twelve-ties); the map's own renderer (`renderMap`) given a model cut to the points and triangles a figure asks for (tie-steps, comma-loop, walk, window, map-piece); a play button's strip (time across, pitch up, each step's beat as its swell) |
+| `figures/twoNotes.ts`, `roughness.ts`, `platform.ts`, `triadFamily.ts`, `foldTwos.ts`, `ruler.ts`, `openStrings.ts`, `twelveTies.ts`, `tieSteps.ts`, `commaLoop.ts`, `priceList.ts`, `walk.ts`, `window.ts`, `mapPiece.ts` | One figure each, as docs/BOOK_FIGURES.md specifies it. Each plays through the page's `BookState` (`voice`, `drone`: one sound at a time; every timer, observer and drone ended by the page's stop) |
