@@ -161,7 +161,7 @@ export const latticeName = (home: string, da: number, db: number) => pretty(spel
 const sup = (k: number) => String(k).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]);
 const latticeOf = (da: number, db: number) => [da ? `3${da === 1 ? '' : sup(da)}` : '', db ? `5${db === 1 ? '' : sup(db)}` : ''].filter(Boolean).join('·') || '1';
 /** a pure pitch against its fret, said one way only: the pure note above or below the fret (RR2E12) */
-const againstFret = (dev: number) => Math.abs(dev) < 0.05 ? 'the pure note is on it' : `the pure note is ${Math.abs(dev).toFixed(1)}¢ ${dev > 0 ? 'above' : 'below'} it`;
+export const againstFret = (dev: number) => Math.abs(dev) < 0.05 ? 'the pure note is on it' : `the pure note is ${Math.abs(dev).toFixed(1)}¢ ${dev > 0 ? 'above' : 'below'} it`;
 const measure = (da: number, db: number) => {
   const [num, den] = stepRatio([da, db]), c = 1200 * Math.log2(num / den), et = mod(7 * da + 4 * db, 12) * 100;
   return { num, den, c, et, dev: ((c - et + 1800) % 1200) - 600 };

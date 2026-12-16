@@ -12,7 +12,10 @@ import { stringFigure } from './figures/string';
 import { harmonicRows } from './figures/harmonicRows';
 import { spectrogram } from './figures/spectrogram';
 import { plateFor } from './figures/plate';
-import { intervalTable } from './figures/intervalTable';
+import './figures/figures.css';
+import { partOne } from './figures/partOne';
+import { listenStrip } from './figures/strip';
+import { program } from './listen';
 
 export type { Level } from './book';
 export interface ChapterHooks {
@@ -53,7 +56,7 @@ export const tag = (mark: Mark) => H('span', { class: 'book-tag', 'data-mark': m
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks): () => void {
-  const st = new BookState(), md = hooks.markdown, stops: (() => void)[] = [];
+  const st = new BookState(), md = hooks.markdown;
   const inline = (t: string) => md(t).flatMap(n => [...n.childNodes]);
   const sections: { d: HTMLDetailsElement; mark: Mark }[] = [];
   const show = (b: Show, small = false) => {
@@ -75,11 +78,12 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
         if (b.id === 'string') fig = stringFigure(st);
         else if (b.id === 'harmonic-rows') fig = harmonicRows(st);
         else if (b.id === 'spectrogram') fig = spectrogram(st);
-        else if (b.id === 'interval-table') { const t = intervalTable(b.params); stops.push(t.dispose); fig = t; }
         else if (b.id === 'plate') {
           const url = plateFor(c.id);
           if (!url) return [];   // no recording supplied: say less
           fig = H('div', { class: 'book-plate' }, H('span', { class: 'book-rec' }, 'Recording'), H('img', { src: url, alt: 'A recorded spectrogram of one plucked note on a guitar' }));
+        } else if ((fig = partOne(b.id, st, b.params, hooks.level))) {
+          // (Chapters 2 to 8: figures/partOne.ts)
         } else if (import.meta.env.DEV) {
           // a figure not built yet (docs/BOOK_FIGURES.md): a quiet placeholder while writing; the tests fail until it is
           fig = H('div', { class: 'book-missing' }, `Figure “${b.id}”, still to be built`);
@@ -100,7 +104,9 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
         };
         btn.addEventListener('click', () => st.listen(id));
         st.watch(sync); sync();
-        return [H('div', { class: 'book-listenbox' }, btn, H('p', { class: 'book-cap' }, ...inline(b.caption)))];
+        // (a sound of several voices is drawn under its button: its pitches as bars, a beat as its swell)
+        const steps = program(id), strip = steps.some(x => x.voices) ? [listenStrip(st, id, steps)] : [];
+        return [H('div', { class: 'book-listenbox' }, btn, ...strip, H('p', { class: 'book-cap' }, ...inline(b.caption)))];
       }
       case 'show':
         return [H('div', { class: 'book-showbox' }, show(b), H('p', { class: 'book-cap' }, ...inline(b.caption)))];
@@ -174,7 +180,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
   reset();
   page.classList.add('book-page');
   st.changed();
-  return () => { st.dispose(); stops.forEach(f => f()); page.classList.remove('book-page'); };
+  return () => { st.dispose(); page.classList.remove('book-page'); };
 }
 /** does a chapter have any marked section ("Open everything" has something to open)? */
 const sectionsIn = (c: Chapter) => c.blocks.some(function has(b: Block): boolean { return b.kind === 'section' || (b.kind === 'worked' && b.blocks.some(has)); });

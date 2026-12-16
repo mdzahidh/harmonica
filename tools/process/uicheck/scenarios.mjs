@@ -426,6 +426,55 @@ export const SCENARIOS = [
         check(await pg.$eval('.dock-body', e => !e.hidden && e.getBoundingClientRect().height > 60), '"Show me on the neck" leaves the neck folded');
         check(await title(pg) === chord, `the chord picked is "${await title(pg)}", not ${chord}`); } } },
 
+  // (Part I's figures and sounds, Chapters 2 to 8: docs/BOOK_FIGURES.md)
+  { name: 'book-figures', does: 'At Beginner, at 1440×790, open each of Chapters 2 to 8: every figure is drawn, no two of its labels overlap or touch, and its main control answers (a stop picked, a degree clicked, a step pressed, the finger moved, a lap played): what it shows changes. Nothing makes a sound, or even starts the browser\'s audio, until a click asks for it; a figure\'s play button then starts it. Each figure is saved as a picture under .ui-check/shots/book-figures/.',
+    async run(t) {
+      const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => { window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (A) window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } } });
+      await pg.click('button[data-level=beginner]');
+      const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
+      // each figure's main control: what to do, in the figure
+      const MAIN = { 'two-notes': f => f.locator('.book-stops button[data-stop=M3]').click(), 'roughness-curve': f => f.locator('.book-seg button[data-v="1"]').click(),
+        platform: f => f.locator('.book-chip button').first().click(), 'triad-family': f => f.locator('.book-seg button[data-v=frets]').click(),
+        'fold-twos': f => f.locator('.book-figbar .book-btn').first().click(), ruler: async f => { await f.locator('.book-finger').focus(); await pg.keyboard.press('ArrowRight'); },
+        'open-strings': f => f.locator('.book-ostr').first().click(), 'twelve-ties': f => f.locator('.book-deg[data-fret="4"]').click(),
+        'tie-steps': f => f.locator('g.note').nth(2).click(), 'comma-loop': f => f.locator('.book-btn-play').click(), 'price-list': f => f.locator('.book-price').nth(3).click(),
+        walk: f => f.locator('.book-btn[aria-label^="A step right"], .book-btn:has-text("Both Ds")').first().click(), 'map-piece': f => f.locator('g.note').first().click(),
+        window: f => f.locator('.book-seg button[data-v=frets]').click(), 'interval-table': f => f.locator('tr.book-ivt-row[data-f="4"]').click() };
+      const overlaps = el => { const ts = [...el.querySelectorAll('svg text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden'), bad = [];
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
+          if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }
+        return bad; };
+      let seen = 0;
+      for (const ch of ['ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08']) {
+        await pg.goto(new URL(pg.url()).origin + `/?kb=book:${ch}`); await pg.waitForSelector('.kb-page.book-page h2'); await pg.waitForTimeout(250);
+        check(!(await pg.$('.book-missing')), `${ch}: a figure or a sound is still a placeholder`);
+        await pg.evaluate(() => document.querySelectorAll('details.book-sec').forEach(d => { d.open = true; }));   // (the figures in folded sections too)
+        const figs = await pg.$$('figure.book-fig');
+        check(figs.length > 0, `${ch}: no figure drawn`);
+        // first every figure looked at, scrolled past, and nothing clicked: drawn, no labels overlapping, no audio
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue; seen++;
+          await f.evaluate(e => e.scrollIntoView({ block: 'center' })); await pg.waitForTimeout(120);
+          const box = await f.boundingBox(); check(box && box.height > 80 && box.width > 300, `${ch}: the figure ${id} is not drawn (${JSON.stringify(box)})`);
+          const bad = await f.evaluate(overlaps); check(!bad.length, `${ch}: in ${id}, ${bad.slice(0, 3).join('; ')}`);
+          await f.screenshot({ path: `${dir}${ch}-${k + 1}-${id}-${t.target}.png`, timeout: 4000 }).catch(e => check(false, `${ch}: ${id} cannot be pictured: ${String(e.message).split('\n')[0]}`));
+        }
+        check(await pg.evaluate(() => window.__ac) === 0, `${ch}: the audio started before any click`);
+        // then each one's main control
+        for (const [k, f] of figs.entries()) {
+          const id = await f.getAttribute('data-fig'); if (!MAIN[id]) continue;
+          await f.scrollIntoViewIfNeeded();
+          const before = await f.innerHTML(); await MAIN[id](pg.locator('figure.book-fig').nth(k)); await pg.waitForTimeout(350);
+          check(await f.innerHTML() !== before, `${ch}: the figure ${id} does not answer its main control`);
+        }
+        for (const s of await pg.$$('.book-stripbox')) { await s.scrollIntoViewIfNeeded(); await s.screenshot({ path: `${dir}${ch}-listen-${await s.getAttribute('data-strip')}-${t.target}.png` }); }
+      }
+      check(seen >= 17, `only ${seen} of Part I's figures were found`);
+      // a figure's play button starts the sound
+      await pg.goto(new URL(pg.url()).origin + '/?kb=book:ch03'); await pg.waitForSelector('figure[data-fig=triad-family]');
+      const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=triad-family] .book-btn-play').click(); await pg.waitForTimeout(150);
+      check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a figure\'s play button starts no sound'); } },
+
   { name: 'blues', does:'Open the Blues view and each of its 12 roots: the 12 bars are laid out, the neck is titled for that blues, and clicking a bar opens its chord.',
     async run(t) { const pg = await t.open('/?view=blues'); const roots = await pg.$$eval('button.root[data-r]', e => e.map(x => x.dataset.r));
       check(roots.length === 12, `${roots.length} roots offered`);
@@ -435,13 +484,14 @@ export const SCENARIOS = [
         const first = (await pg.textContent('button.bar')).trim(); check(first.startsWith(`${name}7`), `${name}: bar 1 reads "${first}"`); }
       await pg.click('button.bar'); check((await panelText(pg)).length > 100, 'clicking a bar opens nothing'); } },
 
-  { name: 'neck-boxes', does: 'With G open in C major, the neck offers the key\'s five boxes and all five together; clicking a box picks it.',
+  { name: 'neck-boxes', does: 'With G open in C major, the neck offers the key\'s five boxes (the first with a second button 12 frets up) and all of them together; clicking a box picks it.',
     async run(t) { const pg = await t.open('/?chord=G');
-      check(await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length) === 5, 'the neck does not offer five boxes'); check(await pg.$('.dock-body g.boxlab.all'), 'no "all boxes"');
+      check(await pg.$$eval('.dock-body g.boxlab:not(.all):not(.again)', e => e.length) === 5, 'the neck does not offer five boxes');
+      check(await pg.$$eval('.dock-body g.boxlab.again', e => e.length) === 1, 'the first box has no button 12 frets up'); check(await pg.$('.dock-body g.boxlab.all'), 'no "all boxes"');
       const other = pg.locator('.dock-body g.boxlab:not(.all):not(.on)').first(), label = await other.textContent(); await other.click(); await pg.waitForTimeout(100);
       check((await pg.textContent('.dock-body g.boxlab.on')) === label, 'the clicked box is not the picked one'); } },
 
-  { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15 (the 12th fret its new nut), the scale drawn in both, dot for dot; type C and the open C, x32010, is drawn again 12 frets up, x-15-14-12-13-12. The boxes\' buttons stay five. In G major the G box (0–4) comes again whole at 12–16, every note of the nut picture there, the D chord\'s xx0232 drawn as x-x-12-14-15-14; the neck runs to fret 17 in every key, its numbers 3 5 7 9 12 15 17. In D♭ the first box (the C box, 1–4) comes again whole at 13–16. All boxes draws six frames.',
+  { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15 (the 12th fret its new nut), the scale drawn in both, dot for dot; type C and the open C, x32010, is drawn again 12 frets up, x-15-14-12-13-12. The row over the neck has six box buttons, the copy\'s over frets 12–15 with the same name and number, "C (3) box", and the chord\'s shape under it; both show as picked together, and clicking the copy\'s button picks the C box. In G major the G box (0–4) comes again whole at 12–16, every note of the nut picture there, the D chord\'s xx0232 drawn as x-x-12-14-15-14; the neck runs to fret 17 in every key, its numbers 3 5 7 9 12 15 17. In D♭ the first box (the C box, 1–4) comes again whole at 13–16. All boxes draws six frames.',
     async run(t) { const bad = [];
       const dotsOf = (pg, sel) => pg.evaluate(s => [...document.querySelectorAll(`.dock-body g.sc-note${s} > title`)].map(t => { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); return [6 - +m[1], +m[2]]; }), sel);
       const span = xs => xs.length ? `${Math.min(...xs)}–${Math.max(...xs)}` : 'none';
@@ -454,7 +504,9 @@ export const SCENARIOS = [
       const first = pg.locator('.dock-body g.boxlab:not(.all)').first();
       if (((await first.locator('.l').textContent()) ?? '').trim() !== 'C') bad.push('C major’s first box is not the C box');
       await first.click(); await pg.waitForTimeout(120);
-      if ((await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length)) !== 5) bad.push('not five box buttons');
+      if ((await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length)) !== 6) bad.push('not six box buttons');
+      const ons = await pg.$$eval('.dock-body g.boxlab.on:not(.all)', e => e.map(x => x.querySelector('text').textContent.replace(/\s+/g, '')));
+      if (ons.length !== 2 || ons.some(x => x !== 'C(3)box')) bad.push(`picked together: ${ons.join(', ') || 'none'}, not the C (3) box twice`);
       if ((await pg.$$eval('.dock-body svg .fd-box', e => e.length)) !== 2) bad.push('the C box is not lit twice');
       const nums = await pg.$$eval('.dock-body svg .fd-num', e => e.map(x => x.textContent).join(' '));
       if (nums !== '3 5 7 9 12 15 17') bad.push(`the neck's fret numbers read ${nums}`);
@@ -463,6 +515,12 @@ export const SCENARIOS = [
       await same(pg, 'C major, the C box');
       await type(pg, 'C'); await pg.waitForTimeout(150);
       const a = await shape(pg, ':not(.tri):not(.again)'), b = await shape(pg, '.again:not(.tri)');
+      const upSh = ((await pg.textContent('.dock-body g.boxlab.again .sh')) ?? '').trim();
+      if (upSh !== 'C shape') bad.push(`the copy's button says "${upSh}" under it, not "C shape"`);
+      // (its button picks the box: pick another box, then the copy's button)
+      await pg.locator('.dock-body g.boxlab:not(.all):not(.again)').nth(2).click(); await pg.waitForTimeout(100);
+      await pg.locator('.dock-body g.boxlab.again').click(); await pg.waitForTimeout(120);
+      if ((await pg.$$eval('.dock-body g.boxlab.on:not(.all)', e => e.length)) !== 2) bad.push('the copy’s button does not pick the C box (both lit)');
       if (a !== 'x32010' || b !== 'x-15-14-12-13-12') bad.push(`C in the C box: ${a} and ${b}, not x32010 and x-15-14-12-13-12`);
       const g = await t.open('/#7');
       await g.locator('.dock-body g.boxlab:not(.all)').first().click(); await g.waitForTimeout(120);
@@ -591,8 +649,8 @@ export const SCENARIOS = [
       const chip = pg.locator('.dock-body .modes.blues button', { hasText: 'major pentatonic' });
       if (!(await chip.count())) bad.push('no major pentatonic to pick');
       else { await chip.first().click(); await pg.waitForTimeout(150);
-        const n = await pg.$$eval('.dock-body g.boxlab:not(.all)', e => e.length);
-        for (let i = 0; i < n; i++) { await pg.locator('.dock-body g.boxlab:not(.all)').nth(i).click(); await pg.waitForTimeout(120);
+        const n = await pg.$$eval('.dock-body g.boxlab:not(.all):not(.again)', e => e.length);
+        for (let i = 0; i < n; i++) { await pg.locator('.dock-body g.boxlab:not(.all):not(.again)').nth(i).click(); await pg.waitForTimeout(120);
           const per = await pg.evaluate(() => { const c = [0, 0, 0, 0, 0, 0];
             for (const t of document.querySelectorAll('.dock-body g.sc-note:not(.again) > title')) { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); if (m) c[6 - +m[1]]++; }
             return c; });
@@ -674,12 +732,12 @@ export const SCENARIOS = [
       // (with a chord, each box keeps its name and number, and the chord's shape there is under it, with no number: F19)
       const w1 = await words(); if (w1.join() !== 'box') bad.push(`with G on the neck the boxes are called: ${w1.join(', ')}`);
       const shs = await pg.$$eval('.dock-body g.boxlab:not(.all) .sh', e => e.map(x => x.textContent.trim()));
-      if (shs.length !== 5 || shs.some(x => !/^[CAGED] shape$/.test(x))) bad.push(`with G on the neck the shapes under the boxes read: ${shs.join(', ') || 'nothing'}`);
+      if (shs.length !== 6 || shs.some(x => !/^[CAGED] shape$/.test(x))) bad.push(`with G on the neck the shapes under the boxes read: ${shs.join(', ') || 'nothing'}`);
       const onSh = await pg.evaluate(() => { const sh = document.querySelector('.dock-body g.boxlab.on .sh'), l = document.querySelector('.dock-body g.boxlab.on .l');
         return sh && l ? getComputedStyle(sh).fill !== getComputedStyle(l).fill : false; });
       if (!onSh) bad.push('with G on the neck the picked box’s shape is missing, or drawn in the pill’s own white');
       const boxNums = await pg.$$eval('.dock-body g.boxlab:not(.all) .n', e => e.length);
-      if (boxNums !== 5) bad.push(`with G on the neck ${boxNums} of the 5 boxes carry their number`);
+      if (boxNums !== 6) bad.push(`with G on the neck ${boxNums} of the 6 box buttons (five boxes, the first again 12 frets up) carry their number`);
       { const m = await t.open('/?kb=keyBasics#9m'); await m.waitForTimeout(250); const kb = ((await m.textContent('aside.kb')) ?? '').replace(/\s+/g, ' ');
         if (!kb.includes('Three roots of C major (I, IV, V)')) bad.push('A minor: the first step is not headed "Three roots of C major (I, IV, V)"');
         if (!kb.includes('C major’s home')) bad.push('A minor: C is not called "C major’s home"'); await m.close().catch(() => {}); }

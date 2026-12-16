@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { CHAPTERS, FIGURES, LISTENS, allBlocks, chapter, parseChapter, storyOf, type Block } from '../src/book/book';
 import { BRIDGE, DUR, F1, N, NOTE, SCALE_MM, TAU, cents, fretMm, fretsAt, nodeName, pluck, snapTouch, sounding, strengths, survives } from '../src/book/modes';
 import { envelope, length, program, stepAt } from '../src/book/listen';
-import { ARTICLES } from '../src/view/kbData';
+import { ARTICLES, DRAFTS } from '../src/view/kbData';
 
 const flat = allBlocks;
 /** the directives' blocks (a Show me in Try it included) */
@@ -31,7 +31,9 @@ describe('the book: chapters and directives', () => {
   it('every directive in Chapter 1 is one the app builds', () => {
     const bs = flat(ch1.blocks);
     expect(bs.filter(b => b.kind === 'figure').map(b => b.kind === 'figure' && b.id).sort()).toEqual(['harmonic-rows', 'plate', 'spectrogram', 'string']);
-    expect(bs.filter(b => b.kind === 'listen').map(b => b.kind === 'listen' && b.id).sort()).toEqual([...LISTENS].sort());
+    expect(bs.filter(b => b.kind === 'listen').map(b => b.kind === 'listen' && b.id).sort()).toEqual(['build-up', 'pluck-point', 'solo-3', 'touch-12']);
+    for (const b of bs) if (b.kind === 'figure') expect(FIGURES as readonly string[]).toContain(b.id);
+    for (const b of bs) if (b.kind === 'listen') expect(LISTENS as readonly string[]).toContain(b.id);
     expect(directives(ch1.blocks).filter(b => b.kind === 'show')).toContainEqual(expect.objectContaining({ key: 'A', chord: 'A', view: 'map' }));
     // the story's deeper parts are in the flow, marked: Intermediate sections and the math
     const marks = bs.flatMap(b => (b.kind === 'section' ? [b.mark] : []));
@@ -48,7 +50,8 @@ describe('the book: chapters and directives', () => {
     expect(() => parseChapter(doc(':::advanced More | Why?\ntext'))).toThrow(/not closed/);
   });
   it('the chapter that absorbs an article is found from it; its next chapter is shown only if written', () => {
-    for (const c of CHAPTERS) for (const a of c.absorbs) { expect(ARTICLES.has(a), `${c.id} absorbs ${a}`).toBe(true); expect(storyOf(a)?.id).toBe(c.id); }
+    // (a chapter may absorb an article still a draft: it returns once written, decision 13)
+    for (const c of CHAPTERS) for (const a of c.absorbs) { expect(ARTICLES.has(a) || DRAFTS.includes(a), `${c.id} absorbs ${a}`).toBe(true); expect(storyOf(a)?.id).toBe(c.id); }
     expect(storyOf('harmonics')?.id).toBe('ch01');
     expect(ch1.next).toBe('ch02');
   });
@@ -116,7 +119,8 @@ describe('the book: what is heard is what is drawn', () => {
     expect(program('touch-12').map(s => live(s.amps))).toEqual([[1, 2, 3, 4, 5, 6, 7, 8], [2, 4, 6, 8]]);
     expect(program('solo-3').map(s => live(s.amps))).toEqual([[3]]);
     expect(program('pluck-point').map(s => live(s.amps))).toEqual([[1, 3, 5, 7], [1, 2, 3, 4, 5, 6, 7, 8]]);
-    for (const id of LISTENS) for (const s of program(id)) expect(s.dur).toBeLessThanOrEqual(DUR);
+    // every note is over within 4 s; a glide (Chapter 2's two tones drawn apart) within 20 s
+    for (const id of LISTENS) for (const s of program(id)) expect(s.dur, id).toBeLessThanOrEqual(s.voices?.some(v => v.to !== undefined) ? 20 : DUR);
   });
   it('every note starts softly, decays and is silent by its end', () => {
     for (const d of [1.1, 2.4, DUR]) {

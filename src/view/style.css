@@ -535,7 +535,7 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .mode-group { display: flex; flex-direction: column; gap: 5px; }
 .mg-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .modes:not(.blues) .mg-chips { flex-wrap: nowrap; }
-.modes:not(.blues) .mode-chip { padding: 2px 7px; font-size: 12.5px; white-space: nowrap; }
+.modes:not(.blues) .mode-chip { padding: 2px 6px; font-size: 12px; white-space: nowrap; }
 .mg-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); padding-bottom: 3px; border-bottom: 1px solid var(--line); }
 .mode-chip { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
 .mode-chip:hover { background: var(--soft); }
@@ -603,7 +603,7 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas: "foot neck" "text neck"; column-gap: var(--gap); row-gap: 10px; align-items: start; }
 .dock-scale > .ds-neck { grid-area: neck; } .dock-scale > .ds-text { grid-area: text; } .dock-scale > .ds-foot { grid-area: foot; }
-.dock-pane { --gap: 24px; --tw: 272px; --nh: var(--neck-w, calc((var(--dock-body-h, 36dvh) - 60px) * 2.89));
+.dock-pane { --gap: 36px; --tw: 248px; --nh: var(--neck-w, calc((var(--dock-body-h, 36dvh) - 60px) * 2.89));
   --cw: calc(100cqw - var(--tw) - var(--gap)); --nw: min(var(--cw), var(--nh)); }
 .dock-scale > .ds-neck { justify-self: center; width: min(100%, max(420px, var(--nw))); }
 @media (min-width: 1101px) {
@@ -1075,7 +1075,8 @@ header { padding: 0 0 6px; }
   .ds-text table.smap { margin: 2px 0 4px; }
   .ds-text table.smap td { padding: 2px; }
   .ds-text table.smap th { padding: 2px 6px 2px 0; }
-  .ds-text .modes:not(.blues) { flex-direction: row; gap: 8px; margin-top: 4px; }
+  .ds-text .modes:not(.blues) { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 4px; }   /* (Diminished goes under when the column is narrow: its heading is never cut) */
+  .ds-text .modes:not(.blues) .mode-group { flex: none; }
   .ds-text .modes:not(.blues) .mode-group { gap: 4px; }
   .ds-text .modes:not(.blues) .mg-chips { flex-direction: column; align-items: flex-start; gap: 4px; }
 }

@@ -1,5 +1,8 @@
 # The book's figures: `fold-twos` (F36)
 
+**Folded into docs/BOOK_FIGURES.md** (Chapter 3, after `triad-family`) when the figure was built, 2026-12-15; that copy is the
+living one. This file is kept as the record of F36.
+
 One figure, asked for by Chapter 3 (`::figure fold-twos`), in the shape of docs/BOOK_FIGURES.md; its rules and
 conventions (drawn by the app's own code, numbers from tested pure functions, what is heard is also drawn, a
 sound only on a click, keyboard and touch, Safari and Chrome, the sizes of small controls) hold here unchanged.

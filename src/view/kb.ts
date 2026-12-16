@@ -16,7 +16,6 @@ import { closeCard, termButton, type CardNav } from '../book/card';
 import { ROW_ID, SYMBOLS, cells } from '../book/lookup';
 import { readAddress, sectionsOf, storyAt } from '../book/sections';
 import { isMuted, onMute, setMuted, stopAll } from '../book/sound';
-import { intervalTable } from '../book/figures/intervalTable';
 export { ARTICLES, GROUPS, article, type Article } from './kbData';
 
 // ---------------------------------------------------------------- Markdown, the small part we use
@@ -59,10 +58,7 @@ const cardNav: CardNav = { markdown: t => markdown(t), chapter: id => open(BOOK 
 // a block {{name}}: a live piece of the app, drawn for what is on screen (the Key basics for the home key)
 const widgets = new Map<string, (el: HTMLElement) => void>();
 export const setWidget = (name: string, draw: (el: HTMLElement) => void) => { widgets.set(name, draw); };
-/** what the widgets on the page run, stopped when the page changes */
-let widgetStops: (() => void)[] = [];
-// the lookup's "The intervals at a glance" draws the same table as Chapter 5 (F37)
-setWidget('intervalTable', el => { const t = intervalTable(); widgetStops.push(t.dispose); el.append(t); });
+
 export function markdown(text: string, go: (id: string) => void = open): Node[] {
   const out: Node[] = [];
   for (const block of text.split(/\n\s*\n/)) {
@@ -188,7 +184,7 @@ export function open(id?: string, push = true) {
   document.documentElement.classList.add('kb-on');
   closeCard();
   if (!samePage) {
-    leave(); leave = () => {}; widgetStops.forEach(f => f()); widgetStops = [];
+    leave(); leave = () => {};
     if (!known) drawStart(); else if (c) drawChapter(c); else if (a) drawPage(a); else if (pageOf(next) === SYMBOLS_AT) drawSymbols(); else drawTerms();
     page.scrollTop = 0;
   }
@@ -199,7 +195,7 @@ export function open(id?: string, push = true) {
   if (sec) reveal(sec); else { if (samePage) page.scrollTop = 0; (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true }); }
 }
 export function close() {
-  leave(); leave = () => {}; widgetStops.forEach(f => f()); widgetStops = []; stopAll(); closeCard();
+  leave(); leave = () => {}; stopAll(); closeCard();
   drawer.hidden = true; scrim.hidden = true;
   document.documentElement.classList.remove('kb-on');
   (opener as HTMLElement | null)?.focus?.();
