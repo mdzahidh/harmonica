@@ -293,13 +293,31 @@ describe('the figures in a page: drawn, answering, playing what they draw', () =
     const ties = twelveTies(st); document.body.append(ties);
     ties.querySelector<SVGElement>('.book-deg[data-fret="4"]')!.dispatchEvent(new MouseEvent('click'));
     expect(heard.at(-1)![0].voices!.map(v => +v.f.toFixed(2))).toEqual([261.63, 327.03]);
-    expect(ties.querySelector('.book-readout')!.textContent).toContain('5/4, 386.3¢; pure minus fret −13.7¢');
+    expect(ties.querySelector('.book-readout')!.textContent).toContain('5/4, 386.3¢; the pure interval is 13.7¢ below its fret');
     const prices = priceList(st); document.body.append(prices);
     prices.querySelectorAll<SVGElement>('.book-price')[1].dispatchEvent(new MouseEvent('click'));
     expect(heard.at(-1)!.map(s => s.voices!.map(v => +v.f.toFixed(2)))).toEqual([[261.63, 392.44], [261.63, 392]]);
     const loop = commaLoop(st, 'beginner'); document.body.append(loop);
     loop.querySelector<HTMLButtonElement>('.book-btn-play')!.click();
     expect(heard.at(-1)!.map(s => s.voices!.map(v => +v.f.toFixed(2)))).toEqual(loopChords(1, true).map(c => c.map(f => +f.toFixed(2))));
+    st.dispose();
+  });
+  it('a figure’s sentence says cents in words, never signed (signed cents only on axes and in tables)', async () => {
+    expect([T.centsWords(-13.69), T.centsWords(2.0), T.centsWords(0.01), T.centsWords(-21.506, 2)]).toEqual(['13.7¢ below', '2.0¢ above', 'exactly on', '21.51¢ below']);
+    const { BookState } = await import('../src/book/figures/state');
+    const { twelveTies } = await import('../src/book/figures/twelveTies');
+    const { commaLoop } = await import('../src/book/figures/commaLoop');
+    const st = new BookState();
+    st.voice = () => ({ stop() {}, mask() {}, sounding: false });
+    const signedCents = /[+−-]\d+(\.\d+)?¢/;
+    const ties = twelveTies(st); document.body.append(ties);
+    for (const d of ties.querySelectorAll<SVGElement>('.book-deg')) {
+      d.dispatchEvent(new MouseEvent('click'));
+      expect(ties.querySelector('.book-readout')!.textContent).not.toMatch(signedCents);
+    }
+    const loop = commaLoop(st, 'intermediate'); document.body.append(loop);
+    loop.querySelector<HTMLButtonElement>('.book-btn-play')!.click();
+    expect(loop.querySelector('.book-readout')?.textContent ?? '').not.toMatch(signedCents);
     st.dispose();
   });
 });

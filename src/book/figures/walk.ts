@@ -6,7 +6,7 @@
 import type { Pt } from '../../core/cd';
 import { H, S } from '../../view/svg';
 import { latticeName } from '../../view/notes';
-import { C4, WALKS, dial, gridFret, gridRatio, ratioText, signed, val } from '../tuning';
+import { C4, WALKS, centsWords, dial, gridFret, gridRatio, ratioText, signed, val } from '../tuning';
 import { tone } from '../listen';
 import type { Held } from '../sound';
 import { ICON, bar, button, frame, icon, readout, still, svgBox, whenHidden } from './kit';
@@ -58,7 +58,7 @@ export function walk(st: BookState, params: Record<string, string>, level: Level
     lat.svg.setAttribute('viewBox', `${cx - VIEW_W / 2} ${cy - VIEW_H / 2} ${VIEW_W} ${VIEW_H}`);
     const d = dial(...here), r = gridRatio(...here);
     ndl.style.transform = `translateX(${DX(d).toFixed(1)}px)`; ndl.setAttribute('data-c', d.toFixed(2));
-    out.textContent = `${name(here)} at (${here[0]}, ${here[1]}): ${ratioText(r)} above ${homeName}, octaves folded. The dial: ${Math.abs(d) < 0.005 ? '0 (home)' : `${signed(d, 2)}¢`}.`;
+    out.textContent = `${name(here)} at (${here[0]}, ${here[1]}): ${ratioText(r)} above ${homeName}, octaves folded. The dial: ${Math.abs(d) < 0.005 ? '0 (home)' : `${centsWords(d, 2)} home`}.`;
   }
   function go(p: Pt, sound: boolean, jump = true) {
     if (jump) route.push(p); here = p; show();

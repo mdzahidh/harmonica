@@ -3,7 +3,7 @@
 // or removes one, and presses "Find the platform": the planks are redrawn for the series that holds every note (found
 // on exact ratios, tuning.ts platform) and its bottom note sounds, in the octave nearest 110 Hz. Pure or on the frets.
 import { H, S } from '../../view/svg';
-import { PRESETS, ct, fretHz, nearA2, platform, pureOfFrets, signed, val } from '../tuning';
+import { PRESETS, ct, fretHz, nearA2, platform, pureOfFrets, val } from '../tuning';
 import { tone } from '../listen';
 import { button, choice, frame, lanes, logX, playButton, readout, svgBox, textW, bar, ICON } from './kit';
 import type { BookState } from './state';
@@ -92,7 +92,7 @@ export function platformFigure(st: BookState, params: Record<string, string>): H
         g.append(S('circle', { cx: X(x), cy: y, r: m === 1 ? 6 : 4.5, class: 'book-hdot ' + (missing ? 'gone' : on ? 'on' : 'off'), 'data-note': i, 'data-m': m }));
       }
       if (!pure && Math.abs(off) > 0.05) g.append(S('text', { x: X(p) + 10, y: y - 9, class: 'book-small' },
-        fixed ? `the fret is ${Math.abs(off).toFixed(1)}¢ ${off > 0 ? 'sharp' : 'flat'}` : `${signed(off)}¢`));
+        `the fret is ${Math.abs(off).toFixed(1)}¢ ${off > 0 ? 'sharp' : 'flat'}`));
     });
     // the chips: each note, a fret up or down, or taken away; a note added above the top one
     if (fixed) chips.replaceChildren(...(pset.forms ? [forms.el] : []));

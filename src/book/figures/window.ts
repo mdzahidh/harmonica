@@ -8,7 +8,7 @@ import { fret, type Pt } from '../../core/cd';
 import { buildMap } from '../../core/map';
 import { H, S } from '../../view/svg';
 import { latticeName } from '../../view/notes';
-import { C4, drift, gridFret, gridRatio, signed, val } from '../tuning';
+import { C4, centsWords, drift, gridFret, gridRatio, signed, val } from '../tuning';
 import { tone } from '../listen';
 import { choice, frame, readout, bar } from './kit';
 import { at, lattice } from './lattice';
@@ -81,7 +81,7 @@ export function windowFigure(st: BookState, level: Level): HTMLElement {
       void len;
     }
     st.voice(tw.length ? [...fs.map(f => ({ amps: [], dur: 1.2, voices: [tone(f)] })), { amps: [], dur: 2.5, voices: fs.map(f => tone(f)) }] : [{ amps: [], dur: 1.5, voices: [tone(fs[0])] }]);
-    out.textContent = `(${rel[0]}, ${rel[1]}) from home: ${signed(drift(...rel))}¢ from its fret` + (tw.length ? `; ${tw.length === 1 ? 'its twin' : 'its twins'} ${tw.map(q => `(${q[0] - h[0]}, ${q[1] - h[1]}), ${signed(drift(q[0] - h[0], q[1] - h[1]))}¢`).join('; ')}: ${fs.map(f => f.toFixed(2)).join(' and ')} Hz.` : '.');
+    out.textContent = `(${rel[0]}, ${rel[1]}) from home: ${centsWords(drift(...rel))} its fret` + (tw.length ? `; ${tw.length === 1 ? 'its twin' : 'its twins'} ${tw.map(q => `(${q[0] - h[0]}, ${q[1] - h[1]}), ${centsWords(drift(q[0] - h[0], q[1] - h[1]))} its fret`).join('; ')}: ${fs.map(f => f.toFixed(2)).join(' and ')} Hz.` : '.');
   }
   // dragging the frame: it snaps to a lattice step, so it always frames a key
   const pt = (e: PointerEvent) => { const m = lat.svg.getScreenCTM(); if (!m) return [0, 0]; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return [q.x, q.y]; };

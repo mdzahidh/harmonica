@@ -4,7 +4,7 @@
 // notes sound), flips pure / on the frets, adds the parent, shows one kind of tie at a time, tries harmonic 7 against
 // the ♭7's fret, reads a degree's other pure reading, and can hold C as a drone under it all.
 import { H, S } from '../../view/svg';
-import { C4, H7, TIES, ct, parentOf, pureMinusFret, ratioText, signed, val, type Tie, type TieKind } from '../tuning';
+import { C4, H7, TIES, ct, parentOf, pureMinusFret, ratioText, centsWords, val, type Tie, type TieKind } from '../tuning';
 import { tone } from '../listen';
 import type { Held } from '../sound';
 import { ICON, bar, button, choice, frame, icon, pressable, readout, svgBox, whenHidden } from './kit';
@@ -77,7 +77,7 @@ export function twelveTies(st: BookState): HTMLElement {
     const c = ct(val(r)), pm = pureMinusFret(r, pick.fret);
     const tie = other && pick.alt ? `read as ${ratioText(pick.alt)}` : `${pick.kinds.join(', ')}: ${pick.tie}`;
     out.textContent = pick === H7 ? `Harmonic 7: 7/4, ${c.toFixed(1)}¢, ${Math.abs(pm).toFixed(1)}¢ under the ♭7’s fret.`
-      : `${pick.degree} (${pick.note}): ${ratioText(r)}, ${c.toFixed(1)}¢; pure minus fret ${signed(pm)}¢. ${tie[0].toUpperCase()}${tie.slice(1)}.`;
+      : `${pick.degree} (${pick.note}): ${ratioText(r)}, ${c.toFixed(1)}¢; the pure interval is ${centsWords(pm)} its fret. ${tie[0].toUpperCase()}${tie.slice(1)}.`;
   }
   draw();
   return frame('book-fig-ties', svg, bar(mode.el, par.el, h7, alt, dr), H('div', { class: 'book-figbar' }, kinds.el), out);

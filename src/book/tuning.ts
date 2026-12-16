@@ -17,6 +17,8 @@ export const val = ([p, q]: Ratio) => p / q;
 export const ratioText = ([p, q]: Ratio) => `${p}/${q}`;
 /** a signed number as the book prints it: a true minus, one decimal ("+2.0", "−13.7") */
 export const signed = (x: number, d = 1) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d);
+/** cents in words, for a sentence: "11.7¢ above", "2.0¢ below", "exactly on" (signed cents stay on axes and in tables) */
+export const centsWords = (c: number, d = 1) => (Math.abs(c) < 0.5 * 10 ** -d ? 'exactly on' : `${Math.abs(c).toFixed(d)}¢ ${c > 0 ? 'above' : 'below'}`);
 
 /** the open strings, low to high (A4 = 440): E2 A2 D3 G3 B3 E4 */
 export const OPEN = [

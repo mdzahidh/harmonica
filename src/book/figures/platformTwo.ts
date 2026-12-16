@@ -4,7 +4,7 @@
 // picks among the chord's tunings: harmonic 7 or the key's F, the four kinds of 7th chord, the floor or the leading
 // tone added. "Pure / on the frets" shows each fretted note against its plank, its distance said in words.
 import { S } from '../../view/svg';
-import { ct, fretHz, nearA2, oddPart, platform, reduce, val, type Ratio } from '../tuning';
+import { ct, fretHz, nearA2, oddPart, platform, reduce, val, type Ratio, centsWords } from '../tuning';
 import { tone } from '../listen';
 import { button, choice, frame, lanes, logX, playButton, readout, svgBox, textW, bar } from './kit';
 import type { BookState } from './state';
@@ -47,8 +47,7 @@ export function ratioPlatform(pre: RPreset, v: Variant) {
 }
 /** a note's pitch: pure (its ratio to the reference), or its fret */
 export const pitchOf = (pre: RPreset, x: RNote, pure: boolean) => (pure && !x.fretted ? pre.ref * val(x.r) : fretHz(x.n));
-/** cents in words: "11.7¢ above", "2.0¢ below" */
-export const centsWords = (c: number) => (Math.abs(c) < 0.05 ? 'exactly on' : `${Math.abs(c).toFixed(1)}¢ ${c > 0 ? 'above' : 'below'}`);
+export { centsWords };
 
 const W = 640, X0 = 64, X1 = 624, SIX = 6;
 export function platformTwo(st: BookState, params: Record<string, string>): HTMLElement | null {

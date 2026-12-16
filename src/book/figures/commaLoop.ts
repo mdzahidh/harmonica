@@ -4,7 +4,7 @@
 // does not move. A lap counter, a button that sounds the new home against the first, a reset; it stops after five laps.
 import type { Pt } from '../../core/cd';
 import { S } from '../../view/svg';
-import { C4, LAPS, LOOP, LOOP_FRETS, homeAfter, lapHz, needle, signed } from '../tuning';
+import { C4, LAPS, LOOP, LOOP_FRETS, centsWords, homeAfter, lapHz, needle, signed } from '../tuning';
 import { tone } from '../listen';
 import { ICON, bar, button, choice, frame, playButton, readout, svgBox } from './kit';
 import { at, lattice } from './lattice';
@@ -41,7 +41,7 @@ export function commaLoop(st: BookState, level: Level): HTMLElement {
     ndl.setAttribute('data-c', sink().toFixed(1));
     pb.el.disabled = lap >= LAPS && pure;
     cmp.disabled = !pure || lap === 0;
-    out.textContent = `Lap ${lap} of ${LAPS}. ` + (pure ? (lap ? `Home is ${homeAfter(lap).toFixed(2)} Hz, ${signed(needle(lap))}¢ from where it began.` : `Home is ${C4.toFixed(2)} Hz.`) : 'On the frets, home stays at 261.63 Hz.');
+    out.textContent = `Lap ${lap} of ${LAPS}. ` + (pure ? (lap ? `Home is ${homeAfter(lap).toFixed(2)} Hz, ${centsWords(needle(lap), 2)} where it began.` : `Home is ${C4.toFixed(2)} Hz.`) : 'On the frets, home stays at 261.63 Hz.');
     pb.sync();
   }
   const pb = playButton('Play a lap', () => {
