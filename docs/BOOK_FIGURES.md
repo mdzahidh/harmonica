@@ -804,6 +804,8 @@ notes, one grid after the next.
 names the note to ring in each grid, in order: `B>C,F>E` rings B and F in the first grid and C and E in the
 second; `A>G♯>G>F♯>F` rings one note in each of five grids.
 
+`numerals=off` shows the names only, for a row the chapter does not read in its key (Chapter 12's C7, which the
+text calls the V7 of F; Chapter 13's walking line, one chord throughout).
 **The grips the chapters name** (the figure should show these; all others are the app's first open shape):
 
 | Chord | Grip | Notes, low to high |
@@ -989,7 +991,7 @@ table, unless a line says otherwise. A fretted note n half steps from A4 is 440�
 | `three-jobs` | 11 | C, F, G, 1.5 s each; 2 s of silence (drawn as a gap); C, 3 s. |
 | `three-endings` | 11 | C F G7 C; C Am F C; C F G7 Am: 1.2 s a chord, the last of each phrase 2.5 s, 1 s between phrases. |
 | `four-sevenths` | 12 | On C3 130.81 Hz, close position, 2 s each: Cmaj7 (+ E3 164.81, G3 196.00, B3 246.94); C7 (B♭3 233.08 in place of B3); Cm7 (E♭3 155.56, G3, B♭3); Cø7 (E♭3, G♭3 185.00, B♭3). |
-| `sus-and-six` | 12 | C (x32010), Csus4 (x33011: C3 F3 G3 C4 F4), C, 1.5 s each. Then C6 (x32210: C3 E3 A3 C4 E4), 2 s, and Am7 (x02010), 2 s. |
+| `sus-and-six` | 12 | C (x32010), Csus4 (x33011: C3 F3 G3 C4 F4), C, 1.5 s each. Then C6 (x35555: C3 G3 C4 E4 A4, all four of its notes), 2 s, and Am7 (x02010), 2 s. |
 | `three-endings-minor` | 13 | Am Dm Em Am; Am Dm E Am; Am Dm E7 Am: timing as `three-endings`. |
 | `am-to-f` | 13 | Am F G C; Am F E7 Am; F B♭ C7 Am F (B♭ as x13331: B♭2 F3 B♭3 D4 F4): timing as `three-endings`. |
 | `walking-line` | 13 | Am, AmMaj7, Am7, Am6, Fmaj7 in the grips of the table, 1.5 s each, the moving note (A3 220.00, G♯3 207.65, G3 196.00, F♯3 185.00, F3 174.61 Hz) a little louder than the rest. |

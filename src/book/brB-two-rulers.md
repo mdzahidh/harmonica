@@ -32,7 +32,7 @@ It is the hand's ruler. A fret is a fret, whatever the two notes are to each oth
 
 The second ruler starts from Part I. Some intervals are simple ties (the 5th, the 3rds) and some are remote (the half step, the tritone). [[ch05]] sorted the twelve that way.
 
-The app puts a number on each interval for how remote it is, and calls the number tonal distance. For a chord change, it pairs the notes off, adds up the numbers of the three moves, and keeps the pairing that costs least. Priced on the frets, the total is **TD₁₂**, read "T D twelve".
+The app puts a number on each interval for how remote it is, and calls the number tonal distance. For a chord change, it works on the map, where every interval has its pure ratio. It pairs the notes off, adds up the numbers of the three moves, and keeps the pairing that costs least. Then it prices each move of that pairing by its frets. The total is **TD₁₂**, read "T D twelve".
 
 | A note moves by | Its price |
 |---|---|
@@ -46,12 +46,14 @@ The app puts a number on each interval for how remote it is, and calls the numbe
 
 Look at what that list does. A half step, the shortest reach on the neck, is one of the dearest moves. A 5th, a long reach, is the cheapest.
 
+The list prices the moves; it does not choose them. The pairing is chosen on the map's pure ratios, so a total is not always the cheapest that the list alone could make. Prices are shown to two places, and totals are added before rounding.
+
 {practice} Tonal distance is this app's own measure. It is a model, not a standard unit of music theory, and not a measurement of what listeners report.
 
 ## Where they disagree
 
 ::figure two-rulers key=C
-  > A chord change from C, measured twice. On the left, the pairing that moves the fewest frets, and its total, VL. On the right, the pairing that costs least in tonal distance, and its total, TD₁₂. Pick another chord and watch the two pairings part company.
+  > A chord change from C, measured twice. On the left, the pairing that moves the fewest frets, and its total, VL. On the right, the pairing that costs least on the map's pure ratios, each move priced by its frets, and the total, TD₁₂. Pick another chord and watch the two pairings part company.
 
 | From C to | VL | TD₁₂ | How TD₁₂ pairs the notes |
 |---|---|---|---|
@@ -70,7 +72,7 @@ Read two rows against each other.
 
 **C to G.** Three frets for the hand. But the model holds G, moves one note a 5th and one a whole step, and prices the change at 4.77: near.
 
-**C to F minor.** Two frets for the hand, and smooth. But both moving notes go by half steps, the dear move: 4.04 + 4.04 = 8.07. Remote.
+**C to F minor.** Two frets for the hand, and smooth. But both moving notes go by half steps, the dear move, at 4.04 each: 8.07 in all. Remote.
 
 So a change can be easy for the hand and far in the model, or the other way round.
 
@@ -80,7 +82,7 @@ C to G, by both rulers.
 
 1. **VL.** Hold G. Move C down one fret to B and E down two frets to D. Total: 3.
 2. **TD₁₂.** Hold G. Move C up a whole step to D (3.17) and E up a 5th to B (1.60). Total: 4.77.
-3. The two rulers have paired the notes differently. VL sent C to B, the nearest fret. TD₁₂ sent C to D, because a whole step is cheaper than a half step on its list.
+3. The two rulers have paired the notes differently. VL sent C to B, the nearest fret. TD₁₂ sent C to D and E to B: a whole step and a 5th cost less than a half step and a whole step.
 
 :::intermediate How the map shows both {#color} | What do the colors and the dots mean?
 
@@ -96,17 +98,19 @@ Small dots on a chord then show the other ruler, VL, whenever the change moves m
 
 Color it by voice-leading distance and it is the other way round: the color is VL, and the dots show the TD₁₂ band.
 
-In C, by TD₁₂: Am, Em, F and G are near. D minor, a chord of the key, is remote at 7.95, because none of its notes is held.
+In C, by TD₁₂: Am, Em, F and G are near. D minor and B°, chords of the key, are remote at 7.95: neither holds a note of C, and the model's pairing moves two notes by whole steps.
 
 :::
 
-:::advanced Where the model parts from the textbooks | Does any standard account put E major nearer to C than G is?
+:::advanced Where the model parts from the textbooks | Why does this model put E major as near to C as G?
 
-None does, and this model does: 4.74 for E and for A♭, 4.77 for F and for G.
+By TD₁₂, E and A♭ are 4.74 from C, and F and G are 4.77.
 
-The reason is in the pairing. To get from C to E, the model sends C to G♯ and G to B. Each is a 3rd, and a 3rd is cheap. A hand would never play it that way: it would move C down one fret to B.
+One standard kind of account agrees: the kind that counts how far the voices move. By voice leading, E major is 2 frets from C and G is 3 (the VL column above), and neo-Riemannian theory ([[ch14]]) treats C, E and A♭ as close for that reason: each is two flips from the next.
 
-Standard accounts of how chords are related count other things: shared notes, the circle of fifths, a chord's job in the key. By all of those, G is C's nearest relative and E is a visitor from outside.
+The accounts that deal in keys say the opposite. On the circle of fifths G is one step from C and E is four. G is the key's V. The key of G shares six of C's seven notes, and the key of E shares three. By those, G is one of C's nearest relatives and E is a visitor from outside.
+
+What is the model's own is its reason. To get from C to E, it sends C to G♯ and G to B. Each is a 3rd, and a 3rd is cheap. A hand would never play it that way: it would move C down one fret to B.
 
 So read TD₁₂ for what it is. It asks one question: how simple are the intervals between the notes of these two chords, at best? It does not know about keys, and it does not listen.
 
@@ -128,15 +132,27 @@ Grouping ratios by their odd numbers is Harry Partch's idea of a limit (*Genesis
 
 **Two chords, pure (TD).** The smallest sum of t over the ways of pairing the notes. C to G: 3.17 + 1.58 = 4.75.
 
-**On the frets (TD₁₂).** A fret cannot tell G♯ from A♭, so a move of k frets is priced at an average of t over the pure ratios near k frets. Each ratio is weighted by how close it lies (a bell curve 15¢ wide) and by 2^(−2t), which favors simple ratios. The prices in the story's table are those averages. C to G: 3.17 + 1.60 = 4.77.
+**On the frets (TD₁₂).** A fret cannot tell G♯ from A♭, so a move of k frets is priced at an average of t over the pure ratios near k frets. Each ratio is weighted by how close it lies (a bell curve 15¢ wide) and by 2^(−2t), which favors simple ratios. The prices in the story's table are those averages. C to G: 3.17 + 1.60 = 4.77. TD₁₂ keeps TD's pairing and reprices its moves; it does not look for a cheaper pairing on the frets.
 
 Mostly the two agree. They part where a fret can stand for a simpler ratio than the spelling: C to E is 6.97 pure, because C to G♯ is 25/16 (log₂25 = 4.64), and 4.74 on the frets, where 8 frets is priced with 8/5 in view.
 
 :::
 
+:::math The pairing is chosen on the map | Why is C to D minor not two 4ths and a 5th?
+
+On the frets alone it could be: C to F, E to A and G to D, three moves at 1.60, 4.81 in all. But TD₁₂ does not search the frets. It keeps the pairing TD chose on the map.
+
+On the map D minor is a pure chord, 10 : 12 : 15. Make C to F and E to A pure 4ths, and its D is 10/9, the lower D of [[ch10]]. From G, at 3/2, that D is 40/27, a comma short of a 5th: odd limit 27, t = 4.75. So that pairing costs 1.58 + 1.58 + 4.75 = 7.92.
+
+Sending C to D and G to F by whole steps, and E to A by a 4th, costs 3.17 + 1.58 + 3.17 = 7.92 as well. A tie goes to the pairing that holds more notes. Here neither holds any, and the app keeps the whole steps: on the frets, 7.95.
+
+C to F minor is the same story. C to F and G to C are 4ths, but E to A♭ is then 32/25 (odd limit 25, t = 4.64), not a 3rd: 7.81 in all, the same as two half steps at 3.91. The half steps hold C, so they win the tie: on the frets, 8.07.
+
+:::
+
 ## What this changes
 
-The colors on the map become readable. Dark blue means: by this app's model, simple intervals lead there from home. It does not mean "sounds good", and bright yellow does not mean "sounds bad".
+The colors on the map become readable. Blue means: by this app's model, simple intervals lead there from home, and the nearer the chord, the darker the blue. It does not mean "sounds good", and bright yellow does not mean "sounds bad".
 
 Use the two rulers as two questions to ask of any change. How far does my hand go? And how closely related are the notes I am moving between?
 
@@ -152,11 +168,11 @@ That is the map. The next part goes back to the instrument. The key has seven no
 - **Figure** In the two-rulers figure, pick G and then F minor. Which is nearer by VL? Which by TD₁₂? (F minor; G.)
 - **Figure** Find a chord outside the key that is 2 by VL and under 5.5 by TD₁₂. (E or A♭.) *(Intermediate)*
 - **Map** Color the map by tonal distance, then by voice-leading distance. Name one chord that changes from a dark color to a light one, or back.
-- **Map** Find the chord of the key that TD₁₂ calls remote, and say why. (D minor: no note is held.) *(Advanced)*
+- **Map** Two chords of the key are remote by TD₁₂. Which? (D minor and B°, both 7.95.) *(Advanced)*
 
 ## In short
 
-{worked out} VL adds up frets moved. TD₁₂ adds up a price for each move that is low for 5ths and 3rds and high for half steps and the tritone. From C: G is 3 by VL and 4.77 by TD₁₂; F minor is 2 by VL and 8.07 by TD₁₂. The two rulers may pair the notes differently.
+{worked out} VL adds up frets moved. TD₁₂ takes the pairing that is simplest on the map's pure ratios and adds up a price for each of its moves, low for 5ths and 3rds and high for half steps and the tritone. From C: G is 3 by VL and 4.77 by TD₁₂; F minor is 2 by VL and 8.07 by TD₁₂. The two rulers may pair the notes differently.
 
 {hearing research} None. Tonal distance is not a measurement of what listeners hear.
 
@@ -164,5 +180,5 @@ That is the map. The next part goes back to the instrument. The key has seven no
 
 <!-- sources (checked 2026-12-15):
 - "The term [limit] was devised by Harry Partch": https://en.wikipedia.org/wiki/Limit_(music) (reached as Odd_limit). The year 1949 for Genesis of a Music is the app's `td` article's, checked there.
-- Every number: computed today from src/core/cd.ts (vl, td, td12, etdFret) for C against each chord named.
+- Every number: computed today from src/core/cd.ts (vl, td, td12, etdFret) for C against each chord named; checked 2026-12-15 (review RR3D), and the text now says how td12 arrives at them (td's pairing on pure ratios, repriced by frets). tests/bookReviewD.test.ts holds the page's numbers to the core.
 -->

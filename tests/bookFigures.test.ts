@@ -397,7 +397,7 @@ describe('Part II: grips, keys, moves, sevenths, the two switches', async () => 
     const want: Record<string, string> = { C: 'C3 E3 G3 C4 E4', F: 'F3 A3 C4 F4', G: 'G2 B2 D3 G3 B3 G4', G7: 'G2 B2 D3 G3 B3 F4', Am: 'A2 E3 A3 C4 E4',
       Dm: 'D3 A3 D4 F4', Em: 'E2 B2 E3 G3 B3 E4', E: 'E2 B2 E3 G♯3 B3 E4', E7: 'E2 B2 D3 G♯3 B3 E4', 'B°': 'B3 D4 F4', Cmaj7: 'C3 E3 G3 B3 E4',
       C7: 'C3 E3 B♭3 C4 E4', Am7: 'A2 E3 G3 C4 E4', AmMaj7: 'A2 E3 G♯3 C4 E4', Am6: 'A2 F♯3 A3 C4 E4', Fmaj7: 'F3 A3 C4 E4',
-      Csus4: 'C3 F3 G3 C4 F4', C6: 'C3 E3 A3 C4 E4', 'B♭': 'B♭2 F3 B♭3 D4 F4' };
+      Csus4: 'C3 F3 G3 C4 F4', C6: 'C3 G3 C4 E4 A4', 'B♭': 'B♭2 F3 B♭3 D4 F4' };
     for (const [n, s] of Object.entries(want)) expect(K.gripOf(n).names.join(' '), n).toBe(s);
     for (const n of Object.keys(K.GRIPS)) {
       // every note the chord's; every note of it there, but the 5th, which a four-note grip may leave out (C7 x32310)

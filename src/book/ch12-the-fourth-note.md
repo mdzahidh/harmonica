@@ -47,7 +47,7 @@ Two things decide the kind: the three-note chord underneath, and how far the new
 | **dominant 7th** | G7 | "G seven" | major | ♭7 | 1 3 5 ♭7 | V |
 | **half-diminished** | Bø7 | "B half-diminished" | diminished | ♭7 | 1 ♭3 ♭5 ♭7 | vii |
 
-Notice what the plain 7 means. A letter with a bare 7 is a major chord with a ♭7, and only one chord of a key is built that way: the one on V. So a bare 7 points at a key. G7 says "C is home", whether or not a C chord has been played.
+Notice what the plain 7 means. A letter with a bare 7 is a major chord with a ♭7, and only one chord of a major key is built that way: the one on V. So a bare 7 usually points at a home. G7 says "C", major or minor, whether or not a C chord has been played. (The blues is the exception: [[ch20]].)
 
 ::listen four-sevenths "Hear the four kinds on one root"
   > Cmaj7, C7, Cm7, Cø7: one root, four chords. Only the first is in the key of C.
@@ -106,7 +106,9 @@ The major 7th.
 | Dominant 7th | G B D F | 4 : 5 : 6 : 7; with the key's own F, 36 : 45 : 54 : 64 | 1 : 5 : 3 : 7 | makes the tritone with the 3; the key's F is 27.3¢ above harmonic 7, the fret's 31.2¢ |
 | Half-diminished | B D F A | 5 : 6 : 7 : 9 of G; in the key, 45 : 54 : 64 : 80 | 5 : 3 : 7 : 9 | G9 without its root (below) |
 
-Fold out the 2s (Chapter 3) and the table reads itself. In the major 7th and the dominant 7th the root holds the 1: every other note is one of its harmonics, and the series starts on the root's own letter. In the minor 7th and the half-diminished no note holds the 1: the series starts outside the chord, on F for A C E G and on G for B D F A.
+Fold out the 2s (Chapter 3) and the table reads itself. In the major 7th, and in the dominant 7th with F at harmonic 7, the root holds the 1: every other note is one of its harmonics, and the series starts on the root's own letter. In the minor 7th no note holds the 1: the series of A C E G starts outside the chord, on F. With F at harmonic 7, the series of B D F A starts outside it too, on G.
+
+With the key's own F, G7 and Bø7 both fold onto F: 9 : 45 : 27 : 1 and 45 : 27 : 1 : 5.
 
 :::
 
@@ -191,7 +193,7 @@ The half-diminished chord is the exception. Its lowered 5 is what makes it what 
 
 You need the open C and Am chords.
 
-::figure chord-grids chords=C,Cmaj7,C7,Am,Am7 marks=C>B>B♭>A>G
+::figure chord-grids chords=C,Cmaj7,C7,Am,Am7 marks=C>B>B♭>A>G numerals=off
   > Five grids. From C, one finger lifted gives Cmaj7 and one finger added gives C7. From Am, one finger lifted gives Am7. The note that changes is marked in each.
 
 1. **C to Cmaj7.** Hold C (x32010). Lift your first finger: the C on the B string becomes the open B. That is Cmaj7 (x32000). Listen for the sting, one fret under the root.
@@ -207,13 +209,13 @@ A chord chart stops being a wall of symbols. Each name is a three-note chord you
 
 ## Next: the key with two movable notes
 
-Two seventh chords have not appeared: the one with a minor chord below and a 7 on top, and the one built of minor 3rds all the way up. Neither can be made from a major key's notes. Both come out of the minor key, which is next.
+Some seventh chords have not appeared, among them the one with a minor chord below and a 7 on top, and the one built of minor 3rds all the way up. Neither can be made from a major key's notes. Both come out of the minor key, which is next.
 
 ## Try it
 
 - **Ear** Play "Hear the four kinds on one root" without looking. Which is the major 7th? Which is the dominant?
 - **Neck** Play the two one-finger changes from C, and the one from Am.
-- **Neck** Play Dm7, G7, Cmaj7 as three-note grips: x5x56x (D C F), 3x34xx (G F B) and x3x45x (C B E). Follow the 3 and the 7 from chord to chord: at each change one of them stays and the other falls one fret. *(Intermediate)*
+- **Neck** Play Dm7, G7, Cmaj7 as three-note grips: x535xx (D F C), 3x34xx (G F B) and x324xx (C E B). Follow the 3 and the 7 from chord to chord: at each change one of them stays where it is and the other falls one fret on its own string. *(Intermediate)*
 - **Map** Find the two triangles of each seventh chord of the key on screen.
 - **Figure** In "add the 7", which chord of the key lights the diminished chain when you flip the switch? (G.)
 - **Map** Which two of the key's seventh chords share three notes with Imaj7? (iii7 and vi7.) *(Advanced)*
@@ -226,6 +228,6 @@ Two seventh chords have not appeared: the one with a minor chord below and a 7 o
 
 {practice} The names and their spellings (maj7, M7, Δ; m7, −7; ø7, m7♭5) are conventions. Whether four notes are called a 6 chord or a minor 7th depends on the bass and the key. Which notes a grip leaves out is the player's choice.
 
-<!-- verify: the origin of "sus" in the suspension of counterpoint (a note held over that delays the 3rd, the 4 resolving down by step) is standard textbook history; no source was opened today, and the section gives no name or date. -->
-<!-- verify: the outline's hearing-research lines "the minor 7th has ... an uncertain root" and "the virtual root is as divided as the name" are not printed as research: the chapter says only that the notes' one series starts on F (derived) and that the bass and the key decide the name (practice). -->
-<!-- verify: "the dominant 7th fuses only when its 7th is tuned to harmonic 7" (outline) is carried by Chapter 11's Advanced section; here the table gives the two tunings and no hearing claim. -->
+<!-- checked 2026-12-15 (review RR3D): the origin of "sus" in the suspension of counterpoint (a note held over that delays the 3rd, the 4 resolving down by step) is standard textbook history; no source was opened today, and the section gives no name or date. -->
+<!-- checked 2026-12-15 (review RR3D): the outline's hearing-research lines "the minor 7th has ... an uncertain root" and "the virtual root is as divided as the name" are not printed as research: the chapter says only that the notes' one series starts on F (derived) and that the bass and the key decide the name (practice). -->
+<!-- checked 2026-12-15 (review RR3D): "the dominant 7th fuses only when its 7th is tuned to harmonic 7" (outline) is carried by Chapter 11's Advanced section; here the table gives the two tunings and no hearing claim. -->

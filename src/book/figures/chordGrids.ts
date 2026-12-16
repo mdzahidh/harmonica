@@ -17,14 +17,16 @@ export const parseMarks = (s?: string) => (s ? s.split(',').map(g => g.split('>'
 export function marked(grips: Grip[], marks: string[][]): number[][] {
   return grips.map((g, i) => (marks.map(m => m[i]).filter(Boolean) as string[]).map(n => Math.max(...g.midi.filter(m => mod(m, 12) === pcOf(n)))));
 }
-export function gridsOf(chords: string[], marks: string[][], key: string) {
+/** `numerals` false (`numerals=off`): a row whose chords the chapter does not read in its key (C7 as the V7 of F; one
+ *  chord under a walking line) shows names only */
+export function gridsOf(chords: string[], marks: string[][], key: string, numerals = true) {
   const grips = chords.map(gripOf), rings = marked(grips, marks);
-  return grips.map((g, i) => ({ g, numeral: numeralIn(key, g.name), rings: rings[i] }));
+  return grips.map((g, i) => ({ g, numeral: numerals ? numeralIn(key, g.name) : '', rings: rings[i] }));
 }
 
 export function chordGrids(st: BookState, params: Record<string, string>, key: string): HTMLElement {
   const chords = (params.chords ?? 'C').split(',').map(s => s.trim()).filter(Boolean), marks = parseMarks(params.marks);
-  const rows = gridsOf(chords, marks, params.key ?? key), out = readout();
+  const rows = gridsOf(chords, marks, params.key ?? key, params.numerals !== 'off'), out = readout();
   const cells = rows.map(({ g, numeral, rings }) => {
     const v: Voicing = { frets: g.frets, midi: g.midi, pos: 0, fingers: 0, barre: null };
     const svg = diagram(v, m => g.names[g.midi.indexOf(m)].replace(/\d+$/, ''), pcOf(g.chord.notes[0]), m => rings.includes(m));

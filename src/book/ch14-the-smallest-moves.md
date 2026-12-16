@@ -46,8 +46,8 @@ A triangle has three edges. So every major or minor chord has three flips, and e
 | Flip | The edge that stays | The note that moves | From C you reach | In plain words |
 |---|---|---|---|---|
 | **P** | C to G | E down one fret to E♭ | C minor | same root, other mood |
-| **R** | C to E | G up two frets to A | A minor | its relative: most notes shared, other mood |
-| **L** | E to G | C down one fret to B | E minor | swap one note: a close neighbor |
+| **R** | C to E | G up two frets to A | A minor | its relative: the same key's notes, other mood |
+| **L** | E to G | C down one fret to B | E minor | the root gives way to the note one fret under it |
 
 Each flip turns a triangle upside down, so each turns major into minor, or minor into major. And each undoes itself. Flip twice over the same edge and you are back.
 
@@ -119,7 +119,7 @@ In [[ch03]] a major chord stood on planks 4, 5 and 6 of its own root's platform.
 So one fret is enough to change a chord's whole character. A small move for the hand is not always a small change in the chord.
 
 ::figure platform preset=major
-  > The major chord on planks 4, 5 and 6. Move the middle note down one fret, as P does, and watch its harmonics fall between the planks. Then press "find the platform".
+  > A major chord, here A (A, C♯, E), on planks 4, 5 and 6. Move its middle note, C♯, down one fret, as P does, and watch its harmonics fall between the planks. Then press "find the platform".
 
 ## Worked example
 
@@ -150,7 +150,7 @@ Send each note of the first chord to a different note of the second, by the shor
 | G | C down 1, E down 2; G held | 3 |
 | D | every note up 2 | 6 |
 
-Up to 2, the app calls a change smooth: most of the chord is held. At 6, the whole hand has moved.
+Up to 2, the app calls a change smooth: no note goes far, and at least one is held. At 6, the whole hand has moved.
 
 :::math VL, defined | How exactly does the app count the frets?
 
@@ -234,4 +234,4 @@ The flips are gentle. Nothing in them insists. But some changes sound like they 
 <!-- sources (checked 2026-12-15):
 - Neo-Riemannian theory: https://en.wikipedia.org/wiki/Neo-Riemannian_theory (named after Hugo Riemann (1849–1919); ideas credited to "David Lewin, Brian Hyer, Richard Cohn, and Henry Klumpenhouwer"; the revival "originated with David Lewin"; "The P transformation exchanges a triad for its parallel", "The R transformation exchanges a triad for its relative", "The L transformation exchanges a major triad for its mediant, or a minor triad for its submediant").
 -->
-<!-- verify: that L stands for "leading-tone exchange" (Leittonwechsel) is the standard reading and is in the app's `moves` article; the Wikipedia page opened today does not spell the letters out. -->
+<!-- checked 2026-12-15 (review RR3D): that L stands for "leading-tone exchange" (Leittonwechsel) is the standard reading and is in the app's `moves` article; the Wikipedia page opened today does not spell the letters out. -->

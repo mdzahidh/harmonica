@@ -16,11 +16,12 @@ import type { Step, Voice } from './listen';
 /** the grips the chapters name (docs/BOOK_FIGURES.md, chord-grids), low E first, x muted. Three more for the chords
  *  of Chapter 12 the table leaves to the app: Dm7 and Em7 as the app's first open shapes (xx0211, 020000, both on the
  *  list of standard grips), and Bø7 as the A-form half-diminished grip, x2323x (the app's first open shape, x20201,
- *  is no standard grip); and the three the sounds name (Csus4, C6, B♭) */
+ *  is no standard grip); and the three the sounds name (Csus4, C6, B♭; C6 as x35555, the
+ *  grip with all four of its notes, C G C E A: x32210 has no G) */
 export const GRIPS: Record<string, string> = {
   C: 'x32010', F: 'xx3211', G: '320003', G7: '320001', Am: 'x02210', Dm: 'xx0231', Em: '022000', E: '022100',
   E7: '020100', 'B°': 'xxx431', Cmaj7: 'x32000', C7: 'x32310', Am7: 'x02010', AmMaj7: 'x02110', Am6: 'x04210',
-  Fmaj7: 'xx3210', Dm7: 'xx0211', Em7: '020000', 'Bø7': 'x2323x', Csus4: 'x33011', C6: 'x32210', 'B♭': 'x13331',
+  Fmaj7: 'xx3210', Dm7: 'xx0211', Em7: '020000', 'Bø7': 'x2323x', Csus4: 'x33011', C6: 'x35555', 'B♭': 'x13331',
   A7: 'x02020', D7: 'xx0212',
 };
 export type Frets = (number | null)[];

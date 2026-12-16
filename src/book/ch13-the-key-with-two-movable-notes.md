@@ -91,16 +91,16 @@ Melodic minor is also the major scale on the same note with one note lowered, th
 
 The two with the raised 6: melodic minor and Dorian.
 
-| Setting | On the 1 | 2 | ♭3 | 4 | 5 | 6 | 7 |
+| Setting | On the 1 | 2 | ♭3 | 4 | 5 | ♭6 or 6 | ♭7 or 7 |
 |---|---|---|---|---|---|---|---|
 | natural | Am, i | B°, ii° | C, ♭III | Dm, iv | Em, v | F, ♭VI | G, ♭VII |
-| harmonic | Am, i | B°, ii° | C+, ♭III+ | Dm, iv | **E, V** | F, ♭VI | **G♯°, vii°** |
-| melodic | Am, i | **Bm, ii** | C+, ♭III+ | **D, IV** | **E, V** | **F♯°, vi°** | **G♯°, vii°** |
+| harmonic | Am, i | B°, ii° | **C+, ♭III+** | Dm, iv | **E, V** | F, ♭VI | **G♯°, vii°** |
+| melodic | Am, i | **Bm, ii** | **C+, ♭III+** | **D, IV** | **E, V** | **F♯°, vi°** | **G♯°, vii°** |
 | Dorian | Am, i | **Bm, ii** | C, ♭III | **D, IV** | Em, v | **F♯°, vi°** | G, ♭VII |
 
 C+ is C E G♯, an **augmented chord**: two major 3rds stacked. The + is read "augmented".
 
-Raising the 7 turns v into V and puts a diminished chord on the leading tone. Raising the 6 turns iv into IV and ii° into ii.
+Raising the 7 turns v into V, ♭VII into vii° on the leading tone, and ♭III into ♭III+. Raising the 6 turns iv into IV, ii° into ii, and ♭VI into vi°.
 
 :::
 
@@ -148,7 +148,7 @@ In C they are vi and IV. In A minor they are i and ♭VI. Only in the key of F d
 
 The notes and the series are the same in all three rows: 10 : 12 : 15, then 4 : 5 : 6 on the note that was the first chord's plank 1. Fusion rises three times. Only once is it an arrival.
 
-The Picardy third is the historical witness for the other half: a minor chord was felt to be a less final place to stop than a major one, by musicians who had no theory of harmonics to tell them so. The name is found in Jean-Jacques Rousseau's music dictionary of 1768.
+The Picardy third is the historical witness for the other half: a minor chord was felt to be a less final place to stop than a major one, by musicians who knew the ratios but not yet the harmonic series behind them. The name is found in Jean-Jacques Rousseau's music dictionary of 1768.
 
 :::
 
@@ -164,7 +164,7 @@ Now hold A minor and let one voice walk down from A, a fret at a time.
 | The chord | Am | AmMaj7 | Am7 | Am6 | Fmaj7 |
 | A grip | x02210 | x02110 | x02010 | x04210 | xx3210 |
 
-::figure chord-grids chords=Am,AmMaj7,Am7,Am6,Fmaj7 marks=A>G♯>G>F♯>F
+::figure chord-grids chords=Am,AmMaj7,Am7,Am6,Fmaj7 marks=A>G♯>G>F♯>F numerals=off
   > The five grips of the walking line, the moving note marked in each: on the G string at frets 2, 1 and 0, then on the D string at frets 4 and 3.
 
 One finger has visited both movable notes, in both of their positions: G♯ and G, F♯ and F. And the line ends on the floor from the last section: F, under A, C and E.
@@ -267,6 +267,6 @@ Em became E when one note moved one fret. Part III starts there: how to get from
 - AmMaj7 as the app's spelling: src/view/halfSteps.ts ('mMaj7', 'minor-major 7th'). Melodic minor first over a home minor-major 7th: decision 31 (docs/TASKS.md).
 -->
 <!-- verify: the Picardy third as "the historical witness" that a minor chord was felt less final is the outline's reading (agreed with Zahid, F31); the article's quoted reasons are about affect and consonance (Kivy: "the most musically consonant" chord), which supports it only loosely. -->
-<!-- verify: "By Chapter 3's account, the sound has become more fused" when F is added under A C E: it follows from the series (8 : 10 : 12 : 15 on F) and Chapter 3's account of fusion; no listening study was opened for this case. -->
-<!-- verify: the outline's history line "the raised 7th at cadences is older than the major and minor keys" is not printed. -->
-<!-- verify: "a great deal of rock, funk and modal jazz lives there" (Dorian) and "jazz players reach for melodic minor first" are statements of practice from common teaching; no source was opened today. -->
+<!-- checked 2026-12-15 (review RR3D): "By Chapter 3's account, the sound has become more fused" when F is added under A C E: it follows from the series (8 : 10 : 12 : 15 on F) and Chapter 3's account of fusion; no listening study was opened for this case. -->
+<!-- checked 2026-12-15 (review RR3D): the outline's history line "the raised 7th at cadences is older than the major and minor keys" is not printed. -->
+<!-- checked 2026-12-15 (review RR3D): "a great deal of rock, funk and modal jazz lives there" (Dorian) and "jazz players reach for melodic minor first" are statements of practice from common teaching; no source was opened today. -->
