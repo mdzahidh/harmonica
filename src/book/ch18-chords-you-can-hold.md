@@ -109,7 +109,7 @@ Count each form of C from its own lowest note.
 | first inversion | E G C | 1 ♭3 ♭6 | a minor 3rd and a minor 6th |
 | second inversion | G C E | 1 4 6 | a perfect 4th and a major 6th |
 
-Every pair whose lower note went up an octave has turned over. C–E, a 3, is now E–C, a ♭6. C–G, a 5, is now G–C, a 4. E–G, a ♭3, is now G–E, a 6.
+A pair turns over when one of its notes moves an octave past the other. C–E, a 3, is now E–C, a ♭6. C–G, a 5, is now G–C, a 4. E–G, a ♭3, is now G–E, a 6.
 
 Only root position has a 5th above its lowest note.
 
@@ -117,7 +117,7 @@ This count is for hearing what stands over the bass. The chord's own count does 
 
 :::
 
-:::intermediate C over E, beside E minor {#c-over-e-and-em} | Counted from E, C/E is 1 ♭3 ♭6. Is it an E minor chord with a note sharpened?
+:::intermediate C over E, beside E minor {#c-over-e-and-em} | Counted from E, C/E is 1 ♭3 ♭6. Is it an E minor chord with one note raised a fret?
 
 By the notes, yes: one note, one fret.
 
@@ -141,7 +141,7 @@ So C is not one of E's harmonics. E's harmonic 3 is B, the note that left. It is
 
 :::
 
-:::advanced The bass and the root {#bass-and-root} | The second inversion has the smallest numbers of the three, 3 : 4 : 5. Why is it the least stable?
+:::advanced The bass and the root {#bass-and-root} | Where do the bass's own harmonics fall in each form?
 
 {worked out} Take the bass note's own harmonics 3 and 5: its 5th and its major 3rd.
 
@@ -153,11 +153,13 @@ So C is not one of E's harmonics. E's harmonic 3 is B, the note that left. It is
 
 In root position the bass's harmonics are the chord. In the inversions they lie a step from it. Over a bass G, the chord's C and E sit just above B and D, the notes of G's own chord.
 
-{practice} Common-practice harmony hears them exactly so. It treats the 4th above the bass as a dissonance that falls by step: C to B, and E to D with it. That is the **cadential six-four** of [[ch11]]: C/G, G, C (332010, 320003, x32010), where C/G is heard as V with two notes still to fall.
+By this count the first inversion rubs at least as much as the second: two half steps, against a half step and a whole step. Practice ranks them the other way. So the count shows where each form rubs. It does not say which is less stable.
 
-{practice} The first inversion is used freely inside a phrase, to lighten a chord and to let the bass move by step. Pieces do not end on it. "Six-three" and "six-four" are the old names of the two inversions, from the intervals above the bass.
+{practice} Common-practice harmony treats the second inversion's 4th above the bass as a dissonance that falls by step: C to B, and E to D with it, onto those two notes of G's chord. That is the **cadential six-four** of [[ch11]]: C/G, G, C (332010, 320003, x32010), where C/G is heard as V with two notes still to fall.
 
-The arithmetic shows where the rub is. That it has to resolve is the style's rule.
+{practice} The first inversion is used freely inside a phrase, to lighten a chord and to let the bass move by step. Pieces do not end on it. "Six-three" and "six-four" are the figured-bass names of the two inversions, from the intervals above the bass.
+
+The arithmetic shows where the rub is. Which form has to resolve is the style's rule.
 
 :::
 
@@ -178,13 +180,13 @@ To invert a chord, double its lowest plank and divide out any common factor.
 | Major (C E G) | 4 : 5 : 6 | 5 : 6 : 8 | 6 : 8 : 10 = 3 : 4 : 5 |
 | Minor (A C E) | 10 : 12 : 15 | 12 : 15 : 20 | 15 : 20 : 24 |
 
-Doubling a plank stays on the platform, so each row has one hidden note: C for the major chord, F for the minor ([[ch03]]).
+Doubling a plank stays on the platform, so each row has one bottom note: C, the chord's own root, for the major chord; F, a hidden note, for the minor ([[ch03]]).
 
 The bass's harmonics 3 and 5, as planks of that platform: from plank 4 they are 12 and 20, octaves of 6 and 5. From plank 5 they are 15 and 25, beside the chord's 16 and 24 (16/15 is 111.7¢, 25/24 is 70.7¢). From plank 3 they are 9 and 15, beside 8, 10 and 16 (9/8 is 203.9¢, 10/9 is 182.4¢).
 
 :::
 
-:::math Is C anywhere among E's harmonics? {#c-in-e-harmonics} | Which harmonic of E comes nearest to C, and how near?
+:::math Is C anywhere among E's harmonics? {#c-in-e-harmonics} | Which of E's first sixteen harmonics comes nearest to C, and how near?
 
 Em and C/E on one platform are 10 : 12 : 15 and 10 : 12 : 16. The step between them, B to C, is 16/15: 111.7¢ pure, 100¢ on the frets.
 
@@ -195,7 +197,7 @@ Now count from E. C above E is 8/5, 813.7¢ (800¢ on the frets). A harmonic of 
 | Cents above E | 702.0 | 386.3 | 968.8 | 203.9 | 551.3 | 840.5 |
 | Nearest note | B | G♯ | D, 31.2¢ under | F♯ | between A and A♯ | C, 40.5¢ over |
 
-The nearest is harmonic 13: 13/8, 840.5¢. That is 40.5¢ above the fretted C and 26.8¢ above the pure one, almost half way to C♯, and far above the harmonics 3 and 5 that tie a chord's notes to its root.
+Among the first sixteen, the nearest is harmonic 13: 13/8, 840.5¢. That is 40.5¢ above the fretted C and 26.8¢ above the pure one, almost half way to C♯, and far above the harmonics 3 and 5 that tie a chord's notes to its root.
 
 G is no harmonic of E either: 6/5 has the same 5 underneath. A minor chord's ♭3 is the one note its root does not supply (Chapter 3).
 
@@ -328,7 +330,7 @@ Then the kind of chord.
 | C6, Cm6, C6/9 | sixth chords |
 | Cdim, Cdim7, Cm7b5, Caug | diminished, diminished 7th, half-diminished, augmented |
 | Csus4, Csus2, C7sus4 | suspended chords |
-| C9, C11, C13 | the 7th and the lower added notes come with them |
+| C9, C11, C13 | the 7th comes with them, and the 9 with an 11 or a 13; a 13 leaves out the 11 unless the chord is minor (Cm13) |
 | b5, #5, b9, #9, #11, b13; add9; no3, no5 | after the chord: to alter, to add, to leave out |
 | C/E, Am7/G | a bass note after a slash |
 
@@ -370,14 +372,14 @@ On the guitar: C is x32010, G/B is x20003, and Am is x02210. The bass walks down
 
 In C/E the bass is a note of the chord. In F/G it is not. So the bass adds a note, and becomes the root of a new chord.
 
-Count F/G from G. G is the root; F is its ♭7; A is the note a whole step above the root, called the 9 when it is voiced above the 7th ([[ch19]]); C is the 4.
+Count F/G from G. G is the root; F is its ♭7; A is the note a whole step above the root, counted as the 9 in a chord with a 7th ([[ch19]]); C is the 4.
 
 There is no B. The chord is a G dominant with its 3rd left out and the 4 in its place: a **sus dominant**. Its full name is G9sus4, here without its 5th. Dm7/G is the same chord with the 5th: G, D, F, A, C.
 
-| Written | Notes | Counted from G | Grip |
+| Written | Notes, low to high | Counted from G | Grip |
 |---|---|---|---|
 | F/G | G F A C | 1 ♭7 9 4 | 3x321x |
-| Dm7/G | G D F A C | 1 5 ♭7 9 4 | 3x0211 |
+| Dm7/G | G D A C F | 1 5 9 4 ♭7 | 3x0211 |
 
 {practice} In the key of C this is V9sus4: the dominant without its leading tone. It pulls home more softly than G7, because nothing in it is a half step under C. It goes home directly, or through G7 first: the C falls to B, and B then rises to C.
 
@@ -393,13 +395,13 @@ This is the app's own rule. It lists the shapes that pass a test of the hand, an
 **A shape is offered if**
 - it plays one note on each string it uses, and the other strings can be left out;
 - its lowest note is the chord's root, or the bass a slash chord names;
-- the strings played are neighbors (from Intermediate, also a grip with one inner string muted by a fretting finger, such as 3x343x for G7);
+- the strings played are neighbors (from Intermediate, also the 7th-chord grips with the root on the 6th string and the 5th string muted by a fretting finger, such as 3x343x for G7);
 - its fretted notes lie within four frets, for at most four fingers, one of which may bar;
-- every note of the chord is there, except that a chord with many notes may leave out its 5th.
+- every note of the chord is there, except that a chord of four notes or more may leave out its 5th, a 13th its 9 (a minor 13th its 11 too), and an 11th with a major 3rd is played without that 3rd.
 
 **They are ranked** well voiced first (an added note sits high in the chord, not right above the bass), then a grip that guitar methods teach, then the fullest, then the one that needs fewest fingers.
 
-A shape that is not a taught grip is offered as "a shape that fits", and a badly voiced one is not offered at all.
+A shape that is not a taught grip is offered as "a shape that fits". A badly voiced shape is offered only if it is a taught grip.
 
 :::
 
@@ -416,7 +418,7 @@ A chord stops being one grip. It is three notes, which you can find in three for
 And the chord names with a slash in them stop being puzzles. The letter after the slash is the lowest note.
 
 ::show neck key=C chord=C
-  > Opens the neck in the key of C with the C chord. Switch the neck from the chord's shape to its triads, pick the string set 3–1, and step through the three forms.
+  > Opens the neck in the key of C with the C chord, in one of its shapes. From Intermediate, turn on Triads there, pick the string set 3–1 and All boxes: the forms are drawn up the neck.
 
 ## Next: a chord's own scale
 
@@ -435,7 +437,7 @@ Your hand is on a chord, in a box, with the key's other notes all around it. Whi
 - **Neck** Play Em, 022000. Move both B's up a fret: C/E, 032010. Hum the root of each. (E, then C.) *(Intermediate)*
 - **Neck** Play C/G, G, C: 332010, 320003, x32010. On the 5th and 4th strings, hear C fall to B and E to D. *(Advanced)*
 - **Ear** Play "Hear C in its three forms". Is it one chord, or three? Which note is lowest in each? (One chord; the 5th, the root, the 3rd.)
-- **Map** Pick C on the map and look at its triangle. Then open the neck and step through its three forms. The triangle does not change.
+- **Map** Step through C's three forms in this chapter's first figure. Then pick C on the map and look at its triangle: one triangle for all three.
   ::show map key=C chord=C
     > Opens the map in the key of C with the C chord picked.
 
@@ -448,4 +450,4 @@ Your hand is on a chord, in a box, with the key's other notes all around it. Whi
 {practice} That the root lowest sounds at rest, the 3rd lowest lighter and the 5th lowest unsettled is how players and textbooks describe them, and common practice ends with the root lowest and resolves the 5th-lowest form. Walking a key in 6ths and 3rds, and the bass that steps down through G/B, are players' habits. The names of the inversions, the grips players are taught, leaving out the 5th, and how slash chords are written are practice. Reading F/G as a sus dominant is jazz and pop usage. Which shapes the app offers, and in what order, is the app's own rule.
 
 <!-- F44, 2026-12-15 (C/E against Em), derived: Em = 1 : 6/5 : 3/2 = 10 : 12 : 15, E on plank 10 = 2 × 5, so the platform's bottom is a C (E ÷ 10); C/E = 5 : 6 : 8 = 10 : 12 : 16 on the same C. Cents: 1200·log2(13/8) = 840.53, (8/5) 813.69, (16/15) 111.73, (7/4) 968.83 (31.2 under the fretted D, 1000), (11/8) 551.32, (9/8) 203.91; 840.53 − 800 = 40.5, 840.53 − 813.69 = 26.8. Grips: 022000 is E2 B2 E3 G3 B3 E4, 032010 is E2 C3 E3 G3 C4 E4 (two B's become C's); strings 3 2 1 at 9 8 7 are E4 G4 B4, at 9 8 8 E4 G4 C5. "The ear takes C as the root": Chapter 3's virtual root (the chord holds octaves of the series' bottom note); "E, less firmly" is Chapter 3's wording for a minor chord (Terhardt, Parncutt, cited there). "Em(♭6)" for the line 5, ♭6, 5 over a held minor chord is chart practice (also met as Em(♯5) or Em+, which misspell the note); written from the reviewer's knowledge, no chart was opened. -->
-<!-- verify: "with the root lowest it sounds most settled" is given as practice (the app's `inversion` article: "root position is the most stable, 2nd inversion the least"); no hearing study was opened, so it is not labeled hearing research. F43 (2026-12-15): the same holds for "at rest / lighter / hanging": given as what players say, and the bass-harmonics table is arithmetic only; no claim is made that it is the cause. "One of the guitar's most used sounds" for the 6ths walk is practice, from teaching; the listen-ref candidates wait on F41's check by ear. -->
+<!-- checked 2026-12-15 (review RR3F): "with the root lowest it sounds most settled" is given as practice (the app's `inversion` article: "root position is the most stable, 2nd inversion the least"); no hearing study was opened, so it is not labeled hearing research. F43 (2026-12-15): the same holds for "at rest / lighter / hanging": given as what players say, and the bass-harmonics table is arithmetic only; no claim is made that it is the cause (RR3F3: the teaser promised one, and the text now says the count does not rank the forms). "One of the guitar's most used sounds" for the 6ths walk is practice, from teaching; the three videos were not watched by the review (RR3F17: Zahid to confirm by eye that the 3rds video shows two notes sounded together). -->

@@ -35,7 +35,7 @@ Cmaj7 uses four of the key's seven notes: C, E, G and B. Three are left over: D,
 Write all seven in order from the chord's root and you have the chord's own scale, its **chord scale**: the chord's notes, with the key's other notes filling the gaps.
 
 ::figure chord-scale key=C chord=Cmaj7
-  > The chord scale of Cmaj7 in the key of C, as a strip of seven notes: the chord's four notes outlined, the three in the gaps plain. Under it, the same notes on the neck. Click a gap note to hear it held over the chord. Pick another chord of the key and the strip is drawn again from its root.
+  > The chord scale of Cmaj7 in the key of C, as a strip of seven notes: the chord's four notes outlined, the gap notes plain, an avoid note marked. Under it, the same notes on the neck. Click a gap note to hear it held over the chord. Pick another chord of the key and the strip is drawn again from its root.
 
 For Cmaj7 in C that is simply C D E F G A B. For D minor 7th in the same key it is the same seven notes written from D, with D, F, A and C as the chord and E, G and B in the gaps.
 
@@ -140,7 +140,7 @@ The rub is of one kind in all three: a note a half step from a chord note's harm
 
 So acoustics explains why each one rubs. It does not say which rubs to keep.
 
-{practice} That is the style's decision, and jazz teaching states it as a rule of thumb: a note a half step above a chord tone is avoided, except over a dominant 7th, which is tense already and takes ♭9, ♯9, ♯11 and ♭13 as colors. A dominant with those altered tensions is written G7alt. Arrangers say it of the interval: a minor 9th between two notes of a chord is kept for the dominant's ♭9, while the major 7th, the same two notes the other way up, is used freely.
+{practice} That is the style's decision, and jazz teaching states it as a rule of thumb: a note a half step above a chord tone is avoided, except the ♭9 and the ♭13 of a dominant 7th, which is tense already; its 11 stays the avoid note. With the ♯9 and the ♯11 they are the dominant's altered tensions, and a dominant with them is written G7alt. Arrangers say it of the interval: a minor 9th between two notes of a chord is kept for the dominant's ♭9, while the major 7th, the same two notes the other way up, is used freely.
 
 The reason usually given for the 4 over a major chord is what it rubs against. The 3rd is the note that names the chord as major, and the 4 sounds like a note waiting to fall onto it: the chord stops sounding like Cmaj7 and starts sounding like a suspension that has not resolved.
 
@@ -156,7 +156,7 @@ Take the key's triads one at a time and put each over a G in the bass. Each is w
 |---|---|---|---|
 | B°/G | B D F | 3 5 ♭7 | G7 |
 | Dm/G | D F A | 5 ♭7 9 | G9 without its 3rd |
-| F/G | F A C | ♭7 9 11 | G9sus4: the sus dominant of [[ch18]] |
+| F/G | F A C | ♭7 9 4 | G9sus4: the sus dominant of [[ch18]] |
 
 F/G holds C, the avoid note over G7. It does not rub there, because the B it would rub against is gone: the C has taken the 3rd's place.
 
@@ -172,7 +172,7 @@ A chord from outside the key ([[ch16]]) brings its own notes. The gaps still hav
 | E♭ | E♭ F G A B♭ C D: E♭ Lydian | E♭ F G A♭ B♭ C D: E♭ Ionian |
 | Gm | G A B♭ C D E F: G Dorian | G A♭ B♭ C D E♭ F: G Phrygian |
 
-{practice} Both are taught. The first keeps you in the home key and changes only the notes the chord itself brings. The second carries the whole sound of the minor key over. The app uses the first throughout, so that one rule holds for every borrowed chord.
+{practice} Both are taught. The first keeps you in the home key and changes only the notes the chord itself brings. The second carries the whole sound of the minor key over. The app uses the first wherever it gives a scale players name, as in all three rows. Where it gives none, it takes the second: Fm and A♭ in C would keep the key's B beside the chord's A♭, so they take C minor's notes, F Dorian and A♭ Lydian.
 
 :::
 
@@ -192,12 +192,12 @@ On the frets, in the grips above: E on the G string is 329.63 Hz, so its harmoni
 
 ## What this changes
 
-You have a test you can run on any chord in any key. Find the notes in the gaps. A whole step above a chord note: add it. A half step above: pass through it.
+You have a test you can run on every chord of a major key. Find the notes in the gaps. A whole step above a chord note: add it. A half step above: pass through it.
 
 And the chord's scale is the map of the box around your hand ([[ch17]]), sorted for this one chord: where to rest, where to color, and where to keep moving.
 
 ::show neck key=C chord=Cmaj7
-  > Opens the neck in the key of C with Cmaj7 shown. The line under the neck names its scale. The panel beside it lists the chord scale, with the avoid note marked, and the key's triads over this root.
+  > Opens the neck in the key of C with Cmaj7 shown. From Intermediate the line under the neck names its scale. At Advanced the panel beside it lists the chord scale, with the avoid note marked, and the key's triads over this root.
 
 ## Next: the blues
 
@@ -209,7 +209,7 @@ One style breaks nearly every rule in this part of the book, on purpose. It rest
 - **Neck** Play Cmaj7 at frets 10 9 12 12, then with D (10 9 12 10), then with F (10 9 12 13). Then let the F fall one fret, to the E at the 12th. Hear the rub let go.
 - **Neck** Play the same three low on the neck: x32000, then x32430 (D on the B string), then x32001 (F on the top string). Listen for whether the F stands out as plainly down here. *(Intermediate)*
 - **Figure** In the chord-scale figure, pick G7 and try each gap note in turn. Which one rubs, and against which chord note? (C, against B.) *(Intermediate)*
-- **Figure** In the upper-triads figure, find the triad that adds the 9 to a C in the bass. (G: its notes are the 5th, the 7th and the 9.) *(Advanced)*
+- **Figure** In the upper-triads figure, find the triad that adds the 9 to a C in the bass and no avoid note. (G: its notes are the 5th, the 7th and the 9.) *(Advanced)*
 - **Map** Pick Cmaj7 on the map, then Em. Em's three notes are inside Cmaj7: which note of the chord is left over? (C, the root.)
   ::show map key=C chord=Cmaj7
     > Opens the map in the key of C with Cmaj7 picked.
@@ -222,10 +222,10 @@ One style breaks nearly every rule in this part of the book, on purpose. It rest
 
 {practice} Which rubs are avoided and which are prized is the style's choice. Chord scales, tensions and avoid notes are the jazz teaching tradition's terms, and its schools differ on the 13 over ii and on the scale of a borrowed chord.
 
-<!-- verify: "the reason usually given for the 4 over a major chord" (it obscures the major 3rd and sounds like an unresolved suspension): standard in jazz-theory texts (Nettles and Graf, The Chord Scale Theory and Jazz Harmony; Levine, The Jazz Theory Book); neither was opened today, so no author is named in the text. -->
-<!-- verify: "Some texts list [the 13 over ii] as an avoid note": the app's `tensions` article names Berklee's texts; not re-checked today, so the chapter names no school. -->
+<!-- checked 2026-12-15 (review RR3F), from knowledge of both texts, neither opened: "the reason usually given for the 4 over a major chord" (it obscures the major 3rd and sounds like an unresolved suspension): standard in jazz-theory texts (Nettles and Graf, The Chord Scale Theory and Jazz Harmony; Levine, The Jazz Theory Book); neither was opened today, so no author is named in the text. -->
+<!-- checked 2026-12-15 (review RR3F), from knowledge (Nettles and Graf list it; Levine uses it freely), not opened: "Some texts list [the 13 over ii] as an avoid note": the app's `tensions` article names Berklee's texts; not re-checked today, so the chapter names no school. -->
 <!-- F45, 2026-12-15: the example moved up an octave, to the top four strings: Cmaj7 10 9 12 12 (C4 E4 B4 E5), with D 10 9 12 10 (C4 E4 B4 D5), with F 10 9 12 13 (C4 E4 B4 F5); only the top string's note changes. Recomputed with tuning.ts `roughness` (12-TET, 6 harmonics, strengths 1/k): E4+F5 0.1476, C4+D5 0.0922, ratio 1.60 ("about one and a half times"); pure, 32/15 on E4 0.138, 9/4 on C4 0.090. Hz: E4 329.63, harmonic 2 659.26, F5 698.46, 39.2 apart; C4 261.63, harmonic 2 523.25, D5 587.33, 64.1 apart. The low pair quoted in the text: E3+F4 0.1727, C3+D4 0.1639 (x32001, x32430).
      Not claimed, because the model does not show it: that the whole grip with F is rougher than the whole grip with D. Every pair of each grip summed: 10 9 12 12 0.50, with D 0.72, with F 0.71 (the D adds a minor 3rd over B, 0.130, and a minor 7th over E, 0.101; the F a tritone over B, 0.106, and the minor 9th, 0.148). The text speaks of the pair only, and leaves the chord to the ear and to practice. Fingering: 10 9 12 12 is second finger, first finger, third finger barring; 10 9 12 13 is 2 1 3 4; 10 9 12 10 is 2 1 4 3 (a known major 9th grip; from the reviewer's knowledge, not tried on an instrument today). -->
 <!-- checked 2026-12-15 (before F45, the open grips): the roughness model of `roughness-curve` scores E3+F4 0.173 and C3+D4 0.164 (about 5% apart), so the voicing in these grips does not make the whole step much gentler; side by side (6 harmonics, strengths 1/k) C4+D4 0.323 vs E4+F4 0.411, but C3+D3 0.456 vs E3+F3 0.429. The text says this and leaves the rest to practice. -->
 <!-- the musician's review, 2026-12-15, same model: a minor 9th against a 9th on the same lower note is 0.183 vs 0.164 at C3, 0.173 vs 0.137 at E3, 0.156 vs 0.092 at C4, so the half step's lead grows with pitch and is small in these grips. Every pair of each whole grip summed: x32000 1.83, x32430 1.82, x32001 2.07. "Of one kind in all three": C3+B3 0.203, G3+A♭4 0.166, E3+F4 0.173. -->
-<!-- verify: "a minor 9th between two notes of a chord is kept for the dominant's ♭9, while the major 7th ... is used freely": the arrangers' rule on the ♭9 interval (Pease and Pullig, Modern Jazz Voicings; it is why a major 7th chord with its root in the melody is voiced as a 6 chord). Standard, and written from the reviewer's knowledge; not opened today, so no author is named in the text. -->
+<!-- checked 2026-12-15 (review RR3F), from knowledge, not opened: "a minor 9th between two notes of a chord is kept for the dominant's ♭9, while the major 7th ... is used freely": the arrangers' rule on the ♭9 interval (Pease and Pullig, Modern Jazz Voicings; it is why a major 7th chord with its root in the melody is voiced as a 6 chord). Standard, and written from the reviewer's knowledge; not opened today, so no author is named in the text. -->
