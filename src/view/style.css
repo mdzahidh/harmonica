@@ -36,7 +36,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 h1 { margin: 0; font-size: 22px; }
 /* the name, and under it what it is: most guitarists will not know the word */
 .brand .name { display: flex; flex-direction: column; gap: 1px; }
-.brand .tagline { margin: 0; font-size: 13px; color: var(--mute); }
+.brand .tagline { margin: 0; font-size: 12.5px; color: var(--mute); }
 /* the two views, as tabs after the title */
 .brand { align-items: center; }
 .tabs { display: inline-flex; gap: 6px; margin-left: 14px; }
@@ -115,7 +115,7 @@ svg.map.panning { cursor: grabbing; }
 .legend .eg.faded { color: var(--faint); background: var(--soft); }
 
 /* ---- the map and the panel side by side; the panel drops below on narrow screens */
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 26vw, 480px); gap: 14px; align-items: start; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 26vw, 480px); gap: 14px; align-items: start; }
 svg.map .tri { cursor: pointer; }
 svg.map .tri:hover .fill { filter: brightness(0.96); }
 svg.map .badge { cursor: pointer; }
@@ -174,7 +174,7 @@ button.info:hover, button.info[aria-expanded="true"] { background: var(--soft); 
 .info-math[open] summary::before { transform: rotate(45deg); }
 .info-math p { color: var(--mute); }
 
-.stage.three { grid-template-columns: minmax(0, 1fr) var(--rw, clamp(360px, 26vw, 480px)); }
+.stage.three { grid-template-columns: minmax(0, 1fr) var(--rw, clamp(330px, 26vw, 480px)); }   /* 333px on a 1280px window (F33) */
 @media (max-width: 1100px) {
   .stage, .stage.three { grid-template-columns: 1fr; }
   .panel { position: static; }
@@ -591,31 +591,38 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
   .dock-grip:focus-visible { outline: none; } .dock-grip:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
   .dock.sizing, .dock.sizing * { user-select: none; cursor: ns-resize; }
 }
-.dock-pane { padding: 8px 16px 18px; font-size: 14px; container-type: inline-size; }
-.dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); gap: var(--gap); align-items: start; }
-/* The text (the scale's table and its modes) is a 260px column at the dock's left, scrolling by itself; the neck
-   takes the rest, centered in it: as wide as its column, no taller than the dock lets it be (the neck's drawing,
-   664 × 230, is 2.89 times as wide as it is tall; main.ts sets --neck-w so the neck, its row over it and its lines
-   under it fill the dock's height down to 18px from its bottom; until it has, 125px is kept for those).
-   Under 772px inside (260 + 32 + 480) the text goes under the neck */
-.dock-pane { --gap: 32px; --tw: 260px; --nh: var(--neck-w, calc((var(--dock-body-h, 36dvh) - 125px) * 2.89));
+.dock-pane { padding: 8px 16px 10px; font-size: 14px; container-type: inline-size; }
+/* Side by side (772px and more inside, 272 + 24 + 420 and a margin): at the left, what the neck shows in words (the
+   dock's title over it, main.ts), and under them the key's table and its modes, scrolling by themselves; at the
+   right, the neck and its controls, centered, as large as the dock's height lets it be (the neck's drawing, 664 ×
+   230, is 2.89 times as wide as it is tall; main.ts sets --neck-w so the neck and its row of controls fill the dock's
+   height; until it has, 60px is kept for that row). The words beside the neck, not under it, leave the neck the
+   dock's whole height (F33). Under 772px inside, all stack: the neck, its words, the key's column */
+.dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "foot neck" "text neck"; column-gap: var(--gap); row-gap: 10px; align-items: start; }
+.dock-scale > .ds-neck { grid-area: neck; } .dock-scale > .ds-text { grid-area: text; } .dock-scale > .ds-foot { grid-area: foot; }
+.dock-pane { --gap: 24px; --tw: 272px; --nh: var(--neck-w, calc((var(--dock-body-h, 36dvh) - 60px) * 2.89));
   --cw: calc(100cqw - var(--tw) - var(--gap)); --nw: min(var(--cw), var(--nh)); }
-.dock-scale > .ds-neck { justify-self: center; width: min(100%, max(480px, var(--nw))); }
+.dock-scale > .ds-neck { justify-self: center; width: min(100%, max(420px, var(--nw))); }
 @media (min-width: 1101px) {
-  .dock-scale > .ds-text { max-height: calc(var(--dock-body-h, 36dvh) - 26px); overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+  .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); }
+  .dock-scale > .ds-text { align-self: stretch; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
 }
-@container (max-width: 771px) { .dock-scale { grid-template-columns: 1fr; grid-template-areas: "neck" "text"; } .dock-scale > .ds-neck { grid-area: neck; } .dock-scale > .ds-text { grid-area: text; max-height: none; overflow: visible; } .ds-neck { --cw: 100%; --nw: min(100%, var(--nh)); } }
+@container (max-width: 771px) {
+  .dock-scale { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "neck" "foot" "text"; height: auto; row-gap: 0; }
+  .dock-scale > .ds-text { max-height: none; overflow: visible; margin-top: 10px; }
+  .ds-neck { --cw: 100%; --nw: min(100%, var(--nh)); }
+  .dock .dock-scale .fd.neck { min-width: 480px; }
+}
 .ds-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
 .ds-tools { flex-wrap: nowrap; white-space: nowrap; height: 28px; }   /* the same height with or without its buttons: the neck under it never moves */
 .ds-back { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--accent); font-weight: 600; cursor: pointer; }
 .ds-back:hover { background: var(--soft); }
 .ds-tools .seg, .ds-head .seg { display: inline-flex; }
 .ds-foot { display: flex; flex-direction: column; gap: 2px; }
-/* side by side, the neck is centered in its column: its lines may run on into the column's free space at the
-   right (half the slack), so they keep to one line where the column allows */
 @container (min-width: 772px) {
-  .ds-foot { margin-right: calc((min(var(--cw), max(480px, var(--nw))) - var(--cw)) / 2); }
   .dock-scale > .ds-neck { overflow: visible; }
+  .ds-foot > .ds-what { margin: 0; }
 }
 .ds-foot .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; }   /* the shape's and the triads' pickers on one line */
 .ds-foot .ds-row > * { margin: 0; }
@@ -625,7 +632,7 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .ds-title .info, .ds-title button { vertical-align: middle; margin-left: 4px; }
 .ds-neck .psub { margin: 6px 0 0; }
 /* one size for the neck, whatever is switched on: as wide as its column allows, up to a fixed cap */
-.dock .fd.neck { display: block; width: 100%; min-width: 480px; max-width: none; }   /* as wide as its column (not the side panel's 420px) */
+.dock .fd.neck { display: block; width: 100%; min-width: 420px; max-width: none; }   /* as wide as its column (not the side panel's 420px) */
 .ds-neck { overflow-x: auto; }
 
 
@@ -812,7 +819,7 @@ table.harm.over .rub { color: #c2410c; }
 /* side by side: a satellite off the fretboard's top-left corner, in the gap between it and the text (32px, more
    where the neck is narrower than its column), 28px from the fretboard at most */
 @container (min-width: 772px) {
-  .ds-neck > .guide.in-bar { top: 30px; left: calc(-14px - min(28px, (32px + (var(--cw) - min(var(--cw), max(480px, var(--nw)))) / 2) / 2)); }
+  .ds-neck > .guide.in-bar { top: 30px; left: calc(-14px - min(28px, (var(--gap) + (var(--cw) - min(var(--cw), max(420px, var(--nw)))) / 2) / 2)); }
 }
 .guide.in-bar .gd-head { width: 28px; height: 28px; box-shadow: none; }
 .guide.in-bar .gd-body { width: 270px; z-index: 30; }
@@ -907,7 +914,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the neck's legend, as the map's: a round button under the neck's help mark, its card floating beside it */
 .ds-neck > .nk-legend { position: absolute; left: -6px; top: 78px; z-index: 5; }
 @container (min-width: 772px) {
-  .ds-neck > .nk-legend { top: 66px; left: calc(-14px - min(28px, (32px + (var(--cw) - min(var(--cw), max(480px, var(--nw)))) / 2) / 2)); }
+  .ds-neck > .nk-legend { top: 66px; left: calc(-14px - min(28px, (var(--gap) + (var(--cw) - min(var(--cw), max(420px, var(--nw)))) / 2) / 2)); }
 }
 .nk-legend .lg-btn { width: 28px; height: 28px; box-shadow: none; }
 .nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 270px; box-sizing: border-box; padding: 10px 12px;
@@ -996,3 +1003,52 @@ details.book-fold > summary:hover { color: var(--accent-strong); }
 details.book-fold > :not(summary) { max-width: 66ch; }
 .book-next { margin-top: 30px; }
 .kb-mute[hidden] { display: none; }
+
+/* ---- laptop screens (F33): the height goes to the map. One header row (the title, the views, the home key, and the
+   level switch over the knowledge base at its right), one toolbar row over the map and the panel, and a dock whose
+   title sits beside the neck's controls instead of a row of its own */
+#app { padding-top: 6px; }
+header { padding: 0 0 6px; }
+.tabs { gap: 5px; margin-left: 10px; }
+.tabs button { font-size: 15px; padding: 5px 13px; }
+.pick { margin-left: 10px; }
+.keygrid button { padding: 3px 4px; min-width: 39px; font-size: 14px; }
+.pick { min-height: calc(2lh + 15px); }   /* as tall in the Blues (one row of roots) as the Key view's two rows (RR6.5) */
+.hd-tools { flex-wrap: wrap; }   /* narrow: the hint goes under the level switch rather than off the screen */
+.toolbar { border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); margin-bottom: 8px; }
+.toolbar .layers { padding: 6px 10px; gap: 6px; min-height: 48px; }   /* as tall in the Blues as in the Key view: the map does not move */
+.toolbar .toggle { padding: 3px 10px 3px 8px; }
+.toolbar .seg button { padding: 4px 9px; }
+.toolbar .cinput { width: 8.5em; padding: 4px 10px; }
+.toolbar .layers .vsep { margin: 0 8px 0 2px; }
+@media (min-width: 1101px) {
+  header { flex-wrap: nowrap; }
+  .brand, .pick { flex-wrap: nowrap; }
+  .brand .tagline, .kb-open, .tabs button { white-space: nowrap; }
+  /* the level switch over the knowledge base (and the first visit's hint beside it): two rows, the key picker's height */
+  .hd-tools { display: grid; grid-template-columns: auto auto; justify-content: end; justify-items: start; gap: 4px 6px; }
+  .hd-tools > .seg.level { grid-column: 1 / -1; justify-self: end; }
+  .hd-tools > .seg.level button { padding: 3px 10px; }
+  .hd-tools > .kb-open { padding: 3px 10px; gap: 6px; border-radius: var(--radius-sm); font-size: 14px; }
+  .hd-tools > .level-hint { padding: 2px 2px 2px 8px; gap: 4px; font-size: 12px; box-shadow: none; }
+  .hd-tools > .level-hint .x-close { margin: -2px 0; }
+  /* the dock: its title and fold at its top left, beside the neck's controls, over the key's column */
+  .dock.side:not(.folded) > .dock-bar { position: absolute; z-index: 3; left: 8px; top: 8px; width: auto; max-width: 290px; padding: 4px 8px;
+    gap: 6px; background: transparent; border-radius: var(--radius-sm); font-size: 13.5px; }
+  .dock.side:not(.folded) > .dock-bar:hover { background: var(--soft); }
+  .dock.side:not(.folded) .dock-bar { border-bottom: 0; }
+  .dock.side:not(.folded) .dock-scale > .ds-foot { margin-top: 30px; }
+  /* the neck's controls stay whole over a neck narrower than they are: centered, running into the column's margins */
+  .dock.side .ds-tools { justify-content: center; }
+  .dock.side .ds-tools > * { flex: none; }
+  /* the key's column, cut by a short dock: its foot fades, so it reads as one that scrolls (main.ts sets .more) */
+  .ds-text.more { -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); }
+  /* the key's column: its modes in three columns, Major, Minor and Diminished, each over its modes */
+  .ds-text .ds-title { margin: 0 0 2px; }
+  .ds-text table.smap { margin: 2px 0 4px; }
+  .ds-text table.smap td { padding: 2px; }
+  .ds-text table.smap th { padding: 2px 6px 2px 0; }
+  .ds-text .modes:not(.blues) { flex-direction: row; gap: 8px; margin-top: 4px; }
+  .ds-text .modes:not(.blues) .mode-group { gap: 4px; }
+  .ds-text .modes:not(.blues) .mg-chips { flex-direction: column; align-items: flex-start; gap: 4px; }
+}

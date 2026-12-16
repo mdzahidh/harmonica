@@ -568,8 +568,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       ...(beginner ? [] : [' ', H('span', { class: 'ds-how' }, `numbered from ${pretty(one)}` + (bl || modePick === (home.minor ? 5 : 0) ? '' : ` · the ${keyName} scale from ${pretty(modeRoot)}`))]));
   const tools = H('div', { class: 'ds-tools' }, ...groups);
   const legendEl = neckKey();
-  const neck = H('div', { class: 'ds-neck' }, tools, svg,
-    H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : [])), ...(legendEl ? [legendEl] : []));
+  const neck = H('div', { class: 'ds-neck' }, tools, svg, ...(legendEl ? [legendEl] : []));
+  // what the neck shows, in words: under it where the dock stacks; beside it, over the key's column, where they sit
+  // side by side (a laptop's window: the neck keeps the height, F33)
+  const foot = H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []));
 
-  el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck));
+  el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck, foot));
 }

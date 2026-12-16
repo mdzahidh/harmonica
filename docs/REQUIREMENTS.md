@@ -207,13 +207,14 @@ Aliases (files in `tests/`):
 
 | ID | Requirement | Goals | Pri | Status | Verified by |
 |---|---|---|---|---|---|
-| LAYOUT-1 | On a desktop screen (1440 × 900) the map, the panel and the neck are all in view, and every chord and note name on the map is large enough to read (`audit.json`, `readable`). | G6 | M | 🟡 | `ui-check: map-readable`, `ui-check: opening-fit` |
+| LAYOUT-1 | On a desktop screen (1440 × 900) the map, the panel and the neck are all in view, and every chord and note name on the map is large enough to read (`audit.json`, `readable`). | G6 | M | ✅ | `ui-check: map-readable`, `ui-check: opening-fit`, `ui-check: laptop-sizes` |
 | LAYOUT-2 | On a phone the page does not scroll sideways, and what a tap opens is on screen. (Not in this version: Zahid, 2026-12-15, desktop first.) | G6, G9 | M | 🟡 | `ui-check: phone` |
 | LAYOUT-3 | On a tablet the layout uses the screen in both orientations. | G6 | C | ⬜ | |
 | LAYOUT-4 | What is being looked at is bold; everything else is dimmed or hidden (the key's notes behind a chord on the neck). | G6, G7 | M | ✅ | manual: a chord on the neck in one box |
 | LAYOUT-5 | On the neck a player reads at once which chord, which notes, which strings, which box, which intervals and which fingers, with none hiding another. | G6, G3 | M | 🟡 | manual: review audit |
 | LAYOUT-7 | Nothing the map carries lies under the neck: the legend card ends above it and scrolls where the window is too short (RR6.5). | G6 | S | ✅ | `ui-check: layout-steady` |
-| LAYOUT-6 | The neck keeps its size and its place on screen as chords are picked one after another: only what is drawn on it changes, and the lines under it stay whole (F20). | G6, G3 | M | ✅ | `ui-check: neck-steady` |
+| LAYOUT-6 | The neck keeps its size and its place on screen as chords are picked one after another: only what is drawn on it changes, and the lines that say what it shows (under it, or beside it over the key's column where the dock is wide) stay whole (F20, F33). | G6, G3 | M | ✅ | `ui-check: neck-steady` |
+| LAYOUT-8 | On a laptop's window (1280 × 690, 1366 × 650, 1440 × 790 and 1536 × 860: a 13" to 15" screen less the browser's bars), with a chord picked, the page does not scroll sideways; the map above the neck holds the key's six chords, I to vi, whole, with every name at the readable size (LAYOUT-1) and nothing laid over them (the legend folds by itself where the map is short); and the neck is whole in its dock, never narrower than 420px (dots of 8.7px). The header and the map's toolbar take one row each; where room runs short, the dock gives way before the map (F33). | G6 | M | ✅ | `ui-check: laptop-sizes` |
 
 ## G7: Artful and elegant
 

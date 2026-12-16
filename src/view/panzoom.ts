@@ -212,8 +212,10 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     zoom(f, focus) {
       touched = f !== 0;
       if (f === 0) {                                  // fit again, clear of what lies over the map now, eased
-        const from = [...vb], to = fitted(last, cap); home = [...to];
-        glide(e => { vb = from.map((v, k) => k < 2 ? v + (to[k] - v) * e : v * Math.pow(to[k] / v, e)); set(); });
+        // (the fit taken again each frame: what lies over the map may settle on the way, the dock finding its height
+        // or the panel opening, and a refit waits for the glide; it ends on the fit as things are then, F33)
+        const from = [...vb];
+        glide(e => { const to = fitted(last, cap); home = [...to]; vb = from.map((v, k) => k < 2 ? v + (to[k] - v) * e : v * Math.pow(to[k] / v, e)); set(); });
         return;
       }
       // the buttons: the scale eases by f (evenly, ratio by ratio), and the focus point glides on screen from
