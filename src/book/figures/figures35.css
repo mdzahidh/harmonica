@@ -25,7 +25,7 @@
 .book-neck-nut { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
 .book-neck-name, .book-neck-num { font-size: 12px; font-weight: 600; fill: var(--mute); }
 .book-ndot circle { fill: var(--card); stroke: var(--ink-2); stroke-width: 1.4; }
-.book-ndot text { font-size: 11.5px; font-weight: 700; fill: var(--ink); pointer-events: none; }
+.book-ndot text { font-size: 11.5px; font-weight: 700; fill: var(--ink); stroke: none; pointer-events: none; }
 .book-ndot.on circle { fill: var(--accent); stroke: var(--accent-strong); }
 .book-ndot.on text { fill: var(--on-ink); }
 .book-ndot.dim { opacity: .35; }
@@ -39,6 +39,8 @@
 .book-box.press { cursor: pointer; }
 .book-box.press:hover .book-box-band { fill-opacity: .2; }
 .book-join { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.book-mute-bg { fill: var(--card); }
+.book-mute-x { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
 .book-arrowline { fill: none; stroke: var(--home); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .book-arrowtext { font-size: 12px; font-weight: 700; fill: var(--home); }
 .book-tag35 { font-size: 12.5px; font-weight: 600; fill: var(--ink-2); }

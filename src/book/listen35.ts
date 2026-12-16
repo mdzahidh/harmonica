@@ -6,6 +6,8 @@ import type { Step, Voice } from './listen';
 import type { Listen35 } from './ids35';
 import { BRIDGE, N, pluck } from './modes';
 import { fretHz } from './tuning';
+import { STRUM, chordOf, noteName } from './keyTheory';
+import { sixthsOf, walkPair } from './figures/sixths';
 
 /** a fretted pitch by its MIDI number (A4 = 69 = 440 Hz) */
 export const midiHz = (m: number) => fretHz(m - 69);
@@ -29,6 +31,13 @@ const hz = (f: number) => f.toFixed(2);
 const notes = (fs: number[]) => fs.map(hz).join(' + ') + ' Hz';
 /** a grip as one step: its strings sounding together */
 const grip = (name: string, g: string, dur: number) => step(dur, gripHz(g).map(string), `${name} (${g}): ${notes(gripHz(g))}`);
+/** a grip strummed low to high over STRUM seconds (Part II's strum), its lowest note named */
+const strummed = (name: string, g: string, dur: number) => {
+  const fs = gripHz(g), low = noteName(gripMidi(g)[0], chordOf(name).notes);
+  return step(dur, fs.map((f, i) => ({ ...string(f), at: fs.length > 1 ? (i * STRUM) / (fs.length - 1) : 0 })), `${name} (${g}), ${low} lowest: ${notes(fs)}`);
+};
+/** a grip as one step, its lowest note named */
+const gripLow = (name: string, g: string, dur: number) => ({ ...grip(name, g, dur), label: `${name} (${g}), ${noteName(gripMidi(g)[0], chordOf(name).notes)} lowest: ${notes(gripHz(g))}` });
 const pause = (dur = 0.6): Step => ({ amps: Array(N).fill(0), dur, voices: [], label: '' });
 /** MIDI by name, octave included: "C4" = 60, "G♯3" = 56 */
 export function midiOf(n: string): number {
@@ -76,6 +85,19 @@ export const PROGRAMS_35: Record<Listen35, () => Step[]> = {
       `${f}: ${ns.join(' ').replace(/\d/g, '')}${bass ? ', over C3' : ''}, ${notes([...(bass ? ['C3'] : []), ...ns].map(hzOf))}`));
     return [...one(false), pause(), ...one(true)];
   },
+  // the open C with each of its notes lowest: only the bass changes
+  'bass-takes-turns': () => [strummed('C', 'x32010', 2.5), strummed('C/E', '032010', 2.5), strummed('C/G', '332010', 2.5)],
+  'inversion-endings': () => (['x32010', '032010', '332010'] as const).flatMap((g, i) => [...(i ? [pause(0.8)] : []),
+    strummed('G7', '320001', 1.5), strummed(['C', 'C/E', 'C/G'][i], g, 2.5)]),
+  // the key of C in 6ths on strings 3 and 1, up and back down: 0.6 s a pair, the last 1.2 s
+  'sixths-walk': () => {
+    const ps = sixthsOf('C'), n = ps.length;
+    return Array.from({ length: 2 * n - 1 }, (_, i) => { const q = ps[walkPair(i, n)];
+      return step(i === 2 * n - 2 ? 1.2 : 0.6, q.midi.map(m => string(midiHz(m))), `${q.frets.join(' ')}: ${q.names.join(' ')}, ${notes(q.midi.map(midiHz))}`); });
+  },
+  // the bass stepping down C B A under C, G/B, Am; then jumping, with G's root lowest
+  'bass-walks-down': () => [gripLow('C', 'x32010', 1.5), gripLow('G/B', 'x20003', 1.5), gripLow('Am', 'x02210', 1.5), pause(),
+    gripLow('C', 'x32010', 1.5), gripLow('G', '320003', 1.5), gripLow('Am', 'x02210', 1.5)],
   'sus-dominant': () => [grip('F/G', '3x321x', 2), grip('C', 'x32010', 2), pause(), grip('F/G', '3x321x', 2), grip('G7', '3x343x', 2), grip('C', 'x32010', 2)],
   // ---- Chapter 19
   'clear-or-rub': () => [grip('Cmaj7', 'x32000', 2.5), grip('Cmaj7 with D', 'x32430', 2.5), grip('Cmaj7 with F', 'x32001', 2.5)],

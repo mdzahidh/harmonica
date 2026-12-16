@@ -532,7 +532,7 @@ export const SCENARIOS = [
       await pg.click('button[data-level=beginner]');
       const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures-3/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
       const MAIN = { flip: f => f.locator('g.book-edge[data-move=R]').click(), 'move-diagram': f => f.locator('.book-btn-play').first().click(),
-        'neck-triads': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'dominant-of': f => f.locator('.book-seg button[data-v="Em"]').click(),
+        'neck-triads': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'neck-sixths': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'dominant-of': f => f.locator('.book-seg button[data-v="Em"]').click(),
         'shared-tritone': f => f.locator('.book-btn:has-text("G7")').first().click(), rings: f => f.locator('.book-seg button[data-v="1"]').click(),
         'two-rulers': f => f.locator('.book-seg button[data-v="E♭"]').click(), 'five-boxes': f => f.locator('g.book-box.press text').nth(1).click(),
         'neck-box': f => f.locator('.book-seg button[data-v="A"]').click(), 'box-grips': f => f.locator('.book-grip').nth(1).click(),

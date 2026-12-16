@@ -7,6 +7,7 @@ import { flip } from './flip';
 import { moveDiagram } from './moveDiagram';
 import { partFive } from './partFive';
 import { neckTriads } from './neckTriads';
+import { neckSixths } from './neckSixths';
 import { dominantOfFigure } from './dominantOf';
 import { sharedTritone } from './sharedTritone';
 import { ringsFigure } from './rings';
@@ -27,6 +28,7 @@ export function partThree(id: string, st: BookState, p: Record<string, string>, 
     case 'two-rulers': return twoRulers(st, p, level);
     case 'five-boxes': return fiveBoxes(st, p, level);
     case 'neck-box': return neckBox(st, p, level);
+    case 'neck-sixths': return neckSixths(st, p, level);
     case 'box-grips': return boxGrips(st, p, level);
     case 'upper-triads': return upperTriads(st, p, level);
     case 'chord-scale': return chordScaleFigure(st, p, level);

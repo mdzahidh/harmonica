@@ -9,20 +9,16 @@ import { ALL_CHAPTERS, unbuilt } from '../src/book/book';
 const hooks = (level: 'beginner' | 'intermediate' | 'advanced' = 'beginner') => ({ markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level, show() {}, go() {} });
 const PARTS = ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch19', 'ch20', 'ch21', 'ch22'];
 
-// F43: Chapter 18's new figure and sounds, specified in docs/BOOK_FIGURES-III-V.md and not yet built (the chapter is a
-// draft until they are). Remove each from this list as it is built; the list must end empty.
-const F43_WAITING = ['figure neck-sixths', 'sound bass-takes-turns', 'sound inversion-endings', 'sound sixths-walk', 'sound bass-walks-down'];
-
 describe('Parts III to V in a page', () => {
   it('every chapter asks only for what is built (Part II’s chord grids aside), and draws every figure at every level', async () => {
     const { renderChapter } = await import('../src/book/render');
     for (const id of PARTS) {
       const c = ALL_CHAPTERS.find(x => x.id === id)!;
-      expect(unbuilt(c.blocks).filter(u => u !== 'figure chord-grids' && !F43_WAITING.includes(u)), id).toEqual([]);
+      expect(unbuilt(c.blocks).filter(u => u !== 'figure chord-grids'), id).toEqual([]);
       for (const lv of ['beginner', 'intermediate', 'advanced'] as const) {
         const page = document.createElement('article'); document.body.append(page);
         const stop = renderChapter(page, c, hooks(lv));
-        for (const f of page.querySelectorAll('figure.book-fig')) if (f.getAttribute('data-fig') !== 'chord-grids' && !F43_WAITING.includes(`figure ${f.getAttribute('data-fig')}`)) expect(f.children.length, `${id} ${f.getAttribute('data-fig')}`).toBeGreaterThan(1);
+        for (const f of page.querySelectorAll('figure.book-fig')) if (f.getAttribute('data-fig') !== 'chord-grids') expect(f.children.length, `${id} ${f.getAttribute('data-fig')}`).toBeGreaterThan(1);
         stop(); page.remove();
       }
     }
@@ -48,6 +44,9 @@ import { boxGripsOf, upperTriadsOf } from '../src/book/figures/gripsFig';
 import { scaleOf, sevenths } from '../src/book/figures/chordScaleFig';
 import { ADDED, addedPairs, addedRoughness } from '../src/book/figures/addedNote';
 import { notesHz } from '../src/book/figures/platform';
+import { sixthsOf } from '../src/book/figures/sixths';
+import { TUNING } from '../src/view/voicings';
+import { CHAPTERS } from '../src/book/book';
 
 const near = (a: number, b: number, d = 0.01) => expect(Math.abs(a - b), `${a} vs ${b}`).toBeLessThanOrEqual(d);
 const hz = (fs: number[]) => fs.map(f => +f.toFixed(2));
@@ -200,6 +199,46 @@ describe('Chapters 17 and 18: the boxes, the forms, the grips in each box', () =
   });
 });
 
+describe('Chapter 18: the 6ths on strings 3 and 1, and the sounds of the inversions (F43)', () => {
+  it('the key of C in 6ths: the frets, the notes, and the shape that says major or minor', () => {
+    const S6 = sixthsOf('C');
+    expect(S6.map(q => q.frets.join(' '))).toEqual(['0 0', '2 1', '4 3', '5 5', '7 7', '9 8', '10 10', '12 12']);
+    expect(S6.map(q => q.names.join(' '))).toEqual(['G E', 'A F', 'B G', 'C A', 'D B', 'E C', 'F D', 'G E']);
+    expect(S6.map(q => q.octaves.join(' '))).toEqual(['G3 E4', 'A3 F4', 'B3 G4', 'C4 A4', 'D4 B4', 'E4 C5', 'F4 D5', 'G4 E5']);
+    // each pair's notes are the frets on the strings (TUNING), and the open strings G3 and E4 lie nine frets apart
+    for (const q of S6) expect(q.midi).toEqual([TUNING[3] + q.frets[0], TUNING[5] + q.frets[1]]);
+    expect(TUNING[5] - TUNING[3]).toBe(9);
+    // same fret: nine frets apart, a major 6th; the G string one higher: eight, a minor 6th
+    for (const q of S6) {
+      expect(q.semis).toBe(q.midi[1] - q.midi[0]);
+      expect([q.frets[0] - q.frets[1], q.semis, q.quality]).toEqual(q.frets[0] === q.frets[1] ? [0, 9, 'major'] : [1, 8, 'minor']);
+    }
+    expect(S6.map(q => `${q.chord} ${q.third}`)).toEqual(['Em ♭3', 'F 3', 'G 3', 'Am ♭3', 'B° ♭3', 'C 3', 'Dm ♭3', 'Em ♭3']);
+    // the rule of 9: a major chord's 3 turns over to a minor 6th, a minor or diminished chord's ♭3 to a major 6th
+    for (const q of S6) expect(q.quality).toBe(q.third === '3' ? 'minor' : 'major');
+  });
+  it('the sounds: only the bass changes under the open C; the endings; the walk up and down; the bass that steps', () => {
+    const b = PROGRAMS_35['bass-takes-turns']().map(x => hz(voicesOf(x).map(v => v.f)));
+    expect(b).toEqual([[130.81, 164.81, 196, 261.63, 329.63], [82.41, 130.81, 164.81, 196, 261.63, 329.63], [98, 130.81, 164.81, 196, 261.63, 329.63]]);
+    expect(PROGRAMS_35['bass-takes-turns']().map(x => x.dur)).toEqual([2.5, 2.5, 2.5]);
+    const e = PROGRAMS_35['inversion-endings']().filter(x => x.voices!.length);
+    expect(e.map(x => `${x.dur} ${hz(voicesOf(x).map(v => v.f))[0]}`)).toEqual(['1.5 98', '2.5 130.81', '1.5 98', '2.5 82.41', '1.5 98', '2.5 98']);
+    expect(hz(voicesOf(e[0]).map(v => v.f))).toEqual([98, 123.47, 146.83, 196, 246.94, 349.23]);
+    const w = PROGRAMS_35['sixths-walk']();
+    expect(w.map(x => hz(voicesOf(x).map(v => v.f)).join('+'))).toEqual(['196+329.63', '220+349.23', '246.94+392', '261.63+440', '293.66+493.88', '329.63+523.25', '349.23+587.33', '392+659.26',
+      '349.23+587.33', '329.63+523.25', '293.66+493.88', '261.63+440', '246.94+392', '220+349.23', '196+329.63']);
+    expect(w.map(x => x.dur)).toEqual([...Array(14).fill(0.6), 1.2]);
+    const d = PROGRAMS_35['bass-walks-down']().filter(x => x.voices!.length);
+    expect(d.map(x => hz(voicesOf(x).map(v => v.f))[0])).toEqual([130.81, 123.47, 110, 130.81, 98, 110]);
+    expect(hz(voicesOf(d[1]).map(v => v.f))).toEqual([123.47, 146.83, 196, 246.94, 392]);
+    expect(hz(voicesOf(d[4]).map(v => v.f))).toEqual([98, 123.47, 146.83, 196, 246.94, 392]);
+    expect(d.map(x => x.label!.match(/(\S+) lowest/)![1])).toEqual(['C3', 'B2', 'A2', 'C3', 'G2', 'A2']);
+  });
+  it('Chapter 18 is finished: in the build, not a draft', () => {
+    expect(CHAPTERS.some(c => c.id === 'ch18')).toBe(true);
+  });
+});
+
 describe('Chapter 19: the chord scale, the added note, the upper triads', () => {
   it('each seventh chord of C: its tensions and its avoid notes, by the app', () => {
     const rows = sevenths('C').map(c => { const s = scaleOf('C', c); return [c, s.tensions.map(n => `${n.name}${n.label}`).join(' '), s.avoid.map(n => `${n.name}${n.label}`).join(' ')]; });
@@ -260,6 +299,11 @@ describe('the figures in a page answer their controls', () => {
     const t = await mount('two-rulers', { key: 'C' });
     (t.el.querySelector('.book-seg button[data-v="Fm"]') as HTMLButtonElement).click();
     expect(t.el.querySelector(':scope > .book-readout')!.textContent).toMatch(/^C to Fm: VL 2, TD₁₂ 8\.07, remote/);
+    const x = await mount('neck-sixths', { key: 'C' }, 'intermediate');
+    expect(x.el.querySelectorAll('.book-mute-x').length).toBe(1);
+    for (let i = 0; i < 2; i++) (x.el.querySelector('.book-btn[aria-label="Next step"]') as HTMLButtonElement).click();
+    expect(x.el.querySelector('.book-readout')!.textContent).toBe('3 of 8. B under G, frets 4 3: the G string one fret higher. A minor 6th: the 3 and the root of G, turned over.');
+    expect([...x.el.querySelectorAll('.book-ndot.dim')].map(g => g.getAttribute('data-f'))).toEqual(['2', '1']);
     const c = await mount('chord-scale', { key: 'C', chord: 'Cmaj7' }, 'intermediate');
     (c.el.querySelector('.book-seg button[data-v="G7"]') as HTMLButtonElement).click();
     expect([...c.el.querySelectorAll('.book-chip35')].map(x => x.textContent)).toEqual(['G1', 'A9', 'B3', 'C11', 'D5', 'E13', 'F♭7']);
