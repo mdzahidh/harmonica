@@ -58,7 +58,9 @@ You might think an octave fixes that. You played the F on the top string, more t
 ::figure added-note chord=Cmaj7 notes=D,F
   > The harmonics of the chord's E and of an added F an octave higher, on one line of pitch: E's harmonic 2 and the F a half step apart, and each harmonic after that in turn. Switch to the chord's C and an added D: the same pairs are a whole step apart.
 
-{hearing research} That is Chapter 2's roughness, and it lands on a note the chord cannot do without: E is the 3rd, the note that makes the chord major. A whole step is wide enough to be much gentler, most of all when the added note is placed high.
+{hearing research} That is Chapter 2's roughness, and it lands on a note the chord cannot do without: E is the 3rd, the note that makes the chord major. Side by side around middle C, a whole step rubs less than a half step; low down, where the rough zone is wider, the two rub alike. Spread more than an octave apart, as in these grips, they rub about alike too: the figure's bars are nearly the same length.
+
+{practice} So roughness alone does not settle it. What players hear is the half step above the 3rd, a minor 9th here, pulling the chord's E toward F; a 9th above the root, D over C, they add freely.
 
 So the three gap notes are of two kinds.
 
@@ -219,4 +221,4 @@ One style breaks nearly every rule in this part of the book, on purpose. It rest
 
 <!-- verify: "the reason usually given for the 4 over a major chord" (it obscures the major 3rd and sounds like an unresolved suspension): standard in jazz-theory texts (Nettles and Graf, The Chord Scale Theory and Jazz Harmony; Levine, The Jazz Theory Book); neither was opened today, so no author is named in the text. -->
 <!-- verify: "Some texts list [the 13 over ii] as an avoid note": the app's `tensions` article names Berklee's texts; not re-checked today, so the chapter names no school. -->
-<!-- verify: "A whole step is wide enough to be much gentler, most of all when the added note is placed high": follows from Chapter 2's account (the rough zone is about a half step wide high up and wider low down); the figure `added-note` should confirm it with the roughness model of `roughness-curve` for the two grips before this sentence is taken as checked. -->
+<!-- checked 2026-12-15: the roughness model of `roughness-curve` scores E3+F4 0.173 and C3+D4 0.164 (about 5% apart), so the voicing in these grips does not make the whole step much gentler; side by side (6 harmonics, strengths 1/k) C4+D4 0.323 vs E4+F4 0.411, but C3+D3 0.456 vs E3+F3 0.429. The text says this and leaves the rest to practice. -->
