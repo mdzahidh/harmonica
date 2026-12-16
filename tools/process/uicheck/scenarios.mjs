@@ -1093,13 +1093,13 @@ export const SCENARIOS = [
       if (z.nodes > b.max_elements) bad.push(`${z.nodes} elements on the page (budget ${b.max_elements})`);
       if (z.heap !== null && (z.heap > a.heap * 1.2 + 1 || z.heap > b.max_heap_mb)) bad.push(`memory ${a.heap.toFixed(1)}MB after one walk, ${z.heap.toFixed(1)}MB after three (budget ${b.max_heap_mb}MB, and no growth past a fifth)`);
       check(!bad.length, bad.join('; ')); } },
-  { name: 'themes', finding: 'F15, F22', does: 'The app opens on its one look, Nouveau (cream paper, sage, Cochin italic titles): no theme switcher shows, not even with ?themes in the address, and ?theme=bauhaus changes nothing.',
+  { name: 'themes', finding: 'F15, F22', does: 'The app opens on its one look, Nouveau (cream paper, sage, upright old-style serif titles): no theme switcher shows, not even with ?themes in the address, and ?theme=bauhaus changes nothing.',
     async run(t) { const bad = [];
       for (const path of ['/', '/?themes', '/?theme=bauhaus&chord=G']) { const pg = await t.open(path);
         if (await pg.locator('.theme-switch, [data-theme-id]').count()) bad.push(`${path}: a theme switcher shows`);
-        const look = await pg.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, h1: getComputedStyle(document.querySelector('h1')).fontStyle,
+        const look = await pg.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, h1: getComputedStyle(document.querySelector('h1')).fontStyle, fam: getComputedStyle(document.querySelector('h1')).fontFamily,
           drawn: document.querySelectorAll('svg.map g.tri').length }));
-        if (look.bg !== 'rgb(245, 240, 228)' || look.h1 !== 'italic') bad.push(`${path}: the page is ${look.bg} with ${look.h1} titles, not Nouveau's cream and italics`);
+        if (look.bg !== 'rgb(245, 240, 228)' || look.h1 !== 'normal' || !/Iowan Old Style/.test(look.fam)) bad.push(`${path}: the page is ${look.bg} with ${look.h1} ${look.fam} titles, not Nouveau's cream and upright Iowan Old Style`);
         if (look.drawn < 20) bad.push(`${path}: the map is not drawn`); }
       check(!bad.length, bad.join(' · ')); } },
   { name: 'neck-steady', finding: 'F20', does: 'In C major and in E♭ major, at Intermediate, type one chord after another (C, Dm, G7, E7, A♭, F♯m7♭5, B♭, Cmaj7): the neck keeps its size and its place on screen, to the pixel, whatever the lines about it say (under it, or beside it over the key’s column where the dock is wide), and those lines stay whole in the dock (none hidden under its edge); after the first pick (which opens the chord panel and so narrows the map once) the map does not move or zoom.',
