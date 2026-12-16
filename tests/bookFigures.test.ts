@@ -31,13 +31,13 @@ describe('Chapter 2: two notes', () => {
     // the slider settles on a stop within 12¢: pure, or on its fret
     expect(settle(705, true)?.id).toBe('5th'); expect(settle(705, false)?.id).toBe('5th'); expect(settle(650, true)).toBeNull();
   });
-  it('a ratio p/q: the upper note’s harmonic q is the lower note’s p; at the 5th 330, 660 and 990 Hz are lit', () => {
+  it('a ratio p/q: the upper note’s harmonic q is the lower note’s p; at the 5th 1320, 2640 and 3960 Hz are lit', () => {
     const up = upperAt(T.STOPS[7], true), ps = T.pairs(LOW, 9, up, 8);
-    expect(ps.filter(p => p.lit).map(p => Math.round(p.f1))).toEqual([330, 660, 990]);
+    expect(ps.filter(p => p.lit).map(p => Math.round(p.f1))).toEqual([1320, 2640, 3960]);
     expect(ps.filter(p => p.lit).map(p => [p.i, p.j])).toEqual([[3, 2], [6, 4], [9, 6]]);
   });
-  it('on the frets, the table of beats over A2', () => {
-    const rows: [string, number, number, number, number][] = [['m3', 130.81, 6, 5, 5.9], ['M3', 138.59, 5, 4, 4.4], ['4th', 146.83, 4, 3, 0.5], ['5th', 164.81, 3, 2, 0.4], ['m6', 174.61, 8, 5, 6.9], ['M6', 185.0, 5, 3, 5.0]];
+  it('on the frets, the table of beats over A4', () => {
+    const rows: [string, number, number, number, number][] = [['m3', 523.25, 6, 5, 23.7], ['M3', 554.37, 5, 4, 17.5], ['4th', 587.33, 4, 3, 2.0], ['5th', 659.26, 3, 2, 1.5], ['m6', 698.46, 8, 5, 27.7], ['M6', 739.99, 5, 3, 20.0]];
     for (const [id, hz, i, j, beat] of rows) {
       const up = upperAt(T.STOPS.find(s => s.id === id)!, false); near(up, hz, 0.005);
       const p = T.pairs(LOW, 9, up, 8).find(x => x.i === i && x.j === j)!;
@@ -46,7 +46,7 @@ describe('Chapter 2: two notes', () => {
   });
   it('the half step, pure: no harmonic within 60¢ of another below the figure’s top; one harmonic each: plain tones', () => {
     expect(T.pairs(LOW, 9, upperAt(T.STOPS[1], true), 8)).toEqual([]);
-    expect(15 * LOW * 16 / 15).toBeCloseTo(16 * LOW, 9); expect(16 * LOW).toBe(1760);
+    expect(15 * LOW * 16 / 15).toBeCloseTo(16 * LOW, 9); expect(16 * LOW).toBe(7040);
     expect(twoVoices(165, true).map(v => v.amps)).toEqual([[1], [1]]);
     expect(twoVoices(165, false).map(v => v.amps.length)).toEqual([9, 8]);
   });
@@ -61,6 +61,14 @@ describe('Chapter 2: two notes', () => {
     const fret = (k: number, f = T.C4, n = 6) => T.roughness(f, 2 ** (k / 12), n);
     near(fret(4), 0.189, 0.001); near(fret(7), 0.056, 0.001); near(fret(6), 0.158, 0.001); near(fret(1), 0.420, 0.001); near(fret(11), 0.164, 0.001);
     for (const f of [T.C4, 110]) for (const n of [6, 8]) expect(fret(6, f, n)).toBeLessThan(fret(1, f, n));
+    // (F45) "the half step is the roughest of the twelve": over the two-notes figure's A (440 Hz) at every number of
+    // harmonics, plain tones included; "on the lowest strings a whole step rubs as much": at the open A it leads
+    expect(LOW).toBe(440);
+    for (const n of [1, 2, 4, 6, 8]) for (let k = 2; k <= 11; k++) expect(fret(k, LOW, n), `${k} frets, ${n} harmonics`).toBeLessThan(fret(1, LOW, n));
+    near(fret(1, LOW), 0.394, 0.001); near(fret(2, LOW), 0.224, 0.001); near(fret(1, 110), 0.443, 0.001); near(fret(2, 110), 0.490, 0.001);
+    // sharp and mild (Chapter 2, Advanced): on middle C each sharp dissonance is rougher than its mild partner, and
+    // the whole step about twice as rough as the major 7th
+    expect(fret(1)).toBeGreaterThan(fret(2)); expect(fret(11)).toBeGreaterThan(fret(10)); near(fret(2), 0.323, 0.001); near(fret(10), 0.123, 0.001); near(fret(2) / fret(11), 1.97, 0.01);
   });
 });
 

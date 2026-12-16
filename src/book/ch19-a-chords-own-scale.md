@@ -17,14 +17,14 @@ absorbs: [chordScale@chord-scale, tensions@tensions, avoidNote@avoid-note, upper
 
 ## Two notes, two results
 
-Hold a C major 7th chord, x32000: C, E, G, B, E.
+Hold a C major 7th chord on the top four strings, at frets 10 9 12 12: C, E, B, E. Its 5th, G, is left out, as Chapter 18 allows.
 
-Now add a D on the B string: x32430. The chord opens up. Play it for as long as you like.
+Now move the top string down to the 10th fret, a D: 10 9 12 10. The chord opens up. Play it for as long as you like.
 
-Go back, and add an F on the top string instead: x32001. Something grinds. It is the same key, and F is as much a note of C major as D is.
+Go back, and move the top string up to the 13th fret instead, an F: 10 9 12 13. Something grinds. It is the same key, and F is as much a note of C major as D is.
 
 ::listen clear-or-rub "Hear Cmaj7 with D, then with F"
-  > C major 7th alone. Then with D added on top. Then with F added on top instead.
+  > C major 7th at frets 10 9 12 12. Then with D on top, 10 9 12 10. Then with F on top instead, 10 9 12 13.
 
 Why does one of the key's notes sit on this chord, and another fight it?
 
@@ -53,14 +53,16 @@ Measure each gap note from the chord note just below it.
 
 [[ch02]] found the half step the roughest spacing two notes can have: every harmonic of one sits a half step from its partner in the other.
 
-You might think an octave fixes that. You played the F on the top string, more than an octave above the E on the 4th string. But the low E has harmonics of its own, and its harmonic 2 is the E an octave up, a half step under your F. The rub is still there.
+You might think an octave fixes that. You played the F on the top string, more than an octave above the E on the G string. But that E has harmonics of its own, and its harmonic 2 is the E an octave up, a half step under your F. The rub is still there.
 
 ::figure added-note chord=Cmaj7 notes=D,F
   > The harmonics of the chord's E and of an added F an octave higher, on one line of pitch: E's harmonic 2 and the F a half step apart, and each harmonic after that in turn. Switch to the chord's C and an added D: the same pairs are a whole step apart.
 
-{hearing research} That is Chapter 2's roughness, and it is not the whole answer. A whole step rubs too, and in these two grips a model of roughness alone scores the D and the F nearly alike: the figure's two bars.
+{hearing research} That is Chapter 2's roughness, and the figure's two bars measure it with Chapter 2's model: 0.148 for the F over E, 0.092 for the D over C. A whole step rubs too, but the half step rubs about one and a half times as hard.
 
-{practice} What settles it is the note the rub lands on. E is the 3rd, the note that makes the chord major, and players hear an F held over it as a note waiting to fall onto it. A D over the root only adds color.
+That is up here. Low on the neck the ear's rough zone is wider (Chapter 2), and the same model scores the two nearly alike: in the open grips x32001 and x32430, 0.173 and 0.164.
+
+{practice} So roughness agrees, and it is not the whole reason. What settles it is the note the rub lands on. E is the 3rd, the note that makes the chord major, and players hear an F held over it as a note waiting to fall onto it. A D over the root only adds color.
 
 So the three gap notes are of two kinds.
 
@@ -74,9 +76,9 @@ So the three gap notes are of two kinds.
 C major 7th in the key of C, gap by gap.
 
 1. The chord: C, E, G, B. The gap notes: D, F, A.
-2. D is a whole step above C. It rings. Added on top, x32430.
-3. F is a half step above E. It rubs. That is the avoid note.
-4. A is a whole step above G. It rings. Added on the top string, x32005.
+2. D is a whole step above C. It rings. On the top string at the 10th fret: 10 9 12 10.
+3. F is a half step above E. It rubs. That is the avoid note. On the top string at the 13th fret: 10 9 12 13.
+4. A is a whole step above G. It rings. Over the open C major 7th, x32000, it is the top string at the 5th fret: x32005.
 5. So over this chord, hold D or A, and pass through F.
 
 ## Colors that come ready made {#upper-triads}
@@ -184,7 +186,7 @@ E's harmonic n is at n × 5/4. F's harmonic m is at m × 8/3. Harmonic 2 of E is
 
 The tensions: D above C is 9/8, 203.9¢. A above G is 5/3 ÷ 3/2 = 10/9, 182.4¢.
 
-On the frets, in the grips above: E on the 4th string is 164.81 Hz, so its harmonic 2 is 329.63 Hz, and the F on the top string is 349.23 Hz, 19.6 Hz away. The C on the 5th string is 130.81 Hz, its harmonic 2 is 261.63 Hz, and the added D is 293.66 Hz, 32.0 Hz away.
+On the frets, in the grips above: E on the G string is 329.63 Hz, so its harmonic 2 is 659.26 Hz, and the F on the top string is 698.46 Hz, 39.2 Hz away. The C on the D string is 261.63 Hz, its harmonic 2 is 523.25 Hz, and the added D is 587.33 Hz, 64.1 Hz away.
 
 :::
 
@@ -204,7 +206,8 @@ One style breaks nearly every rule in this part of the book, on purpose. It rest
 ## Try it
 
 - **Ear** Play "Hear Cmaj7 with D, then with F" with your eyes shut. Which added note rings, and which rubs? (D rings; F rubs.)
-- **Neck** Play Cmaj7 (x32000), then with D (x32430), then with F (x32001). Then play the F and let it fall to the open E. Hear the rub let go.
+- **Neck** Play Cmaj7 at frets 10 9 12 12, then with D (10 9 12 10), then with F (10 9 12 13). Then let the F fall one fret, to the E at the 12th. Hear the rub let go.
+- **Neck** Play the same three low on the neck: x32000, then x32430 (D on the B string), then x32001 (F on the top string). Listen for whether the F stands out as plainly down here. *(Intermediate)*
 - **Figure** In the chord-scale figure, pick G7 and try each gap note in turn. Which one rubs, and against which chord note? (C, against B.) *(Intermediate)*
 - **Figure** In the upper-triads figure, find the triad that adds the 9 to a C in the bass. (G: its notes are the 5th, the 7th and the 9.) *(Advanced)*
 - **Map** Pick Cmaj7 on the map, then Em. Em's three notes are inside Cmaj7: which note of the chord is left over? (C, the root.)
@@ -215,12 +218,14 @@ One style breaks nearly every rule in this part of the book, on purpose. It rest
 
 {worked out} A chord's scale is its own notes plus the key's others in the gaps. Over Cmaj7 in C, D and A are a whole step above a chord note, and F is a half step above E. An octave higher, F is still a half step above E's harmonic 2 (32/15 from E; 16/15 from its harmonic 2). In a major key only the 4 and the 1 of the key can be a half step above a chord note.
 
-{hearing research} A half step is the roughest spacing (Chapter 2). That explains why the avoid note rubs, and equally why a major 7th and a ♭9 rub. It does not single the avoid note out: a whole step rubs too.
+{hearing research} A half step is the roughest spacing (Chapter 2). That explains why the avoid note rubs, and equally why a major 7th and a ♭9 rub. It does not single the avoid note out: a whole step rubs too, less than a half step high on the neck and nearly as much low on it.
 
 {practice} Which rubs are avoided and which are prized is the style's choice. Chord scales, tensions and avoid notes are the jazz teaching tradition's terms, and its schools differ on the 13 over ii and on the scale of a borrowed chord.
 
 <!-- verify: "the reason usually given for the 4 over a major chord" (it obscures the major 3rd and sounds like an unresolved suspension): standard in jazz-theory texts (Nettles and Graf, The Chord Scale Theory and Jazz Harmony; Levine, The Jazz Theory Book); neither was opened today, so no author is named in the text. -->
 <!-- verify: "Some texts list [the 13 over ii] as an avoid note": the app's `tensions` article names Berklee's texts; not re-checked today, so the chapter names no school. -->
-<!-- checked 2026-12-15: the roughness model of `roughness-curve` scores E3+F4 0.173 and C3+D4 0.164 (about 5% apart), so the voicing in these grips does not make the whole step much gentler; side by side (6 harmonics, strengths 1/k) C4+D4 0.323 vs E4+F4 0.411, but C3+D3 0.456 vs E3+F3 0.429. The text says this and leaves the rest to practice. -->
+<!-- F45, 2026-12-15: the example moved up an octave, to the top four strings: Cmaj7 10 9 12 12 (C4 E4 B4 E5), with D 10 9 12 10 (C4 E4 B4 D5), with F 10 9 12 13 (C4 E4 B4 F5); only the top string's note changes. Recomputed with tuning.ts `roughness` (12-TET, 6 harmonics, strengths 1/k): E4+F5 0.1476, C4+D5 0.0922, ratio 1.60 ("about one and a half times"); pure, 32/15 on E4 0.138, 9/4 on C4 0.090. Hz: E4 329.63, harmonic 2 659.26, F5 698.46, 39.2 apart; C4 261.63, harmonic 2 523.25, D5 587.33, 64.1 apart. The low pair quoted in the text: E3+F4 0.1727, C3+D4 0.1639 (x32001, x32430).
+     Not claimed, because the model does not show it: that the whole grip with F is rougher than the whole grip with D. Every pair of each grip summed: 10 9 12 12 0.50, with D 0.72, with F 0.71 (the D adds a minor 3rd over B, 0.130, and a minor 7th over E, 0.101; the F a tritone over B, 0.106, and the minor 9th, 0.148). The text speaks of the pair only, and leaves the chord to the ear and to practice. Fingering: 10 9 12 12 is second finger, first finger, third finger barring; 10 9 12 13 is 2 1 3 4; 10 9 12 10 is 2 1 4 3 (a known major 9th grip; from the reviewer's knowledge, not tried on an instrument today). -->
+<!-- checked 2026-12-15 (before F45, the open grips): the roughness model of `roughness-curve` scores E3+F4 0.173 and C3+D4 0.164 (about 5% apart), so the voicing in these grips does not make the whole step much gentler; side by side (6 harmonics, strengths 1/k) C4+D4 0.323 vs E4+F4 0.411, but C3+D3 0.456 vs E3+F3 0.429. The text says this and leaves the rest to practice. -->
 <!-- the musician's review, 2026-12-15, same model: a minor 9th against a 9th on the same lower note is 0.183 vs 0.164 at C3, 0.173 vs 0.137 at E3, 0.156 vs 0.092 at C4, so the half step's lead grows with pitch and is small in these grips. Every pair of each whole grip summed: x32000 1.83, x32430 1.82, x32001 2.07. "Of one kind in all three": C3+B3 0.203, G3+A♭4 0.166, E3+F4 0.173. -->
 <!-- verify: "a minor 9th between two notes of a chord is kept for the dominant's ♭9, while the major 7th ... is used freely": the arrangers' rule on the ♭9 interval (Pease and Pullig, Modern Jazz Voicings; it is why a major 7th chord with its root in the melody is voiced as a 6 chord). Standard, and written from the reviewer's knowledge; not opened today, so no author is named in the text. -->

@@ -251,15 +251,21 @@ describe('Chapter 19: the chord scale, the added note, the upper triads', () => 
     expect(rows).toEqual([['Cmaj7', 'D9 A13', 'F11'], ['Dm7', 'E9 G11 B13', ''], ['Em7', 'A11', 'F♭9 C♭13'], ['Fmaj7', 'G9 B♯11 D13', ''],
       ['G7', 'A9 E13', 'C11'], ['Am7', 'B9 D11', 'F♭13'], ['Bø7', 'E11 G♭13', 'C♭9']]);
   });
-  it('the added note: E3 against F4 a half step at every pair; C3 against D4 a whole step; pure, C’s harmonic 9 is D’s 4', () => {
+  it('the added note: E4 against F5 a half step at every pair; C4 against D5 a whole step; pure, C’s harmonic 9 is D’s 4', () => {
     const f = addedPairs(ADDED.F, false), d = addedPairs(ADDED.D, false);
-    expect(f.pairs.filter(p => p.i === 2 * p.j).map(p => [p.i, p.j, +p.hz.toFixed(1)])).toEqual([[2, 1, 19.6], [4, 2, 39.2], [6, 3, 58.8], [8, 4, 78.4]]);
-    expect(d.pairs.filter(p => p.i === 2 * p.j).map(p => [p.i, p.j, +p.hz.toFixed(1)])).toEqual([[2, 1, 32], [4, 2, 64.1], [6, 3, 96.1], [8, 4, 128.2]]);
+    expect(f.pairs.filter(p => p.i === 2 * p.j).map(p => [p.i, p.j, +p.hz.toFixed(1)])).toEqual([[2, 1, 39.2], [4, 2, 78.4], [6, 3, 117.6], [8, 4, 156.8]]);
+    expect(d.pairs.filter(p => p.i === 2 * p.j).map(p => [p.i, p.j, +p.hz.toFixed(1)])).toEqual([[2, 1, 64.1], [4, 2, 128.2], [6, 3, 192.2], [8, 4, 256.3]]);
     for (const p of addedPairs(ADDED.F, true).pairs.filter(q => q.i === 2 * q.j)) near(p.cents, 111.7, 0.05);
     expect(addedPairs(ADDED.D, true).pairs.some(p => p.i === 9 && p.j === 4 && Math.abs(p.cents) < 0.01)).toBe(true);
-    // the model's two numbers (the chapter's "much gentler" waits on them): the whole step is the gentler, by about 5 %
+    // the model's two numbers, as the chapter quotes them (F45: an octave up, where the model tells them apart): the
+    // half step about one and a half times the whole step; an octave lower, in the open grips, the two nearly alike
     const rf = addedRoughness(ADDED.F, false), rd = addedRoughness(ADDED.D, false);
-    expect(rd).toBeLessThan(rf); near(rf, 0.1727, 0.0005); near(rd, 0.1639, 0.0005);
+    expect(rd).toBeLessThan(rf); near(rf, 0.1476, 0.0005); near(rd, 0.0922, 0.0005); near(rf / rd, 1.6, 0.01);
+    near(T.roughness(midiHz(52), 2 ** (13 / 12), 6), 0.1727, 0.0005); near(T.roughness(midiHz(48), 2 ** (14 / 12), 6), 0.1639, 0.0005);
+    // the grips the figure and "clear-or-rub" play: only the top string's note changes
+    expect(hz(gripHz(ADDED.F.grip))).toEqual([261.63, 329.63, 493.88, 698.46]); expect(hz(gripHz(ADDED.D.grip))).toEqual([261.63, 329.63, 493.88, 587.33]);
+    expect(PROGRAMS_35['clear-or-rub']().map(x => hz(voicesOf(x).map(v => v.f)).join(' '))).toEqual(['261.63 329.63 493.88 659.26', '261.63 329.63 493.88 587.33', '261.63 329.63 493.88 698.46']);
+    expect(PROGRAMS_35['clear-or-rub']()[2].label).toBe('Cmaj7 with F (x x 10 9 12 13): 261.63 + 329.63 + 493.88 + 698.46 Hz');
   });
   it('the key’s triads over C: the degrees, the avoid note, the grips', () => {
     const rows = upperTriadsOf('C', 'Cmaj7');

@@ -2,7 +2,8 @@
 // on one line of pitch. The pairs closer than a minor 3rd are joined and labeled with their gap ("a half step", "a
 // whole step") and, on the frets, their difference in hertz; pure, a pair that coincides is lit. The two notes'
 // roughness, by Chapter 2's model (tuning.ts roughness, six harmonics at strengths 1/k), is shown as two bars, one for
-// each added note. As gripped: E3 against F4 (x32001), C3 against D4 (x32430).
+// each added note. As gripped, on the top four strings: E4 against F5 (10 9 12 13), C4 against D5 (10 9 12 10): high
+// enough that the model tells the half step from the whole step (an octave lower it scores the two nearly alike).
 import { H, S } from '../../view/svg';
 import { ct, fretHz, roughness } from '../tuning';
 import type { Level } from '../book';
@@ -14,12 +15,14 @@ import type { BookState } from './state';
 export interface Added { id: string; low: string; high: string; lowHz: number; highFret: number; pure: number; grip: string; ratio: string }
 /** the two added notes over Cmaj7: F a minor 9th over the chord's E (32/15 pure), D a 9th over its C (9/4 pure) */
 export const ADDED: Record<string, Added> = {
-  F: { id: 'F', low: 'E3', high: 'F4', lowHz: fretHz(-17), highFret: -4, pure: 32 / 15, grip: 'x32001', ratio: '32/15' },
-  D: { id: 'D', low: 'C3', high: 'D4', lowHz: fretHz(-21), highFret: -7, pure: 9 / 4, grip: 'x32430', ratio: '9/4' },
+  F: { id: 'F', low: 'E4', high: 'F5', lowHz: fretHz(-5), highFret: 8, pure: 32 / 15, grip: 'x-x-10-9-12-13', ratio: '32/15' },
+  D: { id: 'D', low: 'C4', high: 'D5', lowHz: fretHz(-9), highFret: 5, pure: 9 / 4, grip: 'x-x-10-9-12-10', ratio: '9/4' },
 };
+/** the line of pitch drawn, and the highest harmonic compared (Hz) */
+const F0 = 240, F1 = 2900, TOP = 2800;
 const GAP = (c: number) => (Math.abs(c) < 0.5 ? 'the same' : Math.abs(c) < 150 ? 'a half step' : 'a whole step');
 /** the pairs of harmonics, the lower note's i and the upper's j, that meet or lie a half step or a whole step apart (within the drawn range) */
-export function addedPairs(a: Added, pure: boolean, top = 1400) {
+export function addedPairs(a: Added, pure: boolean, top = TOP) {
   const lo = a.lowHz, hi = pure ? lo * a.pure : fretHz(a.highFret), out: { i: number; j: number; f1: number; f2: number; cents: number; hz: number }[] = [];
   for (let i = 1; i * lo <= top; i++) for (let j = 1; j * hi <= top; j++) {
     const c = ct((j * hi) / (i * lo));
@@ -38,15 +41,15 @@ export function addedNote(st: BookState, p: Record<string, string>, level: Level
   const ids = (p.notes ?? 'D,F').split(',').filter(x => ADDED[x]);
   let which = ids.includes('F') ? 'F' : ids[0], pure = false, on = false, t = 0;
   const W = 640, X0 = 64, X1 = 620, svg = svgBox(W, 230, 'Two rows of harmonics: a chord tone and an added note a 9th above it'), out = readout();
-  const X = logX(120, 1450, X0, X1), YL = 150, YU = 70;
+  const X = logX(F0, F1, X0, X1), YL = 150, YU = 70;
   const draw = () => {
     const a = ADDED[which], { lo, hi, pairs } = addedPairs(a, pure);
     svg.replaceChildren();
     svg.append(S('line', { x1: X0 - 6, y1: 200, x2: X1 + 6, y2: 200, class: 'book-axis' }));
-    for (const f of [200, 400, 800]) svg.append(S('line', { x1: X(f), y1: 200, x2: X(f), y2: 205, class: 'book-axis' }), S('text', { x: X(f), y: 220, 'text-anchor': 'middle', class: 'book-small' }, f === 800 ? '800 Hz' : String(f)));
+    for (const f of [400, 800, 1600]) svg.append(S('line', { x1: X(f), y1: 200, x2: X(f), y2: 205, class: 'book-axis' }), S('text', { x: X(f), y: 220, 'text-anchor': 'middle', class: 'book-small' }, f === 1600 ? '1600 Hz' : String(f)));
     const row = (f: number, y: number, name: string, nums: Set<number>) => {
       svg.append(S('text', { x: X0 - 12, y: y + 4, 'text-anchor': 'end', class: 'book-note' }, name), S('line', { x1: X(f) - 2, y1: y, x2: X1, y2: y, class: 'book-rowline' }));
-      for (let n = 1; n * f <= 1450; n++) {
+      for (let n = 1; n * f <= F1; n++) {
         svg.append(S('line', { x1: X(n * f), y1: y - 9, x2: X(n * f), y2: y + 9, class: 'book-htick' + (nums.has(n) ? ' on' : '') }));
         if (nums.has(n)) svg.append(S('text', { x: X(n * f), y: y < YL ? y - 14 : y + 24, 'text-anchor': 'middle', class: 'book-small book-hnum' }, String(n)));
       }

@@ -59,27 +59,30 @@ flips *one harmonic each* (both notes become plain tones).
 **Parameter.** `upper=` the stop it opens on: `5th` (Chapter 2), or `unison`, `m3`, `M3`, `4th`, `tritone`,
 `m6`, `M6`, `octave`, `half-step`.
 
-**Numbers.** Lower note A2 = 110 Hz, harmonics 1 to 9 (990 Hz); upper note harmonics 1 to 8.
+**Numbers.** Lower note A4 = 440 Hz (the top string's 5th fret), harmonics 1 to 9 (3960 Hz); upper note harmonics
+1 to 8. (F45, 2026-12-15: moved up from the open A, 110 Hz. At 440 Hz the half step is the roughest of the twelve
+for every number of harmonics, plain tones included, as the chapter says; at 110 Hz a whole step is as rough, and
+at 220 Hz it still leads when each note is one plain tone.)
 - Stops, pure (ratio, cents): 1/1 0; 16/15 111.7; 9/8 203.9; 6/5 315.6; 5/4 386.3; 4/3 498.0; 45/32 590.2;
   3/2 702.0; 8/5 813.7; 5/3 884.4; 16/9 996.1; 15/8 1088.3; 2/1 1200. Fret marks at every 100¢.
 - Coincidence: for the ratio p/q (lowest terms) the upper note's harmonic q is the lower note's harmonic p
   (q·(p/q)·f = p·f), and again at every multiple. Lit when the two frequencies are within 0.05 Hz.
 - Near-miss: a pair of harmonics within 60¢ and not coincident. Its beat rate is the difference in Hz. Drawn as
   a swell when under 20 a second, as a hatched "rough" mark above that.
-- On the frets, over A2 (upper note 110·2^(k/12)):
+- On the frets, over A4 (upper note 440·2^(k/12)):
 
 | Interval | Upper note | The pair | Beats a second |
 |---|---|---|---|
-| minor 3rd | 130.81 | 6 × 110 = 660 against 5 × 130.81 = 654.06 | 5.9 |
-| major 3rd | 138.59 | 5 × 110 = 550 against 4 × 138.59 = 554.37 | 4.4 |
-| 4th | 146.83 | 4 × 110 = 440 against 3 × 146.83 = 440.50 | 0.5 |
-| 5th | 164.81 | 3 × 110 = 330 against 2 × 164.81 = 329.63 | 0.4 |
-| minor 6th | 174.61 | 8 × 110 = 880 against 5 × 174.61 = 873.07 | 6.9 |
-| major 6th | 185.00 | 5 × 110 = 550 against 3 × 185.00 = 554.99 | 5.0 |
+| minor 3rd | 523.25 | 6 × 440 = 2640 against 5 × 523.25 = 2616.26 | 23.7 |
+| major 3rd | 554.37 | 5 × 440 = 2200 against 4 × 554.37 = 2217.46 | 17.5 |
+| 4th | 587.33 | 4 × 440 = 1760 against 3 × 587.33 = 1761.99 | 2.0 |
+| 5th | 659.26 | 3 × 440 = 1320 against 2 × 659.26 = 1318.51 | 1.5 |
+| minor 6th | 698.46 | 8 × 440 = 3520 against 5 × 698.46 = 3492.28 | 27.7 |
+| major 6th | 739.99 | 5 × 440 = 2200 against 3 × 739.99 = 2219.97 | 20.0 |
 
 - The half step, pure (16/15): harmonic k of one is 111.7¢ from harmonic k of the other, for every k; the first
-  coincidence is the upper note's 15 with the lower note's 16 (1760 Hz), off the figure.
-- The chapter's worked example is this figure at `5th`: 330, 660 and 990 Hz lit.
+  coincidence is the upper note's 15 with the lower note's 16 (7040 Hz), off the figure.
+- The chapter's worked example is this figure at `5th`: 1320, 2640 and 3960 Hz lit.
 
 **Reuse.** `figures/harmonicRows.ts` (the pitch line, the bars, the note names) and `modes.ts` (`cents`);
 `BookState` for play and redraw; the sound with two voices and the glide.

@@ -380,15 +380,18 @@ E); flips *pure / on the frets*; presses play for the two notes, or for the whol
 
 **Parameters.** `chord=Cmaj7 notes=D,F`.
 
-**Numbers.** As gripped: E3 164.81 Hz and F4 349.23 Hz (x32001); C3 130.81 Hz and D4 293.66 Hz (x32430).
-- E3 against F4: E's harmonics 2, 4, 6 (329.63, 659.26, 988.88 Hz) against F's 1, 2, 3 (349.23, 698.46,
-  1047.68 Hz): 19.6, 39.2, 58.8 Hz apart, a half step each. Pure: F is 32/15 of E (1311.7¢); E's harmonic 2n
+**Numbers.** As gripped, on the top four strings (F45, 2026-12-15: an octave above the open grips x32001 and
+x32430, where the model could not tell the two apart): E4 329.63 Hz and F5 698.46 Hz (frets 10 9 12 13: C4 E4 B4
+F5); C4 261.63 Hz and D5 587.33 Hz (frets 10 9 12 10: C4 E4 B4 D5). The line of pitch runs from 240 to 2900 Hz.
+- E4 against F5: E's harmonics 2, 4, 6 (659.26, 1318.51, 1977.77 Hz) against F's 1, 2, 3 (698.46, 1396.91,
+  2095.37 Hz): 39.2, 78.4, 117.6 Hz apart, a half step each. Pure: F is 32/15 of E (1311.7¢); E's harmonic 2n
   to F's harmonic n is 16/15 (111.7¢) for every n.
-- C3 against D4: C's harmonics 2, 4, 6 (261.63, 523.25, 784.88 Hz) against D's 1, 2, 3 (293.66, 587.33,
-  880.99 Hz): 32.0, 64.1, 96.1 Hz apart, a whole step each. Pure: D is 9/4 of C; C's harmonic 9 and D's
+- C4 against D5: C's harmonics 2, 4, 6 (523.25, 1046.50, 1569.75 Hz) against D's 1, 2, 3 (587.33, 1174.66,
+  1761.99 Hz): 64.1, 128.2, 192.2 Hz apart, a whole step each. Pure: D is 9/4 of C; C's harmonic 9 and D's
   harmonic 4 coincide.
-- The summed roughness of each pair, from the model of `roughness-curve`, is shown as two bars; the sentence
-  "a whole step is … much gentler" in the chapter waits on this number (a verify comment there).
+- The summed roughness of each pair, from the model of `roughness-curve` (six harmonics, strengths 1/k), is shown
+  as two bars: on the frets 0.148 (F over E) and 0.092 (D over C), a ratio of 1.60; pure, 0.138 and 0.090. The
+  chapter quotes the fretted pair, and the pair an octave lower (E3 + F4 0.173, C3 + D4 0.164).
 
 **Reuse.** `two-notes` (the rows, the pairs, the beat marks) with the upper note above the octave.
 
@@ -547,7 +550,7 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `sixths-walk` | 18 (F43) | Two string tones together, 0.6 s a pair, the last 1.2 s; up and back down. Strings 3 and 1 at frets 0 0, 2 1, 4 3, 5 5, 7 7, 9 8, 10 10, 12 12: G3 196.00 + E4 329.63; A3 220.00 + F4 349.23; B3 246.94 + G4 392.00; C4 261.63 + A4 440.00; D4 293.66 + B4 493.88; E4 329.63 + C5 523.25; F4 349.23 + D5 587.33; G4 392.00 + E5 659.26 Hz. Drawn on `neck-sixths`, the pair sounding lit. |
 | `bass-walks-down` | 18 (F43) | 1.5 s a chord. C (x32010), G/B (x20003: B2 123.47, D3 146.83, G3 196.00, B3 246.94, G4 392.00 Hz), Am (x02210: A2 110.00, E3 164.81, A3 220.00, C4 261.63, E4 329.63 Hz). A pause. C, G (320003: G2 98.00, B2 123.47, D3 146.83, G3 196.00, B3 246.94, G4 392.00 Hz), Am. The lowest notes are drawn: C3 B2 A2 (130.81, 123.47, 110.00), then C3 G2 A2. |
 | `em-then-c-over-e` | 18 (F44) | Strummed low to high, 2.5 s each: Em (022000: E2 82.41, B2 123.47, E3 164.81, G3 196.00, B3 246.94, E4 329.63 Hz), C/E (032010: E2, C3 130.81, E3, G3, C4 261.63, E4): both B's go up a fret. A pause. Then on strings 3, 2, 1, 2 s each: 9 8 7 (E4 329.63, G4 392.00, B4 493.88 Hz), 9 8 8 (E4, G4, C5 523.25 Hz). |
-| `clear-or-rub` | 19 | 2.5 s each. Cmaj7 (x32000: C3 130.81, E3 164.81, G3 196.00, B3 246.94, E4 329.63 Hz). With D (x32430: C3, E3, B3, D4 293.66, E4). With F (x32001: C3, E3, G3, B3, F4 349.23). |
+| `clear-or-rub` | 19 | 2.5 s each, on the top four strings (F45: an octave above the open grips). Cmaj7 (frets 10 9 12 12: C4 261.63, E4 329.63, B4 493.88, E5 659.26 Hz). With D (10 9 12 10: C4, E4, B4, D5 587.33). With F (10 9 12 13: C4, E4, B4, F5 698.46). Only the top string's note changes. |
 | `seventh-pure-fret` | 20 | Pure, 4 s: 220, 275, 330, 385 Hz (harmonics 4, 5, 6, 7 of 55 Hz). Then on the frets, 4 s: 220.00, 277.18, 329.63, 392.00 Hz. Eight harmonics each. |
 | `seven-and-its-fret` | 20 | A plain tone at 770 Hz (harmonic 7 of the 110 Hz string), 2 s; the fretted G5, 783.99 Hz, a string tone, 2 s; both, 3 s (14.0 Hz apart). |
 | `curl` | 21 | A7 (x02020: A2 110.00, E3 164.81, G3 196.00, C♯4 277.18, E4 329.63 Hz) held 6 s in all. Over it C5 (523.25 Hz) at its fret, 2.5 s; then the same C5 gliding up over 1 s to 538.58 Hz (50¢ higher, half way to C♯5 at 554.37 Hz) and held 2.5 s. The glide is drawn as an arc between the two frets. |

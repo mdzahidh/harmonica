@@ -30,7 +30,9 @@ const step = (dur: number, voices: Voice[], label: string, beat?: number): Step 
 const hz = (f: number) => f.toFixed(2);
 const notes = (fs: number[]) => fs.map(hz).join(' + ') + ' Hz';
 /** a grip as one step: its strings sounding together */
-const grip = (name: string, g: string, dur: number) => step(dur, gripHz(g).map(string), `${name} (${g}): ${notes(gripHz(g))}`);
+/** a grip as the book prints it: frets past the 9th are written apart ("x x 10 9 12 12") */
+const shown = (g: string) => g.split('-').join(' ');
+const grip = (name: string, g: string, dur: number) => step(dur, gripHz(g).map(string), `${name} (${shown(g)}): ${notes(gripHz(g))}`);
 /** a grip strummed low to high over STRUM seconds (Part II's strum), its lowest note named */
 const strummed = (name: string, g: string, dur: number) => {
   const fs = gripHz(g), low = noteName(gripMidi(g)[0], chordOf(name).notes);
@@ -105,7 +107,8 @@ export const PROGRAMS_35: Record<Listen35, () => Step[]> = {
   },
   'sus-dominant': () => [grip('F/G', '3x321x', 2), grip('C', 'x32010', 2), pause(), grip('F/G', '3x321x', 2), grip('G7', '3x343x', 2), grip('C', 'x32010', 2)],
   // ---- Chapter 19
-  'clear-or-rub': () => [grip('Cmaj7', 'x32000', 2.5), grip('Cmaj7 with D', 'x32430', 2.5), grip('Cmaj7 with F', 'x32001', 2.5)],
+  // (on the top four strings, around the 10th fret: only the top string's note changes, E5, D5, F5)
+  'clear-or-rub': () => [grip('Cmaj7', 'x-x-10-9-12-12', 2.5), grip('Cmaj7 with D', 'x-x-10-9-12-10', 2.5), grip('Cmaj7 with F', 'x-x-10-9-12-13', 2.5)],
   // ---- Chapter 20: A7 as harmonics 4, 5, 6, 7 of 55 Hz, then at its frets
   'seventh-pure-fret': () => {
     const pure = [4, 5, 6, 7].map(k => 55 * k), fret = ['A3', 'C♯4', 'E4', 'G4'].map(hzOf);

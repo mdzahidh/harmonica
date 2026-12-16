@@ -19,18 +19,18 @@ absorbs: []
 
 [[tour|The tour]] called a note's 5th and its major 3rd its two nearest relatives and left it at that; this chapter asks what it means for two notes to agree, and why other pairs fight.
 
-Play your open A string together with the E above it: the D string at the 2nd fret. They sit together so easily that the pair sounds almost like one thing.
+Play the A on your B string, at the 10th fret, together with the E above it: the top string at the 12th fret. They sit together so easily that the pair sounds almost like one thing.
 
-Now play the open A against the low E string at the 6th fret, the note one fret above A. They fight.
+Now keep that A and play the top string at the 6th fret instead: B♭, the note one fret above A. It is a stretch, first finger to little finger. They fight.
 
 [[ch01]] said each note is a crowd of harmonics. So two notes are two crowds in the air at once, and the answer has to be in how the crowds meet.
 
 ::figure two-notes upper=5th
-  > Two rows of harmonics on one line of pitch: the A below, a second note above. Where a harmonic of one lands on a harmonic of the other, the pair lights up. Slide the upper note anywhere from the A to its octave and watch the rows lock and come apart. Press play to hear what you see.
+  > Two rows of harmonics on one line of pitch: the A you just played below (440 swings a second), a second note above. Where a harmonic of one lands on a harmonic of the other, the pair lights up. Slide the upper note anywhere from the A to its octave and watch the rows lock and come apart. Press play to hear what you see.
 
 ## Where the harmonics land together
 
-Set the figure to the 5th. The upper note, E, swings three times for every two swings of the A. So E's harmonic 2 and A's harmonic 3 are the same pitch, 330 swings a second. So are E's 4 and A's 6, and E's 6 and A's 9. They agree over and over, all the way up.
+Set the figure to the 5th. The upper note, E, swings three times for every two swings of the A. So E's harmonic 2 and A's harmonic 3 are the same pitch, 1320 swings a second. So are E's 4 and A's 6, and E's 6 and A's 9. They agree over and over, all the way up.
 
 Slide down to the major 3rd, C♯. It agrees too, a little later: its harmonic 4 meets A's harmonic 5. The meetings come less often.
 
@@ -38,14 +38,14 @@ Slide down to the major 3rd, C♯. It agrees too, a little later: its harmonic 4
 
 Write an interval as a **ratio** of frequencies: a pure 5th is 3/2, read "three to two", because the upper note swings 3 times to the lower note's 2. Then the rule is one line. For the ratio p/q in lowest terms, the upper note's harmonic q is the lower note's harmonic p, since q × (p/q) = p. They meet again at every multiple.
 
-| Interval | Ratio | First meeting: upper, lower | Over A = 110 Hz |
+| Interval | Ratio | First meeting: upper, lower | Over A = 440 Hz |
 |---|---|---|---|
-| octave | 2/1 | 1, 2 | 220 Hz |
-| 5th | 3/2 | 2, 3 | 330 Hz |
-| 4th | 4/3 | 3, 4 | 440 Hz |
-| major 3rd | 5/4 | 4, 5 | 550 Hz |
-| minor 3rd | 6/5 | 5, 6 | 660 Hz |
-| half step | 16/15 | 15, 16 | 1760 Hz |
+| octave | 2/1 | 1, 2 | 880 Hz |
+| 5th | 3/2 | 2, 3 | 1320 Hz |
+| 4th | 4/3 | 3, 4 | 1760 Hz |
+| major 3rd | 5/4 | 4, 5 | 2200 Hz |
+| minor 3rd | 6/5 | 5, 6 | 2640 Hz |
+| half step | 16/15 | 15, 16 | 7040 Hz |
 
 The simpler the ratio, the sooner and the more often the two notes meet. The standard words for the result are **consonance** (smooth) and **dissonance** (rough).
 
@@ -111,7 +111,7 @@ Pull two pitches further apart and the swell quickens to a flutter. Further stil
 
 Because of the ear. Plomp and Levelt played pairs of plain tones (one harmonic each) to listeners. The pair was judged roughest when the tones were about a quarter of a **critical band** apart, and smooth once they were more than a whole band apart. The critical band is the range of frequencies the inner ear takes in together: roughly 100 Hz wide for tones below about 500 Hz, and wider above.
 
-{worked out} A quarter of 100 Hz is 25 Hz. At the A of 440 Hz, 25 Hz is almost exactly a half step (26 Hz). At the open A string, 110 Hz, it is more than a minor 3rd. That is why F and A growl on the two lowest strings (87.31 and 110.00 Hz, 22.7 Hz apart) and are sweet two octaves up (349.23 and 440.00 Hz, 90.8 Hz apart).
+{worked out} A quarter of 100 Hz is 25 Hz. At the A of 440 Hz, the lower note of this chapter's first figure, 25 Hz is almost exactly a half step (26 Hz). At the open A string, 110 Hz, it is more than a minor 3rd. That is why F and A growl on the two lowest strings (87.31 and 110.00 Hz, 22.7 Hz apart) and are sweet two octaves up (349.23 and 440.00 Hz, 90.8 Hz apart).
 
 Ratios come in through the harmonics. Add up the roughness of every pair of harmonics in two string tones and you get one curve across the octave.
 
@@ -122,7 +122,7 @@ How deep each dip is depends on the mix of harmonics. Where the dips are does no
 
 Just under the octave the curve rises once more, at the major 7th. There the upper note lies a half step under the lower note's harmonic 2, and its harmonics rub against only every second harmonic of the lower note. So this is the fainter rub: in the model, about half the half step's.
 
-{practice} Harmony teaching sorts the dissonances by ear into two kinds: the half step and the major 7th are called sharp, the whole step and the minor 7th mild.
+{worked out} Set the model beside the ear's sorting into sharp and mild dissonances ("Sharp and mild", below). On middle C, on the frets, it scores the half step 0.42, the whole step 0.32, the major 7th 0.16 and the minor 7th 0.12. Within each pair it agrees with the ear: the sharp one is the rougher. Across the pairs it does not. The whole step, a mild dissonance, comes out twice as rough as the major 7th, a sharp one.
 
 {hearing research} Roughness is one part of what listeners call dissonance. How well the notes fit one series is another ([[ch03]]), and what the listener is used to is a third.
 
@@ -134,16 +134,37 @@ So here is the rule for two notes. They sound smooth when their harmonics either
 
 The simple intervals, the octave, the 5th, the 4th and the 3rds, are the ones where harmonics land together. That is all "simple" means.
 
-And the half step is the roughest of the twelve. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close. Only on the lowest strings, where the ear's rough zone is wider, does a whole step rub as much.
+And the half step is the roughest of the twelve. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close.
+
+That is why this chapter's A is high on the neck. On the lowest strings the ear's rough zone is wider, and there a whole step rubs as much as a half step.
+
+:::intermediate Sharp and mild {#sharp-and-mild} | Do a half step and a whole step clash in the same way?
+
+{practice} No, and harmony teaching has names for the difference. It sorts the dissonances by ear into two kinds.
+
+| Kind | Intervals | Above A |
+|---|---|---|
+| **sharp** | the half step and the major 7th | B♭ and G♯ |
+| **mild** | the whole step and the minor 7th | B and G |
+
+Each row is one pair of notes turned over ([[ch05]]). Put the A above the B♭ instead of below it, and the half step has become a major 7th. Do the same with A and B, and the whole step has become a minor 7th.
+
+The tritone is in neither row. It is counted a dissonance, but neither sharp nor mild.
+
+Slide the figure to each of the four and play it.
+
+{practice} Styles lean on the difference. A mild dissonance can sit in a chord for a whole bar: the G in A7 is a minor 7th above the root. A sharp one is the hardest clash two notes can make, and each style decides how long it may stay.
+
+:::
 
 ## Worked example
 
-The open A and a pure E above it, harmonic by harmonic. The E's row is the A's row times one and a half.
+The figure's A, 440 swings a second, and a pure E above it, harmonic by harmonic. The E's row is the A's row times one and a half.
 
 | Harmonic | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|
-| A, swings a second | 110 | 220 | **330** | 440 | 550 | **660** | 770 | 880 | **990** |
-| E, swings a second | 165 | **330** | 495 | **660** | 825 | **990** | | | |
+| A, swings a second | 440 | 880 | **1320** | 1760 | 2200 | **2640** | 3080 | 3520 | **3960** |
+| E, swings a second | 660 | **1320** | 1980 | **2640** | 3300 | **3960** | | | |
 
 Every second harmonic of the E is every third harmonic of the A.
 
@@ -176,6 +197,8 @@ Not rubbing is half of what it means for notes to agree. The other half is stran
 - **Ear** In "Hear two plain tones drawn slowly apart", say where the rub is worst and where it has gone. *(Advanced)*
 - **Neck** Tune your high E string to the A string's 7th-fret chime by ear alone: turn the peg until the swell stops.
 - **Neck** Play F and A on the two lowest strings (1st fret and open). Then play the same two notes on the top two strings (6th fret and 5th fret). Which pair growls? (The low one.) *(Intermediate)*
+- **Neck** Play the open A string against the low E string at the 6th fret, a half step. Then against its 7th fret, a whole step. Down here, does one rub more than the other? (Hardly: in the chapter's model the two are level, the whole step a little ahead.) *(Intermediate)*
+- **Neck** Play A with B♭ above it, then A with B: the B string's 10th fret against the top string's 6th fret, then its 7th. Which is the sharp dissonance, and which the mild? (The half step is sharp; the whole step is mild.) *(Intermediate)*
 - **Figure** On the two-notes figure, slide to the 4th and read which harmonics meet. (The upper note's 3 and the lower note's 4.)
 
 ## In short
@@ -197,6 +220,8 @@ Not rubbing is half of what it means for notes to agree. The other half is stran
   E3 .429 .412 .344 .292 .223 .240 .122 .202 .160 .181 .186 | A3 .424 .356 .275 .224 .155 .184 .075 .159 .117 .142 .172 | C4 .420 .323 .237 .189 .123 .158 .056 .141 .098 .123 .164 | A4 .394 .224 .145 .118 .065 .112 .029 .106 .062 .078 .142
 - "the half step is the roughest of the twelve; only on the lowest strings does a whole step rub as much": the half step leads from E3 up; at C3 the two are level (.435, .456); at A2 and E2 the whole step leads by 10 to 16% (with 10 harmonics the two are level from E2 to C3). The curve's highest point: 226¢ at E2, 193¢ at A2, 161¢ at C3, 127¢ at E3, 101¢ at A3, 90¢ at C4, 67¢ at A4.
 - "about half the half step's" (major 7th / half step): strengths 1/k: 0.47 at C3, 0.39 at C4; equal strengths: 0.55, 0.52; 0.88^k: 0.53, 0.49. Recompute if the model changes.
+- F45, 2026-12-15: the figure two-notes moved from the open A (110 Hz) to A4 (440 Hz, the top string's 5th fret; in the story the B string's 10th fret, so that E5 and B♭4 can be played over it on the top string, frets 12 and 6). Why A4 and not A3: at 440 Hz the half step is the roughest of the twelve at every setting of the figure (fretted, lower note first, m2 then M2: 1 harmonic .181 .129; 2: .263 .165; 4: .345 .191; 6: .394 .224; 9 against 8, as the figure plays: .448 .281; pure 16/15 and 9/8, 6 harmonics: .373 .220). At 220 Hz it leads with six harmonics (.424 .356) but with one harmonic each the whole step leads (.162 .176), so "One harmonic each" would have contradicted the text. At 110 Hz, 9 against 8: .549 .570. The Try-it exercise on the two lowest strings (A2 with B♭2, then B2) rests on .443 .490 (6 harmonics) and .549 .570 (9 against 8): "level, the whole step a little ahead".
+- "Sharp and mild" (Intermediate) and the Advanced comparison: on middle C, fretted, 6 harmonics: m2 .420, M2 .323, m7 .123, M7 .164; M2 / M7 = 1.97 ("twice"). The tritone "neither sharp nor mild": Persichetti calls it ambiguous (from the reviewer's knowledge, as below; no name is printed).
 - The textbook sorting (perfect and imperfect consonances; 2nds, 7ths and the tritone dissonant; the 4th dissonant above the bass) is the common-practice one (Kostka and Payne, Tonal Harmony; Aldwell and Schachter, Harmony and Voice Leading). "Sharp" (minor 2nd, major 7th) and "mild" (major 2nd, minor 7th) dissonances are Persichetti's terms (Twentieth-Century Harmony, 1961, ch. 1), who calls the tritone ambiguous. None of these was opened today: written from the reviewer's knowledge. -->
 <!-- verify: "Early medieval theory counted only the octave, the 5th and the 4th as consonances" (the Pythagorean consonances, as in Boethius; 3rds as imperfect consonances from the 13th century, e.g. Johannes de Garlandia; 6ths later): from the reviewer's knowledge, to be checked against a history of theory before it is taken as checked. -->
 <!-- verify: "Roughness is one part of what listeners call dissonance ... fit to one series ... what the listener is used to": McDermott, Lehr and Oxenham, "Individual differences reveal the basis of consonance", Current Biology 20 (2010), 1035-1041 (preference for consonance goes with preference for harmonic spectra, not with dislike of beating); Harrison and Pearce, "Simultaneous consonance in music perception and composition", Psychological Review 127 (2020), 216-244 (interference, harmonicity and familiarity together). Cited from memory; open both before a name or a finding is printed. The text names neither. -->

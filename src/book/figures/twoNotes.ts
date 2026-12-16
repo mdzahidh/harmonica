@@ -11,7 +11,9 @@ import { choice, frame, playButton, readout, svgBox, whenHidden, bar } from './k
 import { drawRows, type Row } from './pitchRows';
 import type { BookState } from './state';
 
-export const LOW = 110, N_LOW = 9, N_UP = 8;
+/** the lower note: A4, the top string's 5th fret. (Not the open A: from about 330 Hz up the half step is the roughest
+ *  of the twelve whatever the number of harmonics, plain tones included; at 110 Hz a whole step is as rough.) */
+export const LOW = 440, LOW_NAME = 'A4', N_LOW = 9, N_UP = 8;
 const W = 640, HT = 212, X0 = 60, X1 = 620;
 /** abbreviations for the stops, as players write them */
 /** the upper note's name over A at each stop (the tritone as 45/32 is an augmented 4th: D♯) */
@@ -72,15 +74,15 @@ export function twoNotes(st: BookState, params: Record<string, string>): HTMLEle
     held?.[1].tune(u);
     const rows: Row[] = [
       { f: u, n: one ? 1 : N_UP, name: stop ? NAME[stop.id] : 'upper', y: 52 },
-      { f: LOW, n: one ? 1 : N_LOW, name: 'A2', y: 140 },
+      { f: LOW, n: one ? 1 : N_LOW, name: LOW_NAME, y: 140 },
     ];
-    drawRows(g, rows, [{ a: 0, b: 1 }], { x0: X0, x1: X1, f0: 100, f1: 2000, numbers: 'all', axisY: 180, axisHz: [110, 220, 440, 880, 1760],
+    drawRows(g, rows, [{ a: 0, b: 1 }], { x0: X0, x1: X1, f0: LOW / 1.1, f1: LOW * 2 / 0.11, numbers: 'all', axisY: 180, axisHz: [1, 2, 4, 8, 16].map(k => k * LOW),
       onPair: p => { quiet(); st.voice([{ amps: [], dur: 3, voices: [plain(p.f1), plain(p.f2)] }]); } });
     const fret = Math.round(c / 100);
     out.textContent = stop
       ? `${u.toFixed(2)} Hz: ${pure ? `a pure ${stop.name}, ${ratioText(stop.ratio)}, ${ct(val(stop.ratio)).toFixed(1)}¢` : `the ${stop.name} on the frets, ${stop.frets * 100}¢`}`
         + (pure && stop.frets % 12 ? `; its fret is ${stop.frets * 100}¢, pure minus fret ${signed(ct(val(stop.ratio)) - stop.frets * 100)}¢` : '')
-      : `${u.toFixed(2)} Hz, ${c.toFixed(1)}¢ above A2 (nearest fret: ${fret})`;
+      : `${u.toFixed(2)} Hz, ${c.toFixed(1)}¢ above ${LOW_NAME} (nearest fret: ${fret})`;
     pb.sync();
   }
   update();
