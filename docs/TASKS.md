@@ -936,7 +936,7 @@ Done with Zahid, by day: he converges by reacting to a running build.
 ## RR7 · The gate
 
 ### RR7.1 · — · A fresh review audit
-**Tier:** theory (the strongest model available, with nothing carried over from the fixing) · **Status:** todo
+**Tier:** theory (the strongest model available, with nothing carried over from the fixing) · **Status:** done 2026-12-15 (third round: eight passes over the whole book and the app's panels, audits/review-rr7r3-a.md to -h; 7 High and every Medium fixed the same day, each High with a test; AUDIT.md §4. No fourth pass was run: Zahid asked to fix and deploy)
 - As [AUDIT.md](../AUDIT.md) §1: every statement on screen in every key and at every level, every article,
   every shape, against *What counts as correct*. Independent passes, each given the rule and no conclusions.
 - Any High or correctness Medium it finds is fixed, with its test, and the pass is run again. The release
