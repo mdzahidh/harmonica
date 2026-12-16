@@ -12,10 +12,10 @@ after:
   - say what the map draws (the pure grid) and what it counts by (the frets)
 terms: [tonnetz, edge, triangle, twin, syntonic-comma, lesser-diesis, torus]
 next: ch09
-absorbs: [readingMap]
+absorbs: [readingMap@grid]
 ---
 
-## The grid you already drew
+## The grid you already drew {#grid}
 
 You are looking at the grid of [[ch07]]. A step to the right is a 5th. A step up the slant is a major 3rd.
 
@@ -123,11 +123,11 @@ Two walks return to the same fret:
 
 Glue the sheet along both and it closes into a **torus**, a ring with a hole. The number of points left is the determinant |4 × 3 − (−1) × 0| = 12: one for each note.
 
-**Drift.** A pure 5th is 1.955¢ above its fret and a pure major 3rd 13.686¢ below. So the point (a, b), pure minus fret, is
+**Drift.** The fret is 1.955¢ flat of a pure 5th and 13.686¢ sharp of a pure major 3rd. So at the point (a, b) the fret is sharp of the pure pitch by
 
-1.955·a − 13.686·b cents.
+13.686·b − 1.955·a cents,
 
-Check: (4, −1) → 7.82 + 13.69 = 21.51. (0, 3) → −41.06. (12, 0) → 23.46.
+and flat where that is negative. Check: (4, −1) → −13.69 − 7.82 = −21.51, so the fret is 21.5¢ flat. (0, 3) → 41.06: 41.1¢ sharp. (12, 0) → −23.46: 23.5¢ flat.
 
 **The drawing is the app's own.** The lengths of the edges follow this app's measure of tonal distance (the base-2 logarithm of an interval's largest odd number: 1.585 for the 5th, 2.322 for both 3rds). That sets the angle between the two directions at 70.04°, from cos θ = log₂3 / (2·log₂5). It is a model, not something the ear has been measured to do, and other Tonnetz drawings use other angles.
 
@@ -163,7 +163,7 @@ You have notes, intervals, chords, frets and a map. Now put a song on it. Why do
 - **Map** Find the major chord on G. Which way does its triangle point? (Up.)
 - **Map** Find two triangles that share an edge, and name the two notes they share.
 - **Map** Follow a faded chord to its twin. *(Intermediate)*
-- **Map** Work out how far the point four 5ths right and one 3rd down has drifted from its fret. (21.5¢.) *(Advanced)*
+- **Map** Work out how far the point four 5ths right and one 3rd down has drifted from its fret. (It is 21.5¢ above it: the fret is 21.5¢ flat.) *(Advanced)*
 - **Ear** Click a triangle's three corners one by one, then the triangle itself: three notes, then one chord.
 - **Neck** Play the corners of A's triangle as chimes on your A string: over the 12th fret, over the 7th, and just short of the 4th.
 

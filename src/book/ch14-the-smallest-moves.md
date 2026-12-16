@@ -12,7 +12,7 @@ after:
   - count how many frets a chord change moves in all
 terms: [common-tone, voice-leading, moves, vl, halfSteps, neo-riemannian]
 next: ch15
-absorbs: [moves, halfSteps, vl, readings]
+absorbs: [moves@flips, halfSteps@one-fret, vl@vl, readings@in-a-key]
 ---
 
 ## One finger
@@ -36,7 +36,7 @@ Now tip C's triangle over that shared edge, like turning a page. The edge stays 
 
 That is all a flip is. Two notes stay and one moves.
 
-## Three edges, three flips
+## Three edges, three flips {#flips}
 
 A triangle has three edges. So every major or minor chord has three flips, and each one has a letter.
 
@@ -69,6 +69,22 @@ From a minor chord each flip runs backward. Start on A minor, A C E:
 | P | C up one fret to C♯ | A major |
 | R | A down two frets to G | C major |
 | L | E up one fret to F | F major |
+
+:::
+
+:::intermediate The flips, read in a key {#in-a-key} | When does a flip mean something more than one note moving?
+
+Out of any key, a flip is just a voice moving: two notes stay, one steps. Inside a key, some flips land on chords with a job, and then the move has a meaning of its own.
+
+| In the key of C | The flip | What it is in the key |
+|---|---|---|
+| Am to C | R | vi to I: the relative minor goes back home |
+| F to Am | L | IV to vi: from the chord that moves away to the key's relative minor |
+| C to Am | R | I to vi: home to its stand-in |
+
+And in a minor key, P on the home chord, i to I, is the Picardy third of Chapter 13: Am to A at an ending.
+
+The app lists these under a chord's moves only where the key gives the flip such a reading. The other flips read the same in every key.
 
 :::
 
@@ -117,7 +133,7 @@ C to A minor, the flip called R.
 3. That leaves G in the first chord and A in the second. G rises two frets to A.
 4. One note moved, two frets in all.
 
-## Count the frets
+## Count the frets {#vl}
 
 The same counting works for any two chords, flip or not.
 
@@ -150,7 +166,7 @@ Two things VL does not see. It ignores octaves, so it counts the move a voice *c
 
 :::
 
-:::intermediate One fret, any note | What else can one finger do to a chord?
+:::intermediate One fret, any note {#one-fret} | What else can one finger do to a chord?
 
 Loosen the rule. Move any one note of C major one fret, up or down, and keep the other two. There are six ways, and five of them make a chord with a name.
 

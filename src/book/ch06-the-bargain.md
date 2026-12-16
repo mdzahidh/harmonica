@@ -12,7 +12,7 @@ after:
   - hear the price on your own G string
 terms: [just-intonation, equal-temperament, comma, syntonic-comma, temperament]
 next: ch07
-absorbs: [tuning, keyScale]
+absorbs: [tuning@just-and-equal]
 ---
 
 ## Why not build it pure?
@@ -114,20 +114,20 @@ Here is what it costs.
 
 So nobody plays out of tune by fretting cleanly. The small shimmer in a major chord is the instrument working as designed.
 
-:::intermediate Just intonation and equal temperament | What does each interval pay for twelve equal frets?
+:::intermediate Just intonation and equal temperament {#just-and-equal} | What does each interval pay for twelve equal frets?
 
-Tuning by pure ratios is **just intonation**. Tuning that adjusts them to make a system close is a **temperament**; in 12-TET every half step is 2^(1/12), exactly 100¢.
+Tuning by pure ratios is **just intonation**: its intervals do not beat. Tuning that adjusts them to make a system close is a **temperament**; in 12-TET every half step is 2^(1/12), exactly 100¢.
 
-| Interval | Pure | On the frets | Pure minus fret |
+| Interval | Pure | On the frets | The fret is |
 |---|---|---|---|
-| octave | 1200.0 | 1200 | 0 |
-| 5th | 702.0 | 700 | +2.0 |
-| 4th | 498.0 | 500 | −2.0 |
-| major 3rd | 386.3 | 400 | −13.7 |
-| minor 3rd | 315.6 | 300 | +15.6 |
-| major 6th | 884.4 | 900 | −15.6 |
-| minor 6th | 813.7 | 800 | +13.7 |
-| harmonic 7 (7/4) | 968.8 | 1000 | −31.2 |
+| octave | 1200.0 | 1200 | exact |
+| 5th | 702.0 | 700 | 2.0¢ flat |
+| 4th | 498.0 | 500 | 2.0¢ sharp |
+| major 3rd | 386.3 | 400 | 13.7¢ sharp |
+| minor 3rd | 315.6 | 300 | 15.6¢ flat |
+| major 6th | 884.4 | 900 | 15.6¢ sharp |
+| minor 6th | 813.7 | 800 | 13.7¢ flat |
+| harmonic 7 (7/4) | 968.8 | 1000 | 31.2¢ sharp |
 
 **Your G string, in numbers.** Lower the open G by 13.7¢ and the E chord's 3rd is pure. The C chord's 5th, from C to that G, is then 2.0 + 13.7 = 15.6¢ narrow, and beats 3.5 times a second.
 

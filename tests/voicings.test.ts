@@ -416,3 +416,31 @@ describe('RR2F2, RR2F3, RR2F5–RR2F8, RR2F15: the chart grips are offered, and 
     expect(isStandard(chart('3x232x'))).toBe(true);
   });
 });
+
+import { scaleInBox as sib35, LAST_FRET } from '../src/view/voicings';
+describe('F35: the lowest box again above the 12th fret (NECK-4)', () => {
+  const MAJ35 = [0, 2, 4, 5, 7, 9, 11], KEY35 = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+  it('in all 24 keys the copy is the box at the nut moved exactly 12 frets (the 12th fret its new nut), whole on a neck of 17 frets', () => {
+    for (let r = 0; r < 12; r++) for (const m of [false, true]) {
+      const all = boxes(r, m), low = all[0], c = low.again!, name = KEY35[r] + (m ? 'm' : '');
+      expect(c, name).toBeTruthy();
+      expect(all.slice(1).every(b => !b.again), name).toBe(true);                    // one copy: still five boxes
+      expect(c.shape, name).toBe(low.shape);                                          // the same box, by name and number
+      expect([c.lo, c.hi], name).toEqual([low.lo + 12, low.hi + 12]);
+      expect(c.lo === 12 || c.lo === 13, name).toBe(true);                            // never from the 11th
+      expect(c.hi <= LAST_FRET, name).toBe(true);                                     // never cut
+    }
+  });
+  it('C major: the C box at 0–3 and 12–15; G major’s G box and D major’s D box at 0–4 and 12–16; D♭’s C box at 1–4 and 13–16', () => {
+    const at = (r: number) => { const b = boxes(r, false)[0]; return [b.shape, b.lo, b.hi, b.again!.lo, b.again!.hi]; };
+    expect(at(0)).toEqual(['C', 0, 3, 12, 15]);
+    expect(at(7)).toEqual(['G', 0, 4, 12, 16]);
+    expect(at(2)).toEqual(['D', 0, 4, 12, 16]);
+    expect(at(1)).toEqual(['C', 1, 4, 13, 16]);
+  });
+  it('the neck runs to fret 17, and a box’s scale there is the scale on those frets (the dock draws the copy as the nut picture + 12)', () => {
+    expect(LAST_FRET).toBe(17);
+    const g = boxes(7, false)[0].again!, pcs = MAJ35.map(i => (7 + i) % 12);
+    expect(sib35(pcs, g).every(([, f]) => f >= 12 && f <= 16)).toBe(true);
+  });
+});

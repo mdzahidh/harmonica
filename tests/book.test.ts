@@ -75,12 +75,14 @@ describe('the book: the string’s numbers agree with Chapter 1', () => {
     expect(BRIDGE).toBeCloseTo(0.039, 3);
   });
   it('the harmonics in cents and against their frets', () => {
+    // the fret against the harmonic, in words (F37): "13.7¢ sharp" is the fret 13.7¢ above it, "2.0 flat" 2.0¢ below, "exact" 0
+    const sharp = (s: string) => /sharp/.test(s) ? num(s) : /flat/.test(s) ? -num(s) : (expect(s).toBe('exact'), 0);
     const [c, , d] = table(/^\| n \| 2 \| 3/);
-    for (let n = 2; n <= 8; n++) { expect(cents(n)).toBeCloseTo(num(c[n - 1]), 1); expect(cents(n) - Math.round(cents(n) / 100) * 100).toBeCloseTo(num(d[n - 1]), 1); }
+    for (let n = 2; n <= 8; n++) { expect(cents(n)).toBeCloseTo(num(c[n - 1]), 1); expect(Math.round(cents(n) / 100) * 100 - cents(n)).toBeCloseTo(sharp(d[n - 1]), 1); }
     // the closer look's table: frequency, note, and the cents against the fret
     const rows = table(/^\| Harmonic \| The string swings in/);
     rows.forEach((r, i) => { const n = i + 1; expect(num(r[2])).toBe(n * F1); expect(r[3]).toContain(NOTE[i]);
-      expect(num(r[5]) || 0).toBeCloseTo(cents(n) - Math.round(cents(n) / 100) * 100, 1); });
+      expect(sharp(r[5])).toBeCloseTo(Math.round(cents(n) / 100) * 100 - cents(n), 1); });
   });
   it('a light touch leaves only the harmonics with a node there', () => {
     const on = Array(N).fill(true), at = (q: number) => sounding(0.2 + 1e-3, on, q).map((a, i) => (a ? i + 1 : 0)).filter(Boolean);

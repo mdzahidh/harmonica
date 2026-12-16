@@ -12,7 +12,7 @@ after:
   - hear a comma between your own two E strings
 terms: [comma, pythagorean-comma, syntonic-comma, diesis, schisma]
 next: ch08
-absorbs: [comma]
+absorbs: [comma@commas]
 ---
 
 ## Further out
@@ -66,7 +66,7 @@ Adding a third kind of step for harmonic 7 changes nothing: 7 is another prime.
 
 :::
 
-## Every note name is a family
+## Every note name is a family {#commas}
 
 So the pure grid is endless, and nothing on it repeats. Every note name on it, every C and every E, is really a whole family of slightly different pitches.
 
@@ -88,7 +88,7 @@ By 23.5¢, the **Pythagorean comma**. Each comma is a walk on the grid that near
 | three major 3rds | one octave | 125/128 | 41.1¢ short | lesser **diesis** |
 | four minor 3rds | one octave | 648/625 | 62.6¢ over | greater diesis |
 
-On the frets, every one of these walks lands exactly.
+On the frets, every one of these walks lands exactly. Each fretted 5th is narrower than pure by 23.5 ÷ 12, about 2¢, and that is what closes the first walk.
 
 :::
 

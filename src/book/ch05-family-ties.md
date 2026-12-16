@@ -10,21 +10,37 @@ after:
   - name each of the twelve intervals by its degree
   - say for each how it is tied to the root, and work the tie out from its ratio
   - hear which are calm, which are sweet and which grind
+  - say which way each fret misses its pure interval, sharp or flat
 terms: [interval, degree, tritone, interval-inversion, just-intonation, odd-limit]
 next: ch06
-absorbs: [intervals, inversion]
+absorbs: [intervals@twelve-frets, intervalTable@interval-table]
 ---
 
-## Twelve frets, twelve relatives
+## Twelve frets, twelve relatives {#twelve-frets}
 
 Pick a root. Above it there are twelve frets before its octave, and each makes an **interval** with the root.
 
-Players name them by number, the **degree**. A ♭, read "flat", means one fret lower: the ♭3, "flat three", is the fret under the 3.
+Players name them by number, the **degree**. The plain numbers, 1 to 7, are the notes of the root's major scale: do, re, mi. A ♭, read "flat", means one fret lower: the ♭3, "flat three", is the fret under the 3.
 
 | Frets up | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Degree | 1 | ♭2 | 2 | ♭3 | 3 | 4 | ♭5 | 5 | ♭6 | 6 | ♭7 | 7 |
 | Over C | C | D♭ | D | E♭ | E | F | G♭ | G | A♭ | A | B♭ | B |
+
+:::intermediate Two names for every fret {#interval-names} | Why is the ♭3 also called a minor 3rd?
+
+The degree says where a note stands against the root's major scale. The classical **interval name** says how far above the root it is: a number with a quality. P is perfect, M major, m minor, A augmented, d diminished.
+
+| Frets up | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Interval | P1 | m2 | M2 | m3 | M3 | P4 | A4 or d5 | P5 | m6 | M6 | m7 | M7 |
+| Degree | 1 | ♭2 | 2 | ♭3 | 3 | 4 | ♯4 or ♭5 | 5 | ♭6 | 6 | ♭7 | 7 |
+
+On the 2, 3, 6 and 7 a ♭ goes with minor: the ♭3 is the minor 3rd. The 4 and the 5 are perfect, so there a ♭ goes with diminished and a ♯ with augmented: ♭5 is d5, and ♯4 is A4. P1 is the root itself, often written R.
+
+The app writes both, as in M3 (3). Under a chord, the numbers count from that chord's root and not from the key's home: in a G chord, B is the 3.
+
+:::
 
 You know from [[ch03]] that some notes belong to the root's own harmonics. So ask it of all twelve: which ones are family, and how closely?
 
@@ -73,27 +89,26 @@ The ♭5 is less rough, and more lost. It sits six frets up, exactly half way to
 
 One harmonic is left without a fret. Harmonic 7 falls about a third of a fret under the ♭7, between two wires. The blues will want it back.
 
-:::intermediate The twelve, named and measured | How far is each fret from its pure interval?
+## One count, whatever the scale
 
-The standard interval names, the simplest pure ratio for each, and "pure minus fret" in cents. Where two ratios are in use, both are given.
+{practice} A degree is always counted against the root's major scale. Another scale does not start the numbers again: each note keeps the name its fret has here.
 
-| Degree | Interval | Pure ratio | Cents | Pure minus fret |
-|---|---|---|---|---|
-| ♭2 | minor 2nd | 16/15 | 111.7 | +11.7 |
-| 2 | major 2nd | 9/8 (or 10/9) | 203.9 (182.4) | +3.9 (−17.6) |
-| ♭3 | minor 3rd | 6/5 | 315.6 | +15.6 |
-| 3 | major 3rd | 5/4 | 386.3 | −13.7 |
-| 4 | perfect 4th | 4/3 | 498.0 | −2.0 |
-| ♭5 or ♯4 | diminished 5th or augmented 4th | 64/45 or 45/32 | 609.8 or 590.2 | +9.8 or −9.8 |
-| 5 | perfect 5th | 3/2 | 702.0 | +2.0 |
-| ♭6 | minor 6th | 8/5 | 813.7 | +13.7 |
-| 6 | major 6th | 5/3 | 884.4 | −15.6 |
-| ♭7 | minor 7th | 16/9 (or 9/5) | 996.1 (1017.6) | −3.9 (+17.6) |
-| 7 | major 7th | 15/8 | 1088.3 | −11.7 |
+So the natural minor scale is 1 2 ♭3 4 5 ♭6 ♭7: over A, the notes A B C D E F G. Its third note is the ♭3, on any root.
 
-Harmonic 7 is 7/4, 968.8¢: 31.2¢ under the ♭7's fret.
+This book and the app count this one way everywhere, for notes now and for chords later.
 
-{practice} Which ratio counts as "the" pure reading of a fret is a convention. These are the ones of the usual scale of **just intonation**, tuning by pure ratios.
+:::intermediate The intervals at a glance {#interval-table} | Which pure ratio does each fret stand for, and does the fret land sharp or flat of it?
+
+::figure interval-table
+  > Every fret from the root to its octave, one row each. Click a row to hear the pure interval, then the fretted one. Shaded rows are the notes of the major scale, of the natural minor scale, or of both.
+
+**Tie** is the pure ratio with its 2s folded out, root first (the next section works it). A 1 on the root's side: the note is one of the root's harmonics. A 1 on the note's side: the root is one of the note's. No 1: both are harmonics of a hidden note.
+
+**The fret** says which way the fretted note misses the pure one. "13.7¢ sharp" means the fret sounds 13.7¢ higher than the pure note.
+
+**TD₁₂** is the app's own measure, not a standard one, of how far a note is from the root, on the frets: smaller is closer ([[kb:td]]). The app's VL counts frets the shorter way round, so the 7, eleven frets up, is VL 1: one fret under the octave ([[kb:vl]]).
+
+{practice} Three frets have more than one pure reading, listed under their rows. The row takes the one built from the fewest 3s and 5s: 9/8 for the 2, 16/9 for the ♭7. At the tritone two tie, and the row takes 45/32, the major scale's own tritone, from its 4 up to its 7. That choice is a convention: the usual scale of **just intonation**, tuning by pure ratios.
 
 :::
 
@@ -101,31 +116,23 @@ Harmonic 7 is 7/4, 968.8¢: 31.2¢ under the ♭7's fret.
 
 [[ch03]]'s three steps work on two notes as well as on three. Clear the fractions: a note at p/q of the root gives root : note = q : p. Fold out the 2s. Then find the 1.
 
-| Degree | Pure ratio | Root : note | 2s folded out | Over C |
-|---|---|---|---|---|
-| 5 | 3/2 | 2 : 3 | 1 : 3 | G is C's harmonic 3 |
-| 3 | 5/4 | 4 : 5 | 1 : 5 | E is C's harmonic 5 |
-| 2 | 9/8 | 8 : 9 | 1 : 9 | D is C's harmonic 9 (3 × 3) |
-| 7 | 15/8 | 8 : 15 | 1 : 15 | B is C's harmonic 15 (3 × 5) |
-| 4 | 4/3 | 3 : 4 | 3 : 1 | C is F's harmonic 3 |
-| ♭6 | 8/5 | 5 : 8 | 5 : 1 | C is A♭'s harmonic 5 |
-| ♭7 | 16/9 | 9 : 16 | 9 : 1 | C is B♭'s harmonic 9 |
-| ♭2 | 16/15 | 15 : 16 | 15 : 1 | C is D♭'s harmonic 15 |
-| 6 | 5/3 | 3 : 5 | 3 : 5 | no 1: harmonics 3 and 5 of F |
-| ♭3 | 6/5 | 5 : 6 | 5 : 3 | no 1: harmonics 5 and 3 of A♭ |
-| ♭5 | 64/45 | 45 : 64 | 45 : 1 | C is G♭'s harmonic 45 (3 × 3 × 5) |
+The 3 is 5/4: 4 : 5, folded 1 : 5. The root holds the 1, so E is C's harmonic 5.
 
-The 1 sorts them. Where the root holds it, the note is one of the root's harmonics. Where the note holds it, the tie is upside down. Where neither does, the two are siblings, and the hidden note that holds the 1 is their parent.
+The 4 is 4/3: 3 : 4, folded 3 : 1. The note holds the 1, so C is F's harmonic 3: the same tie as the 5's, upside down.
 
-A 9 is two 5ths, and a 15 is a 5th and a major 3rd: the two-step ties.
+The 6 is 5/3: 3 : 5, and nothing folds. Neither holds the 1, so C and A are siblings: harmonics 3 and 5 of a hidden note, F, their parent.
+
+The table's Tie column does this for every fret. A 9 is two 5ths (3 × 3) and a 15 is a 5th and a major 3rd (3 × 5): the two-step ties. The tritone's 45 is 3 × 3 × 5, three steps: the most remote of the twelve.
 
 :::
 
-:::intermediate A tie read upside down | Why do a 5th and a 4th share one tie?
+:::intermediate A tie read upside down {#interval-inversion} | Why do a 5th and a 4th share one tie?
 
 Go up a 5th from C and you reach G. Go *down* a 5th from C and you reach F, and F to the C above it is a 4th. So a 4th is a 5th measured from the other note. This is **interval inversion**.
 
 In frets the two add up to twelve: 7 + 5. In ratios they multiply to 2: 3/2 × 4/3 = 2. Folded, their two numbers trade places: 1 : 3 and 3 : 1.
+
+In the classical names the two numbers add up to 9, and the qualities trade: major with minor, augmented with diminished, while perfect stays perfect. A major 3rd inverts to a minor 6th.
 
 | An interval | and its inversion | Frets |
 |---|---|---|
@@ -155,7 +162,7 @@ Fold out the 2s and p and q become their odd parts. The larger of the two is the
 | 7, ♭2 | 1 and 15 | 15 | 3.907 |
 | ♭5 | 1 and 45 | 45 | 5.492 |
 
-The last column is exactly what the app's **tonal distance** (TD) reads for two notes: log₂ of the odd limit. TD is the app's own measure, a model and not a standard unit, and the figure on its screen, TD₁₂, is the same measure on the frets ([[kb:td]]).
+The last column is exactly what the app's **tonal distance** (TD) reads for two notes: log₂ of the odd limit. TD is the app's own measure, a model and not a standard unit. The figure on its screen and in the table above, TD₁₂, is the same measure on the frets: it weighs every pure ratio that lies near the fret, so it can differ a little (the ♭3 reads 2.46, not 2.32) ([[kb:td]]).
 
 The root's harmonics folded into the octave, in cents: 3 → 702.0; 5 → 386.3; 7 → 968.8; 9 → 203.9; 11 → 551.3; 13 → 840.5; 15 → 1088.3. Harmonics 11 and 13 fall between frets (48.7¢ and 40.5¢ from the nearer one), so no fret is named for them.
 
@@ -178,11 +185,11 @@ It is not. The half step is, because every harmonic of one note lies a half step
 
 Its tension is of another kind. The fret has three pure readings and sits between them:
 
-| Reading | Ratio | Cents | Pure minus fret |
+| Reading | Ratio | Cents | The fret is |
 |---|---|---|---|
-| ♯4, two 5ths and a major 3rd up | 45/32 | 590.2 | −9.8 |
-| ♭5, its inversion | 64/45 | 609.8 | +9.8 |
-| harmonics 5 and 7 of one parent | 7/5 | 582.5 | −17.5 |
+| ♯4, two 5ths and a major 3rd up | 45/32 | 590.2 | 9.8¢ sharp |
+| ♭5, its inversion | 64/45 | 609.8 | 9.8¢ flat |
+| harmonics 5 and 7 of one parent | 7/5 | 582.5 | 17.5¢ sharp |
 
 And it is its own inversion, so neither note can claim to be the lower one. A later chapter puts that ambiguity to work.
 
@@ -239,6 +246,7 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 - **Ear** In the twelve-ties figure, play harmonic 7 and then the ♭7's fret. Which is lower? (Harmonic 7.) *(Advanced)*
 - **Neck** Walk up the high E string against the low E drone, and say each degree aloud as you play it.
 - **Neck** Play C and the A above it. Then add the F below them, their parent. *(Intermediate)*
+- **Figure** In the table, play the 3's row: the pure 3rd, then the fret. Which is higher? (The fret: it is 13.7¢ sharp.) *(Intermediate)*
 - **Figure** Before you click the ♭7 in the twelve-ties figure, fold out the 2s of 9 : 16. Which note holds the 1? (9 : 1: the ♭7 does, so the root is its harmonic 9.) *(Intermediate)*
 - **Figure** In the steps figure, find the 6. (One step left, one step up.)
 - **Figure** In the steps figure, find two different places for the 2. (Two steps right; or two steps left and one step up.) *(Advanced)*
@@ -249,4 +257,4 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 
 {hearing research} Only low harmonics bind, so only simple ties count. The half step is the roughest interval; the tritone is less rough.
 
-{practice} The degree names, and counting 1 ♭3 4 5 ♭7 against the major scale, are conventions. So is the choice of which pure ratio a fret "means".
+{practice} The degree names, and counting every scale against the major scale (natural minor is 1 2 ♭3 4 5 ♭6 ♭7), are conventions. So is the choice of which pure ratio a fret "means".

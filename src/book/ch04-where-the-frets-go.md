@@ -12,7 +12,7 @@ after:
   - say how far a chime is from its fret
 terms: [fret, half-step, octave, scale-length, cent, ratio, rule-of-18, compensation]
 next: ch05
-absorbs: []
+absorbs: [cents@cents]
 ---
 
 ## A ruler that shrinks
@@ -67,7 +67,7 @@ From the open A, 110 Hz, the 1st fret adds 6.5 Hz. From the A an octave up, 220 
 
 :::
 
-:::intermediate Cents | How do you measure a gap smaller than a fret?
+:::intermediate Cents {#cents} | How do you measure a gap smaller than a fret?
 
 Divide the fret itself. A **cent** (¢) is a hundredth of a half step, so a fret is 100¢ and an octave is 1200¢. Your tuner's needle reads in cents.
 
@@ -75,7 +75,17 @@ Cents count proportion, like the frets do. For a ratio r of two frequencies,
 
 cents = 1200 · log₂ r.
 
-A pure 5th, 3/2, is 702.0¢; the fret gives 700. A pure major 3rd, 5/4, is 386.3¢; the fret gives 400. Those two gaps, 2.0¢ and 13.7¢, are the "hair" and the "wobble" you heard in Chapter 2.
+So cents add where ratios multiply. A pure 5th and a pure 4th make an octave: 3/2 × 4/3 = 2, and 702.0 + 498.0 = 1200¢.
+
+| Pure interval | Ratio | Cents | The fret gives |
+|---|---|---|---|
+| 5th | 3/2 | 702.0 | 700 |
+| 4th | 4/3 | 498.0 | 500 |
+| major 3rd | 5/4 | 386.3 | 400 |
+| minor 3rd | 6/5 | 315.6 | 300 |
+| harmonic 7 | 7/4 | 968.8 | 1000 |
+
+The 5th's 2.0¢ and the major 3rd's 13.7¢ are the "hair" and the "wobble" you heard in Chapter 2. In a held chord a few cents can be heard, as a slow beat; in a melody the ear lets more pass.
 
 :::
 

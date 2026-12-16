@@ -97,11 +97,13 @@ export function parseChapter(text: string): Chapter {
   if (!m) throw new Error('a chapter starts with its front matter');
   const meta = frontMatter(m[1]), s = (k: string) => (typeof meta[k] === 'string' ? meta[k] as string : '');
   if (!s('id') || !s('title')) throw new Error('a chapter needs an id and a title');
-  const body = m[2].replace(/<!--[\s\S]*?-->/g, '');
+  // (a section's {#id}, decision 39, is not shown in its heading; the explorer reads it)
+  const body = m[2].replace(/<!--[\s\S]*?-->/g, '').replace(/[ \t]*\{#[\w-]+\}(?=[ \t]*(\||$))/gm, '');
   const blocks = parseBlocks(body.split('\n'), s('id'));
   return { id: s('id'), title: s('title'), part: s('part'), order: s('order') ? +s('order') : 99, question: s('question'),
     summary: s('summary'), needs: list(meta.needs), after: list(meta.after), terms: list(meta.terms), next: s('next'),
-    absorbs: list(meta.absorbs), blocks, draft: s('draft') === 'true' || unbuilt(blocks).length > 0 };
+    absorbs: list(meta.absorbs).map(a => a.split('@')[0]), blocks,   // (article@section: the section is read by the explorer, decision 39)
+    draft: s('draft') === 'true' || unbuilt(blocks).length > 0 };
 }
 
 // ---------------------------------------------------------------- the body

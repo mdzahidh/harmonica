@@ -12,7 +12,7 @@ after:
   - change a note's color with your picking hand, and say why it changes
 terms: [harmonic, fundamental, timbre, spectrum, node, overtone, partial, cent, mode, inharmonicity]
 next: ch02
-absorbs: [harmonics]
+absorbs: [harmonics@many-ways]
 ---
 
 ## A note you never plucked
@@ -25,7 +25,7 @@ You fretted nothing. The string is still its full length, nut to bridge, and you
 
 It was already there. It is there every time you play the open A. Your finger did not make it. Your finger took everything else away.
 
-## One string, moving many ways at once
+## One string, moving many ways at once {#many-ways}
 
 A plucked string does not move in one way. It swings as a whole, one long arc from end to end. At the same moment it swings in two halves, with a still point in the middle. And in three thirds, in quarters, in fifths: every way of swinging that keeps both ends still, all at once, laid on top of each other.
 
@@ -66,22 +66,24 @@ A picture like this, a sound sorted into its pitches, is called a **spectrum**. 
 
 :::intermediate The first eight harmonics, named | Which note is each harmonic, and does each one have a fret?
 
-Hz (hertz) counts swings a second. "Against its fret" is the harmonic minus the fretted note of the same name, in cents (¢; a cent is a hundredth of a fret). ♭ reads "flat": the ♭7 is the note one fret under the 7.
+Hz (hertz) counts swings a second. "The fret is" says which way the fretted note of the same name misses the harmonic, in cents (¢; a cent is a hundredth of a fret): "13.7¢ sharp" means the fret sounds 13.7¢ higher than the harmonic. ♭ reads "flat": the ♭7 is the note one fret under the 7.
 
-| Harmonic | The string swings in | Frequency | Note | Above the open string | Against its fret |
+| Harmonic | The string swings in | Frequency | Note | Above the open string | The fret is |
 |---|---|---|---|---|---|
-| 1 (the fundamental) | one piece | 110 Hz | A | the open string | 0 |
-| 2 | halves | 220 Hz | A | an octave | 0 |
-| 3 | thirds | 330 Hz | E | an octave and a 5th | +2.0¢ |
-| 4 | quarters | 440 Hz | A | two octaves | 0 |
-| 5 | fifths | 550 Hz | C♯ | two octaves and a major 3rd | −13.7¢ |
-| 6 | sixths | 660 Hz | E | two octaves and a 5th | +2.0¢ |
-| 7 | sevenths | 770 Hz | a low G | two octaves and a low ♭7 | −31.2¢ |
-| 8 | eighths | 880 Hz | A | three octaves | 0 |
+| 1 (the fundamental) | one piece | 110 Hz | A | the open string | exact |
+| 2 | halves | 220 Hz | A | an octave | exact |
+| 3 | thirds | 330 Hz | E | an octave and a 5th | 2.0¢ flat |
+| 4 | quarters | 440 Hz | A | two octaves | exact |
+| 5 | fifths | 550 Hz | C♯ | two octaves and a major 3rd | 13.7¢ sharp |
+| 6 | sixths | 660 Hz | E | two octaves and a 5th | 2.0¢ flat |
+| 7 | sevenths | 770 Hz | a low G | two octaves and a low ♭7 | 31.2¢ sharp |
+| 8 | eighths | 880 Hz | A | three octaves | exact |
 
-Harmonic 7 falls between two frets, about a third of a fret under the G. No fret holds it. The blues chapters come back for it.
+Harmonic 7 falls between two frets, about a third of a fret under the G. No fret holds it. Harmonics 4, 5, 6 and 7 together are close to a dominant 7th chord, A7, with its ♭7 low. The blues chapters come back for it.
 
 **Watch the numbers.** A harmonic's number counts multiples of the frequency. A scale degree counts steps up the scale. So harmonic 3 gives the chord's 5th, and harmonic 5 gives its 3rd.
+
+**On the map.** The app's map is drawn from harmonics 3 and 5 alone: a step to the right multiplies by 3, and a step up the slant by 5 ([[ch08]]). Harmonic 7 has no place on it.
 
 :::
 
@@ -93,7 +95,7 @@ An interval of ratio r is 1200·log₂ r cents, and a fret is exactly 100¢. Har
 |---|---|---|---|---|---|---|---|
 | cents above harmonic 1 | 1200.0 | 1902.0 | 2400.0 | 2786.3 | 3102.0 | 3368.8 | 3600.0 |
 | nearest fret's note | 1200 | 1900 | 2400 | 2800 | 3100 | 3400 | 3600 |
-| harmonic minus fret | 0 | +2.0 | 0 | −13.7 | +2.0 | −31.2 | 0 |
+| the fret is | exact | 2.0 flat | exact | 13.7 sharp | 2.0 flat | 31.2 sharp | exact |
 
 In hertz, with A = 440: the fretted E is 440·2^(−5/12) = 329.63 against 330; the fretted C♯ is 440·2^(4/12) = 554.37 against 550; the fretted G is 440·2^(10/12) = 783.99 against 770.
 

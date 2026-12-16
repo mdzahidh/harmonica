@@ -9,8 +9,8 @@
   --accent: #3d6457; --accent-strong: #2c4b41; --accent-soft: #edf1ea; --accent-line: #d2ddd2;
   --map-bg: #fdfaf2; --map-ink: #2a2a22; --map-line: #5b5a48; --map-note: #fdfaf2; --map-bare: #f0ebde;
   --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: Cochin, Didot, "Bodoni 72", "Bodoni MT", Georgia, serif;
-  --display-weight: 500; --display-track: .01em; --display-style: italic; --display-case: none;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --display-weight: 600; --display-track: .005em; --display-style: normal; --display-case: none;
   --radius: 14px; --radius-sm: 10px; --shadow: 0 1px 3px rgba(90, 70, 20, 0.10);
   --selected: #3d6457; --head-case: none; --head-caps: all-small-caps; --head-font: var(--font-display); --head-track: .1em; --card-border: var(--line);
   --head-size: 15px;
@@ -470,6 +470,8 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd.neck .nshape:hover .fd-link { stroke-opacity: .6; }
 .cc-count { margin: 8px 0 0; }
 .fd .fd-box { fill: var(--accent); fill-opacity: .08; stroke: var(--accent); stroke-opacity: .45; stroke-width: 1.2; }
+.fd .fd-box.outline { fill: none; stroke-opacity: .5; }
+.fd .fd-copy-hit { fill: transparent; }
 .fd .fd-scale { fill: var(--card); stroke: var(--mute); stroke-width: 1.3; }
 .fd .fd-far { fill: var(--faint); }
 .fd .fd-lab.small { font-size: 9.5px; }
