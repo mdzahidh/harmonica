@@ -9,8 +9,8 @@
   --accent: #3d6457; --accent-strong: #2c4b41; --accent-soft: #edf1ea; --accent-line: #d2ddd2;
   --map-bg: #fdfaf2; --map-ink: #2a2a22; --map-line: #5b5a48; --map-note: #fdfaf2; --map-bare: #f0ebde;
   --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: Cochin, Didot, "Bodoni 72", "Bodoni MT", Georgia, serif;
-  --display-weight: 500; --display-track: .01em; --display-style: italic; --display-case: none;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --display-weight: 600; --display-track: .005em; --display-style: normal; --display-case: none;
   --radius: 14px; --radius-sm: 10px; --shadow: 0 1px 3px rgba(90, 70, 20, 0.10);
   --selected: #3d6457; --head-case: none; --head-caps: all-small-caps; --head-font: var(--font-display); --head-track: .1em; --card-border: var(--line);
   --head-size: 15px;
