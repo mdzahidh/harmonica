@@ -139,6 +139,14 @@ describe('every number in an article that the app can compute agrees with it', (
     expect(vl(C, G).moves.map(x => `${x.from}→${x.to}`).sort()).toEqual(['C→B', 'E→D']);
     expect(body).not.toMatch(/pair the voices as for VL/);
   });
+  it('F50: the main screen names one tonal distance, TD₁₂; pure TD is the book’s alone', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    for (const f of readdirSync('snapshots').filter(f => f.endsWith('.txt'))) {
+      const bare = readFileSync(`snapshots/${f}`, 'utf8').split('\n').filter(l => /\bTD(?!₁₂)/.test(l));
+      expect(bare, f).toEqual([]);
+    }
+    expect(ARTICLES.get('td')!.title).toBe('Tonal distance on the frets (TD₁₂)');
+  });
   it('RR4.1, RR4.6 (S2, RRA1, RRA5, RRA6): the article defines TD as the app’s own, the screen names its figure TD₁₂, and the two are told apart with numbers', async () => {
     const { TD_IS, TD_DEF } = await import('../src/view/theory');
     const body = ARTICLES.get('td')!.body, odd = (p: number, q: number) => { while (p % 2 === 0) p /= 2; while (q % 2 === 0) q /= 2; return Math.max(p, q); };

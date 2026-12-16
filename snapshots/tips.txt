@@ -49,7 +49,7 @@ key lore: Radiohead’s “Creep” runs G → B → C → Cm. The last step, C 
 key lore: Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.
 key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.
 key lore: A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.
-key lore: Each edge of the map is drawn at its pure tonal distance (TD, the app’s own measure): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
+key lore: Each edge of the map is drawn to the size of its pure interval: C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
 blues app: Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.
 blues app: Lead over the chord marks every pentatonic note: ✓ fits the chord (at Advanced, its harmonic number), ~ is the blue note, X rubs.
 blues app: Turn on both pentatonics to see where the minor and the major one overlap, and where they part.
@@ -98,7 +98,7 @@ key lore: Radiohead’s “Creep” runs G → B → C → Cm. The last step, C 
 key lore: Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.
 key lore: Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.
 key lore: A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.
-key lore: Each edge of the map is drawn at its pure tonal distance (TD, the app’s own measure): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
+key lore: Each edge of the map is drawn to the size of its pure interval: C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).
 blues app: Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.
 blues app: Lead over the chord marks every pentatonic note: ✓ fits the chord (at Advanced, its harmonic number), ~ is the blue note, X rubs.
 blues app: Turn on both pentatonics to see where the minor and the major one overlap, and where they part.

@@ -1,5 +1,5 @@
 ---
-title: Tonal distance (TD and TD₁₂)
+title: Tonal distance on the frets (TD₁₂)
 summary: Tonal distance on the frets, TD₁₂, is this app's own measure of how far apart two chords are on the guitar: the notes they share stay put, each other note is linked to one in the new chord by the simplest interval the frets allow, and the prices add up, a note being one fret however the map draws it.
 group: The map
 ---

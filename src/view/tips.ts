@@ -39,7 +39,7 @@ export const MAP_TIPS: Tip[] = [
     { text: 'Film scores love C major → E major: two steps on the map, one note kept, and a sound of wonder.', kb: 'moves' },
     { text: 'Twelve pure fifths overshoot seven octaves by about a quarter of a half step (23.5¢), so the map never closes on itself.', kb: 'comma' },
     { text: 'A fretted major third is about 14¢ wider than the pure one (5/4); unaccompanied singers, barbershop quartets above all, often tune it lower.', kb: 'tuning' },
-    { text: 'Each edge of the map is drawn at its pure tonal distance (TD, the app’s own measure): C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).', kb: 'td' },
+    { text: 'Each edge of the map is drawn to the size of its pure interval: C–G, one edge, is 3/2 (1.58); C–F♯, three edges, is 45/32 (5.49).', kb: 'td' },
   ]),
   ...pool('blues', 'app', [
     { text: 'Click a bar of the 12-bar blues to see how the lead notes change meaning under its chord.', kb: 'twelveBar' },
