@@ -30,7 +30,7 @@ But A♭ and B♭ are not chords of the key of C. The key has no A♭ and no B�
 
 Start with the smallest step out of the key that there is. Flip home's triangle with P ([[ch14]]): C major becomes C minor. One note moved, one fret.
 
-C minor is the home chord of another key: the minor key on the same home note, which Chapter 13 built. Put the two keys side by side.
+C minor is the home chord of another key: the minor key on the same home note. Chapter 13 built a minor key on A. Build one on C the same way, and put the two keys side by side.
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|
