@@ -67,17 +67,18 @@ export interface Halo {
  *  smoothly to nothing (1 − smoothstep of the distance from the window, measured in the halo's own reach across and
  *  up), so the window reads as a view on an endless plane. Nothing the window draws is repeated: the halo's points
  *  are the ones outside it, and its edges each touch at least one of them. */
-export function haloLattice(window: Pt[]): Halo {
+export function haloLattice(window: Pt[], cover: Pt[] = []): Halo {
   if (!window.length) return { dots: [], lines: [] };
   const fl = (p: Pt): Pt => { const [x, y] = xy(p); return [x, -y]; };
-  const ws = window.map(fl), has = new Set(window.map(idf));
+  // (cover: another window the halo spans whole, the fade measured from both: the old key's on a slide, F34)
+  const ws = [...window, ...cover].map(fl), has = new Set(window.map(idf));
   const x0 = Math.min(...ws.map(p => p[0])), x1 = Math.max(...ws.map(p => p[0]));
   const y0 = Math.min(...ws.map(p => p[1])), y1 = Math.max(...ws.map(p => p[1]));
   const rowH = Math.abs(fl([0, 1])[1]), HX = HALO_FIFTHS * Math.log2(3), HY = HALO_ROWS * rowH;
   // the reach: 0 on the window's edge … 1 at the outer limit (an ellipse's measure, so the corners round off)
   const reach = ([x, y]: Pt) => Math.hypot(Math.max(0, x0 - x, x - x1) / HX, Math.max(0, y0 - y, y - y1) / HY);
   const fade = (t: number) => { const u = Math.max(0, Math.min(1, t)); return 1 - u * u * (3 - 2 * u); };
-  const bs = window.map(p => p[1]), b0 = Math.min(...bs) - Math.ceil(HALO_ROWS), b1 = Math.max(...bs) + Math.ceil(HALO_ROWS);
+  const bs = [...window, ...cover].map(p => p[1]), b0 = Math.min(...bs) - Math.ceil(HALO_ROWS), b1 = Math.max(...bs) + Math.ceil(HALO_ROWS);
   const all = new Set<string>(), dots: Halo['dots'] = [];
   for (let b = b0; b <= b1; b++) {
     // the columns whose x lies within the reach: a = (x − b·(the ↗ step's x)) / log₂3
@@ -176,6 +177,9 @@ export interface MapHandle {
   /** where a zoom by the buttons centers (map units): the chord drawn from the toolbar or the panel, else the
    *  chord or note selected; null with nothing picked */
   focus(): [number, number] | null;
+  /** the halo past the window (F32), widened to span `cover` too (lattice points: the old key's window on a slide,
+   *  F34); null: back to the window's own */
+  halo(cover: Pt[] | null): void;
 }
 
 export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Layers, onPick: (t: MapTriangle) => void,
@@ -307,8 +311,9 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
   // 2b. the halo (F32): the plane going on past the window, fading out. Flat map only (the rings close the plane up).
   //     Lines and small dots in the edge ink, nothing named or filled, nothing to click; one path per step of fade
   //     (twelve steps, below what the eye tells apart), so pan and zoom stay as fast as without it
-  if (!geo) {
-    const halo = haloLattice(m.notes.map(n => [n.a, n.b] as Pt)), STEPS = 12;
+  function drawHalo(cover: Pt[] = []) {
+    gHalo.replaceChildren();
+    const halo = haloLattice(m.notes.map(n => [n.a, n.b] as Pt), cover), STEPS = 12;
     const q = (o: number) => Math.max(1, Math.round(o * STEPS));
     const paths = new Map<string, string[]>(), add = (k: string, d: string) => { const l = paths.get(k); if (l) l.push(d); else paths.set(k, [d]); };
     for (const l of halo.lines) {
@@ -319,9 +324,10 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     for (const [k, ds] of paths) {
       const kind = k[0], o = (+k.slice(1) / STEPS) * HALO_INK;
       gHalo.append(S('path', { d: ds.join(''), fill: 'none', stroke: '#2d3748', 'stroke-opacity': o, 'stroke-linecap': 'round',
-        ...(kind === 'l' ? { class: 'hair', 'stroke-width': hair } : kind === 'd' ? { 'stroke-width': FS * 0.18, 'stroke-dasharray': `0 ${FS * 0.45}` } : { 'stroke-width': FS * 0.4 }) }));
+        ...(kind === 'l' ? { class: 'hair', 'stroke-width': 1.3 * (parseFloat(svg.style.getPropertyValue('--upx')) || 0.01) } : kind === 'd' ? { 'stroke-width': FS * 0.18, 'stroke-dasharray': `0 ${FS * 0.45}` } : { 'stroke-width': FS * 0.4 }) }));
     }
   }
+  if (!geo) drawHalo();
 
   // 3. the key outline: edges that belong to exactly one key triangle, continued along the tritone's
   //    minor thirds where they leave the strip (B–D lies on it; D–F runs out to the F beyond)
@@ -856,5 +862,7 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
     [dx + keepW, dy] as [number, number]], pad = NR * 1.05;   // (each of the scale’s notes whole: F16; no more, so the names stay readable, LAYOUT-1)
   const kx = kp.map(p => p[0]), ky = kp.map(p => p[1]), x0 = Math.min(...kx) - pad, y0 = Math.min(...ky) - pad;
   const keyBox: [number, number, number, number] = kp.length ? [x0, y0, Math.max(...kx) + pad - x0, Math.max(...ky) + pad - y0] : box;
-  return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, moveAt: () => moveQ };
+  // (a slide to a new key, F34: the halo spans the old key's window too, so the view never crosses empty page)
+  const halo = (cover: Pt[] | null) => { if (!geo) drawHalo(cover ?? []); };
+  return { box, keyBox, keyMarks, select, transition, selectNote, chord, blues, circle, focus, halo, moveAt: () => moveQ };
 }

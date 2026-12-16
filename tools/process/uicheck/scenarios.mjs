@@ -8,6 +8,8 @@
 export const DESKTOP = { width: 1440, height: 900 }, PHONE = { width: 390, height: 844 };
 const check = (ok, msg) => { if (!ok) throw new Error(msg); };
 const some = (list, n = 4) => list.slice(0, n).join(' · ') + (list.length > n ? ` … (${list.length})` : '');
+/** a new key slides the view across the plane (F34): wait till it is there */
+const slid = async pg => { await pg.waitForTimeout(60); await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.sliding'), null, { timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(100); };
 const panelText = pg => pg.evaluate(() => document.querySelector('aside.panel').innerText);
 /** the chord named in the panel's title, without the chord type written after it */
 const title = pg => pg.evaluate(() => document.querySelector('aside.panel h2')?.firstChild?.textContent.trim() ?? '');
@@ -877,11 +879,11 @@ export const SCENARIOS = [
       const plus = pg.locator('.zoom button[data-z="1.4"]').first();
       await plus.click(); await pg.waitForTimeout(350); await plus.click(); await pg.waitForTimeout(350);
       const w0 = await w(), c = await at('C (I)');
-      await pg.click('header button[data-r="7"][data-k=""]'); await pg.waitForTimeout(300);
+      await pg.click('header button[data-r="7"][data-k=""]'); await slid(pg);
       if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`G major: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
       const g = await at('G (I)');
       if (!c || !g || Math.hypot(g[0] - c[0], g[1] - c[1]) > 3) bad.push(`G (I) is at ${g?.map(Math.round)}, C (I) was at ${c?.map(Math.round)}`);
-      await pg.click('header button[data-r="9"][data-k="m"]'); await pg.waitForTimeout(300);
+      await pg.click('header button[data-r="9"][data-k="m"]'); await slid(pg);
       if (Math.abs(await w() - w0) > w0 * 0.01) bad.push(`A minor: the view is ${(await w()).toFixed(2)} wide, it was ${w0.toFixed(2)}`);
       check(!bad.length, bad.join(' · ')); } },
   { name: 'reset-zoom', finding: 'F26, F27', does: 'In C major, turn the circle of fifths on and off, then pick G major: the zoom the way left stays (the view is as wide as before) and G (I) sits where C (I) was. Press ⤢: the top three rows of chords and their notes are whole on screen (on a screen too short for that at a readable size, the names are at the readable size, the key\'s seven notes are whole and the outer rows\' edges go, the view sliding off the middle only as far as that needs), G (I) and Em (vi) meeting in the middle of the map\'s free space; pick E minor, then press ⤢ again: the map does not move. Turn the circle on, zoom in twice with +, press ⤢: the whole circle is on screen, clear of the legend and the neck, in the middle of the map\'s free space.',
@@ -898,7 +900,7 @@ export const SCENARIOS = [
       await pg.click(btn); if (!(await settle('Neighborhood'))) bad.push('the map never comes back');
       await pg.waitForTimeout(300);
       const w1 = await w(), c = await at('C (I)');
-      await pg.click('header button[data-r="7"][data-k=""]'); await pg.waitForTimeout(300);
+      await pg.click('header button[data-r="7"][data-k=""]'); await slid(pg);
       if (Math.abs(await w() - w1) > w1 * 0.01) bad.push(`G major after the circle: the view is ${(await w()).toFixed(2)} wide, it was ${w1.toFixed(2)}`);
       const g = await at('G (I)');
       if (!c || !g || Math.hypot(g[0] - c[0], g[1] - c[1]) > 3) bad.push(`G (I) is at ${g?.map(Math.round)}, C (I) was at ${c?.map(Math.round)}`);
@@ -924,7 +926,7 @@ export const SCENARIOS = [
       if (!top3.length && (!mid || Math.hypot(mid[0] - (fr.l + fr.r) / 2, mid[1] - (fr.t + fr.b) / 2) > 0.02 * (fr.r - fr.l))) bad.push(`⤢ on the map: G (I) and Em (vi) meet at ${mid?.map(Math.round)}, not the middle of the free space (${Math.round((fr.l + fr.r) / 2)}, ${Math.round((fr.t + fr.b) / 2)})`);
       const vb = () => pg.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
       const v0 = await vb();
-      await pg.click('header button[data-r="4"][data-k="m"]'); await pg.waitForTimeout(300);
+      await pg.click('header button[data-r="4"][data-k="m"]'); await slid(pg);
       const v1 = await vb(); await fit.click(); await pg.waitForTimeout(450); const v2 = await vb();
       const off = (u) => Math.max(...u.map((x, i) => Math.abs(x - v0[i]))) / v0[2];
       if (off(v1) > 0.001 || off(v2) > 0.001) bad.push(`E minor (G's relative) moved the map: ${off(v1) > 0.001 ? 'on picking it' : 'on ⤢ after it'}`);
@@ -1028,4 +1030,58 @@ export const SCENARIOS = [
       const bl = await t.open('/?view=blues'); await bl.waitForTimeout(300);
       if (!(await bl.evaluate(() => document.querySelectorAll('svg.map g.halo path').length))) bad.push('Blues view: no halo');
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'key-slide', finding: 'F34', does: 'In C major pick G major, then F♯ major while the view is still on its way: the view glides across the plane (on the way it lies between the two homes), the zoom unchanged, and ends exactly where the instant move puts it (F♯ (I) where C (I) was); ⤢ then does not move the map, and shows what opening the app in F♯ shows. With reduced motion the view moves at once.',
+    async run(t) { const bad = [], G = 'header button[data-r="7"][data-k=""]', Fs = 'header button[data-r="6"][data-k=""]';
+      const vb = p => p.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox').split(' ').map(Number));
+      const film = p => p.evaluate(() => { const f = window.__vb = [], s = document.querySelector('.mapwrap svg');
+        const tick = () => { f.push(s.getAttribute('viewBox').split(' ').map(Number)); if (f.length < 600) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+      const frames = p => p.evaluate(() => window.__vb);
+      const off = (u, v) => Math.max(...u.map((x, i) => Math.abs(x - v[i]))) / v[2];
+      const inside = (f, a, b, m = 0.02) => f.filter(v => Math.abs(v[2] - a[2]) < a[2] * 0.001 && [0, 1].every(k => Math.abs(b[k] - a[k]) < 1e-6 || (v[k] - a[k]) * (b[k] - v[k]) > 0) && off(v, a) > m && off(v, b) > m).length;
+      // the instant move, as before F34: reduced motion
+      const rm = await t.open('/'); await rm.emulateMedia({ reducedMotion: 'reduce' }); await rm.waitForTimeout(300);
+      const r0 = await vb(rm); await film(rm); await rm.click(G); await rm.waitForTimeout(150); const rG = await vb(rm);
+      if (inside(await frames(rm), r0, rG)) bad.push('with reduced motion the view does not move at once');
+      await rm.click(Fs); await rm.waitForTimeout(150); const rF = await vb(rm);
+      // the slide, retargeted on the way
+      const pg = await t.open('/'); await pg.waitForTimeout(300);
+      const v0 = await vb(pg); if (off(v0, r0) > 0.001) bad.push('the two pages do not open on the same view');
+      await film(pg); await pg.click(G); await pg.waitForTimeout(120);
+      const mid = await vb(pg), sliding = await pg.evaluate(() => !!document.querySelector('.mapwrap svg.sliding'));
+      if (!sliding || !inside([mid], v0, rG, 0.002)) bad.push(`C → G: ${sliding ? 'the view is not between the two homes on the way' : 'no slide'} (${mid.map(x => x.toFixed(2)).join(' ')}; from ${v0.map(x => x.toFixed(2)).join(' ')} to ${rG.map(x => x.toFixed(2)).join(' ')})`);
+      await pg.click(Fs); await slid(pg);
+      const end = await vb(pg), f = await frames(pg);
+      if (off(end, rF) > 0.001) bad.push(`G → F♯ (retargeted): the view ends at ${end.map(x => x.toFixed(2)).join(' ')}, the instant move at ${rF.map(x => x.toFixed(2)).join(' ')}`);
+      if (f.some(v => Math.abs(v[2] - v0[2]) > v0[2] * 0.001)) bad.push('the zoom changes on the way');
+      if (inside(f, v0, rF) < 5) bad.push('the view does not glide across the plane');
+      await pg.locator('.zoom button[data-z="0"]').first().click(); await pg.waitForTimeout(450);
+      if (off(await vb(pg), end) > 0.002) bad.push('⤢ after the slide moves the map');
+      const fresh = await t.open('/#6'); await fresh.waitForTimeout(400);
+      if (off(await vb(fresh), end) > 0.005) bad.push('after the slide, the view is not what opening the app in F♯ shows');
+      // the halo spans the way while it lasts (no empty page), and settles back to the window's own after it
+      const hw = p => p.evaluate(() => document.querySelector('svg.map g.halo').getBBox().width);
+      if (Math.abs(await hw(pg) - await hw(fresh)) > 0.01) bad.push(`after the slide the halo is ${(await hw(pg)).toFixed(1)} wide, not the window's own ${(await hw(fresh)).toFixed(1)}`);
+      { const p2 = await t.open('/'); await p2.waitForTimeout(300); const w0 = await hw(p2); await p2.click(Fs); await p2.waitForTimeout(80);
+        const w1 = await hw(p2); if (!(w1 > w0 + 3)) bad.push(`on the way to F♯ the halo is ${w1.toFixed(1)} wide, no wider than at rest (${w0.toFixed(1)})`); }
+      check(!bad.length, bad.join(' · ')); } },
+  { name: 'key-turn', finding: 'F34', does: 'On the circle of fifths in C major, pick D major: the circle turns (two fifths, 60°) till D (I) stands where C (I) stood, at 12 o\'clock, the names upright on the way; the zoom does not change.',
+    async run(t) { const bad = [], pg = await t.open('/'), btn = 'button.toggle[data-circle]';
+      await pg.click(btn);
+      if (!(await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.circling') && /^Circle/.test(document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? ''), null, { timeout: 9000 }).then(() => true, () => false))) { check(false, 'the circle never settles'); }
+      await pg.waitForTimeout(500);
+      const at = name => pg.evaluate(name => { const g = [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(name));
+        const r = g?.querySelector('polygon')?.getBoundingClientRect(); return r ? [r.left + r.width / 2, r.top + r.height / 2] : null; }, name);
+      const vb = () => pg.evaluate(() => document.querySelector('.mapwrap svg').getAttribute('viewBox'));
+      const c = await at('C (I)'), v0 = await vb();
+      await pg.click('header button[data-r="2"][data-k=""]'); await pg.waitForTimeout(150);
+      const mid = await at('D (I)'), turning = await pg.evaluate(() => !!document.querySelector('.mapwrap svg.sliding'));
+      if (!turning || !mid || Math.hypot(mid[0] - c[0], mid[1] - c[1]) < 4) bad.push(`the circle does not turn (D (I) at ${mid?.map(Math.round)} on the way, C (I) was at ${c?.map(Math.round)})`);
+      if (await pg.evaluate(() => [...document.querySelectorAll('.mapwrap svg text')].some(e => /rotate/.test(e.getAttribute('transform') ?? '')))) bad.push('names turn with the circle');
+      await slid(pg);
+      const d = await at('D (I)');
+      if (!d || Math.hypot(d[0] - c[0], d[1] - c[1]) > 3) bad.push(`D (I) ends at ${d?.map(Math.round)}, not where C (I) stood (${c?.map(Math.round)})`);
+      { const u = (await vb()).split(' ').map(Number), w = v0.split(' ').map(Number);
+        if (Math.abs(u[2] - w[2]) > w[2] * 0.001) bad.push('the zoom changes as the circle turns'); }
+      check(!bad.length, bad.join(' · ')); } },
+
 ];

@@ -24,7 +24,15 @@ export interface PanZoom {
   /** move the view by (dx, dy) map units, at the same zoom: the last fit moves with it */
   shift(dx: number, dy: number): void;
   tween(box: [number, number, number, number], t: number, focus?: [number, number, number, number]): void;
+  /** shift(), eased across the plane (F34): a new key slides the window to its home, the zoom kept; done() at the end
+   *  (or when a gesture stops it). At once where the system asks for less motion */
+  slide(dx: number, dy: number, done?: () => void): void;
+  /** whether a slide is under way */
+  sliding(): boolean;
 }
+
+/** a slide's length (F34), from its distance as a share of the view's width: longer for a longer way, 0.4 … 0.8 s */
+export const slideMs = (d: number) => Math.round(Math.min(800, 400 + 500 * Math.max(0, d)));
 
 /** inset(): the screen pixels at the map's left and bottom that something lies over (the legend, the dock): a fit
  *  keeps the map clear of them */
@@ -64,7 +72,12 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
   };
   // an eased glide over ~280ms (at once where the system asks for less motion); a gesture or a drag stops it
   let raf = 0;
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  // a slide (F34) stopped by a gesture ends where the gesture leaves the view, and says it is done
+  let slideTo: number[] | null = null, slideDone: (() => void) | null = null;
+  const stop = () => {
+    cancelAnimationFrame(raf); raf = 0;
+    if (slideTo) { slideTo = null; svg.classList.remove('sliding'); const f = slideDone; slideDone = null; f?.(); }
+  };
   const glide = (frame: (e: number) => void) => {
     stop();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { frame(1); return; }
@@ -167,9 +180,28 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
     busy: () => held,
     reset(box, focus, limit) { last = focus ?? box; cap = limit ?? null; wholeW = fitted(box)[2]; this.zoom(0); },
     shift(dx, dy) {
-      stop(); vb = [vb[0] + dx, vb[1] + dy, vb[2], vb[3]]; home = [home[0] + dx, home[1] + dy, home[2], home[3]];
+      stop(); slideTo = null; vb = [vb[0] + dx, vb[1] + dy, vb[2], vb[3]]; home = [home[0] + dx, home[1] + dy, home[2], home[3]];
       last = [last[0] + dx, last[1] + dy, last[2], last[3]]; set();
     },
+    slide(dx, dy, done) {
+      // the end is shift()'s exactly; on the way, the view glides across the plane (F34). A slide under way is
+      // retargeted from where the view is: its end moves on by (dx, dy), so a run of keys ends where shifts would
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.shift(dx, dy); done?.(); return; }
+      const to = slideTo && raf ? [slideTo[0] + dx, slideTo[1] + dy, slideTo[2], slideTo[3]] : [vb[0] + dx, vb[1] + dy, vb[2], vb[3]];
+      slideTo = null; slideDone = null; stop();
+      home = [home[0] + dx, home[1] + dy, home[2], home[3]]; last = [last[0] + dx, last[1] + dy, last[2], last[3]];
+      const from = [...vb], d = Math.hypot(to[0] - from[0], to[1] - from[1]) / vb[2];
+      const T = slideMs(d), t0 = performance.now();
+      slideTo = to; slideDone = done ?? null; svg.classList.add('sliding');
+      const step = (t: number) => {
+        const p = Math.min(1, (t - t0) / T), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // ease in and out
+        vb = p < 1 ? from.map((v, k) => v + (to[k] - v) * e) : [...to]; set();
+        if (p < 1) raf = requestAnimationFrame(step);
+        else { raf = 0; slideTo = null; svg.classList.remove('sliding'); const f = slideDone; slideDone = null; f?.(); }
+      };
+      raf = requestAnimationFrame(step);
+    },
+    sliding: () => !!slideTo && !!raf,
     tween(box, t, focus) {
       stop(); from ??= [...vb];
       const to = fitted(focus ?? box);

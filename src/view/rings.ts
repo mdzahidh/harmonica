@@ -74,6 +74,16 @@ export function ringGeometry(box: [number, number, number, number], tk: number, 
     triScale: q => Math.max(0.45, Math.min(1.15, Math.sqrt(Math.abs(area(q.map(P))) / flatArea))),
   };
 }
+/** the rings turned by `deg` degrees (clockwise on screen) about their center: a new key turns the circle to its
+ *  tonic at 12 o'clock (F34). Only the drawing turns; names stay upright, and what a point is (wrap) is unchanged */
+export function turnedRings(g: RingGeo, deg: number): RingGeo {
+  if (!deg) return g;
+  const th = deg * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
+  return { ...g, P: p => { const [x, y] = g.P(p), dx = x - g.ccx, dy = y - g.ccy; return [g.ccx + dx * c - dy * s, g.ccy + dy * c + dx * s]; } };
+}
+/** the shortest turn, in degrees, that takes the circle of tonic tk0 to the circle of tonic tk (12 o'clock: the
+ *  tonic); a fifth is 30° */
+export const ringTurnDeg = (tk0: number, tk: number) => { const k = ((tk - tk0) % 12 + 12) % 12; return (k > 6 ? k - 12 : k) * 30; };
 /** the strip of the 24 triads (stripModel) rolling into the outer ring: bend 0 is the strip as the flat map draws it,
  *  bend 1 is ringGeometry's outer ring. Along the strip (x, which on the flat map is the place on the line of fifths)
  *  becomes the angle, across it (up from the line of fifths) the radius: the line of fifths is bent round a center

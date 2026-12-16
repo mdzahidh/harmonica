@@ -143,6 +143,7 @@ these tables, so keep the format exactly.
 | key-map | The key's map, shared with its relative minor (`mapView.ts`, `homeMap.ts`) | MAP-1, MAP-2, MAP-7 |
 | circle-of-fifths | The map rolled into the circle of fifths: the rows slide into one strip, which closes into the ring (`rings.ts`) | MAP-2, MAP-5 |
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
+| key-slide | A new key slides the window across the plane to its home; on the circle of fifths, the circle turns (`panzoom.ts` slide, `main.ts` fitOnce, `rings.ts` turnedRings, F34) | MAP-11 |
 | zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; ⤢ back to the top three rows (centered between the key and its relative) or the whole circle (`panzoom.ts`) | MAP-3, MAP-6, MAP-8, MAP-9 |
 | layers-legend | Layers to show or hide, and the legend of what is shown, kept above the neck (`main.ts`) | MAP-4, LAYOUT-7 |
 
