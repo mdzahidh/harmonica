@@ -1,0 +1,460 @@
+# The book's figures and sounds: specifications
+
+For each figure a chapter asks for (`::figure <id>`) that is not yet built: what it shows, what the reader does
+with it, every number it uses (derived), and the app code it can reuse. The sounds (`::listen <id>`) follow, with
+their exact frequencies. Format: docs/BOOK_FORMAT.md. Outline: docs/BOOK_OUTLINE.md (its figure numbers 2a, 3a …
+are given in brackets). Written 2026-12-15 with Chapters 2 to 8.
+
+**Built already** (`src/book/figures/`): `string`, `harmonic-rows`, `spectrogram`, `plate`; sounds `build-up`,
+`touch-12`, `solo-3`, `pluck-point`.
+
+**Rules for all of them** (the outline's section 5): drawn by the app's own code; numbers from tested pure
+functions, the same ones the text is checked against; what is heard is also drawn, from the same numbers; a sound
+starts only on a click, is quiet, and ends; motion only as the answer to an action; keyboard and touch; Safari and
+Chrome; small controls at the size the app's rules set.
+
+**Conventions.** A4 = 440 Hz; a fretted note n half steps from A4 is 440·2^(n/12). Cents = 1200·log₂(ratio).
+"Pure minus fret" is the sign used everywhere (5th +2.0, major 3rd −13.7). Open strings: E2 82.41, A2 110.00,
+D3 146.83, G3 196.00, B3 246.94, E4 329.63 Hz. A "string tone" is the book's tone (`sound.ts`): whole-number
+harmonics with the strengths of a pluck an inch from the bridge (`modes.ts`, `pluck(BRIDGE)`); a "plain tone" is
+harmonic 1 alone.
+
+**The chapters name their notes in the text** (A in Chapters 1 to 3, C from Chapter 5), so each figure opens on
+the root its chapter names. Following the key on screen (the outline's "examples follow the reader") needs the
+text to follow too; that is not built and is listed at the end.
+
+---
+
+## What the sound needs first
+
+`sound.ts` plays one note at a time: `play(steps, f1)`, each step a set of harmonic strengths over one
+fundamental. The new figures need three more things, all from the same additive source:
+
+1. **Several notes at once,** each with its own fundamental (a pure ratio or a fretted pitch) and its own
+   harmonic strengths: a step becomes a list of voices `{ f, amps }`. The peak rule stays: all partials of all
+   voices are scaled to sum to at most 1 before the master gain.
+2. **A glide:** one voice whose fundamental moves from f₀ to f₁ over the step (the sliding finger of `ruler`,
+   the drawn-apart tones of `draw-apart`, the slider of `two-notes`).
+3. **A held tone with a stop button** (drones under `walk` and `twelve-ties`): it stops on the button, when the
+   figure leaves the screen, and by itself after 30 seconds.
+
+Each figure draws from the list of voices it plays; one test per figure compares the two.
+
+---
+
+## Chapter 2
+
+### `two-notes` (2a) · component N3, harmonic rows
+
+**Shows.** Two rows of harmonics on one line of pitch (log frequency): a lower note and an upper note. Where a
+harmonic of one coincides with a harmonic of the other, the pair is lit. A near-miss shows its gap and, under it,
+the swell of its beat drawn at the true rate.
+
+**The reader** slides the upper note from the unison to the octave (it stops gently at the pure intervals, and
+fret marks stand beside them); presses play to hear both notes at the slider's position; clicks a lit or
+near-miss pair to hear those two harmonics alone; flips *pure / on the frets* (the slider's stops change);
+flips *one harmonic each* (both notes become plain tones).
+
+**Parameter.** `upper=` the stop it opens on: `5th` (Chapter 2), or `unison`, `m3`, `M3`, `4th`, `tritone`,
+`m6`, `M6`, `octave`, `half-step`.
+
+**Numbers.** Lower note A2 = 110 Hz, harmonics 1 to 9 (990 Hz); upper note harmonics 1 to 8.
+- Stops, pure (ratio, cents): 1/1 0; 16/15 111.7; 9/8 203.9; 6/5 315.6; 5/4 386.3; 4/3 498.0; 45/32 590.2;
+  3/2 702.0; 8/5 813.7; 5/3 884.4; 16/9 996.1; 15/8 1088.3; 2/1 1200. Fret marks at every 100¢.
+- Coincidence: for the ratio p/q (lowest terms) the upper note's harmonic q is the lower note's harmonic p
+  (q·(p/q)·f = p·f), and again at every multiple. Lit when the two frequencies are within 0.05 Hz.
+- Near-miss: a pair of harmonics within 60¢ and not coincident. Its beat rate is the difference in Hz. Drawn as
+  a swell when under 20 a second, as a hatched "rough" mark above that.
+- On the frets, over A2 (upper note 110·2^(k/12)):
+
+| Interval | Upper note | The pair | Beats a second |
+|---|---|---|---|
+| minor 3rd | 130.81 | 6 × 110 = 660 against 5 × 130.81 = 654.06 | 5.9 |
+| major 3rd | 138.59 | 5 × 110 = 550 against 4 × 138.59 = 554.37 | 4.4 |
+| 4th | 146.83 | 4 × 110 = 440 against 3 × 146.83 = 440.50 | 0.5 |
+| 5th | 164.81 | 3 × 110 = 330 against 2 × 164.81 = 329.63 | 0.4 |
+| minor 6th | 174.61 | 8 × 110 = 880 against 5 × 174.61 = 873.07 | 6.9 |
+| major 6th | 185.00 | 5 × 110 = 550 against 3 × 185.00 = 554.99 | 5.0 |
+
+- The half step, pure (16/15): harmonic k of one is 111.7¢ from harmonic k of the other, for every k; the first
+  coincidence is the upper note's 15 with the lower note's 16 (1760 Hz), off the figure.
+- The chapter's worked example is this figure at `5th`: 330, 660 and 990 Hz lit.
+
+**Reuse.** `figures/harmonicRows.ts` (the pitch line, the bars, the note names) and `modes.ts` (`cents`);
+`BookState` for play and redraw; the sound with two voices and the glide.
+
+### `roughness-curve` (2b) · still, computed; in an Advanced section
+
+**Shows.** One curve across the octave: the summed roughness of two string tones as the upper one rises from the
+unison to the octave. The simple ratios are marked on the axis, the frets under them.
+
+**The reader** changes the number of harmonics (1, 2, 4, 6, 8) and the lower note (middle C, or the open A
+string) and watches the dips deepen, fill in or move apart. No sound.
+
+**Numbers.** Each pair of harmonics (frequencies f₁ ≤ f₂, strengths a₁, a₂) adds
+
+d = min(a₁, a₂) · (e^(−3.5·s·(f₂ − f₁)) − e^(−5.75·s·(f₂ − f₁))),  s = 0.24 / (0.021·f₁ + 19),
+
+summed over every harmonic of the lower note against every harmonic of the upper. Strengths 1/n. This is a
+standard fit to Plomp and Levelt's curve (Sethares): a pair is roughest when f₂ − f₁ = 0.021·f₁ + 19 Hz (28 Hz
+at 440 Hz, about a half step; 21 Hz at 110 Hz, about a minor 3rd).
+*Verify the constants against the source before the figure is built; they are written here from memory.*
+
+Computed on 2026-12-15, C4 = 261.63 Hz, six harmonics (arbitrary units):
+
+| Upper note | Roughness | | Upper note | Roughness |
+|---|---|---|---|---|
+| 16/15 | 0.413 | | 3/2 | 0.049 |
+| 9/8 | 0.319 | | 8/5 | 0.137 |
+| 6/5 | 0.211 | | 5/3 | 0.079 |
+| 5/4 | 0.176 | | 16/9 | 0.122 |
+| 4/3 | 0.120 | | 15/8 | 0.159 |
+| 45/32 | 0.159 | | 2/1 | 0.004 |
+
+Highest point: 0.42 at 90¢. Dips (local minima) at 316, 386, 498, 702 and 884¢: the minor 3rd, major 3rd, 4th,
+5th (the deepest) and major 6th. A last rise to 0.17 at 1123¢, then almost nothing at the octave. On the frets:
+major 3rd 0.189, 5th 0.056, tritone 0.158, half step 0.420, major 7th 0.164.
+
+**What the text may claim from it.** That the ridge beside the unison is the highest, that the dips are the
+simple ratios, that the 5th is the deepest, and that the tritone is less rough than the half step (true at C4
+and at A2, with six or eight harmonics, with strengths 1/n or 0.88ⁿ). **Not** that the major 7th is rougher than
+the tritone: in this model the two come out level at C4 (0.159 and 0.159) and their order changes with the mix.
+The outline's section 1 says "the half step and the major 7th are the roughest"; Chapters 2 and 5 say only what
+the curve supports.
+
+**Reuse.** New drawing (an SVG path); the app's axis and label styles. A pure function `roughness(f, ratio, n)`
+with a unit test on the table above.
+
+---
+
+## Chapter 3
+
+### `platform` (3a) · component N9, built on N3
+
+**Shows.** A low note's harmonic series as a row of planks (1 to 16, on the pitch line of `two-notes`). Notes
+stand on it; each note lights its own first six harmonics, green on a plank, amber between two.
+
+**The reader** moves a note up or down by a fret, adds or removes one, and presses *find the platform*: the
+figure redraws the planks for the series that holds every note and plays its bottom note (in an audible
+octave). A *pure / on the frets* switch shows how far each note is from its plank.
+
+**Parameter.** `preset=`: `no-fundamental` (one note, harmonic 1 off), `major` (A C♯ E as 4 : 5 : 6; Chapter
+3's first use), `open-e` (the open E chord; its second use), `open-em`, `minor`.
+
+**How the platform is found: on ratios, never on fretted frequencies.** Each note carries an exact ratio to the
+chord's lowest note: the pure reading of its distance in frets, from Chapter 5's table (3 frets 6/5, 4 frets
+5/4, 7 frets 3/2, octaves ×2 …). With the ratios written over one denominator as a : b : c … in lowest terms,
+the bottom note is the lowest note ÷ a. One tested function does this, and the chapters' ratios are checked
+against it.
+A search on the fretted frequencies with a tolerance gives **wrong answers** and must not be used: tried on
+2026-12-15 with a 16¢ tolerance, the open E minor chord came out as planks 8, 12, 16, 19, 24 and 32 of a low E
+(the G on harmonic 19, which is 2.5¢ from its fret: Chapter 5's "honest limit"), not as 10 : 12 : 15 on C.
+
+**Numbers.**
+- The lemma: a note on plank n has harmonic m on plank m·n.
+- `major`: A3 220, C♯4 275, E4 330 Hz = 4, 5, 6 × 55 Hz. Planks filled by the three notes' harmonics: 4, 5, 6,
+  8, 10, 12, 15, 16, 18, 20, 24 …; below 12 the holes are 1, 2, 3, 7, 9, 11. On the frets: 220, 277.18,
+  329.63 Hz (C♯ 13.7¢ above plank 5, E 2.0¢ below plank 6).
+- `open-e` (022100) on E1 = 41.20 Hz:
+
+| String | Note | Hz | Plank | The plank's Hz | Pure minus fret |
+|---|---|---|---|---|---|
+| 6 | E2 | 82.41 | 2 | 82.41 | 0 |
+| 5 | B2 | 123.47 | 3 | 123.61 | +2.0¢ |
+| 4 | E3 | 164.81 | 4 | 164.81 | 0 |
+| 3 | G♯3 | 207.65 | 5 | 206.02 | −13.7¢ |
+| 2 | B3 | 246.94 | 6 | 247.22 | +2.0¢ |
+| 1 | E4 | 329.63 | 8 | 329.63 | 0 |
+
+- `open-em` (022000): ratios to E2 of 1, 3/2, 2, 12/5, 3 and 4; cleared of fractions (× 10), 10 : 15 : 20 : 24 : 30 : 40.
+  Bottom note E2 ÷ 10 = 8.24 Hz, a C (a pure major 3rd below an E). On E's own platform (E1) the G sits at
+  plank 4.8, so its harmonics land on a plank only at every fifth one (24, 48 …).
+- `minor`: 10 : 12 : 15; for A3 C4 E4 the bottom note is 22 Hz, an F.
+- Inversions of the major chord: 5 : 6 : 8 and 3 : 4 : 5, the same bottom note.
+- `no-fundamental`: A2 without harmonic 1 is 220, 330, 440 … Hz; the spacing, and the platform, is still 110.
+- The bottom note is played in the octave nearest 110 Hz (E: 82.41; C under E minor: 65.93 or 131.85; F under
+  A minor: 87.31).
+
+**Reuse.** `figures/harmonicRows.ts` for the rows and the pitch line; the chord's notes can be shown beside the
+figure with the app's chord grid (`src/view/grips.ts`); the sound with several voices.
+**Later chapters** (12, 13, 20) will ask for presets with harmonic 7 (4 : 5 : 6 : 7); those are given as ratios,
+like the rest.
+
+### `triad-family` (3b) · component N3, small
+
+**Shows.** A major chord as three rows of harmonics and, above them, the one low series they all fit, planks 4,
+5 and 6 marked.
+
+**The reader** flips *pure / on the frets* and presses play. On the frets the 3rd's row slides up and its
+meeting places open into beats, drawn at their true rate.
+
+**Numbers.** A major on A3. Pure: 220, 275, 330 Hz; series on 55 Hz. On the frets: 220, 277.18, 329.63 Hz.
+Beats on the frets: the 3rd against the root, 4 × 277.18 = 1108.73 against 5 × 220 = 1100: 8.7 a second; the
+5th against the root, 2 × 329.63 = 659.26 against 3 × 220 = 660: 0.7 a second; the 5th against the 3rd,
+5 × 329.63 = 1648.14 against 6 × 277.18 = 1663.10: 15.0 a second.
+
+**Reuse.** `two-notes` with a third row.
+
+---
+
+## Chapter 4
+
+### `ruler` (4a) · component N4
+
+**Shows.** One string drawn to scale, nut at the left, with frets 1 to 24. Under it, the still points of Chapter
+1: 1/2, 1/3, 2/3, 1/4, 1/5, 2/5, 3/5, 1/6.
+
+**The reader** slides a finger along the string and hears the note under it, continuously, with a soft tick at
+each fret. A readout gives the string left (mm and fraction), the ratio to the open string, the note, and the
+distance from the nearest fret in cents. The finger settles gently on frets and on still points.
+
+**Parameter.** `mode=frets` (the default) or `mode=equal-lengths`: wires a fixed distance apart, each as wide as
+the real 1st fret.
+
+**Numbers.** String L = 648 mm, open A2 = 110 Hz.
+- Fret k at xₖ = L·(1 − 2^(−k/12)): 1 → 36.4 mm; 2 → 70.7; 3 → 103.1; 4 → 133.7; 5 → 162.5; 7 → 215.5;
+  9 → 262.7; 12 → 324.0; 16 → 390.8; 19 → 431.8; 24 → 486.0. Spaces: nut to fret 1, 36.4 mm; fret 12 to 13,
+  18.2 mm (exactly half).
+- Each fret: frequency × 2^(1/12) = 1.05946; string left × 0.94387; one part in 17.817 removed.
+- A finger at x: string left L − x; ratio L/(L − x); frets from the nut 12·log₂(L/(L − x)); cents from the
+  nearest fret = 100·(that − its nearest whole number).
+- Still points, in frets from the nut and against the fret: 1/2 → 12.00 (0); 1/3 → 7.02 (+2.0¢); 1/4 → 4.98
+  (−2.0¢); 1/5 → 3.86 (−13.7¢); 1/6 → 3.16 (+15.6¢); 2/3 → 19.02; 2/5 → 8.84; 3/5 → 15.86. In mm: 1/3 = 216.0
+  (fret 7 at 215.5); 1/4 = 162.0 (fret 5 at 162.5); 1/5 = 129.6 (fret 4 at 133.7: 4.1 mm).
+- `equal-lengths`: wire k at k·d, d = 36.37 mm, k = 1 … 17. Step sizes in cents: 100, 106, 113, 121, 130, 141,
+  153, 168, 186; total after k wires 1200·log₂(L/(L − k·d)): 100.0, 206.1, 319.2, 440.2, 570.2, 710.9, 863.9,
+  1031.9, 1217.9. The octave (x = 324 mm) falls at k = 8.9.
+
+**Reuse.** `modes.ts`: `fretsAt`, `fretMm`, `SCALE_MM`, `cents` (already tested against Chapter 1's node
+table). The string and its still points from `figures/string.ts`. The sound's glide.
+
+### `open-strings` (4b) · still, the app's neck
+
+**Shows.** The neck with its six open strings named, and between each pair the number of frets from one to the
+next: 5, 5, 5, 4, 5.
+
+**The reader** clicks a string to hear it, and a pair to hear the lower string fretted against the upper one
+open (the same note).
+
+**Numbers.** E2 82.41, A2 110.00, D3 146.83, G3 196.00, B3 246.94, E4 329.63 Hz. 5 + 5 + 5 + 4 + 5 = 24 frets:
+two octaves (82.41 × 4 = 329.63).
+
+**Reuse.** The app's neck (`src/view/neck.ts`), frets 0 to 5, no key marks.
+
+---
+
+## Chapter 5
+
+### `twelve-ties` (5a) · component N5
+
+**Shows.** The twelve frets above a root as a ring, each labeled with its degree. Beside the ring, the tie of
+the one selected, drawn as harmonic rows in the style of `two-notes`: the root's row, the note's row, and where
+there is one, the parent's row under both, with the two harmonics that make the tie lit.
+
+**The reader** clicks a degree: the tie is drawn and the two notes sound. *Pure / on the frets* changes the
+pitch and shows the gap. *Parent* adds the parent note underneath. A filter shows one kind of tie at a time
+(children, two steps, upside down, siblings, remote). One extra button: harmonic 7, against the ♭7's fret.
+
+**Numbers.** Root C4 = 261.63 Hz.
+
+| Fret | Degree | Over C | Pure ratio | Cents | Pure minus fret | Kind | The tie |
+|---|---|---|---|---|---|---|---|
+| 1 | ♭2 | D♭ | 16/15 | 111.7 | +11.7 | remote | C is D♭'s harmonic 15 |
+| 2 | 2 | D | 9/8 | 203.9 | +3.9 | two steps | D is G's harmonic 3; C's harmonic 9 |
+| 3 | ♭3 | E♭ | 6/5 | 315.6 | +15.6 | siblings | harmonics 5 and 6 of A♭ |
+| 4 | 3 | E | 5/4 | 386.3 | −13.7 | child | C's harmonic 5 |
+| 5 | 4 | F | 4/3 | 498.0 | −2.0 | upside down | C is F's harmonic 3 |
+| 6 | ♭5 | G♭ | 64/45 | 609.8 | +9.8 | remote | (♯4: 45/32, 590.2, −9.8) |
+| 7 | 5 | G | 3/2 | 702.0 | +2.0 | child | C's harmonic 3 |
+| 8 | ♭6 | A♭ | 8/5 | 813.7 | +13.7 | upside down | C is A♭'s harmonic 5 |
+| 9 | 6 | A | 5/3 | 884.4 | −15.6 | siblings | harmonics 3 and 5 of F |
+| 10 | ♭7 | B♭ | 16/9 | 996.1 | −3.9 | upside down, two steps | C is B♭'s harmonic 9 |
+| 11 | 7 | B | 15/8 | 1088.3 | −11.7 | two steps | B is G's harmonic 5; C's harmonic 15 |
+
+Harmonic 7: 7/4, 968.8¢, 31.2¢ under the ♭7's fret. Parents (the lower note ÷ q for a ratio p/q): 5th 2 : 3,
+the root an octave down; 4th 3 : 4, F; major 3rd 4 : 5, the root two octaves down; minor 6th 5 : 8, A♭; minor
+3rd 5 : 6, A♭; major 6th 3 : 5, F. Second readings shown on request: 2 as 10/9 (182.4, −17.6); ♭7 as 9/5
+(1017.6, +17.6); the tritone as 7/5 (582.5, −17.5).
+
+**Reuse.** `two-notes` for the rows; the app's degree labels (`src/view/notes.ts`); the sound with two or three
+voices.
+
+### `tie-steps` (5b) · animated on request, then still; the map's own drawing
+
+**Shows.** The same twelve notes laid out by their ties: one step right for a 5th, one step up the slant for a
+major 3rd, a tie read upside down as the same step backward. It settles into a piece of the map.
+
+**The reader** presses play to see the notes placed one at a time, in the chapter's order (5, 3; 2, 7; 4, ♭6,
+♭7; 6, ♭3; ♭2, ♭5), each with its route drawn from the root; clicks a note to see its route and hear it.
+
+**Numbers.** The point (a, b), a steps right and b steps up, is 3ᵃ·5ᵇ (octaves ignored):
+
+| Degree | (a, b) | Degree | (a, b) |
+|---|---|---|---|
+| 1 | (0, 0) | ♭5 | (−2, −1); as ♯4 (2, 1) |
+| 5 | (1, 0) | ♭6 | (0, −1) |
+| 3 | (0, 1) | 6 | (−1, 1) |
+| 2 | (2, 0); also (−2, 1) | ♭3 | (1, −1) |
+| 7 | (1, 1) | ♭7 | (−2, 0); also (2, −1) |
+| 4 | (−1, 0) | ♭2 | (−1, −1) |
+
+Check: (−1, −1) = 1/15 → 16/15; (2, 1) = 45 → 45/32; (−2, 1) = 5/9 → 10/9; (1, −1) = 3/5 → 6/5.
+
+**Reuse.** The map's geometry and drawing (`src/core/map.ts`, `src/view/mapView.ts`): the locked `xy(a, b)`,
+the note discs, the solid and dotted edges. No triangles yet (they arrive in Chapter 8).
+
+---
+
+## Chapter 6
+
+### `comma-loop` (6a) · component N6
+
+**Shows.** The loop C → Am → Dm → G → C as four chords on Chapter 5's grid, and a needle for where home is,
+against a fixed mark for where it began.
+
+**The reader** presses play: the loop sounds, each chord lighting as it plays. In *pure* every chord is tuned
+pure and each shared note is held; after each lap the needle has sunk 21.5¢ and a button sounds the new home
+against the first. In *on the frets* the needle does not move. A lap counter; a reset.
+
+**Numbers.** Ratios from the first C = 1; C4 = 261.63 Hz.
+
+| Chord | Notes (ratios) | Hz in lap 1 | Held from the chord before |
+|---|---|---|---|
+| C | 1, 5/4, 3/2 | 261.63, 327.03, 392.44 | |
+| Am | 5/3 (A), 1, 5/4 | 436.04 (played an octave down, 218.02) | C, E |
+| Dm | 10/9 (D), 4/3 (F), 5/3 | 290.70, 348.83 | A |
+| G | 40/27 (G), 50/27 (B), 10/9 | 387.59, 484.49 | D |
+| C | 80/81 | 258.40 | G |
+
+Home after n laps: 261.63·(80/81)ⁿ = 258.40, 255.21, 252.05, 248.94, 245.87 Hz; the needle at −21.5, −43.0,
+−64.5, −86.0, −107.5¢. In lap n every frequency above is multiplied by (80/81)^(n−1). On the frets: the four
+chords in 12-TET, home fixed at 261.63 Hz. The figure stops after five laps.
+
+**Reuse.** `tie-steps` for the grid and the chord shapes; the sound's sequences with several voices.
+
+### `price-list` (6b) · still
+
+**Shows.** Each interval as two marks on one scale of cents: the pure interval and the fret. The gap is drawn to
+scale and labeled.
+
+**The reader** clicks a row to hear the interval pure and then on the frets.
+
+**Numbers.** Pure, fret, pure minus fret: octave 1200.0, 1200, 0; 5th 702.0, 700, +2.0; 4th 498.0, 500, −2.0;
+major 3rd 386.3, 400, −13.7; minor 3rd 315.6, 300, +15.6; major 6th 884.4, 900, −15.6; minor 6th 813.7, 800,
++13.7; harmonic 7 968.8, 1000, −31.2. Each is a sum of two numbers: a fretted 5th is 1.955¢ narrow (a twelfth
+of the Pythagorean comma, 23.460¢), and a fretted major 3rd 13.686¢ wide (21.506 − 4 × 1.955).
+
+**Reuse.** New drawing (bars); numbers from the same table as `twelve-ties`.
+
+---
+
+## Chapter 7
+
+### `walk` (7a) · component N7
+
+**Shows.** The endless grid in the map's geometry, home in the middle, the reader's place marked, the route so
+far drawn. A dial: how far the pitch at this point is from the nearest octave of home, in cents.
+
+**The reader** steps with four arrows (right, left, up the slant, down it) or clicks a point; each step sounds
+its note over a quiet drone of home. A readout names the point, its ratio, and the dial's value. Three marked
+walks play themselves on request and end by sounding where they arrived against home; then the same walk *on
+the frets*, arriving exactly.
+
+**Parameter.** `preset=two-ds`: home C, the points (2, 0) and (−2, 1) marked, nothing else (Chapter 7's second
+use: the two Ds of Chapter 6).
+
+**Numbers.** The point (a, b) is 3ᵃ·5ᵇ times home. Dial = (a·1901.955 + b·2786.314) mod 1200, taken into
+(−600, 600]. The grid shown: a from −12 to 12, b from −4 to 4.
+- Twelve 5ths, (12, 0): 3¹²/2¹⁹ = 531441/524288, +23.46¢ (the Pythagorean comma).
+- Three major 3rds, (0, 3): 125/128, −41.06¢ (the lesser diesis).
+- Four 5ths against a major 3rd, (4, −1): 81/80, +21.51¢ (the syntonic comma).
+- Four minor 3rds, (4, −4): 648/625, +62.57¢ (the greater diesis).
+- The closest in range: (8, 1), 32805/32768, +1.95¢ (the schisma), and its mirror (−8, −1). Every other point
+  within 25¢: (±4, ∓1) 21.51; (±4, ±2) ∓19.55; (±12, 0) ±23.46; (±12, ±3) ∓17.60. Zero only at (0, 0).
+- Heard, home A3 = 220 Hz, each step folded into 220 to 440 Hz. Twelve 5ths pass 330.0, 247.5, 371.3, 278.4,
+  417.7, 313.2, 234.9, 352.4, 264.3, 396.4, 297.3 and arrive at 223.0 Hz: 3.0 beats a second against 220.
+  Three major 3rds: 275.0, 343.75, 429.69 Hz: 10.3 beats a second against 440.
+- `two-ds`, home C4 = 261.63: (2, 0) = 9/8 = 294.33 Hz; (−2, 1) = 10/9 = 290.70 Hz; 21.5¢ apart.
+- Note names: spelled along the line of 5ths at a + 4b steps from home (the app's own spelling).
+
+**Reuse.** The map's geometry and discs (`src/core/map.ts`, `src/view/mapView.ts`) and its pan and zoom
+(`src/view/panzoom.ts`); the note spelling in `src/core/`; the sound's drone.
+
+---
+
+## Chapter 8
+
+### `map-piece` (8b, and the outline's "a piece of the map with chosen notes and triangles")
+
+**Shows.** A small still piece of the app's map for a key: only the notes and triangles asked for, with their
+edges, labels and ▲ ▼ marks, drawn exactly as the map draws them.
+
+**The reader** clicks a note to hear it and a triangle to hear its chord (on the frets).
+
+**Parameters.** `key=C`; `notes=C,G,E` (only those notes and the edges between them) or `chords=F,C,G` (those
+triangles; a minor chord as `Am`).
+
+**Numbers.** None of its own: positions from the locked `xy(a, b)`; in C, C (0, 0), G (1, 0), E (0, 1), F
+(−1, 0), A (−1, 1), B (1, 1), D (2, 0). F major = F A C, C major = C E G, G major = G B D; A minor = A C E,
+sharing the edge C–E with C major.
+
+**Reuse.** The map renderer itself (`src/view/mapView.ts`), cut to a list of points; used again from Chapter 9
+on.
+
+### `window` (8a) · component N7
+
+**Shows.** The endless grid of `walk`, with the app's window drawn on it as a frame around the key.
+
+**The reader** drags the frame to another key (it keeps its shape); flips *pure pitches / frets*. In *pure
+pitches* each point shows how far it has drifted from its fret, growing away from home. In *frets* points on the
+same fret take one color and twins are joined by the app's arrow. Clicking a point sounds it; clicking a pair of
+twins sounds both.
+
+**Numbers.**
+- On the frets the point (a, b) is 7a + 4b half steps above home, modulo 12.
+- The two folds: (4, −1) → 24 half steps; (0, 3) → 12. Points left: |4 × 3 − (−1) × 0| = 12.
+- Drift, pure minus fret: 1.955·a − 13.686·b cents. (4, −1) → 21.51; (0, 3) → −41.06; (12, 0) → 23.46.
+- The frame is the app's own window for the key (the rows and columns the map shows); the edge lengths and the
+  70.04° angle are the app's own model (cos θ = log₂3 / (2·log₂5)) and are labeled so.
+
+**Reuse.** `walk`; the map's window and its faded twins with their arrow (`src/view/mapView.ts`); the map's
+colors.
+
+---
+
+## The sounds (`::listen`)
+
+String tones unless "plain" (harmonic 1 only). Each is also drawn by the figure nearest it, or as a small strip
+of its own under the button (the pitches as bars, a beat as a swell).
+
+| id | Chapter | What plays |
+|---|---|---|
+| `beat-slow` | 2 | Plain tones: 330 + 331 Hz, 3 s (1 beat a second); 330 + 332 Hz, 3 s (2 a second); 330 + 330 Hz, 2 s. |
+| `third-pure-fret` | 2 | C4 261.63 + E 327.03 Hz (5/4), 4 s; then C4 + E4 329.63 Hz, 4 s. The pair 5 × 261.63 = 1308.13 and 4 × 329.63 = 1318.51 beats 10.4 a second. Eight harmonics each. |
+| `draw-apart` | 2 | Plain tones: 440 Hz held; a second glides from 440 to 580 Hz, evenly in hertz, over 20 s. A marker shows the difference in Hz as it goes. |
+| `missing-fundamental` | 3 | The open A (110 Hz), 2 s each: all eight harmonics; harmonics 2 to 8; harmonics 3 to 8. |
+| `series-to-chord` | 3 | One note on 55 Hz with only harmonics 4, 5, 6, 8, 10 and 12 (220, 275, 330, 440, 550, 660 Hz), 3 s. Then three notes, 220, 275 and 330 Hz, each with its harmonics 1 and 2 only, entering one by one and held together, 4 s: the same six frequencies. |
+| `chord-with-root` | 3 | Pure, 2.5 s each: E major (164.81, 206.02, 247.22 Hz); the same with E2 82.41 Hz; E minor (164.81, 197.78, 247.22 Hz); the same with C3 131.85 Hz (8 : 10 : 12 : 15, a C major 7th chord). |
+| `octaves` | 4 | 110, 220, 440 Hz, 1.5 s each. |
+| `equal-length-scale` | 4 | Ten notes on evenly spaced wires: 110.0, 116.5, 123.9, 132.3, 141.8, 152.9, 165.9, 181.2, 199.6, 222.3 Hz. Then ten on real frets: 110.0, 116.5, 123.5, 130.8, 138.6, 146.8, 155.6, 164.8, 174.6, 185.0 Hz. |
+| `with-parent` | 5 | Pure: C4 261.63 + A4 436.04 Hz (5/3), 3 s; then the same with F3 174.42 Hz, 3 s (F : C : A = 2 : 3 : 5 of 87.21 Hz). |
+| `two-tensions` | 5 | On the frets: C4 261.63 + D♭4 277.18 Hz, 3 s; C4 + G♭4 369.99 Hz, 3 s. |
+| `home-after-five` | 6 | C4 261.63 Hz, 2 s; 245.87 Hz (261.63 × (80/81)⁵, 107.5¢ lower), 2 s; both, 3 s. |
+| `sour-fifth` | 6 | D3 146.83 + 220.25 Hz (3/2), 3 s; D3 + 217.53 Hz (40/27), 4 s: 3 × 146.83 = 440.49 against 2 × 217.53 = 435.05, 5.4 beats a second. |
+| `twelve-fifths` | 7 | The twelve steps of `walk` from 220 Hz, 0.5 s each; then 223.0 + 220 Hz, 4 s (3.0 beats a second). |
+| `three-thirds` | 7 | 220, 275, 343.75, 429.69 Hz, 0.8 s each; then 429.69 + 440 Hz, 4 s (10.3 beats a second). |
+| `twins` | 8 | Pure, over C4: D 294.33 Hz (9/8), then D 290.70 Hz (10/9), 1.5 s each; both, 3 s (3.6 beats a second on the fundamentals); then the fretted D4 293.66 Hz, 2 s. |
+
+---
+
+## Open points for the builder
+
+1. **The key on screen.** The outline wants each figure drawn for the key on screen. The chapters' text names
+   its notes (A, C, E), so for now each figure opens on its chapter's root. Making both follow the reader needs
+   note names in the text to be filled in at render time; that is a format change, not made here.
+2. **Exercises that need a sound of their own** (a pair played in random order, an interval to name) are written
+   so that they use the chapter's figures and play buttons. A "play one of these at random" exercise needs a
+   directive the format does not have yet.
+3. **`::show`.** Chapters 2 to 8 use `::show map key=… chord=…` and, in Chapter 4, `::show neck key=E chord=E`.
+4. **The frame's non-chapter needs** (a tuner, a tape measure, the open E chord) are said in the story, since
+   `needs` holds chapter ids only.
