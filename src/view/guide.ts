@@ -1,7 +1,7 @@
 // Help cards: a help mark that opens a card of articles and a tip, one thing worth trying with its article in
 // the knowledge base. A new tip each visit, and another every 45 seconds while the card is not in use. The map
 // has one (floating by its top-left corner) and the neck has one (in its bar): each about itself only.
-import { ARTICLES, bookIcon, open as openKB, term } from './kb';
+import { ARTICLES, bookIcon, open as openKB, term } from './kbLink';
 import { H, S } from './svg';
 import { MAP_TIPS, NECK_TIPS, RANK, tipFits, tipText, type Lv, type Tip } from './tips';
 

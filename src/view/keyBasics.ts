@@ -6,7 +6,7 @@
 // star on vi. Drawn in the map's locked geometry, (a, b) = 3ᵃ·5ᵇ, spelled from the home's relative major.
 import { fret, xy, type Pt } from '../core/cd';
 import { info } from './info';
-import { term } from './kb';
+import { term } from './kbLink';
 import { H, S, HOME, homeStar } from './svg';
 import { spellUp, stepInterval, stepRatio } from './theory';
 

@@ -1,6 +1,6 @@
 // ⓘ: a term's quick look-up. A popup with its one-line summary and a fact drawn from what is on screen (the home key
 // or the chord selected; infoFacts.ts), and a link to its full article in the knowledge base (kb.ts, src/kb/<term>.md).
-import { article, open as openKB, setFacts } from './kb';
+import { article, open as openKB, setFacts } from './kbLink';
 import { INFO, type InfoContext } from './infoFacts';
 import { H, S, closeButton } from './svg';
 export type { InfoContext } from './infoFacts';

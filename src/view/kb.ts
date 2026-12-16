@@ -7,6 +7,8 @@
 // lookup. Addresses, in the drawer's history and in ?kb=: book:ch01, book:ch01#many-ways, book:symbols#cent,
 // book:terms#harmonics (the A–Z, at a term's card), entry:<article> (an article's own page), or an article's id.
 import { H, S, closeButton } from './svg';
+import { bookIcon, svgIcon } from './kbLink';
+import { intervalWidget } from '../book/figures/intervalTable';
 
 import { ARTICLES, GROUPS, type Article } from './kbData';
 import { ALL_CHAPTERS, chapter, chapterNo, entry, headingId, marksOf, readLink, type Chapter, type Link, type Mark } from '../book/book';
@@ -66,6 +68,8 @@ const cardNav: CardNav = { markdown: t => markdown(t), chapter: id => open(BOOK 
 // a block {{name}}: a live piece of the app, drawn for what is on screen (the Key basics for the home key)
 const widgets = new Map<string, (el: HTMLElement) => void>();
 export const setWidget = (name: string, draw: (el: HTMLElement) => void) => { widgets.set(name, draw); };
+// (the table of intervals is the book's own widget: it comes with the book, not with the main screen)
+widgets.set('intervalTable', intervalWidget);
 
 export function markdown(text: string, go: (id: string) => void = open): Node[] {
   const out: Node[] = [];
@@ -120,21 +124,8 @@ export function resolve(id: string | undefined): string {
 }
 
 // ---------------------------------------------------------------- the drawer
-const svgIcon = (d: string, size = 18) => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true' });
-  s.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  return s;
-};
-/** an open book, in the text color */
-export const bookIcon = (size = 18) => svgIcon('M8 4.2C6.6 3 4.4 2.6 1.8 2.8v9.6c2.6-.2 4.8.2 6.2 1.4 1.4-1.2 3.6-1.6 6.2-1.4V2.8C11.6 2.6 9.4 3 8 4.2zM8 4.2v9.6', size);
-
-/** a term in the app's text, linked to its article: a click opens the book where it is told */
-export function term(id: string, text?: string) {
-  const a = ARTICLES.get(id);
-  const b = H('button', { type: 'button', class: 'kb-term', 'data-kb': id, title: a ? `${a.title}: ${a.summary}` : '' }, text ?? a?.title ?? id);
-  b.addEventListener('click', e => { e.stopPropagation(); open(id); });
-  return b;
-}
+// (the book's icon, its other icons and a linked term live in kbLink.ts, the part the main screen loads)
+export { bookIcon, term } from './kbLink';
 
 /** live context for an article: a sentence about what is on screen (the home key, the chord selected) */
 let factFor: (id: string) => string = () => '';

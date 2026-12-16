@@ -10,7 +10,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
-import { bookIcon, open as openKB, setBook, setWidget, term } from './kb';
+import { bookIcon, open as openKB, preloadBook, setBook, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -32,7 +32,6 @@ import { keyGlide } from './keyGlide';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, stripGeometry, stripModel, tonicK, turnedRings, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
-import { intervalWidget } from '../book/figures/intervalTable';
 
 
 type Home = [number, '' | 'm'];
@@ -161,7 +160,6 @@ const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 setWidget('keyBasics', el => renderKeyBasics(el, tonicName(mapRoot(...home), ''), { name: tonicName(...home), minor: home[1] === 'm' }));
 setWidget('bluesBasics', el => renderBluesBasics(el, { root: bluesRoot(), chord: bluesChord }));
 // the intervals at a glance: the book's own table (Chapter 5, F37), the same component in the lookup
-setWidget('intervalTable', intervalWidget);
 type Fold = 'dockOpen';
 const toggle = (k: Fold) => { settings[k] = !settings[k]; save(); draw(); };
 
@@ -1348,6 +1346,8 @@ window.addEventListener('resize', () => draw());
 setPanel(false); syncLayers(); syncMode(); setHome(settings.mode === 'blues' && home[1] === '' ? [settings.bluesRoot, 'm'] : home);
 // once the dock has its height (the first layout done), fit the map again, clear of it
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
+// the book loads in the background once the first view is up: it never holds up the map (F47)
+preloadBook();
 { // ?kb=modes opens the book where that article is told; ?kb=book:ch01#many-ways at that section (decision 39: the
   // section may arrive as the page's own #fragment, when the link was not encoded)
   const k = new URLSearchParams(location.search).get('kb'), sec = location.hash.match(/^#([a-z][\w-]*)$/)?.[1];

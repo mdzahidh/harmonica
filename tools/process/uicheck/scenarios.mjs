@@ -335,6 +335,22 @@ export const SCENARIOS = [
         const r = el.getBoundingClientRect(), q = p.getBoundingClientRect(); return r.top >= q.top - 2 && r.top < q.bottom - 40; }, last), `?kb=book:ch01#${last} does not open at it`); } },
 
   // (F30)
+  { name: 'book-background', finding: '', does: 'Open the app: the map is drawn, then the book loads by itself in the background, as a file of its own (F47, PERF-6). Then, with the background load held back and the book slow to arrive, click "Knowledge base": a spinner says "Opening the book…" at once, and goes when the book opens.',
+    async run(t) { const bad = [], BOOK = /\/assets\/kb-[\w-]+\.js|\/src\/view\/kb\.ts/;
+      const pg = await t.open('/');
+      const loaded = () => pg.evaluate(src => performance.getEntriesByType('resource').some(e => new RegExp(src).test(e.name)), BOOK.source);
+      for (let i = 0; i < 30 && !(await loaded()); i++) await pg.waitForTimeout(200);
+      if (!(await loaded())) bad.push('the book did not load in the background within 6 s of the map');
+      const slow = await t.open('/', { init: () => { window.requestIdleCallback = () => 0; } });
+      await slow.route(BOOK, async r => { await new Promise(f => setTimeout(f, 1200)); await r.continue(); });
+      await slow.click('button.kb-open');
+      if (!(await slow.waitForSelector('.busy-over .spin', { timeout: 1000 }).then(() => true, () => false))) bad.push('no spinner while the book arrives');
+      else if (!((await slow.textContent('.busy-over')) ?? '').includes('Opening the book')) bad.push('the spinner has no label');
+      else await slow.screenshot({ path: `.ui-check/shots/book-spinner-${t.target}.png`, clip: { x: 520, y: 300, width: 400, height: 140 } }).catch(() => {});
+      if (!(await slow.waitForSelector('aside.kb:not([hidden])', { timeout: 8000 }).then(() => true, () => false))) bad.push('the book did not open once it arrived');
+      if (await slow.$('.busy-over')) bad.push('the spinner stays after the book opened');
+      check(!bad.length, bad.join(' · ')); } },
+
   { name: 'book-ch1', does: 'Open the knowledge base and, from its contents, Chapter 1 of the book: the string and the harmonic rows are drawn. Drag the string and let go: it moves, then comes to rest and nothing animates any more. Switch harmonic 2 off: its bar drops to nothing. At Beginner every marked section starts folded; at Advanced the Intermediate and Advanced ones are open and the math is still folded, and opens on a click. A play button plays (the click allows the sound, nothing is logged as an error) and shows it is playing; the mute switch mutes it. "Show me on the map" closes the book on A major with the A chord picked.',
     async run(t) { const pg = await t.open('/', { init: COUNT });
       const chapter = async () => { await pg.click('button.kb-open'); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };

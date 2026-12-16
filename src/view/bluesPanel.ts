@@ -2,7 +2,7 @@
 // read as those roots plus their 7ths (decision 5: one explanation, said as one). Home is the blues' minor key,
 // whose map is its relative major's.
 import { info } from './info';
-import { term } from './kb';
+import { term } from './kbLink';
 import { INTERVALS, blues, fitOver, intervalNote, markOver, pcOf, pretty, practiceMoves, type BluesChord, type PracticeMove, type Reason } from './theory';
 import { bluesMoves, type BluesMove, type BluesSub } from './bluesMoves';
 import { noteInBlues, chordInBlues, type Over } from './bluesContext';

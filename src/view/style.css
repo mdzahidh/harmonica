@@ -672,6 +672,14 @@ table.smap tr.iv td small { display: block; font-size: 11px; color: var(--mute);
 .kb-term:hover { color: var(--accent); text-decoration-style: solid; }
 .kb-term:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
 /* Explanations off: the panels keep names, numbers and diagrams; their sentences go */
+/* the app's busy sign: one spinning ring with a short label (F47: the book arriving) */
+.busy { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); }
+.busy-over { position: fixed; left: 50%; top: 40%; transform: translateX(-50%); z-index: 90; padding: 14px 20px;
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(17, 24, 39, .18); }
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--line); border-top-color: var(--accent);
+  animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } }
 .kb-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(17, 24, 39, .28); }
 .kb-scrim[hidden], .kb[hidden] { display: none; }
 .kb { position: fixed; top: 0; right: 0; bottom: 0; z-index: 81; width: min(1040px, 100vw); display: flex; flex-direction: column; background: var(--card); box-shadow: -10px 0 30px rgba(17, 24, 39, .18); }

@@ -42,7 +42,7 @@ Aliases (files in `tests/`):
 | halo | tests/halo.test.ts | slide | tests/slide.test.ts |
 | book-format | tests/bookFormat.test.ts | book-figures | tests/bookFigures.test.ts |
 | book-figures-3 | tests/bookFigures3.test.ts | book-figures-5 | tests/bookFigures5.test.ts |
-| kb-book | tests/kbBook.test.ts | | |
+| kb-book | tests/kbBook.test.ts | kb-link | tests/kbLink.test.ts |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -293,4 +293,4 @@ production build, in both browsers, and the slow runs on a processor four times 
 | PERF-3 | Idle costs nothing: while the user is not acting, nothing animates, redraws or runs on a timer. | G10 | M | ✅ | `ui-check: idle-quiet` |
 | PERF-4 | Dragging and zooming the map stay smooth: frames arrive in time for 60 a second, and none takes longer than 50 ms. | G10, G9 | S | ✅ | `ui-check: smooth-pan-zoom` |
 | PERF-5 | Use does not grow: after every key has been walked three times the page holds no more elements or memory than after once, and stays within its limits. | G10 | S | ✅ | `ui-check: no-growth` |
-| PERF-6 | The app ships small: its first load is within the size budget, and whatever the first view does not need is loaded on demand. | G10 | S | ✅ | `audit: size` |
+| PERF-6 | The app ships small: its first load is within the size budget, and whatever the first view does not need is loaded on demand. The book is a file of its own, loaded in the background once the map is drawn; opening it before it has arrived shows a spinner until it has (F47). | G10 | S | ✅ | `audit: size`, `ui-check: book-background`, `kb-link: the book loads apart from the main screen (F47)` |
