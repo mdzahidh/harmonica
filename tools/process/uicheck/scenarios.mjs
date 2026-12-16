@@ -275,7 +275,7 @@ export const SCENARIOS = [
       check(!/kingdoms/i.test(await d.textContent('.kb-page h2').catch(() => '')), 'the draft "kingdoms" opens by its address'); } },
 
   // (decision 39, F38)
-  { name: 'kb-is-book', does: 'The knowledge base is the book. An ⓘ’s "More" from the chord panel (G in C major) lands where the book tells it: on its section, lit and in view, with the explorer’s row for it lit; or, while no chapter tells it, on its entry in the lookup. The Key basics’ link "3rd harmonic" lands on Chapter 1’s section on the harmonics, in view. The explorer lists the open chapter’s sections; clicking one scrolls the page to it, and clicking a folded Intermediate one at Beginner opens it. Scrolling the page lights the section being read. A section’s address (?kb=book:ch01#…) opens it. Search finds a section of Chapter 1 and opens it. Back returns to the page before.',
+  { name: 'kb-is-book', does: 'The knowledge base is the book. An ⓘ’s "More" from the chord panel (G in C major) lands where the book tells it: on its section, lit and in view, with the explorer’s row for it lit; or, while no chapter tells it, on its entry in the lookup. The Key basics’ link "3rd harmonic" lands on Chapter 1’s section on the harmonics, in view. The explorer lists the open chapter’s sections, and its chevron folds them away and back without moving the page; clicking one scrolls the page to it, and clicking a folded Intermediate one at Beginner opens it. Scrolling the page lights the section being read. A section’s address (?kb=book:ch01#…) opens it. Search finds a section of Chapter 1 and opens it. Back returns to the page before.',
     async run(t) { const pg = await t.open('/?chord=G');
       const h2 = async () => (await pg.textContent('.kb-page h2')).trim();
       /** the element a section id names: its top within the page's view */
@@ -314,6 +314,13 @@ export const SCENARIOS = [
       await k.evaluate(s => { const p = document.querySelector('.kb-page'), el = p.querySelector(`[data-sec="${s}"]`); p.scrollTop += el.getBoundingClientRect().top - p.getBoundingClientRect().top; }, mid);
       await k.waitForTimeout(700); await k.evaluate(() => document.querySelector('.kb-page').scrollBy(0, 1)); await k.waitForTimeout(200);
       check(await k.evaluate(() => document.querySelector('.kb-list .kb-sec[aria-current="true"]')?.dataset.sec) === mid, `scrolled to "${mid}", the explorer lights another`);
+      // the open chapter's chevron folds its sections away and back, the page staying where it is
+      const top0 = await k.evaluate(() => document.querySelector('.kb-page').scrollTop);
+      await k.click('.kb-list .kb-ch[aria-current="true"] .kb-fold'); await k.waitForTimeout(150);
+      check(!(await k.$('.kb-list .kb-sec')) && await k.$eval('.kb-list .kb-ch[aria-current="true"]', b => b.getAttribute('aria-expanded')) === 'false', 'the open chapter\'s chevron does not fold its sections');
+      check((await k.textContent('.kb-page h2')).trim() === 'One string, many notes' && Math.abs(await k.evaluate(() => document.querySelector('.kb-page').scrollTop) - top0) < 2, 'folding the sections moved the page');
+      await k.click('.kb-list .kb-ch[aria-current="true"] .kb-fold'); await k.waitForTimeout(150);
+      check((await k.$$('.kb-list .kb-sec')).length === rows.length, 'the chevron does not unfold the sections again');
       // search finds a section and opens it; Back returns
       await k.click('.kb-list button[data-look="book:symbols"]'); await k.waitForTimeout(120);
       await k.fill('.kb-search', 'harmonic'); await k.waitForTimeout(150);

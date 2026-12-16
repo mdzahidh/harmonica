@@ -258,13 +258,25 @@ function sectionRows(c: Chapter) {
     btn('kb-sec' + (s.inside ? ' inner' : ''), { 'data-sec': s.id, 'aria-current': String(s.id === at) }, `${BOOK}${c.id}#${s.id}`,
       H('span', {}, s.title), ...(s.mark ? [tag(s.mark)] : [])))));
 }
+/** chapters whose sections the reader folded away in the explorer */
+const folded = new Set<string>();
 function chapterRow(e: Entry) {
   const c = chapter(e.id), here = pageOf(current) === BOOK + e.id;
   const no = H('span', { class: 'kb-ch-no' }, e.no);
   if (!c) return H('li', {}, H('span', { class: 'kb-ch unwritten', 'data-chapter': e.id, title: 'Still to be written' }, no, H('span', {}, e.title)));
-  const b = btn('kb-ch', { 'data-chapter': e.id, 'aria-current': String(here), 'aria-expanded': String(here) }, BOOK + e.id,
-    chev(), no, H('span', {}, c.title), ...(c.draft ? [H('span', { class: 'book-tag', 'data-mark': 'draft' }, 'Draft')] : []));
-  return H('li', {}, b, ...(here ? [sectionRows(c)] : []));
+  // the open chapter's sections show under it; its chevron (a target of its own) folds and unfolds them without
+  // leaving the page, and a click on a folded chapter's row unfolds it again (Zahid, 2026-12-15)
+  const open_ = here && !folded.has(e.id);
+  const fold = H('span', { class: 'kb-fold', 'data-fold': e.id, title: open_ ? 'Fold the sections' : 'Show the sections' }, chev());
+  const b = H('button', { type: 'button', class: 'kb-ch', 'data-chapter': e.id, 'aria-current': String(here), 'aria-expanded': String(open_) },
+    fold, no, H('span', {}, c.title), ...(c.draft ? [H('span', { class: 'book-tag', 'data-mark': 'draft' }, 'Draft')] : []));
+  b.addEventListener('click', ev => {
+    const onFold = (ev.target as Element).closest('.kb-fold');
+    if (here && (onFold || folded.has(e.id))) { folded.has(e.id) ? folded.delete(e.id) : folded.add(e.id); drawList(); return; }
+    if (onFold && !here) folded.delete(e.id);
+    open(BOOK + e.id);
+  });
+  return H('li', {}, b, ...(open_ ? [sectionRows(c)] : []));
 }
 /** the A–Z: the reference articles' titles, in order */
 const bare = (t: string) => t.replace(/^(The|A|An)\s+/i, '');
