@@ -471,6 +471,30 @@ IV7 (4/3 above A, 498.0¢) and as harmonic 7 of E (21/16, 470.8¢) are 27.3¢ ap
 
 ---
 
+## Chapter 22
+
+### `guide-tones` (22) · interactive, the 12-bar strip over two strings of the neck
+
+**Shows.** The strip of `twelve-bars` and, under it, the 4th and 3rd strings of the app's neck from fret 3 to
+fret 8. With a bar picked, the chord's 3 and ♭7 are lit and labeled (note, and "3" or "♭7"); thin arrows from
+the previous bar's two notes show how far each moved, in frets.
+
+**The reader** picks a bar; presses play to hear the form in guide tones alone over a quiet bass (the roots),
+the bar sounding lit; a switch puts B♭7 in bar 12 (the two notes stay; the bass note changes).
+
+**Parameters.** `key=A`.
+
+**Numbers.** Guide tones (3, ♭7): A7 C♯, G; D7 F♯, C; E7 G♯, D; B♭7 D, A♭. On the 4th and 3rd strings: A7
+frets 5 (G) and 6 (C♯); D7 frets 4 (F♯) and 5 (C); E7 frets 6 (G♯) and 7 (D); B♭7 frets 6 (A♭) and 7 (D), the
+same as E7. Moves: A7 → D7, −1 and −1 (bars 4 → 5); D7 → A7, +1 and +1 (6 → 7, 10 → 11); A7 → E7, +1 and +1
+(8 → 9, 11 → 12); E7 → D7, −2 and −2 (9 → 10); E7 → A7, −1 and −1 (12 → 1). On the lower string the note is
+the ♭7 in A7 and the 3 in D7 and E7. With roots: A7 5x56xx, D7 x545xx, E7 x767xx, B♭7 6x67xx.
+`move-diagram from=A7 to=D7`: A held; G → F♯ −1; C♯ → C −1; E → D −2.
+
+**Reuse.** The Blues view's strip and its guide-tone rows (`src/view/bluesMoves.ts`); the neck.
+
+---
+
 ## The sounds (`::listen`)
 
 String tones (the book's tone), on the frets unless "pure" is said. Each is also drawn: by the figure nearest it,
@@ -490,3 +514,5 @@ or as a small strip under the button (the notes as bars; a moving note as a bar 
 | `seventh-pure-fret` | 20 | Pure, 4 s: 220, 275, 330, 385 Hz (harmonics 4, 5, 6, 7 of 55 Hz). Then on the frets, 4 s: 220.00, 277.18, 329.63, 392.00 Hz. Eight harmonics each. |
 | `seven-and-its-fret` | 20 | A plain tone at 770 Hz (harmonic 7 of the 110 Hz string), 2 s; the fretted G5, 783.99 Hz, a string tone, 2 s; both, 3 s (14.0 Hz apart). |
 | `curl` | 21 | A7 (x02020: A2 110.00, E3 164.81, G3 196.00, C♯4 277.18, E4 329.63 Hz) held 6 s in all. Over it C5 (523.25 Hz) at its fret, 2.5 s; then the same C5 gliding up over 1 s to 538.58 Hz (50¢ higher, half way to C♯5 at 554.37 Hz) and held 2.5 s. The glide is drawn as an arc between the two frets. |
+| `guide-tones-alone` | 22 | One chorus, 1.2 s a bar, two string tones a bar over a quiet plain-tone bass on the root. A7: G3 196.00 + C♯4 277.18 Hz (bass A2 110.00). D7: F♯3 185.00 + C4 261.63 (bass D3 146.83). E7: G♯3 207.65 + D4 293.66 (bass E2 82.41). Bars: A7 ×4, D7 ×2, A7 ×2, E7, D7, A7, E7, and a last A7. |
+| `same-shape-two-basses` | 22 | 2 s each. G♯3 207.65 + D4 293.66 Hz over E2 82.41 Hz; then A7 (A2 110.00, G3 196.00, C♯4 277.18). A pause. The same two notes over B♭2 116.54 Hz; then A7. |
