@@ -10,7 +10,7 @@
 
 /* ---- controls */
 .book-figbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.book-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 13px; font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2;
+.book-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 13px; font: inherit; font-size: var(--fs-ui); font-weight: 600; line-height: 1.2;
   color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; }
 .book-btn:hover { background: var(--soft); }
 .book-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
@@ -21,8 +21,8 @@
 .book-btn-main { border-color: var(--accent); }
 .book-btn:not(:has(span)) { padding: 5px 7px; }
 .book-seg { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-.book-seg-k { margin-right: 4px; font-size: 12.5px; font-weight: 600; color: var(--mute); }
-.book-seg button, .book-stops button { min-height: 30px; padding: 4px 11px; font: inherit; font-size: 13.5px; line-height: 1.2; color: var(--ink);
+.book-seg-k { margin-right: 4px; font-size: var(--fs-small); font-weight: 600; color: var(--mute); }
+.book-seg button, .book-stops button { min-height: 30px; padding: 4px 11px; font: inherit; font-size: var(--fs-ui); line-height: 1.2; color: var(--ink);
   background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
 .book-seg button:hover, .book-stops button:hover { background: var(--soft); }
 .book-seg button[aria-pressed="true"], .book-stops button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
@@ -30,10 +30,10 @@
 .book-stops { display: flex; flex-wrap: wrap; gap: 4px; }
 .book-stops button { min-width: 38px; padding: 4px 6px; font-variant-numeric: tabular-nums; }
 .book-range { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.book-readout { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+.book-readout { margin: 0; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-2); font-variant-numeric: tabular-nums; min-height: 1.5em; }
 .book-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .book-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); }
-.book-chip b { min-width: 1.6em; text-align: center; font-size: 14.5px; }
+.book-chip b { min-width: 1.6em; text-align: center; font-size: var(--fs-ui); }
 .book-chip .book-btn { min-height: 28px; padding: 4px 6px; }
 
 /* ---- drawing */
@@ -121,19 +121,19 @@ svg.book-ruler { touch-action: none; user-select: none; -webkit-user-select: non
 .book-vbar { stroke: var(--ink-2); stroke-width: 3.5; stroke-linecap: round; }
 .book-step.now .book-vbar { stroke: var(--accent-strong); }
 .book-cursor { stroke: var(--home); stroke-width: 1.5; }
-.book-steplabel { margin: 4px 0 0; font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.book-steplabel { margin: 4px 0 0; font-size: var(--fs-ui); color: var(--mute); font-variant-numeric: tabular-nums; min-height: 1.4em; }
 /* (the figures' own svg rule sizes every svg in a figure to its width: the controls' icons keep their 16 px) */
 .book-fig svg.book-ic { display: inline-block; width: 16px; height: 16px; flex: none; }
-.book-hint { font-size: 13px; color: var(--mute); }
-.book-divides { margin: 0; padding-left: 1.2em; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.book-hint { font-size: var(--fs-small); color: var(--mute); }
+.book-divides { margin: 0; padding-left: 1.2em; font-size: var(--fs-ui); line-height: 1.5; color: var(--ink-2); }
 .book-divides:empty { display: none; }
 .book-figbox [hidden] { display: none !important; }
 
 /* ---- the intervals at a glance (F37): a table, its rows shaded by scale, the cell sounding lit */
 .book-ivt-scroll { overflow-x: auto; padding-bottom: 12px; }   /* (an overlay scrollbar sits in this gap, clear of the legend) */
-table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.35; }
+table.book-ivt { border-collapse: collapse; width: 100%; font-size: var(--fs-ui); line-height: 1.35; }
 .book-ivt th, .book-ivt td { padding: 6px 8px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
-.book-ivt thead th { font-size: 12px; font-weight: 600; color: var(--mute); border-bottom: 1.5px solid var(--line-strong); white-space: nowrap; }
+.book-ivt thead th { font-size: var(--fs-small); font-weight: 600; color: var(--mute); border-bottom: 1.5px solid var(--line-strong); white-space: nowrap; }
 .book-ivt .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .book-ivt .mid { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .book-ivt tbody th { font-weight: 600; }
@@ -145,17 +145,17 @@ table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-h
 .book-ivt-box { --ivt-up: #2f7d4a; --ivt-near: #9cc63b; --ivt-down: #f2cf3d; max-width: 36rem; }
 /* the harmonic marks: the root's harmonic, a green disc; the root is the note's, a gold square; near, a dashed ring */
 .book-ivt-m { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; vertical-align: middle; }
-.book-ivt-mn { display: inline-grid; place-items: center; min-width: 24px; height: 24px; box-sizing: border-box; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.book-ivt-mn { display: inline-grid; place-items: center; min-width: 24px; height: 24px; box-sizing: border-box; font-size: var(--fs-small); font-weight: 700; font-variant-numeric: tabular-nums; }
 .book-ivt-m.up .book-ivt-mn { border-radius: 50%; background: var(--ivt-up); color: #fff; }
 .book-ivt-m.down .book-ivt-mn { border-radius: 6px; background: var(--ivt-down); color: #2a2a22; box-shadow: inset 0 0 0 1px rgba(120, 90, 0, .35); }
 .book-ivt-m.near .book-ivt-mn { border-radius: 50%; background: var(--ivt-near); color: #1f2a10; }
-.book-ivt-off { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.book-ivt-off { font-size: var(--fs-small); color: var(--ink-2); white-space: nowrap; }
 .book-ivt-none { color: var(--mute); padding-left: 8px; margin-right: 8px; }
-.book-ivt-fam { font-size: 12.5px; color: var(--ink-2); }
+.book-ivt-fam { font-size: var(--fs-small); color: var(--ink-2); }
 .book-ivt-fn { font-size: 0.75em; font-weight: 700; margin-left: 2px; color: var(--accent-strong); line-height: 0; }
-.book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 2px 0 0; font-size: var(--fs-small); color: var(--ink-2); }
 .book-ivt-key { display: inline-flex; align-items: center; }
 .book-ivt-key .book-ivt-m { margin-right: 6px; }
-.book-ivt-notes { margin: 10px 0 0; padding-left: 1.4em; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.book-ivt-notes { margin: 10px 0 0; padding-left: 1.4em; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); }
 .book-ivt-notes li { margin: 1px 0; }
 .book-ivt-notes li::marker { font-weight: 700; color: var(--accent-strong); }

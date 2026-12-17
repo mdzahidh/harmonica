@@ -64,12 +64,12 @@
 .book-kept-dot { fill: var(--accent-strong); }
 
 /* ---- two rulers */
-.book-figtitle { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--mute); text-transform: uppercase; }
+.book-figtitle { margin: 0; font-size: var(--fs-small); font-weight: 700; letter-spacing: .02em; color: var(--mute); text-transform: uppercase; }
 .book-rulers { display: grid; gap: 12px; }
 .book-ruler-col { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 .book-ruler-col.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.book-ruler-col h4 { margin: 0 0 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
-.book-prices { margin: 6px 0 0; padding-left: 1.1em; font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.book-ruler-col h4 { margin: 0 0 6px; font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+.book-prices { margin: 6px 0 0; padding-left: 1.1em; font-size: var(--fs-ui); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
 /* ---- chord grids (Part IV) */
 .book-grips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -79,7 +79,7 @@
 .book-grip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .book-grip.avoid { border-style: dashed; border-color: var(--warn); }
 .book-grip .book-grid { width: 156px; height: auto; display: block; }
-.book-grip-note { font-size: 12.5px; color: var(--ink-2); text-align: center; max-width: 160px; line-height: 1.3; }
+.book-grip-note { font-size: var(--fs-small); color: var(--ink-2); text-align: center; max-width: 160px; line-height: 1.3; }
 .book-grip-note.warn { color: var(--warn); font-weight: 600; }
 .book-grid-title { font-size: 14px; font-weight: 700; fill: var(--ink); }
 .book-grid-sub { font-size: 12px; font-weight: 600; fill: var(--mute); }
@@ -95,14 +95,14 @@
 /* ---- the chord-scale strip */
 .book-chips35 { display: flex; flex-wrap: wrap; gap: 6px; }
 .book-chip35 { display: inline-grid; justify-items: center; min-width: 46px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--card); }
-.book-chip35 b { font-size: 16px; }
-.book-chip35 small { font-size: 12.5px; font-weight: 600; color: var(--mute); }
+.book-chip35 b { font-size: var(--fs-body); }
+.book-chip35 small { font-size: var(--fs-small); font-weight: 600; color: var(--mute); }
 .book-chip35.tone { border: 2.5px solid var(--accent-strong); }
 .book-chip35.avoid { border: 2px dashed var(--warn); background: var(--warn-bg); }
 
 /* ---- the added note's roughness */
 .book-rbars { display: grid; gap: 4px; max-width: 520px; }
-.book-rbar { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.book-rbar { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 8px; font-size: var(--fs-ui); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .book-rbar i { display: block; height: 10px; border-radius: 5px; background: var(--line-strong); }
 .book-rbar.now i { background: var(--warn); }
 .book-rbar.now span { font-weight: 700; color: var(--ink); }
