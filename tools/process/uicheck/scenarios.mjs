@@ -399,6 +399,33 @@ export const SCENARIOS = [
       check(await title(pg) === 'A', `the chord picked is "${await title(pg)}", not A`); } },
 
   // (F31, decisions 33–34)
+  { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
+    async run(t) { const pg = await t.open('/', { init: COUNT });
+      const at = () => pg.evaluate(() => ({ h: document.querySelector('.kb-page h2')?.textContent.trim(), y: document.querySelector('.kb-page').scrollTop, open: !document.querySelector('aside.kb').hidden }));
+      await pg.click('button.kb-open'); await pg.click('button[data-chapter="ch05"]'); await pg.waitForTimeout(200);
+      const show = pg.locator('.kb-page button.book-show').first();
+      await show.scrollIntoViewIfNeeded(); await pg.waitForTimeout(250);
+      const before = await at();
+      check(before.y > 200, `the chapter did not scroll down (${before.y}px)`);
+      await show.click(); await pg.waitForTimeout(300);
+      check(!(await at()).open, 'the "Show me" did not close the book');
+      await pg.click('button.kb-open'); await pg.waitForTimeout(300);
+      const again = await at();
+      check(again.h === before.h, `the book reopened at "${again.h}", not "${before.h}"`);
+      check(Math.abs(again.y - before.y) < 40, `the book reopened at ${again.y}px down the page, not ${before.y}px`);
+      await pg.reload(); await pg.waitForTimeout(400);
+      await pg.click('button.kb-open'); await pg.waitForTimeout(400);
+      check((await at()).h === before.h, `after a reload the book opened at "${(await at()).h}", not "${before.h}"`);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+      await pg.locator('button.info').first().click(); await pg.waitForTimeout(200);
+      const more = pg.locator('.info-pop button.info-more');
+      check(await more.isVisible(), 'the first ⓘ has no "More in the book"');
+      await more.click(); await pg.waitForTimeout(400);
+      const back = pg.locator('aside.kb button[aria-label="Back"]');
+      check(await back.isVisible(), 'opened from the app at a term, the book has no Back to the place left');
+      await back.click(); await pg.waitForTimeout(300);
+      check((await at()).h === before.h, `Back went to "${(await at()).h}", not the place left ("${before.h}")`); } },
+
   { name: 'book-levels', does: 'At Beginner, open Chapter 1: a section above the level (an Advanced one where the chapter has one) is folded to its heading, its level tag and its teaser in italics, with a drawn chevron; one click on it opens it. The math is folded at every level. "Open everything" opens every section, the math too, is still on when the chapter is opened again, and folds back to the level. Once a math section is opened, the math starts open the next time the chapter is opened; closing one folds it again next time. A "Show me on the neck", where the chapter has one, opens the Key view with the neck showing that chord.',
     async run(t) { const pg = await t.open('/');
       const chapter = async () => { await pg.click('button.kb-open'); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };

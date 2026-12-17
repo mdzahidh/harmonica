@@ -17,6 +17,21 @@ describe('the book loads apart from the main screen (F47)', () => {
     expect(kb.kbAt()).toMatch(/^book:ch01/);
     kb.close();
   });
+  it('F61: the book opens again where the reader left it; opened from the app elsewhere, Back returns there', async () => {
+    const kb = await import('../src/view/kbLink').then(l => l.loadBook());
+    kb.open('book:ch05#five-limit'); kb.close();
+    kb.open();
+    expect(kb.kbAt()).toBe('book:ch05#five-limit');
+    expect(localStorage.getItem('tonnetz-book-place')).toBe('book:ch05#five-limit');
+    kb.close();
+    kb.open('harmonics');                          // an ⓘ in the app: the book opens at its article
+    expect(kb.kbAt()).toMatch(/^book:ch01/);
+    const back = document.querySelector<HTMLButtonElement>('aside.kb button[aria-label="Back"]')!;
+    expect(back.hidden).toBe(false);
+    back.click();
+    expect(kb.kbAt()).toBe('book:ch05#five-limit');
+    kb.close();
+  });
   it('the main screen imports the book only through kbLink, and kbLink only by a dynamic import', () => {
     for (const f of ['main', 'info', 'guide', 'keyBasics', 'bluesPanel']) {
       const src = readFileSync(`src/view/${f}.ts`, 'utf8');

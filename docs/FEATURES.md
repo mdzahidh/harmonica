@@ -119,7 +119,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| kb-drawer | The knowledge base is the book (decision 39): a drawer over the app, opening on the book's own start page, with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13 |
+| kb-drawer | The knowledge base is the book (decision 39): a drawer over the app, opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16 |
 | kb-links | Every link in the app (ⓘ "More", help cards, panel terms, `[[kb:]]`) lands on the section of the book that tells it, or the term's entry in the lookup (`kb.ts` `resolve`, `sections.ts`) | KB-12 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |

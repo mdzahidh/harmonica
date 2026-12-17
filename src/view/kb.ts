@@ -167,16 +167,28 @@ const sectionOf = (a: string) => a.match(/#([\w-]+)$/)?.[1] ?? '';
 /** the chapter on the page stops its sound and motion when the page changes */
 let leave = () => {};
 
-/** open the book at an address or an article (none, or one not there: its start page with the contents) */
+/** where the reader left the book (F61): the address, how far down the page, and the level it was drawn at. The
+ *  book opens there again, this session or the next (the address is remembered as the mute is) */
+let left: { at: string; scroll: number; level: Level } | null = null;
+const PLACE = 'tonnetz-book-place';
+const savedPlace = () => { try { return localStorage.getItem(PLACE); } catch { return null; } };
+
+/** open the book at an address or an article (none: where the reader left it, or its start page with the contents) */
 export function open(id?: string, push = true) {
   const fresh = drawer.hidden;
-  if (fresh) { opener = document.activeElement; history = []; current = START; }
+  let back = false;   // the book reopens where it was left, at the same scroll if the level is the same
+  if (fresh) {
+    opener = document.activeElement; current = left?.at ?? savedPlace() ?? START;
+    if (id === undefined) { id = current; back = true; }
+  }
   let next = resolve(id);
   const pg = pageOf(next), c = chapterAt(pg);
   const a = pg.startsWith(ENTRY) ? ARTICLES.get(pg.slice(ENTRY.length)) ?? null : null;
   const known = c || a || (pg === SYMBOLS_AT && SYMBOLS) || pg === TERMS_AT;
   if (!known) next = START;
-  if (push && !fresh && current !== next) history.push(current);
+  // (opened from the app at another place, Back returns to where the reader left the book)
+  if (push && current !== next && !(fresh && pageOf(current) === START)) history.push(current);
+  if (history.length > 50) history.splice(0, history.length - 50);
   const samePage = !fresh && pageOf(current) === pageOf(next) && next !== START;
   current = next;
   drawer.hidden = false; scrim.hidden = false;
@@ -191,9 +203,13 @@ export function open(id?: string, push = true) {
   backBtn.hidden = !history.length;
   drawList();
   const sec = sectionOf(next);
-  if (sec) reveal(sec); else { if (samePage) page.scrollTop = 0; (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true }); }
+  if (back && known && left && left.at === next && left.level === bookHooks.level()) {
+    page.scrollTop = left.scroll; spyHold = performance.now() + 500;
+    (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true });
+  } else if (sec) reveal(sec, !back); else { if (samePage) page.scrollTop = 0; (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true }); }
 }
 export function close() {
+  if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } }
   leave(); leave = () => {}; stopAll(); closeCard();
   drawer.hidden = true; scrim.hidden = true;
   document.documentElement.classList.remove('kb-on');
@@ -213,14 +229,13 @@ search.addEventListener('keydown', e => {   // Enter opens the first match
 /** the element a section id names on the page (a heading, a marked section, a symbol's or a term's row) */
 const target = (sec: string) => page.querySelector(`[data-sec="${CSS.escape(sec)}"], [data-term="${CSS.escape(sec)}"]`) as HTMLElement | null;
 /** scroll the page to a section, opening the folded sections it is in, and light it briefly */
-function reveal(sec: string) {
+function reveal(sec: string, flash = true) {
   const el = target(sec);
   if (!el) return;
   for (let d: Element | null = el; d && d !== page; d = d.parentElement) if (d instanceof HTMLDetailsElement) d.open = true;
   const top = el.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop - 12;
   page.scrollTop = Math.max(0, top);
-  el.classList.remove('kb-flash'); void el.offsetWidth; el.classList.add('kb-flash');
-  window.setTimeout(() => el.classList.remove('kb-flash'), 1800);
+  if (flash) { el.classList.remove('kb-flash'); void el.offsetWidth; el.classList.add('kb-flash'); window.setTimeout(() => el.classList.remove('kb-flash'), 1800); }
   // (the scroll this makes does not move the reader's place: a section near the page's end cannot reach its top)
   spyHold = performance.now() + 500;
   const c = chapterAt(current);

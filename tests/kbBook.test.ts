@@ -83,7 +83,7 @@ describe('the knowledge base is the book: the drawer', () => {
     expect(d.classList.contains('kb-flash')).toBe(true);
   });
   it('the explorer lists every chapter the build shows, the open chapter’s sections, and the lookup', () => {
-    open();
+    open('');   // the start page (a bare open() returns to where the reader left the book, F61)
     const listed = [...explorer().querySelectorAll<HTMLElement>('button.kb-ch[data-chapter]')].map(b => b.dataset.chapter);
     for (const c of CHAPTERS) expect(listed, c.id).toContain(c.id);
     expect(explorer().querySelectorAll('.kb-sec').length).toBe(0);
