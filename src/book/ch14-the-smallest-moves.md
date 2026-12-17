@@ -17,11 +17,9 @@ absorbs: [moves@flips, halfSteps@one-fret, vl@vl, readings@in-a-key]
 
 ## One finger
 
-Play a C chord on the top three strings only: xxx010. Now put one finger on the G string at the 2nd fret: xxx210. That is A minor.
+Play a C chord on the top three strings only: xxx010. Now put one finger on the G string at the 2nd fret: xxx210. That is A minor: one finger moved, and two notes never stopped ringing.
 
-One finger moved two frets. Two notes never stopped ringing. The chord changed completely, and your hand hardly did.
-
-How do you find changes like that on purpose?
+The chord changed completely, and your hand hardly did. How do you find changes like that on purpose?
 
 ## Flip the triangle
 
@@ -62,13 +60,7 @@ Each flip turns a triangle upside down, so each turns major into minor, or minor
 
 **L is leading-tone exchange.** The root, C, is exchanged for the note a half step under it, B. In the key of C that note is the leading tone (Chapter 11).
 
-From a minor chord each flip runs backward. Start on A minor, A C E:
-
-| Flip | The note that moves | You reach |
-|---|---|---|
-| P | C up one fret to C♯ | A major |
-| R | A down two frets to G | C major |
-| L | E up one fret to F | F major |
+From a minor chord each flip runs backward. From A minor, A C E: P raises C one fret to C♯ (A major), R lowers A two frets to G (C major), and L raises E one fret to F (F major).
 
 :::
 
@@ -76,15 +68,9 @@ From a minor chord each flip runs backward. Start on A minor, A C E:
 
 Out of any key, a flip is just a voice moving: two notes stay, one steps. Inside a key, some flips land on chords with a job, and then the move has a meaning of its own.
 
-| In the key of C | The flip | What it is in the key |
-|---|---|---|
-| Am to C | R | vi to I: the relative minor goes back home |
-| F to Am | L | IV to vi: from the chord that moves away to the key's relative minor |
-| C to Am | R | I to vi: home to its stand-in |
+In the key of C, R from Am to C is vi to I: the relative minor goes back home. R from C to Am is I to vi: home to its stand-in. L from F to Am is IV to vi. And in a minor key, P on the home chord, i to I, is the Picardy third of [[ch13]]: Am to A at an ending.
 
-And in a minor key, P on the home chord, i to I, is the Picardy third of Chapter 13: Am to A at an ending.
-
-The app lists these under a chord's moves only where the key gives the flip such a reading. The other flips read the same in every key.
+In the app, a flip carries such a reading only where the key gives it one.
 
 :::
 
@@ -92,13 +78,7 @@ The app lists these under a chord's moves only where the key gives the flip such
 
 Going up from the root, a major chord's three notes are 4, 3 and 5 frets apart: C to E, E to G, and G up to the next C. They add up to 12.
 
-Each note sits between two of those gaps. A flip moves the note until its two gaps have changed places. So the note travels the difference between them.
-
-| Flip | The note | Its two gaps | It moves |
-|---|---|---|---|
-| P | E | 4 below, 3 above | 4 − 3 = 1 fret |
-| L | C | 5 below, 4 above | 5 − 4 = 1 fret |
-| R | G | 3 below, 5 above | 5 − 3 = 2 frets |
+Each note sits between two of those gaps. A flip moves the note until its two gaps have changed places, so the note travels the difference between them. P moves E, with 4 below and 3 above: 4 − 3 = 1 fret. L moves C, with 5 below and 4 above: 1 fret. R moves G, with 3 below and 5 above: 5 − 3 = 2 frets.
 
 A minor chord has the same three gaps in another order (3, 4, 5), so the same holds there.
 
@@ -114,7 +94,7 @@ They come from **neo-Riemannian theory**, named after the German theorist Hugo R
 
 P moves the smallest distance of all: one note, one fret. But look at which note.
 
-In [[ch03]] a major chord stood on planks 4, 5 and 6 of its own root's platform. P takes the 3rd off its plank. The root and the 5th still agree with each other, and the chord no longer fuses onto its own root so firmly.
+In [[ch03]] a major chord stood on three neighboring planks of its own root's platform. P takes the 3rd off its plank. The root and the 5th still agree with each other, and the chord no longer fuses onto its own root so firmly.
 
 So one fret is enough to change a chord's whole character. A small move for the hand is not always a small change in the chord.
 
@@ -183,30 +163,17 @@ Each has a VL of 1, the smallest a change can have. The app marks them on the ma
 
 :::
 
-## Now on your guitar
+## What this changes
 
-Stay on the top three strings, and move one finger at a time.
-
-| Chord | Grip | What moved |
-|---|---|---|
-| C | xxx010 | |
-| Am | xxx210 | G up two frets to A: the flip R |
-| F | xxx211 | E up one fret to F: the flip L |
-| Dm | xxx231 | C up two frets to D: the flip R |
-
-Four chords, and three single moves between them. Play it slowly and listen to the two notes that ring through each change.
+You stop jumping between chord shapes and start looking for the note that has to move. On the top three strings, play C, Am, F, Dm, one finger at a time: xxx010, xxx210, xxx211, xxx231. That is three flips in a row, R, L and R, and two notes ring through every change.
 
 ::figure neck-triads key=C chords=C,Am,F,Dm set=3-1
   > The same four chords on the top three strings, as the app's neck draws them. Step from one to the next: the two notes that stay are joined, and the one that moves is marked with its frets.
 
-## What this changes
-
-You stop jumping between chord shapes and start looking for the note that has to move.
-
-That is how an accompaniment turns smooth. The chords are the same. What changes is that each voice inside them now walks a step where it used to leap.
+That is how an accompaniment turns smooth. The chords are the same; each voice inside them now walks a step where it used to leap.
 
 ::show map key=C chord=C
-  > Opens the map in the key of C with the C chord picked. The panel lists its three flips, and the map marks them P, R and L. Click one, then flip again from where you land.
+  > Opens the map in the key of C with the C chord picked and its three flips marked P, R and L. Click one, then flip again from where you land.
 
 ## Next: being pulled
 
@@ -215,7 +182,7 @@ The flips are gentle. Nothing in them insists. But some changes sound like they 
 ## Try it
 
 - **Ear** Play "Hear the three flips from C" with your eyes shut. For each pair, say whether the top, the middle or the bottom note moved.
-- **Neck** Play C, Am, F and Dm on the top three strings, one finger at a time. Then play them backward.
+- **Neck** Play C, Am, F and Dm on the top three strings, one finger at a time, slowly, listening to the two notes that ring through each change. Then play them backward.
 - **Neck** From C, flip P, then L, then R, and name each chord you land on. (C minor, A♭, F minor.) *(Intermediate)*
 - **Figure** In the flip figure, flip the chord over each of its three edges in turn, and say the letter before you click.
 - **Figure** In the flip figure, find the one flip that moves its note two frets. From a minor chord, which note is it? (R; the root.) *(Advanced)*
@@ -225,11 +192,9 @@ The flips are gentle. Nothing in them insists. But some changes sound like they 
 
 ## In short
 
-{worked out} Flipping a triangle over an edge keeps two notes and moves the third: one fret for P and L, two for R. Each flip swaps major and minor. VL adds up the frets every note moves, by the shortest way, with the pairing that makes the total smallest: 1 for P and L, 2 for R, 3 from C to F or to G.
+{worked out} Flipping a triangle over an edge keeps two notes and moves the third, one fret for P and L and two for R, and turns major into minor or back. VL adds up the frets every note moves, paired the cheapest way: 3 from C to F or to G.
 
-{hearing research} Nothing new. P moves the 3rd off the root's series, which is why one fret changes the chord's character (Chapter 3).
-
-{practice} Voice leading is the craft of keeping each note's steps small. The letters P, R and L are neo-Riemannian theory's names. VL is this app's own count.
+{practice} Voice leading is the craft of keeping each note's steps small. P, R and L are neo-Riemannian theory's names; VL is this app's own count.
 
 <!-- sources (checked 2026-12-15):
 - Neo-Riemannian theory: https://en.wikipedia.org/wiki/Neo-Riemannian_theory (named after Hugo Riemann (1849–1919); ideas credited to "David Lewin, Brian Hyer, Richard Cohn, and Henry Klumpenhouwer"; the revival "originated with David Lewin"; "The P transformation exchanges a triad for its parallel", "The R transformation exchanges a triad for its relative", "The L transformation exchanges a major triad for its mediant, or a minor triad for its submediant").

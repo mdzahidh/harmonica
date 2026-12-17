@@ -37,7 +37,7 @@ describe('Chapters 15 to 17 say of the panels only what the panels do', () => {
   it('every panel section the chapters name in quotes is a section of the panel', () => {
     const heads = new Set(['Dm', 'G', 'D♭'].flatMap(n => [...panel(n, 'advanced').secs.keys()]));
     const quoted = [...(ch15 + ch16).matchAll(/under "([^"]+)"/gi)].map(m => m[1]);
-    expect(quoted.sort()).toEqual(['Smoothest moves', 'Where it goes']);
+    expect(quoted.sort()).toEqual(['Where it goes']);   // F60: ch15's app-manual fold on the list (and its "Smoothest moves") cut
     for (const q of quoted) expect(heads.has(q), q).toBe(true);
   });
   it('RR3E1: the three flips are under "Smoothest moves" at every level', () => {

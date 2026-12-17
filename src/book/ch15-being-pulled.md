@@ -17,18 +17,16 @@ absorbs: [into@into, toAny@portable, sub@sub, keys@keys]
 
 ## Passing through, or arriving
 
-Play C, then D minor. Nothing is wrong with it. D minor is simply the next chord.
+Play C, then D minor: D minor is simply the next chord. Now play C, A7, D minor. This time D minor *arrives*: A7 leans, and D minor is where it lands.
 
-Now play C, then A7, then D minor. This time D minor *arrives*. Something before it was leaning, and D minor is where it lands.
+But A7 is not a chord of the key of C. So where does it come from, and why does it work?
 
 ::listen with-its-dominant "Hear D minor reached two ways"
   > First C, then D minor. Then C, A7, D minor. The last chord is the same both times.
 
-A7 is not a chord of the key of C. So where did it come from, and why does it work?
-
 ## The pull is portable {#portable}
 
-Chapter 11 found what makes G7 lean toward C. Three things:
+G7 leans toward C for three reasons ([[ch11]]):
 
 - its root, G, is a 5th above C;
 - its 3, B, is one fret under C, and rises to it;
@@ -50,6 +48,11 @@ Into D minor, in the key of C.
 3. Its 3 is C♯, one fret under D. It rises to D.
 4. Its ♭7 is G, just above F. It falls to F.
 5. C♯ is the one note here that the key of C does not have. It is borrowed, for one chord, to make D sound like home.
+
+On open chords, play C, A7, Dm, G7, C: two pulls in a row, A7 into D minor, then G7 into C.
+
+::figure chord-grids chords=C,A7,Dm,G7
+  > C (x32010), A7 (x02020), D minor (xx0231) and G7 (320001).
 
 ## A dominant for every chord
 
@@ -76,15 +79,7 @@ Look at the row for F. C7 is the home chord itself with one note added, B♭. Ad
 
 Each of these chords is the V7 *of* some chord in the key, and that is how it is written: the numeral V7, a slash, and the numeral of the chord it leads to.
 
-**V7/ii** is read "five-seven of two". In C it is A7, the dominant 7th of D minor.
-
-| Written | Read | In C |
-|---|---|---|
-| V7/ii | five-seven of two | A7 |
-| V7/iii | five-seven of three | B7 |
-| V7/IV | five-seven of four | C7 |
-| V7/V | five-seven of five | D7 |
-| V7/vi | five-seven of six | E7 |
+**V7/ii** is read "five-seven of two". In C it is A7, the dominant 7th of D minor. Likewise V7/iii is B7, V7/IV is C7, V7/V is D7 and V7/vi is E7.
 
 Between two numerals, the slash reads "of". The numeral on the left is counted in the key of the chord on the right, not in the home key.
 
@@ -92,13 +87,11 @@ Between two numerals, the slash reads "of". The numeral on the left is counted i
 
 :::intermediate Visiting, or moving in {#keys} | When does a borrowed dominant change the key?
 
-A secondary dominant makes its target sound like home for a moment, and then the music goes on in the old key. The standard word is **tonicization**.
-
-If the music stays, and the new chord keeps behaving like home, the key has changed. That is a **modulation**.
+A secondary dominant makes its target sound like home for a moment, and then the music goes on in the old key: a **tonicization**. If the music stays, and the new chord keeps behaving like home, the key has changed: a **modulation**.
 
 The smoothest door between two keys is a chord both of them have, a **pivot chord**. A major chord belongs to three major keys, as I, IV and V: C is I in C, IV in G and V in F. A minor chord belongs to three as ii, iii and vi: D minor is ii in C, iii in B♭ and vi in F.
 
-Each belongs to minor keys too. C is ♭III in A minor, ♭VI in E minor and ♭VII in D minor, and it is the V of F minor, whose raised 7 is its E. D minor is i in D minor, iv in A minor and v in G minor.
+Each belongs to minor keys too: C is ♭III in A minor, ♭VI in E minor, ♭VII in D minor, and V in F minor (with its raised 7, E); D minor is i in D minor, iv in A minor and v in G minor.
 
 So play D minor as ii of C, follow it with C7, and land on F. You have walked through a door the two keys share.
 
@@ -108,7 +101,7 @@ So play D minor as ii of C, follow it with C7, and land on F. You have walked th
 
 In every dominant 7th, the two notes that carry the pull are its 3 and its ♭7. They are six frets apart: a tritone.
 
-The tritone is the middle fret of [[ch05]], and it has a property no other interval has. Six frets is half of twelve. Go up six frets from B and you reach F. Go up six more and you are on B again. Turned upside down, a tritone is still a tritone.
+The tritone is the middle fret of [[ch05]]: six frets, half of twelve. Go up a tritone from B and you reach F; go up another and you are on B again. Turned upside down, a tritone is still a tritone.
 
 That means the same two frets can be the 3 and ♭7 of *two* chords. In G7 they are B and F. Count six frets from G and you reach D♭, and D♭7 is D♭, F, A♭, C♭. Its 3 is F. Its ♭7 is C♭, which is B's fret.
 
@@ -119,6 +112,8 @@ So D♭7 leans on C just as G7 does. Trading one for the other is the **tritone 
 
 ::listen tritone-swap "Hear G7 traded for D♭7"
   > D minor, G7, C. Then D minor, D♭7, C. The two middle chords share B and F. Listen to the lowest note: in the second, it walks down one fret at a time.
+
+On the guitar, take the shape of an open C7, move it up one fret and leave out the top string: x4342x. Play Dm, D♭7, C, and the bass goes D, D♭, C.
 
 :::advanced The tritone substitution {#sub} | Why can D♭7 stand in for G7?
 
@@ -157,49 +152,20 @@ So the pair {r + 4, r + 10} belongs to both chords, with 3 and ♭7 exchanged. I
 
 :::
 
-## Now on your guitar
-
-Open chords first.
-
-::figure chord-grids chords=C,A7,Dm,G7
-  > C (x32010), A7 (x02020), D minor (xx0231) and G7 (320001).
-
-Play C, A7, Dm, G7, C. Two pulls in a row: A7 into D minor, then G7 into C.
-
-Now trade G7 for D♭7. Take the shape of an open C7 and move it up one fret, leaving out the top string: x4342x. Play Dm, D♭7, C, and listen to the bass. It goes D, D♭, C.
-
 ## What leads into a chord {#into}
 
-A chord's own dominant is the strongest way into it. It is not the only one.
+A chord's own dominant is the strongest way into it, but not the only one. What else leads there depends on the chord's job in the key.
 
-Pick any chord in the app and the panel lists what leads there: its own dominant 7th first, then the chords of the key that usually come before it. At Advanced it adds the tritone substitute.
+Home is reached by cadences: V7 to I, and IV to I ([[ch11]]). Any other chord is reached by the key's usual flow, from home to IV or ii, on to V and back, and by its own dominant 7th. So G is approached one way in G major, where it is home, another in C major, where it is V, and another in A minor, where it is ♭VII.
 
-{practice} The order of the list is the app's own ranking for the key, drawn from how tonal harmony and pop harmony are taught. It is a guide to what players reach for. It is not a measurement, and it is not an order of strength: a chord's own dominant 7th is often the last row.
+In the app, a chord's panel lists what leads there: its own dominant 7th first, then the chords of the key that usually come before it, in the app's own order. At Advanced it adds the tritone substitute.
 
 ::show map key=C chord=Dm
-  > Opens the map in the key of C with D minor picked. The panel lists what leads into it. A7 is first in the list: click it, and see C♯ drawn outside the key.
-
-:::intermediate The list, read | Why is the same chord reached differently in different keys?
-
-Because what leads into a chord depends on its job in the key.
-
-**Home** is reached by cadences: V7 to I, and IV to I (Chapter 11).
-
-**Any other chord** is reached by the usual flow of a key, from home to IV or ii, on to V, and back; and by its own dominant 7th, which makes it sound like home for a moment.
-
-So G is approached one way in G major, where it is home, another in C major, where it is V, and another in A minor, where it is ♭VII.
-
-The app lists first the moves most used in the key, and with them the chord's own dominant 7th. The three flips of [[ch14]] are listed apart, under "Smoothest moves": each works in both directions, whatever the key.
-
-{practice} Some rows carry names from rock and pop analysis, not from the common-practice textbooks: Mixolydian, subtonic, Aeolian cadence. A label in lower case ("rock cadence", "Pachelbel step") is the app's own description, not a textbook term.
-
-:::
+  > Opens the map in the key of C with D minor picked. Click A7, first in the list, and see C♯ drawn outside the key.
 
 ## What this changes
 
-Any chord can be made a destination. You add one chord in front of it.
-
-And the outside notes in a song stop being accidents. A C♯ in the key of C is usually on its way to D.
+Any chord can be made a destination: add one chord in front of it. And the outside notes in a song stop being accidents. A C♯ in the key of C is usually on its way to D.
 
 ## Next: color from outside the key
 
@@ -218,11 +184,9 @@ Secondary dominants leave the key in order to point back into it. But some outsi
 
 ## In short
 
-{worked out} A dominant 7th a 5th above any major or minor chord has its 3 one fret under that chord's root. In C the five secondary dominants are A7, B7, C7, D7 and E7; they borrow C♯, D♯ and F♯, B♭, F♯, and G♯. A dominant 7th's 3 and ♭7 are a tritone, and the chord six frets away has the same two frets with the jobs exchanged. Tuned pure the two readings are 582.5¢ and 617.5¢; the fret's 600¢ is exactly between.
+{worked out} A dominant 7th a 5th above any major or minor chord leads into it, its 3 rising one fret to the chord's root; in C these secondary dominants borrow C♯, D♯ and F♯, B♭, F♯, and G♯. A dominant 7th's 3 and ♭7 form a tritone, and the dominant 7th six frets away holds the same two frets with their jobs exchanged: the tritone substitution.
 
-{hearing research} Nothing new is claimed here.
-
-{practice} That a dominant 7th resolves down a 5th is tonal music's habit (Chapter 11). Secondary dominants, tonicization and pivot chords are its standard terms; the tritone substitution is jazz practice. The order in which the app lists the ways into a chord is the app's own.
+{practice} That a dominant 7th resolves down a 5th is tonal music's habit; secondary dominants, tonicization and pivot chords are its standard terms, and the tritone substitution is jazz practice.
 
 <!-- checked 2026-12-15 (review RR3E): "subV7" as the usual written form (Berklee and jazz-theory texts use subV7 or SubV; confirmed from memory of those texts, no source opened). -->
 <!-- verify: The outline lists the tritone's "fits two series equally well" as hearing research; no source was checked, so the chapter gives it as arithmetic (582.5¢ and 617.5¢ around 600¢) and claims nothing about what listeners hear. -->
