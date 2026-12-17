@@ -369,7 +369,7 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
     expect(markWords(rows[5].marks[0])).toBe('the root is this note’s harmonic 3');
     // Chapter 5's family words beside the mark: the 4 and the ♭6 are the root's parents; the 6 and the ♭3 its siblings,
     // under the 4 (C and A are F's harmonics 3 and 5) and under the ♭6 (C and E♭ are A♭'s harmonics 5 and 3) (F56)
-    expect(rows.map(r => r.family ?? '')).toEqual(['', '', '', 'sibling, under the ♭6', '', 'parent', '', '', 'parent', 'sibling, under the 4', '', '', '']);
+    expect(rows.map(r => r.family ?? '')).toEqual(['', '', '', 'sibling, parent: minor 6th', '', 'parent', '', '', 'parent', 'sibling, parent: perfect 4th', '', '', '']);
     const fr = (r: number) => ((Math.round(1200 * Math.log2(r) / 100) % 12) + 12) % 12;
     expect([fr(4 / 3 / 1), fr(4 / 3 * 3 / 2) % 12, fr(4 / 3 * 5 / 4)]).toEqual([5, 0, 9]);   // F; F's 3 = C; F's 5 = A
     expect([fr(8 / 5), fr(8 / 5 * 5 / 4) % 12, fr(8 / 5 * 3 / 2)]).toEqual([8, 0, 3]);        // A♭; its 5 = C; its 3 = E♭

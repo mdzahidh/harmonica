@@ -17,6 +17,8 @@ import './figures.css';
 import type { BookState } from './state';
 
 const DEGREE = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7', '8'];
+/** a parent named by its interval over the root (the 4 and the ♭6 are the two a sibling can have, odd parts ≤ 9) */
+const NAME: Record<number, string> = { 5: 'perfect 4th', 8: 'minor 6th' };
 /** the fret against the pure note, in words: d = pure − fret; the pure note below the fret means the fret is sharp
  *  (the map's hover says the same d as "the pure note is … below it": againstFret) */
 export const fretWords = (d: number) => (Math.abs(d) < 0.05 ? 'exact' : `${Math.abs(d).toFixed(1)}¢ ${d < 0 ? 'sharp' : 'flat'}`);
@@ -64,7 +66,7 @@ export function marksOf(f: number, [n, d]: Ratio): Mark[] {
 export function familyOf([n, d]: Ratio): string | undefined {
   const note = oddPart(n).odd, root = oddPart(d).odd;
   if (note === 1 && root > 1 && root <= HIGHEST) return 'parent';
-  if (note > 1 && root > 1 && Math.max(note, root) <= HIGHEST) return `sibling, under the ${DEGREE[((-Math.round(ct(root) / 100)) % 12 + 12) % 12]}`;
+  if (note > 1 && root > 1 && Math.max(note, root) <= HIGHEST) return `sibling, parent: ${NAME[((-Math.round(ct(root) / 100)) % 12 + 12) % 12]}`;
   return undefined;
 }
 /** the marks, and the family word where it belongs: "parent" only beside a parent's mark (the ♭7, whose mark is harmonic
