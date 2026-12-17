@@ -331,45 +331,49 @@ describe('the figures in a page: drawn, answering, playing what they draw', () =
 });
 
 describe('Chapter 5: the intervals at a glance (F37)', () => {
-  it('every row, from the core: degree, ratio, cents, tie, the fret in words, TD₁₂, the scales', async () => {
-    const { intervalRows, nearest, fretWords } = await import('../src/book/figures/intervalTable');
-    const { pcTD, STEPS: S } = await import('../src/core/cd');
+  it('every row, from the lattice: interval, degree, the pure 5-limit ratio, its odd limit, the fret in words, the scales', async () => {
+    const { intervalRows, nearest, fretWords, oddLimit } = await import('../src/book/figures/intervalTable');
+    const { STEPS: S } = await import('../src/core/cd');
     const { againstFret } = await import('../src/view/notes');
     const rows = intervalRows();
-    const want: [string, string, string, number, string, string, string, string][] = [
-      ['1', 'perfect unison', '1/1', 0.0, '1 : 1', 'the root', 'exact', 'both'],
-      ['♭2', 'minor 2nd', '16/15', 111.7, '15 : 1', 'the root is its harmonic 15', '11.7¢ flat', ''],
-      ['2', 'major 2nd', '9/8', 203.9, '1 : 9', 'the root’s harmonic 9', '3.9¢ flat', 'both'],
-      ['♭3', 'minor 3rd', '6/5', 315.6, '5 : 3', 'harmonics 5 and 3 of a hidden note (A♭)', '15.6¢ flat', 'minor'],
-      ['3', 'major 3rd', '5/4', 386.3, '1 : 5', 'the root’s harmonic 5', '13.7¢ sharp', 'major'],
-      ['4', 'perfect 4th', '4/3', 498.0, '3 : 1', 'the root is its harmonic 3', '2.0¢ sharp', 'both'],
-      ['♯4 / ♭5', 'augmented 4th / diminished 5th (the tritone)', '45/32', 590.2, '1 : 45', 'the root’s harmonic 45', '9.8¢ sharp', ''],
-      ['5', 'perfect 5th', '3/2', 702.0, '1 : 3', 'the root’s harmonic 3', '2.0¢ flat', 'both'],
-      ['♭6', 'minor 6th', '8/5', 813.7, '5 : 1', 'the root is its harmonic 5', '13.7¢ flat', 'minor'],
-      ['6', 'major 6th', '5/3', 884.4, '3 : 5', 'harmonics 3 and 5 of a hidden note (F)', '15.6¢ sharp', 'major'],
-      ['♭7', 'minor 7th', '16/9', 996.1, '9 : 1', 'the root is its harmonic 9', '3.9¢ sharp', 'minor'],
-      ['7', 'major 7th', '15/8', 1088.3, '1 : 15', 'the root’s harmonic 15', '11.7¢ sharp', 'major'],
-      ['8', 'perfect octave', '2/1', 1200.0, '1 : 1', 'the root, an octave up', 'exact', 'both'],
+    const want: [string, string, string, string, string, string][] = [
+      ['perfect unison', '1', '1/1', '1', 'exact', 'both'],
+      ['minor 2nd', '♭2', '16/15', '15', '11.7¢ flat', ''],
+      ['major 2nd', '2', '9/8', '9', '3.9¢ flat', 'both'],
+      ['minor 3rd', '♭3', '6/5', '5', '15.6¢ flat', 'minor'],
+      ['major 3rd', '3', '5/4', '5', '13.7¢ sharp', 'major'],
+      ['perfect 4th', '4', '4/3', '3', '2.0¢ sharp', 'both'],
+      ['tritone', '♭5', '45/32 · 64/45', '45', '9.8¢ sharp · 9.8¢ flat', ''],
+      ['perfect 5th', '5', '3/2', '3', '2.0¢ flat', 'both'],
+      ['minor 6th', '♭6', '8/5', '5', '13.7¢ flat', 'minor'],
+      ['major 6th', '6', '5/3', '5', '15.6¢ sharp', 'major'],
+      ['minor 7th', '♭7', '16/9', '9', '3.9¢ sharp', 'minor'],
+      ['major 7th', '7', '15/8', '15', '11.7¢ sharp', 'major'],
+      ['perfect octave', '8', '2/1', '1', 'exact', 'both'],
     ];
     rows.forEach((r, f) => {
-      const [deg, name, ratio, cents, folded, mark, fret, scale] = want[f];
-      expect([r.degree, r.name, r.ratio.join('/'), r.folded.join(' : '), r.mark, r.fret, r.scale], `fret ${f}`).toEqual([deg, name, ratio, folded, mark, fret, scale]);
-      near(r.cents, cents, 0.05); expect(r.td).toBe(pcTD(f % 12).toFixed(2));
+      const j = (g: (x: typeof r.readings[0]) => string) => [...new Set(r.readings.map(g))].join(' · ');
+      expect([r.name, r.degree, j(x => x.ratio.join('/')), j(x => String(x.odd)), r.readings.map(x => x.fret).join(' · '), r.scale], `fret ${f}`).toEqual(want[f]);
       expect(r.scale === 'both' || r.scale === 'major').toBe(S[''].includes(f % 12));
-      // "sharp" exactly where the map's hover says the pure note is below the fret
-      expect(r.fret.endsWith('sharp')).toBe(againstFret(r.dev).includes('below'));
+      expect(r.scale === 'both' || r.scale === 'minor').toBe(S.m.includes(f % 12));
+      for (const x of r.readings) expect(x.fret.endsWith('sharp')).toBe(againstFret(x.dev).includes('below'));
     });
-    expect(rows.map(r => r.td)).toEqual(['0.00', '4.04', '3.17', '2.46', '2.37', '1.60', '5.24', '1.60', '2.37', '2.46', '3.17', '4.04', '0.00']);
-    // the sub-lines
-    const subs = rows.flatMap(r => r.subs.map(s => [r.f, s.ratio.join('/'), +s.cents.toFixed(1), s.folded.join(' : '), s.mark, s.fret]));
-    expect(subs).toEqual([[2, '10/9', 182.4, '9 : 5', 'harmonics 9 and 5 of a hidden note (B♭)', '17.6¢ sharp'],
-      [6, '64/45', 609.8, '45 : 1', 'the root is its harmonic 45', '9.8¢ flat'], [6, '7/5', 582.5, '5 : 7', 'harmonics 5 and 7 of a hidden note (A♭)', '17.5¢ sharp'],
-      [10, '9/5', 1017.6, '5 : 9', 'harmonics 5 and 9 of a hidden note (A♭)', '17.6¢ flat'], [10, '7/4', 968.8, '1 : 7', 'the root’s harmonic 7', '31.2¢ sharp']]);
-    // a row's point is the nearest on its fret; inversions agree
+    expect(oddLimit([6, 5])).toBe(5); expect(oddLimit([45, 32])).toBe(45); expect(oddLimit([16, 15])).toBe(15);
+    // each row's ratio is the one that weighs most in its fret's TD₁₂ price (SPEC §4: 3^a·5^b, |a| ≤ 6, |b| ≤ 3, a 15¢
+    // bell curve and 2^(−2t)), computed apart from the core; at the tritone 45/32 and 64/45 weigh the same
+    const cands: { r: string; w: (k: number) => number }[] = [];
+    for (let a = -6; a <= 6; a++) for (let b = -3; b <= 3; b++) {
+      let n = (a > 0 ? 3 ** a : 1) * (b > 0 ? 5 ** b : 1), d = (a < 0 ? 3 ** -a : 1) * (b < 0 ? 5 ** -b : 1);
+      const t = Math.log2(Math.max(n, d)); while (n >= 2 * d) d *= 2; while (n < d) n *= 2;
+      const c = 1200 * Math.log2(n / d);
+      cands.push({ r: `${n}/${d}`, w: k => { const x = Math.min(Math.abs(c - 100 * k), 1200 - Math.abs(c - 100 * k)); return Math.exp(-x * x / 450) * 2 ** (-2 * t); } });
+    }
+    for (let k = 0; k < 12; k++) {
+      const ws = cands.map(x => x.w(k)), top = Math.max(...ws), best = cands.filter((_, i) => ws[i] > top * (1 - 1e-9)).map(x => x.r).sort();
+      expect(best, `fret ${k}`).toEqual(rows[k].readings.map(x => x.ratio.join('/')).sort());
+    }
     expect(nearest(6)).toEqual([2, 1]); expect(nearest(2)).toEqual([2, 0]); expect(nearest(10)).toEqual([-2, 0]);
-    // (the tritone is its own inversion: its row takes 45/32 both ways, and 45/32 × 64/45, its sub-line, is 2)
-    near(45 / 32 * 64 / 45, 2, 1e-12);
-    for (let f = 1; f <= 11; f++) { if (f === 6) continue; const a = rows[f], b = rows[12 - f]; near(a.ratio[0] / a.ratio[1] * b.ratio[0] / b.ratio[1], 2, 1e-12); near(a.dev, -b.dev, 1e-9); expect(a.td).toBe(b.td); }
+    for (let f = 1; f <= 11; f++) { if (f === 6) continue; const a = rows[f].readings[0], b = rows[12 - f].readings[0]; near(a.ratio[0] / a.ratio[1] * b.ratio[0] / b.ratio[1], 2, 1e-12); near(a.dev, -b.dev, 1e-9); expect(a.odd).toBe(b.odd); }
     expect(fretWords(0.01)).toBe('exact');
   });
   it('a row plays the root with the pure note, then with the fretted one', async () => {

@@ -1,34 +1,28 @@
-// Figure F37, the intervals at a glance: the frets 0 to 12 above a root, one row each, in the order of a player's
-// questions: frets, degree, interval, the pure ratio, the tie (2s folded out), how the fret misses the pure note,
-// TD₁₂ (the app's own measure), and the scales the note is in. Three frets carry their further pure readings as
-// sub-lines. Every cell from the core and the lattice, never retyped: a row's point is the lattice point on its fret
-// with the fewest steps of 3 and 5 (the tritone takes (2, 1), 45/32). A click on a row (or Enter, Space) sounds the
-// root with the pure note, then with the fretted one, lighting the cell each comes from. The same table is the
-// lookup's entry {{intervalTable}}.
+// Figure F37, the intervals at a glance: the frets 0 to 12 above a root, one row each: the fret, the interval's name,
+// its degree, the pure 5-limit ratio the fret stands for, that ratio's odd limit, and how the fret misses it. The row's
+// shade says which scales the note is in. A row's ratio is the lattice point on its fret with the fewest steps of 3
+// and 5, which is also the ratio that carries the most weight in the fret's TD₁₂ price (tests/bookFigures.test.ts);
+// the tritone has two that share its price equally, 45/32 and 64/45, and shows both. Every cell from the core and
+// the lattice, never retyped. A click on a row (or Enter, Space) sounds the root with the pure note, then with the
+// fretted one, lighting the cell each comes from. The same table is the lookup's entry {{intervalTable}}.
 import { H } from '../../view/svg';
-import { STEPS, fret, pcTD, spell, type Pt } from '../../core/cd';
+import { STEPS, fret, type Pt } from '../../core/cd';
 import { stepInterval, stepRatio } from '../../view/theory';
-import { latticeName } from '../../view/notes';
-import { C4, ct, gcd, oddPart, type Ratio } from '../tuning';
+import { C4, ct, oddPart, type Ratio } from '../tuning';
 import { tone } from '../listen';
 import { play, type Playing } from '../sound';
 import './figures.css';
 import { ICON, icon } from './kit';
 import type { BookState } from './state';
 
-const DEGREE = ['1', '♭2', '2', '♭3', '3', '4', '♯4 / ♭5', '5', '♭6', '6', '♭7', '7', '8'];
+const DEGREE = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7', '8'];
 /** the fret against the pure note, in words: d = pure − fret; the pure note below the fret means the fret is sharp
  *  (the map's hover says the same d as "the pure note is … below it": againstFret) */
 export const fretWords = (d: number) => (Math.abs(d) < 0.05 ? 'exact' : `${Math.abs(d).toFixed(1)}¢ ${d < 0 ? 'sharp' : 'flat'}`);
-/** the tie's mark, from the folded pair a : b (root : note) */
-export function mark(a: number, b: number, hidden: string, f: number) {
-  if (a === 1 && b === 1) return f === 12 ? 'the root, an octave up' : 'the root';
-  if (a === 1) return `the root’s harmonic ${b}`;
-  if (b === 1) return `the root is its harmonic ${a}`;
-  return `harmonics ${a} and ${b} of a hidden note (${hidden})`;
-}
-export interface Reading { label?: string; p: Pt | null; ratio: Ratio; cents: number; pair: [number, number]; folded: [number, number]; mark: string; dev: number; fret: string }
-export interface IntervalRow extends Reading { f: number; degree: string; name: string; note: string; td: string; scale: '' | 'major' | 'minor' | 'both'; subs: Reading[] }
+/** a ratio's odd limit: the larger of its two odd parts, once the 2s are struck out */
+export const oddLimit = ([n, d]: Ratio) => Math.max(oddPart(n).odd, oddPart(d).odd);
+export interface Reading { ratio: Ratio; cents: number; odd: number; dev: number; fret: string }
+export interface IntervalRow { f: number; degree: string; name: string; readings: Reading[]; scale: '' | 'major' | 'minor' | 'both' }
 
 /** the nearest lattice point on fret f (fewest steps |a| + |b|; the tritone's tie goes to (2, 1)) */
 export function nearest(f: number): Pt {
@@ -40,73 +34,57 @@ export function nearest(f: number): Pt {
   }
   return best;
 }
-/** one reading of fret f: its ratio (a lattice point's, or given), cents, tie and how the fret misses it */
-export function reading(f: number, p: Pt | null, given?: Ratio, label?: string, root = 'C'): Reading {
-  const ratio: Ratio = given ?? (f === 12 ? [2, 1] : stepRatio(p!));
+/** one pure reading of fret f: its ratio, cents, odd limit and how the fret misses it */
+export function reading(f: number, ratio: Ratio): Reading {
   const cents = ct(ratio[0] / ratio[1]), dev = cents - 100 * f;
-  const g = gcd(ratio[0], ratio[1]), pair: [number, number] = [ratio[1] / g, ratio[0] / g];
-  const folded: [number, number] = [oddPart(pair[0]).odd, oddPart(pair[1]).odd];
-  // the hidden note: the root ÷ a, octaves aside: on the lattice, a's 3s and 5s below the root
-  let a3 = 0, b5 = 0, m = folded[0]; while (m % 3 === 0) { m /= 3; a3++; } while (m % 5 === 0) { m /= 5; b5++; }
-  const hidden = m === 1 ? latticeName(root, -a3, -b5) : ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'][((Math.round(-ct(folded[0]) / 100) % 12) + 12) % 12];
-  return { label, p, ratio, cents, pair, folded, mark: mark(folded[0], folded[1], hidden, f), dev, fret: fretWords(dev) };
+  return { ratio, cents, odd: oddLimit(ratio), dev, fret: fretWords(dev) };
 }
-/** the thirteen rows over C, each with its sub-lines */
+/** the thirteen rows over C */
 export function intervalRows(): IntervalRow[] {
   return Array.from({ length: 13 }, (_, f) => {
-    const p = nearest(f), r = reading(f, p), k = f % 12;
+    const p = nearest(f), k = f % 12;
+    const ratios: Ratio[] = f === 12 ? [[2, 1]] : f === 6 ? [stepRatio([2, 1]), stepRatio([-2, -1])] : [stepRatio(p)];
     const maj = STEPS[''].includes(k), min = STEPS.m.includes(k);
-    const iv = f === 0 ? 'perfect unison' : f === 12 ? 'perfect octave' : f === 6 ? 'augmented 4th / diminished 5th (the tritone)' : stepInterval([0, 0], p).name ?? '';
-    const subs = f === 2 ? [reading(2, [-2, 1], undefined, 'the 5th harmonic’s route')]
-      : f === 6 ? [reading(6, [-2, -1], undefined, 'as ♭5, the row’s inversion'), reading(6, null, [7, 5], 'with harmonic 7; not on the map')]
-      : f === 10 ? [reading(10, [2, -1], undefined, 'the 5th above the ♭3'), reading(10, null, [7, 4], 'harmonic 7; not on the map')] : [];
-    return { ...r, f, degree: DEGREE[f], name: iv, note: f === 6 ? 'F♯ / G♭' : spell(...p), td: pcTD(k).toFixed(2),
-      scale: maj && min ? 'both' : maj ? 'major' : min ? 'minor' : '', subs };
+    const name = f === 0 ? 'perfect unison' : f === 12 ? 'perfect octave' : f === 6 ? 'tritone' : stepInterval([0, 0], p).name ?? '';
+    return { f, degree: DEGREE[f], name, readings: ratios.map(r => reading(f, r)), scale: maj && min ? 'both' : maj ? 'major' : min ? 'minor' : '' };
   });
 }
+const SCALE_WORDS = { both: 'in the major and the natural minor scale', major: 'in the major scale only', minor: 'in the natural minor scale only', '': 'in neither scale' } as const;
 
 /** the table, as a figure or as the lookup's block; play: the root with the pure note, then the fretted one */
 export function intervalTable(play: (pure: number, fretted: number) => Playing | null, onDispose?: (f: () => void) => void): HTMLElement {
   const rows = intervalRows();
-  const head = ['Frets', 'Degree', 'Interval', 'Pure ratio', 'Tie', 'The fret', 'TD₁₂', 'Scale'];
+  const head: [string, string?][] = [['Fret'], ['Interval'], ['Degree'], ['Pure ratio', 'The 5-limit ratio the fret stands for: the simplest on the map near the fret, and the one its TD₁₂ price leans on most'],
+    ['Odd limit', 'The larger odd number left in the ratio once every 2 is struck out (octaves are free)'], ['The fret is', 'How far the fret lies from the pure ratio, in cents: sharp is higher, flat is lower']];
   const table = H('table', { class: 'book-ivt' });
-  table.append(H('thead', {}, H('tr', {}, ...head.map((h, i) => H('th', { scope: 'col', ...(i === 6 ? { title: 'The app’s own measure of how far the note is from the root, on the frets; not a standard unit' } : {}) }, h)))));
+  table.append(H('thead', {}, H('tr', {}, ...head.map(([h, t], i) => H('th', { scope: 'col', ...([0, 5].includes(i) ? { class: 'num' } : [3, 4].includes(i) ? { class: 'num mid' } : {}), ...(t ? { title: t } : {}) }, h)))));
   const body = H('tbody');
   let now: { h: Playing | null; tr: HTMLElement; timers: number[] } | null = null;
   const stop = () => { if (!now) return; now.h?.stop(); now.timers.forEach(t => clearTimeout(t)); now.tr.removeAttribute('data-now'); now.tr.querySelectorAll('[data-lit]').forEach(e => e.removeAttribute('data-lit')); now = null; };
   onDispose?.(stop);
-  const cells = (r: Reading, row?: IntervalRow) => [
-    H('td', { class: 'num' }, H('span', { class: 'book-ivt-r' }, `${r.ratio[0]}/${r.ratio[1]}`), ' ', H('span', { class: 'book-ivt-c' }, `${r.cents.toFixed(1)}¢`)),
-    H('td', {}, H('span', { class: 'book-ivt-pair' }, `${r.folded[0]} : ${r.folded[1]}`), ' ', H('span', { class: 'book-ivt-mark' }, r.mark)),
-    H('td', { class: 'num' }, r.fret),
-    ...(row ? [H('td', { class: 'num', ...(row.subs.length ? { rowspan: String(1 + row.subs.length) } : {}) }, row.td), H('td', { ...(row.subs.length ? { rowspan: String(1 + row.subs.length) } : {}) }, row.scale)] : []),
-  ];
-  const wire = (tr: HTMLElement, f: number, r: Reading, label: string) => {
-    tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-label', label);
+  const join = (r: IntervalRow, f: (x: Reading) => string) => [...new Set(r.readings.map(f))].join(' · ');
+  for (const r of rows) {
+    const tr = H('tr', { class: 'book-ivt-row', 'data-f': r.f, ...(r.scale ? { 'data-scale': r.scale } : {}) },
+      H('th', { scope: 'row', class: 'num' }, H('span', { class: 'book-ivt-play' }, icon(ICON.play, 16)), String(r.f)),
+      H('td', {}, r.name, H('span', { class: 'sr-only' }, `, ${SCALE_WORDS[r.scale]}`)),
+      H('td', { class: 'deg' }, r.degree),
+      H('td', { class: 'num mid ratio' }, join(r, x => `${x.ratio[0]}/${x.ratio[1]}`)),
+      H('td', { class: 'num mid' }, join(r, x => String(x.odd))),
+      H('td', { class: 'num' }, r.readings.map(x => x.fret).join(' · ')));
     const go = () => {
       const was = now?.tr === tr; stop(); if (was) return;
-      const pure = C4 * r.ratio[0] / r.ratio[1], fretted = C4 * 2 ** (f / 12);
-      const h = play(pure, fretted), lit = (k: 'pure' | 'fret') => { tr.querySelectorAll('[data-lit]').forEach(e => e.removeAttribute('data-lit')); tr.setAttribute('data-now', k); (k === 'pure' ? tr.children[tr.classList.contains('book-ivt-row') ? 3 : 2] : tr.children[0])?.setAttribute('data-lit', ''); };
+      const x = r.readings[0], pure = C4 * x.ratio[0] / x.ratio[1], fretted = C4 * 2 ** (r.f / 12);
+      const h = play(pure, fretted), lit = (k: 'pure' | 'fret') => { tr.querySelectorAll('[data-lit]').forEach(e => e.removeAttribute('data-lit')); tr.setAttribute('data-now', k); tr.children[k === 'pure' ? 3 : 0]?.setAttribute('data-lit', ''); };
       now = { h, tr, timers: [] }; lit('pure');
       now.timers.push(window.setTimeout(() => lit('fret'), 1600), window.setTimeout(stop, 3100));
     };
+    tr.tabIndex = 0; tr.setAttribute('role', 'button'); tr.setAttribute('aria-label', `Fret ${r.f}, ${r.degree}: play it pure, then on the fret`);
     tr.addEventListener('click', go);
     tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  };
-  for (const r of rows) {
-    const tr = H('tr', { class: 'book-ivt-row', 'data-f': r.f, ...(r.scale ? { 'data-scale': r.scale } : {}) },
-      H('th', { scope: 'row', class: 'num' }, H('span', { class: 'book-ivt-play' }, icon(ICON.play, 14)), String(r.f)),
-      H('td', { class: 'deg' }, r.degree), H('td', {}, `${r.name}`, H('span', { class: 'book-ivt-note' }, ` · ${r.note}`)), ...cells(r, r));
-    wire(tr, r.f, r, `Fret ${r.f}, ${r.degree}: play it pure, then on the fret`);
     body.append(tr);
-    for (const s of r.subs) {
-      const sr = H('tr', { class: 'book-ivt-sub', 'data-f': r.f, ...(r.scale ? { 'data-scale': r.scale } : {}) }, H('th', { scope: 'row' }), H('td', { colspan: '2', class: 'book-ivt-label' }, s.label ?? ''), ...cells(s));
-      wire(sr, r.f, s, `Fret ${r.f}, ${s.label}: play it pure, then on the fret`);
-      body.append(sr);
-    }
   }
   table.append(body);
-  const legend = H('p', { class: 'book-ivt-legend' }, H('span', { 'data-scale': 'both' }, 'both scales'), H('span', { 'data-scale': 'major' }, 'major only'), H('span', { 'data-scale': 'minor' }, 'natural minor only'));
+  const legend = H('p', { class: 'book-ivt-legend' }, H('span', { 'data-scale': 'both' }, 'major and minor'), H('span', { 'data-scale': 'major' }, 'major only'), H('span', { 'data-scale': 'minor' }, 'natural minor only'));
   return H('div', { class: 'book-ivt-box' }, H('div', { class: 'book-ivt-scroll' }, table), legend);
 }
 

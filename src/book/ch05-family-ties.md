@@ -104,13 +104,13 @@ This book and the app count this one way everywhere, for notes now and for chord
 ::figure interval-table
   > Every fret from the root to its octave, one row each. Click a row to hear the pure interval, then the fretted one. Shaded rows are the notes of the major scale, of the natural minor scale, or of both.
 
-**Tie** is the pure ratio with its 2s folded out, root first (the next section works it). A 1 on the root's side: the note is one of the root's harmonics. A 1 on the note's side: the root is one of the note's. No 1: both are harmonics of a hidden note.
+**Pure ratio** is the interval the fret stands for in just intonation, tuning by pure ratios, built from 3s and 5s alone, as the map is (the **5-limit**): the simplest such ratio near the fret. It is also the ratio the fret's TD₁₂ price leans on most ([[brB]]). At the tritone no simple ratio is near, and two share it equally: 45/32, two 5ths and a major 3rd up, and 64/45, its inversion.
 
-**The fret** says which way the fretted note misses the pure one. "13.7¢ sharp" means the fret sounds 13.7¢ higher than the pure note.
+**Odd limit**: strike every 2 out of the ratio, since octaves are free, and take the larger odd number left. 5/4 gives 5; 6/5 gives 5 too, since 6 is 2 × 3; 9/8 gives 9. The two notes are two harmonics of one lower note, and the odd limit is the higher of the two, octaves aside (the math section below works it). Smaller is simpler. Mind the swap: the 5th is harmonic 3, and the 3rd is harmonic 5.
 
-**TD₁₂** is the app's own measure, not a standard one, of how far a note is from the root, on the frets: smaller is closer ([[kb:td]]).
+**The fret is** how far the fretted note misses the pure one. "13.7¢ sharp" means the fret sounds 13.7¢ higher than the pure note.
 
-{practice} Three frets have more than one pure reading, listed under their rows. The row takes the one built from the fewest 3s and 5s: 9/8 for the 2, 16/9 for the ♭7. At the tritone two tie, and the row takes 45/32, the major scale's own tritone, from its 4 up to its 7. That choice is a convention: 45/32 is the tritone of the usual major scale of **just intonation**, tuning by pure ratios.
+{practice} The 2 and the ♭7 have a second ratio near them, 10/9 and 9/5, odd limit 9 as well. The rows take the ones built from the fewest 3s and 5s, 9/8 and 16/9, which also weigh most in the price. Which one a pure tuning uses is a convention.
 
 :::
 
