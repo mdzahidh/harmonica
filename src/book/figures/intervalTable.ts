@@ -22,7 +22,7 @@ export const fretWords = (d: number) => (Math.abs(d) < 0.05 ? 'exact' : `${Math.
 /** a ratio's odd limit: the larger of its two odd parts, once the 2s are struck out */
 export const oddLimit = ([n, d]: Ratio) => Math.max(oddPart(n).odd, oddPart(d).odd);
 export interface Reading { ratio: Ratio; cents: number; odd: number; dev: number; fret: string }
-export interface IntervalRow { f: number; degree: string; name: string; readings: Reading[]; scale: '' | 'major' | 'minor' | 'both' }
+export interface IntervalRow { f: number; degree: string; name: string; readings: Reading[]; scale: '' | 'major' | 'minor' | 'both'; h7?: Reading }
 
 /** the nearest lattice point on fret f (fewest steps |a| + |b|; the tritone's tie goes to (2, 1)) */
 export function nearest(f: number): Pt {
@@ -46,7 +46,8 @@ export function intervalRows(): IntervalRow[] {
     const ratios: Ratio[] = f === 12 ? [[2, 1]] : f === 6 ? [stepRatio([2, 1]), stepRatio([-2, -1])] : [stepRatio(p)];
     const maj = STEPS[''].includes(k), min = STEPS.m.includes(k);
     const name = f === 0 ? 'perfect unison' : f === 12 ? 'perfect octave' : f === 6 ? 'tritone' : stepInterval([0, 0], p).name ?? '';
-    return { f, degree: DEGREE[f], name, readings: ratios.map(r => reading(f, r)), scale: maj && min ? 'both' : maj ? 'major' : min ? 'minor' : '' };
+    // the ♭7 is the fret nearest harmonic 7 (7/4), which the book plays elsewhere: its miss of that, in brackets
+    return { f, degree: DEGREE[f], name, readings: ratios.map(r => reading(f, r)), scale: maj && min ? 'both' : maj ? 'major' : min ? 'minor' : '', ...(f === 10 ? { h7: reading(10, [7, 4]) } : {}) };
   });
 }
 const SCALE_WORDS = { both: 'in the major and the natural minor scale', major: 'in the major scale only', minor: 'in the natural minor scale only', '': 'in neither scale' } as const;
@@ -66,11 +67,11 @@ export function intervalTable(play: (pure: number, fretted: number) => Playing |
   for (const r of rows) {
     const tr = H('tr', { class: 'book-ivt-row', 'data-f': r.f, ...(r.scale ? { 'data-scale': r.scale } : {}) },
       H('th', { scope: 'row', class: 'num' }, H('span', { class: 'book-ivt-play' }, icon(ICON.play, 16)), String(r.f)),
-      H('td', {}, r.name, H('span', { class: 'sr-only' }, `, ${SCALE_WORDS[r.scale]}`)),
+      H('td', { class: 'name' }, r.name, H('span', { class: 'sr-only' }, `, ${SCALE_WORDS[r.scale]}`)),
       H('td', { class: 'deg' }, r.degree),
       H('td', { class: 'num mid ratio' }, join(r, x => `${x.ratio[0]}/${x.ratio[1]}`)),
       H('td', { class: 'num mid' }, join(r, x => String(x.odd))),
-      H('td', { class: 'num' }, r.readings.map(x => x.fret).join(' · ')));
+      H('td', { class: 'num' }, r.readings.map(x => x.fret).join(' · '), ...(r.h7 ? [H('span', { class: 'book-ivt-h7' }, `(7/4: ${r.h7.fret})`)] : [])));
     const go = () => {
       const was = now?.tr === tr; stop(); if (was) return;
       const x = r.readings[0], pure = C4 * x.ratio[0] / x.ratio[1], fretted = C4 * 2 ** (r.f / 12);

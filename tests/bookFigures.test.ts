@@ -358,6 +358,8 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
       expect(r.scale === 'both' || r.scale === 'minor').toBe(S.m.includes(f % 12));
       for (const x of r.readings) expect(x.fret.endsWith('sharp')).toBe(againstFret(x.dev).includes('below'));
     });
+    // the ♭7 row also gives its miss of harmonic 7 (7/4, 968.8¢), alone of the rows
+    expect(rows.filter(r => r.h7).map(r => [r.f, r.h7!.ratio.join('/'), +r.h7!.cents.toFixed(1), r.h7!.fret, r.h7!.odd])).toEqual([[10, '7/4', 968.8, '31.2¢ sharp', 7]]);
     expect(oddLimit([6, 5])).toBe(5); expect(oddLimit([45, 32])).toBe(45); expect(oddLimit([16, 15])).toBe(15);
     // each row's ratio is the one that weighs most in its fret's TD₁₂ price (SPEC §4: 3^a·5^b, |a| ≤ 6, |b| ≤ 3, a 15¢
     // bell curve and 2^(−2t)), computed apart from the core; at the tritone 45/32 and 64/45 weigh the same

@@ -152,6 +152,8 @@ table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-h
 .book-ivt tr[data-scale="minor"] { background: var(--ivt-minor); }
 .book-ivt td.ratio { font-weight: 600; }
 .book-ivt .num.mid { text-align: center; }
+.book-ivt-h7 { display: block; font-size: 12.5px; color: var(--ink-2); }
+.book-ivt td.name { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
 .book-ivt-legend span { padding: 2px 8px; border-radius: 5px; }

@@ -110,7 +110,7 @@ This book and the app count this one way everywhere, for notes now and for chord
 
 **The fret is** how far the fretted note misses the pure one. "13.7¢ sharp" means the fret sounds 13.7¢ higher than the pure note.
 
-{practice} The 2 and the ♭7 have a second ratio near them, 10/9 and 9/5, odd limit 9 as well. The rows take the ones built from the fewest 3s and 5s, 9/8 and 16/9, which also weigh most in the price. Which one a pure tuning uses is a convention.
+{practice} The 2 and the ♭7 have a second ratio near them, 10/9 and 9/5, odd limit 9 as well. The rows take the ones built from the fewest 3s and 5s, 9/8 and 16/9, which also weigh most in the price. Which one a pure tuning uses is a convention. The ♭7 is also the fret nearest harmonic 7, 7/4, which is not on the map; its row gives that miss too, in brackets: 31.2¢ sharp.
 
 :::
 
