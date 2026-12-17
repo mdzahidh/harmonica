@@ -253,7 +253,7 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 - **Ear** In the twelve-ties figure, play harmonic 7 and then the ♭7's fret. Which is lower? (Harmonic 7.) *(Advanced)*
 - **Neck** Walk up the high E string against the low E drone, and say each degree aloud as you play it.
 - **Neck** Play C and the A above it. Then add the F below them, their parent. *(Intermediate)*
-- **Figure** In the table, find the rows with a gold square. Which intervals are they, and which do they turn upside down? (The 4th, the ♭6 and the ♭7: the 5th, the 3rd and the 2, read from the other note.) *(Intermediate)*
+- **Figure** In the table, find the rows with a gold square. Over C, what is C to each of their notes? (The 4th is F, and C is its 5th. The ♭6 is A♭, and C is its 3rd.) *(Intermediate)*
 - **Figure** Before you click the ♭7 in the twelve-ties figure, fold out the 2s of 9 : 16. Which note holds the 1? (9 : 1: the ♭7 does, so the root is its harmonic 9.) *(Intermediate)*
 - **Figure** In the steps figure, find the 6. (One step left, one step up.)
 - **Figure** In the steps figure, find two different places for the 2. (Two steps right; or two steps left and one step up.) *(Advanced)*

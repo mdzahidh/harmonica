@@ -4,8 +4,8 @@
 // is also the ratio that weighs most in the fret's TD₁₂ price (tests/bookFigures.test.ts); the tritone has two that
 // share its price equally, 45/32 and 64/45. The marks are read from the ratio, with harmonics up to 9 (the fit rule,
 // Chapter 21): odd parts 1 and n, the note's n a green disc (the note is the root's harmonic n), the root's n a gold
-// square (the root is the note's harmonic n). One more, which no 5-limit ratio holds: harmonic 7 on the ♭7's fret, a
-// dashed ring, near and not on (31.2¢). The footnotes (1 to 5) are the figure's own, each with its link into the book.
+// square (the root is the note's harmonic n), one mark per row, the root's own harmonic first. One more, which no
+// 5-limit ratio holds: harmonic 7 on the ♭7's fret, a dashed ring, near and not on (31.2¢). The footnotes (1 to 5) are the figure's own, each with its link into the book.
 // Every cell from the core and the lattice, never retyped. It plays nothing: Chapter 5's other figures sound them.
 import { H } from '../../view/svg';
 import { STEPS, fret, type Pt } from '../../core/cd';
@@ -44,16 +44,18 @@ export function reading(f: number, ratio: Ratio): Reading {
   const cents = ct(ratio[0] / ratio[1]), dev = cents - 100 * f;
   return { ratio, cents, odd: oddLimit(ratio), dev, fret: fretWords(dev) };
 }
-/** the harmonic marks of fret f, read from its ratio (note/root): odd parts 1 and n ≤ 9; the octave is harmonic 2;
- *  and harmonic 7 where its fret is (12-TET: round(1200·log₂7) mod 12 = 10) */
+/** the harmonic mark of fret f, one per row, as players read it: the note as the root's harmonic first (from the
+ *  ratio, note/root with odd parts n and 1, n ≤ 9; the octave is harmonic 2), then harmonic 7 near its fret (12-TET:
+ *  round(1200·log₂7) mod 12 = 10; no 5-limit ratio holds it), then the root as the note's harmonic (odd parts 1 and n).
+ *  So the ♭7 reads as near harmonic 7, the dominant 7th's and the blues', not as "the root is its harmonic 9" (16/9),
+ *  which is true but no player says (F55). */
 export function marksOf(f: number, [n, d]: Ratio): Mark[] {
   if (f === 12) return [{ kind: 'up', n: 2 }];
-  const note = oddPart(n).odd, root = oddPart(d).odd, out: Mark[] = [];
-  if (root === 1 && note <= HIGHEST) out.push({ kind: 'up', n: note });
-  else if (note === 1 && root <= HIGHEST) out.push({ kind: 'down', n: root });
-  const h7 = ct(7) % 1200;
-  if (((Math.round(h7 / 100) % 12) + 12) % 12 === f) out.push({ kind: 'near', n: 7, off: fretWords(h7 - 100 * f) });
-  return out;
+  const note = oddPart(n).odd, root = oddPart(d).odd, h7 = ct(7) % 1200;
+  if (root === 1 && note <= HIGHEST) return [{ kind: 'up', n: note }];
+  if (((Math.round(h7 / 100) % 12) + 12) % 12 === f) return [{ kind: 'near', n: 7, off: `fret ${fretWords(h7 - 100 * f)}` }];
+  if (note === 1 && root <= HIGHEST) return [{ kind: 'down', n: root }];
+  return [];
 }
 /** the thirteen rows over C */
 export function intervalRows(): IntervalRow[] {
@@ -66,14 +68,14 @@ export function intervalRows(): IntervalRow[] {
       marks: marksOf(f, ratios[0]), ...(f === 10 ? { note: 4 as const } : f === 6 ? { note: 5 as const } : {}) };
   });
 }
-export const markWords = (m: Mark) => (m.kind === 'up' ? `the root’s harmonic ${m.n}` : m.kind === 'down' ? `the root is its harmonic ${m.n}` : `near the root’s harmonic ${m.n}, ${m.off}`);
+export const markWords = (m: Mark) => (m.kind === 'up' ? `the root’s harmonic ${m.n}` : m.kind === 'down' ? `the root is this note’s harmonic ${m.n}` : `near the root’s harmonic ${m.n}, ${m.off}`);
 /** the notes under the table: [text before, link text, the article it opens, text after] */
 export const NOTES: [string, string, string, string][] = [
   ['From 3s and 5s alone, as on the map: the ', '5-limit lattice', 'fiveLimit', '. The simplest such ratio near the fret.'],
   ['The larger odd number left once the 2s are struck out (6/5 → 5). Smaller is simpler. ', 'TD₁₂', 'td', ' prices by it.'],
-  ['Read from the ratio, harmonics 1 to 9, as in the ', 'fit rule', 'fit', '. The 5th is harmonic 3; the 3rd is harmonic 5.'],
-  ['Near harmonic 7 (7/4): the 7th of the dominant 7th chord and of the ', 'blues', 'harmonic7', '.'],
-  ['No harmonic tie to the root, so its tuning matters little. In a dominant 7th it ', 'pulls', 'tritone', '.'],
+  ['Harmonics 1 to 9, as in the ', 'fit rule', 'fit', '. Gold turns it round: over C, C is the 5th of F and the 3rd of A♭. The 5th is harmonic 3; the 3rd, harmonic 5.'],
+  ['Two pure notes lie near this fret: 16/9 (3.9¢ below) and harmonic 7, 7/4 (31.2¢ below). The ', 'blues', 'harmonic7', '’ 7th, and a dominant 7th’s, are commonly heard leaning to harmonic 7.'],
+  ['No harmonic tie to the root. In a dominant 7th it ', 'pulls', 'tritone', '.'],
 ];
 
 const mark = (m: Mark) => H('span', { class: `book-ivt-m ${m.kind}`, title: markWords(m) }, H('span', { class: 'book-ivt-mn' }, String(m.n)),
@@ -92,13 +94,13 @@ export function intervalTable(): HTMLElement {
     body.append(H('tr', { class: 'book-ivt-row', 'data-f': r.f },
       H('th', { scope: 'row', class: 'num' }, String(r.f)),
       H('td', { class: 'name' }, r.name, ' ', H('span', { class: 'deg' }, `(${r.degree})`), ...(r.note ? [sup(r.note)] : [])),
-      H('td', { class: 'mid ratio' }, join(r, x => `${x.ratio[0]}/${x.ratio[1]}`)),
-      H('td', { class: 'mid' }, join(r, x => String(x.odd))),
+      H('td', { class: `mid ratio${r.f === 6 ? ' muted' : ''}` }, join(r, x => `${x.ratio[0]}/${x.ratio[1]}`)),
+      H('td', { class: `mid${r.f === 6 ? ' muted' : ''}` }, join(r, x => String(x.odd))),
       H('td', { class: 'harm', 'aria-label': r.marks.length ? r.marks.map(markWords).join('; ') : 'none' },
         ...(r.marks.length ? r.marks.map(mark) : [H('span', { class: 'book-ivt-none', 'aria-hidden': 'true' }, '–')]))));
   table.append(body);
   const key = H('p', { class: 'book-ivt-legend' },
-    ...([['up', 'the root’s harmonic'], ['down', 'the root is its harmonic'], ['near', 'near the root’s harmonic']] as const)
+    ...([['up', 'the root’s harmonic'], ['down', 'the root is this note’s harmonic'], ['near', 'near the root’s harmonic']] as const)
       .map(([k, w]) => H('span', { class: 'book-ivt-key' }, H('span', { class: `book-ivt-m ${k}` }, H('span', { class: 'book-ivt-mn' }, 'n')), w)));
   const notes = H('ol', { class: 'book-ivt-notes' }, ...NOTES.map(([a, t, id, b]) => {
     const l = H('a', { href: `?kb=${id}`, class: 'kb-link' }, t);
