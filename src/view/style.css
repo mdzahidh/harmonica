@@ -574,7 +574,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   /* the legend at the map's top right, under the zoom buttons (F62): its button, and under it its card (open at first,
      then as the reader left it) */
   .mapwrap > .mapside { position: absolute; right: 10px; top: 130px; width: 250px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 1;
-    max-height: calc(100% - 140px - var(--dock-cover, 0px) - var(--nk-card-h, 0px)); }   /* never under the neck: the card scrolls instead (RR6.5) */
+    max-height: calc(100% - 140px - var(--dock-cover, 0px)); }   /* never under the neck: the card scrolls instead (RR6.5) */
   .mapwrap > .mapside.folded { width: auto; }
   .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
     flex: 0 1 auto; min-height: 0; overflow-y: auto;

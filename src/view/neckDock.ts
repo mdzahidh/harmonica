@@ -513,7 +513,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const btn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend of the neck' }, legendIcon());
     // open, the card goes where it hides least: beside the button over the text, or over the neck beside the button
     // or at its far end, scored by how much of the text column, the box and the active dots it would cover
-    // (F62: the card opens upward from the neck's top right, over the map's corner, so the neck itself is never covered)
+    // (wide screens, F62: the card drops from its button, over the neck's far end)
     const place = () => {
       if (!wrap.isConnected) return;
       // the button: right of the "All boxes" pill, level with it (F62: in the room the neck keeps at its right, so
@@ -523,24 +523,15 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         const p = pill.getBoundingClientRect(), n = host0.getBoundingClientRect();
         wrap.style.top = `${Math.round(p.top + p.height / 2 - n.top - 12)}px`;
       }
-      if (card.hidden) { document.documentElement.style.setProperty('--nk-card-h', '0px'); return; }
+      if (card.hidden) return;
       card.classList.toggle('up', matchMedia('(min-width: 1101px)').matches);   // (narrow: the neck is under the map, the card beside its button)
       card.style.top = '';
-      if (card.classList.contains('up')) {   // placed on the window, above the button: the dock clips what leaves it
-        // above the dock, in the map's column of legends (under the map's own, which gives it the room), so it lies
-        // over neither the neck nor the key's chords
+      if (card.classList.contains('up')) {   // placed on the window: the dock clips what leaves it
+        // from its own button (Zahid, F62): under it, its right edge at the button's, over the neck's far end; above
+        // the button where the window has no room below
         const b = btn.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
-        const top = (wrap.closest('.dock')?.getBoundingClientRect().top ?? b.top) - h - 6;
-        // in the map's column of legends at its right, or else at its left: wherever it covers fewer of the key's own
-        // chords (their names carry a numeral) and its diminished chord
-        const col = document.querySelector('.mapwrap > .mapside')?.getBoundingClientRect(), mw = document.querySelector('.mapwrap')?.getBoundingClientRect();
-        const own = [...document.querySelectorAll('.mapwrap svg g.tri text, .mapwrap svg g.dimlab')]
-          .filter(e => e.matches('g.dimlab') || /\([ivIV]+°?\)/.test(e.textContent ?? '')).map(e => e.getBoundingClientRect());
-        const covers = (l: number) => own.filter(r => r.left < l + w && r.right > l && r.top < top + h && r.bottom > top).length;
-        const right = col && col.width ? col.right - w : b.right - w, leftSide = (mw?.left ?? 0) + 10;
-        const left = covers(leftSide) < covers(right) ? leftSide : right;
-        document.documentElement.style.setProperty('--nk-card-h', `${Math.round(h + 8)}px`);
-        card.style.left = `${Math.max(8, left)}px`; card.style.top = `${Math.max(8, top)}px`;
+        const top = b.bottom + 6 + h <= innerHeight - 8 ? b.bottom + 6 : b.top - h - 6;
+        card.style.left = `${Math.max(8, b.right - w)}px`; card.style.top = `${Math.max(8, top)}px`;
         return;
       }
       const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, nk = svg.getBoundingClientRect();

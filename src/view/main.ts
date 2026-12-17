@@ -153,6 +153,7 @@ const syncLegend = () => {
   legendBtn.setAttribute('aria-expanded', String(o)); legendBtn.title = o ? 'Hide the legend' : 'Show the legend';
 };
 // (opened or folded, the map is fitted again, clear of it: the legend never lies over the key's region)
+new MutationObserver(() => requestAnimationFrame(fitLegend)).observe(legend, { childList: true, subtree: true });   // (new lines: its room again)
 legendBtn.addEventListener('click', () => { settings.legendPick = !(settings.legendPick ?? true); save(); syncLegend(); requestAnimationFrame(fitPanels); });
 syncLegend();
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
@@ -378,6 +379,18 @@ function neckScale(): { fixed: number, k: number } | null {
   const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
   return { fixed: top + (nk.getBoundingClientRect().height - r.height) + 10, k: READ_PX.note / box * vb.height };
 }
+/** the map's legend floats over the map (F62), but never over the key's own chords (their names carry a numeral) or
+ *  its diminished chord: it ends above the first of them under it, and scrolls (down to 96px; below that it keeps
+ *  96px, which the reader can fold) */
+function fitLegend() {
+  legend.style.maxHeight = '';
+  if (!wide.matches || legend.hidden || !legend.offsetHeight) return;
+  const r = legend.getBoundingClientRect();
+  const under = [...svg.querySelectorAll('g.tri text, g.dimlab')]
+    .filter(e => e.matches('g.dimlab') || /\([ivIV]+°?\)/.test(e.textContent ?? ''))
+    .map(e => e.getBoundingClientRect()).filter(b => b.width && b.left < r.right && b.right > r.left && b.bottom > r.top && b.top < r.bottom);
+  if (under.length) legend.style.maxHeight = `${Math.max(96, Math.floor(Math.min(...under.map(b => b.top)) - r.top - 8))}px`;
+}
 function fitPanels() {
   // Wide screens: the map fills the window under the page's header and toolbar, and the dock floats over the map's
   // lower part, folded to its bar or open: it never resizes the map. Open, it is as tall as dragged, or by default as
@@ -441,7 +454,7 @@ function fitPanels() {
   if (!wide.matches) rightCol.style.height = '';
   // from its top (12px off the window's, once scrolled) down to the stage's bottom, or to the window's
   else rightCol.style.height = `${Math.round(Math.min(innerHeight - 12, stage.getBoundingClientRect().bottom) - Math.max(12, rightCol.getBoundingClientRect().top))}px`;
-  pz.refit(); placeNeckLegend();   // the map's free space changed: the key fitted again, unless the user moved the map (U1)
+  pz.refit(); placeNeckLegend(); requestAnimationFrame(fitLegend);   // the map's free space changed: the key fitted again, unless the user moved the map (U1)
 }
 /** the key's column, where the dock cuts it, fades at its foot until scrolled to its end */
 function markMore() {
