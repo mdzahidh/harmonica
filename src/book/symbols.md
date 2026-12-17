@@ -92,8 +92,8 @@ German sixth as Ger⁺⁶. The tritone substitute is also written SubV or TT sub
 | 3ᵃ·5ᵇ | "three to the a, times five to the b" | the pitch of the point (a, b), as a multiple of home, octaves ignored | (1, 1) is 3 × 5 = 15: the 7 | [[ch07]], The math |
 | VL | "V L", "voice-leading distance" | the app's own count: the fewest frets the notes of one chord move in all to reach another, each to a different note | C to Am is 2; C to G is 3 | [[ch05]], Intermediate, for one note; [[ch14]], story, for chords |
 | TD₁₂ | "T D twelve" | the app's own measure of tonal distance on the frets, where a note is one fret however the map spells it: the notes two chords share are held, and the others are linked at the least total price, low for 5ths and 3rds and high for half steps | C to G is 4.77; C to Fm is 5.54 | [[ch05]], Intermediate, for one note; [[brB]], story, for chords |
-| TD | "T D", "tonal distance" | the same measure on pure ratios: log₂ of the interval's odd limit, added over the notes | C to G is 4.75 | [[ch05]], The math, for two notes; [[brB]], The math, for chords |
-| near, far, remote | | the app's three bands of TD₁₂ from home: under 5.5, 5.5 to 7.5, over 7.5 | in C: G is near, Dm remote | [[brB]], Intermediate |
+| TD | "T D", "tonal distance" | the same measure on pure ratios: log₂ of the interval's odd limit, added over the notes | C to G is 4.75 | [[ch05]], The math, for two notes; [[kb:measures|The app's measures]], for chords |
+| near, far, remote | | the app's three bands of TD₁₂ from home: under 5.5, 5.5 to 7.5, over 7.5 | in C: G is near, Fm far | [[brB]], Intermediate |
 | 4 : 5 : 6 : 7 | "four to five to six to seven" | a dominant 7th chord as harmonics of its root: a major chord with one more plank | on A = 110 Hz: 440, 550, 660, 770 Hz | [[ch20]], story as "planks 4, 5, 6 and 7"; The math as ratios (Chapter 11 has the ratio first, in its Advanced section) |
 
 **The slashes.** Music writes one mark for four things. Between two numerals it reads "of" (V7/ii: the V7 of ii).

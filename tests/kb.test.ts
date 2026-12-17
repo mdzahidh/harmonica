@@ -243,7 +243,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
     bluesGreats: /greats/, bluesLeads: /blues leads/, bluesMoves: /moves between the blues/, bluesScale: /blues scale/,
     bluesSubs: /substitutes in the blues/, boxes: /five boxes/, cents: /cents/, chordScale: /chord's scale/, chordText: /writing a chord/,
     chromatic: /chromatic moves/, circle: /circle of fifths/, closeTriads: /triads on the neck/, color: /color code/, comma: /comma/,
-    fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/, fiveLimit: /5-limit lattice/, intervalInversion: /inversion of an interval/,
+    fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/, fiveLimit: /5-limit lattice/, intervalInversion: /inversion of an interval/, measures: /the app's measures/,
     harmonics: /harmonics/, harmonicsChords: /harmonics and chords/, intervals: /degrees and intervals/, into: /lead into a chord/,
     intervalTable: /every fret from a root to its octave/, inversion: /inversion/, keyBasics: /key basics/, keyChords: /chords between/, keyFundamentals: /three roots/, keyNeck: /neck/,
     keyRelative: /relative minor/, keyScale: /seven notes of a major key/, keyTriads: /major triad/, keys: /keys that contain a chord/,

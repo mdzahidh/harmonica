@@ -8,7 +8,7 @@ import { TUNING } from '../src/view/voicings';
 import { gridsOf } from '../src/book/figures/chordGrids';
 
 const read = (f: string) => readFileSync(`src/book/${f}`, 'utf8');
-const brB = read('brB-two-rulers.md'), ch12 = read('ch12-the-fourth-note.md'), ch13 = read('ch13-the-key-with-two-movable-notes.md'), ch14 = read('ch14-the-smallest-moves.md');
+const brB = read('brB-two-rulers.md'), measures = readFileSync('src/kb/measures.md', 'utf8'), ch12 = read('ch12-the-fourth-note.md'), ch13 = read('ch13-the-key-with-two-movable-notes.md'), ch14 = read('ch14-the-smallest-moves.md');
 const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const pts = (name: string): Pt[] => {
   const m = /^([A-G])([♭♯]?)(m|°)?$/.exec(name)!;
@@ -36,9 +36,10 @@ describe('Breakout B: the two rulers, as the core computes them (RR3D1, RR3D2, R
     expect(f2(td12(C, pts('E')).total)).toBe('4.74'); expect(f2(td12(C, pts('G')).total)).toBe('4.77');
   });
   it('every row of the table, and the price list, are the core’s numbers', () => {
-    const rows = [...brB.matchAll(/^\| ([A-G][♭♯]?m?) \| (\d) \| (\d+\.\d\d) \|/gm)];
-    expect(rows.map(r => r[1])).toEqual(['Am', 'Cm', 'Em', 'E', 'A♭', 'F', 'G', 'Dm', 'Fm', 'B♭']);
-    for (const [, name, v, t] of rows) {
+    const table = (t: string) => [...t.matchAll(/^\| ([A-G][♭♯]?m?) \| (\d) \| (\d+\.\d\d) \|/gm)];
+    expect(table(brB).map(r => r[1])).toEqual(['E', 'G', 'Dm', 'Fm']);   // the page keeps four; the reference page has all ten
+    expect(table(measures).map(r => r[1])).toEqual(['Am', 'Cm', 'Em', 'E', 'A♭', 'F', 'G', 'Dm', 'Fm', 'B♭']);
+    for (const [, name, v, t] of [...table(brB), ...table(measures)]) {
       expect(String(vl(C, pts(name)).total), name).toBe(v);
       expect(f2(td12(C, pts(name)).total), name).toBe(t);
     }
@@ -49,7 +50,7 @@ describe('Breakout B: the two rulers, as the core computes them (RR3D1, RR3D2, R
   it('TD₁₂ (redefined 2026-12-16): shared notes held, the rest linked at the least fret price; the page says so, and its math holds', () => {
     expect(brB).toContain('A note the two chords share stays where it is, free.');
     expect(brB).toContain('Of all the ways to link them, the app keeps the cheapest.');
-    expect(brB).toContain('## One fret, one note {#one-fret}');
+    expect(brB).toContain('on the guitar both are one fret, and TD₁₂ counts it once');
     expect(brB).not.toContain('The list prices the moves; it does not choose them.');
     expect(brB).not.toContain('TD₁₂ keeps TD\'s pairing and reprices its moves');
     const perms = (a: number[]): number[][] => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(r => [x, ...r])));
@@ -68,7 +69,7 @@ describe('Breakout B: the two rulers, as the core computes them (RR3D1, RR3D2, R
     expect(dm.moves.map(m => `${m.from}→${m.to}`).sort()).toEqual(['C→F', 'E→A', 'G→D']);
     expect(f2(etdFret[5] + 2 * etdFret[2])).toBe('7.95');
     for (const s of ['three links at 1.60, 4.81 in all', '1.58 + 1.58 + 4.75 = 7.92', '1.58 + 3.17 + 3.17 = 7.92', 'The whole steps cost 7.95, so TD₁₂ is 4.81', '40/27', 'odd limit 27, t = 4.75'])
-      expect(brB, s).toContain(s);
+      expect(measures, s).toContain(s);
     // C to F minor: pure 7.81 (E to A♭ against a pure F minor is 32/25, odd limit 25); on the frets C held, E→A♭ 4 frets
     // (2.37) and G→F 10 frets (3.17): 5.54
     const fm = td(C, pts('Fm')), fm12 = td12(C, pts('Fm'));
@@ -76,10 +77,10 @@ describe('Breakout B: the two rulers, as the core computes them (RR3D1, RR3D2, R
     expect(f2(fm12.total)).toBe('5.54'); expect(fm12.held).toEqual(['C']);
     expect(fm12.moves.map(m => `${m.from}→${m.to}`)).toEqual(['E→A♭', 'G→F']);
     for (const s of ['32/25 (odd limit 25, t = 4.64)', 'the cheapest pairing is 7.81', 'with C held and G to F (3.17), 5.54'])
-      expect(brB, s).toContain(s);
+      expect(measures, s).toContain(s);
     // holding is a rule: free, C to E minor would let the shared E go (C→E, E→B: 2.37 + 1.60 < 4.04)
     expect(etdFret[4] + etdFret[7]).toBeLessThan(etdFret[11]);
-    expect(brB).toContain('up 4 frets and then 7 (2.37 + 1.60 = 3.97) costs less than one fret down (4.04)');
+    expect(measures).toContain('up 4 frets and then 7 (2.37 + 1.60 = 3.97) costs less than one fret down (4.04)');
   });
   it('every chord of the key is near by TD₁₂: D minor and B° at 4.81, by 4ths and 5ths alone', () => {
     const own = ['Dm', 'Em', 'F', 'G', 'Am', 'B°'];
@@ -144,10 +145,11 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(vl(C, pts('E')).pairs.filter(([a, b]) => a === b).length).toBe(1);
     expect(ch14).not.toContain('most of the chord is held');
   });
-  it('Breakout B says where the fret prices come from, and its worked prices hold (F49)', () => {
-    expect(brB).toContain('**Where the prices come from.**');
+  it('the reference page says where the fret prices come from, and its worked prices hold (F49, F60)', () => {
+    expect(measures).toContain('## Where the prices come from');
+    expect(brB).toContain('[[kb:measures|The app\'s measures]]');
     for (const s of ['log₂ 3 = 1.58', 'log₂ 5 = 2.32', 'log₂ 9 = 3.17', 'log₂ 15 = 3.91', 'p(k) = Σ wᵢ·tᵢ / Σ wᵢ', 'σ = 15¢', 'TD₁₂(X, Y) = the least Σ p('])
-      expect(brB, s).toContain(s);
+      expect(measures, s).toContain(s);
     // the price, recomputed apart from cd.ts: every 3^a·5^b, |a| ≤ 6, |b| ≤ 3, weighted by a 15¢ bell curve and 2^(−2t)
     const cands: { r: string; t: number; c: number }[] = [];
     for (let a = -6; a <= 6; a++) for (let b = -3; b <= 3; b++) {
@@ -160,36 +162,36 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
       return { p: cands.reduce((s, x, i) => s + w[i] * x.t, 0) / W, pct: (r: string) => 100 * w[cands.findIndex(x => x.r === r)] / W };
     };
     for (const k of [2, 5, 6]) expect(share(k).p).toBeCloseTo(etdFret[k], 3);
-    expect(brB).toContain(`p(5) = ${f2(etdFret[5])}`); expect(brB).toContain(`p(2) = ${f2(etdFret[2])}`); expect(brB).toContain(`p(6) = ${f2(etdFret[6])}`);
+    expect(measures).toContain(`p(5) = ${f2(etdFret[5])}`); expect(measures).toContain(`p(2) = ${f2(etdFret[2])}`); expect(measures).toContain(`p(6) = ${f2(etdFret[6])}`);
     expect(share(5).pct('1/3').toFixed(1)).toBe('99.5');   // 4/3, folded
     expect(Math.round(share(2).pct('9/1'))).toBe(66); expect(Math.round(share(2).pct('5/9'))).toBe(34);
     expect(Math.round(share(6).pct('1/45'))).toBe(34); expect(Math.round(share(6).pct('9/25'))).toBe(16);
-    for (const s of ['takes 99.5 % of the weight', 'share it, 66 % to 34 %', 'take 34 % each', '16 % each']) expect(brB, s).toContain(s);
+    for (const s of ['takes 99.5 % of the weight', 'share it, 66 % to 34 %', 'take 34 % each', '16 % each']) expect(measures, s).toContain(s);
   });
-  it('Breakout B: the five groups of interval and their numbers (F57)', () => {
+  it('the reference page: the five groups of interval and their numbers (F57, F60)', () => {
     // inversion keeps the odd limit: fret f and 12 − f share a price; the groups hold whole inversion pairs
     for (let f = 1; f <= 11; f++) expect(etdFret[f]).toBeCloseTo(etdFret[12 - f], 9);
     for (const [p, q] of [[3, 2], [5, 4], [6, 5], [9, 8], [16, 15], [45, 32]]) {
       const odd = (n: number) => { while (n % 2 === 0) n /= 2; return n; }, ol = (a: number, b: number) => Math.max(odd(a), odd(b));
       expect(ol(2 * q, p)).toBe(ol(p, q));
     }
-    const rows = [...brB.matchAll(/^\| (3|5|9|15|25 or 45) \| ([^|]+) \| ([\d., ]+) \| ([^|]+) \|$/gm)].map(m => [m[1], m[3].trim()]);
+    const rows = [...measures.matchAll(/^\| (3|5|9|15|25 or 45) \| ([^|]+) \| ([\d., ]+) \| ([^|]+) \|$/gm)].map(m => [m[1], m[3].trim()]);
     // the textbooks' categories, one per row (the order beyond them, the tritone last, is the model's own: said under the table)
-    expect([...brB.matchAll(/^\| (?:3|5|9|15|25 or 45) \| [^|]+ \| [\d., ]+ \| ([^|]+) \|$/gm)].map(m => m[1].trim())).toEqual(['perfect consonance', 'imperfect consonance', 'mild dissonance', 'sharp dissonance', 'set apart']);
+    expect([...measures.matchAll(/^\| (?:3|5|9|15|25 or 45) \| [^|]+ \| [\d., ]+ \| ([^|]+) \|$/gm)].map(m => m[1].trim())).toEqual(['perfect consonance', 'imperfect consonance', 'mild dissonance', 'sharp dissonance', 'set apart']);
     expect(rows).toEqual([['3', f2(etdFret[5])], ['5', `${f2(etdFret[4])}, ${f2(etdFret[3])}`], ['9', f2(etdFret[2])], ['15', f2(etdFret[1])], ['25 or 45', f2(etdFret[6])]]);
     // the antilogs, the change's product and mean
     const ex = (x: number, d: number) => (2 ** x).toFixed(d);
-    expect(brB).toContain(`3.04 for 5 frets, 5.17 for 4, 5.48 for 3, 9.01 for 2, 16.4 for 1 (odd limit 15), and 37.7 for 6`);
+    expect(measures).toContain(`3.04 for 5 frets, 5.17 for 4, 5.48 for 3, 9.01 for 2, 16.4 for 1 (odd limit 15), and 37.7 for 6`);
     expect([ex(etdFret[5], 2), ex(etdFret[4], 2), ex(etdFret[3], 2), ex(etdFret[2], 2), ex(etdFret[1], 1), ex(etdFret[6], 1)]).toEqual(['3.04', '5.17', '5.48', '9.01', '16.4', '37.7']);
     const G = td12(C, pts('G')).total;
-    expect(brB).toContain('2^4.77 = 27.4 = 1 × 3.04 × 9.01'); expect(f2(G)).toBe('4.77'); expect((2 ** G).toFixed(1)).toBe('27.4'); expect((2 ** (G / 3)).toFixed(1)).toBe('3.0');
-    expect(brB).toContain('4.81 ÷ 3 = 1.60'); expect((td12(C, pts('Dm')).total / 3).toFixed(2)).toBe('1.60');
-    expect(brB).toContain('4.04 ÷ 3 = 1.35'); expect((td12(C, pts('Em')).total / 3).toFixed(2)).toBe('1.35');
+    expect(measures).toContain('2^4.77 = 27.4 = 1 × 3.04 × 9.01'); expect(f2(G)).toBe('4.77'); expect((2 ** G).toFixed(1)).toBe('27.4'); expect((2 ** (G / 3)).toFixed(1)).toBe('3.0');
+    expect(measures).toContain('4.81 ÷ 3 = 1.60'); expect((td12(C, pts('Dm')).total / 3).toFixed(2)).toBe('1.60');
+    expect(measures).toContain('4.04 ÷ 3 = 1.35'); expect((td12(C, pts('Em')).total / 3).toFixed(2)).toBe('1.35');
     // no ranking claim the textbooks do not make; the word "class" left to set theory's interval classes
-    expect(brB).not.toMatch(/from the perfect consonances to the tritone|average class|the fair measure/);
-    expect(brB).toContain('Putting it last is this model\'s doing');
+    for (const t of [brB, measures]) expect(t).not.toMatch(/from the perfect consonances to the tritone|average class|the fair measure/);
+    expect(measures).toContain('Putting it last is this model\'s doing');
   });
-  it('Breakout B: chords of different sizes, by the covering rule and the sum (decision 41), and V7 to I', () => {
+  it('the reference page: chords of different sizes, by the covering rule and the sum (decision 41), and V7 to I', () => {
     // the covering rule, computed apart: each note of the larger chord gets one partner in the smaller; a shared note is
     // its own; every note of the smaller is used; the least sum. Equal sizes: TD₁₂ itself
     const cover = (A: number[], B: number[]) => {
@@ -208,7 +210,7 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(f2(cover(pc('G'), pc('C')))).toBe('4.77'); expect(f2(cover(G7, pc('C')))).toBe('4.81');
     expect(f2(cover(C7, pc('Cm')))).toBe('3.97'); expect(f2(cover(pc('C'), pc('Cm')))).toBe('4.04');
     for (const s of ['C to C7: C, E and G held, G to B♭, 2.46', 'G to C: 4.77', 'G7 to C: G held, B to E, D to G, F to C, 4.81', '3.97 against 4.04 for C to C minor', 'by at most 0.41 (C minor 7th to B, 7.20 against 7.61)', 'one pair in eighteen', 'A mean per move falls in two pairs out of three', 'in most of them (384 of the 648) the total did not fall at all', '2.37 + 1.60 = 3.97', 'C to Gmaj7 is 7.95, but C to G to Gmaj7 is 6.38'])
-      expect(brB, s).toContain(s);
+      expect(measures, s).toContain(s);
     // the counts: dominant, major and minor 7th chords against major and minor triads lacking the 7th
     let n = 0, sum = 0, mean = 0, most = 0;
     for (let r = 0; r < 12; r++) for (const [k, z] of [['', 10], ['', 11], ['m', 10]] as const) for (let t = 0; t < 12; t++) for (const tk of ['', 'm'] as const) {
@@ -236,9 +238,9 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(cover(G7, pc('C')) / 4).toBeLessThan(cover(pc('G'), pc('C')) / 3);
     // V7 to I: what the ruler does not measure, said; G7 tuned is C's harmonics 12 : 15 : 18 : 21
     expect(brB).toContain('What makes V7 to I the stronger cadence is something this ruler does not measure');
-    expect(brB).toContain('G7 is harmonics 12 : 15 : 18 : 21 of C');
+    expect(measures).toContain('G7 is harmonics 12 : 15 : 18 : 21 of C');
     expect([4, 5, 6, 7].map(h => 3 * h)).toEqual([12, 15, 18, 21]);
     expect(Math.abs(1200 * Math.log2(7 / 4) - 1000)).toBeCloseTo(31.2, 1);
-    expect(brB).not.toMatch(/never lowers it/);
+    for (const t of [brB, measures]) expect(t).not.toMatch(/never lowers it/);
   });
 });
