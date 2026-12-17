@@ -1014,6 +1014,20 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 
 /* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
 .home-star { fill: var(--home); stroke: var(--card); stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }
+/* short of room (F62): the scale's card floats over the map above the dock's left corner, in the legends' look; its
+   button sits at the right of the dock's title row */
+.sc-toggle[hidden], .scale-card[hidden] { display: none; }
+.sc-toggle { position: absolute; right: 10px; top: 5px; z-index: 4; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+  font: inherit; font-size: var(--fs-ui); font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.sc-toggle:hover, .sc-toggle[aria-expanded="true"] { background: var(--soft); border-color: var(--line-strong); }
+.scale-card { position: absolute; left: 0; bottom: calc(100% + 8px); width: 300px; box-sizing: border-box; padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 3px rgba(16, 24, 40, .06); font-size: var(--fs-ui); }
+.scale-card .ds-text { margin-top: 10px; }
+.dock-scale.crunch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "neck"; }
+/* (its help mark and legend button in a gutter at the neck's left, off the fretboard; main.ts widens --neck-w for it) */
+.dock-scale.crunch > .ds-neck { box-sizing: border-box; padding-left: 38px; }
+.dock-scale.crunch > .ds-neck > .guide.in-bar { left: 0; top: 34px; }
+.dock-scale.crunch > .ds-neck > .nk-legend { left: 0; top: 70px; }
 /* the neck's legend, as the map's: a round button at the neck's top right, its card floating beside it */
 /* the neck's legend, as the map's: a round button under the neck's help mark, its card floating beside it */
 .ds-neck > .nk-legend { position: absolute; left: -6px; top: 78px; z-index: 5; }

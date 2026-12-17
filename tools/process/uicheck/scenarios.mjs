@@ -454,6 +454,25 @@ export const SCENARIOS = [
       if (Math.abs(gap - 8) > 2) bad.push(`unpinned, the book sits ${Math.round(gap)}px from the map's left edge, not 8`);
       check(!bad.length, some(bad, 6)); } },
 
+  { name: 'panel-crunch', finding: 'F62', does: 'On a 1440 × 790 laptop the right panel dragged as wide as it goes stops where the map\'s column is 700px: the neck keeps the dock\'s full width with its picked notes\' names readable, and the scale (what the neck shows, the key\'s notes and modes) floats in a card over the map above the dock\'s left, folded and opened by the dock\'s Scale button; the page does not scroll. At its usual width the scale stays beside the neck.',
+    async run(t) { const bad = [];
+      let pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 } }); await pg.waitForTimeout(700);
+      if (await pg.$eval('.dock', d => d.classList.contains('crunch'))) bad.push('at the panel\'s usual width the scale has left the neck\'s side');
+      await pg.context().close();
+      pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 }, init: `localStorage.setItem('harmonica-settings-v2', JSON.stringify({ panelW: 1200 }))` }); await pg.waitForTimeout(900);
+      const m = await pg.evaluate(() => ({ map: document.querySelector('.diagram').getBoundingClientRect().width, crunch: document.querySelector('.dock').classList.contains('crunch'),
+        card: !!document.querySelector('.scale-card:not([hidden]) .ds-text'), lab: Math.min(...[...document.querySelectorAll('.ds-neck .sc-lab:not(.dim)')].map(e => e.getBoundingClientRect().height).filter(x => x > 0)),
+        dy: document.documentElement.scrollHeight - innerHeight }));
+      if (m.map < 695) bad.push(`the panel left the map ${Math.round(m.map)}px, under 700`);
+      if (!m.crunch || !m.card) bad.push('short of room, the scale is not in its floating card');
+      if (!(m.lab >= 8.5)) bad.push(`the neck's picked notes' names are ${m.lab}px, under the readable size`);
+      if (m.dy > 0) bad.push(`the page scrolls ${m.dy}px`);
+      await pg.click('.sc-toggle'); await pg.waitForTimeout(150);
+      if (await pg.isVisible('.scale-card')) bad.push('the Scale button does not fold the card');
+      await pg.click('.sc-toggle'); await pg.waitForTimeout(150);
+      if (!(await pg.isVisible('.scale-card'))) bad.push('the Scale button does not open the card again');
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
     async run(t) { const pg = await t.open('/', { init: COUNT });
       const at = () => pg.evaluate(() => ({ h: document.querySelector('.kb-page h2')?.textContent.trim(), y: document.querySelector('.kb-page').scrollTop, open: !document.querySelector('aside.kb').hidden }));

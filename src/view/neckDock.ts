@@ -125,6 +125,10 @@ let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 // the neck's legend: open at first (F62), then as the reader left it, remembered
 /** the open legend card's placing, kept for the one observer below (the neck is drawn afresh on every change) */
 let placeLegend = () => {};
+/** where the neck's words and the key's column go when the dock is short of room for them beside the neck (F62): a
+ *  floating card the app gives; null, beside the neck as ever */
+let sideHost: HTMLElement | null = null, lastHost: HTMLElement | null = null;
+export const setSideHost = (h: HTMLElement | null) => { sideHost = h; };
 new ResizeObserver(() => requestAnimationFrame(() => placeLegend())).observe(document.body);
 /** the map has a new view (the panels fitted again): the neck's legend card finds its place again */
 export const placeNeckLegend = () => requestAnimationFrame(() => placeLegend());
@@ -624,5 +628,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // side by side (a laptop's window: the neck keeps the height, F33)
   const foot = H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []));
 
-  el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck, foot));
+  // short of room (F62), the words and the key's column go to their floating card and the neck has the dock to itself
+  if (sideHost) { el.replaceChildren(H('div', { class: 'dock-scale crunch' }, neck)); sideHost.replaceChildren(foot, text); }
+  else { lastHost?.replaceChildren(); el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck, foot)); }
+  lastHost = sideHost;
 }
