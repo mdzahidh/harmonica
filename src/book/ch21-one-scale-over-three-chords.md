@@ -4,7 +4,7 @@ title: One scale over three chords
 part: "V · The blues"
 order: 21
 question: How can I play the same five notes over all three chords, and why do some of them sting?
-summary: The minor pentatonic is the blues' three roots plus the ♭7s of their chords. The chords change under it, so each note changes its job. Over I7 three of the five fit the chord, over IV7 four, over V7 two. The ♭3 against home's major 3rd is a half step, the roughest of the twelve fret spacings, used on purpose and played as an area between two frets. Bends reach between the frets, and most land on a chord note.
+summary: The minor pentatonic is the blues' three roots plus the ♭7s of their chords. The chords change under it, so each note changes its job. Over I7 three of the five fit the chord, over IV7 four, over V7 two. The ♭3 against home's major 3rd is a half step that rubs, used on purpose and played as an area between two frets. Bends reach between the frets, and most land on a chord note.
 needs: [ch02, ch17, ch20]
 after:
   - play one scale over all three chords, and say which of its notes fit each
@@ -17,25 +17,13 @@ absorbs: [pentatonic@pentatonic, majorPentatonic@major-pentatonic, bluesScale@bl
 
 ## Five notes that never change
 
-A blues lead in A uses five notes: A, C, D, E and G. Most players learn them first in one box at the 5th fret.
+Play the box at the 5th fret: the 5th fret on every string, plus the 8th on the 6th, 2nd and 1st strings and the 7th on the 5th, 4th and 3rd. Those are the five notes of a blues lead in A: A, C, D, E and G.
 
-| String | 6 | 5 | 4 | 3 | 2 | 1 |
-|---|---|---|---|---|---|---|
-| Frets | 5, 8 | 5, 7 | 5, 7 | 5, 7 | 5, 8 | 5, 8 |
-
-The band goes from A7 to D7 to E7, and the lead keeps the same five notes all the way through. One scale over three chords is ordinary. What is unusual is that this scale does not agree with the chords: none of their 3rds is in it.
-
-And it does not all sit comfortably. Hold the C while the band plays A7 and it stings. So why these five, and why does it work?
+The band goes from A7 to D7 to E7, and the lead keeps the same five notes all the way through. Yet none of the chords' 3rds is in them, and the C held over A7 stings. So why these five, and why does it work?
 
 ## Three roots and their 7ths {#pentatonic}
 
-Take the three chords of [[ch20]] and write down two notes of each: its root and its ♭7.
-
-| Chord | Root | ♭7 |
-|---|---|---|
-| A7 (I7) | A | G |
-| D7 (IV7) | D | C |
-| E7 (V7) | E | D |
+Take the three chords of [[ch20]] and write down two notes of each, its root and its ♭7: A and G for A7, D and C for D7, E and D for E7.
 
 Collect them. The roots are A, D and E. The ♭7s are G, C and D, and D is already there. That makes A, C, D, E and G: the five notes, with nothing missing and nothing left over.
 
@@ -69,8 +57,6 @@ The app marks each of the five notes three ways over each chord.
 
 Read the last column down the form. Three notes fit over home. Four fit over the four chord: the scale relaxes there. Only two fit over the five chord: it is the tightest place in the twelve bars.
 
-So one scale does not sound the same for twelve bars. The chords change it for you.
-
 {practice} What counts as fitting here is the app's own rule: a note fits when it is the chord's root, 3rd, 5th or ♭7, or the note a whole step above the root. It is a guide to what blues players lean on, not a law.
 
 ## Worked example
@@ -89,7 +75,7 @@ Three fit, one is blue, one rubs.
 
 Look again at C over A7. The scale has a ♭3. The chord has a major 3rd. They are a half step apart.
 
-{hearing research} Of the twelve fret spacings the half step is the roughest ([[ch02]]). So the minor pentatonic's ♭3 rubs against the home chord's 3rd every time it is held.
+{hearing research} A half step is the roughest spacing ([[ch02]]), so the ♭3 rubs against the home chord's 3rd every time it is held.
 
 {practice} In most music that would be a reason to avoid the note. The blues does the opposite. It leans on exactly that note, and it has a name: a **blue note**.
 
@@ -107,11 +93,9 @@ Most blues bends start on a note of the scale and land on a note that fits the c
 ::figure blues-box key=A marks=bends
   > The box at the 5th fret with three bends drawn as arcs over A7: D up to E, G up to A, and the short curl on C. A green end fits the chord. Click a bend to hear it.
 
-| Bend | Where, in the box | From | To |
-|---|---|---|---|
-| a whole step | 3rd string, 7th fret | D, which rubs | E, the 5th |
-| a whole step | 2nd string, 8th fret | G, the ♭7 | A, the root |
-| a curl | 3rd string, 5th fret | C, the blue 3rd | toward C♯ |
+- **A whole step** on the 3rd string at the 7th fret: D, which rubs, up to E, the 5th.
+- **A whole step** on the 2nd string at the 8th fret: G, the ♭7, up to A, the root.
+- **A curl** on the 3rd string at the 5th fret: C, the blue 3rd, toward C♯.
 
 The first one is the whole chapter in a gesture. It starts on the one note that rubs, and resolves it by hand.
 
@@ -193,14 +177,6 @@ The rule stops at 9 on purpose. Go high enough and every fret lies near some har
 
 :::
 
-## Now on your guitar
-
-Strum an open A7 and let it ring under each step, or use the Blues view for the chord.
-
-1. **The box.** Play the five notes up and down the box at the 5th fret.
-2. **The sting.** Hold C, on the 3rd string at the 5th fret, over A7. Then push the string up a little and hold it. Then over D7, play the same C straight.
-3. **The bend.** On the 3rd string at the 7th fret, bend D up until it sounds like the E two frets higher. Check it against the fretted E at the 9th fret.
-
 ## What this changes {#leads}
 
 You stop thinking of the pentatonic as five safe notes. Over each chord some of them are home, one may be blue, and one or two are leaning on a chord note.
@@ -217,7 +193,8 @@ Three chords, five notes. One more question finishes the blues: when the chord c
 ## Try it
 
 - **Ear** Play "Hear the C over A7, fretted, then curled". Which one sounds more like a blues? There is no wrong answer; say what changed.
-- **Neck** Play the box, then hold C over A7 and curl it. Then bend D to E on the 3rd string.
+- **Neck** Over a ringing open A7 (or the Blues view), play the box up and down. Hold C, on the 3rd string at the 5th fret, then push it up a little and hold it. Over D7, play the same C straight.
+- **Neck** On the 3rd string at the 7th fret, bend D up until it sounds like the fretted E at the 9th fret.
 - **Neck** Over D7, play the four notes that fit. (D, A, C, E.) *(Intermediate)*
 - **Figure** In the fit figure, pick bar 9. How many of the five notes fit, and which is blue? (Two; G.)
 - **Figure** Name each of the five notes by its number over E7. (A 4, C ♭6, D ♭7, E 1, G ♭3.) *(Intermediate)*
@@ -227,11 +204,11 @@ Three chords, five notes. One more question finishes the blues: when the chord c
 
 ## In short
 
-{worked out} A, D and E, with the ♭7s of their chords, G, C and D, are A C D E G: the minor pentatonic, 1 ♭3 4 5 ♭7. Three of the five fit over A7, four over D7 (counting E, a whole step above the root) and two over E7. Each 4 is a half step above the chord's 3rd; each ♭3 is a half step under it.
+{worked out} The three roots with their chords' ♭7s are the minor pentatonic, 1 ♭3 4 5 ♭7; three of its notes fit over A7, four over D7 and two over E7.
 
-{hearing research} Of the twelve fret spacings the half step is the roughest (Chapter 2), so the ♭3 rubs against the home chord's major 3rd.
+{hearing research} The ♭3 rubs against the home chord's major 3rd, a half step away.
 
-{practice} The blues keeps that rub and plays it as an area between two frets. Bends, curls, the blues scale and borrowing from the major pentatonic are the style's craft. The fits, blue and rubs marks, and their counts, follow the app's own rule.
+{practice} The blues keeps that rub and plays it as an area between two frets; the fits, blue and rubs marks follow the app's own rule.
 
 <!-- sources (checked 2026-12-15):
 - Blue notes: "Typically the alteration is between a quartertone and a semitone"; the degrees "in order of frequency, the third, seventh, fifth, and sixth" (van der Merwe, 1989); "it may be a microtonal affair of a quarter-tone or so"; "one may speak of neutral intervals, neither major nor minor"; "This bending or glide between the two tones is an essential characteristic of the blues": https://en.wikipedia.org/wiki/Blue_note

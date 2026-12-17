@@ -17,7 +17,7 @@ absorbs: [chordScale@chord-scale, tensions@tensions, avoidNote@avoid-note, upper
 
 ## Two notes, two results
 
-Hold a C major 7th chord on the top four strings, at frets 10 9 12 12: C, E, B, E. Its 5th, G, is left out, as Chapter 18 allows.
+Hold a C major 7th chord on the top four strings, at frets 10 9 12 12: C, E, B, E. Its 5th, G, is left out ([[ch18]]).
 
 Now move the top string down to the 10th fret, a D: 10 9 12 10. The chord opens up. Play it for as long as you like.
 
@@ -43,26 +43,28 @@ So the question about any added note becomes a question about a gap. What is the
 
 ## A half step above is the trouble
 
-Measure each gap note from the chord note just below it.
+Measure each gap note from the chord note just below it. D is a whole step above C, and A a whole step above G. F is only a half step above E.
 
-| Added note | The chord note below it | How far above |
-|---|---|---|
-| D | C | a whole step |
-| F | E | a half step |
-| A | G | a whole step |
-
-[[ch02]] found the half step the roughest spacing two notes can have: every harmonic of one sits a half step from its partner in the other.
+The half step is the roughest spacing two notes can have ([[ch02]]).
 
 You might think an octave fixes that. You played the F on the top string, more than an octave above the E on the G string. But that E has harmonics of its own, and its harmonic 2 is the E an octave up, a half step under your F. The rub is still there.
 
 ::figure added-note chord=Cmaj7 notes=D,F
   > The harmonics of the chord's E and of an added F an octave higher, on one line of pitch: E's harmonic 2 and the F a half step apart, and each harmonic after that in turn. Switch to the chord's C and an added D: the same pairs are a whole step apart.
 
-{hearing research} That is Chapter 2's roughness, and the figure's two bars measure it with Chapter 2's model: 0.148 for the F over E, 0.092 for the D over C. A whole step rubs too, but the half step rubs about one and a half times as hard.
+{worked out} Up here, Chapter 2's roughness model scores the F over E about one and a half times as rough as the D over C.
 
-That is up here. Low on the neck the ear's rough zone is wider (Chapter 2), and the same model scores the two nearly alike: in the open grips x32001 and x32430, 0.173 and 0.164.
+:::advanced How much rougher? {#roughness-of-the-added-note} | Does roughness alone pick out the avoid note?
 
-{practice} So roughness agrees, and it is not the whole reason. What settles it is the note the rub lands on. E is the 3rd, the note that makes the chord major, and players hear an F held over it as a note waiting to fall onto it. A D over the root only adds color.
+{worked out} The figure's two bars use Chapter 2's model: 0.148 for the F over E, 0.092 for the D over C. A whole step rubs too; the half step rubs about one and a half times as hard.
+
+That is up here. Low on the neck the ear's rough zone is wider, and the same model scores the two nearly alike: in the open grips x32001 and x32430, 0.173 and 0.164.
+
+So roughness does not single out the avoid note. It explains why the F rubs, not why a style avoids it.
+
+:::
+
+{practice} So roughness agrees, and it is not the whole reason. What settles it is the note the rub lands on. E is the 3rd, the note that makes the chord major, and an F held over it sounds like a note waiting to fall onto it: the chord stops sounding like Cmaj7 and starts to sound like a suspension that has not resolved. A D over the root only adds color.
 
 So the three gap notes are of two kinds.
 
@@ -102,13 +104,9 @@ The numbers always count from the chord's root, not from the key's home. Over G7
 
 Three ways of writing an added note:
 
-| Written | Read | What it is | In notes |
-|---|---|---|---|
-| Cmaj9 | C major nine | the 7th chord with the 9 | C E G B D |
-| Cadd9 | C add nine | the plain chord with the 9 and no 7th | C E G D |
-| C6/9 | C six nine | the plain chord with the 6 and the 9 | C E G A D |
-
-In C6/9 the slash is neither "over" nor "of". It only separates two numbers.
+- **Cmaj9**, "C major nine": the 7th chord with the 9, C E G B D.
+- **Cadd9**, "C add nine": the plain chord with the 9 and no 7th, C E G D.
+- **C6/9**, "C six nine": the plain chord with the 6 and the 9, C E G A D. The slash is neither "over" nor "of"; it only separates two numbers.
 
 :::
 
@@ -141,8 +139,6 @@ The rub is of one kind in all three: a note a half step from a chord note's harm
 So acoustics explains why each one rubs. It does not say which rubs to keep.
 
 {practice} That is the style's decision, and jazz teaching states it as a rule of thumb: a note a half step above a chord tone is avoided, except the ♭9 and the ♭13 of a dominant 7th, which is tense already; its 11 stays the avoid note. With the ♯9 and the ♯11 they are the dominant's altered tensions, and a dominant with them is written G7alt. Arrangers say it of the interval: a minor 9th between two notes of a chord is kept for the dominant's ♭9, while the major 7th, the same two notes the other way up, is used freely.
-
-The reason usually given for the 4 over a major chord is what it rubs against. The 3rd is the note that names the chord as major, and the 4 sounds like a note waiting to fall onto it: the chord stops sounding like Cmaj7 and starts sounding like a suspension that has not resolved.
 
 One more is a matter of school. Over a minor 7th that is the key's ii, the 13 (B over Dm7) is a half step above nothing, but it makes a tritone with the chord's 3rd. Some texts list it as an avoid note; others use it freely.
 
@@ -216,11 +212,11 @@ One style breaks nearly every rule in this part of the book, on purpose. It rest
 
 ## In short
 
-{worked out} A chord's scale is its own notes plus the key's others in the gaps. Over Cmaj7 in C, D and A are a whole step above a chord note, and F is a half step above E. An octave higher, F is still a half step above E's harmonic 2 (32/15 from E; 16/15 from its harmonic 2). In a major key only the 4 and the 1 of the key can be a half step above a chord note.
+{worked out} A chord's scale is its own notes with the key's others in the gaps. Over Cmaj7 in C, D and A lie a whole step above a chord note, and F a half step above E, still a half step from E's harmonic 2 an octave up.
 
-{hearing research} A half step is the roughest spacing (Chapter 2). That explains why the avoid note rubs, and equally why a major 7th and a ♭9 rub. It does not single the avoid note out: a whole step rubs too, less than a half step high on the neck and nearly as much low on it.
+{hearing research} The avoid note rubs because a half step is rough ([[ch02]]).
 
-{practice} Which rubs are avoided and which are prized is the style's choice. Chord scales, tensions and avoid notes are the jazz teaching tradition's terms, and its schools differ on the 13 over ii and on the scale of a borrowed chord.
+{practice} Which rubs a style avoids and which it prizes is its choice: chord scales, tensions and avoid notes are the terms of jazz chord-scale teaching.
 
 <!-- checked 2026-12-15 (review RR3F), from knowledge of both texts, neither opened: "the reason usually given for the 4 over a major chord" (it obscures the major 3rd and sounds like an unresolved suspension): standard in jazz-theory texts (Nettles and Graf, The Chord Scale Theory and Jazz Harmony; Levine, The Jazz Theory Book); neither was opened today, so no author is named in the text. -->
 <!-- checked 2026-12-15 (review RR3F), from knowledge (Nettles and Graf list it; Levine uses it freely), not opened: "Some texts list [the 13 over ii] as an avoid note": the app's `tensions` article names Berklee's texts; not re-checked today, so the chapter names no school. -->

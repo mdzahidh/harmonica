@@ -17,11 +17,9 @@ absorbs: [bluesBasics, twelveBar@twelve-bars, fundamentals@three-roots, harmonic
 
 ## A chord that should want to leave
 
-Play an open A7, x02020, and let it ring.
+Play an open A7, x02020, and let it ring. In the key of D it is V7: its tritone, C♯ and G, leans on D, and it cannot wait to go home ([[ch11]]).
 
-Chapter 11 said what this chord does. It holds a tritone, C♯ and G, and it leans on D. In the key of D it is V7, the chord that cannot wait to go home.
-
-Now play a blues in A. A7 lasts four whole bars before anything changes, and nobody is waiting for D. The song starts on A7, keeps coming back to A7 and ends on A7. Here, A7 *is* home.
+Now play a blues in A. A7 lasts four whole bars, and nobody is waiting for D. The song starts on A7, keeps coming back to it and ends on it. Here, A7 *is* home.
 
 Same grip, same four notes. How can a chord that pulls be a place to rest?
 
@@ -29,7 +27,7 @@ Same grip, same four notes. How can a chord that pulls be a place to rest?
 
 A blues in A moves between three bass notes: D, A and E.
 
-You have met them. They are a root with a 5th on either side, D ← A → E: each one is the harmonic 3 of the one before, exactly as F, C and G were in [[ch09]]. A blues is built on a key's three roots.
+They are a root with a 5th on either side, D ← A → E, each the harmonic 3 of the one before, as F, C and G were in [[ch09]]. A blues is built on a key's three roots.
 
 The difference is what stands on them. A key puts a plain major chord on each. A blues puts a dominant 7th chord on each, home included: A7, D7 and E7.
 
@@ -55,9 +53,7 @@ Four bars of home. Away to the four and back. Then the five, the four, home, and
 
 ## One more plank
 
-So how can home be a 7th chord? The answer is in [[ch03]].
-
-A major chord stands on planks 4, 5 and 6 of its root's platform. That is why it fuses into one sound.
+So how can home be a 7th chord? A major chord stands on planks 4, 5 and 6 of its root's platform, and that is why it fuses into one sound ([[ch03]]).
 
 Look at the next plank. Plank 7 is a note a little under the ♭7. So harmonics 4, 5, 6 and 7 of one root are a root, a 3, a 5 and a ♭7: a dominant 7th chord.
 
@@ -75,22 +71,15 @@ Tuned there, a dominant 7th chord is a major chord with one more plank filled. N
 
 A7 on the open A string, 110 Hz: an octave above the figure's low A, with the same planks.
 
-| Plank | Frequency | Note | Its fret |
-|---|---|---|---|
-| 4 | 440 Hz | A | on the plank |
-| 5 | 550 Hz | C♯ | a seventh of a fret above the plank |
-| 6 | 660 Hz | E | on the plank, as good as |
-| 7 | 770 Hz | G | a third of a fret above the plank |
-
-1. Four times 110 is 440, an A. Five times is 550, six times is 660, seven times is 770.
-2. The fretted A, C♯ and E are close to their planks: the 3rd's small miss is the bargain of [[ch06]].
+1. Four times 110 is 440 Hz, an A. Five, six and seven times are 550, 660 and 770 Hz: C♯, E and G.
+2. The fretted A and E sit on their planks, as good as. The fretted C♯ is a little high: the 3rd's small miss, the bargain of [[ch06]].
 3. The fretted G is 784 Hz. Plank 7 is 770 Hz. The fret is about a third of a fret too high.
 
 ## The fret misses, and the blues reaches {#harmonic-7}
 
-That last line is the catch. Harmonic 7 is the one low harmonic with no fret of its own ([[ch05]]), and the one the map has no place for ([[ch08]]). The map draws each blues chord's ♭7 at a point it does have, one step out from the chord's 5th: a stand-in for a note it cannot show.
+That last line is the catch. Harmonic 7 is the one low harmonic with no fret of its own ([[ch05]]) and no place on the map ([[ch08]]), which draws each blues chord's ♭7 one step out from the chord's 5th: a stand-in.
 
-So on a guitar, A7 is near its platform and not on it. The chord you fret is a little rougher and a little less of one piece than the chord the planks describe.
+So on a guitar, A7 is near its platform and not on it: a little rougher, and a little less of one piece, than the chord the planks describe.
 
 But a blues is not played only on the frets. A singer and a bottleneck slide can go between them, and so can a string bent up from the fret below. All three can reach that low 7th.
 
@@ -118,17 +107,7 @@ Three things are true at once, and each is a different kind of fact.
 
 :::intermediate Twelve bars, counted | In which bar does the first change come?
 
-In bar 5, to IV7.
-
-| Bars | Chord | In A |
-|---|---|---|
-| 1 to 4 | I7 | A7 |
-| 5 and 6 | IV7 | D7 |
-| 7 and 8 | I7 | A7 |
-| 9 | V7 | E7 |
-| 10 | IV7 | D7 |
-| 11 | I7 | A7 |
-| 12 | V7 | E7 |
+In bar 5, to IV7. By numeral the form is I7 for bars 1 to 4; IV7 for 5 and 6; I7 for 7 and 8; then V7, IV7, I7 and V7, a bar each.
 
 Count four beats to a bar. The numerals make the form the same in every key: in E it is E7, A7 and B7.
 
@@ -194,12 +173,6 @@ The chime: harmonic 7 has a node a seventh of the way along the string. In frets
 
 :::
 
-## Now on your guitar
-
-1. **The form.** Play the twelve bars in A with the open A7, D7 and E7, four slow strums to a bar. Say the bar number as each one starts.
-2. **The ending.** Play it again and stop on A7 in bar 11. Let it ring. Does it want to go anywhere?
-3. **The chime.** Find harmonic 7 on the A string, between the 2nd and 3rd frets, and play it against the G at the 15th fret of the high E string.
-
 ## What this changes
 
 The blues stops looking like a set of "wrong" chords. Its home chord is the most natural extension of a major chord there is: one more plank.
@@ -213,8 +186,9 @@ Over those three chords, blues players solo with five notes, and do not change t
 ## Try it
 
 - **Ear** Play "Hear A7 tuned to the planks, then on the frets". Which one stands still? (The first.)
-- **Ear** In the twelve-bars figure, play bar 4 into bar 5: A7 to D7. Then play bar 11 alone and stop. Does A7 pull in one and rest in the other?
-- **Neck** Play the twelve bars in A. In which bar does the first change come? (Bar 5.)
+- **Figure** In the twelve-bars figure, play bar 4 into bar 5: A7 to D7. Then play bar 11 alone and stop. Does A7 pull in one and rest in the other?
+- **Neck** Play the twelve bars in A with the open A7, D7 and E7, four slow strums to a bar, saying each bar's number. In which bar does the first change come? (Bar 5.)
+- **Neck** Play it again and stop on A7 in bar 11. Let it ring. Does it want to go anywhere?
 - **Neck** Play the chime of harmonic 7 on the A string, then the G at the 15th fret of the high E string. Which is lower? (The chime.)
 - **Neck** Let the open A string ring. With a slide on the high E string, start over the 3rd fret, a G, and ease back toward the nut until the note settles into the A string's ring. That is the low 7th, found by ear. *(Advanced)*
 - **Map** In the Blues view, click each of the twelve bars in turn and find its chord on the map. The three roots sit side by side in one row.
@@ -223,11 +197,11 @@ Over those three chords, blues players solo with five notes, and do not change t
 
 ## In short
 
-{worked out} Harmonics 4, 5, 6 and 7 of a root are a dominant 7th chord: on A = 110 Hz, 440, 550, 660 and 770 Hz. The fretted G is 783.99 Hz, 31.2¢ above harmonic 7: 1.8 % in frequency, among the thresholds Chapter 3 quotes for one mistuned harmonic (applying them to a chord is this book's extension). The three roots of a blues are a 5th apart, as a key's are.
+{worked out} Harmonics 4, 5, 6 and 7 of a root are a dominant 7th chord; the fretted ♭7 is about a third of a fret above harmonic 7.
 
 {hearing research} Tuned to those four harmonics the chord fits one series and fuses, like a major chord with one more plank filled.
 
-{practice} The blues takes a dominant 7th chord as home; in a key the same chord is V7 and pulls. Where singers and players pitch the ♭7 varies. The twelve-bar form, the turnaround and the quick change are the style's.
+{practice} That this chord is home, in a twelve-bar form, is the blues' own choice, and where players pitch its ♭7 varies.
 
 <!-- sources (checked 2026-12-15):
 - The twelve-bar form (I I I I / IV IV I I / V IV I V in its simplest form; "The common quick-change, quick to four, or quick four variation uses the subdominant or IV chord in the second bar"; "Dominant 7th chords are generally used throughout a blues progression"; "the V–IV–I–I 'shuffle blues' pattern became standard in the third set of four bars"): https://en.wikipedia.org/wiki/Twelve-bar_blues

@@ -16,9 +16,9 @@ absorbs: [bluesMoves@blues-moves, bluesSubs@blues-subs, bluesChords@blues-chords
 
 ## What actually changes?
 
-Bar 4 of a blues in A goes to bar 5: A7 to D7. Your hand lets go of one shape and finds another, and four or five strings change at once.
+Play bar 4 of a blues in A into bar 5: A7 to D7. Your hand lets go of one shape and finds another, and four or five strings change at once.
 
-But most of that is traffic. Strip a blues down to the fewest notes that still tell you which chord you are on. How few can it be?
+Most of that is traffic. Strip a blues down to the fewest notes that still tell you which chord you are on. How few can it be?
 
 Two.
 
@@ -31,23 +31,15 @@ A dominant 7th chord has four notes. Ask what each one tells you.
 - The **3** says the chord is major.
 - The **♭7** says it is a 7th chord.
 
-So the 3 and the ♭7 carry the chord's character between them. They are called its **guide tones**. In a dominant 7th they are six frets apart: the tritone of [[ch15]].
-
-| Chord | Its 3 | Its ♭7 |
-|---|---|---|
-| A7 (I7) | C♯ | G |
-| D7 (IV7) | F♯ | C |
-| E7 (V7) | G♯ | D |
+So the 3 and the ♭7 carry the chord's character between them. They are called its **guide tones**. In a dominant 7th they are six frets apart, a tritone: C♯ and G in A7, F♯ and C in D7, G♯ and D in E7.
 
 ## They move one fret
 
 Now find those pairs on the 4th and 3rd strings.
 
-| Chord | 4th string | 3rd string |
-|---|---|---|
-| A7 | 5th fret: G | 6th fret: C♯ |
-| D7 | 4th fret: F♯ | 5th fret: C |
-| E7 | 6th fret: G♯ | 7th fret: D |
+- **A7:** G at the 5th fret of the 4th string, C♯ at the 6th fret of the 3rd.
+- **D7:** F♯ at the 4th fret, C at the 5th.
+- **E7:** G♯ at the 6th fret, D at the 7th.
 
 It is one small shape, two fingers on neighboring frets. For D7, slide it down one fret. For E7, slide it up one fret from where A7 was. That is the whole blues.
 
@@ -57,7 +49,7 @@ It is one small shape, two fingers on neighboring frets. For D7, slide it down o
 ::listen guide-tones-alone "Hear twelve bars with two notes a chord"
   > A blues in A played with only two notes in each bar, over a quiet bass. Every change can be heard.
 
-Something else happens when the shape slides. In A7 the lower string has the ♭7 and the upper has the 3. In D7 it is the other way round: the lower string has the 3 and the upper has the ♭7. The two notes trade jobs at every move of a 5th. [[ch15]] showed why: A7's two notes are also E♭7's, with the jobs traded, and D7 is E♭7 one fret down.
+Something else happens when the shape slides. In A7 the lower string has the ♭7 and the upper has the 3. In D7 it is the other way round: the lower string has the 3 and the upper has the ♭7. The two notes trade jobs at every move of a 5th.
 
 ## Worked example
 
@@ -73,11 +65,9 @@ A7 to D7, bar 4 into bar 5, on the 4th and 3rd strings.
 
 ## Slipping a chord in
 
-Players add chords to the twelve bars. Nearly every one of them is a pull into one of the three chords, and so is something you already know from [[ch15]].
+Players add chords to the twelve bars. Nearly every one is a pull into one of the three chords, something you already know from [[ch15]].
 
-Take the simplest. In bar 12 the plain form has E7, pulling back to A7. Trade it for the chord a tritone away, B♭7.
-
-Look at what your two fingers do. B♭7's guide tones are D and A♭, and A♭ is the fret of G♯. They are E7's guide tones exactly: frets 6 and 7. The shape does not move at all. Only the bass changes, from E to B♭, one fret above home.
+The simplest: in bar 12, trade E7 for B♭7, its tritone substitute ([[ch15#sub]]). B♭7's guide tones, D and A♭, are E7's D and G♯, so your two fingers stay at frets 6 and 7. Only the bass moves, from E to B♭, one fret above home.
 
 ::listen same-shape-two-basses "Hear E7 and B♭7 on the same two notes"
   > The two notes G♯ and D with E in the bass, then A7. Then the same two notes with B♭ in the bass, then A7.
@@ -86,21 +76,9 @@ Look at what your two fingers do. B♭7's guide tones are D and A♭, and A♭ i
 
 :::intermediate Guide tones | Which two notes of a 7th chord say the most?
 
-The 3 and the 7. Together they tell a dominant 7th, a major 7th and a minor 7th apart. (The half-diminished chord has a minor 7th chord's 3 and 7, and needs its ♭5 as well: Chapter 12.)
+The 3 and the 7. Together they tell a dominant 7th, a major 7th and a minor 7th apart: A7 has C♯ and G, a tritone; Amaj7 C♯ and G♯, a 5th; Am7 C and G, a 5th. (The half-diminished chord has a minor 7th chord's 3 and 7, and needs its ♭5 as well: [[ch12]].)
 
-| Kind | Its guide tones | How far apart |
-|---|---|---|
-| dominant 7th (A7) | C♯ and G | a tritone |
-| major 7th (Amaj7) | C♯ and G♯ | a 5th |
-| minor 7th (Am7) | C and G | a 5th |
-
-Put the root back under them and you have Chapter 12's three-note grips. The root goes on the string below the pair, or two strings below with the string between muted.
-
-| Chord | Grip | Notes |
-|---|---|---|
-| A7 | 5x56xx | A G C♯ |
-| D7 | x545xx | D F♯ C |
-| E7 | x767xx | E G♯ D |
+Put the root back under them and you have Chapter 12's three-note grips: A7 5x56xx (A G C♯), D7 x545xx (D F♯ C), E7 x767xx (E G♯ D). The root goes on the string below the pair, or two strings below with the string between muted.
 
 :::
 
@@ -164,12 +142,6 @@ Everything in these three chapters is the frame: the form, the scale, the two no
 
 {practice} This book does not describe any named player's style. What a particular player did belongs to their recordings, and should be said only with a source for each claim. So take the frame to the records. Pick one solo, find the bar you are in by the guide tones, and listen for three things you now have names for: which notes are held, which are bent and to where, and what is played over the four and the five.
 
-## Now on your guitar
-
-1. **Two notes.** Play the twelve bars with only the shape on the 4th and 3rd strings: frets 5 and 6 for A7, 4 and 5 for D7, 6 and 7 for E7.
-2. **With the bass.** Add each root under it: 5x56xx, x545xx, x767xx.
-3. **One substitute.** In bar 12, keep frets 6 and 7 and play B♭ in the bass, on the 6th string at the 6th fret: 6x67xx. Then go home to A7.
-
 ## What this changes
 
 You can hear a chord change as two notes moving a fret, and you can play it that way, which leaves two fingers and four strings free for everything else.
@@ -188,8 +160,9 @@ The app is where to go on. Open the map in a key you play in, pick a chord, and 
 ## Try it
 
 - **Ear** Play "Hear twelve bars with two notes a chord" with your eyes shut. Raise a hand at each change. Which bar are you in when the two notes are highest? (Bar 9 or bar 12: E7.)
-- **Neck** Play the twelve bars in guide tones on the 4th and 3rd strings.
+- **Neck** Play the twelve bars in guide tones on the 4th and 3rd strings: frets 5 and 6 for A7, 4 and 5 for D7, 6 and 7 for E7.
 - **Neck** Add the roots back under them: 5x56xx, x545xx, x767xx. *(Intermediate)*
+- **Neck** In bar 12, keep frets 6 and 7 and play B♭ in the bass, on the 6th string at the 6th fret: 6x67xx. Then go home to A7.
 - **Neck** Put one substitute in bar 4: Em7 for two beats, then A7, then on to D7. What does it lead to? (D7: it is a ii and a V into IV.) *(Advanced)*
 - **Figure** In the guide-tones figure, find the one change where both notes move two frets. (Bar 9 to bar 10: E7 to D7.)
 - **Map** In the Blues view, click bar 1 and find E7 → A7 under "Into A7". Which way do the two notes move? (Down one fret each.) *(Intermediate)*
@@ -198,11 +171,9 @@ The app is where to go on. Open the map in a key you play in, pick a chord, and 
 
 ## In short
 
-{worked out} The 3 and ♭7 of A7, D7 and E7 are C♯ and G, F♯ and C, G♯ and D: a tritone each. On the 4th and 3rd strings they are frets 5 and 6, 4 and 5, 6 and 7. Between I7 and IV7, and between I7 and V7, both move one fret; from V7 to IV7 both move two. B♭7 has the guide tones of E7.
+{worked out} A dominant 7th's 3 and ♭7 are a tritone apart, and between I7 and IV7, or I7 and V7, both move one fret; from V7 to IV7 both move two.
 
-{hearing research} Nothing is claimed here.
-
-{practice} Guide tones are the blues and jazz player's craft. The substitutes and the added chords are habits of particular styles, each a pull into I7, IV7 or V7. No player's style is described here without a source.
+{practice} Guide tones are the blues and jazz player's craft; the substitutes and added chords are habits of particular styles, each a pull into I7, IV7 or V7.
 
 <!-- checked 2026-12-15 (review RR3G): the bar numbers given for the substitutes (Em7–A7 in bar 4, D♯°7 in bar 6, F♯7 in bar 8, Bm7–E7 in bars 9–10) and the uses in the "Other chords" table follow the app's `bluesSubs` and `bluesChords` articles (standard jazz-blues teaching); no outside source was opened today. -->
 <!-- checked 2026-12-15 (review RR3G): "Common-practice harmony avoids V going to IV" (a retrogression), as the app's `bluesMoves` article says; standard in harmony textbooks, not opened today. -->
