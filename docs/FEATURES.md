@@ -119,7 +119,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| kb-drawer | The knowledge base is the book (decision 39), opened by the book icon at the map's top left (F62): floating over the map's left side on a wide screen, with Reading and Contents tabs, pinnable beside the app from 1680px; a drawer over the app on a narrow screen and from an ⓘ; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16 |
+| kb-drawer | The knowledge base is the book (decision 39), opened by the book icon at the map's top left (F62): floating over the map's left side on a wide screen, with Reading and Contents tabs, pinnable beside the app from 1680px, its width dragged at its right edge and remembered; a drawer over the app on a narrow screen and from an ⓘ; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16, KB-17 |
 | kb-links | Every link in the app (ⓘ "More", help cards, panel terms, `[[kb:]]`) lands on the section of the book that tells it, or the term's entry in the lookup (`kb.ts` `resolve`, `sections.ts`) | KB-12 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
@@ -160,7 +160,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | desktop-layout | Map, panel and neck on one desktop screen, each readable (`main.ts`, `style.css`) | LAYOUT-1, LAYOUT-4 |
-| laptop-layout | The same on a laptop's window down to 1280 × 690 and 1366 × 650: one header row, one toolbar row over the map and the panel, the dock's words beside the neck, the dock sized so the map keeps the key's region readable, the legend folded where the map is short (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8 |
+| laptop-layout | The same on a laptop's window down to 1280 × 690 and 1366 × 650: one header row, one toolbar row over the map and the panel, the dock's words beside the neck, the dock sized so the map keeps the key's region readable, the legend folded where the map is short; the height shared so the neck's picked notes read as large as the map's smallest names, the neck's legend button beside "All boxes" (F62) (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8, LAYOUT-9 |
 | phone-layout | The same on a phone | LAYOUT-2 |
 | tablet-layout | The same on a tablet | LAYOUT-3 |
 | neck-readability | Chord, notes, strings, box, intervals and fingers readable together on the neck | LAYOUT-5, LAYOUT-6 |

@@ -22,7 +22,7 @@ import { onBox } from './neck';
 import { type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
-import { renderDock, showOnNeck } from './neckDock';
+import { placeNeckLegend, renderDock, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
@@ -365,6 +365,19 @@ function mapNeed(): number {
   }
   return needPx + stepRoom();
 }
+/** side by side: the neck's height as the size of its picked notes' names (not the dimmed ones): the dock body is
+ *  `fixed + k·s` px tall when those names are s times the map's smallest readable size (READ_PX.note, their boxes'
+ *  height); null before the neck is drawn */
+function neckScale(): { fixed: number, k: number } | null {
+  const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg');
+  const lab = ns?.querySelector<SVGTextElement>('.sc-lab:not(.dim)') ?? ns?.querySelector<SVGTextElement>('.fd-lab');
+  const r = ns?.getBoundingClientRect(), vb = ns?.viewBox.baseVal;
+  if (!nk || !ns || !lab || !r?.height || !vb?.height) return null;
+  const box = lab.getBBox().height;
+  if (!(box > 0)) return null;
+  const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
+  return { fixed: top + (nk.getBoundingClientRect().height - r.height) + 10, k: READ_PX.note / box * vb.height };
+}
 function fitPanels() {
   // Wide screens: the map fills the window under the page's header and toolbar, and the dock floats over the map's
   // lower part, folded to its bar or open: it never resizes the map. Open, it is as tall as dragged, or by default as
@@ -395,7 +408,13 @@ function fitPanels() {
     // the map comes first (F33): above the dock it keeps the key's region whole with every name at its readable size
     // (what ⤢ keeps, LAYOUT-1, MAP-8); on a short window the dock gives way, down to the smallest neck that still reads
     const spare = mapH - mapNeed() - chromeH;
-    const auto = Math.min(spare, stacked ? Math.min(paneW / 2.89 + 125 + text, mapH / 2 - chromeH) : Math.max(text, Math.min(neckNeed, mapH / 2 - chromeH)));
+    // Side by side (F62), the height is shared so that the neck draws its picked notes' names as large as the map
+    // above draws its smallest names: with the map's height for the key's region at the readable size N and the
+    // height both share A, the map's names are (A − d)/N times the readable size and the neck's (d − fixed)/k
+    // times, equal at d = (fixed·N + k·A)/(N + k). (The key's column beside the neck scrolls.)
+    const sc = stacked ? null : neckScale(), N = mapNeed(), A = mapH - chromeH;
+    const auto = Math.min(spare, stacked ? Math.min(paneW / 2.89 + 125 + text, mapH / 2 - chromeH)
+      : sc ? Math.min((sc.fixed * N + sc.k * A) / (N + sc.k), neckNeed, mapH / 2 - chromeH) : Math.max(text, Math.min(neckNeed, mapH / 2 - chromeH)));
     const floor = stacked ? 160 : NECK_MIN / 2.89 + NECK_ROW;
     root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(floor, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
@@ -410,7 +429,7 @@ function fitPanels() {
     else {
       const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
       const h = dockBody.clientHeight - 10 - top - (nk.getBoundingClientRect().height - r.height);
-      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
+      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height + (nk.querySelector(':scope > .nk-legend') ? 34 : 0))}px`);   // (and the legend's button beside it)
     }
     markMore();
   } else {
@@ -422,7 +441,7 @@ function fitPanels() {
   if (!wide.matches) rightCol.style.height = '';
   // from its top (12px off the window's, once scrolled) down to the stage's bottom, or to the window's
   else rightCol.style.height = `${Math.round(Math.min(innerHeight - 12, stage.getBoundingClientRect().bottom) - Math.max(12, rightCol.getBoundingClientRect().top))}px`;
-  pz.refit();   // the map's free space changed: the key fitted again, unless the user moved the map (U1)
+  pz.refit(); placeNeckLegend();   // the map's free space changed: the key fitted again, unless the user moved the map (U1)
 }
 /** the key's column, where the dock cuts it, fades at its foot until scrolled to its end */
 function markMore() {

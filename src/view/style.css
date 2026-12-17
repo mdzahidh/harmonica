@@ -574,7 +574,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   /* the legend at the map's top right, under the zoom buttons (F62): its button, and under it its card (open at first,
      then as the reader left it) */
   .mapwrap > .mapside { position: absolute; right: 10px; top: 130px; width: 250px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 1;
-    max-height: calc(100% - 140px - var(--dock-cover, 0px)); }   /* never under the neck: the card scrolls instead (RR6.5) */
+    max-height: calc(100% - 140px - var(--dock-cover, 0px) - var(--nk-card-h, 0px)); }   /* never under the neck: the card scrolls instead (RR6.5) */
   .mapwrap > .mapside.folded { width: auto; }
   .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
     flex: 0 1 auto; min-height: 0; overflow-y: auto;
@@ -710,8 +710,14 @@ html.kb-float .kb-brand { display: none; }
 html.kb-float .kb-pin:not([hidden]) { display: grid; }
 .kb-pin[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); border-radius: 8px; }
 /* pinned: a column at the screen's left, full height; the app is laid out beside it */
-html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: 580px; border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; }
-html.kb-pinned body { margin-left: 580px; }
+html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: var(--book-w, 580px); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; }
+html.kb-pinned body { margin-left: var(--book-w, 580px); }
+/* the book's right edge drags for its width (F62), as the panel's left edge does */
+.kb-edge { display: none; }
+html.kb-float .kb-edge { display: block; position: absolute; right: 0; top: 50px; bottom: 0; width: 12px; cursor: ew-resize; z-index: 3; touch-action: none; }
+.kb-edge::after { content: ''; position: absolute; right: 2px; top: 50%; width: 6px; height: 48px; margin-top: -24px; border-radius: 4px; background: var(--line-strong); }
+.kb-edge:hover::after, .sizing-w .kb-edge::after { background: var(--ink); }
+.kb-edge:focus-visible { outline: none; } .kb-edge:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
 html.kb-pinned header { flex-wrap: wrap; row-gap: 6px; }   /* the app is narrower than the screen: the bar wraps */
 html.kb-pinned .hd-tools > .kb-open { display: none; }   /* the book is open beside it */
 html.kb-float .kb-tabs { display: flex; gap: 4px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: var(--soft); }
@@ -992,12 +998,15 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
 .home-star { fill: var(--home); stroke: var(--card); stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }
 /* the neck's legend, as the map's: a round button at the neck's top right, its card floating beside it */
-.ds-neck > .nk-legend { position: absolute; right: 0; top: 0; z-index: 5; }   /* at the neck's top right (F62) */
-.nk-legend .lg-btn { width: 28px; height: 28px; box-shadow: none; }
+/* right of the neck's "All boxes" pill, level with it (F62): the neck keeps 34px at its right for it (main.ts) */
+.ds-neck:has(> .nk-legend) { box-sizing: border-box; padding-right: 34px; }
+.ds-neck > .nk-legend { position: absolute; right: 0; top: 0; z-index: 5; }
+.nk-legend .lg-btn { width: 24px; height: 24px; box-shadow: none; }
+.nk-legend .lg-btn svg { width: 16px; height: 16px; }
 .nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 270px; box-sizing: border-box; padding: 10px 12px;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
 .nk-legend .nk-card[hidden] { display: none; }
-.nk-legend .nk-card.up { position: fixed; right: auto; z-index: 20; }
+.nk-legend .nk-card.up { position: fixed; right: auto; z-index: 20; width: 250px; }
 .nk-legend .keys { flex-direction: column; gap: 7px; }
 .nk-legend .key-root { fill: var(--home); stroke: var(--home); }
 .nk-legend .key-avoid { fill: var(--card); stroke: #dc2626; stroke-width: 1.8; }

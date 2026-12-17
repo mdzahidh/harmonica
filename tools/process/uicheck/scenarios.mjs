@@ -401,6 +401,25 @@ export const SCENARIOS = [
       check(await title(pg) === 'A', `the chord picked is "${await title(pg)}", not A`); } },
 
   // (F31, decisions 33–34)
+  { name: 'layout-laptop', finding: 'F62', does: 'On a 1440×790 laptop the map and the neck share the height so that the names of the neck\'s picked notes are as large as the map\'s smallest names, and at least the readable 9px; its legend button sits right of "All boxes", level with it, inside the neck\'s panel; and the book, opened from its icon on the map, widens when its right edge is dragged, and keeps that width the next time.',
+    async run(t) { const pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 } }); await pg.waitForTimeout(600);
+      const m = await pg.evaluate(() => {
+        const hs = [...document.querySelectorAll('.ds-neck .sc-lab:not(.dim)')].map(e => e.getBoundingClientRect().height).filter(x => x > 0);
+        const b = document.querySelector('.nk-legend .lg-btn')?.getBoundingClientRect(), a = document.querySelector('.ds-neck .boxlab.all')?.getBoundingClientRect(), d = document.querySelector('.dock')?.getBoundingClientRect();
+        const mp = [...document.querySelectorAll('svg.map text')].filter(e => (e.textContent ?? '').trim()).map(e => e.getBoundingClientRect().height).filter(x => x > 0);
+        return { lab: Math.min(...hs), map: Math.min(...mp), b: b && { l: b.left, r: b.right, t: b.top, bo: b.bottom }, a: a && { r: a.right, t: a.top, bo: a.bottom }, d: d && { r: d.right } };
+      });
+      check(m.lab >= 8.5 && Math.abs(m.lab - m.map) <= 1.5, `the neck's picked notes' names are ${m.lab.toFixed(1)}px, the map's smallest ${m.map.toFixed(1)}px: not alike, or under the readable 9px`);
+      check(m.b && m.a && m.b.l >= m.a.r + 2 && m.b.t < m.a.bo && m.b.bo > m.a.t && m.b.r <= m.d.r, `the neck's legend button is not right of "All boxes" and level with it: ${JSON.stringify(m)}`);
+      await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('aside.kb:not([hidden]) .kb-edge');
+      const e = await pg.$eval('.kb-edge', el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.parentElement.getBoundingClientRect().width }; });
+      await pg.mouse.move(e.x, e.y); await pg.mouse.down(); await pg.mouse.move(e.x + 60, e.y, { steps: 4 }); await pg.mouse.move(e.x + 120, e.y, { steps: 4 }); await pg.mouse.up();
+      const w1 = await pg.$eval('aside.kb', el => el.getBoundingClientRect().width);
+      check(Math.abs(w1 - (e.w + 120)) < 6, `dragging the book's edge 120px right made it ${Math.round(w1)}px wide, from ${Math.round(e.w)}`);
+      await pg.reload(); await pg.waitForSelector('svg.map'); await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('aside.kb:not([hidden])');
+      const w2 = await pg.$eval('aside.kb', el => el.getBoundingClientRect().width);
+      check(Math.abs(w2 - w1) < 3, `the book's width was not kept: ${Math.round(w2)} after a reload, ${Math.round(w1)} before`); } },
+
   { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
     async run(t) { const pg = await t.open('/', { init: COUNT });
       const at = () => pg.evaluate(() => ({ h: document.querySelector('.kb-page h2')?.textContent.trim(), y: document.querySelector('.kb-page').scrollTop, open: !document.querySelector('aside.kb').hidden }));

@@ -171,24 +171,52 @@ export const setFloat = (f: () => DOMRect | null) => { floatBox = f; };
 /** floating is asked for by the map's book icon (or a pinned book); the header's button and the ⓘ open the full drawer */
 let wantFloat = false;
 export function openFloating(id?: string) { if (drawer.hidden) wantFloat = true; open(id); }
-/** the pinned column's width: the book's reading measure and its margins (F62) */
+/** the book's width, floating or pinned: the reading measure and its margins at first (F62), then as dragged
+ *  (remembered); never narrower than the measure needs, and pinned, never leaving the app less than its wide layout */
 export const PIN_W = 580;
-/** pinning needs room: the column, and beside it at least the app's own wide layout (1100) */
-const PIN_MIN = PIN_W + 1100;
+const BOOK_MIN = 480, APP_MIN = 1100, BW = 'tonnetz-book-width';
+let bookW = (() => { try { const v = Number(localStorage.getItem(BW)); return v >= BOOK_MIN ? v : PIN_W; } catch { return PIN_W; } })();
+/** pinning needs room: the column at its narrowest, and beside it at least the app's own wide layout */
+const PIN_MIN = PIN_W + APP_MIN;
 const pinnedNow = () => document.documentElement.classList.contains('kb-pinned');
+let pinnedW = 0;
 function placeFloat() {
-  const was = pinnedNow();
   const r = drawer.hidden || !(wantFloat || pinned) ? null : floatBox(), on = !!r, roomy = innerWidth >= PIN_MIN, pin = on && pinned && roomy;
   pinBtn.hidden = !roomy;
   document.documentElement.classList.toggle('kb-float', on);
   document.documentElement.classList.toggle('kb-pinned', pin);
   drawer.setAttribute('aria-modal', String(!on));
-  if (pin !== was) dispatchEvent(new CustomEvent('kb-pinned', { detail: pin ? PIN_W : 0 }));   // the app makes room, or takes it back
+  const w = pin ? Math.round(Math.max(BOOK_MIN, Math.min(bookW, innerWidth - APP_MIN))) : 0;
+  if (pin) document.documentElement.style.setProperty('--book-w', `${w}px`); else document.documentElement.style.removeProperty('--book-w');
+  if (w !== pinnedW) { pinnedW = w; dispatchEvent(new CustomEvent('kb-pinned', { detail: w })); }   // the app makes room, or takes it back
   if (!r || pin) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
   drawer.style.left = `${Math.round(r.left + 8)}px`; drawer.style.top = `${Math.round(r.top + 8)}px`;
-  drawer.style.height = `${Math.round(Math.min(r.height, innerHeight - r.top) - 16)}px`; drawer.style.width = `${Math.round(Math.min(580, r.width - 16))}px`;
+  drawer.style.height = `${Math.round(Math.min(r.height, innerHeight - r.top) - 16)}px`;
+  drawer.style.width = `${Math.round(Math.max(Math.min(BOOK_MIN, r.width - 16), Math.min(bookW, r.width - 16)))}px`;
 }
 addEventListener('resize', placeFloat);
+// its right edge drags for its width, as the panel's left edge does; a double-click, or Enter, gives the usual width
+const bookEdge = H('div', { class: 'kb-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The book’s width', tabindex: '0',
+  title: 'Drag to change the width; double-click for the usual width' });
+drawer.append(bookEdge);
+{
+  const setW = (w: number) => { bookW = Math.round(Math.max(BOOK_MIN, Math.min(w, innerWidth - 120))); placeFloat(); bookW = Math.max(BOOK_MIN, Math.round(drawer.getBoundingClientRect().width)); };
+  const keep = () => { try { localStorage.setItem(BW, String(bookW)); } catch { /* no storage */ } };
+  bookEdge.addEventListener('pointerdown', e => {
+    e.preventDefault(); bookEdge.setPointerCapture(e.pointerId); document.documentElement.classList.add('sizing-w');
+    const x0 = e.clientX, w0 = drawer.getBoundingClientRect().width;
+    const move = (m: PointerEvent) => setW(w0 + m.clientX - x0);
+    const up = () => { bookEdge.removeEventListener('pointermove', move); document.documentElement.classList.remove('sizing-w'); keep(); };
+    bookEdge.addEventListener('pointermove', move);
+    bookEdge.addEventListener('pointerup', up, { once: true }); bookEdge.addEventListener('pointercancel', up, { once: true });
+  });
+  bookEdge.addEventListener('dblclick', () => { setW(PIN_W); keep(); });
+  bookEdge.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 24 : e.key === 'ArrowLeft' ? -24 : 0;
+    if (d) { e.preventDefault(); setW(drawer.getBoundingClientRect().width + d); keep(); }
+    else if (e.key === 'Enter') { e.preventDefault(); setW(PIN_W); keep(); }
+  });
+}
 const scrim = H('div', { class: 'kb-scrim', hidden: '' });
 document.body.append(scrim, drawer);
 
@@ -259,7 +287,8 @@ export function close() {
   drawer.hidden = true; scrim.hidden = true; wantFloat = false;
   const was = pinnedNow();
   document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-pinned');
-  if (was) dispatchEvent(new CustomEvent('kb-pinned', { detail: 0 }));
+  document.documentElement.style.removeProperty('--book-w');
+  if (was || pinnedW) { pinnedW = 0; dispatchEvent(new CustomEvent('kb-pinned', { detail: 0 })); }
   (opener as HTMLElement | null)?.focus?.();
 }
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
