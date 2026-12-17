@@ -27,7 +27,7 @@ Two.
 A dominant 7th chord has four notes. Ask what each one tells you.
 
 - The **root** says where the chord is. In a band, the bass is already playing it.
-- The **5th** says least. It is the root's harmonic 3, sounding inside the root already (Chapter 12).
+- The **5th** says least. It is the root's harmonic 3, sounding inside the root already (Chapter 13).
 - The **3** says the chord is major.
 - The **♭7** says it is a 7th chord.
 
@@ -61,7 +61,7 @@ A7 to D7, bar 4 into bar 5, on the 4th and 3rd strings.
 1. A7's guide tones are G (its ♭7) and C♯ (its 3): frets 5 and 6.
 2. D7's are F♯ (its 3) and C (its ♭7): frets 4 and 5.
 3. G falls one fret to F♯. C♯ falls one fret to C.
-4. In a key, A7's C♯ would rise to D (Chapter 11). Here it falls, because D7 keeps a ♭7 of its own.
+4. In a key, A7's C♯ would rise to D (Chapter 12). Here it falls, because D7 keeps a ♭7 of its own.
 
 ## Slipping a chord in
 
@@ -78,7 +78,7 @@ The simplest: in bar 12, trade E7 for B♭7, its tritone substitute ([[ch15#sub]
 
 The 3 and the 7. Together they tell a dominant 7th, a major 7th and a minor 7th apart: A7 has C♯ and G, a tritone; Amaj7 C♯ and G♯, a 5th; Am7 C and G, a 5th. (The half-diminished chord has a minor 7th chord's 3 and 7, and needs its ♭5 as well: [[ch12]].)
 
-Put the root back under them and you have Chapter 12's three-note grips: A7 5x56xx (A G C♯), D7 x545xx (D F♯ C), E7 x767xx (E G♯ D). The root goes on the string below the pair, or two strings below with the string between muted.
+Put the root back under them and you have Chapter 13's three-note grips: A7 5x56xx (A G C♯), D7 x545xx (D F♯ C), E7 x767xx (E G♯ D). The root goes on the string below the pair, or two strings below with the string between muted.
 
 :::
 

@@ -208,34 +208,37 @@ chapters follow the blues root on screen, with A as the fallback (the key the bl
 | **IV. The neck** | 17–19 | Retold from the neck articles | Second wave (19 can come later) |
 | **V. The blues** | 20–22 | Retold from the blues articles | Second wave (22 can come later) |
 
-**The chapters.**
+**The chapters.** Reordered on 2026-12-17 (F60): Breakout A became Chapter 11, Chapter 7 lost its "Breakout" label,
+and Chapter 18 was split, its second half becoming Chapter 20. The printed numbers changed; the ids (the files'
+stems, in links and addresses) did not, so the id column differs from the number from Chapter 11 on.
 
-| | Chapter | Its question |
-|---|---|---|
-| 1 | One string, many notes | Where does the chime over the 12th fret come from? |
-| 2 | When two notes agree | Why do some pairs of notes sound like one thing, and others fight? |
-| 3 | Many strings, one note *(new)* | Why does a full E chord sound like one huge note? |
-| 4 | Where the frets go | Why do the frets crowd together as they climb? |
-| 5 | Every interval's family tie | Which of the twelve intervals come from the root's own harmonics? |
-| 6 | The bargain in every fret | Why isn't my guitar built to play pure intervals? |
-| 7 | Breakout: the grid that never comes home | Don't pure 5ths, far enough, bring you back? |
-| 8 | The map is a window | What am I looking at when I open this app? |
-| 9 | Three chords make a key | Why do so many songs get by on three chords? |
-| 10 | The chords between, and the other home | Where do a key's minor chords come from? |
-| A | Breakout: the circle of fifths is the map rolled up | |
-| 11 | Home, away, and the pull back | Why does one chord sound like arriving? |
-| 12 | The fourth note *(new; proposed, for Zahid to confirm)* | What does the 7 in a chord name add? |
-| 13 | The key with two movable notes *(new)* | Why does A minor keep borrowing a G♯? |
-| 14 | The smallest moves | How do I change chords with the least motion? |
-| 15 | Being pulled | How do I make any chord sound like a destination? |
-| 16 | Color from outside the key | Where do the chords that are not in the key come from? |
-| B | Breakout: two rulers (the app's own) | |
-| 17 | The key under your hand | How do I see seven notes in a whole neck? |
-| 18 | Chords you can hold | Which strings? |
-| 19 | A chord's own scale *(can come later)* | Which notes can I add to this chord? |
-| 20 | Twelve bars, three chords | Why does the blues sound settled on a 7th chord? |
-| 21 | One scale over three chords | Why do some of the five notes sting? |
-| 22 | Beyond three chords *(can come later)* | What makes a blues change sound like a change? |
+| No. | Id | Chapter | Its question |
+|---|---|---|---|
+| 1 | ch01 | One string, many notes | Where does the chime over the 12th fret come from? |
+| 2 | ch02 | When two notes agree | Why do some pairs of notes sound like one thing, and others fight? |
+| 3 | ch03 | Many strings, one note | Why does a full E chord sound like one huge note? |
+| 4 | ch04 | Where the frets go | Why do the frets crowd together as they climb? |
+| 5 | ch05 | Every interval's family tie | Which of the twelve intervals come from the root's own harmonics? |
+| 6 | ch06 | The bargain in every fret | Why isn't my guitar built to play pure intervals? |
+| 7 | ch07 | The grid that never comes home | Don't pure 5ths, far enough, bring you back? |
+| 8 | ch08 | The map is a window | What am I looking at when I open this app? |
+| 9 | ch09 | Three chords make a key | Why do so many songs get by on three chords? |
+| 10 | ch10 | The chords between, and the other home | Where do a key's minor chords come from? |
+| 11 | brA | The circle of fifths is the map rolled up | Why is it a circle? |
+| 12 | ch11 | Home, away, and the pull back | Why does one chord sound like arriving? |
+| 13 | ch12 | The fourth note | What does the 7 in a chord name add? |
+| 14 | ch13 | The key with two movable notes | Why does A minor keep borrowing a G♯? |
+| 15 | ch14 | The smallest moves | How do I change chords with the least motion? |
+| 16 | ch15 | Being pulled | How do I make any chord sound like a destination? |
+| 17 | ch16 | Color from outside the key | Where do the chords that are not in the key come from? |
+| Breakout | brB | Two rulers (the app's own) | |
+| 18 | ch17 | The key under your hand | How do I see seven notes in a whole neck? |
+| 19 | ch18 | Chords you can hold | Which strings? |
+| 20 | ch23 | Fewer notes, more notes | What can I play with two notes of a chord, and what does a six-string grip add? |
+| 21 | ch19 | A chord's own scale | Which notes can I add to this chord? |
+| 22 | ch20 | Twelve bars, three chords | Why does the blues sound settled on a 7th chord? |
+| 23 | ch21 | One scale over three chords | Why do some of the five notes sting? |
+| 24 | ch22 | Beyond three chords | What makes a blues change sound like a change? |
 
 **Where fusion and the virtual root enter: their own chapter, Chapter 3.** Chapter 2 is about two notes and
 already carries two ideas and both of the book's measurements; fusion is about many notes and one pitch, seven

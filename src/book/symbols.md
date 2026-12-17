@@ -35,12 +35,12 @@ Other conventions. Classical theory names the same twelve as intervals (minor 3r
 | mMaj7 {#minor-major-7th-chord} | "minor major seven" | a minor chord with the 7 added: the minor-major 7th chord (1 ♭3 5 7) | AmMaj7 is A C E G♯ | [[ch13]], story |
 | + {#augmented-chord} | augmented | after a letter or a numeral: the augmented chord, two major 3rds stacked (1 3 ♯5) | C+ is C E G♯ | [[ch13]], Intermediate |
 | °7 {#diminished-7th-chord} | "diminished seven" | the diminished 7th chord: four notes a minor 3rd apart, which on the frets cut the octave in four | G♯°7 is G♯ B D F | [[ch13]], Advanced |
-| C/E {#slash-chord} | "C over E" | a slash chord: after a chord's letter, the slash names the lowest note. The letter after it is one note, the bass, not a second chord | C/E is a C chord with E lowest (its first inversion); C/G has G lowest | [[ch18]], Intermediate; first seen in [[ch03]], Intermediate |
-| F/G | "F over G" | a slash chord whose bass is not a note of the chord: the bass is added, and becomes the root of a new chord | F/G is G F A C: a G dominant with the 4 in place of the 3 | [[ch18]], Advanced |
-| 9sus4 {#sus-dominant} | "nine sus four" | the sus dominant: a dominant 7th with its 3 replaced by the 4, and the 9 added. No leading tone, so a softer pull home | G9sus4 is G C D F A; F/G is the same chord without its 5th, and Dm7/G with it | [[ch18]], Advanced |
+| C/E {#slash-chord} | "C over E" | a slash chord: after a chord's letter, the slash names the lowest note. The letter after it is one note, the bass, not a second chord | C/E is a C chord with E lowest (its first inversion); C/G has G lowest | [[ch23]], Intermediate; first seen in [[ch03]], Intermediate |
+| F/G | "F over G" | a slash chord whose bass is not a note of the chord: the bass is added, and becomes the root of a new chord | F/G is G F A C: a G dominant with the 4 in place of the 3 | [[ch23]], Advanced |
+| 9sus4 {#sus-dominant} | "nine sus four" | the sus dominant: a dominant 7th with its 3 replaced by the 4, and the 9 added. No leading tone, so a softer pull home | G9sus4 is G C D F A; F/G is the same chord without its 5th, and Dm7/G with it | [[ch23]], Advanced |
 | 9, 11, 13 {#tension} | "nine", "eleven", "thirteen" | tensions: the 2, the 4 and the 6 an octave up, counted from the chord's root (2 + 7 = 9). In a chord's name, the 7th comes with them | over Cmaj7: D is the 9, F the 11, A the 13. Cmaj9 is C E G B D | [[ch19]], Intermediate |
-| add9 | "add nine" | the plain chord with the 9 and no 7th | Cadd9 is C E G D | [[ch19]], Intermediate; typed in [[ch18]], Intermediate |
-| 6/9 | "six nine" | the plain chord with the 6 and the 9. The slash here only separates two numbers: it reads neither "over" nor "of" | C6/9 is C E G A D | [[ch19]], Intermediate; typed in [[ch18]], Intermediate |
+| add9 | "add nine" | the plain chord with the 9 and no 7th | Cadd9 is C E G D | [[ch19]], Intermediate; typed: [[kb:chordText|Writing a chord]] |
+| 6/9 | "six nine" | the plain chord with the 6 and the 9. The slash here only separates two numbers: it reads neither "over" nor "of" | C6/9 is C E G A D | [[ch19]], Intermediate; typed: [[kb:chordText|Writing a chord]] |
 | ♭9, ♯9, ♯11, ♭13 | "flat nine", "sharp nine", "sharp eleven", "flat thirteen" | altered tensions: a tension moved one fret, in common use over a dominant 7th | G7♭9 is G B D F A♭ | [[ch19]], Advanced |
 | alt | "alt", "altered" | after a dominant 7th: play it with altered tensions (♭9, ♯9, ♯11, ♭13) and no plain 9 or 13 | G7alt | [[ch19]], Advanced |
 | 7♯9 | "seven sharp nine" | a dominant 7th with the ♭3's fret on top, above its own major 3rd: the blue 3rd built into a chord. The note is named a raised 9, not a ♭3, because the chord already has its 3 | E7♯9 is E G♯ D G (07678x) | [[ch21]], Advanced |
@@ -72,7 +72,7 @@ an inversion as a slash chord (C/E), never as a numeral over a bass note.
 | ♭II | "flat two" | the Neapolitan: a major chord on the note a half step above home, leading to V | in C: D♭ | [[ch16]], Advanced |
 | I⁶, I⁶₄, V⁶₅, V⁴₃, V⁴₂ | "one six", "one six-four", "five six-five" … | figured bass: small numbers after a numeral give the intervals above the bass, and so the inversion. ⁶ is a first inversion, ⁶₄ a second; for a seventh chord ⁶₅, ⁴₃, ⁴₂ are the first, second and third. The book does not use it: it names an inversion in words | in C: I⁶ is C/E; I⁶₄ is C/G; V⁶₅ is G7/B | lookup only |
 
-Other conventions. Classical textbooks count a minor key's chords on the minor scale's own steps and write III, VI and VII with no flat for the same chords. Some books write every numeral as a capital and add "m". The names tonic, subdominant and dominant (Chapter 9, Intermediate; Chapter 11, story) say a chord's job; the numeral says where it stands.
+Other conventions. Classical textbooks count a minor key's chords on the minor scale's own steps and write III, VI and VII with no flat for the same chords. Some books write every numeral as a capital and add "m". The names tonic, subdominant and dominant (Chapter 9, Intermediate; Chapter 12, story) say a chord's job; the numeral says where it stands.
 
 Other conventions. Classical texts write the Neapolitan as N or ♭II⁶ (it is most often in first inversion) and the
 German sixth as Ger⁺⁶. The tritone substitute is also written SubV or TT sub.
@@ -94,7 +94,7 @@ German sixth as Ger⁺⁶. The tritone substitute is also written SubV or TT sub
 | TD₁₂ | "T D twelve" | the app's own measure of tonal distance on the frets, where a note is one fret however the map spells it: the notes two chords share are held, and the others are linked at the least total price, low for 5ths and 3rds and high for half steps | C to G is 4.77; C to Fm is 5.54 | [[ch05]], Intermediate, for one note; [[brB]], story, for chords |
 | TD | "T D", "tonal distance" | the same measure on pure ratios: log₂ of the interval's odd limit, added over the notes | C to G is 4.75 | [[ch05]], The math, for two notes; [[kb:measures|The app's measures]], for chords |
 | near, far, remote | | the app's three bands of TD₁₂ from home: under 5.5, 5.5 to 7.5, over 7.5 | in C: G is near, Fm far | [[brB]], Intermediate |
-| 4 : 5 : 6 : 7 | "four to five to six to seven" | a dominant 7th chord as harmonics of its root: a major chord with one more plank | on A = 110 Hz: 440, 550, 660, 770 Hz | [[ch20]], story as "planks 4, 5, 6 and 7"; The math as ratios (Chapter 11 has the ratio first, in its Advanced section) |
+| 4 : 5 : 6 : 7 | "four to five to six to seven" | a dominant 7th chord as harmonics of its root: a major chord with one more plank | on A = 110 Hz: 440, 550, 660, 770 Hz | [[ch20]], story as "planks 4, 5, 6 and 7"; The math as ratios (Chapter 12 has the ratio first, in its Advanced section) |
 
 **The slashes.** Music writes one mark for four things. Between two numerals it reads "of" (V7/ii: the V7 of ii).
 After a chord's letter it reads "over" (C/E: C over E). Between two numbers it is a ratio and reads "to" (3/2).

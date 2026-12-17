@@ -134,7 +134,7 @@ That is the map. The next part goes back to the instrument. The key has seven no
 
 VL adds up frets moved. TD₁₂ holds the shared notes and links the rest at the least price: low for 5ths and 3rds, high for half steps and the tritone. From C, G is 3 by VL and near by TD₁₂; F minor is 2 by VL and far.
 
-{practice} Both rulers are this app's own; ranking ratios by their odd numbers is Harry Partch's idea. The standard accounts of chord relations (shared notes, the circle of fifths, function) are in Chapters 9 to 16, and they do not always agree with TD₁₂.
+{practice} Both rulers are this app's own; ranking ratios by their odd numbers is Harry Partch's idea. The standard accounts of chord relations (shared notes, the circle of fifths, function) are in Chapters 9 to 17, and they do not always agree with TD₁₂.
 
 <!-- sources (checked 2026-12-15):
 - "The term [limit] was devised by Harry Partch": https://en.wikipedia.org/wiki/Limit_(music) (reached as Odd_limit).

@@ -92,7 +92,7 @@ Hear the two for yourself. Touch the A string lightly about two thirds of the wa
 
 So the same four notes can do two things.
 
-In a key, as V7, the chord is heard by its tritone, and it pulls home (Chapter 11). In a blues, as I7, it is heard as a root with its harmonics, and it rests.
+In a key, as V7, the chord is heard by its tritone, and it pulls home (Chapter 12). In a blues, as I7, it is heard as a root with its harmonics, and it rests.
 
 Three things are true at once, and each is a different kind of fact.
 
@@ -115,7 +115,7 @@ Bar 12's V7 turns the form round to bar 1. Players call the end of the form the 
 
 A common variation is the **quick change**: IV7 in bar 2, and back to I7 in bar 3.
 
-Bars 9 and 10 go V7 to IV7. Chapter 11's harmony goes the other way, IV to V. The blues steps down from the five through the four to home.
+Bars 9 and 10 go V7 to IV7. Chapter 12's harmony goes the other way, IV to V. The blues steps down from the five through the four to home.
 
 :::
 
@@ -123,7 +123,7 @@ Bars 9 and 10 go V7 to IV7. Chapter 11's harmony goes the other way, IV to V. Th
 
 Not the acoustics. What changed is what surrounds the chord.
 
-In the key of D, A7's two restless notes are the key's 7 and 4. C♯ is a half step under home, G a half step above home's 3rd, and tonal music has resolved them that way for centuries (Chapter 11).
+In the key of D, A7's two restless notes are the key's 7 and 4. C♯ is a half step under home, G a half step above home's 3rd, and tonal music has resolved them that way for centuries (Chapter 12).
 
 In a blues in A, the chord after A7 is D7, whose own ♭7 is C. So A7's C♯ need not rise to D: in the chords it falls to C. The style does not treat it as a leading tone. And the form itself insists on A7: it opens every chorus, fills seven of the twelve bars, and is where the song stops.
 
@@ -177,7 +177,7 @@ The chime: harmonic 7 has a node a seventh of the way along the string. In frets
 
 The blues stops looking like a set of "wrong" chords. Its home chord is the most natural extension of a major chord there is: one more plank.
 
-And you know one reason blues guitar bends and slides: one of the notes the style can reach for lies a third of a fret under its fret. Chapter 21 has the rest.
+And you know one reason blues guitar bends and slides: one of the notes the style can reach for lies a third of a fret under its fret. Chapter 23 has the rest.
 
 ## Next: one scale over three chords
 

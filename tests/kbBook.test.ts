@@ -126,8 +126,8 @@ describe('a link to a video elsewhere (F41)', async () => {
     const q = markdown('[bad](http://example.com) and [x](javascript:alert(1))')[0] as HTMLElement;
     expect(q.querySelector('a')).toBeNull();
   });
-  it('Chapter 18 links the three videos Zahid picked', () => {
-    const c = CHAPTERS.find(x => x.id === 'ch18')!;
+  it('the chapter on 6ths, 3rds and slash chords (split from Chapter 18, F60) links the three videos Zahid picked', () => {
+    const c = CHAPTERS.find(x => x.id === 'ch23')!;
     const urls = allBlocks(c.blocks).flatMap(b => b.kind === 'md' ? [...b.text.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m => m[1]) : []);
     expect(urls).toEqual(['https://www.youtube.com/watch?v=5RpKauRUrCc', 'https://www.youtube.com/watch?v=RmX9fmw96o4', 'https://www.youtube.com/shorts/K8MAPZJamJY']);
   });

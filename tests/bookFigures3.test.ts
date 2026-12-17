@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_CHAPTERS, unbuilt } from '../src/book/book';
 
 const hooks = (level: 'beginner' | 'intermediate' | 'advanced' = 'beginner') => ({ markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level, show() {}, go() {} });
-const PARTS = ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch19', 'ch20', 'ch21', 'ch22'];
+const PARTS = ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch23', 'ch19', 'ch20', 'ch21', 'ch22'];
 
 describe('Parts III to V in a page', () => {
   it('every chapter asks only for what is built (Part II’s chord grids aside), and draws every figure at every level', async () => {

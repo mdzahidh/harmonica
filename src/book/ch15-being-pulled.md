@@ -132,7 +132,7 @@ What differs is the rest. G7's root falls a 5th to C. D♭7's root slides down o
 
 :::advanced The frets make the ambiguity exact | Is the fretted B to F nearer to G7's tuning of it, or to D♭7's?
 
-Neither. Tune G7 pure, as harmonics 4, 5, 6 and 7 of G (Chapter 12). B is harmonic 5 and F is harmonic 7, so B up to F is 7/5: 582.5¢.
+Neither. Tune G7 pure, as harmonics 4, 5, 6 and 7 of G (Chapter 13). B is harmonic 5 and F is harmonic 7, so B up to F is 7/5: 582.5¢.
 
 Tune D♭7 the same way. Now F is harmonic 5 and C♭ is harmonic 7. From B (C♭) up to F is the other way round the octave: 2 ÷ 7/5 = 10/7, which is 617.5¢.
 

@@ -145,7 +145,7 @@ There are 24 major and minor chords: 23 besides home.
 - **One note kept: 9.** Three chords through each note of home that are not flips: through C, the chords F, Fm, A♭; through E, the chords E, A, C♯m; through G, the chords G, Gm, E♭.
 - **None kept: 11.** 23 − 3 − 9.
 
-The frets moved, by Chapter 14's count (VL):
+The frets moved, by Chapter 15's count (VL):
 
 | From C to | Kept | What moves | VL |
 |---|---|---|---|
@@ -159,7 +159,7 @@ The frets moved, by Chapter 14's count (VL):
 | A♭m | none | C → C♭, E → E♭, G → A♭ | 3 |
 | B♭ | none | every note down 2 | 6 |
 
-Breakout B measures the same chords with the app's second ruler.
+[[brB]] measures the same chords with the app's second ruler.
 
 :::
 

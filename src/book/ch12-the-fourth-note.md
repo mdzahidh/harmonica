@@ -197,4 +197,4 @@ Two seventh chords have not appeared: a minor chord with the 7 on top, and minor
 
 <!-- checked 2026-12-15 (review RR3D): the origin of "sus" in the suspension of counterpoint (a note held over that delays the 3rd, the 4 resolving down by step) is standard textbook history; no source was opened today, and the section gives no name or date. -->
 <!-- checked 2026-12-15 (review RR3D): the outline's hearing-research lines "the minor 7th has ... an uncertain root" and "the virtual root is as divided as the name" are not printed as research: the chapter says only that the notes' one series starts on F (derived) and that the bass and the key decide the name (practice). -->
-<!-- checked 2026-12-15 (review RR3D): "the dominant 7th fuses only when its 7th is tuned to harmonic 7" (outline) is carried by Chapter 11's Advanced section; here the table gives the two tunings and no hearing claim. -->
+<!-- checked 2026-12-15 (review RR3D): "the dominant 7th fuses only when its 7th is tuned to harmonic 7" (outline) is carried by Chapter 12's Advanced section; here the table gives the two tunings and no hearing claim. -->

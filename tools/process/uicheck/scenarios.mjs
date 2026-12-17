@@ -565,7 +565,7 @@ export const SCENARIOS = [
         return bad; };
       let seen = 0; const waiting = [];
       // (BOOK35_CHAPTERS=ch20,ch21 walks only those, while a figure is being built)
-      const only = process.env.BOOK35_CHAPTERS?.split(','), chs = only ?? ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch19', 'ch20', 'ch21', 'ch22'];
+      const only = process.env.BOOK35_CHAPTERS?.split(','), chs = only ?? ['brA', 'ch14', 'ch15', 'ch16', 'brB', 'ch17', 'ch18', 'ch23', 'ch19', 'ch20', 'ch21', 'ch22'];
       for (const ch of chs) {
         await pg.goto(new URL(pg.url()).origin + `/?kb=book:${ch}`);
         // (Chapters 15 and 20 also ask for Part II's chord grids: until those are built they are drafts, which the

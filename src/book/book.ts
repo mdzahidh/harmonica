@@ -309,5 +309,5 @@ export const chapter = (id: string) => READABLE.find(c => c.id === id);
 export const storyOf = (article: string) => CHAPTERS.find(c => c.absorbs.includes(article));
 /** the contents' entry for a chapter id (written or not) */
 export const entry = (id: string): Entry | undefined => (id === TOUR.id ? TOUR : CONTENTS.flatMap(p => p.chapters).find(e => e.id === id));
-/** "Chapter 1", "Breakout A" */
-export const chapterNo = (c: { id: string }) => { if (c.id === TOUR.id) return TOUR.title; const e = entry(c.id); return e && /^[A-Z]$/.test(e.no) ? `Breakout ${e.no}` : `Chapter ${e?.no ?? +c.id.slice(2)}`; };
+/** "Chapter 1", "Breakout" (the printed number, not the id) */
+export const chapterNo = (c: { id: string }) => { if (c.id === TOUR.id) return TOUR.title; const e = entry(c.id); return e && e.no === '' ? 'Breakout' : `Chapter ${e?.no ?? +c.id.slice(2)}`; };

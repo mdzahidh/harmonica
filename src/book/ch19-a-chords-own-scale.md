@@ -17,7 +17,7 @@ absorbs: [chordScale@chord-scale, tensions@tensions, avoidNote@avoid-note, upper
 
 ## Two notes, two results
 
-Hold a C major 7th chord on the top four strings, at frets 10 9 12 12: C, E, B, E. Its 5th, G, is left out ([[ch18]]).
+Hold a C major 7th chord on the top four strings, at frets 10 9 12 12: C, E, B, E. Its 5th, G, is left out ([[ch12#three-note-grips]]).
 
 Now move the top string down to the 10th fret, a D: 10 9 12 10. The chord opens up. Play it for as long as you like.
 
@@ -128,7 +128,7 @@ Only F and C ever appear in the last column. The key has two half steps, E to F 
 
 Over a dominant 7th, then, the one avoid note is the 11: C over G7, a half step above the 3rd.
 
-The same test chooses between scales. Over a home minor-major 7th, melodic minor's 6 is a whole step above the 5th, and harmonic minor's ♭6 is a half step above it (Chapter 13).
+The same test chooses between scales. Over a home minor-major 7th, melodic minor's 6 is a whole step above the 5th, and harmonic minor's ♭6 is a half step above it (Chapter 14).
 
 :::
 
@@ -152,7 +152,7 @@ Take the key's triads one at a time and put each over a G in the bass. Each is w
 |---|---|---|---|
 | B°/G | B D F | 3 5 ♭7 | G7 |
 | Dm/G | D F A | 5 ♭7 9 | G9 without its 3rd |
-| F/G | F A C | ♭7 9 4 | G9sus4: the sus dominant of [[ch18]] |
+| F/G | F A C | ♭7 9 4 | G9sus4: the sus dominant of [[ch23]] |
 
 F/G holds C, the avoid note over G7. It does not rub there, because the B it would rub against is gone: the C has taken the 3rd's place.
 

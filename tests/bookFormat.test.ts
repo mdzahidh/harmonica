@@ -160,19 +160,24 @@ describe('the book: every link, term and figure resolves', () => {
   // a key term (front matter) whose lookup entry is not written yet (RR6.17, decision 38: the lookup is written for the
   // reviewer release) is shown as plain text and listed below; a term linked in the text must have its entry
   const keyTermsOnly = (c: Chapter, id: string) => c.terms.includes(id) && !allBlocks(c.blocks).some(b => b.kind === 'md' && b.text.includes(`[[term:${id}`));
-  it('the contents: five parts, 22 chapters and two breakouts, each id once; every written chapter is in it, in its part', () => {
+  it('the contents: five parts, 24 chapters and one breakout, each id once; every written chapter is in it, in its part, numbered in reading order (F60)', () => {
     const ids = CONTENTS.flatMap(p => p.chapters.map(e => e.id));
     expect(CONTENTS.map(p => p.no)).toEqual(['I', 'II', 'III', 'IV', 'V']);
-    expect(ids.length).toBe(24); expect(planned.size).toBe(25);
+    expect(ids.length).toBe(25); expect(new Set(ids).size).toBe(25); expect(planned.size).toBe(26);
+    // the printed numbers run 1 to 24 in reading order; the one breakout is unnumbered; ids stay as they were
+    const nos = CONTENTS.flatMap(p => p.chapters.map(e => e.no)).filter(n => n !== '');
+    expect(nos).toEqual(Array.from({ length: 24 }, (_, i) => String(i + 1)));
     for (const c of ALL_CHAPTERS) {
       if (c.id === TOUR.id) { expect(c.part, c.id).toBe(START_HERE); expect(c.order).toBe(0); continue; }   // (the unnumbered tour, decision 40)
       expect(planned.has(c.id), c.id).toBe(true);
       const part = CONTENTS.find(p => p.chapters.some(e => e.id === c.id))!;
       expect(c.part, c.id).toBe(`${part.no} · ${part.title}`);
       const no = entry(c.id)!.no;
-      expect(chapterNo(c)).toBe(/^[A-Z]$/.test(no) ? `Breakout ${no}` : `Chapter ${no}`);
+      expect(chapterNo(c)).toBe(no === '' ? 'Breakout' : `Chapter ${no}`);
     }
-    expect(chapterNo({ id: 'brA' })).toBe('Breakout A');
+    // reading order (the files' `order`) is the contents' order
+    expect(CHAPTERS.filter(c => c.id !== TOUR.id).map(c => c.id)).toEqual(ids.filter(id => CHAPTERS.some(c => c.id === id)));
+    expect(chapterNo({ id: 'brA' })).toBe('Chapter 11'); expect(chapterNo({ id: 'brB' })).toBe('Breakout'); expect(chapterNo({ id: 'ch23' })).toBe('Chapter 20');
   });
   it('every chapter file reads; one that does not is a draft holding its error, and never stops the app', () => {
     for (const c of ALL_CHAPTERS) expect(c.error, c.id).toBeUndefined();

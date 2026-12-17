@@ -58,7 +58,7 @@ Each flip turns a triangle upside down, so each turns major into minor, or minor
 
 **R is relative.** A minor is the relative minor of C (Chapter 10): the same key's notes with the other home.
 
-**L is leading-tone exchange.** The root, C, is exchanged for the note a half step under it, B. In the key of C that note is the leading tone (Chapter 11).
+**L is leading-tone exchange.** The root, C, is exchanged for the note a half step under it, B. In the key of C that note is the leading tone (Chapter 12).
 
 From a minor chord each flip runs backward. From A minor, A C E: P raises C one fret to C♯ (A major), R lowers A two frets to G (C major), and L raises E one fret to F (F major).
 
@@ -142,7 +142,7 @@ For two three-note chords X and Y, VL is the smallest sum of d over the 3! = 6 w
 
 C to G: {0, 4, 7} to {7, 11, 2}. The best pairing is 7 → 7 (0), 0 → 11 (1) and 4 → 2 (2): VL = 3.
 
-Two things VL does not see. It ignores octaves, so it counts the move a voice *could* make, not the one your grip makes. And it counts frets only: a half step costs 1 whether or not the two notes are closely related. Breakout B sets a second ruler beside it.
+Two things VL does not see. It ignores octaves, so it counts the move a voice *could* make, not the one your grip makes. And it counts frets only: a half step costs 1 whether or not the two notes are closely related. [[brB]] sets a second ruler beside it.
 
 :::
 

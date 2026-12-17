@@ -10,7 +10,7 @@ import { gripMidi } from '../src/book/listen35';
 import { upperTriadsOf } from '../src/book/figures/gripsFig';
 
 const read = (f: string) => readFileSync(`src/book/${f}`, 'utf8');
-const ch18 = read('ch18-chords-you-can-hold.md'), ch19 = read('ch19-a-chords-own-scale.md');
+const ch18 = read('ch18-chords-you-can-hold.md'), ch23 = read('ch23-fewer-notes-more-notes.md'), kbText = (id: string) => readFileSync(`src/kb/${id}.md`, 'utf8'), ch19 = read('ch19-a-chords-own-scale.md');
 const C = { tonic: 'C', kind: '' as const }, Am = { tonic: 'A', kind: 'm' as const };
 const rc = (t: string) => { const r = readChord(t); if (!r.ok) throw new Error(`${t}: ${r.error}`); return r.chord; };
 const ascii = (s: string) => s.replace(/♭/g, 'b').replace(/♯/g, '#');
@@ -90,22 +90,24 @@ describe('RR3F4, RR3F8, RR3F11, RR3F18: what the app reads and draws', () => {
     expect(rc('C13').formula.join(' ')).toBe('1 3 5 ♭7 9 13');
     expect(rc('Cm13').formula).toContain('11');
     expect(ch18).not.toMatch(/the lower added notes come with them/);
-    expect(ch18).toContain('a 13 leaves out the 11 unless the chord is minor (Cm13)');
+    // F60: typing a chord left the book for its lookup entry, Writing a chord
+    expect(kbText('chordText')).toContain('C13 leaves out the 11, Cm13 keeps it');
   });
   it('the grips with a muted 5th string are the 6th-string 7th-chord forms: G7\'s 3x343x is offered from Intermediate', () => {
     const shapes = (name: string, shells: boolean) => { const p = partsOf(rc(name)); return boxes(0, false).flatMap(b => boxShapes(p.pcs, p.bass, p.optional, b, p.voice, shells).map(fretString)); };
     expect(shapes('G7', true)).toContain('3x343x'); expect(shapes('G7', false)).not.toContain('3x343x');
     expect(ch18).not.toMatch(/also a grip with one inner string muted/);
-    expect(ch18).toContain('also the 7th-chord grips with the root on the 6th string and the 5th string muted by a fretting finger, such as 3x343x for G7');
+    // F60: how the app chooses shapes left the book for its lookup entry, Chord shapes in a box
+    expect(kbText('voicings')).toContain('from Intermediate also the drop-3 voicings (root, 7th, 3rd, 5th), the 5th string muted by the finger on the root: 3x343x (G7)');
   });
   it('what a shape may leave out, as partsOf has it', () => {
     const opt = (n: string) => { const c = rc(n), p = partsOf(c); return c.formula.filter((_, i) => p.optional.includes(pcOf(c.notes[i])) || !p.pcs.includes(pcOf(c.notes[i]))).join(' '); };
     expect(opt('C')).toBe(''); expect(opt('C7')).toBe('5'); expect(opt('C13')).toBe('5 9'); expect(opt('Cm13')).toBe('5 9 11'); expect(opt('C11')).toBe('3 5');
-    expect(ch18).toContain('a chord of four notes or more may leave out its 5th, a 13th its 9 (a minor 13th its 11 too), and an 11th with a major 3rd is played without that 3rd');
+    expect(kbText('voicings')).toContain('a chord of four notes or more may leave out its 5th, a 13th its 9 (a minor 13th its 11 too), and an 11th with a major 3rd is played without that 3rd');
   });
   it('the sus-dominant table gives each grip\'s notes low to high', () => {
     const N = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'], deg: Record<number, string> = { 0: '1', 2: '9', 5: '4', 7: '5', 10: '♭7' };
-    const rows = [...ch18.matchAll(/^\| (F\/G|Dm7\/G) \| ([A-G ]+) \| ([^|]+) \| (\S+) \|$/gm)];
+    const rows = [...ch23.matchAll(/^\| (F\/G|Dm7\/G) \| ([A-G ]+) \| ([^|]+) \| (\S+) \|$/gm)];
     expect(rows.map(r => r[1])).toEqual(['F/G', 'Dm7/G']);
     for (const [, name, notes, count, grip] of rows) {
       const m = gripMidi(grip);
