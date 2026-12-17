@@ -148,12 +148,12 @@ const legendBtn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': '
 const mapSide = H('div', { class: 'mapside' }, legendBtn, legend);
 let legendRoom = true;
 const syncLegend = () => {
-  const o = settings.legendPick ?? legendRoom;
+  const o = settings.legendPick ?? true;   // open at first (F62), then as the reader left it
   legend.hidden = !o; mapSide.classList.toggle('folded', !o);
   legendBtn.setAttribute('aria-expanded', String(o)); legendBtn.title = o ? 'Hide the legend' : 'Show the legend';
 };
 // (opened or folded, the map is fitted again, clear of it: the legend never lies over the key's region)
-legendBtn.addEventListener('click', () => { settings.legendPick = !(settings.legendPick ?? legendRoom); save(); syncLegend(); requestAnimationFrame(fitPanels); });
+legendBtn.addEventListener('click', () => { settings.legendPick = !(settings.legendPick ?? true); save(); syncLegend(); requestAnimationFrame(fitPanels); });
 syncLegend();
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
@@ -299,8 +299,9 @@ const drawBluesNeck = () => {
 // the key's box, picked under the map or in the chord shapes: both redraw
 onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
 const homePick = H('span', { class: 'k' }, 'Home');
-// the book (F62): its icon at the map's top left opens it floating over the map's left side
-const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn', 'aria-label': 'The book', title: 'Open the book (the knowledge base)' }, bookIcon(18));
+// the book (F62): its icon at the map's top left, the one way in (the header's button is gone), opens it floating over
+// the map's left side on a wide screen, as the drawer on a narrow one
+const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn kb-open', 'aria-label': 'The book', title: 'Open the book (the knowledge base)' }, bookIcon(18));
 bookBtn.addEventListener('click', () => openFloating());
 const mapwrap = H('div', { class: 'mapwrap' }, svg, bookBtn, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
@@ -343,7 +344,7 @@ syncLevel();
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
-    H('div', { class: 'hd-tools' }, levelSeg, kbButton(), levelHint)),
+    H('div', { class: 'hd-tools' }, levelSeg, levelHint)),
   toolbar, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
@@ -440,9 +441,9 @@ wide.addEventListener('change', fitPanels);
 requestAnimationFrame(fitPanels);
 
 // ---------------------------------------------------------------- the map
-// a fit keeps the map clear of what lies over it (wide screens): the legend at its right, the dock at its bottom
+// a fit keeps the map clear of what lies over it (wide screens): the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: 0, right: mapSide.offsetWidth && !mapSide.classList.contains('folded') ? mapwrap.clientWidth - mapSide.offsetLeft + 10 : 0, bottom: dock.offsetHeight + 10 + stepRoom() }
+  ? { left: 0, bottom: dock.offsetHeight + 10 + stepRoom() }   // (the legend floats over the map and takes none of its room, F62)
   : { left: 0, bottom: stepRoom() });
 const stepRoom = () => firstStep.hidden ? 0 : firstStep.offsetHeight + (wide.matches ? 8 : 0);
 let lastHome = '', lastKind = '', lastFocus: [number, number, number, number] | null = null;
@@ -1349,12 +1350,6 @@ addEventListener('kb-pinned', e => { bookW = (e as CustomEvent<number>).detail; 
 addEventListener('resize', () => { if (bookW) roomForBook(); });
 setFloat(() => { if (!wide.matches) return null; const r = mapwrap.getBoundingClientRect(); return r.width > 400 && r.height > 300 ? r : null; });
 
-/** the knowledge base: every term and idea in full, a drawer over the app */
-function kbButton() {
-  const b = H('button', { type: 'button', class: 'kb-open', title: 'The terms and ideas the app uses, in full (opens over the app)' }, bookIcon(18), 'Knowledge base');
-  b.addEventListener('click', () => openKB());
-  return b;
-}
 
 
 // ---------------------------------------------------------------- go

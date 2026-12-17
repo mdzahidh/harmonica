@@ -267,7 +267,7 @@ closeBtn.addEventListener('click', close);
 scrim.addEventListener('click', close);
 // (Esc closes a term's card first, then the drawer)
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && kbOpen()) { e.stopImmediatePropagation(); if (!closeCard()) close(); } }, true);
-search.addEventListener('input', () => drawList());
+search.addEventListener('input', () => { if (document.documentElement.classList.contains('kb-float')) showTab(true); drawList(); });   // (floating: the hits are in the Contents tab)
 search.addEventListener('keydown', e => {   // Enter opens the first match
   if (e.key !== 'Enter') return;
   (list.querySelector('button') as HTMLButtonElement | null)?.click();

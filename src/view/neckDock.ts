@@ -514,6 +514,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     // (F62: the card opens upward from the neck's top right, over the map's corner, so the neck itself is never covered)
     const place = () => {
       if (card.hidden || !wrap.isConnected) return;
+      card.classList.toggle('up', matchMedia('(min-width: 1101px)').matches);   // (narrow: the neck is under the map, the card beside its button)
+      card.style.top = '';
       if (card.classList.contains('up')) {   // placed on the window, above the button: the dock clips what leaves it
         const b = btn.getBoundingClientRect();
         card.style.left = `${Math.max(8, b.right - card.offsetWidth)}px`; card.style.top = `${Math.max(8, b.top - card.offsetHeight - 6)}px`;

@@ -7,6 +7,8 @@
 // chord panel of the swept keys at the three levels; t.rule(text) records a UI-rule finding; t.full.
 export const DESKTOP = { width: 1440, height: 900 }, PHONE = { width: 390, height: 844 };
 const check = (ok, msg) => { if (!ok) throw new Error(msg); };
+// F62: opened from the map's book icon on a wide screen, the book floats, its contents behind a tab: show them first
+const toc = async p => { await p.waitForSelector('aside.kb:not([hidden])', { timeout: 5000 }).catch(() => {}); const t = p.locator('.kb-tabs .kb-tab').nth(1); if (await t.isVisible().catch(() => false)) await t.click(); };
 const some = (list, n = 4) => list.slice(0, n).join(' · ') + (list.length > n ? ` … (${list.length})` : '');
 /** a new key slides the view across the plane (F34): wait till it is there */
 const slid = async pg => { await pg.waitForTimeout(60); await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.sliding'), null, { timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(100); };
@@ -257,10 +259,10 @@ export const SCENARIOS = [
           check(tip.startsWith(txt + ': '), `${label}: the link "${txt}" opens "${tip.split(': ')[0]}"`);
         await pg.click(`button.gd-head[aria-label="${label}"]`); await pg.waitForTimeout(80); }
       await pg.click('button.kb-open'); await pg.waitForTimeout(120);
-      await pg.click('.kb-list button[data-look="book:terms"]'); await pg.waitForTimeout(120);
+      await toc(pg); await pg.click('.kb-list button[data-look="book:terms"]'); await pg.waitForTimeout(120);
       check(await h2() === 'The A–Z of terms', `the A–Z opens "${await h2()}"`);
       const n = await pg.$$eval('.kb-list .kb-item[data-term]', e => e.length); check(n >= 50, `only ${n} terms listed`);
-      for (let i = 0; i < n; i++) { const it = pg.locator('.kb-list .kb-item[data-term]').nth(i), id = await it.getAttribute('data-term'), name = (await it.textContent()).trim(); await it.click();
+      for (let i = 0; i < n; i++) { const it = pg.locator('.kb-list .kb-item[data-term]').nth(i), id = await it.getAttribute('data-term'), name = (await it.textContent()).trim(); await toc(pg); await it.click();
         const card = await pg.$eval(`.kb-page .kb-card[data-term="${id}"]`, c => ({ title: c.querySelector('b').textContent.trim(), text: c.textContent, top: c.getBoundingClientRect().top, go: c.querySelector('a.kb-link')?.textContent ?? '' })).catch(() => null);
         check(card && card.title === name, `${name}: no card, or a card titled otherwise`);
         check(card.text.length > name.length + 20 && /Read it in the book|The full entry/.test(card.go), `${name}: the card has no summary, or no way on`);
@@ -353,7 +355,7 @@ export const SCENARIOS = [
 
   { name: 'book-ch1', does: 'Open the knowledge base and, from its contents, Chapter 1 of the book: the string and the harmonic rows are drawn. Drag the string and let go: it moves, then comes to rest and nothing animates any more. Switch harmonic 2 off: its bar drops to nothing. At Beginner every marked section starts folded; at Advanced the Intermediate and Advanced ones are open and the math is still folded, and opens on a click. A play button plays (the click allows the sound, nothing is logged as an error) and shows it is playing; the mute switch mutes it. "Show me on the map" closes the book on A major with the A chord picked.',
     async run(t) { const pg = await t.open('/', { init: COUNT });
-      const chapter = async () => { await pg.click('button.kb-open'); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };
+      const chapter = async () => { await pg.click('button.kb-open'); await toc(pg); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };
       await pg.click('button[data-level=beginner]'); await chapter();
       check((await pg.textContent('.kb-page h2')).trim() === 'One string, many notes', `the chapter opens "${(await pg.textContent('.kb-page h2')).trim()}"`);
       check(await pg.$('figure[data-fig=string] svg.book-string') && await pg.$$eval('figure[data-fig=string] .book-row', e => e.length) === 8, 'the string figure, with its eight harmonics, is not drawn');
@@ -402,7 +404,7 @@ export const SCENARIOS = [
   { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
     async run(t) { const pg = await t.open('/', { init: COUNT });
       const at = () => pg.evaluate(() => ({ h: document.querySelector('.kb-page h2')?.textContent.trim(), y: document.querySelector('.kb-page').scrollTop, open: !document.querySelector('aside.kb').hidden }));
-      await pg.click('button.kb-open'); await pg.click('button[data-chapter="ch05"]'); await pg.waitForTimeout(200);
+      await pg.click('button.kb-open'); await toc(pg); await pg.click('button[data-chapter="ch05"]'); await pg.waitForTimeout(200);
       const show = pg.locator('.kb-page button.book-show').first();
       await show.scrollIntoViewIfNeeded(); await pg.waitForTimeout(250);
       const before = await at();
@@ -428,7 +430,7 @@ export const SCENARIOS = [
 
   { name: 'book-levels', does: 'At Beginner, open Chapter 1: a section above the level (an Advanced one where the chapter has one) is folded to its heading, its level tag and its teaser in italics, with a drawn chevron; one click on it opens it. The math is folded at every level. "Open everything" opens every section, the math too, is still on when the chapter is opened again, and folds back to the level. Once a math section is opened, the math starts open the next time the chapter is opened; closing one folds it again next time. A "Show me on the neck", where the chapter has one, opens the Key view with the neck showing that chord.',
     async run(t) { const pg = await t.open('/');
-      const chapter = async () => { await pg.click('button.kb-open'); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };
+      const chapter = async () => { await pg.click('button.kb-open'); await toc(pg); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };
       const again = async () => { await pg.keyboard.press('Escape'); await pg.waitForTimeout(60); await chapter(); };
       const states = () => pg.$$eval('details.book-sec', e => e.map(d => `${d.dataset.mark}:${d.open ? 'open' : 'shut'}`));
       await pg.click('button[data-level=beginner]'); await chapter();
@@ -1218,7 +1220,7 @@ export const SCENARIOS = [
         await act('typing G7', '#chord-in', 'G7'); await act('typing F♯ø7', '#chord-in', 'F#m7b5');
         await act('Beginner', 'button[data-level=beginner]'); await act('Advanced', 'button[data-level=advanced]'); await act('a move', 'aside.panel .mrow');
         await act('the circle', 'button.toggle[data-circle]'); await act('the flat map', 'button.toggle[data-circle]');
-        await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await act('a chapter', '.kb-list button.kb-ch[data-chapter]');
+        await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await toc(pg); await act('a chapter', '.kb-list button.kb-ch[data-chapter]');
         if (slow.length) bad.push(`${cpu > 1 ? `on a ${cpu}× slower processor ` : ''}over ${max}ms: ${slow.join(', ')}`); }
       check(!bad.length, bad.join('; ')); } },
 
