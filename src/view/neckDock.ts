@@ -507,35 +507,15 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         triT && [2, 5].includes(mod(triT.pcs[1] - triT.pcs[0], 12)) ? 'R, 4th or 2nd, 5th: the triad’s note in the bass (a sus triad has no 3rd)'
           : 'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []),
     ];
-    // as the map's legend: a round button that opens or folds a card, at the neck's top right; the card floats
-    // beside it, so it takes no room of its own; open at first, then remembered
-    const card = H('div', { class: 'legend nk-card up' }, H('div', { class: 'keys' }, ...items));
+    // as the map's legend: a round button that opens or folds a card, under the neck's help mark (as before F62, at
+    // Zahid's word); the card floats beside it, so it takes no room of its own; open at first, then remembered
+    const card = H('div', { class: 'legend nk-card' }, H('div', { class: 'keys' }, ...items));
     const btn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend of the neck' }, legendIcon());
-    // open, the card goes where it hides least: beside the button over the text, or over the neck beside the button
-    // or at its far end, scored by how much of the text column, the box and the active dots it would cover
-    // (wide screens, F62: the card drops from its button, over the neck's far end)
+    // open, the card goes where it hides least, beside its button: over the neck, or over the text, scored by how much of the text column, the box and the active dots it would cover
     const place = () => {
-      if (!wrap.isConnected) return;
-      // the button: right of the "All boxes" pill, level with it (F62: in the room the neck keeps at its right, so
-      // it takes no height of its own)
-      const pill = svg.querySelector('.boxlab.all') ?? [...svg.querySelectorAll('.boxlab')].pop(), host0 = wrap.parentElement;
-      if (pill && host0) {
-        const p = pill.getBoundingClientRect(), n = host0.getBoundingClientRect();
-        wrap.style.top = `${Math.round(p.top + p.height / 2 - n.top - 12)}px`;
-      }
-      if (card.hidden) return;
-      card.classList.toggle('up', matchMedia('(min-width: 1101px)').matches);   // (narrow: the neck is under the map, the card beside its button)
-      card.style.top = '';
-      if (card.classList.contains('up')) {   // placed on the window: the dock clips what leaves it
-        // from its own button (Zahid, F62): under it, its right edge at the button's, over the neck's far end; above
-        // the button where the window has no room below
-        const b = btn.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
-        const top = b.bottom + 6 + h <= innerHeight - 8 ? b.bottom + 6 : b.top - h - 6;
-        card.style.left = `${Math.max(8, b.right - w)}px`; card.style.top = `${Math.max(8, top)}px`;
-        return;
-      }
+      if (card.hidden || !wrap.isConnected) return;
       const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, nk = svg.getBoundingClientRect();
-      const lefts = [-(w + 6), 34, nk.right - host.left - w];
+      const lefts = [34, -(w + 6)];   // beside its button, never at the neck's far end (Zahid, F62: it must read as the button's)
       const avoid: [DOMRect, number][] = [
         ...[...(wrap.closest('.dock-scale')?.querySelectorAll('.ds-text > *') ?? [])].map(e => [e.getBoundingClientRect(), 3] as [DOMRect, number]),
         ...[...svg.querySelectorAll('.fd-box')].map(e => [e.getBoundingClientRect(), 1] as [DOMRect, number]),

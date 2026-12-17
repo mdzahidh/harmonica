@@ -442,7 +442,7 @@ function fitPanels() {
     else {
       const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
       const h = dockBody.clientHeight - 10 - top - (nk.getBoundingClientRect().height - r.height);
-      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height + (nk.querySelector(':scope > .nk-legend') ? 34 : 0))}px`);   // (and the legend's button beside it)
+      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height)}px`);
     }
     markMore();
   } else {
@@ -486,11 +486,20 @@ function placeHelp() {
   if (!ctm || !handle) return;
   const p = new DOMPoint(handle.box[0], handle.box[1]).matrixTransform(ctm), w = mapwrap.getBoundingClientRect();
   const minL = wide.matches ? 52 : 8;   // clear of the book's icon
-  const right = wide.matches && mapSide.offsetWidth && !mapSide.classList.contains('folded') ? Math.min(zoomBar.offsetLeft, mapSide.offsetLeft) : zoomBar.offsetLeft;
-  const maxL = Math.max(minL, right - el.offsetWidth - 10);
+  const maxL = Math.max(minL, zoomBar.offsetLeft - el.offsetWidth - 10);
   const maxT = Math.max(8, mapwrap.clientHeight - (wide.matches ? dock.offsetHeight + 10 : 0) - el.offsetHeight - 8);
   el.style.left = `${Math.round(Math.min(maxL, Math.max(minL, p.x - w.left - el.offsetWidth - 6)))}px`;
   el.style.top = `${Math.round(Math.min(maxT, Math.max(8, p.y - w.top)))}px`;
+  // the legend's button right under the help mark (Zahid, F62), its card under it reaching left, away from the key;
+  // never under the neck: the card scrolls instead (RR6.5)
+  const hd = el.querySelector('.gd-head')?.getBoundingClientRect();
+  if (wide.matches && hd) {
+    const top = hd.bottom - w.top + 8;
+    mapSide.style.top = `${Math.round(top)}px`;
+    mapSide.style.left = `${Math.round(Math.max(8, hd.right - w.left - mapSide.offsetWidth))}px`;
+    mapSide.style.maxHeight = `${Math.round(Math.max(80, mapwrap.clientHeight - dock.offsetHeight - 10 - top - 10))}px`;
+  } else mapSide.style.top = mapSide.style.left = mapSide.style.maxHeight = '';
+  requestAnimationFrame(fitLegend);
 }
 new MutationObserver(() => requestAnimationFrame(placeHelp)).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
 new ResizeObserver(() => requestAnimationFrame(placeHelp)).observe(mapwrap);

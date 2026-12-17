@@ -571,10 +571,9 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .stage.three > .diagram { grid-column: 1; grid-row: 1; }
   .stage.three > .rightcol { grid-column: 2; grid-row: 1; }
   .stage.three > .dock { grid-column: 1; grid-row: 1; }   /* in the map's cell, over its lower part */
-  /* the legend at the map's top right, under the zoom buttons (F62): its button, and under it its card (open at first,
-     then as the reader left it) */
-  .mapwrap > .mapside { position: absolute; right: 10px; top: 130px; width: 250px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 1;
-    max-height: calc(100% - 140px - var(--dock-cover, 0px)); }   /* never under the neck: the card scrolls instead (RR6.5) */
+  /* the legend right under the map's help mark (main.ts placeHelp, F62): its button, and under it its card reaching
+     left (open at first, then as the reader left it) */
+  .mapwrap > .mapside { position: absolute; left: 10px; top: 60px; width: 250px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 1; }   /* never under the neck: the card scrolls instead (RR6.5) */
   .mapwrap > .mapside.folded { width: auto; }
   .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
     flex: 0 1 auto; min-height: 0; overflow-y: auto;
@@ -1006,15 +1005,15 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
 .home-star { fill: var(--home); stroke: var(--card); stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }
 /* the neck's legend, as the map's: a round button at the neck's top right, its card floating beside it */
-/* right of the neck's "All boxes" pill, level with it (F62): the neck keeps 34px at its right for it (main.ts) */
-.ds-neck:has(> .nk-legend) { box-sizing: border-box; padding-right: 34px; }
-.ds-neck > .nk-legend { position: absolute; right: 0; top: 0; z-index: 5; }
-.nk-legend .lg-btn { width: 24px; height: 24px; box-shadow: none; }
-.nk-legend .lg-btn svg { width: 16px; height: 16px; }
-.nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 270px; box-sizing: border-box; padding: 10px 12px;
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+/* the neck's legend, as the map's: a round button under the neck's help mark, its card floating beside it */
+.ds-neck > .nk-legend { position: absolute; left: -6px; top: 78px; z-index: 5; }
+@container (min-width: 772px) {
+  .ds-neck > .nk-legend { top: 66px; left: calc(-14px - min(28px, (var(--gap) + (var(--cw) - min(var(--cw), max(420px, var(--nw)))) / 2) / 2)); }
+}
+.nk-legend .lg-btn { width: 28px; height: 28px; box-shadow: none; }
+.nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 250px; box-sizing: border-box; padding: 10px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 3px rgba(16, 24, 40, .06); }   /* as the map's legend (Zahid, F62) */
 .nk-legend .nk-card[hidden] { display: none; }
-.nk-legend .nk-card.up { position: fixed; right: auto; z-index: 20; width: 250px; }
 .nk-legend .keys { flex-direction: column; gap: 7px; }
 .nk-legend .key-root { fill: var(--home); stroke: var(--home); }
 .nk-legend .key-avoid { fill: var(--card); stroke: #dc2626; stroke-width: 1.8; }
