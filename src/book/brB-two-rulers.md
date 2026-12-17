@@ -120,6 +120,44 @@ In C, by TD₁₂, every chord of the key is near: Am 3.17, Em 4.04, F and G 4.7
 
 :::
 
+:::intermediate Five groups of interval {#classes} | Why do a 5th and a 4th cost the same, and what is a TD₁₂ number made of?
+
+Look again at the price list. The first three lines each name two intervals: an interval and its inversion, the same two notes with the other one on the bottom. The other lines hide a partner too: the whole step's is the minor 7th, the half step's the major 7th, and the tritone is its own.
+
+{worked out} That is no accident. Turning an interval over swaps its two numbers and adds a 2 (3/2 becomes 4/3); the 2 is struck out, and the odd limit stays the same ([[ch05]]).
+
+So the eleven intervals inside the octave fall into five groups: four by odd limit, and the tritone, which has no simple ratio near it.
+
+| Odd limit | Intervals | Price |
+|---|---|---|
+| 3 | 5th, 4th | 1.60 |
+| 5 | major 3rd, minor 6th; minor 3rd, major 6th | 2.37, 2.46 |
+| 9 | whole step, minor 7th | 3.17 |
+| 15 | half step, major 7th | 4.04 |
+| 25 or 45 | tritone | 5.24 |
+
+{practice} The first two rows are the textbooks' perfect and imperfect consonances; the rest are their dissonances. Persichetti (*Twentieth-Century Harmony*, 1961) sorts those into mild (whole step, minor 7th) and sharp (half step, major 7th), and sets the tritone apart. Putting it last is this model's doing, not a textbook's or a listener's. In counterpoint and harmony a 4th above the bass is treated as a dissonance: a rule of style about the lowest voice, not about how simple the interval is.
+
+A price is its group's odd limit counted in octaves: log₂ 3 = 1.58 for the 5th, smoothed by the frets to 1.60.
+
+A held note is a link too: a unison, odd limit 1, price 0. So TD₁₂ divided by three is a triad change's average price per note: C to D minor, 4.81 ÷ 3 = 1.60, every note linked by a 4th or a 5th; C to E minor, 4.04 ÷ 3 = 1.35, two unisons and a half step.
+
+It prices the interval between each note and the note it is linked to: not a path a hand takes, and not how either chord sounds.
+
+:::
+
+:::math The groups, derived | Why does inversion keep the odd limit, and what does 2 to the power of a price mean?
+
+**Inversion.** An interval p/q, inverted, is 2q/p. Its odd parts are those of p and q, swapped, so the larger is unchanged. Each group holds whole inversion pairs, and the tritone, its own inversion, is the mirror between them: fret f and fret 12 − f share a price. The inversion pairs are set theory's six interval classes; the odd limit puts two of them, the 3rds-and-6ths pairs, together.
+
+**The antilog.** A fret's price is a weighted mean of t = log₂(odd limit) over the pure ratios near it, so 2 to the price is their weighted geometric mean, an effective odd limit. The group comes back, nearly: 3.04 for 5 frets, 5.17 for 4, 5.48 for 3, 9.01 for 2, 16.4 for 1 (odd limit 15), and 37.7 for 6, between the 25 and 45 that lie near it.
+
+**A change.** A sum of logs is the log of a product, so 2 to the power TD₁₂ is the product of the links' effective odd limits: C to G, 2^4.77 = 27.4 = 1 × 3.04 × 9.01. Divided by the number of notes, three for a triad, it is their geometric mean: 2^(4.77 ÷ 3) = 3.0.
+
+While both chords have three notes, dividing by three only rescales TD₁₂: every comparison and color is the same. A sum grows with the number of notes, so between a triad and a 7th chord a mean per note is one way to compare them, and the linking would need a rule for the extra note. The app compares triads only.
+
+:::
+
 :::advanced Where the model parts from the textbooks | Why does this model put E major as near to C as G?
 
 By TD₁₂, E and A♭ are 4.74 from C, and F and G are 4.77.
@@ -220,5 +258,7 @@ That is the map. The next part goes back to the instrument. The key has seven no
 
 <!-- sources (checked 2026-12-15):
 - "The term [limit] was devised by Harry Partch": https://en.wikipedia.org/wiki/Limit_(music) (reached as Odd_limit). The year 1949 for Genesis of a Music is the app's `td` article's, checked there.
+- Persichetti, *Twentieth-Century Harmony* (1961), chapter 1: perfect and imperfect consonances, mild dissonances (major 2nd, minor 7th) and sharp ones (minor 2nd, major 7th), the tritone set apart. Cited from memory and from Fable's; not yet checked against the book's text.
+<!-- verify: Persichetti's terms (mild/sharp dissonance, and his word for the tritone) against Twentieth-Century Harmony, ch. 1, before the professional review. -->
 - Every number: computed from src/core/cd.ts (vl, td, td12, etdFret) for C against each chord named, after TD₁₂'s redefinition of 2026-12-16 (SPEC §4: shared notes held, the rest linked at the least fret price). tests/bookReviewD.test.ts holds the page's numbers to the core.
 -->

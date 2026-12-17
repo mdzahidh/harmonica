@@ -166,4 +166,25 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(Math.round(share(6).pct('1/45'))).toBe(34); expect(Math.round(share(6).pct('9/25'))).toBe(16);
     for (const s of ['takes 99.5 % of the weight', 'share it, 66 % to 34 %', 'take 34 % each', '16 % each']) expect(brB, s).toContain(s);
   });
+  it('Breakout B: the five groups of interval and their numbers (F57)', () => {
+    // inversion keeps the odd limit: fret f and 12 − f share a price; the groups hold whole inversion pairs
+    for (let f = 1; f <= 11; f++) expect(etdFret[f]).toBeCloseTo(etdFret[12 - f], 9);
+    for (const [p, q] of [[3, 2], [5, 4], [6, 5], [9, 8], [16, 15], [45, 32]]) {
+      const odd = (n: number) => { while (n % 2 === 0) n /= 2; return n; }, ol = (a: number, b: number) => Math.max(odd(a), odd(b));
+      expect(ol(2 * q, p)).toBe(ol(p, q));
+    }
+    const rows = [...brB.matchAll(/^\| (3|5|9|15|25 or 45) \| ([^|]+) \| ([\d., ]+) \|$/gm)].map(m => [m[1], m[3].trim()]);
+    expect(rows).toEqual([['3', f2(etdFret[5])], ['5', `${f2(etdFret[4])}, ${f2(etdFret[3])}`], ['9', f2(etdFret[2])], ['15', f2(etdFret[1])], ['25 or 45', f2(etdFret[6])]]);
+    // the antilogs, the change's product and mean
+    const ex = (x: number, d: number) => (2 ** x).toFixed(d);
+    expect(brB).toContain(`3.04 for 5 frets, 5.17 for 4, 5.48 for 3, 9.01 for 2, 16.4 for 1 (odd limit 15), and 37.7 for 6`);
+    expect([ex(etdFret[5], 2), ex(etdFret[4], 2), ex(etdFret[3], 2), ex(etdFret[2], 2), ex(etdFret[1], 1), ex(etdFret[6], 1)]).toEqual(['3.04', '5.17', '5.48', '9.01', '16.4', '37.7']);
+    const G = td12(C, pts('G')).total;
+    expect(brB).toContain('2^4.77 = 27.4 = 1 × 3.04 × 9.01'); expect(f2(G)).toBe('4.77'); expect((2 ** G).toFixed(1)).toBe('27.4'); expect((2 ** (G / 3)).toFixed(1)).toBe('3.0');
+    expect(brB).toContain('4.81 ÷ 3 = 1.60'); expect((td12(C, pts('Dm')).total / 3).toFixed(2)).toBe('1.60');
+    expect(brB).toContain('4.04 ÷ 3 = 1.35'); expect((td12(C, pts('Em')).total / 3).toFixed(2)).toBe('1.35');
+    // no ranking claim the textbooks do not make; the word "class" left to set theory's interval classes
+    expect(brB).not.toMatch(/from the perfect consonances to the tritone|average class|the fair measure/);
+    expect(brB).toContain('Putting it last is this model\'s doing');
+  });
 });
