@@ -414,6 +414,7 @@ export const SCENARIOS = [
       check(m.lab >= 8.5 && Math.abs(m.lab - m.map) <= 1.5, `the neck's picked notes' names are ${m.lab.toFixed(1)}px, the map's smallest ${m.map.toFixed(1)}px: not alike, or under the readable 9px`);
       const under = (b, h) => b && h && b.t >= h.bo && b.t - h.bo < 20 && b.l < h.r && b.r > h.l;
       check(under(m.b, m.a), `the neck's legend button is not right under the neck's help mark: ${JSON.stringify({ b: m.b, a: m.a })}`);
+      check(await pg.$eval('.ds-tools .seg[aria-label="Chord shape"]', g => [...g.querySelectorAll('button')].some(b => b.textContent.trim() === 'Fingers')), 'Fingers is not in the Chord shape group (F64)');
       check(under(m.mb, m.mh), `the map's legend button is not right under the map's help mark: ${JSON.stringify({ b: m.mb, h: m.mh })}`);
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('aside.kb:not([hidden]) .kb-edge');
       const e = await pg.$eval('.kb-edge', el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.parentElement.getBoundingClientRect().width }; });

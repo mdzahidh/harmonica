@@ -549,8 +549,11 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const g = (label: string, ...bs: HTMLElement[]) => H('div', { class: 'seg small', role: 'group', 'aria-label': label }, ...bs);
     groups = [
       // a grip players are taught is named as one; any other shape only as a shape that fits (RR3.5: say less)
+      // the fingers are the shape's (Zahid, F64): in its group, after its numbers
       g('Chord shape', pressed('Chord Shape', st.shape, 'A shape of the chord in the box: a standard grip first, where one fits', either('shape')),
-        ...alts.map(([fr, on, go], i) => pressed(String(i + 1), on, `Shape ${i + 1} of ${alts.length} in this box: ${fr}${isStandard(chartFrets(fr)) ? ', a standard grip' : ''}`, go))),
+        ...alts.map(([fr, on, go], i) => pressed(String(i + 1), on, `Shape ${i + 1} of ${alts.length} in this box: ${fr}${isStandard(chartFrets(fr)) ? ', a standard grip' : ''}`, go)),
+        pressed('Fingers', st.fingers && shapeOn && !allOn, shapeOn && !allOn ? 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little'
+        : 'Fingers show on the chord shape in one box', () => { st.fingers = !st.fingers; }, !shapeOn || allOn)),
       g('Triads', pressed('Triads', st.triads, 'Its triads in close position, every inversion, linked (over the shape: blue rings)', either('triads')),
         ...[0, 1, 2, 3, -1].map(k => {
           const none = !!triT && (k < 0 ? !here.length : !hasSet[k]);
@@ -558,8 +561,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
             none ? `No ${triT!.name} triad on ${k < 0 ? 'any string set' : `strings ${SETS[k]}`} in ${st.all ? 'any box' : 'this box'}`
               : k < 0 ? 'Triads on every string set' : `Triads on strings ${SETS[k]} (6 is the low E)`, () => { st.set = k; st.triads = true; }, none);
         })),
-      g('Fingers', pressed('Fingers', st.fingers && shapeOn && !allOn, shapeOn && !allOn ? 'The fingers to play the shape with: 1 index, 2 middle, 3 ring, 4 little'
-        : 'Fingers show on the chord shape in one box', () => { st.fingers = !st.fingers; }, !shapeOn || allOn)),
+
     ];
     groups[1].classList.add('sets');
     if (!st.triads) groups[1].classList.add('idle');
