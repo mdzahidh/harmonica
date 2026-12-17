@@ -1098,6 +1098,9 @@ svg.book-string { touch-action: none; user-select: none; -webkit-user-select: no
    level switch over the knowledge base at its right), one toolbar row over the map and the panel, and a dock whose
    title sits beside the neck's controls instead of a row of its own */
 #app { padding-top: 6px; }
+/* wide: the app fills the window and no more (F62): the map's height leaves 12px under the stage (main.ts
+   --map-chrome), so the page itself never scrolls */
+@media (min-width: 1101px) { #app { padding-bottom: 12px; } }
 header { padding: 0 0 6px; }
 .tabs { gap: 5px; margin-left: 10px; }
 .tabs button { font-size: var(--fs-body); padding: 5px 13px; }

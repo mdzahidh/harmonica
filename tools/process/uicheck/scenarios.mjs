@@ -438,6 +438,17 @@ export const SCENARIOS = [
       await sec.click(); await pg.waitForTimeout(250);
       check(await pg.isVisible('.kb-page') && (await pg.textContent('.kb-page h2'))?.trim().length, 'a section clicked in Contents does not open in Reading'); } },
 
+  { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned beside it, the page itself never scrolls, down or sideways.',
+    async run(t) { const bad = [];
+      const over = pg => pg.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth]);
+      for (const [w, h] of [[1366, 650], [1440, 790], [1440, 900], [1920, 1080]]) for (const a of ['/?chord=Fm#0', '/?view=blues']) {
+        const pg = await t.open(a, { viewport: { width: w, height: h } }); await pg.waitForTimeout(700);
+        const [dy, dx] = await over(pg); if (dy > 0 || dx > 0) bad.push(`${w}×${h} ${a}: the page scrolls ${dy}px down, ${dx}px across`); await pg.context().close(); }
+      const pg = await t.open('/?chord=Fm#0', { viewport: { width: 1920, height: 1080 }, init: () => localStorage.setItem('tonnetz-book-pinned', '1') });
+      await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('html.kb-pinned'); await pg.waitForTimeout(700);
+      const [dy, dx] = await over(pg); if (dy > 0 || dx > 0) bad.push(`1920×1080 with the book pinned: the page scrolls ${dy}px down, ${dx}px across`);
+      check(!bad.length, some(bad, 6)); } },
+
   { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
     async run(t) { const pg = await t.open('/', { init: COUNT });
       const at = () => pg.evaluate(() => ({ h: document.querySelector('.kb-page h2')?.textContent.trim(), y: document.querySelector('.kb-page').scrollTop, open: !document.querySelector('aside.kb').hidden }));
@@ -1329,10 +1340,9 @@ export const SCENARIOS = [
       const at = (name) => pg.evaluate(name => { const g = [...document.querySelectorAll('.mapwrap svg g.tri')].find(x => x.textContent.replace('★', '').trim().startsWith(name));
         const r = g?.getBoundingClientRect(); return r ? [r.left, r.top] : null; }, name);
       const settle = (label) => pg.waitForFunction(label => !document.querySelector('.mapwrap svg.circling') && (document.querySelector('.mapwrap svg')?.getAttribute('aria-label') ?? '').startsWith(label), label, { timeout: 9000 }).then(() => true, () => false);
-      // the map's free space: right of the legend, above the neck
+      // the map's free space: above the neck (the legend floats over the map and takes no room of it, F62)
       const free = () => pg.evaluate(() => { const svg = document.querySelector('svg.map').getBoundingClientRect(), dock = document.querySelector('.dock')?.getBoundingClientRect();
-        const side = document.querySelector('.mapside .legend')?.getBoundingClientRect();
-        return { l: side && side.width ? Math.max(svg.left, side.right) : svg.left, r: svg.right, t: svg.top, b: dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom }; });
+        return { l: svg.left, r: svg.right, t: svg.top, b: dock && dock.height ? Math.min(svg.bottom, dock.top) : svg.bottom }; });
       await pg.click(btn); if (!(await settle('Circle'))) bad.push('the circle never settles');
       await pg.click(btn); if (!(await settle('Neighborhood'))) bad.push('the map never comes back');
       await pg.waitForTimeout(300);
