@@ -709,8 +709,8 @@ html.kb-float .kb-brand { display: none; }
 html.kb-float .kb-pin:not([hidden]) { display: grid; }
 .kb-pin[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); border-radius: 8px; }
 /* pinned: a column at the screen's left, full height; the app is laid out beside it */
-html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: var(--book-w, 580px); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; }
-html.kb-pinned body { margin-left: var(--book-w, 580px); }
+html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: var(--book-w, 544px); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; }
+html.kb-pinned body { margin-left: var(--book-w, 544px); }
 /* the book's right edge drags for its width (F62), as the panel's left edge does */
 .kb-edge { display: none; }
 html.kb-float .kb-edge { display: block; position: absolute; right: 0; top: 50px; bottom: 0; width: 12px; cursor: ew-resize; z-index: 3; touch-action: none; }

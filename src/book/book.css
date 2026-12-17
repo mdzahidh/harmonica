@@ -4,8 +4,9 @@
    drawn; the term cards; the contents. The figures' own rules are in style.css. Every color is a token. */
 .kb-page { position: relative; }   /* (a term's card is placed in the page) */
 /* (the text at the measure; the figures, tables and sections a little wider, sharing its left edge; the whole centered) */
-.kb-page.book-page { --measure: 31em; --wide: calc(var(--measure) + 9em); font-size: var(--fs-read); line-height: 1.7;
-  padding-left: max(16px, calc((100% - var(--wide)) / 2)); }
+/* (the text at the panel's size, the app's one body size (Zahid, F62); a little more leading for long reading) */
+.kb-page.book-page { --measure: 31em; --wide: calc(var(--measure) + 9em); font-size: var(--fs-body); line-height: 1.6;
+  padding-left: max(22px, calc((100% - var(--wide)) / 2)); padding-right: 22px; }
 .kb-page.book-page > * { max-width: var(--measure); }
 .kb-page.book-page > :is(figure, .book-top, details.book-sec, .book-worked, .book-try, .kb-table, .book-terms) { max-width: var(--wide); }
 .kb-page.book-page :is(details.book-sec, .book-worked) :is(p, ul, ol, h3, h4, .book-listenbox, .book-showbox) { max-width: var(--measure); }

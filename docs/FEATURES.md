@@ -119,7 +119,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| kb-drawer | The knowledge base is the book (decision 39), opened by the book icon at the map's top left (F62): floating over the map's left side on a wide screen, with Reading and Contents tabs, pinnable beside the app from 1680px, its width dragged at its right edge and remembered; a drawer over the app on a narrow screen and from an ⓘ; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16, KB-17 |
+| kb-drawer | The knowledge base is the book (decision 39), opened by the book icon at the map's top left (F62): floating over the map's left side on a wide screen, with Reading and Contents tabs, pinnable beside the app from 1644px (544px of book, 1100 of app), its text at the panel's size, its width dragged at its right edge and remembered; a drawer over the app on a narrow screen and from an ⓘ; opening where the reader left it (F61; first time, on the book's own start page), with the book's explorer on the left (chapters, the open chapter's sections, the lookup) and a search of the book's text, sections and terms (`kb.ts`, `sections.ts`) | KB-1, KB-5, KB-13, KB-16, KB-17 |
 | kb-links | Every link in the app (ⓘ "More", help cards, panel terms, `[[kb:]]`) lands on the section of the book that tells it, or the term's entry in the lookup (`kb.ts` `resolve`, `sections.ts`) | KB-12 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |

@@ -204,8 +204,8 @@ let wantFloat = false;
 export function openFloating(id?: string) { if (drawer.hidden) wantFloat = true; open(id); }
 /** the book's width, floating or pinned: the reading measure and its margins at first (F62), then as dragged
  *  (remembered); never narrower than the measure needs, and pinned, never leaving the app less than its wide layout */
-export const PIN_W = 580;
-const BOOK_MIN = 480, APP_MIN = 1100, BW = 'tonnetz-book-width';
+export const PIN_W = 544;   // (31em of 16px text, 22px either side, the border)
+const BOOK_MIN = 460, APP_MIN = 1100, BW = 'tonnetz-book-width';
 let bookW = (() => { try { const v = Number(localStorage.getItem(BW)); return v >= BOOK_MIN ? v : PIN_W; } catch { return PIN_W; } })();
 /** pinning needs room: the column at its narrowest, and beside it at least the app's own wide layout */
 const PIN_MIN = PIN_W + APP_MIN;
