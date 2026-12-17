@@ -17,26 +17,24 @@ absorbs: []
 
 ## Two crowds in the air
 
-[[tour|The tour]] called a note's 5th and its major 3rd its two nearest relatives and left it at that; this chapter asks what it means for two notes to agree, and why other pairs fight.
+Play the A on your B string, at the 10th fret, together with the E above it: the top string at the 12th fret. The pair sits so easily that it sounds almost like one thing.
 
-Play the A on your B string, at the 10th fret, together with the E above it: the top string at the 12th fret. They sit together so easily that the pair sounds almost like one thing.
+Now keep that A and play the top string at the 6th fret instead: B♭, a stretch from first finger to little finger. They fight. Why do some pairs agree, and others fight?
 
-Now keep that A and play the top string at the 6th fret instead: B♭, the note one fret above A. One fret is a **half step**; two frets are a whole step. It is a stretch, first finger to little finger. They fight.
-
-[[ch01]] said each note is a crowd of harmonics. So two notes are two crowds in the air at once, and the answer has to be in how the crowds meet.
+One fret is a **half step**; two frets are a whole step. And each note, [[ch01]] showed, is a crowd of harmonics. So two notes are two crowds in the air at once, and the answer has to be in how the crowds meet.
 
 ::figure two-notes upper=5th
   > Two rows of harmonics on one line of pitch: the A you just played below (440 swings a second), a second note above. Where a harmonic of one lands on a harmonic of the other, the pair lights up. Slide the upper note anywhere from the A to its octave and watch the rows lock and come apart. Press play to hear what you see.
 
 ## Where the harmonics land together
 
-Set the figure to the 5th. The upper note, E, swings three times for every two swings of the A. So E's harmonic 2 and A's harmonic 3 are the same pitch, 1320 swings a second. So are E's 4 and A's 6, and E's 6 and A's 9. They agree over and over, all the way up.
+Set the figure to the 5th. The E swings three times for every two swings of the A, so E's harmonic 2 and A's harmonic 3 are the same pitch. So are E's 4 and A's 6, and so on all the way up: they agree over and over.
 
 Slide down to the major 3rd, C♯. It agrees too, a little later: its harmonic 4 meets A's harmonic 5. The meetings come less often.
 
 :::intermediate Which harmonic meets which | A 5th's harmonics first meet at 2 and 3. Where do a minor 3rd's?
 
-Write an interval as a **ratio** of frequencies: a pure 5th is 3/2, read "three to two", because the upper note swings 3 times to the lower note's 2. Then the rule is one line. For the ratio p/q in lowest terms, the upper note's harmonic q is the lower note's harmonic p, since q × (p/q) = p. They meet again at every multiple.
+Write an interval as a **ratio** of frequencies: a pure 5th is 3/2, read "three to two", because the upper note swings 3 times to the lower note's 2. For the ratio p/q in lowest terms, the upper note's harmonic q is the lower note's harmonic p, since q × (p/q) = p. They meet again at every multiple.
 
 | Interval | Ratio | First meeting: upper, lower | Over A = 440 Hz |
 |---|---|---|---|
@@ -49,7 +47,7 @@ Write an interval as a **ratio** of frequencies: a pure 5th is 3/2, read "three 
 
 The simpler the ratio, the sooner and the more often the two notes meet. The standard words are **consonance**, for intervals that sound smooth and at rest, and **dissonance**, for those that sound rough or restless.
 
-{practice} Where the line between them falls is a matter of style, and it has moved. Early medieval theory counted only the octave, the 5th and the 4th as consonances; the 3rds and 6ths were let in later, as "imperfect" ones. Harmony textbooks still sort the intervals that way: the octave and the 5th are perfect consonances, the 3rds and 6ths imperfect ones, the half step, the whole step, the 7ths and the tritone dissonances, and a 4th is a dissonance when it stands above the bass. Acoustics ranks the roughness; a style decides what to do with it.
+{practice} Where the line falls is a matter of style, and it has moved. Harmony textbooks call the octave and the 5th perfect consonances, the 3rds and 6ths imperfect ones, and the 2nds, the 7ths and the tritone dissonances; a 4th is a dissonance when it stands above the bass. Acoustics ranks the roughness; a style decides what to do with it.
 
 :::
 
@@ -57,12 +55,12 @@ The simpler the ratio, the sooner and the more often the two notes meet. The sta
 
 Now switch the figure to "On the frets". The E moves a hair off the pure 5th, to where your fret puts it, and the meeting places split in two: pairs of harmonics that almost agree.
 
-Two pitches that almost agree do something you can hear and count. They **beat**: the sound swells and fades, slowly, like breathing. The closer the two pitches, the slower the swell. When they agree exactly, it stops.
+Two pitches that almost agree **beat**: the sound swells and fades, slowly, like breathing. The closer the two pitches, the slower the swell, and when they agree exactly it stops.
 
 ::listen beat-slow "Hear a near-miss beat, then stop"
   > Two plain tones, 330 and 331 swings a second: one swell every second. Then 330 and 332: two a second. Then both at 330: still.
 
-The rule could not be simpler. Two pitches beat as many times a second as their swings a second differ. So agreement is not a matter of taste. You can time it with a watch.
+Two pitches beat as many times a second as their swings a second differ. So agreement is not a matter of taste: you can time it with a watch.
 
 :::math Two sines as one beating tone | Why is the beat rate exactly the difference of the two frequencies?
 
@@ -70,9 +68,9 @@ Add two equal sines at f and f′:
 
 cos(2πft) + cos(2πf′t) = 2·cos(π(f − f′)t) · cos(π(f + f′)t).
 
-The right side is one tone at the mean frequency (f + f′)/2 whose loudness follows the slow factor cos(π(f − f′)t). Loudness peaks twice in each cycle of that factor, so the swell comes |f − f′| times a second. With unequal strengths the swell is shallower and never reaches silence; its rate is the same.
+The right side is one tone at the mean frequency whose loudness follows the slow factor. Loudness peaks twice in each cycle of that factor, so the swell comes |f − f′| times a second. With unequal strengths the swell is shallower; its rate is the same.
 
-Between two notes the beat belongs to a *pair of harmonics*. For a lower note f and an upper note near (p/q)·f, harmonic p of the lower and harmonic q of the upper beat |p·f − q·f_upper| times a second.
+Between two notes the beat belongs to a *pair of harmonics*: for a lower note f and an upper note near (p/q)·f, harmonic p of the lower and harmonic q of the upper beat |p·f − q·f_upper| times a second. On middle C, the fretted major 3rd's pair is 5 × 261.63 = 1308.15 Hz against 4 × 329.63 = 1318.52 Hz: 10.4 beats a second. The fretted 5th's is 3 × 261.63 = 784.89 Hz against 2 × 392.00 = 784.00 Hz: 0.9.
 
 :::
 
@@ -83,50 +81,20 @@ Here is the comparison the whole book rests on.
 
 Neither is wrong. [[ch06]] is about why your frets sit where they do. For now, hear the difference and know where in the sound it lives.
 
-:::intermediate Counting beats | How many times a second does the fretted major 3rd on middle C wobble?
-
-Take the two harmonics that should meet, and subtract.
-
-| | Lower note's harmonic | Upper note's harmonic | Beats a second |
-|---|---|---|---|
-| Major 3rd on the frets, C and E | 5 × 261.63 = 1308.15 Hz | 4 × 329.63 = 1318.52 Hz | 10.4 |
-| 5th on the frets, C and G | 3 × 261.63 = 784.89 Hz | 2 × 392.00 = 784.00 Hz | 0.9 |
-
-The fretted 5th is as good as still; the fretted major 3rd is not. Play the same two notes an octave lower and every frequency halves, so the beat does too: 5.2 a second.
-
-To measure a beat, count the swells in ten seconds and divide by ten. That number is how many hertz apart the two pitches are.
-
-:::
-
 ## From a swell to a rub
 
-Pull two pitches further apart and the swell quickens to a flutter. Further still and it is too fast to count: what you hear is a harsh buzz. This is **roughness**. Keep going and it clears, and you hear two separate, smooth pitches.
+Pull two pitches further apart and the swell quickens to a flutter, then to a buzz too fast to count. This is **roughness**. Keep going and it clears into two separate, smooth pitches.
 
 ::listen draw-apart "Hear two plain tones drawn slowly apart"
   > Two plain tones start on the same pitch and one rises: stillness, a swell, a flutter, a rub, and then two clean notes. The moving tone is drawn against the still one as it goes.
 
-{hearing research} Roughness is a fact about ears, not about taste. Hermann von Helmholtz gave this account of it in 1863, and in 1965 Plomp and Levelt measured how far apart two plain tones must be before listeners stop hearing them clash. It is worst when two pitches are close together. High on the neck, "close" means about a half step. Lower down the rough zone is wider: on the bottom strings even a 3rd falls inside it.
+{hearing research} Roughness is a fact about ears, not about taste, and it is worst when two pitches are close together. High on the neck, "close" means about a half step. Lower down the rough zone is wider: on the bottom strings even a 3rd falls inside it.
 
 :::advanced Roughness, measured | Is a half step rough because of its ratio, or because of how the ear is built?
 
-Because of the ear. Plomp and Levelt played pairs of plain tones (one harmonic each) to listeners. The pair was judged least consonant when the tones were about a quarter of a **critical band** apart, and consonant once they were more than a whole band apart. They put the clash down to the roughness of the beats, as Helmholtz had. The critical band is the range of frequencies the inner ear takes in together: roughly 100 Hz wide for tones below about 500 Hz, and wider above.
+Because of the ear. Hermann von Helmholtz put dissonance down to the roughness of beats in 1863. In 1965 Plomp and Levelt played pairs of plain tones to listeners: a pair was judged least consonant about a quarter of a **critical band** apart, and consonant once more than a whole band apart. The critical band is the range of frequencies the inner ear takes in together: roughly 100 Hz wide for tones below about 500 Hz, and wider above.
 
-{worked out} A quarter of 100 Hz is 25 Hz. At the A of 440 Hz, the lower note of this chapter's first figure, 25 Hz is almost exactly a half step (26 Hz). At the open A string, 110 Hz, it is more than a minor 3rd. That is why F and A growl on the two lowest strings (87.31 and 110.00 Hz, 22.7 Hz apart) and are sweet two octaves up (349.23 and 440.00 Hz, 90.8 Hz apart, nearly a whole band).
-
-Ratios come in through the harmonics. Add up the roughness of every pair of harmonics in two string tones and you get one curve across the octave.
-
-::figure roughness-curve
-  > A model, computed: the roughness of two string tones on middle C, six harmonics each, as the upper note rises through an octave. The ridge is highest beside the unison, about a half step up. The dips are the simple ratios; short of the octave itself, the 5th is the deepest. Change the number of harmonics and watch the dips deepen, fill in or move.
-
-How deep a dip is depends on the mix of harmonics. Where it is does not, so long as the two harmonics that meet there are both in the sound: a 5th needs the lower note's harmonic 3, a major 6th its harmonic 5. Take those away and the dip drifts off or fills in.
-
-Just under the octave the curve rises once more, at the major 7th. There the upper note lies a half step under the lower note's harmonic 2, and its harmonics rub against only every second harmonic of the lower note. So this is the fainter rub: in the model, about two fifths of the half step's.
-
-{worked out} Set the model beside Persichetti's sorting into sharp and mild dissonances ("Sharp and mild", below). On middle C, on the frets, it scores the half step 0.42, the whole step 0.32, the major 7th 0.16 and the minor 7th 0.12. Among the 2nds, and among the 7ths, it agrees with him: the sharp one is the rougher. Between a 2nd and a 7th it does not. The whole step, a mild dissonance, comes out twice as rough as the major 7th, a sharp one.
-
-{worked out} Move the model down the neck and its ridge widens. From the open high E string's pitch up, the half step is its roughest interval. On the two lowest strings the whole step scores as high: 0.49 against the half step's 0.44 over the open A. These are this model's scores, not measurements, and they lean on how it weighs a strong harmonic against a weak one: by the weaker of the two. Weigh each pair by the product of the two strengths, as other versions of the model do, and the whole step leads by more.
-
-{practice} Arrangers reach the same caution by ear. Their "low interval limits" keep 2nds and 3rds out of the bottom of the range.
+{worked out} A quarter of 100 Hz is 25 Hz. At the A of 440 Hz, 25 Hz is almost exactly a half step (26 Hz). At the open A string, 110 Hz, it is more than a minor 3rd. That is why F and A growl on the two lowest strings (22.7 Hz apart) and are sweet two octaves up (90.8 Hz apart, nearly a whole band).
 
 {hearing research} Roughness is one part of what listeners call dissonance. How well the notes fit one series is another ([[ch03]]), and what the listener is used to is a third.
 
@@ -136,11 +104,9 @@ Just under the octave the curve rises once more, at the major 7th. There the upp
 
 So here is the rule for two notes. They sound smooth when their harmonics either land together or keep well clear of each other. They sound rough when many harmonics nearly meet.
 
-The simple intervals, the octave, the 5th and the major 3rd among them, are the ones where harmonics land together. That is all "simple" means.
+The simple intervals, the octave, the 5th and the major 3rd among them, are the ones whose harmonics land together. That is all "simple" means.
 
-And the half step is the roughest interval inside the octave. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close.
-
-That is why this chapter's A is high on the neck. On the lowest strings the ear's rough zone is wider: a whole step, even a 3rd, falls inside it, and the half step no longer stands out.
+And away from the lowest notes, the half step is the roughest interval inside the octave. Slide the figure to the fret above the A: every harmonic of one note sits a half step from its partner in the other. Nothing meets, and everything is close.
 
 :::intermediate Sharp and mild {#sharp-and-mild} | Do a half step and a whole step clash in the same way?
 
@@ -151,67 +117,56 @@ That is why this chapter's A is high on the neck. On the lowest strings the ear'
 | **sharp** | the half step and the major 7th | B♭ and G♯ |
 | **mild** | the whole step and the minor 7th | B and G |
 
-Each row is one pair of notes turned over ([[kb:intervalInversion|inversion of an interval]]). Put the A above the B♭ instead of below it, and the half step has become a major 7th. Do the same with A and B, and the whole step has become a minor 7th.
-
-The tritone is in neither row. It is counted a dissonance, but neither sharp nor mild: Persichetti calls it ambiguous.
-
-Slide the figure to each of the four and play it.
+Each row is one pair of notes turned over ([[kb:intervalInversion|inversion of an interval]]). The tritone is in neither row: Persichetti calls it ambiguous.
 
 {practice} Styles lean on the difference. A mild dissonance can sit in a chord for a whole bar: the G in A7 is a minor 7th above the root. A sharp one is the hardest clash two notes can make, and each style decides how long it may stay.
 
 :::
 
-## Worked example
+:::advanced A model's scores | What does a computed model of roughness say about each interval?
 
-The figure's A, 440 swings a second, and a pure E above it, harmonic by harmonic. The E's row is the A's row times one and a half.
+Sum the roughness of every pair of harmonics in two string tones and you get one curve across the octave.
 
-| Harmonic | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|
-| A, swings a second | 440 | 880 | **1320** | 1760 | 2200 | **2640** | 3080 | 3520 | **3960** |
-| E, swings a second | 660 | **1320** | 1980 | **2640** | 3300 | **3960** | | | |
+::figure roughness-curve
+  > A model, computed: the roughness of two string tones on middle C, six harmonics each, as the upper note rises through an octave. The ridge is highest beside the unison, about a half step up. The dips are the simple ratios; short of the octave itself, the 5th is the deepest. Change the number of harmonics and watch the dips deepen, fill in or move.
 
-Every second harmonic of the E is every third harmonic of the A.
+How deep a dip is depends on the mix of harmonics. Where it is does not, so long as the two harmonics that meet there are both in the sound: a 5th needs the lower note's harmonic 3, a major 6th its harmonic 5. Just under the octave the curve rises again: a major 7th rubs only every second harmonic of the lower note, about two fifths of the half step's roughness.
 
-## Now on your guitar
+{worked out} On middle C, on the frets, the model scores the half step 0.42, the whole step 0.32, the major 7th 0.16 and the minor 7th 0.12. Set beside Persichetti's sorting into sharp and mild dissonances, it agrees within the 2nds and within the 7ths, but not between them: the whole step comes out twice as rough as the major 7th.
 
-Tune with a tuner first. You will set a chime against a fretted note, twice.
+{worked out} Down the neck the ridge widens. From the open high E string's pitch up, the half step is the model's roughest interval; on the two lowest strings the whole step scores as high: 0.49 against the half step's 0.44 over the open A. These are this model's scores, not measurements, and they lean on how it weighs a strong harmonic against a weak one (by the weaker); weigh by the product, as other versions do, and the whole step leads by more.
 
-1. **Almost still.** Sound the A string's chime over the 7th fret: an E. While it rings, pluck the open high E string. The two are all but the same pitch. Listen for one slow swell every two or three seconds.
-2. **A clear wobble.** Sound the A string's chime just short of the 4th fret: a C♯. While it rings, play the high E string at the 9th fret, the same C♯. Now the pair wobbles four or five times a second.
+{practice} Arrangers reach the same caution by ear: their "low interval limits" keep 2nds and 3rds out of the bottom of the range.
 
-The A string is telling you where it thinks its major 3rd is. The fret is disagreeing, by the amount you just heard.
+:::
 
-## What this changes
-
-Beats are how you tune: two strings agree when the beat between them stops. Roughness is why a half step stings, and why a 3rd on the two lowest strings growls when the same 3rd high on the neck is sweet.
-
-Every "rub" later in this book is this chapter again.
+Beats are how you tune: two strings agree when the beat between them stops. Roughness is why a half step stings. Every "rub" later in this book is this chapter again.
 
 ::show map key=C chord=C
   > Opens the map on a C chord. The level edge from C to G is a 5th, the interval you just heard go still. The slanted edge from C to E is a major 3rd.
 
 ## Next: many strings, one note
 
-Not rubbing is half of what it means for notes to agree. The other half is stranger. Some notes agree so well that your ear stops hearing them as separate notes at all.
+Not rubbing is half of what it means for notes to agree. The other half is stranger: some notes agree so well that your ear stops hearing them as separate notes at all.
 
 ## Try it
 
+- **Neck** Sound the A string's chime over the 7th fret, an E, and while it rings pluck the open high E string. Listen for a slow swell, and turn the high E's peg until it stops: you have tuned by ear.
+- **Neck** Sound the A string's chime just short of the 4th fret, a C♯, and while it rings play the high E string at the 9th fret, the same C♯. The pair wobbles four or five times a second: the string's own major 3rd against the fret's.
 - **Ear** Play the two halves of "Hear a pure major 3rd, then the same 3rd on the frets" with your eyes shut. Which one beats?
-- **Ear** Count the beats of the fretted 3rd for ten seconds. How many hertz apart are the two harmonics? (About 10.) *(Intermediate)*
-- **Ear** In "Hear two plain tones drawn slowly apart", say where the rub is worst and where it has gone. *(Advanced)*
-- **Neck** Tune your high E string to the A string's 7th-fret chime by ear alone: turn the peg until the swell stops.
+- **Ear** Count the fretted 3rd's beats for ten seconds and divide by ten: how many hertz apart are the two harmonics? (About 10.) *(Intermediate)*
 - **Neck** Play F and A on the two lowest strings (1st fret and open). Then play the same two notes on the top two strings (6th fret and 5th fret). Which pair growls? (The low one.) *(Intermediate)*
-- **Neck** Play the open A string against the low E string at the 6th fret, a half step. Then against its 7th fret, a whole step. Down here, does one rub more than the other? (Hardly: in the chapter's model the two are level, the whole step a little ahead.) *(Intermediate)*
+- **Neck** Play the open A string against the low E string at the 6th fret, a half step. Then against its 7th fret, a whole step. Down here, does one rub more than the other? (Hardly: in the chapter's model the two are level, the whole step a little ahead.) *(Advanced)*
 - **Neck** Play A with B♭ above it, then A with B: the B string's 10th fret against the top string's 6th fret, then its 7th. Which is the sharp dissonance, and which the mild? (The half step is sharp; the whole step is mild.) *(Intermediate)*
 - **Figure** On the two-notes figure, slide to the 4th and read which harmonics meet. (The upper note's 3 and the lower note's 4.)
 
 ## In short
 
-{worked out} For two notes in a simple ratio, harmonics of one coincide with harmonics of the other; the simpler the ratio, the sooner and the more often. Two pitches a little apart beat as many times a second as their frequencies differ. In this chapter's roughness model, a whole step on the two lowest strings scores as high as a half step: the model's result, not a measurement.
+{worked out} For two notes in a simple ratio, harmonics of one coincide with harmonics of the other, the sooner and the more often the simpler the ratio. Two pitches a little apart beat as many times a second as their frequencies differ.
 
-{hearing research} Slow beats are heard as a swell and fast ones as roughness. Roughness depends on how close two pitches are within the ear's critical band, so for notes with harmonics the simple ratios are the smooth ones and, away from the lowest notes, the half step is the roughest. Roughness is one part of what listeners call dissonance, not all of it.
+{hearing research} Fast beating is heard as roughness, worst for pitches close together in the ear, so away from the lowest notes the half step is the roughest interval. Roughness is one part of dissonance, not all of it.
 
-{practice} Which intervals a style treats as consonant or dissonant, and what it does with a rough one, is the style's choice.
+{practice} Which intervals a style treats as consonant, and what it does with a rough one, is the style's choice.
 
 <!-- sources (checked 2026-12-15):
 - Helmholtz, On the Sensations of Tone (1863, date checked for Chapter 1): dissonance as the roughness of beating partials. Ellis's translation, ch. VIII, https://www.saltire.com/helmholtz/dev/Chapter8.html ("The most penetrating roughness arises even in the upper parts of the scale from beats of 30 to 40 in a second"). His figure for the rate is not printed.

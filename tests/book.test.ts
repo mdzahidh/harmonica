@@ -77,8 +77,12 @@ describe('the book: the string’s numbers agree with Chapter 1', () => {
   it('the harmonics in cents and against their frets', () => {
     // the fret against the harmonic, in words (F37): "13.7¢ sharp" is the fret 13.7¢ above it, "2.0 flat" 2.0¢ below, "exact" 0
     const sharp = (s: string) => /sharp/.test(s) ? num(s) : /flat/.test(s) ? -num(s) : (expect(s).toBe('exact'), 0);
-    const [c, , d] = table(/^\| n \| 2 \| 3/);
-    for (let n = 2; n <= 8; n++) { expect(cents(n)).toBeCloseTo(num(c[n - 1]), 1); expect(Math.round(cents(n) / 100) * 100 - cents(n)).toBeCloseTo(sharp(d[n - 1]), 1); }
+    // The math's cents, now in a sentence (F60): "1902.0¢ for harmonic 3, 2786.3¢ for 5 and 3368.8¢ for 7, against the nearest frets' 1900, 2800 and 3400"
+    const said = [...text.matchAll(/([\d.]+)¢ for (?:harmonic )?(\d)/g)];
+    expect(said.map(m => +m[2])).toEqual([3, 5, 7]);
+    for (const m of said) expect(cents(+m[2])).toBeCloseTo(+m[1], 1);
+    expect(text).toContain("against the nearest frets' 1900, 2800 and 3400");
+    for (const [n, f] of [[3, 1900], [5, 2800], [7, 3400]]) expect(Math.round(cents(n) / 100) * 100).toBe(f);
     // the closer look's table: frequency, note, and the cents against the fret
     const rows = table(/^\| Harmonic \| The string swings in/);
     rows.forEach((r, i) => { const n = i + 1; expect(num(r[2])).toBe(n * F1); expect(r[3]).toContain(NOTE[i]);

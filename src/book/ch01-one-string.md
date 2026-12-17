@@ -15,26 +15,22 @@ next: ch02
 absorbs: [harmonics@many-ways]
 ---
 
-## A note you never plucked
+## The octave inside the open string
 
-In [[tour|the tour]] you chimed three notes on one open string and were told they are harmonics; this chapter asks where a chime comes from, starting with the plainest one.
+Pluck the open A string and let it ring. While it rings, touch it lightly over the 12th fret for a moment, and lift. The low note dies, and a high A rings on.
 
-You need a guitar, in tune. Lay a fingertip on the A string, right over the 12th fret. Don't press; just touch. Pluck, and lift the finger.
+You plucked one note. So where was that octave hiding, and why did your finger silence the rest of the note and spare it?
 
-A clear, bell-like note rings out, an octave above the open string.
-
-You fretted nothing. The string is still its full length, nut to bridge, and you plucked it once. So where did that note come from?
-
-It was already there. It is there every time you play the open A. Your finger did not make it. Your finger took everything else away.
+[[tour|The tour]] called such chimes harmonics. This chapter takes one note apart to see what they are.
 
 ## One string, moving many ways at once {#many-ways}
 
-A plucked string does not move in one way. It swings as a whole, one long arc from end to end. At the same moment it swings in two halves, with a still point in the middle. And in three thirds, in quarters, in fifths: every way of swinging that keeps both ends still, all at once, laid on top of each other.
+A plucked string does not move in one way. It swings as a whole, one long arc from end to end. At the same moment it swings in two halves, with a still point in the middle, and in thirds, in quarters, in fifths: every way of swinging that keeps both ends still, all at once.
 
 ::figure string
   > Drag the string anywhere along its length and let go. Beside it, the same motion is taken apart into its first eight ways of swinging, each with a bar for how strongly it joined in. Switch any of them off and on. Then pluck in different places and watch the bars change.
 
-Each way of swinging has its own speed. On an A string at pitch, the whole string swings 110 times a second. The halves swing twice as fast, the thirds three times, the quarters four. Faster means higher, so each one sings its own pitch.
+Each way of swinging has its own speed. On an A string the whole string swings 110 times a second, the halves twice as fast, the thirds three times. Faster means higher, so each one sings its own pitch.
 
 :::math The ways of swinging | What sets the speed of each way of swinging?
 
@@ -46,7 +42,7 @@ Mode n has n half-waves, is still at the nodes x = k·L/n (k = 0 … n), and has
 
 :::
 
-These are the string's **harmonics**, counted from the bottom: harmonic 1 is the whole string, harmonic 2 the halves, harmonic 3 the thirds. Harmonic 1 has a name of its own, the **fundamental**. It is the lowest, and it is the note you name. When you say "that's an A", you mean the fundamental.
+These are the string's **harmonics**, counted from the bottom: harmonic 2 is the halves, harmonic 3 the thirds. Harmonic 1, the whole string, has a name of its own, the **fundamental**. It is the lowest, and it is the note you name: when you say "that's an A", you mean the fundamental.
 
 :::intermediate Harmonic, overtone, partial | Is the first overtone harmonic 1 or harmonic 2?
 
@@ -59,16 +55,16 @@ Three words are in use. The **harmonics** are counted from the fundamental, whic
 
 You don't hear eight notes, though. Your ear binds them into one sound with one pitch. What the upper harmonics give that sound is its color, which musicians call **timbre**. Change the mix and the note stays an A, but a different-sounding A.
 
-Here is the mix, laid out by pitch.
+## A note's fingerprint
 
 ::figure harmonic-rows
-  > The open A string's harmonics as bars on a line of pitch, each named by its note. Pluck the string above in different places and watch this fingerprint change. Read the names of the first six from left to right.
+  > The open A string's harmonics as bars on a line of pitch, each named by its note. Pluck the string above in different places and watch this fingerprint change.
 
-A picture like this, a sound sorted into its pitches, is called a **spectrum**. Read the names: A, A, E, A, C♯ (say "C sharp": the note one fret above C), E. Hold on to that. We will come back to it.
+A picture like this, a sound sorted into its pitches, is called a **spectrum**. Its first six names, A, A, E, A, C♯, E, are the chimes of the tour: the notes of an A major chord.
 
 :::intermediate The first eight harmonics, named | Which note is each harmonic, and does each one have a fret?
 
-Hz (hertz) counts swings a second. "The fret is" says which way the fretted note of the same name misses the harmonic, in cents (¢; a cent is a hundredth of a fret): "13.7¢ sharp" means the fret sounds 13.7¢ higher than the harmonic. ♭ reads "flat": the ♭7 is the note one fret under the 7.
+Hz (hertz) counts swings a second. "The fret is" says which way the fretted note of the same name misses the harmonic, in cents (¢; a cent is a hundredth of a fret): "13.7¢ sharp" means the fret sounds 13.7¢ higher than the harmonic.
 
 | Harmonic | The string swings in | Frequency | Note | Above the open string | The fret is |
 |---|---|---|---|---|---|
@@ -81,23 +77,15 @@ Hz (hertz) counts swings a second. "The fret is" says which way the fretted note
 | 7 | sevenths | 770 Hz | a low G | two octaves and a low ♭7 | 31.2¢ sharp |
 | 8 | eighths | 880 Hz | A | three octaves | exact |
 
-Harmonic 7 falls between two frets, about a third of a fret under the G. No fret holds it. Harmonics 4, 5, 6 and 7 together are close to a dominant 7th chord, A7, with its ♭7 low. The blues chapters come back for it.
+Harmonic 7 falls about a third of a fret under the G, where no fret holds it; with 4, 5 and 6 it makes something close to A7 with a low ♭7. The blues chapters come back for it.
 
-**Watch the numbers.** A harmonic's number counts multiples of the frequency. A scale degree counts steps up the scale. So harmonic 3 gives the chord's 5th, and harmonic 5 gives its 3rd.
-
-**On the map.** The app's map is drawn from harmonics 3 and 5 alone: a step to the right multiplies by 3, and a step up the slant by 5 ([[ch08]]). Harmonic 7 has no place on it.
+**Watch the numbers.** A harmonic's number counts multiples of the frequency; a scale degree counts steps up the scale. So harmonic 3 gives the chord's 5th, and harmonic 5 gives its 3rd. The app's map is drawn from harmonics 3 and 5 alone ([[ch08]]).
 
 :::
 
 :::math Notes and cents | How far is each harmonic from the nearest fret's note?
 
-An interval of ratio r is 1200·log₂ r cents, and a fret is exactly 100¢. Harmonic n lies 1200·log₂ n above the fundamental:
-
-| n | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|
-| cents above harmonic 1 | 1200.0 | 1902.0 | 2400.0 | 2786.3 | 3102.0 | 3368.8 | 3600.0 |
-| nearest fret's note | 1200 | 1900 | 2400 | 2800 | 3100 | 3400 | 3600 |
-| the fret is | exact | 2.0 flat | exact | 13.7 sharp | 2.0 flat | 31.2 sharp | exact |
+An interval of ratio r is 1200·log₂ r cents, and a fret is exactly 100¢. Harmonic n lies 1200·log₂ n above the fundamental: 1902.0¢ for harmonic 3, 2786.3¢ for 5 and 3368.8¢ for 7, against the nearest frets' 1900, 2800 and 3400. The octaves (2, 4, 8) are exact, and 6 is 3 an octave up.
 
 In hertz, with A = 440: the fretted E is 440·2^(−5/12) = 329.63 against 330; the fretted C♯ is 440·2^(4/12) = 554.37 against 550; the fretted G is 440·2^(10/12) = 783.99 against 770.
 
@@ -121,16 +109,16 @@ A real string is slightly stiff, and stiffness raises the upper modes a little a
 
 ## What the finger does
 
-Now the chime makes sense.
+Now the chime you opened with makes sense.
 
-Rest a finger lightly at the middle of the string. Every way of swinging that *moves* at the middle is stopped: the whole string, the thirds, the fifths. But the halves were never moving there. The middle is their still point. Neither were the quarters, nor the sixths. They carry on as if the finger were not there.
+A finger resting at the middle of the string stops every way of swinging that *moves* there: the whole string, the thirds, the fifths. The halves were never moving there; the middle is their still point. Neither were the quarters, nor the sixths. They carry on as if the finger were not there.
 
-What is left is harmonics 2, 4, 6: an A, one octave up. You did not add a note. You removed the others.
+What is left is harmonics 2, 4, 6…: an A, one octave up. You did not add a note. You took the others away.
 
 ::listen touch-12 "Hear the open A, then the light touch at the middle"
   > First the full note, then only what a finger at the 12th fret leaves. Try it on the string figure too: set the finger at the middle and see which bars survive.
 
-Move the finger to one third of the way along, and only the thirds, sixths and ninths survive: harmonic 3 and its family. A quarter of the way: harmonic 4. Each of these places is a still point of some harmonic, and the standard word for a still point is a **node**.
+Move the finger to a third of the way along, and only harmonic 3 and its multiples survive. A quarter of the way, harmonic 4. Each of these places is a still point of some harmonic, and the standard word for a still point is a **node**.
 
 ::listen solo-3 "Hear harmonic 3 on its own"
   > One harmonic by itself, at the pitch of the chime over the 7th fret. It was inside the open A all along.
@@ -140,61 +128,6 @@ Move the finger to one third of the way along, and only the thirds, sixths and n
 A finger resting at x damps every mode that moves there and spares those with a node there. At x = (k/n)·L, with k/n in lowest terms, the survivors are modes n, 2n, 3n …, and the pitch heard is the lowest, n·f₁. At the middle: 220, 440, 660 … Hz. At a third: 330, 660, 990 … Hz. Note that 2/4 of the way along is the middle again, so it gives harmonic 2, not 4.
 
 :::
-
-## Where you pluck
-
-One more thing the figure shows. Pluck the string exactly at the middle and bars 2, 4, 6 and 8 drop to nothing. You pulled the string out at the one point where those harmonics need it to stay still, so they never started. The sound turns round and hollow.
-
-Pluck close to the bridge and the opposite happens: the high harmonics grow, and the sound turns bright and wiry.
-
-::listen pluck-point "Hear a pluck at the middle, then one near the bridge"
-  > The same string, the same note, two colors. Then drag the pluck point slowly along the string figure and listen to the color move.
-
-:::math A pluck at a point | How strong is each harmonic for a pluck at a given place?
-
-Pull the string aside by h at a fraction p of its length and let go from rest. It starts as a triangle, and the triangle's sine series gives mode n the amplitude
-
-aₙ = 2h / (π²·p·(1 − p)) · sin(nπp) / n².
-
-So a mode is missing whenever sin(nπp) = 0, that is, whenever the pluck point is one of its nodes. At p = 1/2, sin(nπ/2) = 0 for every even n: no even harmonics. Close to the bridge, sin(nπp) ≈ nπp for the low modes, so aₙ falls only as 1/n, not 1/n²: a brighter mix. Strengths relative to harmonic 1 (|aₙ/a₁|):
-
-| Pluck at | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| the middle (p = 1/2) | 1 | 0 | 0.111 | 0 | 0.040 | 0 | 0.020 | 0 |
-| a quarter (p = 1/4) | 1 | 0.354 | 0.111 | 0 | 0.040 | 0.039 | 0.020 | 0 |
-| an inch from the bridge (p = 0.039 on a 648 mm string) | 1 | 0.496 | 0.327 | 0.241 | 0.188 | 0.152 | 0.126 | 0.106 |
-
-These are amplitudes of the string's displacement. A mode's energy goes as (n·aₙ)², that is, as sin²(nπp)/n², so the upper harmonics count for more in the sound than the bars' heights suggest.
-
-:::
-
-## Worked example
-
-The open A string, harmonic by harmonic: what each one is, and where a light touch finds it.
-
-| Harmonic | The string swings in | Swings a second | Note | Chimes over |
-|---|---|---|---|---|
-| 1 | one piece | 110 | A | (the open string) |
-| 2 | halves | 220 | A | the 12th fret |
-| 3 | thirds | 330 | E | the 7th fret |
-| 4 | quarters | 440 | A | the 5th fret |
-| 5 | fifths | 550 | C♯ | just short of the 4th fret |
-| 6 | sixths | 660 | E | a little past the 3rd fret |
-
-## Now on your own A string
-
-Two minutes, no equipment. For every chime: touch the string directly over the fret wire, not behind it where you would fret. Touch lightly; the string must not reach the fret. Pluck near the bridge, and lift the touching finger just after, so the note rings on.
-
-1. **Over the 12th fret.** An A, one octave above the open string. This is harmonic 2.
-2. **Over the 7th fret.** An E, an octave and a 5th above the open string: harmonic 3. Fret the string there instead and you get an E an octave lower. The chime is the E of your open first string, to within a hair ([[ch02]] measures the hair).
-3. **Over the 5th fret.** An A again, two octaves above the open string: harmonic 4. The fretted note here would be a D.
-4. **The hard one: just short of the 4th fret.** Move the finger about 4 mm from the 4th fret wire toward the nut. A faint, high C♯: harmonic 5, two octaves and a major 3rd above the open string. Pluck close to the bridge to help it speak.
-
-Play them in a row: 12, 7, 5, 4. A, E, A, C♯.
-
-Now prove they were inside the note all along. Pluck the open A the ordinary way and let it ring. While it rings, touch it lightly over the 12th fret for a moment and lift. The low note dies. The octave rings on.
-
-Last, the color. Pluck the open string right over the 12th fret, then again an inch from the bridge. Round and hollow, then bright and wiry. One final check: pluck over the 12th fret, then touch there. Almost nothing is left, because a pluck at the middle never started the octave in the first place.
 
 :::intermediate More places to find each chime | Where else along the string does harmonic 5 ring?
 
@@ -222,20 +155,43 @@ Harmonics 2, 3 and 4 chime within about half a millimeter of a fret wire. Harmon
 
 :::
 
+## Where you pluck
+
+The string figure shows one thing more. Pluck the string exactly at the middle and bars 2, 4, 6 and 8 drop to nothing. You pulled the string out at the one point where those harmonics need it to stay still, so they never started. The sound turns round and hollow.
+
+Pluck close to the bridge and the opposite happens: the high harmonics grow, and the sound turns bright and wiry.
+
+::listen pluck-point "Hear a pluck at the middle, then one near the bridge"
+  > The same string, the same note, two colors. Then drag the pluck point slowly along the string figure and listen to the color move.
+
+So your picking hand is a tone control. Toward the neck is rounder, toward the bridge brighter, because where you pluck decides the mix.
+
+:::math A pluck at a point | How strong is each harmonic for a pluck at a given place?
+
+Pull the string aside by h at a fraction p of its length and let go from rest. It starts as a triangle, and the triangle's sine series gives mode n the amplitude
+
+aₙ = 2h / (π²·p·(1 − p)) · sin(nπp) / n².
+
+So a mode is missing whenever sin(nπp) = 0, that is, whenever the pluck point is one of its nodes. At p = 1/2, sin(nπ/2) = 0 for every even n: no even harmonics. Close to the bridge, sin(nπp) ≈ nπp for the low modes, so aₙ falls only as 1/n, not 1/n²: a brighter mix. Strengths relative to harmonic 1 (|aₙ/a₁|):
+
+| Pluck at | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| the middle (p = 1/2) | 1 | 0 | 0.111 | 0 | 0.040 | 0 | 0.020 | 0 |
+| a quarter (p = 1/4) | 1 | 0.354 | 0.111 | 0 | 0.040 | 0.039 | 0.020 | 0 |
+| an inch from the bridge (p = 0.039 on a 648 mm string) | 1 | 0.496 | 0.327 | 0.241 | 0.188 | 0.152 | 0.126 | 0.106 |
+
+These are amplitudes of the string's displacement. A mode's energy goes as (n·aₙ)², that is, as sin²(nπp)/n², so the upper harmonics count for more in the sound than the bars' heights suggest.
+
+:::
+
 ## Every note is already a chord
 
-Go back to the names you read off the fingerprint: A, A, E, A, C♯, E.
-
-A, C♯ and E are the notes of an A major chord. You just played them, as chimes, on one open string with no note fretted. The chord was not put together from three strings. It was inside one.
-
-That holds for every note you have ever played. Each is a stack of harmonics, and the first six always spell the major chord on that note.
-
-Two things you already do follow from this. Your picking hand is a tone control: toward the neck is rounder, toward the bridge is brighter, because where you pluck decides the mix. And chimes live only at certain places on the string, because only there does some harmonic stand still.
+Every note you have ever played is a stack like this one, and its first six harmonics always spell the major chord on that note. The chord was not put together from three strings. It was inside one.
 
 The rest of this book is what follows from the notes hidden inside one note.
 
 ::show map key=A chord=A
-  > Opens the map on the A major chord: one triangle whose corners are A, C♯ and E, the three notes you just found inside the A string.
+  > Opens the map on the A major chord: one triangle whose corners are A, C♯ and E, the notes inside the open A string.
 
 :::intermediate Who worked this out | Who gave harmonics and nodes their names?
 
@@ -245,12 +201,14 @@ Marin Mersenne published the laws that tie a string's pitch to its length, its t
 
 ## Next: two notes at once
 
-One odd detail is left over. Three of the chimes sat right over a fret wire, and the fourth did not. Keep that in mind; it turns out to matter a great deal.
+One detail is left over: three chimes sit right over a fret wire, and harmonic 5's falls short of one. Keep that in mind; it matters a great deal.
 
-First, though: if one note is already a crowd of harmonics, then two notes played together are two crowds in the air at once. Some pairs of crowds agree. Others fight. Why?
+First, though: if one note is a crowd of harmonics, two notes played together are two crowds at once. Some pairs agree. Others fight. Why?
 
 ## Try it
 
+- **Neck** Chime the A string over the 12th, 7th and 5th frets, and about 4 mm short of the 4th. Touch right over the wire without pressing, pluck near the bridge, and lift. Name the four. (A, E, A, C♯: harmonics 2, 3, 4 and 5.)
+- **Neck** Pluck the open string right over the 12th fret, then again an inch from the bridge. Then pluck over the 12th fret and touch there: why is almost nothing left? (A pluck at the middle never started the octave.)
 - **Ear** On the string figure, pluck, then switch harmonic 3 off and pluck again. Close your eyes while a friend does it: which note is the full one?
 - **Ear** Let the open A ring and hum the E hidden in it. Then check yourself against the chime over the 7th fret. *(Intermediate)*
 - **Neck** Play the four chimes on the low E string, over frets 12, 7 and 5 and just short of 4, and name them. (E, B, E, G♯.)
@@ -261,9 +219,9 @@ First, though: if one note is already a crowd of harmonics, then two notes playe
 
 ## In short
 
-{worked out} A string fixed at both ends swings in one piece, in halves, in thirds… all at once, at 1, 2, 3… times the fundamental's frequency. Where you pluck sets how strong each harmonic is, and a light touch leaves only the harmonics that are still at that point.
+{worked out} A string fixed at both ends swings in one piece, in halves, in thirds… all at once, at 1, 2, 3… times the fundamental's frequency. Where you pluck sets each harmonic's strength, and a light touch leaves only the harmonics that are still at that point.
 
-{hearing research} The ear binds a string's harmonics into one note, at the pitch of the fundamental, and hears their mix as the note's timbre.
+{hearing research} The ear binds a string's harmonics into one note, at the fundamental's pitch, and hears their mix as timbre.
 
 {practice} Players pluck toward the neck for a rounder tone and toward the bridge for a brighter one, and play chimes ("natural harmonics") as a technique of their own.
 

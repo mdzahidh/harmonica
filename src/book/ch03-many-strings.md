@@ -4,11 +4,11 @@ title: Many strings, one note
 part: "I · Why notes agree"
 order: 3
 question: When I strum a full E chord I am playing six strings. Why does it sound like one huge note?
-summary: The ear hears a set of tones that fit one harmonic series as one sound, at the pitch of the series' bottom note, sounding or not (fusion; virtual pitch). A major chord is harmonics 4, 5 and 6 of one series, so it fuses onto its own root; a minor chord's series starts on a note outside the chord. Three steps take any set of ratios to its harmonics: clear the fractions, fold out the 2s, find the 1.
+summary: The ear hears a set of tones that fit one harmonic series as one sound, at the pitch of the series' bottom note, sounding or not (virtual pitch), and tones that fit one series tend to fuse. A major chord is harmonics 4, 5 and 6 of a series on its own root, so it tends to fuse onto that root; a minor chord's series starts on a note outside the chord, and it is heard less firmly as one note.
 needs: [ch01, ch02]
 after:
-  - say why a major chord sounds like one note, and which note
-  - turn a chord's ratios into harmonics in three steps, and name the hidden note when there is one
+  - say why a major chord tends to sound like one note, and which note
+  - name the low note whose series E minor fits, and hear E minor as less firmly one note than E major
   - tell "smooth" from "fused", and name a chord that is one and not the other
 terms: [virtual-pitch, fusion, root, virtual-root, octave-equivalence, inversion]
 next: ch04
@@ -17,15 +17,11 @@ absorbs: [harmonicsChords@major-chord, inversion@root-and-bass]
 
 ## Six strings, one note
 
-[[tour|The tour]] said the ear tends to take a major chord as one sound and did not say why; this chapter is the why, and it finds the chords that do not get the same treatment.
-
-Strum a full open E chord and let it ring. You played six strings. But what you hear is one big sound, and if someone asked you to hum "the note", you would hum an E.
+Strum a full open E chord and let it ring. You played six strings, yet you hear one big sound, and if someone asked you to hum "the note", you would hum an E. Why do six strings sound like one?
 
 [[ch02]] explains why nothing in the chord rubs. It does not explain this. Smooth is one thing. *One* is another.
 
 ## The ear finds the series
-
-[[ch01]] said your ear binds a string's harmonics into one note. Here is a test of how it does that.
 
 Take a note and remove its harmonic 1, the fundamental, the very pitch you would name. The pitch does not move.
 
@@ -38,11 +34,11 @@ A phone's small speaker does this to every bass note, and you still follow the b
 
 ## A platform with holes
 
-Picture a series as a platform. There are planks at 1, 2, 3, 4… times a low note, and nothing between them.
+Picture a series as a platform: planks at 1, 2, 3, 4… times a low note, and nothing between them.
 
 A sound may have holes in its platform: you just heard one with planks 1 and 2 missing. What it may not do, if it is to be heard as one note, is put anything between the planks.
 
-Now one line of arithmetic. A note standing on plank 3 has its own harmonics at twice, three times, four times plank 3: planks 6, 9, 12. Every one of them is a plank. That holds for a note on any plank.
+Now one line of arithmetic. A note standing on plank 3 has its own harmonics at twice, three times, four times plank 3: planks 6, 9, 12. Every one of them is a plank, and that holds for a note on any plank.
 
 :::math A note on a plank stays on the planks | Why do all of a note's harmonics lie on the series it sits on?
 
@@ -61,26 +57,26 @@ So stand three notes on planks 4, 5 and 6.
 ::figure platform preset=major
   > A low note's series, drawn as planks. Three notes stand on planks 4, 5 and 6, and each lights up its own harmonics: every one falls on a plank. Press "find the platform" to hear its bottom note. Then move a note off its plank and watch its harmonics fall between.
 
-Those three notes are a root, its major 3rd and its 5th. That is a major chord: the same A, C♯ and E you read off one string in Chapter 1.
+Those three notes are a root, its major 3rd and its 5th: a major chord, the same A, C♯ and E that [[ch01]] found inside one string.
 
-An octave up or down is the same note again, so doubling or halving a plank's number never changes which note it is. Halve 4 twice and you are on plank 1: the note on plank 4 is the bottom note itself. Halve 6 once and you are on plank 3.
+Plank 4 is plank 1 two octaves up, and a note an octave up keeps its name. So the platform's bottom note is the chord's own root, two octaves down.
 
-Everything the three strings sound lies on one platform. So your ear does what it did a moment ago. It tends to hear one thing, and the note it hears it on is the platform's bottom note: the chord's own root. (The bottom plank is that root, two octaves down.)
+Everything the three strings sound lies on that one platform. So your ear does what it did a moment ago: it tends to hear one thing, on the platform's bottom note, the chord's own root.
 
-{hearing research} This is **fusion**: tones that fit one series tend to be heard as one sound. (The word is Carl Stumpf's, from 1890, for two tones heard as one.) This book calls the bottom note a chord fuses onto its **virtual root**. That is our short form for "the root, heard as a virtual pitch".
+{hearing research} This is **fusion**: tones that fit one series tend to be heard as one sound. (The word is Carl Stumpf's, from 1890, for two tones heard as one.) This book calls the bottom note a chord fuses onto its **virtual root**, short for "the root, heard as a virtual pitch".
 
 ::listen series-to-chord "Hear one note's harmonics turn into a chord"
   > First one low A with only its harmonics 4, 5, 6, 8, 10 and 12 switched on. Then an A major chord played as three separate notes. The same sound, reached from both sides.
 
 :::intermediate From ratios to harmonics, in three steps | A major chord is 1, 5/4 and 3/2 of its root. How do those say "harmonics 5 and 3"?
 
-[[ch02]] gave the pure major 3rd as 5/4 of the lower note and the pure 5th as 3/2. So root, 3rd and 5th are 1, 5/4 and 3/2. Three steps turn such a list into harmonics.
+The pure major 3rd is 5/4 of the lower note and the pure 5th 3/2 ([[ch02]]), so root, 3rd and 5th are 1, 5/4 and 3/2.
 
-**1. Clear the fractions.** Multiply every number by the smallest number that makes them all whole. Here that is 4: **4 : 5 : 6**, read "four to five to six". The notes are harmonics 4, 5 and 6 of one low note. On A they are 220, 275 and 330 Hz: 4, 5 and 6 times 55 Hz. That 55 is the **greatest common divisor** of the three, the largest number that divides them all.
+**1. Clear the fractions.** Multiply by the smallest number that makes them all whole, here 4: **4 : 5 : 6**. On A they are 220, 275 and 330 Hz: 4, 5 and 6 times 55 Hz, the **greatest common divisor** of the three.
 
-**2. Fold out the 2s.** Doubling a frequency raises a note an octave and keeps its name: **octave equivalence**. So halve each even number until it is odd. 4 → 2 → 1; 5 stays; 6 → 3. That leaves **1 : 5 : 3**. Each note's odd number, its **odd part**, says which harmonic it is, in whatever octave.
+**2. Fold out the 2s.** Doubling a frequency raises a note an octave and keeps its name: **octave equivalence**. So halve each even number until it is odd: 4 → 2 → 1; 5 stays; 6 → 3. That leaves **1 : 5 : 3**. Each note's odd number, its **odd part**, says which harmonic it is, in whatever octave.
 
-**3. Find the 1.** The root holds it. So the low note of step 1 is the root itself, two octaves down (4 is two doublings), and the other two are the root's own harmonics, brought down by octaves: the 3rd is its harmonic 5, and the 5th is its harmonic 3.
+**3. Find the 1.** The root holds it, so the low note of step 1 is the root itself, two octaves down, and the 3rd and the 5th are its harmonics 5 and 3, brought down by octaves.
 
 ::figure fold-twos preset=major
   > An A major chord as 1, 5/4 and 3/2. Press the steps in turn: the fractions clear to 4 : 5 : 6, each even number halves until it is odd, an octave down each time, and the note that holds the 1 is named and played.
@@ -89,9 +85,7 @@ Everything the three strings sound lies on one platform. So your ear does what i
 
 :::intermediate Root, bass and virtual root {#root-and-bass} | Does the root move when a different note of the chord is lowest?
 
-It does not. Put the 3rd lowest and the chord is planks 5, 6 and 8. Put the 5th lowest and it is planks 3, 4 and 5. Either way it is the same platform with the same bottom note. Fold out the 2s and they read 5 : 3 : 1 and 3 : 1 : 5: the same three odd numbers, with the root holding the 1. That is why an **inversion** is still the same chord: the **bass** (the lowest note played) has changed, and the **root** has not.
-
-The three forms have names, and a chord symbol shows a bass that is not the root after a slash:
+It does not. Put the 3rd lowest and the chord is planks 5, 6 and 8; put the 5th lowest and it is planks 3, 4 and 5. Either way it is the same platform with the same bottom note. That is why an **inversion** is still the same chord: the **bass** (the lowest note played) has changed, and the **root** has not.
 
 | Lowest note | Name | C major | Written |
 |---|---|---|---|
@@ -99,7 +93,7 @@ The three forms have names, and a chord symbol shows a bass that is not the root
 | the 3rd | first inversion | E G C | C/E |
 | the 5th | second inversion | G C E | C/G |
 
-{practice} Root position sounds the most settled and second inversion the least. Inversions let a bass line move by step: C, G/B, Am. [[ch18]] plays all three on the neck. Intervals invert as well: [[ch05]].
+{practice} Root position sounds the most settled and second inversion the least. Inversions let a bass line move by step: C, G/B, Am. [[ch18]] plays all three on the neck; intervals invert as well ([[ch05]]).
 
 Jean-Philippe Rameau built his theory of harmony on this in 1722: a chord and its inversions share one root, and the line of roots under a piece, which he called the fundamental bass, is what its harmony follows.
 
@@ -107,7 +101,7 @@ Jean-Philippe Rameau built his theory of harmony on this in 1722: a chord and it
 
 ## Worked example
 
-Your open E chord, written **022100**: the six strings from low to high, each number the fret to hold, 0 for an open string (an x would mean a string you do not play). Its platform is an E one octave *below* your lowest string.
+Your open E chord, written **022100**: the six strings from low to high, each number the fret to hold, 0 for an open string. Its platform is an E one octave *below* your lowest string.
 
 | String | Fret | Note | Plank |
 |---|---|---|---|
@@ -124,12 +118,12 @@ Six strings on planks 2, 3, 4, 5, 6 and 8: a platform with two holes, at 1 and 7
 
 Now lift the finger from the G string. The chord is E minor.
 
-Nothing rubs; Chapter 2 has no complaint. But the open G is not on E's platform. Four of every five of its harmonics fall between the planks.
+Nothing rubs; [[ch02]] has no complaint. But the open G is not on E's platform. Four of every five of its harmonics fall between the planks.
 
 ::figure platform preset=open-e
   > The open E chord on its platform. Lower the 3rd string's note by one fret, to G, and watch its harmonics leave the planks. Then press "find the platform" again: the new one starts far below, on a C.
 
-A platform that holds E, G and B does exist. It belongs to a very low C, a note that is not in the chord, and the chord's three notes are its planks 10, 12 and 15, or their doubles: a platform that is nearly all holes.
+A platform that holds E, G and B does exist. It belongs to a very low C, a note that is not in the chord, and the chord's notes are its planks 10, 12 and 15, or their doubles: a platform that is nearly all holes.
 
 The chord is as good as ever. But it is no longer one note. It is three notes that get on well. Your ear still takes E as its root, only less firmly.
 
@@ -140,13 +134,13 @@ The chord is as good as ever. But it is no longer one note. It is three notes th
 
 A pure minor chord is a root, the note 6/5 above it and the note 3/2 above it: 1, 6/5 and 3/2.
 
-**1. Clear the fractions.** The smallest multiplier is 10: **10 : 12 : 15**. On A the notes are 220, 264 and 330 Hz: 10, 12 and 15 times 22 Hz, their greatest common divisor.
+**1. Clear the fractions:** **10 : 12 : 15**. On A, 220, 264 and 330 Hz: 10, 12 and 15 times 22 Hz.
 
-**2. Fold out the 2s.** 10 → 5; 12 → 6 → 3; 15 stays. That leaves **5 : 3 : 15**.
+**2. Fold out the 2s:** 10 → 5; 12 → 6 → 3; 15 stays. That leaves **5 : 3 : 15**.
 
-**3. Find the 1.** No note holds it. It belongs to a hidden note, and the chord's root is that note's harmonic 5, its ♭3 ("flat three", the minor 3rd) is harmonic 3 and its 5th is harmonic 15. A note whose harmonic 5 is A lies a major 3rd under A, octaves aside: an F. For E G B it is a C.
+**3. Find the 1.** No note holds it. It belongs to a hidden note, and the chord's root is that note's harmonic 5, its ♭3 harmonic 3 and its 5th harmonic 15. A note whose harmonic 5 is A lies a major 3rd under A, octaves aside: an F. For E G B it is a C.
 
-Now compare the odd numbers. One note is among another's harmonics, octaves aside, when its number divides evenly by the other's. 15 ÷ 5 = 3: the 5th is still the root's harmonic 3. But 3 does not divide by 5: the ♭3 is the one note of the chord that the root does not supply.
+One note is among another's harmonics, octaves aside, when its odd number divides evenly by the other's. 15 ÷ 5 = 3: the 5th is still the root's harmonic 3. But 3 does not divide by 5: the ♭3 is the one note of the chord that the root does not supply.
 
 ::figure fold-twos preset=minor
   > A C E by the same steps: 10 : 12 : 15, then 5 : 3 : 15, and no note holds the 1. Press "hidden note" to hear the F under the chord.
@@ -172,7 +166,7 @@ The platform figure reads each distance in frets one fixed way (six frets as 45/
 
 :::advanced How sure is the root? | Do listeners take the root of A C E to be A, or F?
 
-Mostly A. The arithmetic says the one series that holds all of A C E is F's. What listeners hear is a separate question, and it has been modelled.
+Mostly A. The arithmetic says the one series that holds all of A C E is F's; what listeners hear is a separate question, and it has been modelled.
 
 Ernst Terhardt proposed (1974, 1982) that a chord's root is a virtual pitch: the ear tries the chord's notes as low harmonics of each candidate. Richard Parncutt's revision of that model (1988) scores the candidates. For C E G nothing rivals C. For A C E it puts A first, then C and E, with D and F as weak candidates, and the theory predicts that a minor chord's root is more ambiguous than a major chord's.
 
@@ -182,9 +176,7 @@ So this book says a minor chord is "less firmly one note". It does not say its r
 
 ## On the frets, nearly
 
-One more thing, and it is small. The frets do not put your strings exactly on the planks.
-
-The 5th is as good as on. The major 3rd is a little high, by about a seventh of a fret: the same gap you heard beating in Chapter 2.
+The frets do not put your strings exactly on the planks. The 5th is as good as on; the major 3rd is a little high, the same gap you heard beating in [[ch02]].
 
 ::figure triad-family
   > An A major chord as three rows of harmonics, and above them the one low series they all fit, with planks 4, 5 and 6 marked. Switch from "pure" to "on the frets": the 3rd's row slides up a little, and its meeting places open into beats, about 9 and 15 a second.
@@ -193,18 +185,7 @@ The ear's plank-finding is forgiving. The chord still fuses, and the small miss 
 
 :::advanced Fusion on the frets | How far can a string be from its plank and still belong?
 
-The open E chord against a platform on E1 = 41.20 Hz. The last column says which way each fretted string misses its plank:
-
-| String | Note | Hz | Plank | The plank's Hz | The fret is |
-|---|---|---|---|---|---|
-| 6 | E2 | 82.41 | 2 | 82.41 | exact |
-| 5 | B2 | 123.47 | 3 | 123.61 | 2.0¢ flat |
-| 4 | E3 | 164.81 | 4 | 164.81 | exact |
-| 3 | G♯3 | 207.65 | 5 | 206.02 | 13.7¢ sharp |
-| 2 | B3 | 246.94 | 6 | 247.22 | 2.0¢ flat |
-| 1 | E4 | 329.63 | 8 | 329.63 | exact |
-
-In frequency, 13.7¢ is 0.8 %. For comparison, the fret's ♭7 is 31.2¢ above harmonic 7: 1.8 %.
+Against a platform on E1 = 41.20 Hz, the open E chord's three E strings are exact, its two B strings are 2.0¢ flat of planks 3 and 6, and its G♯ (207.65 Hz) is 13.7¢ sharp of plank 5 (206.02 Hz): 0.8 % in frequency. For comparison, the fret's ♭7 is 31.2¢ above harmonic 7: 1.8 %.
 
 {hearing research} Moore, Glasberg and Peters (1986) mistuned a single harmonic of a tone and asked when listeners heard it as a separate note: for most conditions, at between 1 % and 3 %. Below that it was absorbed into the one note.
 
@@ -212,24 +193,16 @@ That was measured on one harmonic of one tone. Applying it to the notes of a cho
 
 :::
 
-## Now on your guitar
-
-You need the open E and E minor chords.
-
-1. **One note.** Strum an open E chord and let it ring. Hum the one note you hear it as. Now pluck the low E string alone: the same note, in whatever octave your voice chose.
-2. **Three notes.** Lift the finger from the G string's 1st fret: E minor. Listen for the chord coming apart into notes. Put the finger back, and hear them close up again.
-3. **Where plank 5 is.** Sound the low E string's chime just short of the 4th fret: a G♯. Against it, play the G string at the 1st fret: the G♯ an octave lower, whose harmonic 2 sits beside the chime. You hear a wobble about three times a second. The low string is saying where plank 5 is, and the fret is a little above it.
-
-## What this changes
+## One note or many
 
 A **root** is more than a naming rule. In a major chord it is the note your ear supplies.
 
-And this is the idea the app is built on. A major chord's 3rd and 5th are close to harmonics of its root, so the three notes sound as one. On the map, that chord is one triangle.
+And this is the idea the app is built on. A major chord's 3rd and 5th are close to harmonics of its root, so the three notes tend to sound as one. On the map, that chord is one triangle.
 
 ::show map key=E chord=E
   > Opens the map on the E major chord: one triangle, pointing up, whose corners are E, G♯ and B.
 
-You now have both of this book's measures. Rough or smooth is Chapter 2. One or many is this chapter. Every chord from here on is read with the two together.
+You now have both of this book's measures: rough or smooth ([[ch02]]), and one or many. Every chord from here on is read with the two together.
 
 {practice} "Less fused" is a description, not a verdict. A great deal of the music you love is in minor.
 
@@ -240,21 +213,23 @@ Twice now a fret has sat a little off the place a string's own harmonics point t
 ## Try it
 
 - **Ear** Play "Hear a note lose its fundamental and keep its pitch" with your eyes shut. Does the pitch ever change? (No.)
-- **Ear** In the platform figure, set a major or a minor chord with any of its notes lowest (move the notes by frets), and guess its bottom note before you press "find the platform". *(Intermediate)*
-- **Neck** Play E, E minor, E. Then A, A minor, A. Listen each time for one note opening into three and closing again.
+- **Neck** Strum an open E chord and hum the one note you hear it as. Then pluck the low E string alone: the same note, in whatever octave your voice chose.
+- **Neck** Play E, E minor, E, then A, A minor, A. Listen each time for one note opening into three and closing again.
+- **Neck** Sound the low E string's chime just short of the 4th fret, a G♯, and against it play the G string at the 1st fret, the G♯ an octave lower. The wobble, about three a second, is the fret sitting a little above plank 5.
 - **Neck** Play a C chord three ways, with C, with E and with G as the lowest note. Hum the root each time. Does it move? (No.) *(Intermediate)*
 - **Figure** In the platform figure, stand notes on planks 3, 4 and 5. What chord is it? (The same major chord, with its 5th lowest.)
+- **Figure** In the platform figure, set a major or a minor chord with any of its notes lowest (move the notes by frets), and guess its bottom note before you press "find the platform". *(Intermediate)*
 - **Figure** In the three-steps figure, put the major chord's 3rd lowest: 1, 6/5 and 8/5. Guess the folded numbers before you press. (5 : 6 : 8 folds to 5 : 3 : 1.) *(Intermediate)*
 - **Figure** Take a root, its 5th and its major 7th: 1, 3/2 and 15/8. Do the three steps on paper, then check them in the figure. (8 : 12 : 15, then 1 : 3 : 15. The root holds the 1, and 15 ÷ 3 = 5: the 7th is the 5th's harmonic 5.) *(Intermediate)*
 - **Figure** Find the platform of A C E by arithmetic, then check it with the button. (10 : 12 : 15, on an F.) *(Advanced)*
 
 ## In short
 
-{worked out} A note on plank n of a series has all its harmonics on that series. A major chord is planks 4, 5 and 6 of a series whose bottom note is the chord's own root; the open E chord is planks 2, 3, 4, 5, 6 and 8. A minor chord is planks 10, 12 and 15 of a series that starts outside the chord. From ratios to harmonics: clear the fractions, fold out the 2s, find the 1 (4 : 5 : 6 is 1 : 5 : 3; 10 : 12 : 15 is 5 : 3 : 15).
+{worked out} A note on plank n of a series has all its harmonics on that series. A major chord is planks 4, 5 and 6 of a series on its own root; a minor chord's series starts on a note outside the chord.
 
-{hearing research} A note keeps its pitch when its fundamental is removed (virtual pitch). Tones that fit one series tend to fuse into one sound. A minor chord's root is heard less firmly than a major chord's. The ear tolerates the small mistuning of the frets.
+{hearing research} The ear hears a series' bottom note even when it is missing (virtual pitch), and tones that fit one series tend to fuse into one sound; a minor chord's root is heard less firmly than a major chord's.
 
-{practice} Which note goes in the bass, and how a chord is spread over the strings, is the player's choice. Whether a piece uses the more fused chord or the less fused one is the music's.
+{practice} Whether a piece uses the more fused chord or the less fused one is the music's choice.
 
 <!-- sources (checked 2026-12-15):
 - Seebeck, 1841 (Ann. Phys. Chem. 53, 417-436): siren experiments; pitch "did not depend on the tone having a fundamental frequency component": https://en.wikipedia.org/wiki/August_Seebeck ; "its initial description in 1841 (Seebeck)": https://pmc.ncbi.nlm.nih.gov/articles/PMC2821799
