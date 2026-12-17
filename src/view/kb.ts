@@ -148,7 +148,7 @@ const page = H('article', { class: 'kb-page' });
 // contents and its page are two tabs there
 const tabRead = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'true' }, 'Reading');
 const tabList = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'false' }, 'Contents');
-const tabs = H('div', { class: 'kb-tabs' }, tabRead, tabList);
+const tabs = H('div', { class: 'kb-tabs' }, tabList, tabRead);
 // pinned (F62): the book keeps a column at the screen's left and the app makes room beside it; remembered
 const PIN = 'tonnetz-book-pinned';
 let pinned = (() => { try { return localStorage.getItem(PIN) === '1'; } catch { return false; } })();
@@ -161,6 +161,37 @@ pinBtn.addEventListener('click', () => { pinned = !pinned; try { localStorage.se
 const drawer = H('aside', { class: 'kb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Knowledge base', hidden: '' },
   H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, muteBtn, pinBtn, closeBtn),
   tabs, H('div', { class: 'kb-main' }, list, page));
+/** a slim scrollbar at a pane's left (F62): a pill on a thin track, so the book's right edge is free to drag; the
+ *  pane's own bar is hidden. The pill drags, a click on the track pages, the wheel and the keys scroll as ever */
+function slimBar(el: HTMLElement) {
+  const thumb = H('div', { class: 'kb-thumb' }), bar = H('div', { class: 'kb-bar', 'aria-hidden': 'true' }, thumb);
+  el.classList.add('kb-slim'); el.after(bar);
+  const sync = () => {
+    const shown = !!el.offsetParent && el.scrollHeight > el.clientHeight + 1;
+    bar.hidden = !shown; if (!shown) return;
+    bar.style.top = `${el.offsetTop + 6}px`; bar.style.left = `${el.offsetLeft + 4}px`; bar.style.height = `${el.clientHeight - 12}px`;
+    const track = el.clientHeight - 12, h = Math.max(32, track * el.clientHeight / el.scrollHeight);
+    thumb.style.height = `${h}px`; thumb.style.transform = `translateY(${(track - h) * el.scrollTop / (el.scrollHeight - el.clientHeight)}px)`;
+  };
+  el.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(el);
+  new MutationObserver(() => requestAnimationFrame(sync)).observe(el, { childList: true, subtree: true });
+  new MutationObserver(() => requestAnimationFrame(sync)).observe(drawer, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  thumb.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); thumb.setPointerCapture(e.pointerId); bar.classList.add('on');
+    const y0 = e.clientY, s0 = el.scrollTop, track = el.clientHeight - 12, h = thumb.offsetHeight;
+    const move = (m: PointerEvent) => { el.scrollTop = s0 + (m.clientY - y0) * (el.scrollHeight - el.clientHeight) / Math.max(1, track - h); };
+    const up = () => { thumb.removeEventListener('pointermove', move); bar.classList.remove('on'); };
+    thumb.addEventListener('pointermove', move);
+    thumb.addEventListener('pointerup', up, { once: true }); thumb.addEventListener('pointercancel', up, { once: true });
+  });
+  bar.addEventListener('pointerdown', e => {
+    if (e.target !== bar) return;
+    const t = thumb.getBoundingClientRect();
+    el.scrollBy({ top: (e.clientY < t.top ? -1 : 1) * el.clientHeight * 0.9, behavior: 'smooth' });
+  });
+}
+slimBar(list); slimBar(page);
 const showTab = (contents: boolean) => { drawer.classList.toggle('kb-show-list', contents); tabRead.setAttribute('aria-pressed', String(!contents)); tabList.setAttribute('aria-pressed', String(contents));
   if (contents) list.querySelector('.kb-sec[aria-current="true"], .kb-ch[aria-current="true"]')?.scrollIntoView?.({ block: 'center' }); };
 tabRead.addEventListener('click', () => showTab(false));
@@ -350,20 +381,23 @@ function sectionRows(c: Chapter) {
 }
 /** chapters whose sections the reader folded away in the explorer */
 const folded = new Set<string>();
+/** other chapters whose sections the reader unfolded by their chevron, to browse them */
+const unfolded = new Set<string>();
 function chapterRow(e: Entry) {
   const c = chapter(e.id), here = pageOf(current) === BOOK + e.id;
   const no = H('span', { class: 'kb-ch-no' }, e.no);
   if (!c) return H('li', {}, H('span', { class: 'kb-ch unwritten', 'data-chapter': e.id, title: 'Still to be written' }, no, H('span', {}, e.title)));
   // the open chapter's sections show under it; its chevron (a target of its own) folds and unfolds them without
   // leaving the page, and a click on a folded chapter's row unfolds it again (Zahid, 2026-12-15)
-  const open_ = here && !folded.has(e.id);
+  // (F62: the chevron unfolds any chapter's sections in place, so the Contents tab stays open to browse them)
+  const open_ = here ? !folded.has(e.id) : unfolded.has(e.id);
   const fold = H('span', { class: 'kb-fold', 'data-fold': e.id, title: open_ ? 'Fold the sections' : 'Show the sections' }, chev());
   const b = H('button', { type: 'button', class: 'kb-ch', 'data-chapter': e.id, 'aria-current': String(here), 'aria-expanded': String(open_) },
     fold, no, H('span', {}, c.title), ...(c.draft ? [H('span', { class: 'book-tag', 'data-mark': 'draft' }, 'Draft')] : []));
   b.addEventListener('click', ev => {
     const onFold = (ev.target as Element).closest('.kb-fold');
-    if (here && (onFold || folded.has(e.id))) { folded.has(e.id) ? folded.delete(e.id) : folded.add(e.id); drawList(); return; }
-    if (onFold && !here) folded.delete(e.id);
+    if (here && (onFold || folded.has(e.id))) { folded.has(e.id) ? folded.delete(e.id) : folded.add(e.id); drawList(true); return; }
+    if (onFold) { unfolded.has(e.id) ? unfolded.delete(e.id) : unfolded.add(e.id); drawList(true); return; }
     open(BOOK + e.id);
   });
   return H('li', {}, b, ...(open_ ? [sectionRows(c)] : []));
@@ -382,14 +416,16 @@ function lookupRows() {
     row(TERMS_AT, 'The A–Z of terms', az ? [H('ol', { class: 'kb-secs' }, ...terms().map(a => H('li', {},
       btn('kb-sec kb-item', { 'data-term': a.id, 'aria-current': String(a.id === at) }, `${TERMS_AT}#${a.id}`, H('span', {}, a.title)))))] : [])));
 }
-function drawList() {
-  const q = search.value.trim();
+/** `stay`: a fold or unfold redraws in place, the list not scrolled at all (F62) */
+function drawList(stay = false) {
+  const q = search.value.trim(), top = list.scrollTop;
   if (q) { drawFound(q); return; }
   list.replaceChildren(
     btn('kb-ch kb-home', { 'aria-current': String(current === START) }, START, bookIcon(16), H('span', {}, 'The book')),
     ...(chapter(TOUR.id) ? [H('section', { class: 'kb-part' }, H('h4', {}, START_HERE), H('ol', { class: 'kb-chs' }, chapterRow(TOUR)))] : []),
     ...CONTENTS.map(p => H('section', { class: 'kb-part' }, H('h4', {}, `Part ${p.no} · ${p.title}`), H('ol', { class: 'kb-chs' }, ...p.chapters.map(chapterRow)))),
     lookupRows());
+  if (stay) { list.scrollTop = top; return; }
   list.querySelector('.kb-sec[aria-current="true"], .kb-ch[aria-current="true"]')?.scrollIntoView?.({ block: 'nearest' });
 }
 

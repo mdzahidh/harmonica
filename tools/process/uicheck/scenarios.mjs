@@ -8,7 +8,7 @@
 export const DESKTOP = { width: 1440, height: 900 }, PHONE = { width: 390, height: 844 };
 const check = (ok, msg) => { if (!ok) throw new Error(msg); };
 // F62: opened from the map's book icon on a wide screen, the book floats, its contents behind a tab: show them first
-const toc = async p => { await p.waitForSelector('aside.kb:not([hidden])', { timeout: 5000 }).catch(() => {}); const t = p.locator('.kb-tabs .kb-tab').nth(1); if (await t.isVisible().catch(() => false)) await t.click(); };
+const toc = async p => { await p.waitForSelector('aside.kb:not([hidden])', { timeout: 5000 }).catch(() => {}); const t = p.locator('.kb-tabs .kb-tab', { hasText: 'Contents' }); if (await t.isVisible().catch(() => false)) await t.click(); };
 const some = (list, n = 4) => list.slice(0, n).join(' · ') + (list.length > n ? ` … (${list.length})` : '');
 /** a new key slides the view across the plane (F34): wait till it is there */
 const slid = async pg => { await pg.waitForTimeout(60); await pg.waitForFunction(() => !document.querySelector('.mapwrap svg.sliding'), null, { timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(100); };
@@ -401,7 +401,7 @@ export const SCENARIOS = [
       check(await title(pg) === 'A', `the chord picked is "${await title(pg)}", not A`); } },
 
   // (F31, decisions 33–34)
-  { name: 'layout-laptop', finding: 'F62', does: 'On a 1440×790 laptop the map and the neck share the height so that the names of the neck\'s picked notes are as large as the map\'s smallest names, and at least the readable 9px; its legend button sits right of "All boxes", level with it, inside the neck\'s panel; and the book, opened from its icon on the map, widens when its right edge is dragged, and keeps that width the next time.',
+  { name: 'layout-laptop', finding: 'F62', does: 'On a 1440×790 laptop the map and the neck share the height so that the names of the neck\'s picked notes are as large as the map\'s smallest names, and at least the readable 9px; its legend button sits right of "All boxes", level with it, inside the neck\'s panel; and the book, opened from its icon on the map, widens when its right edge is dragged, and keeps that width the next time; its scrollbar is a slim one at its left; in its Contents tab a chapter\'s chevron unfolds the chapter\'s sections there, and a section opens in Reading.',
     async run(t) { const pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 } }); await pg.waitForTimeout(600);
       const m = await pg.evaluate(() => {
         const hs = [...document.querySelectorAll('.ds-neck .sc-lab:not(.dim)')].map(e => e.getBoundingClientRect().height).filter(x => x > 0);
@@ -418,7 +418,21 @@ export const SCENARIOS = [
       check(Math.abs(w1 - (e.w + 120)) < 6, `dragging the book's edge 120px right made it ${Math.round(w1)}px wide, from ${Math.round(e.w)}`);
       await pg.reload(); await pg.waitForSelector('svg.map'); await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('aside.kb:not([hidden])');
       const w2 = await pg.$eval('aside.kb', el => el.getBoundingClientRect().width);
-      check(Math.abs(w2 - w1) < 3, `the book's width was not kept: ${Math.round(w2)} after a reload, ${Math.round(w1)} before`); } },
+      check(Math.abs(w2 - w1) < 3, `the book's width was not kept: ${Math.round(w2)} after a reload, ${Math.round(w1)} before`);
+      // its scrollbar is a slim one at its left, clear of the edge that drags
+      await pg.waitForTimeout(300);
+      const bar = await pg.evaluate(() => { const b = document.querySelector('.kb-page + .kb-bar:not([hidden])')?.getBoundingClientRect(), k = document.querySelector('aside.kb').getBoundingClientRect(); return b ? b.left - k.left : -1; });
+      check(bar >= 0 && bar < 30, `the book's scrollbar is not at its left (${bar})`);
+      // in Contents, a chapter's chevron unfolds its sections there; a section opens in Reading
+      await pg.click('.kb-tab:has-text("Contents")'); await pg.waitForTimeout(120);
+      await pg.evaluate(() => { const l = document.querySelector('.kb-list'), r = l.querySelector('.kb-ch[data-chapter="ch03"]'); l.scrollTop += r.getBoundingClientRect().top - l.getBoundingClientRect().top - 40; });
+      const st0 = await pg.$eval('.kb-list', l => l.scrollTop);
+      await pg.click('.kb-list .kb-ch[data-chapter="ch03"] .kb-fold'); await pg.waitForTimeout(150);
+      check(Math.abs(await pg.$eval('.kb-list', l => l.scrollTop) - st0) < 2, 'unfolding a chapter in Contents scrolled the list');
+      check(await pg.isVisible('.kb-list') && await pg.$eval('.kb-list .kb-ch[data-chapter="ch03"]', b => b.getAttribute('aria-expanded')) === 'true', 'a chapter\'s chevron in Contents left the tab or did not unfold it');
+      const sec = pg.locator('.kb-list .kb-ch[data-chapter="ch03"] + .kb-secs .kb-sec').first(); check(await sec.count(), 'the unfolded chapter shows no sections');
+      await sec.click(); await pg.waitForTimeout(250);
+      check(await pg.isVisible('.kb-page') && (await pg.textContent('.kb-page h2'))?.trim().length, 'a section clicked in Contents does not open in Reading'); } },
 
   { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',
     async run(t) { const pg = await t.open('/', { init: COUNT });

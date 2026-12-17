@@ -699,7 +699,7 @@ html.kb-on { overflow: hidden; }
 .kb-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); cursor: pointer; }
 .kb-icon:hover { background: var(--soft); }
 .kb-icon[hidden] { display: none; }
-.kb-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+.kb-main { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 290px minmax(0, 1fr); }
 /* floating (F62): a reading window over the map's left side, its contents a tab */
 .kb-tabs { display: none; }
 .mapwrap > .bk-btn { position: absolute; left: 10px; top: 10px; z-index: 2; }   /* the book's icon, at every width (F62) */
@@ -774,6 +774,14 @@ button.kb-ch:hover { background: var(--line); }
 .kb-symbols .kb-table td:first-child { font-weight: 600; font-size: var(--fs-heading); line-height: 1.25; min-width: 3.5em; }
 .kb-symbols .kb-table td:nth-child(2) { min-width: 6.5em; }
 .kb-symbols .kb-table td:last-child { min-width: 10em; font-size: var(--fs-ui); }
+/* the book's panes scroll with a slim bar at their left (kb.ts slimBar), their own bars hidden (F62) */
+.kb-slim { scrollbar-width: none; } .kb-slim::-webkit-scrollbar { display: none; }
+.kb-bar { position: absolute; width: 10px; z-index: 2; cursor: pointer; }
+.kb-bar[hidden] { display: none; }
+.kb-bar::before { content: ''; position: absolute; left: 4.5px; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.kb-thumb { position: absolute; left: 1px; width: 8px; border-radius: 4px; background: var(--faint); cursor: grab; touch-action: none; }
+.kb-bar:hover .kb-thumb, .kb-bar.on .kb-thumb { background: var(--mute); }
+.kb-bar.on .kb-thumb { cursor: grabbing; }
 .kb-page { overflow-y: auto; padding: 18px 32px 48px; font-size: var(--fs-body); line-height: 1.6; }
 .kb-page > * { max-width: 70ch; }
 .kb-group-name { margin: 0; font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
