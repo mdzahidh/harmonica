@@ -353,7 +353,7 @@ export const SCENARIOS = [
       if (await slow.$('.busy-over')) bad.push('the spinner stays after the book opened');
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'book-ch1', does: 'Open the knowledge base and, from its contents, Chapter 1 of the book: the string and the harmonic rows are drawn. Drag the string and let go: it moves, then comes to rest and nothing animates any more. Switch harmonic 2 off: its bar drops to nothing. At Beginner every marked section starts folded; at Advanced the Intermediate and Advanced ones are open and the math is still folded, and opens on a click. A play button plays (the click allows the sound, nothing is logged as an error) and shows it is playing; the mute switch mutes it. "Show me on the map" closes the book on A major with the A chord picked.',
+  { name: 'book-ch1', does: 'Open the knowledge base and, from its contents, Chapter 1 of the book: the string and the harmonic rows are drawn. Drag the string and let go: it moves, then comes to rest and nothing animates any more. Switch harmonic 2 off: its bar drops to nothing. At Beginner no marked section is drawn (F65); at Advanced the Intermediate and Advanced ones are open and the math is still folded, and opens on a click. A play button plays (the click allows the sound, nothing is logged as an error) and shows it is playing; the mute switch mutes it. "Show me on the map" closes the book on A major with the A chord picked.',
     async run(t) { const pg = await t.open('/', { init: COUNT });
       const chapter = async () => { await pg.click('button.kb-open'); await toc(pg); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };
       await pg.click('button[data-level=beginner]'); await chapter();
@@ -361,7 +361,7 @@ export const SCENARIOS = [
       check(await pg.$('figure[data-fig=string] svg.book-string') && await pg.$$eval('figure[data-fig=string] .book-row', e => e.length) === 8, 'the string figure, with its eight harmonics, is not drawn');
       check(await pg.$$eval('figure[data-fig=harmonic-rows] rect.book-hbar', e => e.length) === 8, 'the harmonic rows are not drawn');
       check(!(await pg.$('figure[data-fig=plate]')), 'the recorded plate is shown with no recording supplied');
-      check(await pg.$$eval('details.book-sec', e => e.length > 0 && e.every(d => !d.open)), 'at Beginner a marked section starts open');
+      check(await pg.$$eval('details.book-sec', e => e.length === 0), 'at Beginner a section above the level is drawn (F65: hidden)');
       // pluck: drag the string down and let go
       const line = () => pg.getAttribute('figure[data-fig=string] path.book-line', 'd');
       await pg.locator('figure[data-fig=string] rect.book-grab').scrollIntoViewIfNeeded(); await pg.waitForTimeout(80);
@@ -547,49 +547,43 @@ export const SCENARIOS = [
       await back.click(); await pg.waitForTimeout(300);
       check((await at()).h === before.h, `Back went to "${(await at()).h}", not the place left ("${before.h}")`); } },
 
-  { name: 'book-levels', does: 'At Beginner, open Chapter 1: a section above the level (an Advanced one where the chapter has one) is folded to its heading, its level tag and its teaser in italics, with a drawn chevron; one click on it opens it. The math is folded at every level. "Open everything" opens every section, the math too, is still on when the chapter is opened again, and folds back to the level. Once a math section is opened, the math starts open the next time the chapter is opened; closing one folds it again next time. A "Show me on the neck", where the chapter has one, opens the Key view with the neck showing that chord.',
+  { name: 'book-levels', finding: 'F65', does: 'Open Chapter 2 at Beginner: no section or exercise above the level is drawn, and the contents carry no level tags. With the book open, switch to Intermediate: the page is drawn again at once with the Intermediate sections, open, and still no Advanced one or math; at Advanced every section shows, the math folded to its heading, its tag and its teaser in italics behind a drawn chevron, one click opening it. There is no "Open everything". Once a math section is opened, the math starts open the next time; closing one folds it again. A "Show me on the neck", where the chapter has one, opens the neck with the chord.',
     async run(t) { const pg = await t.open('/');
-      const chapter = async () => { await pg.click('button.kb-open'); await toc(pg); await pg.click('button[data-chapter="ch01"]'); await pg.waitForTimeout(150); };
+      const chapter = async () => { await pg.click('button.kb-open'); await toc(pg); await pg.click('button[data-chapter="ch02"]'); await pg.waitForTimeout(150); };
       const again = async () => { await pg.keyboard.press('Escape'); await pg.waitForTimeout(60); await chapter(); };
       const states = () => pg.$$eval('details.book-sec', e => e.map(d => `${d.dataset.mark}:${d.open ? 'open' : 'shut'}`));
+      const marks = async () => [...new Set((await states()).map(x => x.split(':')[0]))].sort().join(',');
       await pg.click('button[data-level=beginner]'); await chapter();
-      const mark = (await pg.$('details.book-sec[data-mark=advanced]')) ? 'advanced' : 'intermediate', sec = `details.book-sec[data-mark=${mark}]`;
-      check(!(await pg.$eval(sec, d => d.open)), `at Beginner an ${mark} section starts open`);
-      const head = await pg.$eval(`${sec} > summary`, s => { const box = e => e && e.getBoundingClientRect(), ch = box(s.querySelector('.book-chev')), te = s.querySelector('.book-teaser');
-        return { tag: s.querySelector('.book-tag')?.textContent.trim(), title: s.querySelector('.book-sec-title')?.textContent.trim(), teaser: te?.textContent.trim() ?? '',
-          italic: te ? getComputedStyle(te).fontStyle === 'italic' : false, shown: te ? box(te).height > 0 : false, chev: ch ? Math.min(ch.width, ch.height) : 0,
-          body: box(s.parentElement).height - box(s).height }; });
-      check(head.tag === (mark === 'advanced' ? 'Advanced' : 'Intermediate'), `the folded section is tagged "${head.tag}"`);
-      check(head.title && head.title.length > 2, 'the folded section has no heading');
-      check(head.shown && head.italic && /\?$/.test(head.teaser), `the folded section's teaser is not shown as an italic question ("${head.teaser}")`);
-      check(head.chev >= 7, `the folded section's chevron is ${head.chev}px`);
-      check(head.body < 4, 'the folded section shows its text');
-      await pg.click(`${sec} > summary`); await pg.waitForTimeout(60);
-      check(await pg.$eval(sec, d => d.open && d.querySelector('.book-sec-body').getBoundingClientRect().height > 20), 'one click does not open the folded section');
+      check((await states()).length === 0, `at Beginner the page draws sections above the level: ${(await states()).join(', ')}`);
+      check(!(await pg.$('.book-tries .book-tag')), 'at Beginner an exercise above the level is shown');
+      check(!(await pg.$('button.book-openall')), 'there is an "Open everything"');
       // a reading measure: the story's paragraphs hold about 65–75 characters a line
       const measure = await pg.$$eval('.kb-page.book-page > p', ps => { const c = document.createElement('canvas').getContext('2d');
         return ps.filter(p => p.textContent.length > 160).map(p => { const st = getComputedStyle(p); c.font = `${st.fontSize} ${st.fontFamily}`;
           return p.clientWidth / (c.measureText(p.textContent).width / p.textContent.length); }); });
       check(measure.length && measure.every(n => n >= 60 && n <= 80), `the story's lines hold ${measure.map(Math.round).join(', ')} characters`);
-      // the math: folded at every level
-      for (const lv of ['beginner', 'intermediate', 'advanced']) { await pg.keyboard.press('Escape'); await pg.click(`button[data-level=${lv}]`); await chapter();
-        check((await states()).filter(s => s.startsWith('math')).every(s => s.endsWith('shut')), `at ${lv} a math section starts open`); }
-      await pg.keyboard.press('Escape'); await pg.click('button[data-level=beginner]'); await chapter();
-      // Open everything: all open, remembered, and folds back
-      await pg.click('button.book-openall'); await pg.waitForTimeout(60);
-      check((await states()).every(s => s.endsWith('open')), `"Open everything" leaves ${(await states()).filter(s => s.endsWith('shut')).length} sections folded`);
-      check(await pg.getAttribute('button.book-openall', 'aria-pressed') === 'true', '"Open everything" does not show it is on');
-      await again(); check((await states()).every(s => s.endsWith('open')), '"Open everything" is not remembered');
-      await pg.click('button.book-openall'); await pg.waitForTimeout(60);
-      check((await states()).every(s => s.endsWith('shut')), '"Open everything", turned off, does not fold back to Beginner');
+      // the level switched with the book open: drawn again at once
+      await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(250);
+      check(await marks() === 'intermediate' && (await states()).every(x => x.endsWith('open')), `switched to Intermediate, the open page shows ${(await states()).join(', ') || 'no section'}`);
+      await pg.click('button[data-level=advanced]'); await pg.waitForTimeout(250);
+      check((await marks()).includes('advanced') && (await marks()).includes('math'), `switched to Advanced, the page shows ${await marks()}`);
+      const sec = 'details.book-sec[data-mark=math]';
+      check((await states()).filter(x => x.startsWith('math')).every(x => x.endsWith('shut')), 'at Advanced a math section starts open');
+      const head = await pg.$eval(`${sec} > summary`, s => { const box = e => e && e.getBoundingClientRect(), ch = box(s.querySelector('.book-chev')), te = s.querySelector('.book-teaser');
+        return { tag: s.querySelector('.book-tag')?.textContent.trim(), title: s.querySelector('.book-sec-title')?.textContent.trim(), teaser: te?.textContent.trim() ?? '',
+          italic: te ? getComputedStyle(te).fontStyle === 'italic' : false, shown: te ? box(te).height > 0 : false, chev: ch ? Math.min(ch.width, ch.height) : 0,
+          body: box(s.parentElement).height - box(s).height }; });
+      check(head.tag && head.title && head.title.length > 2, `the folded math has no heading or tag ("${head.title}", "${head.tag}")`);
+      check(head.shown && head.italic && /\?$/.test(head.teaser), `the folded math's teaser is not shown as an italic question ("${head.teaser}")`);
+      check(head.chev >= 7, `the folded math's chevron is ${head.chev}px`);
+      check(head.body < 4, 'the folded math shows its text');
       // the math, remembered
-      const math = 'details.book-sec[data-mark=math]';
-      await pg.click(`${math} > summary`); await pg.waitForTimeout(60);
+      await pg.click(`${sec} > summary`); await pg.waitForTimeout(60);
+      check(await pg.$eval(sec, d => d.open && d.querySelector('.book-sec-body').getBoundingClientRect().height > 20), 'one click does not open the folded math');
       check(await pg.evaluate(() => localStorage.getItem('tonnetz-book-math')) === '1', 'opening a math section is not remembered');
-      await again(); check((await states()).filter(s => s.startsWith('math')).every(s => s.endsWith('open')), 'after a math section was opened, the math starts folded');
-      check((await states()).filter(s => !s.startsWith('math')).every(s => s.endsWith('shut')), 'showing the math opens a level’s section');
-      await pg.click(`${math} > summary`); await again();
-      check((await states()).filter(s => s.startsWith('math')).every(s => s.endsWith('shut')), 'after a math section was closed, the math still starts open');
+      await again(); check((await states()).filter(x => x.startsWith('math')).every(x => x.endsWith('open')), 'after a math section was opened, the math starts folded');
+      await pg.click(`${sec} > summary`); await again();
+      check((await states()).filter(x => x.startsWith('math')).every(x => x.endsWith('shut')), 'after a math section was closed, the math still starts open');
       // Show me on the neck
       const neck = await pg.$('button.book-show[data-view=neck]');
       if (neck) { const chord = await neck.getAttribute('data-chord'); await neck.click(); await pg.waitForTimeout(250);
@@ -598,10 +592,10 @@ export const SCENARIOS = [
         check(await title(pg) === chord, `the chord picked is "${await title(pg)}", not ${chord}`); } } },
 
   // (Part I's figures and sounds, Chapters 2 to 8: docs/BOOK_FIGURES.md)
-  { name: 'book-figures', does: 'At Beginner, at 1440×790, open each of Chapters 2 to 8: every figure is drawn, no two of its labels overlap or touch, and its main control answers (a stop picked, a degree clicked, a step pressed, the finger moved, a lap played): what it shows changes. Nothing makes a sound, or even starts the browser\'s audio, until a click asks for it; a figure\'s play button then starts it. Each figure is saved as a picture under .ui-check/shots/book-figures/.',
+  { name: 'book-figures', does: 'At Advanced (every section drawn), at 1440×790, open each of Chapters 2 to 8: every figure is drawn, no two of its labels overlap or touch, and its main control answers (a stop picked, a degree clicked, a step pressed, the finger moved, a lap played): what it shows changes. Nothing makes a sound, or even starts the browser\'s audio, until a click asks for it; a figure\'s play button then starts it. Each figure is saved as a picture under .ui-check/shots/book-figures/.',
     async run(t) {
       const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => { window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (A) window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } } });
-      await pg.click('button[data-level=beginner]');
+      await pg.click('button[data-level=advanced]');   // (Advanced: every section drawn, so every figure, F65)
       const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
       // each figure's main control: what to do, in the figure
       const MAIN = { 'two-notes': f => f.locator('.book-stops button[data-stop=M3]').click(), 'roughness-curve': f => f.locator('.book-seg button[data-v="1"]').click(),
@@ -612,7 +606,8 @@ export const SCENARIOS = [
         walk: f => f.locator('.book-btn[aria-label^="A step right"], .book-btn:has-text("Both Ds")').first().click(), 'map-piece': f => f.locator('g.note').first().click(),
         window: f => f.locator('.book-seg button[data-v=frets]').click() };   // (the intervals at a glance has no control: a lookup, F53)
       const overlaps = el => { const ts = [...el.querySelectorAll('svg text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden'), bad = [];
-        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { if (ts[i].parentNode === ts[j].parentNode && ts[i].parentNode.matches?.('g[data-n], g.note')) continue;   // (one note's two spellings, stacked by design)
+          const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
           if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }
         return bad; };
       let seen = 0;
@@ -646,10 +641,10 @@ export const SCENARIOS = [
       const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=triad-family] .book-btn-play').click(); await pg.waitForTimeout(150);
       check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a figure\'s play button starts no sound'); } },
 
-  { name: 'book-figures-2', does: 'At Intermediate, at 1440×790, open each of Chapters 9 to 13 and Breakout A: no placeholder; every figure is drawn, no two of its own labels overlap or touch, and its main control answers (Next pressed, a note or a grid played, the home switched, a chord clicked, a move played, the 7 added, a switch thrown, a tuning picked): what it shows changes. Nothing makes a sound, or even starts the browser\'s audio, until a click asks for it; a chord grid then starts it. Each figure, before and after its control, and the ring of 5ths are saved as pictures under .ui-check/shots/book-figures-2/.',
+  { name: 'book-figures-2', does: 'At Advanced (every section drawn), at 1440×790, open each of Chapters 9 to 13 and Breakout A: no placeholder; every figure is drawn, no two of its own labels overlap or touch, and its main control answers (Next pressed, a note or a grid played, the home switched, a chord clicked, a move played, the 7 added, a switch thrown, a tuning picked): what it shows changes. Nothing makes a sound, or even starts the browser\'s audio, until a click asks for it; a chord grid then starts it. Each figure, before and after its control, and the ring of 5ths are saved as pictures under .ui-check/shots/book-figures-2/.',
     async run(t) {
       const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => { window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (A) window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } } });
-      await pg.click('button[data-level=intermediate]');
+      await pg.click('button[data-level=advanced]');   // (Advanced: every section drawn, so every figure, F65)
       const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures-2/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
       const next = f => f.locator('.book-btn:has-text("Next")').click();
       const MAIN = { 'key-build': next, 'key-chords': next, 'scale-string': f => f.locator('.book-snote').nth(2).click(), 'chord-grids': f => f.locator('.book-grid').first().click(),
@@ -658,7 +653,8 @@ export const SCENARIOS = [
         platform: f => f.locator('.book-seg').first().locator('button').nth(1).click() };
       // (the figure's own drawings: the map's labels are the app's, checked by its own scenarios)
       const overlaps = el => { const ts = [...el.querySelectorAll('svg:not(.book-map) text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden'), bad = [];
-        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { if (ts[i].parentNode === ts[j].parentNode && ts[i].parentNode.matches?.('g[data-n], g.note')) continue;   // (one note's two spellings, stacked by design)
+          const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
           if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }
         return bad; };
       let seen = 0;
@@ -692,11 +688,11 @@ export const SCENARIOS = [
       const ac = await pg.evaluate(() => window.__ac); await pg.locator('figure[data-fig=chord-grids] .book-grid').first().click(); await pg.waitForTimeout(150);
       check(await pg.evaluate(() => window.__ac) >= Math.max(1, ac), 'a chord grid starts no sound'); } },
 
-  { name: 'book-figures-3', does: 'At Beginner, at 1440×790, open each of Chapters 14 to 22 and Breakouts A and B: every figure and play button is built (none a placeholder; Part II\'s chord grids aside), every figure is drawn, no two of its labels overlap or touch, and its main control answers (an edge flipped, a chord picked, a step taken, a box or a bar picked, a ruler pressed): what it shows changes. Nothing makes a sound, or starts the browser\'s audio, until a click asks for it; a figure\'s play button then starts it. Each figure is saved as a picture under .ui-check/shots/book-figures-3/.',
+  { name: 'book-figures-3', does: 'At Advanced (every section drawn), at 1440×790, open each of Chapters 14 to 22 and Breakouts A and B: every figure and play button is built (none a placeholder; Part II\'s chord grids aside), every figure is drawn, no two of its labels overlap or touch, and its main control answers (an edge flipped, a chord picked, a step taken, a box or a bar picked, a ruler pressed): what it shows changes. Nothing makes a sound, or starts the browser\'s audio, until a click asks for it; a figure\'s play button then starts it. Each figure is saved as a picture under .ui-check/shots/book-figures-3/.',
     async run(t) {
       const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => { window.__ac = 0; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (A) window[k] = class extends A { constructor(...a) { super(...a); window.__ac++; } }; } } });
       const errs = []; pg.on('pageerror', e => errs.push(String(e.message).split('\n')[0]));
-      await pg.click('button[data-level=beginner]');
+      await pg.click('button[data-level=advanced]');   // (Advanced: every section drawn, so every figure, F65)
       const { mkdirSync } = await import('node:fs'), dir = new URL('../../../.ui-check/shots/book-figures-3/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
       const MAIN = { flip: f => f.locator('g.book-edge[data-move=R]').click(), 'move-diagram': f => f.locator('.book-btn-play').first().click(),
         'neck-triads': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'neck-sixths': f => f.locator('.book-btn[aria-label^="Next"]').click(), 'dominant-of': f => f.locator('.book-seg button[data-v="Em"]').click(),
@@ -708,7 +704,8 @@ export const SCENARIOS = [
         'blues-box': f => f.locator('.book-btn[aria-label^="Next"], g.book-bend .book-bend-t').first().click(), 'blues-fit': f => f.locator('.book-bar').nth(4).click(),
         'guide-tones': f => f.locator('.book-bar').nth(4).click(), platform: f => f.locator('.book-seg button[data-v=frets]').click() };
       const overlaps = el => { const ts = [...el.querySelectorAll('svg text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden' && !x.closest('[hidden]')), bad = [];
-        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
+        for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { if (ts[i].parentNode === ts[j].parentNode && ts[i].parentNode.matches?.('g[data-n], g.note')) continue;   // (one note's two spellings, stacked by design)
+          const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
           if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }
         return bad; };
       let seen = 0; const waiting = [];

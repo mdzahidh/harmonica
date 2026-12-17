@@ -6,7 +6,8 @@
 import './book.css';
 import { H, S } from '../view/svg';
 import { LISTENS, chapter as chapterById, chapterNo, entry, startsOpen, type Block, type Chapter, type Level, type Mark, type Show, type TryItem, type TryMode, type ListenId } from './book';
-import { allOpen, mathShown, setAllOpen, setMathShown } from './prefs';
+import { mathShown, setMathShown } from './prefs';
+import { shownAt } from './sections';
 import { BookState } from './figures/state';
 import { stringFigure } from './figures/string';
 import { harmonicRows } from './figures/harmonicRows';
@@ -116,6 +117,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
       case 'show':
         return [H('div', { class: 'book-showbox' }, show(b), H('p', { class: 'book-cap' }, ...inline(b.caption)))];
       case 'section': {
+        if (!shownAt(b.mark, hooks.level)) return [];   // (above the reader's level: not drawn, F65)
         const d = H('details', { class: `book-sec book-sec-${b.mark}`, 'data-mark': b.mark, 'data-sec': b.id },
           H('summary', {}, H('span', { class: 'book-chev', 'aria-hidden': 'true' }),
             H('span', { class: 'book-sec-head' }, H('span', { class: 'book-sec-title', role: 'heading', 'aria-level': '3' }, b.title), tag(b.mark)),
@@ -134,8 +136,10 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
       }
       case 'worked':
         return [H('section', { class: 'book-worked', 'data-sec': b.id }, H('h3', {}, b.title), ...b.blocks.flatMap(block))];
-      case 'try':
-        return [H('section', { class: 'book-try', 'data-sec': b.id }, H('h3', {}, b.title), H('ul', { class: 'book-tries' }, ...b.items.map(tryItem)))];
+      case 'try': {
+        const items = b.items.filter(it => shownAt(it.level, hooks.level));   // (an exercise above the level: not shown, F65)
+        return items.length ? [H('section', { class: 'book-try', 'data-sec': b.id }, H('h3', {}, b.title), H('ul', { class: 'book-tries' }, ...items.map(tryItem)))] : [];
+      }
     }
   };
   const tryItem = (it: TryItem) => H('li', { 'data-mode': it.mode, ...(it.level ? { 'data-level': it.level } : {}) },
@@ -151,16 +155,8 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
     a.addEventListener('click', ev => { ev.preventDefault(); hooks.go(id); });
     return a;
   };
-  const openAll = H('button', { type: 'button', class: 'book-openall' });
-  const syncAll = () => {
-    const on = allOpen();
-    openAll.setAttribute('aria-pressed', String(on));
-    openAll.replaceChildren(icon(on ? 'M4 7l4-4 4 4M4 13l4-4 4 4' : 'M4 3l4 4 4-4M4 9l4 4 4-4'), on ? 'Fold back to my level' : 'Open everything');
-    openAll.title = on ? 'Open only what your level opens' : 'Open every section, at every level, and the math';
-  };
-  const reset = () => { const o = { math: mathShown(), all: allOpen() }; for (const s of sections) s.d.open = startsOpen(s.mark, hooks.level, o); };
-  openAll.addEventListener('click', () => { setAllOpen(!allOpen()); syncAll(); reset(); });
-  syncAll();
+  // (no "Open everything": the level switch is the one control over what the book shows, F65)
+  const reset = () => { const o = { math: mathShown() }; for (const s of sections) s.d.open = startsOpen(s.mark, hooks.level, o); };
   // (a professional sees at a glance what the chapter holds: the gist, at Advanced, opens the frame)
   const frame: Node[] = hooks.level === 'advanced' && c.summary ? [H('p', { class: 'book-gist' }, c.summary)] : [];
   if (c.needs.length) frame.push(H('div', { class: 'book-needs' }, H('span', { class: 'book-frame-k' }, 'You’ll need'),
@@ -168,7 +164,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
   if (c.after.length) frame.push(H('div', { class: 'book-after' }, H('span', { class: 'book-frame-k' }, 'After this you can'),
     H('ul', {}, ...c.after.map(t => H('li', {}, ...inline(t))))));
   const head = [
-    H('div', { class: 'book-top' }, H('p', { class: 'kb-group-name' }, [c.part, chapterNo(c)].filter(Boolean).join(' · ')), ...(sectionsIn(c) ? [openAll] : [])),
+    H('div', { class: 'book-top' }, H('p', { class: 'kb-group-name' }, [c.part, chapterNo(c)].filter(Boolean).join(' · '))),
     H('h2', { tabindex: '-1' }, c.title),
     H('p', { class: 'book-question' }, c.question),
     ...(frame.length ? [H('div', { class: 'book-frame' }, ...frame)] : []),
@@ -187,5 +183,4 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
   st.changed();
   return () => { st.dispose(); page.classList.remove('book-page'); };
 }
-/** does a chapter have any marked section ("Open everything" has something to open)? */
-const sectionsIn = (c: Chapter) => c.blocks.some(function has(b: Block): boolean { return b.kind === 'section' || (b.kind === 'worked' && b.blocks.some(has)); });
+

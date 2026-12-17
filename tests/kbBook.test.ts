@@ -5,7 +5,7 @@
 // returns. Section ids are unique within their chapter.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CHAPTERS, LINK, allBlocks, readLink } from '../src/book/book';
-import { duplicateIds, readAddress, sectionsOf, storyAt } from '../src/book/sections';
+import { duplicateIds, hiddenAt, landAt, readAddress, sectionsOf, storyAt } from '../src/book/sections';
 import { ARTICLES } from '../src/view/kbData';
 import { INFO } from '../src/view/infoFacts';
 import { MAP_TIPS, NECK_TIPS } from '../src/view/tips';
@@ -67,17 +67,20 @@ describe('the knowledge base is the book: the drawer', () => {
   const page = () => document.querySelector('.kb-page') as HTMLElement;
   const explorer = () => document.querySelector('.kb-list') as HTMLElement;
 
-  it('an article lands on its section; a deep link reveals a folded level section', () => {
+  it('an article lands on its section; a deep link into a section the level hides lands just before it (F65), one it shows is revealed', () => {
     open('harmonics');
     expect(kbAt()).toBe(resolve('harmonics'));
     expect(kbAt()).toMatch(/^book:ch01#/);
     expect(page().querySelector(`[data-sec="${kbAt().split('#')[1]}"]`)).not.toBeNull();
-    // a marked section, folded at Beginner
+    // an Intermediate section: hidden at Beginner, where a link to it lands on the section before it the level shows
+    const c = CHAPTERS.find(x => sectionsOf(x).some(s => s.mark === 'intermediate'))!, s = sectionsOf(c).find(x => x.mark === 'intermediate')!;
     setBook({ level: () => 'beginner', show: () => {} });
-    const c = CHAPTERS.find(x => sectionsOf(x).some(s => s.mark && s.mark !== 'math'))!, s = sectionsOf(c).find(x => x.mark && x.mark !== 'math')!;
-    close(); open(`book:${c.id}`);
-    expect((page().querySelector(`details[data-sec="${s.id}"]`) as HTMLDetailsElement).open).toBe(false);
-    open(`book:${c.id}#${s.id}`);
+    close(); open(`book:${c.id}#${s.id}`);
+    expect(page().querySelector(`details[data-sec="${s.id}"]`)).toBeNull();
+    expect(kbAt()).toBe(`book:${c.id}` + (landAt(c, s.id, 'beginner') ? '#' + landAt(c, s.id, 'beginner') : ''));
+    // at Intermediate it is drawn, open, and lit
+    setBook({ level: () => 'intermediate', show: () => {} });
+    close(); open(`book:${c.id}#${s.id}`);
     const d = page().querySelector(`details[data-sec="${s.id}"]`) as HTMLDetailsElement;
     expect(d).not.toBeNull(); expect(d.open).toBe(true);
     expect(d.classList.contains('kb-flash')).toBe(true);
@@ -90,7 +93,8 @@ describe('the knowledge base is the book: the drawer', () => {
     (explorer().querySelector('button[data-chapter="ch01"]') as HTMLButtonElement).click();
     const secs = [...explorer().querySelectorAll<HTMLElement>('.kb-sec')].map(b => b.dataset.sec);
     expect(secs.length).toBeGreaterThan(2);
-    expect(secs).toEqual(sectionsOf(CHAPTERS.find(c => c.id === 'ch01')!).filter(s => !s.inside || s.kind === 'section').map(s => s.id));
+    const ch01 = CHAPTERS.find(c => c.id === 'ch01')!, hid = hiddenAt(ch01, 'intermediate');   // (what the level hides is not listed, F65)
+    expect(secs).toEqual(sectionsOf(ch01).filter(s => (!s.inside || s.kind === 'section') && !hid.has(s.id)).map(s => s.id));
     expect(explorer().textContent).toMatch(/Reading the symbols.*The intervals at a glance.*The A–Z of terms/);
   });
   it('the A–Z: each article as its card, leading to its section of the book (or its own entry)', () => {

@@ -16,7 +16,7 @@ import { CONTENTS, START_HERE, TOUR, type Entry } from '../book/contents';
 import { renderChapter, tag, type ChapterHooks, type Level } from '../book/render';
 import { closeCard, termButton, type CardNav } from '../book/card';
 import { ROW_ID, SYMBOLS, cells } from '../book/lookup';
-import { readAddress, sectionsOf, storyAt } from '../book/sections';
+import { hiddenAt, landAt, readAddress, sectionsOf, shownAt, storyAt } from '../book/sections';
 import { isMuted, onMute, setMuted, stopAll } from '../book/sound';
 export { ARTICLES, GROUPS, article, type Article } from './kbData';
 
@@ -278,6 +278,8 @@ document.body.append(scrim, drawer);
 /** the history holds addresses; `current` follows the reader's scrolling, so Back returns to the section left */
 let history: string[] = [], current = START, opener: Element | null = null;
 export const kbOpen = () => !drawer.hidden;
+// the level switched (F65): the open page is drawn again at once for the new level, at the section being read
+addEventListener('level-change', () => { if (drawer.hidden) return; const at = current; open(at, false, true); });
 // the app's book icon follows the book (F62): open or closed, by whatever opened or closed it
 new MutationObserver(() => dispatchEvent(new CustomEvent('kb-open', { detail: !drawer.hidden }))).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
 /** the address on the page now (for the checks) */
@@ -301,7 +303,7 @@ const PLACE = 'tonnetz-book-place';
 const savedPlace = () => { try { return localStorage.getItem(PLACE); } catch { return null; } };
 
 /** open the book at an address or an article (none: where the reader left it, or its start page with the contents) */
-export function open(id?: string, push = true) {
+export function open(id?: string, push = true, redraw = false) {
   const fresh = drawer.hidden;
   let back = false;   // the book reopens where it was left, at the same scroll if the level is the same
   if (fresh) {
@@ -313,10 +315,12 @@ export function open(id?: string, push = true) {
   const a = pg.startsWith(ENTRY) ? ARTICLES.get(pg.slice(ENTRY.length)) ?? null : null;
   const known = c || a || (pg === SYMBOLS_AT && SYMBOLS) || pg === TERMS_AT;
   if (!known) next = START;
+  // an address into a section the level hides lands on the nearest section before it that the level shows (F65)
+  if (c && sectionOf(next)) { const l = landAt(c, sectionOf(next), bookHooks.level()); if (l !== sectionOf(next)) next = BOOK + c.id + (l ? '#' + l : ''); }
   // (opened from the app at another place, Back returns to where the reader left the book)
   if (push && current !== next && !(fresh && pageOf(current) === START)) history.push(current);
   if (history.length > 50) history.splice(0, history.length - 50);
-  const samePage = !fresh && pageOf(current) === pageOf(next) && next !== START;
+  const samePage = !redraw && !fresh && pageOf(current) === pageOf(next) && next !== START;
   current = next;
   drawer.hidden = false; placeFloat();
   const floating = document.documentElement.classList.contains('kb-float');
@@ -336,7 +340,7 @@ export function open(id?: string, push = true) {
   if (back && known && left && left.at === next && left.level === bookHooks.level()) {
     page.scrollTop = left.scroll; spyHold = performance.now() + 500;
     (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true });
-  } else if (sec) reveal(sec, !back); else { if (samePage) page.scrollTop = 0; (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true }); }
+  } else if (sec) reveal(sec, !back && !redraw); else { if (samePage) page.scrollTop = 0; (page.querySelector('h2') as HTMLElement | null)?.focus({ preventScroll: true }); }
 }
 export function close() {
   if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } }
@@ -402,7 +406,8 @@ const btn = (cls: string, attrs: Record<string, string>, go: string, ...kids: (N
 /** the open chapter's sections: its story's headings, its marked sections with their tags, the worked example, Try it */
 function sectionRows(c: Chapter) {
   const at = sectionOf(current);
-  return H('ol', { class: 'kb-secs' }, ...sectionsOf(c).filter(s => !s.inside || s.kind === 'section').map(s => H('li', {},
+  const hid = hiddenAt(c, bookHooks.level());   // (what the level hides is not listed, F65)
+  return H('ol', { class: 'kb-secs' }, ...sectionsOf(c).filter(s => (!s.inside || s.kind === 'section') && !hid.has(s.id)).map(s => H('li', {},
     btn('kb-sec' + (s.inside ? ' inner' : ''), { 'data-sec': s.id, 'aria-current': String(s.id === at) }, `${BOOK}${c.id}#${s.id}`,
       H('span', {}, s.title), ...(s.mark ? [tag(s.mark)] : [])))));
 }
@@ -471,7 +476,8 @@ export function find(q: string): Hit[] {
   for (const c of readable()) {
     const n = score(words, c.title, `${c.question} ${c.summary}`);
     if (n) hits.push({ go: BOOK + c.id, title: c.title, where: chapterNo(c), score: n + 1 });
-    for (const s of sectionsOf(c)) { const k = score(words, s.title, s.text); if (k) hits.push({ go: `${BOOK}${c.id}#${s.id}`, title: s.title, where: `${chapterNo(c)}, ${c.title}`, score: k }); }
+    const hid = hiddenAt(c, bookHooks.level());   // (what the level hides is not found, F65)
+    for (const s of sectionsOf(c)) { if (hid.has(s.id)) continue; const k = score(words, s.title, s.text); if (k) hits.push({ go: `${BOOK}${c.id}#${s.id}`, title: s.title, where: `${chapterNo(c)}, ${c.title}`, score: k }); }
   }
   for (const a of ARTICLES.values()) { const n = score(words, a.title, a.summary); if (n) hits.push({ go: `${TERMS_AT}#${a.id}`, title: a.title, where: 'Term', score: n }); }
   for (const g of SYMBOLS?.groups ?? []) for (const e of g.entries) { const n = score(words, e.symbol + ' ' + e.id.replace(/-/g, ' '), e.body); if (n) hits.push({ go: `${SYMBOLS_AT}#${e.id}`, title: e.symbol, where: 'Symbol', score: n }); }
@@ -506,7 +512,7 @@ function contents() {
     const c = chapter(e.id), marks = c ? [...marksOf(c)].filter((m): m is Exclude<Mark, 'math'> => m !== 'math') : [];
     const no = e.no, q = c?.question ?? e.question;
     const kids = [H('span', { class: 'book-toc-no' }, no), H('span', { class: 'book-toc-main' },
-      H('span', { class: 'book-toc-title' }, H('b', {}, c?.title ?? e.title), ...(['intermediate', 'advanced'] as const).filter(m => marks.includes(m)).map(tag)),
+      H('span', { class: 'book-toc-title' }, H('b', {}, c?.title ?? e.title), ...(['intermediate', 'advanced'] as const).filter(m => marks.includes(m) && shownAt(m, bookHooks.level())).map(tag)),
       ...(q ? [H('span', { class: 'book-toc-q' }, q)] : []))];
     if (!c) return H('li', { class: 'book-toc-row unwritten', 'data-chapter': e.id, title: 'Still to be written' }, ...kids);
     if (c.draft) kids[1].firstElementChild!.append(H('span', { class: 'book-tag', 'data-mark': 'draft' }, 'Draft'));   // (development only)

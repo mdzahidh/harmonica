@@ -383,7 +383,7 @@ const LEVEL_TIP: Record<Level, string> = {
 };
 for (const lv of LEVELS) {
   const b = H('button', { type: 'button', 'data-level': lv, title: LEVEL_TIP[lv] }, lv[0].toUpperCase() + lv.slice(1));
-  b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); });
+  b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); dispatchEvent(new Event('level-change')); });
   levelSeg.append(b);
 }
 // a first visit: one line at the end of the switch's row, until a level is picked or the line is closed

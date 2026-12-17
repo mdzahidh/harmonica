@@ -273,10 +273,10 @@ export function linksOf(c: Chapter): Link[] {
 // ---------------------------------------------------------------- what starts open
 /** is a marked section open when the page loads? A level's from that level up; the math only once the reader has
  *  opened some (remembered); everything when "Open everything" is on */
-export function startsOpen(mark: Mark, level: Level, o: { math: boolean; all: boolean }) {
-  if (o.all) return true;
-  if (mark === 'math') return o.math;
-  return mark === 'intermediate' ? level !== 'beginner' : level === 'advanced';
+/** a marked section the level shows (F65: one above it is not drawn at all): open, but for the math, folded at
+ *  Advanced until the reader opens one */
+export function startsOpen(mark: Mark, _level: Level, o: { math: boolean }) {
+  return mark === 'math' ? o.math : true;
 }
 
 // ---------------------------------------------------------------- the chapters

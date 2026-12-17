@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
-// The book's source format (docs/BOOK_FORMAT.md, decisions 33–34): every directive parses as the format says; the
-// sections open by level, the math as the reader last left it and everything with "Open everything"; every link,
+// The book's source format (docs/BOOK_FORMAT.md, decisions 33–34): every directive parses as the format says; a
+// level shows its sections and hides those above it (F65), the math at Advanced as the reader last left it; every link,
 // term and figure in the written chapters resolves; the contents lists every chapter planned.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALL_CHAPTERS, CHAPTERS, DRAFT_CHAPTERS, FIGURES, LISTENS, allBlocks, chapterNo, entry, frontMatter, linksOf, loadChapter, marksOf, parseChapter, readLink, startsOpen, unbuilt, type Block, type Chapter } from '../src/book/book';
 import { CONTENTS, START_HERE, TOUR } from '../src/book/contents';
 import { SYMBOLS, clashes, parseSymbols, term } from '../src/book/lookup';
 import { renderChapter } from '../src/book/render';
+import { hiddenAt, landAt, shownAt } from '../src/book/sections';
 import { ARTICLES, DRAFTS } from '../src/view/kbData';
 
 const doc = (body: string, meta = '') => `---\nid: ch99\ntitle: A test\n${meta}---\n${body}\n`;
@@ -95,18 +96,20 @@ describe('the book format: the body', () => {
   });
 });
 
-describe('the book: what starts open', () => {
-  const lv = ['beginner', 'intermediate', 'advanced'] as const, none = { math: false, all: false };
-  it('a level’s sections from that level up; the math only once shown; everything with Open everything', () => {
-    expect(lv.map(l => startsOpen('intermediate', l, none))).toEqual([false, true, true]);
-    expect(lv.map(l => startsOpen('advanced', l, none))).toEqual([false, false, true]);
-    expect(lv.map(l => startsOpen('math', l, none))).toEqual([false, false, false]);
-    expect(lv.map(l => startsOpen('math', l, { math: true, all: false }))).toEqual([true, true, true]);
-    for (const m of ['intermediate', 'advanced', 'math'] as const) expect(lv.map(l => startsOpen(m, l, { math: false, all: true }))).toEqual([true, true, true]);
+describe('the book: what a level shows (F65)', () => {
+  const lv = ['beginner', 'intermediate', 'advanced'] as const;
+  it('a level shows its own sections and those below it; Advanced\'s and the math only at Advanced; the math folded until shown', () => {
+    expect(lv.map(l => shownAt('intermediate', l))).toEqual([false, true, true]);
+    expect(lv.map(l => shownAt('advanced', l))).toEqual([false, false, true]);
+    expect(lv.map(l => shownAt('math', l))).toEqual([false, false, true]);
+    expect(lv.map(l => shownAt(null, l))).toEqual([true, true, true]);
+    expect(startsOpen('intermediate', 'advanced', { math: false })).toBe(true);
+    expect(startsOpen('math', 'advanced', { math: false })).toBe(false);
+    expect(startsOpen('math', 'advanced', { math: true })).toBe(true);
   });
 
   // the page itself, in a DOM: a chapter with one section of each mark
-  const ch = parseChapter(doc('Story.\n\n:::intermediate I | Why I?\ni\n:::\n\n:::advanced A | Why A?\na\n:::\n\n:::math M1 | Why M1?\nm\n:::\n\n:::math M2 | Why M2?\nm\n:::', 'needs: [ch01]\nafter:\n  - do a thing\n'));
+  const ch = parseChapter(doc('Story.\n\n:::intermediate I | Why I?\ni\n\n## Inner\n\nj\n:::\n\n:::advanced A | Why A?\na\n:::\n\n:::math M1 | Why M1?\nm\n:::\n\n:::math M2 | Why M2?\nm\n:::', 'needs: [ch01]\nafter:\n  - do a thing\n'));
   const draw = (level: 'beginner' | 'intermediate' | 'advanced', c: Chapter = ch) => {
     const page = document.createElement('article'); document.body.append(page);
     renderChapter(page, c, { level, markdown: t => t.split(/\n\s*\n/).map(p => Object.assign(document.createElement('p'), { textContent: p })), show: () => {}, go: () => {} });
@@ -114,43 +117,42 @@ describe('the book: what starts open', () => {
     return { page, open };
   };
   beforeEach(() => { localStorage.clear(); document.body.replaceChildren(); });
-  it('at each level, the right sections open; folded, a section shows its heading, its tag and its teaser', () => {
-    expect(draw('beginner').open()).toEqual(['intermediate:shut', 'advanced:shut', 'math:shut', 'math:shut']);
-    expect(draw('intermediate').open()).toEqual(['intermediate:open', 'advanced:shut', 'math:shut', 'math:shut']);
+  it('at each level, what is above it is not drawn at all; what it shows is open, the math folded; a folded section shows its heading, its tag and its teaser', () => {
+    expect(draw('beginner').open()).toEqual([]);
+    expect(draw('intermediate').open()).toEqual(['intermediate:open']);
     expect(draw('advanced').open()).toEqual(['intermediate:open', 'advanced:open', 'math:shut', 'math:shut']);
-    const { page } = draw('beginner'), s = page.querySelector('details[data-mark=advanced] summary')!;
-    expect(s.querySelector('.book-sec-title')!.textContent).toBe('A');
-    expect(s.querySelector('.book-tag')!.textContent).toBe('Advanced');
-    expect(s.querySelector('.book-teaser')!.textContent).toBe('Why A?');
-    expect(page.querySelector('.book-frame')!.textContent).toMatch(/You’ll need.*Chapter 1.*After this you can.*do a thing/);
+    const { page } = draw('advanced'), s = page.querySelector('details[data-mark=math] summary')!;
+    expect(s.querySelector('.book-sec-title')!.textContent).toBe('M1');
+    expect(s.querySelector('.book-teaser')!.textContent).toBe('Why M1?');
+    expect(draw('beginner').page.querySelector('.book-frame')!.textContent).toMatch(/You’ll need.*Chapter 1.*After this you can.*do a thing/);
+    expect(draw('beginner').page.querySelector('.book-openall')).toBeNull();   // (the level switch is the one control)
   });
-  it('opening a math section shows the math from then on (and opens the ones below it); closing one stops it', () => {
-    const { page, open } = draw('beginner');
+  it('the sections a level hides (with what is inside them), and where an address into one lands', () => {
+    expect([...hiddenAt(ch, 'beginner')].sort()).toEqual(['a', 'i', 'inner', 'm1', 'm2']);
+    expect([...hiddenAt(ch, 'intermediate')].sort()).toEqual(['a', 'm1', 'm2']);
+    expect(hiddenAt(ch, 'advanced').size).toBe(0);
+    expect(landAt(ch, 'inner', 'beginner')).toBe('');            // (nothing before it shown: the chapter's top)
+    expect(landAt(ch, 'm2', 'intermediate')).toBe('inner');      // (the nearest section before it the level shows)
+    expect(landAt(ch, 'm2', 'advanced')).toBe('m2');
+  });
+  it('at Advanced, opening a math section shows the math from then on (and opens the ones below it); closing one stops it', () => {
+    const { page, open } = draw('advanced');
     (page.querySelectorAll('details[data-mark=math] summary')[0] as HTMLElement).click();
     expect(localStorage.getItem('tonnetz-book-math')).toBe('1');
     expect(open()[3]).toBe('math:open');
-    expect(draw('beginner').open()).toEqual(['intermediate:shut', 'advanced:shut', 'math:open', 'math:open']);
-    const again = draw('intermediate');
+    expect(draw('advanced').open()).toEqual(['intermediate:open', 'advanced:open', 'math:open', 'math:open']);
+    const again = draw('advanced');
     (again.page.querySelector('details[data-mark=math] summary') as HTMLElement).click();   // (open: this click closes it)
     expect(localStorage.getItem('tonnetz-book-math')).toBe('0');
-    expect(draw('intermediate').open()).toEqual(['intermediate:open', 'advanced:shut', 'math:shut', 'math:shut']);
-  });
-  it('Open everything opens every section, is remembered, and folds back to the level', () => {
-    const { page, open } = draw('beginner'), btn = page.querySelector('button.book-openall') as HTMLButtonElement;
-    expect(btn.textContent).toBe('Open everything');
-    btn.click();
-    expect(open().every(s => s.endsWith(':open'))).toBe(true);
-    expect(btn.getAttribute('aria-pressed')).toBe('true');
-    expect(draw('beginner').open().every(s => s.endsWith(':open'))).toBe(true);
-    btn.click();
-    expect(open()).toEqual(['intermediate:shut', 'advanced:shut', 'math:shut', 'math:shut']);
+    expect(draw('advanced').open()).toEqual(['intermediate:open', 'advanced:open', 'math:shut', 'math:shut']);
   });
   it('a kind label, Try it’s drawn kinds and level marks, the key terms', () => {
     const c = parseChapter(doc('{worked out} Derived.\n\n## Try it\n\n- **Ear** Listen.\n- **Neck** Play. *(Advanced)*', 'terms: [harmonics]\n'));
-    const { page } = draw('beginner', c);
+    const { page } = draw('advanced', c);
     expect(page.querySelector('p > .book-kind')!.textContent).toBe('Worked out');
-    const items = [...page.querySelectorAll('ul.book-tries > li')];
-    expect(items.map(li => [(li as HTMLElement).dataset.mode, li.querySelector('.book-mode svg') !== null, li.querySelector('.book-tag')?.textContent ?? ''])).toEqual([['ear', true, ''], ['neck', true, 'Advanced']]);
+    const items = (p: HTMLElement) => [...p.querySelectorAll('ul.book-tries > li')].map(li => [(li as HTMLElement).dataset.mode, li.querySelector('.book-mode svg') !== null, li.querySelector('.book-tag')?.textContent ?? '']);
+    expect(items(page)).toEqual([['ear', true, ''], ['neck', true, 'Advanced']]);
+    expect(items(draw('beginner', c).page)).toEqual([['ear', true, '']]);   // (an exercise above the level: not shown, F65)
     expect(page.querySelector('.book-terms h3')!.textContent).toBe('Key terms');
   });
 });

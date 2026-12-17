@@ -2,7 +2,7 @@
 // section, the worked example and Try it, each with its id (docs/BOOK_FORMAT.md, "Sections and the app's links").
 // The explorer lists them, a link's address names one (book:ch01#many-ways), and the search reads their text. Where
 // an article's story is told: the section its chapter's `absorbs: [article@section]` names. No DOM here.
-import { CHAPTERS, headingId, type Block, type Chapter, type Mark } from './book';
+import { CHAPTERS, headingId, type Block, type Chapter, type Level, type Mark } from './book';
 
 export interface Section {
   id: string;
@@ -66,4 +66,24 @@ export function storyAt(article: string, chapters: Chapter[] = CHAPTERS): { chap
 export function readAddress(a: string): { page: string; section: string } | null {
   const m = a.match(/^book:([\w-]+)(?:#([\w-]+))?$/);
   return m ? { page: m[1], section: m[2] ?? '' } : null;
+}
+
+// ---------------------------------------------------------------- what a level shows (F65)
+/** a level shows the story, and the marked sections and exercises at or below it: Intermediate's from Intermediate,
+ *  Advanced's and the math's at Advanced; whatever is above it is hidden, not folded */
+export const shownAt = (mark: Mark | null | undefined, level: Level) =>
+  !mark || (mark === 'intermediate' ? level !== 'beginner' : level === 'advanced');
+/** the sections of a chapter a level hides: its marked sections above it, and everything inside them */
+export function hiddenAt(c: Chapter, level: Level): Set<string> {
+  const out = new Set<string>();
+  for (const s of sectionsOf(c)) if ((s.inside && out.has(s.inside)) || (s.kind === 'section' && !shownAt(s.mark, level))) out.add(s.id);
+  return out;
+}
+/** where an address in a chapter lands at a level: its section, or, where the level hides it, the nearest section
+ *  before it that the level shows (the chapter's top if none) */
+export function landAt(c: Chapter, sec: string, level: Level): string {
+  const ss = sectionsOf(c), hid = hiddenAt(c, level), i = ss.findIndex(x => x.id === sec);
+  if (!sec || i < 0 || !hid.has(sec)) return sec;
+  for (let j = i - 1; j >= 0; j--) if (!hid.has(ss[j].id)) return ss[j].id;
+  return '';
 }
