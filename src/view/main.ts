@@ -437,9 +437,9 @@ wide.addEventListener('change', fitPanels);
 requestAnimationFrame(fitPanels);
 
 // ---------------------------------------------------------------- the map
-// a fit keeps the map clear of what lies over it (wide screens): the legend at its left, the dock at its bottom
+// a fit keeps the map clear of what lies over it (wide screens): the legend at its right, the dock at its bottom
 const pz = panZoom(svg, () => wide.matches
-  ? { left: mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 10 : 0, bottom: dock.offsetHeight + 10 + stepRoom() }
+  ? { left: 0, right: mapSide.offsetWidth && !mapSide.classList.contains('folded') ? mapwrap.clientWidth - mapSide.offsetLeft + 10 : 0, bottom: dock.offsetHeight + 10 + stepRoom() }
   : { left: 0, bottom: stepRoom() });
 const stepRoom = () => firstStep.hidden ? 0 : firstStep.offsetHeight + (wide.matches ? 8 : 0);
 let lastHome = '', lastKind = '', lastFocus: [number, number, number, number] | null = null;
@@ -449,8 +449,9 @@ function placeHelp() {
   const ctm = svg.getScreenCTM(), el = guideCard.el;
   if (!ctm || !handle) return;
   const p = new DOMPoint(handle.box[0], handle.box[1]).matrixTransform(ctm), w = mapwrap.getBoundingClientRect();
-  const minL = wide.matches && mapSide.offsetWidth ? mapSide.offsetLeft + mapSide.offsetWidth + 8 : 8;
-  const maxL = Math.max(minL, zoomBar.offsetLeft - el.offsetWidth - 10);
+  const minL = 8;
+  const right = wide.matches && mapSide.offsetWidth && !mapSide.classList.contains('folded') ? Math.min(zoomBar.offsetLeft, mapSide.offsetLeft) : zoomBar.offsetLeft;
+  const maxL = Math.max(minL, right - el.offsetWidth - 10);
   const maxT = Math.max(8, mapwrap.clientHeight - (wide.matches ? dock.offsetHeight + 10 : 0) - el.offsetHeight - 8);
   el.style.left = `${Math.round(Math.min(maxL, Math.max(minL, p.x - w.left - el.offsetWidth - 6)))}px`;
   el.style.top = `${Math.round(Math.min(maxT, Math.max(8, p.y - w.top)))}px`;

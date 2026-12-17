@@ -42,7 +42,7 @@ export const slideMs = (d: number) => Math.round(Math.min(800, 450 + 350 * Math.
  *  bites */
 export type Limit = { most: () => number; keep?: () => [number, number, number, number] };   // (keep wins over most)
 
-export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
+export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?: number; bottom: number } = () => ({ left: 0, bottom: 0 })): PanZoom {
   let vb = [0, 0, 1, 1], home = [0, 0, 1, 1], last: [number, number, number, number] = [0, 0, 1, 1];
   let wholeW = 1, touched = false, cap: Limit | null = null;     // touched: the user zoomed or panned since the last fit
   let held = false, from: number[] | null = null;   // a camera move of the app's own: refits wait; where it set out
@@ -69,8 +69,8 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
   };
   // the middle of the map's visible part: clear of what lies over it (the legend at the left, the dock at the bottom)
   const middle = () => {
-    const r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
-    return [r.left + L + (r.width - L) / 2, r.top + (r.height - B) / 2];
+    const r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
+    return [r.left + L + (r.width - L - R) / 2, r.top + (r.height - B) / 2];
   };
   // an eased glide over ~280ms (at once where the system asks for less motion); a gesture or a drag stops it
   let raf = 0;
@@ -162,9 +162,9 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; bottom:
   // the box whole and centered in the part of the map not under the insets, the view widened to match
   // (at most `most` map units a pixel: then the box's middle stays in the middle and its edges go)
   const fitted = (box: [number, number, number, number], limit: Limit | null = null) => {
-    const most = limit?.most() ?? Infinity, r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
-    if ((!L && !B && most === Infinity) || !r.width || !r.height) return [...box];
-    const w = r.width - L, h = r.height - B, need = Math.max(box[2] / w, box[3] / h), k = limit?.keep?.();
+    const most = limit?.most() ?? Infinity, r = svg.getBoundingClientRect(), i = inset(), L = Math.min(i.left, r.width / 3), R = Math.min(i.right ?? 0, r.width / 3), B = Math.min(i.bottom, r.height * 0.75);
+    if ((!L && !R && !B && most === Infinity) || !r.width || !r.height) return [...box];
+    const w = r.width - L - R, h = r.height - B, need = Math.max(box[2] / w, box[3] / h), k = limit?.keep?.();
     // never so far in that `keep` does not fit: it holds what the view is for (the key's own chords)
     const s = Math.min(need, Math.max(most, k ? Math.max(k[2] / w, k[3] / h) : 0));
     const v = [box[0] - L * s - (w * s - box[2]) / 2, box[1] - (h * s - box[3]) / 2, r.width * s, r.height * s];

@@ -122,8 +122,11 @@ const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both penta
 let bluesPick = 0;
 let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 
-// the neck's legend: folded at first, remembered
-let nkLegendOpen = (() => { try { return localStorage.getItem('harmonica-neck-legend') === '1'; } catch { return false; } })();
+// the neck's legend: open at first (F62), then as the reader left it, remembered
+/** the open legend card's placing, kept for the one observer below (the neck is drawn afresh on every change) */
+let placeLegend = () => {};
+new ResizeObserver(() => requestAnimationFrame(() => placeLegend())).observe(document.body);
+let nkLegendOpen = (() => { try { return localStorage.getItem('harmonica-neck-legend') !== '0'; } catch { return true; } })();
 /** the legend's mark, as the map's: a key's marks in a column */
 const legendIcon = () => {
   const g = S('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' });
@@ -502,14 +505,20 @@ export function renderDock(el: HTMLElement, o: DockInput) {
         triT && [2, 5].includes(mod(triT.pcs[1] - triT.pcs[0], 12)) ? 'R, 4th or 2nd, 5th: the triad’s note in the bass (a sus triad has no 3rd)'
           : 'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []),
     ];
-    // as the map's legend: a round button that opens or folds a card, in the gutter under the neck's help mark;
-    // the card floats beside it, so it takes no room of its own; folded at first, remembered
-    const card = H('div', { class: 'legend nk-card' }, H('div', { class: 'keys' }, ...items));
+    // as the map's legend: a round button that opens or folds a card, at the neck's top right; the card floats
+    // beside it, so it takes no room of its own; open at first, then remembered
+    const card = H('div', { class: 'legend nk-card up' }, H('div', { class: 'keys' }, ...items));
     const btn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend of the neck' }, legendIcon());
     // open, the card goes where it hides least: beside the button over the text, or over the neck beside the button
     // or at its far end, scored by how much of the text column, the box and the active dots it would cover
+    // (F62: the card opens upward from the neck's top right, over the map's corner, so the neck itself is never covered)
     const place = () => {
       if (card.hidden || !wrap.isConnected) return;
+      if (card.classList.contains('up')) {   // placed on the window, above the button: the dock clips what leaves it
+        const b = btn.getBoundingClientRect();
+        card.style.left = `${Math.max(8, b.right - card.offsetWidth)}px`; card.style.top = `${Math.max(8, b.top - card.offsetHeight - 6)}px`;
+        return;
+      }
       const host = wrap.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, nk = svg.getBoundingClientRect();
       const lefts = [-(w + 6), 34, nk.right - host.left - w];
       const avoid: [DOMRect, number][] = [
@@ -527,6 +536,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     const sync = () => { card.hidden = !nkLegendOpen; btn.setAttribute('aria-expanded', String(nkLegendOpen)); btn.title = nkLegendOpen ? 'Hide the legend' : 'Show the legend'; requestAnimationFrame(place); };
     btn.addEventListener('click', () => { nkLegendOpen = !nkLegendOpen; try { localStorage.setItem('harmonica-neck-legend', nkLegendOpen ? '1' : '0'); } catch { /* none */ } sync(); });
     const wrap = H('div', { class: 'nk-legend' }, btn, card);
+    placeLegend = place;
     sync();
     return wrap;
   };
