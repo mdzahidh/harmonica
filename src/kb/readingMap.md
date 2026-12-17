@@ -19,7 +19,7 @@ Read left to right, every edge goes up in pitch:
 
 The solid edges are the map's two generators: each joins a note to one of its [[harmonics|harmonics]], the upper note a harmonic of the lower. The dotted edge is not a step of its own. It is a 5th up and a major 3rd back (6/5 = 3/2 ÷ 5/4), and neither note is a harmonic of the other: C and E♭ are harmonics 5 and 6 of A♭, a major 3rd below C. Since neither is a harmonic of the other, the map draws the link dotted.
 
-Read right to left, each edge gives its [[inversion|inversion]]: a perfect 4th, a minor 6th, a major 6th. Octaves aside, every note on the map is 3ᵃ·5ᵇ times home: a step right multiplies by 3 (a 5th and an octave) and a step up the slant by 5 (a major 3rd and two octaves), the 3rd and 5th [[harmonics|harmonics]]. The angle between the two axes is set so that every edge is drawn at its true [[td|tonal distance]]: a short edge is a simple ratio.
+Read right to left, each edge gives its [[intervalInversion|inversion]]: a perfect 4th, a minor 6th, a major 6th. Octaves aside, every note on the map is 3ᵃ·5ᵇ times home: a step right multiplies by 3 (a 5th and an octave) and a step up the slant by 5 (a major 3rd and two octaves), the 3rd and 5th [[harmonics|harmonics]]. The angle between the two axes is set so that every edge is drawn at its true [[td|tonal distance]]: a short edge is a simple ratio.
 
 ## Triangles are chords
 

@@ -99,7 +99,7 @@ It is clearest at an ending.
 
 :::intermediate Counting from the new lowest note {#recount} | C up to E is a 3rd. What is E up to C?
 
-A minor 6th. Move C up an octave and the same two notes are measured from the other end. That is the interval inversion of [[ch05]] ("A tie read upside down"): the two numbers add up to 9, and major trades with minor. 3 ↔ ♭6, ♭3 ↔ 6, 4 ↔ 5.
+A minor 6th: the same two notes, measured from the other end ([[kb:intervalInversion|inversion of an interval]]).
 
 Count each form of C from its own lowest note.
 
@@ -109,7 +109,7 @@ Count each form of C from its own lowest note.
 | first inversion | E G C | 1 ♭3 ♭6 | a minor 3rd and a minor 6th |
 | second inversion | G C E | 1 4 6 | a perfect 4th and a major 6th |
 
-A pair turns over when one of its notes moves an octave past the other. C–E, a 3, is now E–C, a ♭6. C–G, a 5, is now G–C, a 4. E–G, a ♭3, is now G–E, a 6.
+Each pair has turned over: C–E, a 3, is now E–C, a ♭6; C–G, a 5, is now G–C, a 4; E–G, a ♭3, is now G–E, a 6.
 
 Only root position has a 5th above its lowest note.
 

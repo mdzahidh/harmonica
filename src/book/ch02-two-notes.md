@@ -151,7 +151,7 @@ That is why this chapter's A is high on the neck. On the lowest strings the ear'
 | **sharp** | the half step and the major 7th | B♭ and G♯ |
 | **mild** | the whole step and the minor 7th | B and G |
 
-Each row is one pair of notes turned over ([[ch05]]). Put the A above the B♭ instead of below it, and the half step has become a major 7th. Do the same with A and B, and the whole step has become a minor 7th.
+Each row is one pair of notes turned over ([[kb:intervalInversion|inversion of an interval]]). Put the A above the B♭ instead of below it, and the half step has become a major 7th. Do the same with A and B, and the whole step has become a minor 7th.
 
 The tritone is in neither row. It is counted a dissonance, but neither sharp nor mild: Persichetti calls it ambiguous.
 

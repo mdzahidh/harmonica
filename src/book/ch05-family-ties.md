@@ -12,7 +12,7 @@ after:
   - hear which are calm, which are sweet and which grind
 terms: [interval, degree, tritone, interval-inversion, just-intonation, odd-limit]
 next: ch06
-absorbs: [intervals@twelve-frets, intervalTable@interval-table, fiveLimit@five-limit]
+absorbs: [intervals@twelve-frets, intervalTable@interval-table, fiveLimit@five-limit, intervalInversion@interval-inversion]
 ---
 
 ## Twelve frets, twelve relatives {#twelve-frets}
@@ -64,7 +64,7 @@ Over C: D is G's harmonic 3, and B is G's harmonic 5.
 
 ## Upside down: the 4, the ♭6 and the ♭7
 
-The 4 is not in the root's family. The root is in *its* family: C is F's harmonic 3. It is the same tie as the 5, read from the other end.
+The 4 is not in the root's family. The root is in *its* family: C is F's harmonic 3. It is the same tie as the 5, read from the other end: the 4 is the 5's inversion ([[kb:intervalInversion|inversion of an interval]]).
 
 The ♭6 is the 3 read upside down: C is A♭'s harmonic 5. And the ♭7 is the 2 read upside down: C is B♭'s grandchild.
 
@@ -121,13 +121,15 @@ The table's Tie column does this for every fret. A 9 is two 5ths (3 × 3) and a 
 
 :::
 
-:::intermediate A tie read upside down {#interval-inversion} | Why do a 5th and a 4th share one tie?
+:::intermediate Inversion of an interval {#interval-inversion} | What does an interval become when you turn it over?
 
-Go up a 5th from C and you reach G. Go *down* a 5th from C and you reach F, and F to the C above it is a 4th. So a 4th is a 5th measured from the other note. This is **interval inversion**.
+Put the lower note on top, an octave up, and the interval has turned over: that is its **inversion**. To name it:
 
-In frets the two add up to twelve: 7 + 5. In ratios they multiply to 2: 3/2 × 4/3 = 2. Folded, their two numbers trade places: 1 : 3 and 3 : 1.
+**Subtract the number from 9, and swap major with minor.** Perfect stays perfect, and the tritone inverts to itself (an augmented 4th becomes a diminished 5th).
 
-In the classical names the two numbers add up to 9, and the qualities trade: major with minor, augmented with diminished, while perfect stays perfect. A major 3rd inverts to a minor 6th.
+- The ♭3, a minor 3rd: 9 − 3 = 6, and minor becomes major: a major 6th.
+- The 4, a perfect 4th: 9 − 4 = 5, and perfect stays perfect: a perfect 5th.
+- The 7, a major 7th: 9 − 7 = 2, and major becomes minor: a minor 2nd, the ♭2.
 
 | An interval | and its inversion | Frets |
 |---|---|---|
@@ -138,7 +140,7 @@ In the classical names the two numbers add up to 9, and the qualities trade: maj
 | 7 | ♭2 | 11 + 1 |
 | ♭5 | ♭5 | 6 + 6 |
 
-Each pair is one tie. The tritone is its own inversion.
+{worked out} The frets add up to 12, and the ratios multiply to 2: 3/2 × 4/3 = 2. Folded, the two numbers trade places, 1 : 3 and 3 : 1, so each pair is one tie, read from either note.
 
 :::
 

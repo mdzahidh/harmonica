@@ -124,7 +124,7 @@ In C, by TD₁₂, every chord of the key is near: Am 3.17, Em 4.04, F and G 4.7
 
 Look again at the price list. The first three lines each name two intervals: an interval and its inversion, the same two notes with the other one on the bottom. The other lines hide a partner too: the whole step's is the minor 7th, the half step's the major 7th, and the tritone is its own.
 
-{worked out} That is no accident. Turning an interval over swaps its two numbers and adds a 2 (3/2 becomes 4/3); the 2 is struck out, and the odd limit stays the same ([[ch05]]).
+{worked out} That is no accident. Turning an interval over swaps its two numbers and adds a 2 (3/2 becomes 4/3); the 2 is struck out, and the odd limit stays the same ([[kb:intervalInversion|inversion of an interval]]).
 
 So the eleven intervals inside the octave fall into five groups: four by odd limit, and the tritone, which has no simple ratio near it.
 

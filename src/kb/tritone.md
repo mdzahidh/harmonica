@@ -5,7 +5,7 @@ group: Terms
 see: v7, sub, keyChords, readingMap
 ---
 
-The **tritone** spans three whole steps, 600¢ on the frets: an augmented 4th (C–F♯) or a diminished 5th (C–G♭). It splits the octave exactly in half, so it is its own [[inversion|inversion]].
+The **tritone** spans three whole steps, 600¢ on the frets: an augmented 4th (C–F♯) or a diminished 5th (C–G♭). It splits the octave exactly in half, so it is its own [[intervalInversion|inversion]].
 
 **In a key.** A major scale holds one: its 4 and 7 (F and B in C). They are the two ends of vii° (B D F), and the 3rd and 7th of V7 (G B D F). Each end sits a half step from a note of the home chord, so in V7 → I the B rises to C and the F falls to E: the pull home ([[v7]]).
 
