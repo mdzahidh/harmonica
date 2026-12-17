@@ -153,7 +153,8 @@ const tabs = H('div', { class: 'kb-tabs' }, tabList, tabRead);
 const PIN = 'tonnetz-book-pinned';
 let pinned = (() => { try { return localStorage.getItem(PIN) === '1'; } catch { return false; } })();
 const pinBtn = H('button', { type: 'button', class: 'kb-icon kb-pin' });
-const syncPin = () => { pinBtn.replaceChildren(svgIcon(pinned ? 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5' : 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5M2 14L14 2', 18));
+// (the mark says what a click does: a pin to pin the floating book, the pin struck through to unpin it)
+const syncPin = () => { pinBtn.replaceChildren(svgIcon(pinned ? 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5M2 14L14 2' : 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5', 18));
   pinBtn.setAttribute('aria-pressed', String(pinned)); pinBtn.setAttribute('aria-label', pinned ? 'Unpin the book' : 'Pin the book beside the app');
   pinBtn.title = pinned ? 'Unpin: the book floats again, and closes on a Show me' : 'Pin: keep the book open beside the app'; };
 syncPin();
