@@ -130,7 +130,7 @@ svg.book-ruler { touch-action: none; user-select: none; -webkit-user-select: non
 .book-figbox [hidden] { display: none !important; }
 
 /* ---- the intervals at a glance (F37): a table, its rows shaded by scale, the cell sounding lit */
-.book-ivt-scroll { overflow-x: auto; }
+.book-ivt-scroll { overflow-x: auto; padding-bottom: 12px; }   /* (an overlay scrollbar sits in this gap, clear of the legend) */
 table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.35; }
 .book-ivt th, .book-ivt td { padding: 6px 8px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
 .book-ivt thead th { font-size: 12px; font-weight: 600; color: var(--mute); border-bottom: 1.5px solid var(--line-strong); white-space: nowrap; }
@@ -140,7 +140,7 @@ table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-h
 .book-ivt .deg { font-weight: 700; }
 .book-ivt td.name { white-space: nowrap; }
 .book-ivt td.ratio { font-weight: 600; }
-.book-ivt td.harm { white-space: nowrap; }
+.book-ivt td.harm { min-width: 9.5em; }   /* (the family words wrap; the mark and its cents stay together) */
 .book-ivt td.muted { color: var(--mute); font-weight: 400; }
 .book-ivt-box { --ivt-up: #2f7d4a; --ivt-near: #9cc63b; --ivt-down: #f2cf3d; max-width: 36rem; }
 /* the harmonic marks: the root's harmonic, a green disc; the root is the note's, a gold square; near, a dashed ring */
@@ -153,7 +153,7 @@ table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-h
 .book-ivt-none { color: var(--mute); padding-left: 8px; margin-right: 8px; }
 .book-ivt-fam { font-size: 12.5px; color: var(--ink-2); }
 .book-ivt-fn { font-size: 0.75em; font-weight: 700; margin-left: 2px; color: var(--accent-strong); line-height: 0; }
-.book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 13px; color: var(--ink-2); }
+.book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
 .book-ivt-key { display: inline-flex; align-items: center; }
 .book-ivt-key .book-ivt-m { margin-right: 6px; }
 .book-ivt-notes { margin: 10px 0 0; padding-left: 1.4em; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }

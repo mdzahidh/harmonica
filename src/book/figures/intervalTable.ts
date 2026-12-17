@@ -18,7 +18,7 @@ import type { BookState } from './state';
 
 const DEGREE = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7', '8'];
 /** a parent named by its interval over the root (the 4 and the ♭6 are the two a sibling can have, odd parts ≤ 9) */
-const NAME: Record<number, string> = { 5: 'perfect 4th', 8: 'minor 6th' };
+const NAME: Record<number, string> = { 5: 'perfect\u00a04th', 8: 'minor\u00a06th' };   // (a name never breaks across lines)
 /** the fret against the pure note, in words: d = pure − fret; the pure note below the fret means the fret is sharp
  *  (the map's hover says the same d as "the pure note is … below it": againstFret) */
 export const fretWords = (d: number) => (Math.abs(d) < 0.05 ? 'exact' : `${Math.abs(d).toFixed(1)}¢ ${d < 0 ? 'sharp' : 'flat'}`);
