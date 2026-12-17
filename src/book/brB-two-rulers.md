@@ -154,7 +154,10 @@ It prices the interval between each note and the note it is linked to: not a pat
 
 **A change.** A sum of logs is the log of a product, so 2 to the power TD₁₂ is the product of the links' effective odd limits: C to G, 2^4.77 = 27.4 = 1 × 3.04 × 9.01. Divided by the number of notes, three for a triad, it is their geometric mean: 2^(4.77 ÷ 3) = 3.0.
 
-While both chords have three notes, dividing by three only rescales TD₁₂: every comparison and color is the same. A sum grows with the number of notes, so between a triad and a 7th chord a mean per note is one way to compare them, and the linking would need a rule for the extra note. The app compares triads only.
+So the sum is the total of the links' ranks, and between triads, three links each, dividing by three only rescales it: every comparison and color is the same.
+
+**Chords of different sizes.** A triad and a 7th chord cannot be linked one to one. The rule the model takes (not yet used by the app, which compares triads only): each note of the larger chord gets one partner in the smaller, a shared note is its own partner, and every note of the smaller chord is used, so a note may double, as in four-part writing, where a complete V7 resolves to a tonic with a tripled root. The least sum is the distance. Between equal sizes this is TD₁₂ as above. It is symmetric. Adding a note seldom lowers it, and then by little, since the added note has a link of its own to pay: of the dominant, major and minor 7th chords against triads that lack the 7th, one pair in eighteen comes out nearer than its triad, by at most 0.41 (C7 to C minor, 3.97 against 4.04, the B♭ giving a cheaper route to E♭). A mean per note falls in two pairs out of three: G7 to C would come out nearer than G to C only because the added F links by a cheap 5th. C to C7: C, E and G held, G to B♭, 2.46. G to C: 4.77. G7 to C: G held, B to E, D to G, F to C, 4.81.
+
 
 :::
 
@@ -169,6 +172,10 @@ The accounts that deal in keys say the opposite. On the circle of fifths G is on
 What is the model's own is its reason. To get from C to E, it sends C to G♯ and G to B. Each is a 3rd, and a 3rd is cheap. A hand would never play it that way: it would move C down one fret to B.
 
 So read TD₁₂ for what it is. It asks one question: how simple are the intervals between the notes of these two chords, at best? It does not know about keys, and it does not listen.
+
+By this ruler G7 to C is as near as G to C, and no nearer: the added F has a simple link of its own, a 5th to C. What makes V7 to I the stronger cadence is something this ruler does not measure: the tension of the tritone B–F and its release by two half steps onto C–E ([[ch11]]).
+
+{worked out} Tuned to G's harmonics 4 : 5 : 6 : 7, G7 is harmonics 12 : 15 : 18 : 21 of C, since G is C's harmonic 3. The G chord alone is already there, at 12 : 15 : 18; the 7th adds one more of C's harmonics, the remote 21, which the fret misses by 31¢.
 
 :::
 

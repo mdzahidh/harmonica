@@ -187,4 +187,42 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(brB).not.toMatch(/from the perfect consonances to the tritone|average class|the fair measure/);
     expect(brB).toContain('Putting it last is this model\'s doing');
   });
+  it('Breakout B: chords of different sizes, by the covering rule and the sum (decision 41), and V7 to I', () => {
+    // the covering rule, computed apart: each note of the larger chord gets one partner in the smaller; a shared note is
+    // its own; every note of the smaller is used; the least sum. Equal sizes: TD₁₂ itself
+    const cover = (A: number[], B: number[]) => {
+      const [X, Y] = A.length >= B.length ? [A, B] : [B, A]; let best = Infinity;
+      const rec = (i: number, acc: number, used: number[]) => {
+        if (acc >= best) return;
+        if (i === X.length) { if (Y.every(y => used.includes(y))) best = acc; return; }
+        for (const y of Y.includes(X[i]) ? [X[i]] : Y) rec(i + 1, acc + (X[i] === y ? 0 : etdFret[mod(y - X[i], 12)]), [...used, y]);
+      };
+      rec(0, 0, []); return best;
+    };
+    const pc = (n: string) => pts(n).map(fret), with7 = (n: string, z: number) => [...pc(n), z];
+    for (const a of ['C', 'Dm', 'Em', 'G', 'C♯m', 'B♭']) for (const b of ['C', 'Am', 'F', 'Fm']) expect(cover(pc(a), pc(b))).toBeCloseTo(td12(pts(a), pts(b)).total, 9);
+    const C7 = with7('C', 10), G7 = with7('G', 5);
+    expect(f2(cover(pc('C'), C7))).toBe('2.46'); expect(cover(C7, pc('C'))).toBeCloseTo(cover(pc('C'), C7), 12);
+    expect(f2(cover(pc('G'), pc('C')))).toBe('4.77'); expect(f2(cover(G7, pc('C')))).toBe('4.81');
+    expect(f2(cover(C7, pc('Cm')))).toBe('3.97'); expect(f2(cover(pc('C'), pc('Cm')))).toBe('4.04');
+    for (const s of ['C to C7: C, E and G held, G to B♭, 2.46', 'G to C: 4.77', 'G7 to C: G held, B to E, D to G, F to C, 4.81', 'by at most 0.41 (C7 to C minor, 3.97 against 4.04', 'one pair in eighteen', 'A mean per note falls in two pairs out of three'])
+      expect(brB, s).toContain(s);
+    // the counts: dominant, major and minor 7th chords against major and minor triads lacking the 7th
+    let n = 0, sum = 0, mean = 0, most = 0;
+    for (let r = 0; r < 12; r++) for (const [k, z] of [['', 10], ['', 11], ['m', 10]] as const) for (let t = 0; t < 12; t++) for (const tk of ['', 'm'] as const) {
+      const X = chord(r, k).map(fret), Y = chord(t, tk).map(fret), w = mod(r + z, 12);
+      if (Y.includes(w)) continue;
+      n++; const a = cover(X, Y), b = cover([...X, w], Y);
+      if (b < a - 1e-9) sum++; if (b / 4 < a / 3 - 1e-9) mean++; most = Math.max(most, a - b);
+    }
+    expect([n, sum, mean]).toEqual([648, 36, 420]); expect(36 * 18).toBe(648); expect(mean / n).toBeGreaterThan(0.6); expect(most.toFixed(2)).toBe('0.41');
+    // the mean would call G7 to C nearer than G to C
+    expect(cover(G7, pc('C')) / 4).toBeLessThan(cover(pc('G'), pc('C')) / 3);
+    // V7 to I: what the ruler does not measure, said; G7 tuned is C's harmonics 12 : 15 : 18 : 21
+    expect(brB).toContain('What makes V7 to I the stronger cadence is something this ruler does not measure');
+    expect(brB).toContain('G7 is harmonics 12 : 15 : 18 : 21 of C');
+    expect([4, 5, 6, 7].map(h => 3 * h)).toEqual([12, 15, 18, 21]);
+    expect(Math.abs(1200 * Math.log2(7 / 4) - 1000)).toBeCloseTo(31.2, 1);
+    expect(brB).not.toMatch(/never lowers it/);
+  });
 });
