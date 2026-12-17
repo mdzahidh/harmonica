@@ -226,6 +226,9 @@ function placeFloat() {
   drawer.style.width = `${Math.round(Math.max(Math.min(BOOK_MIN, r.width - 16), Math.min(bookW, r.width - 16)))}px`;
 }
 addEventListener('resize', placeFloat);
+// the app's layout moves under it (unpinned, the app takes the window back; the panel folds or opens): the floating
+// book follows the map's box again, so it is never left where the map was
+new ResizeObserver(() => { if (!drawer.hidden) requestAnimationFrame(placeFloat); }).observe(document.body);
 // its right edge drags for its width, as the panel's left edge does; a double-click, or Enter, gives the usual width
 const bookEdge = H('div', { class: 'kb-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The book’s width', tabindex: '0',
   title: 'Drag to change the width; double-click for the usual width' });
