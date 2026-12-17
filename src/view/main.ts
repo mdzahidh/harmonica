@@ -10,7 +10,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
-import { bookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setWidget, term } from './kbLink';
+import { bookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -250,7 +250,30 @@ const MAP_MIN = 700;
 const rcFold = H('button', { type: 'button', class: 'rc-fold' });
 const rcEdge = H('div', { class: 'rc-edge', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'The panel’s width', tabindex: '0',
   title: 'Drag to change the width; double-click for the usual width' });
-const rightCol = H('div', { class: 'rightcol folded' }, rcEdge, rcFold, H('span', { class: 'rc-label', 'aria-hidden': 'true' }, 'Details'), panel);
+// the book pinned on a laptop (F62): a tab of this panel. Its tabs: Details (the panel's own) and the book; picked
+// out while the book is in front, Details gets a dot
+const tabDetails = H('button', { type: 'button', class: 'rc-tab', 'aria-pressed': 'false' }, 'Details');
+const tabBook = H('button', { type: 'button', class: 'rc-tab', 'aria-pressed': 'true' }, bookIcon(16), 'Book');
+const rcTabs = H('div', { class: 'rc-tabs', role: 'tablist', hidden: '' }, tabDetails, tabBook);
+const rightCol = H('div', { class: 'rightcol folded' }, rcEdge, rcFold, H('span', { class: 'rc-label', 'aria-hidden': 'true' }, 'Details'), rcTabs, panel);
+let bookTab = false, bookFront = false;
+const BOOK_W = 544;   // the book's width (kb.ts PIN_W): while it is in front, the panel is at least as wide
+function setFront(book: boolean) {
+  bookFront = book;
+  tabBook.setAttribute('aria-pressed', String(book)); tabDetails.setAttribute('aria-pressed', String(!book));
+  if (!book) tabDetails.classList.remove('new');
+  document.documentElement.classList.toggle('kb-away', bookTab && !book);
+  rightCol.classList.toggle('book-front', bookTab && book);
+  sizePanel();
+  requestAnimationFrame(() => requestAnimationFrame(() => dispatchEvent(new Event('kb-relayout'))));
+}
+tabDetails.addEventListener('click', e => { e.stopPropagation(); setFront(false); });
+tabBook.addEventListener('click', e => { e.stopPropagation(); setFront(true); });
+addEventListener('kb-tab', e => {
+  bookTab = (e as CustomEvent<boolean>).detail; rcTabs.hidden = !bookTab;
+  if (bookTab && !panelOpen) setPanel(true);
+  setFront(bookTab);
+});
 let panelOpen = false;
 function setPanel(open: boolean) {
   panelOpen = open;
@@ -264,7 +287,8 @@ function setPanel(open: boolean) {
 const sizePanel = () => {
   // never so wide that the map's column (and the neck under it) falls under MAP_MIN (F62): the panel stops there
   const most = Math.max(300, Math.min(innerWidth * 0.6, stage.clientWidth - 14 - MAP_MIN));
-  const w = settings.panelW === null ? '' : `${Math.round(Math.max(300, Math.min(settings.panelW, most)))}px`;
+  const want = bookTab && bookFront ? Math.max(BOOK_W, settings.panelW ?? 0) : settings.panelW;   // (the book in front: its width)
+  const w = want === null ? '' : `${Math.round(Math.max(300, Math.min(want, most)))}px`;
   if (panelOpen) { if (w) stage.style.setProperty('--rw', w); else stage.style.removeProperty('--rw'); }
   else stage.style.setProperty('--rw', '44px');
   requestAnimationFrame(fitPanels);
@@ -295,7 +319,7 @@ new MutationObserver(() => {
   const only = panel.childElementCount === 1 && panel.firstElementChild!.classList.contains('hint');
   if (only || !panel.childElementCount) { openedFor = ''; return; }
   const k = [settings.mode, home.join(), typed?.name, selected ? triadOf(selected).names.join() + triadOf(selected).kind : '', selNote?.join(), bluesChord, bluesBarIdx].join('|');
-  if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); }
+  if (k !== openedFor) { openedFor = k; if (!panelOpen) setPanel(true); if (bookTab && bookFront) tabDetails.classList.add('new'); }
 }).observe(panel, { childList: true });
 
 function dockChrome() {
@@ -1435,6 +1459,11 @@ const roomForBook = () => {
 addEventListener('kb-pinned', e => { bookW = (e as CustomEvent<number>).detail; roomForBook(); });
 addEventListener('resize', () => { if (bookW) roomForBook(); });
 setFloat(() => { if (!wide.matches) return null; const r = mapwrap.getBoundingClientRect(); return r.width > 400 && r.height > 300 ? r : null; });
+setPanelBox(() => {
+  if (!wide.matches || !panelOpen || rcTabs.hidden) return null;
+  const r = rightCol.getBoundingClientRect(), t = rcTabs.getBoundingClientRect();
+  return new DOMRect(r.left, t.bottom + 6, r.width, r.bottom - t.bottom - 6);
+});
 
 
 

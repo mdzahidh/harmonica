@@ -710,6 +710,18 @@ html.kb-float .kb-pin:not([hidden]) { display: grid; }
 .kb-pin[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); border-radius: 8px; }
 /* pinned: a column at the screen's left, full height; the app is laid out beside it */
 html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: var(--book-w, 544px); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; }
+/* the book pinned on a laptop (F62): a tab of the right panel, laid in the panel's box under its tabs */
+.rc-tabs[hidden] { display: none; }
+.rc-tabs { display: flex; gap: 4px; padding: 6px 48px 0 6px; flex: none; }
+.rc-tab { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; font: inherit; font-size: var(--fs-ui); font-weight: 600; color: var(--mute);
+  background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.rc-tab:hover { background: var(--soft); color: var(--ink); }
+.rc-tab[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); }
+.rc-tab.new::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--home); }   /* something new under Details */
+.rightcol.book-front > .panel { visibility: hidden; }
+html.kb-tabbed .kb { box-shadow: none; z-index: 8; }
+html.kb-away .kb { display: none; }
+html.kb-tabbed .kb-edge { display: none; }   /* (its width is the panel's: the panel's own edge drags it) */
 html.kb-pinned body { margin-left: var(--book-w, 544px); }
 /* the book's right edge drags for its width (F62), as the panel's left edge does */
 .kb-edge { display: none; }

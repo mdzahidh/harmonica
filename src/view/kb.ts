@@ -210,13 +210,27 @@ const BOOK_MIN = 460, APP_MIN = 1100, BW = 'tonnetz-book-width';
 let bookW = (() => { try { const v = Number(localStorage.getItem(BW)); return v >= BOOK_MIN ? v : PIN_W; } catch { return PIN_W; } })();
 /** pinning needs room: the column at its narrowest, and beside it at least the app's own wide layout */
 const PIN_MIN = PIN_W + APP_MIN;
-const pinnedNow = () => document.documentElement.classList.contains('kb-pinned');
+const pinnedNow = () => document.documentElement.classList.contains('kb-pinned') || document.documentElement.classList.contains('kb-tabbed');
 let pinnedW = 0;
+/** pinned where there is no room for its column (a laptop, F62): the book is a tab of the right panel, in its box */
+let panelBox: () => DOMRect | null = () => null, inTab = false;
+export const setPanelBox = (f: () => DOMRect | null) => { panelBox = f; };
 function placeFloat() {
   const r = drawer.hidden || !(wantFloat || pinned) ? null : floatBox(), on = !!r, roomy = innerWidth >= PIN_MIN, pin = on && pinned && roomy;
-  pinBtn.hidden = !roomy;
+  const tab = on && pinned && !roomy;
+  pinBtn.hidden = false;
   document.documentElement.classList.toggle('kb-float', on);
   document.documentElement.classList.toggle('kb-pinned', pin);
+  document.documentElement.classList.toggle('kb-tabbed', tab);
+  if (tab !== inTab) { inTab = tab; dispatchEvent(new CustomEvent('kb-tab', { detail: tab })); }   // the app shows its tabs, or takes them away
+  const p = tab ? panelBox() : null;
+  if (p) {
+    drawer.setAttribute('aria-modal', 'false');
+    if (pinnedW) { pinnedW = 0; dispatchEvent(new CustomEvent('kb-pinned', { detail: 0 })); }
+    document.documentElement.style.removeProperty('--book-w');
+    Object.assign(drawer.style, { left: `${Math.round(p.left)}px`, top: `${Math.round(p.top)}px`, width: `${Math.round(p.width)}px`, height: `${Math.round(p.height)}px` });
+    return;
+  }
   drawer.setAttribute('aria-modal', String(!on));
   const w = pin ? Math.round(Math.max(BOOK_MIN, Math.min(bookW, innerWidth - APP_MIN))) : 0;
   if (pin) document.documentElement.style.setProperty('--book-w', `${w}px`); else document.documentElement.style.removeProperty('--book-w');
@@ -227,6 +241,7 @@ function placeFloat() {
   drawer.style.width = `${Math.round(Math.max(Math.min(BOOK_MIN, r.width - 16), Math.min(bookW, r.width - 16)))}px`;
 }
 addEventListener('resize', placeFloat);
+addEventListener('kb-relayout', () => { if (!drawer.hidden) placeFloat(); });   // (the app moved the panel's box)
 // the app's layout moves under it (unpinned, the app takes the window back; the panel folds or opens): the floating
 // book follows the map's box again, so it is never left where the map was
 new ResizeObserver(() => { if (!drawer.hidden) requestAnimationFrame(placeFloat); }).observe(document.body);
@@ -321,7 +336,8 @@ export function close() {
   leave(); leave = () => {}; stopAll(); closeCard();
   drawer.hidden = true; scrim.hidden = true; wantFloat = false;
   const was = pinnedNow();
-  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-pinned');
+  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-pinned', 'kb-tabbed');
+  if (inTab) { inTab = false; dispatchEvent(new CustomEvent('kb-tab', { detail: false })); }
   document.documentElement.style.removeProperty('--book-w');
   if (was || pinnedW) { pinnedW = 0; dispatchEvent(new CustomEvent('kb-pinned', { detail: 0 })); }
   (opener as HTMLElement | null)?.focus?.();

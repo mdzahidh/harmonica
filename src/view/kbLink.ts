@@ -14,7 +14,7 @@ let book: Book | null = null, loading: Promise<Book> | null = null;
 const widgets: [string, (el: HTMLElement) => void][] = [];
 let facts: ((id: string) => string) | null = null;
 let hooks: { level: () => Level; show: ChapterHooks['show'] } | null = null;
-let float: (() => DOMRect | null) | null = null;
+let float: (() => DOMRect | null) | null = null, panelBox: (() => DOMRect | null) | null = null;
 
 /** load the book once (the background preload and a first click share one load) */
 export function loadBook(): Promise<Book> {
@@ -23,6 +23,7 @@ export function loadBook(): Promise<Book> {
     if (facts) m.setFacts(facts);
     if (hooks) m.setBook(hooks);
     if (float) m.setFloat(float);
+    if (panelBox) m.setPanelBox(panelBox);
     book = m;
     return m;
   });
@@ -40,6 +41,8 @@ export const setFacts = (f: (id: string) => string) => { facts = f; book?.setFac
 export const setBook = (h: { level: () => Level; show: ChapterHooks['show'] }) => { hooks = h; book?.setBook(h); };
 /** where the book floats on a wide screen: the map's box (F62), or null for the full drawer */
 export const setFloat = (f: () => DOMRect | null) => { float = f; book?.setFloat(f); };
+/** where a pinned book goes where there is no room for its column (a laptop, F62): the right panel's box, under its tabs */
+export const setPanelBox = (f: () => DOMRect | null) => { panelBox = f; book?.setPanelBox(f); };
 
 // the spinner while the book arrives (one spinning ring with a short label: the app's busy sign)
 let wait: HTMLElement | null = null;
