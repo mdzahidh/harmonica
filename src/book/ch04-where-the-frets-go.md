@@ -124,20 +124,15 @@ Each fret as a fraction of the string from the nut, against the nearest simple f
 | 19 | 0.6663 | 2/3 = 0.6667 | 2.0 |
 | 24 | 0.7500 | 3/4 = 0.7500 | 0 |
 
-The half and the three-quarter point are exact: a fret there gives an octave or two. The third, the two-thirds and the quarter miss by a fiftieth of a fret: a fret there would give a pure 5th or a pure 4th. The fifth misses by a seventh of a fret: a fret there would give a pure major 3rd.
+The half and the three-quarter point are exact: a fret there gives an octave or two. The third, the two-thirds and the quarter miss by a fiftieth of a fret: a fret there would give a pure 5th or a pure 4th. The fifth misses by a seventh of a fret: a fret there would give a pure major 3rd, and that miss is the price [[ch06]] explains.
 
 :::
 
 :::advanced One fact, seen twice | Why does the chime fall short of the 4th fret by just the amount by which the 4th fret is sharp?
 
-The point 1/n of the way along the string does two jobs. It is where harmonic n chimes (Chapter 1). And a fret placed there would leave (n − 1)/n of the string, so it would raise the pitch by the ratio n/(n − 1).
+The point 1/n of the way along the string does two jobs. It is where harmonic n chimes ([[ch01]]). And a fret placed there would leave (n − 1)/n of the string, so it would raise the pitch by the ratio n/(n − 1).
 
-| The point | Harmonic that chimes there | A fret there would give |
-|---|---|---|
-| 1/2 | 2 | 2/1, the octave |
-| 1/3 | 3 | 3/2, a pure 5th |
-| 1/4 | 4 | 4/3, a pure 4th |
-| 1/5 | 5 | 5/4, a pure major 3rd |
+So the points 1/2, 1/3, 1/4 and 1/5, where harmonics 2 to 5 chime, are also where a fret would give 2/1, the octave; 3/2, a pure 5th; 4/3, a pure 4th; and 5/4, a pure major 3rd.
 
 So "the chime falls short of the 4th fret" and "the 4th fret is sharper than a pure major 3rd" are one fact. The gap is 13.7¢ either way.
 
@@ -154,14 +149,6 @@ A string of 648 mm (25.5 inches), nut to saddle. That length is the guitar's **s
 | Fret 7 | 215.5 mm | a third: 216.0 mm | 0.5 mm |
 | Fret 12 | 324.0 mm | a half: 324.0 mm | none |
 | Fret 4 | 133.7 mm | a fifth: 129.6 mm | 4.1 mm |
-
-## Now on your guitar
-
-A tape measure helps.
-
-1. **The middle.** Measure from the nut to the 12th fret, then from the 12th fret to the saddle. They match, give or take a few millimeters at the saddle.
-2. **A third.** Measure to the 7th fret and compare it with a third of the whole string.
-3. **The gap.** Find the chime of harmonic 5 near the 4th fret by ear, as in Chapter 1, and look where your finger is: about 4 mm on the nut side of the wire.
 
 ## What this changes
 
@@ -182,19 +169,20 @@ The equal steps have a price, and you have seen it: a fret that sits a little of
 ## Try it
 
 - **Ear** On the ruler, slide up from the nut with your eyes shut and stop where you hear the octave. Look where you are. (The middle.)
-- **Neck** Measure nut to 12th fret and 12th fret to saddle. How much longer is the second? (A few millimeters: the compensation.)
+- **Neck** With a tape measure, measure nut to 12th fret and 12th fret to saddle. How much longer is the second? (A few millimeters: the compensation.)
 - **Neck** Measure to the 7th fret and compare it with a third of the string. *(Intermediate)*
+- **Neck** Find the chime of harmonic 5 near the 4th fret by ear, as in [[ch01]], and look where your finger is. (About 4 mm on the nut side of the wire.)
 - **Figure** On the ruler, slide to a third of the string and read how far you are from fret 7. (0.02 of a fret: a fiftieth.)
 - **Figure** On the evenly spaced ruler, between which two wires does the octave fall? (The 8th and the 9th.) *(Intermediate)*
 - **Figure** On the ruler, read the gap at a fifth of the string. Then say the same gap as a pure major 3rd against its fret. (13.7¢ both ways.) *(Advanced)*
 
 ## In short
 
-{worked out} Fret k lies where the string left is 2^(−k/12) of the whole: each fret removes one part in 17.817 of what remains. The string's half, third and quarter fall on or within a fiftieth of a fret of frets 12, 7 and 5; its fifth falls a seventh of a fret short of fret 4.
+{worked out} Each fret removes the same fraction of the string left, about one eighteenth, twelve times to the halfway point; the string's half, third and quarter fall on or within a fiftieth of a fret of frets 12, 7 and 5, and its fifth falls visibly short of fret 4.
 
 {hearing research} Pitch is heard by proportion: equal steps of pitch are equal ratios of frequency.
 
-{practice} Twelve equal steps to the octave is the layout guitars use, and [[ch06]] is why. Makers set the saddle back a little to compensate for the stretch of a fretted string, and build to different scale lengths.
+{practice} Guitars use twelve equal steps to the octave ([[ch06]] says why), with the saddle set back a little for the stretch of a fretted string.
 
 <!-- sources (checked 2026-12-15):
 - Vincenzo Galilei and the 18:17 semitone for fretting the lute: https://en.wikipedia.org/wiki/Equal_temperament ("Galilei used the 18:17 ratio for fretting the lute"); Ian Stewart, Gresham lecture, https://www.gresham.ac.uk/sites/default/files/04oct95ianstewart_faggotsfretfulfiasco.pdf ("In 1581 Vincenzo Galilei ... advocated the approximation 18/17"). The sources differ on the book and year (Dialogo, 1581, or Fronimo, 1584), so the text says "in the 1580s".

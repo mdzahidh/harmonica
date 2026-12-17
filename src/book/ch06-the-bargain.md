@@ -17,9 +17,11 @@ absorbs: [tuning@just-and-equal]
 
 ## Why not build it pure?
 
-Five chapters have said the same thing: pure intervals agree, and your frets miss them by a little. The obvious fix is to move the frets.
+Play an open E chord and lower the G string a touch, until the chord goes still. You have lowered its 3, the G♯, until it sits an octave under the low E string's own harmonic 5. Now, without retuning, play an open C chord. The same open G is this chord's 5, and it has gone sour.
 
-So try to build that guitar. It fails, for two reasons, and the way it fails is the most useful thing in this part of the book.
+No setting of that string is right for both chords. So why not move the frets, and build a guitar that plays everything pure?
+
+Try to build it. It fails, for two reasons, and the way it fails is the most useful thing in this part of the book.
 
 ## The loop that sinks
 
@@ -39,9 +41,7 @@ Nothing was played wrong. Every chord was perfect. The loop itself does not clos
 
 ## One note that has to be two
 
-The culprit is a single note: the D.
-
-The G chord wants its D a pure 5th above G. The D minor chord wants its D a pure 5th below A. Those are two different pitches, about a fifth of a fret apart. One fret cannot be both.
+The culprit is a single note: the D. The G chord wants its D a pure 5th above G; the D minor chord wants its D a pure 5th below A. Those are two different pitches, about a fifth of a fret apart, and one fret cannot be both ([[ch10]] follows them through the key).
 
 So even the seven pure notes of one key hide a sour 5th, from D up to A, a fifth of a fret narrow.
 
@@ -52,13 +52,9 @@ So even the seven pure notes of one key hide a sour 5th, from D up to A, a fifth
 
 Over a C of 1, G is 3/2 and A is 5/3. The D a pure 5th above G is 3/2 × 3/2 = 9/4: an octave down, 9/8 (203.9¢). The D a pure 5th below A is 5/3 ÷ 3/2 = 10/9 (182.4¢).
 
-Fold out the 2s ([[ch03]]). C and the first D are 8 : 9, which is 1 : 9: C's own harmonic 9. C and the second are 9 : 10, which is 9 : 5, with no 1: harmonics 9 and 5 of a B♭.
-
 Their ratio is 9/8 ÷ 10/9 = **81/80**, which is 21.5¢. This small interval is the **syntonic comma**. A **comma** is the gap between two pure routes to what should be the same note.
 
-So a fret is not one fixed ratio. The 2's fret stands for both Ds, and that is why the app's map has two places for it ([[ch08]]).
-
-Choose the higher D and the G chord is pure, but D minor's ♭3 (D to F) is 32/27, 294.1¢, where a pure one is 6/5, 315.6¢, and its 5th (D to A) is the sour 40/27. Choose the lower D and D minor is pure, but G's 5th is a comma narrow. Either way one chord pays the whole 21.5¢.
+So a fret is not one fixed ratio: the 2's fret stands for both Ds, and the map has two places for it ([[ch08]]). Whichever D you choose, one of the two chords pays the whole 21.5¢ ([[ch10]]).
 
 :::
 
@@ -82,12 +78,7 @@ The mathematician Giovanni Battista Benedetti showed this kind of drift, a comma
 
 :::advanced The sour 5th in the pure scale | Are all six perfect 5ths of a pure major scale pure?
 
-Five are. The pure major scale over C is 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8.
-
-| 5th | Ratio | Cents |
-|---|---|---|
-| F–C, C–G, G–D, A–E, E–B | 3/2 | 702.0 |
-| D–A | 5/3 ÷ 9/8 = 40/27 | 680.4 |
+Five are. The pure major scale over C is 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8. F–C, C–G, G–D, A–E and E–B are all 3/2, 702.0¢. D–A is 5/3 ÷ 9/8 = 40/27, 680.4¢.
 
 D–A is narrower than 3/2 by 81/80, the same 21.5¢: the loop's fault, seen standing still. On the D of the open 4th string, 146.83 Hz, it beats 5.4 times a second: 3 × 146.83 = 440.49 against 2 × 217.53 = 435.06.
 
@@ -111,6 +102,8 @@ Here is what it costs.
 
 ::figure price-list
   > Each interval as two marks on one scale: where the pure interval is, and where the fret is. The octave costs nothing. The 5th and the 4th are off by a whisker. The 3rds and 6ths are off by about a seventh of a fret.
+
+The octave is exact, and the 5th and the 4th miss by a fiftieth of a fret. The 3rds and 6ths pay the bill. The major 3rd's fret is about a seventh of a fret (14¢) sharp of pure, and the others are off by about as much.
 
 So nobody plays out of tune by fretting cleanly. The small shimmer in a major chord is the instrument working as designed.
 
@@ -159,19 +152,11 @@ The loop, one chord at a time, following only what moves.
 4. **G.** Keep that D as the chord's 5. Then G itself must be a pure 5th below it: a fifth of a fret lower than the G you began with.
 5. **C.** Home is a pure 5th below the new G. So home is a fifth of a fret low too.
 
-## Now on your G string
-
-1. Play an open E chord. Lower the G string a touch, until the chord goes still. You have lowered its 3, the G♯, until it sits an octave under the low E string's own harmonic 5.
-2. Without retuning, play an open C chord. The same open G string is this chord's 5, and now it is sour.
-3. Retune with your tuner.
-
-No setting of that string is right for both chords. Every guitarist has fought this string. Now you know it is not your ear, and not your guitar.
-
 ## What this changes
 
-It ends a worry: the guitar is not wrong. It explains a skill: why good players bend, shade and sweeten.
+Every guitarist has fought that G string. It is not your ear, and not your guitar: it is the bargain, and it explains why good players bend, shade and sweeten.
 
-And it says what the app's two main pictures are to each other. The map draws the pure ties. The neck plays the bargain.
+It also says what the app's two main pictures are to each other. The map draws the pure ties. The neck plays the bargain.
 
 ::show map key=C chord=G
   > Opens the map in the key of C with the G chord picked. Its D is the note this chapter was about.
@@ -184,18 +169,16 @@ You have found a crack inside a single key: one 5th that will not come out pure.
 
 - **Ear** Run the loop pure, then on the frets. In which one does home sink? (Pure.)
 - **Ear** Play "Hear a pure 5th, then the pure scale's D to A" with your eyes shut. Which one beats? (The second.) *(Intermediate)*
-- **Neck** Do the G-string experiment. Then retune, play the E chord again, and listen for the shimmer of its 3 that you had tuned away.
+- **Neck** Do the G-string experiment of the opening. Then retune with your tuner, play the E chord again, and listen for the shimmer of its 3 that you had tuned away.
 - **Neck** Check your tuning with the 5th-fret and 7th-fret chimes of neighboring strings. On a well-tuned guitar they swell slowly; they do not stand still. *(Intermediate)*
 - **Neck** With a slide, or a bend from the fret below, find the pure major 3rd over an open string by ear: the place where the beat stops. *(Advanced)*
 - **Figure** In the loop figure, run five laps pure and read the needle. (A little more than a whole fret low.)
 
 ## In short
 
-{worked out} A loop of pure chords with shared notes held comes home about a fifth of a fret low. A pure major scale has one 5th, from its 2 to its 6, that is narrow by the same amount. Twelve equal half steps close everything, and cost a fiftieth of a fret on 5ths and 4ths and about a seventh of a fret on 3rds and 6ths.
+{worked out} Pure tuning does not close: a loop of pure chords with shared notes held comes home about a fifth of a fret low. Twelve equal half steps close everything, at a fiftieth of a fret on 5ths and 4ths and about a seventh of a fret on 3rds and 6ths.
 
-{hearing research} Nothing new: the beats are Chapter 2's, and the ear's tolerance in Chapter 3 is why the bargain is bearable.
-
-{practice} Twelve equal frets is the bargain guitars strike. Sweetening intervals by ear, where the instrument or the technique allows it, is part of playing well.
+{practice} Twelve equal frets is the bargain guitars strike; sweetening intervals by ear, where the instrument allows it, is part of playing well.
 
 <!-- sources (checked 2026-12-15):
 - Benedetti: two letters to Cipriano de Rore (the first dated 1563), printed in Diversarum speculationum mathematicarum & physicorum liber (Turin, 1585), pp. 277-83; the second shows "that using Just ratios would cause the pitch to rise by a comma for each repetition of the two-measure pattern": Duffin, Music Theory Online 12.3 (2006), https://mtosmt.org/issues/mto.06.12.3/mto.06.12.3.duffin.html . ("Comma pump" is a modern term, and the text says so.)

@@ -17,16 +17,16 @@ absorbs: [comma@commas]
 
 ## Further out
 
-[[ch06]] found a crack inside one key. Follow it outward.
+Play C, then climb by 5ths: C, G, D, A, E, B, and on. After twelve of them the letters come round to C again, and on your neck so does the note. Do twelve *pure* 5ths come home too? Follow [[ch06]]'s crack outward and find out.
 
-The little grid you drew in [[ch05]] has no edge. A step right is a pure 5th, a step up the slant is a pure major 3rd, and you can keep stepping as long as you like.
+The grid you drew in [[ch05]] has no edge. A step right is a pure 5th, a step up the slant is a pure major 3rd, and you can keep stepping as long as you like.
 
 ::figure walk
   > The grid of Chapter 5, carried on in every direction, with home in the middle. Step with the arrows, or click any point. The dial shows how far that pitch is from the nearest octave of home. Try the three marked walks, then try to find a point where the dial reads zero.
 
 ## Twelve steps right
 
-On your neck, twelve 5ths bring you home: twelve times seven frets is 84 frets, exactly seven octaves.
+On your neck, twelve 5ths are twelve times seven frets: 84 frets, exactly seven octaves.
 
 On the pure grid they do not. Twelve pure 5ths overshoot home by about a quarter of a fret.
 
@@ -103,7 +103,7 @@ What each miss sounds like, with home on the A of 220 Hz:
 | twelve 5ths | 223.0 Hz | home, 220 Hz | 3.0 |
 | three major 3rds | 429.7 Hz | home's octave, 440 Hz | 10.3 |
 
-And on your guitar, tuned by chimes as below: the high E string comes out at 329.63 × 80/81 = 325.56 Hz, against the low E string's harmonic 4 at 329.63 Hz. That is 4.1 beats a second.
+And on your guitar, tuned by chimes (Try it): the high E string comes out at 329.63 × 80/81 = 325.56 Hz, against the low E string's harmonic 4 at 329.63 Hz. That is 4.1 beats a second.
 
 :::
 
@@ -115,19 +115,6 @@ Twelve 5ths against seven octaves.
 2. To fold that back down next to home you halve it. Nineteen halvings come closest: 2 multiplied by itself nineteen times is 524,288.
 3. 531,441 is odd. 524,288 is even. They differ by a little over 1 percent.
 4. In pitch, that is about a quarter of a fret, and no further halving or doubling will ever make it nothing.
-
-## Now on your guitar
-
-Tune the old way, by chimes only. Start from a low E string you trust.
-
-1. Sound the low E string's chime over the 5th fret and the A string's chime over the 7th fret. Turn the A string's peg until the beat stops.
-2. Do the same from A to D, and from D to G.
-3. From G to B, use the G string's chime just short of the 4th fret against the B string's chime over the 5th fret.
-4. From B to high E, 5th fret against 7th fret again.
-
-Every neighboring pair is now pure. Play the two E strings together. The high one is flat, by a fifth of a fret.
-
-The comma was hiding between your outer strings all along. Now retune with your tuner.
 
 ## What this changes
 
@@ -143,14 +130,12 @@ An endless grid will not fit on a screen, and your neck has only twelve notes. S
 ## Try it
 
 - **Ear** Play "Hear twelve pure 5ths arrive, beside home". Is the arrival above home or below it? (Above.)
-- **Neck** Tune by chimes as above, and listen to the two E strings together.
+- **Neck** Tune the old way, by chimes only, from a low E string you trust. For each pair of neighboring strings, sound the lower string's chime over the 5th fret against the upper string's over the 7th, and turn the upper peg until the beat stops; from G to B, use the G string's chime just short of the 4th fret against the B string's over the 5th. Every neighboring pair is now pure. Play the two E strings together. (The high one is flat, by a fifth of a fret: the comma was hiding between your outer strings. Retune with your tuner.)
 - **Neck** Before you play the two E strings together, predict the beat. (About four a second.) *(Advanced)*
 - **Figure** In the walk figure, hunt for a point within two cents of home. (Eight steps right and one step up.)
 
 ## In short
 
-{worked out} All of it. A point of the grid is some 3s and 5s multiplied together, and an octave of home is 2s multiplied together; the two are never equal. Twelve pure 5ths miss by about a quarter of a fret, three pure major 3rds by nearly half a fret, and four 5ths against a major 3rd by a fifth of a fret.
+{worked out} A point of the grid is some 3s and 5s multiplied together, and an octave of home is 2s multiplied together, so no walk ever lands. The near-misses are the commas: twelve pure 5ths miss by about a quarter of a fret, three pure major 3rds by nearly half a fret.
 
-{hearing research} None.
-
-{practice} The commas' names are the standard ones. Tuning by chimes is an old habit, and it leaves a comma between the outer strings; a tuner sets every string to the frets' own pitches.
+{practice} The commas' names are the standard ones. Tuning by chimes leaves a comma between the outer strings; a tuner sets every string to the frets.
