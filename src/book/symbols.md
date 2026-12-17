@@ -58,9 +58,9 @@ an inversion as a slash chord (C/E), never as a numeral over a bass note.
 |---|---|---|---|---|
 | I, IV, V {#roman-numeral} | "one", "four", "five" | a Roman numeral: the chord that stands on that note of the key's scale. A capital numeral is a major chord | in C: I is C, IV is F, V is G | [[ch09]], story |
 | ii, iii, vi | "two", "three", "six" | a small numeral is a minor chord | in C: ii is Dm, iii is Em, vi is Am | [[ch10]], story |
-| vii°, ii° | "seven diminished" | ° after a numeral: the diminished chord on that note | in C: vii° is B°; in A minor: ii° is B° | [[ch10]], story |
-| ♭III, ♭VI, ♭VII | "flat three", "flat six", "flat seven" | a flat before a numeral: the chord stands on that lowered degree, counted against the major scale of the home note | in A minor: ♭III is C, ♭VI is F, ♭VII is G | [[ch10]], story |
-| i, iv, v | "one", "four", "five" | in a minor key: the minor chords on the 1, the 4 and the 5 | in A minor: Am, Dm, Em | [[ch10]], story |
+| vii°, ii° | "seven diminished" | ° after a numeral: the diminished chord on that note | in C: vii° is B°; in A minor: ii° is B° | [[ch10]], story; in a minor key [[ch13]], story |
+| ♭III, ♭VI, ♭VII | "flat three", "flat six", "flat seven" | a flat before a numeral: the chord stands on that lowered degree, counted against the major scale of the home note | in A minor: ♭III is C, ♭VI is F, ♭VII is G | [[ch13]], story |
+| i, iv, v | "one", "four", "five" | in a minor key: the minor chords on the 1, the 4 and the 5 | in A minor: Am, Dm, Em | [[ch13]], story |
 | V7 | "five seven" | the dominant 7th chord on the key's 5: the chord that pulls home. Its 3 and ♭7 are the key's 7 and 4, the key's tritone | in C: G7; in A minor: E7, with the borrowed G♯ | [[ch11]], story |
 | Imaj7, ii7, viiø7 | "one major seven", "two seven" … | a numeral with a chord's ending: the seventh chord on that note. A small numeral with a 7 is a minor 7th chord | in C: ii7 is Dm7 | [[ch12]], Intermediate |
 | ♭III+ | "flat three augmented" | + after a numeral: the augmented chord on that note | in A harmonic minor: C+ | [[ch13]], Intermediate |

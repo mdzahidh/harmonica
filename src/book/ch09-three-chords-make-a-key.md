@@ -17,9 +17,9 @@ absorbs: [keyBasics@three-chords, keyFundamentals@three-roots, keyTriads@three-t
 
 ## Three chords, a thousand songs {#three-chords}
 
-You know songs that use three chords and never need a fourth. Folk songs, hymns, most of early rock and roll.
+Play C, F, G, C, four slow strums each. Folk songs, hymns and most of early rock and roll get by on those three chords and never need a fourth.
 
-It is not laziness. Those three chords hold every note of the key the song is in. This chapter builds them, and the scale falls out on the way.
+Why those three, and why are three enough? It is not laziness. Those three chords hold every note of the key. This chapter builds them, and the scale falls out on the way.
 
 ## A root and its two nearest relatives {#three-roots}
 
@@ -36,13 +36,7 @@ So there are three roots in a row, each one the harmonic 3 of the one before: F,
 
 Now give each root its own harmonics 3 and 5. That is the major chord of [[ch03]]: planks 4, 5 and 6, the chord that fuses into one note.
 
-| Root | Its 3 (harmonic 5) | Its 5 (harmonic 3) | The chord |
-|---|---|---|---|
-| F | A | C | F A C |
-| C | E | G | C E G |
-| G | B | D | G B D |
-
-Three chords, and each one fuses. On the map they are the three triangles of the worked example in [[ch08]].
+F takes A and C. C takes E and G. G takes B and D. Three chords, F A C, C E G and G B D, and each one fuses. On the map they are three triangles in a row, as in [[tour]].
 
 ## Count the notes {#count-the-notes}
 
@@ -93,33 +87,20 @@ In both, the step runs from a chord's 3 to a root a 4th above that chord's root:
 
 :::advanced Two sizes of whole step | Are the whole steps of a pure major scale all one size?
 
-They are not. The pure scale is 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2, and its steps are:
+They are not. Take each chord 4 : 5 : 6 on its root (roots 2/3, 1 and 3/2) and bring every note into the octave above C = 1:
 
-| Step | C–D | D–E | E–F | F–G | G–A | A–B | B–C |
-|---|---|---|---|---|---|---|---|
-| Ratio | 9/8 | 10/9 | 16/15 | 9/8 | 10/9 | 9/8 | 16/15 |
-| Cents | 203.9 | 182.4 | 111.7 | 203.9 | 182.4 | 203.9 | 111.7 |
+| Note | C | D | E | F | G | A | B | C |
+|---|---|---|---|---|---|---|---|---|
+| Ratio | 1 | 9/8 | 5/4 | 4/3 | 3/2 | 5/3 | 15/8 | 2 |
+| Cents | 0 | 203.9 | 386.3 | 498.0 | 702.0 | 884.4 | 1088.3 | 1200 |
+| The fret is | exact | 3.9¢ flat | 13.7¢ sharp | 2.0¢ sharp | 2.0¢ flat | 15.6¢ sharp | 11.7¢ sharp | exact |
+| Step up to the next | 9/8 | 10/9 | 16/15 | 9/8 | 10/9 | 9/8 | 16/15 | |
 
-Three whole steps are 9/8 and two are 10/9. They differ by 81/80, the syntonic comma of [[ch06]], 21.5¢. The frets make all five 200¢.
+Three whole steps are 9/8 (203.9¢) and two are 10/9 (182.4¢). They differ by 81/80, the syntonic comma of [[ch06]], 21.5¢. The frets make all five 200¢, and the seven steps multiply to the octave: (9/8)³ × (10/9)² × (16/15)² = 2.
 
-Against the frets, the pure scale's 3, 6 and 7 move the most. They are the three chords' 3s, and the frets are 13.7¢, 15.6¢ and 11.7¢ sharp of them.
+Against the frets, the 3, 6 and 7 move the most. They are the three chords' 3s.
 
-:::
-
-:::math The pure scale and its steps | How far is each note of the pure major scale from its fret?
-
-Roots at 2/3, 1 and 3/2; each chord 4 : 5 : 6 on its root; everything brought into one octave above C = 1.
-
-| Note | C | D | E | F | G | A | B |
-|---|---|---|---|---|---|---|---|
-| From | root | G × 3/2 | C × 5/4 | root | root | F × 5/4 | G × 5/4 |
-| Ratio | 1 | 9/8 | 5/4 | 4/3 | 3/2 | 5/3 | 15/8 |
-| Cents | 0 | 203.9 | 386.3 | 498.0 | 702.0 | 884.4 | 1088.3 |
-| The fret is | exact | 3.9¢ flat | 13.7¢ sharp | 2.0¢ sharp | 2.0¢ flat | 15.6¢ sharp | 11.7¢ sharp |
-
-The seven steps multiply to the octave: (9/8)³ × (10/9)² × (16/15)² = 2.
-
-On the map the seven notes are the points (−1, 0), (0, 0), (1, 0), (2, 0) and (−1, 1), (0, 1), (1, 1): F C G D on the key's row, A E B on the row above. The D is the point (2, 0), two 5ths to the right. [[ch10]] needs another one.
+On the map the D is the point (2, 0), two 5ths to the right of C. [[ch10]] needs another one.
 
 :::
 
@@ -147,13 +128,7 @@ Musicians number a key's chords by the scale note each one stands on, and they w
 
 C is note 1 of its scale, F is note 4 and G is note 5. So the three chords are **I**, **IV** and **V**: read them "one", "four" and "five". A capital numeral means a major chord.
 
-| Numeral | I | IV | V |
-|---|---|---|---|
-| In C | C | F | G |
-| In G | G | C | D |
-| In A | A | D | E |
-
-The numerals say what the letters cannot: the job is the same in every key. "One, four, five" in G is G, C and D, built the same way: G B D, C E G and D F♯ A. The map marks every chord of the key with its numeral.
+The numerals say what the letters cannot: the job is the same in every key. "One, four, five" in C is C, F and G. In G it is G, C and D, built the same way: G B D, C E G and D F♯ A. In A it is A, D and E. The map marks every chord of the key with its numeral.
 
 :::intermediate Why numerals | Why number a key's chords instead of naming them?
 
@@ -178,15 +153,6 @@ The key of C, from nothing but three chords.
 ::figure chord-grids chords=F,C,G
   > F, C and G as the chord shapes the app uses, with each string's note named under it. Between them the three grids name seven different notes.
 
-## Now on your guitar
-
-You need the first-position C, F and G chords.
-
-1. **Three chords.** Play C, F, G, C, four slow strums each.
-2. **Seven notes.** Hold each chord and pick its strings one at a time, saying the notes: C E G, then F A C, then G B D. You have just said the whole scale.
-3. **One string.** Play the scale up the B string: frets 1, 3, 5, 6, 8, 10, 12, 13. Listen for the two short steps.
-4. **A song.** Play any three-chord song you know, and say "one", "four" or "five" at each change.
-
 ## What this changes
 
 A scale stops being a row of dots to memorize. It is three chords, laid out in order. And three chords stop being a beginner's limit: they are the whole key, with nothing left over.
@@ -196,28 +162,30 @@ A scale stops being a row of dots to memorize. It is three chords, laid out in o
 
 ## Next: the chords between
 
-Look again at the map. Between the three triangles that point up, there are triangles that point down, and they use the same seven notes. What are those?
+Between the three triangles that point up, the map has triangles that point down, and they use the same seven notes. What are those?
 
 ## Try it
 
-- **Ear** Play "Hear F, C and G, then the scale picked out of them" and stop it on the B. Sing the note that has to come next.
-- **Ear** Play C, F, G and stop on the G. Then play C, F, G, C. Which ending sounds finished?
-- **Neck** Pick the scale out of the three chords, one chord's notes at a time.
+- **Neck** Hold each chord and pick its strings one at a time, saying the notes: C E G, then F A C, then G B D. You have just said the whole scale.
 - **Neck** Do the same in G: the chords C, G and D give G A B C D E F♯. *(Intermediate)*
+- **Neck** Play the scale up the B string: frets 1, 3, 5, 6, 8, 10, 12, 13. Listen for the two short steps.
+- **Ear** Play C, F, G and stop on the G. Then play C, F, G, C. Which ending sounds finished?
+- **Ear** Play "Hear F, C and G, then the scale picked out of them" and stop it on the B. Sing the note that has to come next.
+- **Ear** Play any three-chord song you know, and say "one", "four" or "five" at each change.
+- **Figure** In the stepped figure, stop at the triangles and say the seven notes before you press Next.
 - **Map** Find the three up-pointing triangles of the key on screen, and name the note each pair shares.
 - **Map** Move the key one step to the right, from C to G. Which one note changes? (F becomes F♯.) *(Intermediate)*
-- **Figure** In the stepped figure, stop at the triangles and say the seven notes before you press Next.
 - **Map** Work out by which note the pure key of C and the pure key of G differ, besides F♯. (The A: G's own A is a pure 5th above D, a comma above C's.) *(Advanced)*
   ::show map key=G chord=G
     > Opens the map in the key of G, one step to the right of C.
 
 ## In short
 
-{worked out} Three roots a 5th apart, each with its harmonics 3 and 5, give seven different notes: the major scale. Its two half steps are the gaps from a chord's 3 to the next root. Every note of the scale is in at least one of the three chords. Only the middle root has a neighbor on both sides.
+{worked out} Three roots a 5th apart, each with its harmonics 3 and 5, give seven different notes, the major scale, and every one of them is in at least one of the three chords.
 
-{hearing research} Each of the three chords is planks 4, 5 and 6 of its own root, so each one fuses (Chapter 3). All three fuse equally well.
+{hearing research} Each of the three chords is planks 4, 5 and 6 of its own root, so each one fuses ([[ch03]]).
 
-{practice} Numbering chords in Roman numerals, capital for major, is a convention, and so are the names tonic, subdominant and dominant. Which chord a song treats as home is decided by the song.
+{practice} Roman numerals, capital for major, and the names tonic, subdominant and dominant are conventions; which chord a song treats as home is the song's to decide.
 
 <!-- sources (checked 2026-12-15):
 - Roman numerals: https://en.wikipedia.org/wiki/Roman_numeral_analysis ("The earliest usage of Roman numerals may be found in the first volume of Johann Kirnberger's Die Kunst des reinen Satzes in 1774"; Vogler 1778; "Gottfried Weber's Versuch einer geordneten Theorie der Tonsetzkunst (1817–21) is often credited with popularizing the method"; he "introduced the usage of large capital numerals for major chords, small capitals for minor"). The chapter says "late 18th century" and "usually credited", and names no first user.

@@ -4,39 +4,34 @@ title: The chords between, and the other home
 part: "II · A key"
 order: 10
 question: Where do the minor chords of a key come from, and how can a minor key have the same notes as a major one?
-summary: The key's seven notes make seven chords, three major (I, IV, V), three minor (ii, iii, vi) and one diminished (vii°), whose notes are close to harmonics 5, 6 and 7 of the key's 5. Rest on vi instead of I and the same notes and chords are the relative minor key, counted i ii° ♭III iv v ♭VI ♭VII.
+summary: The key's seven notes make seven chords, three major (I, IV, V), three minor (ii, iii, vi) and one diminished (vii°), whose notes are close to harmonics 5, 6 and 7 of the key's 5. The key's 2 comes in two tunings a comma apart, one for V and one for ii. Rest on vi instead of I and the same notes and chords are the relative minor key.
 needs: [ch03, ch09]
 after:
   - name the seven chords of any major key, with their numerals
-  - find a key's relative minor, and number its chords from there
+  - find a key's relative minor
+  - say why ii and V want two different Ds
   - say where the key's one tritone is, and which chord holds it
-terms: [minor-chord, diminished-chord, tritone, relative-minor, parallel-minor, natural-minor, numerals-in-minor]
+terms: [minor-chord, diminished-chord, tritone, relative-minor, parallel-minor, natural-minor]
 next: brA
 absorbs: [keyChords@minor-chords, keyRelative@relative-minor, scale@scale-boundary, kingdoms@relative-minor]
 ---
 
 ## Seven notes, more than three chords
 
-[[ch09]] built a key from three chords and found seven notes in them. But look at the map between the three triangles that point up. There are triangles that point down, and every corner of them is one of the same seven notes.
+Play C, Am, F, G, the progression of countless doo-wop and pop songs. Four chords, and Am is no stranger: every note of it is in the key of C. Where do a key's minor chords come from?
 
-So the key holds more chords than the three that made it, at no cost: no new note is needed.
+Look at the map between the three triangles of [[ch09]] that point up. There are triangles that point down, and every corner of them is one of the same seven notes. The key holds more chords than the three that made it, at no cost.
 
 ## The triangles that point down {#minor-chords}
 
-A triangle that points down is a minor chord ([[ch08]]). The key of C has three.
+A triangle that points down is a minor chord ([[ch08]]). The key of C has three: A minor (A C E), E minor (E G B) and D minor (D F A).
 
 ::figure key-chords key=C
   > Press Next. The three major triangles of the key. Then the three minor ones between them. Then the last chord, drawn as a short straight chain. The line around them all is the app's scale boundary: the key's chords are inside it.
 
-| Chord | Notes | It shares an edge with |
-|---|---|---|
-| A minor | A C E | F (the notes A and C) and C (the notes C and E) |
-| E minor | E G B | C (the notes E and G) and G (the notes G and B) |
-| D minor | D F A | F (the notes F and A) |
-
 Each stands on a note of the scale, so each gets a numeral. A minor chord's numeral is written small: D minor is **ii**, E minor is **iii**, A minor is **vi**. Read them "two", "three" and "six".
 
-Two of them, vi and iii, share an edge with home. Each has two of the C chord's three notes.
+Two of them, vi and iii, share an edge with home: each has two of the C chord's three notes.
 
 {hearing research} A minor chord is smooth, and it is less firmly one note than a major chord: its three notes are planks 10, 12 and 15 of a series that starts outside the chord ([[ch03]]). So the key now has two kinds of chord, the more fused and the less.
 
@@ -46,21 +41,15 @@ F. A C E is 10 : 12 : 15, which folds to 5 : 3 : 15 (Chapter 3): no note of the 
 
 ii is the odd one. D F A is the top of 8 : 10 : 12 : 15 on B♭, and B♭ is not a note of the key.
 
-| Chord | Its series starts on | In the key? |
-|---|---|---|
-| vi (A C E) | F, the root of IV | yes |
-| iii (E G B) | C, the root of I | yes |
-| ii (D F A) | B♭ | no |
-
 :::
 
 ## ii needs a different D
 
 D minor's F and A are the root and 3 of the F chord. Its D has to be a pure 5th below that A.
 
-But the D you found in Chapter 9 came from the other end of the key: it is the 5 of G. Those are the two Ds of [[ch06]], about a fifth of a fret apart.
+But the D of [[ch09]] came from the other end of the key: it is the 5 of G. So the key has two Ds, about a fifth of a fret apart. [[ch06]] met them as the reason a fixed fret must compromise. Every major key has the pair: its 2 in one tuning for V, and in another for ii.
 
-On the map they are two different points. G's D is at the right end of the key's row. D minor's D is at the left end of the row above. On your neck they are one fret.
+On the map they are two different points. G's D is at the right end of the key's row. D minor's D is at the left end of the row above. On your neck they are one fret, which serves as both.
 
 ::listen twins "Hear the two Ds, pure and on the frets"
   > The D that G's chord wants, then the D that D minor wants: one after the other, then together. Then the fret's D, which serves as both.
@@ -115,9 +104,9 @@ The first reading is why the chord is heard as part of G's. The second is what t
 
 ## The line around the key {#scale-boundary}
 
-Turn on **Scale boundary** in the app and a line rings the key's six major and minor chords. It runs on along B, D and F, and a red band marks those two outer notes: the key's tritone.
+Every major key is the same shape on the map, slid along the row of 5ths. Most songs in a key stay inside it. A chord outside it brings a note from outside the key, and you hear it as color ([[ch16]]).
 
-Every major key is the same shape, slid along the row of 5ths. Most songs in a key stay inside the line. A chord outside it brings a note from outside the key, and you hear it as color ([[ch16]]).
+In the app, **Scale boundary** draws the line around the key's six major and minor chords, with a red band on B and F, the key's tritone.
 
 ## Worked example
 
@@ -143,27 +132,12 @@ Take the same seven notes and treat A as home. Nothing on the map moves except t
 ::figure two-homes key=C
   > The key's seven chords with their numerals. One switch moves the star from C to A minor and back. Nothing else moves; the numerals count again from the new home.
 
-This is the **relative minor**: the minor key on the 6 of a major key, with the same seven notes. A minor is the relative minor of C major, and C major is the relative major of A minor.
+This is the **relative minor**: the minor key on the 6 of a major key, with the same seven notes. A minor is the relative minor of C major, and C major is the relative major of A minor. Its scale from A, A B C D E F G, is the **natural minor** scale.
 
 ::listen two-rests "Hear the same notes rest on C, then on A minor"
   > C, F, G, C. Then Am, Dm, Em, Am. One set of seven notes, two homes.
 
-## Counting from the new home
-
-Numerals count from home, so with the star on A they change. They are counted the way [[ch05]] counted notes: against the major scale of the home note.
-
-Against A's major scale, C is the ♭3, F is the ♭6 and G is the ♭7. So the chords on them carry a flat in front of the numeral: **♭III**, "flat three", is the major chord on the ♭3.
-
-| Chord | Am | B° | C | Dm | Em | F | G |
-|---|---|---|---|---|---|---|---|
-| From C | vi | vii° | I | ii | iii | IV | V |
-| From A | i | ii° | ♭III | iv | v | ♭VI | ♭VII |
-
-Three minor chords, on i, iv and v. Those are the minor key's own three.
-
-The G in v is two frets under home: the key has no note one fret under A to lead up to it. So minor-key music usually borrows a G♯ at an ending, which turns v into E or E7. That chord lies just outside the scale boundary, and [[ch13]] is about it.
-
-{practice} Classical textbooks count the minor scale's own steps and write III, VI and VII for the same three chords. It is the same harmony, counted another way.
+With the star on A, the numerals count from A; [[ch13#counting-from-the-new-home]] reads them.
 
 :::intermediate Relative and parallel | A minor and C minor are both called "the minor of C". In which two senses?
 
@@ -184,19 +158,9 @@ The key's notes over C are 1, 9/8 (or 10/9: the two Ds), 5/4, 4/3, 3/2, 5/3, 15/
 | Degree | 1 | 2 | ♭3 | 4 | 5 | ♭6 | ♭7 |
 | Ratio | 1 | 9/8 | 6/5 | 4/3 | 3/2 | 8/5 | 9/5 |
 
-This is the **natural minor** scale. The 4 comes out as 4/3 only with the lower of the two Ds: (2 × 10/9) ÷ 5/3 = 4/3. With it, i, iv and v are all 10 : 12 : 15.
-
-The key's tritone: F above B is 8/3 ÷ 15/8 = 64/45 (609.8¢); B above F is 15/8 ÷ 4/3 = 45/32 (590.2¢). On the frets both are 600¢: the tritone is the one interval that is its own inversion.
+The 4 comes out as 4/3 only with the lower of the two Ds: (2 × 10/9) ÷ 5/3 = 4/3. With it, i, iv and v (Am, Dm, Em) are all 10 : 12 : 15.
 
 :::
-
-## Now on your guitar
-
-You need the first-position C, Dm, Em, F, G and Am chords.
-
-1. **Up the scale.** Play C, Dm, Em, F, G, Am, one strum each, and say the numerals as you go. For B°, play only the top three strings: xxx431.
-2. **Home on C.** Play C, F, G, C. Let the last chord ring.
-3. **Home on A.** Play Am, Dm, Em, Am. Let the last chord ring. The same seven notes, and a different place to rest.
 
 ## What this changes
 
@@ -209,26 +173,26 @@ And "major or minor" is no longer two worlds. It is one patch of the map and a c
 
 ## Next: the map rolled up
 
-The key's row of the map runs F, C, G, D, a 5th at each step. Keep going and something famous appears. The next page is a short breakout on it. After that, [[ch11]] asks why one chord of the seven sounds like arriving.
+The key's row of the map runs F, C, G, D, a 5th at each step. Keep going and something famous appears: a short breakout, and then [[ch11]] asks why one chord of the seven sounds like arriving.
 
 ## Try it
 
-- **Ear** In the stepped figure, click the six triangles in any order and listen before you look. Point up or point down?
-- **Ear** Play "Hear the same notes rest on C, then on A minor". Which chord is home each time?
-- **Neck** Play the chords up the scale and name each one's numeral.
+- **Neck** Play C, Dm, Em, F, G, Am, one strum each, and say the numerals as you go. For B°, play only the top three strings: xxx431.
 - **Neck** Do the same in G: G, Am, Bm, C, D, Em, and the notes of F♯° on the top three strings (xxx212). *(Intermediate)*
+- **Ear** Play C, F, G, C, then Am, Dm, Em, Am, and let each last chord ring. The same seven notes: where does each phrase rest?
+- **Ear** In the stepped figure, click the six triangles in any order and listen before you look. Point up or point down?
 - **Map** Find the six triangles of the key on screen. Which two minor chords share an edge with home?
-- **Map** Move the star to vi and read the numerals again.
+- **Map** Move the star to vi and watch what changes, and what does not.
 - **Figure** In the platform figure, read how far the key's F is from plank 7. *(Intermediate)*
 - **Map** Find ii's D and V's D: two points on the map, one fret on the neck. *(Advanced)*
 
 ## In short
 
-{worked out} The key's seven notes make seven chords: three major, three minor, one diminished. ii needs the lower of the key's two Ds. The diminished chord's outer notes are the key's only tritone; its B and D are planks 5 and 6 of the key's 5, and its F is close to plank 7, a little above it. The relative minor has the same notes and the same chords.
+{worked out} The key's seven notes make seven chords: three major, three minor and one diminished, whose outer notes are the key's only tritone. ii needs a lower D than V, a comma lower. The relative minor has the same notes and chords, with home on vi.
 
-{hearing research} A minor chord is smooth and less firmly one note than a major chord (Chapter 3).
+{hearing research} A minor chord is smooth and less firmly one note than a major chord ([[ch03]]).
 
-{practice} Which of the two homes a piece takes is the music's choice. Small numerals for minor chords, ° for diminished, and a flat before a numeral in a minor key are conventions; this book counts every key against the major scale of its home note.
+{practice} Which of the two homes a piece takes is the music's choice; small numerals for minor chords and ° for diminished are conventions.
 
 <!-- checked 2026-12-15 (review RR3C): the outline's hearing-research line "the diminished chord has the least certain root of the seven" is not printed: no source was opened for it. The chapter says only what is derived (its series; that it has no perfect 5th is implied by the tritone) and the textbook reading as practice. -->
 <!-- checked 2026-12-15 (review RR3C): "Reading vii° as V7 without its root is a standard textbook reading" is stated as practice. It is one standard reading (Riemann's dominant 7th with its root omitted; Piston's incomplete dominant 7th); other textbooks treat vii°6 as its own chord, so the chapter says "a", not "the". -->

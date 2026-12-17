@@ -8,6 +8,7 @@ summary: A key's chords do three jobs, rest (tonic), move away (subdominant) and
 needs: [ch09, ch10]
 after:
   - hear and name rest, away and pull in a key
+  - say why a chord can be stable and still not be home
   - play V7 to I with the two moving notes on their own
   - name three endings and say what each does
 terms: [tonic, subdominant, dominant, dominant-7th, leading-tone, cadence, authentic-cadence, plagal-cadence, deceptive-cadence, half-cadence, predominant]
@@ -57,14 +58,7 @@ So C, Dm, G, C is the same sentence as C, F, G, C, with ii standing in for IV.
 
 :::intermediate Tonic, subdominant, dominant | Which chord of the key can stand in for IV?
 
-ii. It has two of IV's notes.
-
-| Stand-in | For | Notes they share |
-|---|---|---|
-| vi (A C E) | I (C E G) | C, E |
-| iii (E G B) | I (C E G) | E, G |
-| ii (D F A) | IV (F A C) | F, A |
-| vii° (B D F) | V (G B D) | B, D |
+ii. It has two of IV's notes, F and A. In the same way vi (A C E) shares C and E with I, iii (E G B) shares E and G with I, and vii° (B D F) shares B and D with V.
 
 A stand-in keeps the job and changes the color. It is not the same chord: vi after V7 does not sound like home. It sounds like a swerve.
 
@@ -90,11 +84,9 @@ iii is contested in the same way: it shares E and G with I, and G and B with V.
 
 :::
 
-## Rest is fusion and the key together
+## Stable is not home {#stable-is-not-home}
 
-Here is what [[ch03]] can and cannot explain.
-
-The home chord fuses: C, E and G are heard as one note, C. That is part of why it can end a song. A chord heard as one note has nothing left to settle.
+The home chord fuses: C, E and G are heard as one note, C ([[ch03]]). That is part of why it can end a song: a chord heard as one note has nothing left to settle.
 
 But F and G fuse exactly as well. Each is planks 4, 5 and 6 of its own root. If fusion were all there was to home, a key would have three homes.
 
@@ -102,15 +94,26 @@ So fusion is not rest. In a major key, rest is the fused chord *on the key's mid
 
 {practice} What makes that chord home is that the music keeps returning to it. In a minor key the music does the same with a minor chord, which fuses less ([[ch10]]). The physics says how stable a chord is. The music says which chord is home.
 
+Hear it the other way round. Play Am, then F. With F in the bass, A, C and E stand on the note whose series holds them, F A C E, and by [[ch03]]'s account the sound grows more fused. It feels like settling. But settling is not arriving: listen to the same two chords in three keys.
+
+::listen am-to-f "Hear Am to F in three keys"
+  > Am, F, then on to G and C: the two chords were on their way somewhere. Am, F, then E7 and back to Am: they were leaving home. F, B♭, C7, then Am to F, and stop: only now is F the end.
+
+In C they are vi and IV, rest's stand-in and then away. In A minor, Am is home and F leads away from it. Only in the key of F, where they are iii and I, does the second chord land on home.
+
+:::advanced Stable is not home, in numbers | Is Am to F a resolution?
+
+The notes and the series are the same in all three keys: 10 : 12 : 15, then 4 : 5 : 6 on the note that was the first chord's plank 1. Fusion rises all three times. Only once is it an arrival.
+
+:::
+
 ## The pull is a tritone {#pull}
 
 Now the other end. What makes G pull?
 
 Add one note to it, the F from the top of B°. You get G B D F, a major chord with its root's ♭7 on top, written **G7** and read "G seven": a **dominant 7th chord**. Its numeral is **V7**.
 
-G7 holds B and F, the key's only tritone ([[ch10]]). Two things are true of that pair.
-
-It is not the roughest interval; the half step is ([[ch05]]). What sets it apart is that it sits exactly in the middle of the octave and reads the same from either end.
+G7 holds B and F, the key's only tritone ([[ch10]]). It is not the roughest interval; the half step is ([[ch02]]). What sets it apart is that it sits exactly in the middle of the octave and reads the same from either end.
 
 And each of its notes is one fret from a note of the home chord. B is one fret under C. F is one fret above E.
 
@@ -141,17 +144,14 @@ So the same four notes have two lives. In a key, V7 is heard by its tritone, and
 
 On the frets a tritone is 6 frets: three whole steps, which is its name. And 6 + 6 = 12. Its ratio is 2^(6/12) = √2 = 1.4142, 600¢, and its inversion is the same size: the only interval of which that is true.
 
-Pure, it is never in the middle.
+Pure, it is never in the middle:
 
-| Reading | Ratio | Cents |
-|---|---|---|
-| F above B, the key's own notes: a diminished 5th | 64/45 | 609.8 |
-| B above F, the key's own notes: an augmented 4th | 45/32 | 590.2 |
-| harmonics 5 and 7 (in 4 : 5 : 6 : 7) | 7/5 | 582.5 |
-| its inversion | 10/7 | 617.5 |
-| the map's red band: two pure minor 3rds, B–D–F | 36/25 | 631.3 |
+- F above B, the key's own notes (a diminished 5th): 64/45, 609.8¢.
+- B above F, the key's own notes (an augmented 4th): 45/32, 590.2¢.
+- Harmonics 5 and 7 (in 4 : 5 : 6 : 7): 7/5, 582.5¢; its inversion 10/7, 617.5¢.
+- The map's red band, two pure minor 3rds B–D–F: 36/25, 631.3¢.
 
-In the pure key both moving notes travel the same distance: B to C is 2 ÷ 15/8 = 16/15, and F to E is 4/3 ÷ 5/4 = 16/15, 111.7¢ each. The tritone 64/45 closes by two of those steps onto the major 3rd 5/4: 64/45 ÷ (16/15)² = 5/4.
+In the pure key both moving notes travel 16/15 (111.7¢): B to C is 2 ÷ 15/8, and F to E is 4/3 ÷ 5/4. The tritone 64/45 closes by two of those steps onto the major 3rd: 64/45 ÷ (16/15)² = 5/4.
 
 Because the tritone halves the octave, the same two frets are the 3 and ♭7 of two dominant 7th chords six frets apart: G7 and D♭7 ([[ch15]]).
 
@@ -203,34 +203,7 @@ These four are the textbooks' names. "Mixolydian cadence" (♭VII to I) and "Aeo
 
 :::
 
-## In a minor key
-
-A minor key has the same three jobs. But play its own v to i, Em to Am, and listen. It arrives, softly. E minor has no note a half step under A, and no tritone.
-
-So the minor key borrows a leading tone. [[ch13]] is about that one note.
-
-:::intermediate The jobs in a minor key {#minor-jobs} | Which chords of A minor rest, move away and pull?
-
-| Job | Numerals | In A minor |
-|---|---|---|
-| Rest (tonic) | i, ♭III | Am, C |
-| Away (subdominant) | iv, ♭VI, ii° | Dm, F, B° |
-| Pull (dominant) | V, on the borrowed leading tone; v; ♭VII, without a leading tone | E, Em, G |
-
-♭VII, G, stands on the **subtonic**: the ♭7, a whole step under home. It acts as the V of ♭III (G to C), or it leads to i from a step below: ♭VI, ♭VII, i (F, G, Am). "Subtonic" names the note. It is not a fourth job.
-
-{practice} The filing is a convention, as it is in major. ♭VI also takes home's place in a deceptive cadence: E7 to F.
-
-:::
-
-## Now on your guitar
-
-You need the first-position G7, C, F and Am chords.
-
-1. **The two notes.** Hold G7 (320001). Play only the top two strings: B and F. Now move to C (x32010) and play the same two strings: C and E. A tritone has closed onto a 3rd.
-2. **The whole chords.** G7, then C. Listen for those two notes inside the strum.
-3. **The Amen.** F, then C.
-4. **The swerve.** G7, then Am. Then finish it properly: F, G7, C.
+A minor key has the same three jobs, but its own chord on the 5 is minor and holds no leading tone, so its ending is softer; [[ch13]] is about the note it borrows.
 
 ## What this changes
 
@@ -241,25 +214,26 @@ You can now hear a chord's job, not only its name. And you know which two notes 
 
 ## Next: the fourth note
 
-G7 is the first chord of four notes this book has put to work. There are more: the chord names with a 7 in them. What does the 7 add, and why are there so many kinds?
+G7 is the first four-note chord this book has put to work. Chord charts are full of others with a 7 in the name. What does the 7 add, and why are there so many kinds?
 
 ## Try it
 
-- **Ear** Play "Hear three endings". Which one could end the song? Which one cannot?
-- **Ear** In the move figure, play G7 to C and F to C in turn with your eyes off the screen. Which is which? *(Intermediate)*
-- **Neck** Play B and F alone, then C and E alone, on the top two strings.
+- **Neck** Hold G7 (320001) and play only the top two strings: B and F. Move to C (x32010) and play the same two strings: C and E. A tritone has closed onto a 3rd. Then strum G7 to C and listen for those two notes inside.
 - **Neck** Do the same in G: D7 to G, where F♯ rises to G and C falls to B. *(Intermediate)*
+- **Ear** Play "Hear three endings". Which one could end the song? Which one cannot?
+- **Ear** Play F to C (the Amen), then G7 to Am (the swerve), and finish the swerve properly: F, G7, C.
+- **Ear** In the move figure, play G7 to C and F to C in turn with your eyes off the screen. Which is which? *(Intermediate)*
 - **Map** Find the three clusters in the key on screen. Which chords touch home along an edge?
 - **Map** Swap IV for ii in C, F, G, C. Which two notes of the F chord are still there? (F and A.) *(Intermediate)*
 - **Figure** In the move figure, swap in G7 to Am. Which notes move exactly as they did to C? (B to C, and F to E.) *(Advanced)*
 
 ## In short
 
-{worked out} V7's 3 and ♭7 are the key's 7 and 4, the key's only tritone: on the frets, the one interval that is its own inversion. Each is one fret from a note of the home chord: the 7 rises to the 1, the 4 falls to the 3. I, IV and V are each planks 4, 5 and 6 of their own roots, so all three fuse equally. vii° is V7 without its root.
+{worked out} V7's 3 and ♭7 are the key's 7 and 4, its only tritone, and each is one fret from a note of the home chord: the 7 rises to the 1, the 4 falls to the 3.
 
-{hearing research} A fused chord is stable (Chapter 3), and that is not the same as home: three chords of the key fuse equally well. The tritone is less rough than the half step (Chapters 2 and 5).
+{hearing research} A fused chord is stable ([[ch03]]), and that is not the same as home: I, IV and V fuse equally well.
 
-{practice} Rest, away and pull are what tonal music does with a key's chords, and V7 to I is its ending. The names of the jobs and of the cadences, and where vi and iii are filed, are conventions.
+{practice} Rest, away and pull are what tonal music does with a key's chords, and V7 to I is its full stop; the names of the jobs and the cadences, and where vi and iii are filed, are conventions.
 
 <!-- sources (checked 2026-12-15):
 - https://en.wikipedia.org/wiki/Function_(music): "The German theory created by Hugo Riemann in his Vereinfachte Harmonielehre of 1893"; three functions "denoted by the letters T, D, and S"; "subdominant (or pre-dominant) function"; William Caplin: "Pre-dominant harmonies include a wide variety of chords"; vi listed as "Relative of the tonic", iii as "Relative of the dominant or Counterrelative of the tonic". The chapter does not say who coined "subdominant".
@@ -267,4 +241,5 @@ G7 is the first chord of four notes this book has put to work. There are more: t
 -->
 <!-- checked 2026-12-15 (review RR3C): "the Amen at the end of a hymn" for the plagal cadence is common knowledge in every harmony textbook; no source was opened today. -->
 <!-- checked 2026-12-15 (review RR3C): "at the edge of what the ear absorbs into one note (Chapter 3)" repeats Chapter 3's own extension of Moore, Glasberg and Peters (1986) from one harmonic of a tone to the notes of a chord; it is an extension, said as one there. -->
-<!-- verify: that a dominant 7th tuned 4 : 5 : 6 : 7 "can sit still" (the text now says only that its four notes fit G's series, as a major chord's three do: review RR3C19) is the outline's hearing-research claim ("fuses only when its 7th is tuned to harmonic 7"); it follows from the series arithmetic and Chapter 3's account, and no listening study was opened for the four-note case. -->
+<!-- verify: that a dominant 7th tuned 4 : 5 : 6 : 7 "can sit still" (the text now says only that its four notes fit G's series, as a major chord's three do: review RR3C19) is the outline's hearing-research claim ("fuses only when its 7th is tuned to harmonic 7"); it follows from the series arithmetic and Chapter 3's account, and no listening study was opened for this case. -->
+<!-- checked 2026-12-15 (review RR3D, moved here from Chapter 13 in F60): "by Chapter 3's account, the sound grows more fused" when F is added under A C E follows from the series (8 : 10 : 12 : 15 on F) and Chapter 3's account of fusion; no listening study was opened for this case. -->

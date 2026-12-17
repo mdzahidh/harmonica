@@ -16,7 +16,7 @@ absorbs: [circle@one-ring]
 
 ## A row that keeps going
 
-The key's row of the map runs F, C, G, D: a 5th to the right at every step. Nothing stops it there. Keep stepping right from C:
+The key's row of the map runs F, C, G, D: a 5th to the right at every step. Where does it end? Keep stepping right from C, and play each note as you name it:
 
 **C G D A E B F♯ D♭ A♭ E♭ B♭ F C**
 
@@ -38,13 +38,7 @@ The result is the **circle of fifths**, the diagram players already know. It is 
 ::show map key=C chord=C
   > Opens the map in the key of C. Press "Circle of 5ths" in the toolbar and the map rolls into the circle; the key's chords gather at the top. Press it again to unroll.
 
-## The app's three rings {#three-rings}
-
-The app keeps the triangles when it rolls the map up, so its circle has three rings of notes.
-
-The middle ring is the 5ths. Outside it are the major 3rds, so the chords there are the ones the map shows above the key's row: the key's six chords sit together at the top, with their numerals. Turn on **Scale boundary** as well, and an outline rings the six. Inside are the minor 3rds, with the chords of the parallel minor: in C, Cm, Fm, A♭ and E♭.
-
-Cross the middle ring and a chord flips between major and minor: G and Gm. With Scale boundary on, the key's diminished chord is the straight red band at the upper right, from B through D to F.
+In the app the circle keeps the map's triangles, on three rings: the key's six chords at the top, outside the ring of 5ths, and chords of the parallel minor inside it. Turn on **Scale boundary** as well, and an outline rings the six. With Scale boundary on, the key's diminished chord is the straight red band at the upper right, from B through D to F.
 
 ## Reading the circle
 
@@ -58,15 +52,12 @@ Cross the middle ring and a chord flips between major and minor: G and Gm. With 
 
 As many as its home's steps clockwise from C. (A minor key has its relative major's.) Each step adds one, and the new sharp is always the new key's 7.
 
+| Sharps or flats | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
 | Clockwise from C | G | D | A | E | B | F♯ |
-|---|---|---|---|---|---|---|
-| Sharps | 1 | 2 | 3 | 4 | 5 | 6 |
-| The newest | F♯ | C♯ | G♯ | D♯ | A♯ | E♯ |
-
+| The newest sharp | F♯ | C♯ | G♯ | D♯ | A♯ | E♯ |
 | The other way | F | B♭ | E♭ | A♭ | D♭ | G♭ |
-|---|---|---|---|---|---|---|
-| Flats | 1 | 2 | 3 | 4 | 5 | 6 |
-| The newest | B♭ | E♭ | A♭ | D♭ | G♭ | C♭ |
+| The newest flat | B♭ | E♭ | A♭ | D♭ | G♭ | C♭ |
 
 At the bottom of the circle, F♯ with six sharps and G♭ with six flats are the same seven frets under two sets of names. The list of a key's sharps or flats, written at the start of a line of music, is its **key signature**.
 
@@ -104,8 +95,6 @@ The two folds of Chapter 8, (4, −1) and (0, 3), both land on place 0: 4 − 4 
 
 The circle of fifths is one closed path on that torus: the key's row, which passes through all twelve points before it closes. The rows b = 1 and b = 2 are the same path started 4 and 8 places on. A torus has room for a second, independent loop, and the major 3rds are it: three steps and home.
 
-In the app's drawing the three radii are chosen so that a chain of two minor 3rds stays a straight line, as on the map. Its three notes lie on rays 15° apart, and three such points are in line when 1/R_out + 1/R_in = 2·cos 15° / R.
-
 Pure, neither loop closes. Twelve 5ths overshoot by the Pythagorean comma, 23.5¢ (3¹²/2¹⁹), and three major 3rds fall short by the lesser diesis, 41.1¢ (128/125).
 
 :::
@@ -131,9 +120,9 @@ Each key is seven in a row with its home second from the left. The two keys shar
 
 ## In short
 
-{worked out} Twelve 5ths are 84 frets, seven octaves, so on the frets the row of 5ths closes into a ring; a major 3rd is four 5ths there, so every row of the map lies on the same ring. A key is seven neighbors on it. Neighboring keys share six notes. The ends of the seven are six steps apart: the tritone.
+{worked out} Twelve 5ths are seven octaves on the frets, so the row of 5ths closes into a ring, and every row of the map lies on it. A key is seven neighbors on the ring, and its two ends, straight across, are its tritone.
 
-{practice} The ring closes because the frets were built to close it. Drawing keys round a circle, and counting them by sharps and flats, is a convention some three centuries old.
+{practice} Drawing keys round a circle, and counting them by sharps and flats, is a convention some three centuries old.
 
 <!-- sources (checked 2026-12-15):
 - https://en.wikipedia.org/wiki/Circle_of_fifths: "The first circle of fifths diagram appears in the Grammatika (1677)" of Nikolay Diletsky (the image caption gives 1679 for the Moscow edition, so the chapter says "the 1670s"); "A circle of fifths diagram was independently created by German composer and theorist Johann David Heinichen", published in Der General-Bass in der Composition (1728); the claim that Pythagoras knew it is "a misunderstanding and an anachronism".
