@@ -16,6 +16,9 @@ export const ICON = {
   /** up the slant (a major 3rd) and down it: the map's ↗ at its true angle, about 70° */
   up: 'M5 13.5 9.6 2.8M5.6 5.4 9.6 2.8 11.6 6.6',
   down: 'M11 2.5 6.4 13.2M10.4 10.6 6.4 13.2 4.4 9.4',
+  /** straight up and down: in the intervals table, the note is the root's harmonic n, or the root is the note's */
+  rise: 'M8 13.5V2.8M4.5 6.3 8 2.8 11.5 6.3',
+  fall: 'M8 2.5v10.7M4.5 9.7 8 13.2 11.5 9.7',
   minus: 'M3.5 8h9',
   plus: 'M3.5 8h9M8 3.5v9',
   x: 'M4 4l8 8M12 4l-8 8',

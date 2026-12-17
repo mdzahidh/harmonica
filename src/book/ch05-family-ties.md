@@ -13,7 +13,7 @@ after:
   - say which way each fret misses its pure interval, sharp or flat
 terms: [interval, degree, tritone, interval-inversion, just-intonation, odd-limit]
 next: ch06
-absorbs: [intervals@twelve-frets, intervalTable@interval-table]
+absorbs: [intervals@twelve-frets, intervalTable@interval-table, fiveLimit@five-limit]
 ---
 
 ## Twelve frets, twelve relatives {#twelve-frets}
@@ -102,15 +102,19 @@ This book and the app count this one way everywhere, for notes now and for chord
 :::intermediate The intervals at a glance {#interval-table} | Which pure ratio does each fret stand for, and does the fret land sharp or flat of it?
 
 ::figure interval-table
-  > Every fret from the root to its octave, one row each. Click a row to hear the pure interval, then the fretted one. Shaded rows are the notes of the major scale, of the natural minor scale, or of both.
+  > Every fret from the root to its octave, one row each. Shaded rows are the notes of the major scale, of the natural minor scale, or of both. The numbered marks point to the notes below.
 
-**Pure ratio** is the interval the fret stands for in just intonation, tuning by pure ratios, built from 3s and 5s alone, as the map is (the **5-limit**): the simplest such ratio near the fret. It is also the ratio the fret's TD₁₂ price leans on most ([[brB]]). At the tritone no simple ratio is near, and two share it equally: 45/32, two 5ths and a major 3rd up, and 64/45, its inversion.
+¹ **Pure ratio**: the interval the fret stands for in just intonation, built from 3s and 5s alone: the [[kb:fiveLimit|5-limit lattice]] the map draws. It is the simplest such ratio near the fret, and the one the fret's [[kb:td|TD₁₂]] price leans on most. **Odd limit**: strike every 2 out of the ratio and take the larger odd number left (6/5 gives 5, since 6 is 2 × 3). Smaller is simpler.
 
-**Odd limit**: strike every 2 out of the ratio, since octaves are free, and take the larger odd number left. 5/4 gives 5; 6/5 gives 5 too, since 6 is 2 × 3; 9/8 gives 9. The two notes are two harmonics of one lower note, and the odd limit is the higher of the two, octaves aside (the math section below works it). Smaller is simpler. Mind the swap: the 5th is harmonic 3, and the 3rd is harmonic 5.
+² **The fret is**: how far the fret, in 12-tone equal temperament (12-TET), lies from the pure ratio. Sharp is higher ([[kb:tuning|just intonation and equal temperament]]).
 
-**The fret is** how far the fretted note misses the pure one. "13.7¢ sharp" means the fret sounds 13.7¢ higher than the pure note.
+³ **Harmonic**: ↑n, the note is the root's harmonic n; ↓n, the root is the note's harmonic n (the tie read upside down). Counted are harmonics 1, 3, 5, 7 and 9, octaves aside, as players count a root's own notes, and judged by the fret: the furthest, harmonic 7, is 31.2¢ from its fret, at the edge of what the ear still hears as one note ([[ch03]]). Higher harmonics are left out, since every fret lies near one far enough up ([[kb:fit|the fit rule]]). A dash: neither. The ♭3 and the 6 are still close ties, odd limit 5: both notes are harmonics of a third note. Mind the swap: the 5th is harmonic 3, and the 3rd is harmonic 5.
 
-{practice} The 2 and the ♭7 have a second ratio near them, 10/9 and 9/5, odd limit 9 as well. The rows take the ones built from the fewest 3s and 5s, 9/8 and 16/9, which also weigh most in the price. Which one a pure tuning uses is a convention. The ♭7 is also the fret nearest harmonic 7, 7/4, which is not on the map; its row gives that miss too, in brackets: 31.2¢ sharp.
+⁴ **The ♭7** is also the fret nearest harmonic 7 (7/4): the 7th of a dominant 7th chord tuned to the root's series, and the pitch the blues reaches for with bends and slides. The fret is 31.2¢ sharp of it ([[kb:harmonic7|harmonic 7 and the blues]]). As the scale's 7th it reads 16/9.
+
+⁵ **The tritone** has no harmonic tie to the root. Its readings on the map, 45/32 and 64/45, lie far up the series (odd limit 45), and the simpler 7/5 needs harmonic 7. The fret sits between them, and its tuning matters little against the root. Its work is elsewhere: in a dominant 7th it lies between the 3 and the ♭7, and pulls ([[kb:tritone|the tritone's pull]]).
+
+{practice} The 2 and the ♭7 have a second ratio near them, 10/9 and 9/5, odd limit 9 as well. The rows take the ones built from the fewest 3s and 5s, 9/8 and 16/9, which also weigh most in the price. Which one a pure tuning uses is a convention.
 
 :::
 
@@ -180,6 +184,16 @@ Now draw what you have found. Let a step to the right mean "go to the 5", and a 
 The 5 is one step right. The 3 is one step up. The 2 is two steps right; the 7 is one right and one up. The 4 is one step left, and the 6 is one left and one up.
 
 A small grid has appeared around the root. You have just drawn the middle of the app's map.
+
+:::intermediate The 5-limit lattice {#five-limit} | Why does the map use only 3s and 5s?
+
+One step right is a 5th (3/2), one step up the slant a major 3rd (5/4). Every point is 3ᵃ·5ᵇ, with octaves folded away: 2s are free. Tuning theory calls the intervals built from the primes 2, 3 and 5 alone **5-limit**, and this grid the **5-limit lattice**. It is the just intonation of common-practice harmony: the major chord is 4 : 5 : 6. Euler drew it in 1739; Oettingen and Riemann built on it, and the modern Tonnetz descends from it.
+
+**What it leaves out.** Harmonic 7 and above. 7/4, the blues 7th ([[kb:harmonic7]]), and 7/5, a tritone, would need a third direction.
+
+**Two counts not to confuse.** The 5-limit says which primes may appear in a ratio; the odd limit says how complex one ratio is. 45/32 is 5-limit (45 = 3² × 5) with odd limit 45.
+
+:::
 
 :::advanced The middle fret | Is the tritone the roughest interval?
 

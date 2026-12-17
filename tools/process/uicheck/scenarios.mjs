@@ -462,7 +462,7 @@ export const SCENARIOS = [
         'open-strings': f => f.locator('.book-ostr').first().click(), 'twelve-ties': f => f.locator('.book-deg[data-fret="4"]').click(),
         'tie-steps': f => f.locator('g.note').nth(2).click(), 'comma-loop': f => f.locator('.book-btn-play').click(), 'price-list': f => f.locator('.book-price').nth(3).click(),
         walk: f => f.locator('.book-btn[aria-label^="A step right"], .book-btn:has-text("Both Ds")').first().click(), 'map-piece': f => f.locator('g.note').first().click(),
-        window: f => f.locator('.book-seg button[data-v=frets]').click(), 'interval-table': f => f.locator('tr.book-ivt-row[data-f="4"]').click() };
+        window: f => f.locator('.book-seg button[data-v=frets]').click() };   // (the intervals at a glance has no control: a lookup, F53)
       const overlaps = el => { const ts = [...el.querySelectorAll('svg text')].filter(x => x.textContent.trim() && x.getBoundingClientRect().width > 0 && getComputedStyle(x).visibility !== 'hidden'), bad = [];
         for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].getBoundingClientRect(), c = ts[j].getBoundingClientRect();
           if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > -1 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 2) bad.push(`"${ts[i].textContent}" over "${ts[j].textContent}"`); }

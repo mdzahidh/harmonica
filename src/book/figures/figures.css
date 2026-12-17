@@ -136,16 +136,9 @@ table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-h
 .book-ivt thead th { font-size: 12px; font-weight: 600; color: var(--mute); border-bottom: 1.5px solid var(--line-strong); white-space: nowrap; }
 .book-ivt .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .book-ivt tbody th { font-weight: 600; }
-.book-ivt td.deg { font-weight: 700; white-space: nowrap; }
+.book-ivt .deg { font-weight: 700; }
 /* (on a narrow page the table scrolls sideways, the frets and the degree held in place) */
-@media (max-width: 760px) { .book-ivt tbody th:first-child, .book-ivt td.deg { position: sticky; left: 0; background: var(--card); } .book-ivt td.deg { left: 3.4em; } }
-.book-ivt-row { cursor: pointer; }
-.book-ivt-row:hover { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
-.book-ivt-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.book-ivt-play { display: inline-flex; vertical-align: -2px; margin-right: 6px; color: var(--accent-strong); }
-.book-ivt-play svg { width: 16px; height: 16px; }
-.book-ivt [data-lit] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
-.book-ivt tr[data-now] > th::after { content: ' ' attr(data-now); display: block; font-size: 11px; font-weight: 600; color: var(--accent-strong); }
+@media (max-width: 760px) { .book-ivt tbody th:first-child { position: sticky; left: 0; background: var(--card); } }
 .book-ivt-box { --ivt-both: color-mix(in srgb, #2f8a4e 22%, transparent); --ivt-major: color-mix(in srgb, #2f6fbf 16%, transparent); --ivt-minor: color-mix(in srgb, var(--gold) 24%, transparent); max-width: 40rem; }
 .book-ivt tr[data-scale="both"] { background: var(--ivt-both); }
 .book-ivt tr[data-scale="major"] { background: var(--ivt-major); }
@@ -153,10 +146,17 @@ table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-h
 .book-ivt td.ratio { font-weight: 600; }
 .book-ivt .num.mid { text-align: center; }
 .book-ivt-h7 { display: block; font-size: 12.5px; color: var(--ink-2); }
+.book-ivt-fn { font-size: 0.78em; font-weight: 700; margin-left: 2px; color: var(--accent-strong); line-height: 0; }
+.book-ivt .mid { text-align: center; }
+.book-ivt-harm { display: inline-flex; align-items: center; gap: 1px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.book-ivt-harm svg { width: 15px; height: 15px; }
+.book-ivt-harm.down { color: var(--ink-2); }
+.book-ivt-none { color: var(--mute); }
+.book-ivt-key { display: inline-flex; align-items: center; gap: 3px; }
 .book-ivt td.name { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
-.book-ivt-legend span { padding: 2px 8px; border-radius: 5px; }
+.book-ivt-legend > span[data-scale] { padding: 2px 8px; border-radius: 5px; }
 .book-ivt-legend [data-scale="both"] { background: var(--ivt-both); }
 .book-ivt-legend [data-scale="major"] { background: var(--ivt-major); }
 .book-ivt-legend [data-scale="minor"] { background: var(--ivt-minor); }

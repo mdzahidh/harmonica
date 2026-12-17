@@ -337,7 +337,7 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
     const { againstFret } = await import('../src/view/notes');
     const rows = intervalRows();
     const want: [string, string, string, string, string, string][] = [
-      ['perfect unison', '1', '1/1', '1', 'exact', 'both'],
+      ['unison', '1', '1/1', '1', 'exact', 'both'],
       ['minor 2nd', '♭2', '16/15', '15', '11.7¢ flat', ''],
       ['major 2nd', '2', '9/8', '9', '3.9¢ flat', 'both'],
       ['minor 3rd', '♭3', '6/5', '5', '15.6¢ flat', 'minor'],
@@ -349,7 +349,7 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
       ['major 6th', '6', '5/3', '5', '15.6¢ sharp', 'major'],
       ['minor 7th', '♭7', '16/9', '9', '3.9¢ sharp', 'minor'],
       ['major 7th', '7', '15/8', '15', '11.7¢ sharp', 'major'],
-      ['perfect octave', '8', '2/1', '1', 'exact', 'both'],
+      ['octave', '8', '2/1', '1', 'exact', 'both'],
     ];
     rows.forEach((r, f) => {
       const j = (g: (x: typeof r.readings[0]) => string) => [...new Set(r.readings.map(g))].join(' · ');
@@ -358,6 +358,15 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
       expect(r.scale === 'both' || r.scale === 'minor').toBe(S.m.includes(f % 12));
       for (const x of r.readings) expect(x.fret.endsWith('sharp')).toBe(againstFret(x.dev).includes('below'));
     });
+    // the harmonic column, by the fit rule (1, 3, 5, 7, 9, judged by the fret), read both ways
+    const { harmonicWords } = await import('../src/book/figures/intervalTable');
+    expect(rows.map(r => r.harmonic ? `${r.harmonic.dir === 'up' ? '↑' : '↓'}${r.harmonic.n}` : '–'))
+      .toEqual(['↑1', '–', '↑9', '–', '↑5', '↓3', '–', '↑3', '↓5', '–', '↑7', '–', '↑2']);
+    expect(harmonicWords(rows[5].harmonic)).toBe('the root is its harmonic 3');
+    // the fit rule's harmonics, by the fret: 3 on 7, 5 on 4, 7 on 10, 9 on 2, each within 32¢ of its fret
+    for (const [n, f] of [[3, 7], [5, 4], [7, 10], [9, 2]]) { const c = 1200 * Math.log2(n) % 1200; expect(Math.round(c / 100) % 12).toBe(f); expect(Math.abs(c - 100 * f)).toBeLessThan(32); }
+    // the notes: ⁴ on the ♭7, ⁵ on the tritone
+    expect(rows.filter(r => r.note).map(r => [r.f, r.note])).toEqual([[6, 5], [10, 4]]);
     // the ♭7 row also gives its miss of harmonic 7 (7/4, 968.8¢), alone of the rows
     expect(rows.filter(r => r.h7).map(r => [r.f, r.h7!.ratio.join('/'), +r.h7!.cents.toFixed(1), r.h7!.fret, r.h7!.odd])).toEqual([[10, '7/4', 968.8, '31.2¢ sharp', 7]]);
     expect(oddLimit([6, 5])).toBe(5); expect(oddLimit([45, 32])).toBe(45); expect(oddLimit([16, 15])).toBe(15);
@@ -378,11 +387,7 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
     for (let f = 1; f <= 11; f++) { if (f === 6) continue; const a = rows[f].readings[0], b = rows[12 - f].readings[0]; near(a.ratio[0] / a.ratio[1] * b.ratio[0] / b.ratio[1], 2, 1e-12); near(a.dev, -b.dev, 1e-9); expect(a.odd).toBe(b.odd); }
     expect(fretWords(0.01)).toBe('exact');
   });
-  it('a row plays the root with the pure note, then with the fretted one', async () => {
-    const { rowSteps } = await import('../src/book/figures/intervalTable');
-    const s = rowSteps(T.C4 * 5 / 4, T.C4 * 2 ** (4 / 12));
-    expect(s.map(x => x.voices.map(v => +v.f.toFixed(2)))).toEqual([[261.63, 327.03], [], [261.63, 329.63]]);
-  });
+
 });
 
 // ---------------------------------------------------------------------------------------------------- Part II
