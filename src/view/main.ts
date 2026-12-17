@@ -48,8 +48,6 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   dockH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
   panelW: null as number | null,
-  /** the scale's floating card, where the dock is too narrow for it beside the neck (F62): open at first */
-  scaleOpen: true,
   /** the blues' key, A unless changed: the most played blues key on guitar */
   bluesRoot: 9,
   /** the learner's level: how much the chord panel says (the rest of the app follows later; ROADMAP.md) */
@@ -69,7 +67,6 @@ try {
   if (typeof s.legendPick === 'boolean') settings.legendPick = s.legendPick;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
-  if (typeof s.scaleOpen === 'boolean') settings.scaleOpen = s.scaleOpen;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
   delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
@@ -200,22 +197,32 @@ const dockGrip = H('div', { class: 'dock-grip', role: 'separator', 'aria-orienta
   title: 'Drag to change the height; double-click for the height the neck needs' });
 // the neck's help: at the fretboard's top left, over the string names (put back each time the neck is drawn)
 const neckGuide = neckHelp();
-// short of room (F62): the neck's words and the key's column in a card floating over the map above the dock's left,
-// folded and opened by a button in the dock's title row, remembered
+// short of room (F62): the neck's words and the key's column behind a mark in the gutter at the neck's left, over its
+// help mark, opening a card as the help mark does (closed at first; a click outside or Esc closes it)
+const scaleIcon = () => { const g = S('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' });
+  // a scale is a stair (Italian scala): steps going up
+  g.append(S('path', { d: 'M2.5 17.5h3.75v-3.75h3.75v-3.75h3.75v-3.75h3.75v-3.75', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return g; };
 const scaleHost = H('div', { class: 'sc-host' });
-const scaleCard = H('div', { class: 'scale-card', hidden: '' }, scaleHost);
-const scaleBtn = H('button', { type: 'button', class: 'sc-toggle', hidden: '' });
-const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockGrip, dockBar.el, scaleBtn, scaleCard, dockBody);
-let crunch = false;
+const scaleCard = H('div', { class: 'scale-card', role: 'dialog', 'aria-label': 'The scale', hidden: '' }, scaleHost);
+const scaleBtn = H('button', { type: 'button', class: 'lg-btn sc-toggle', 'aria-label': 'The scale, its notes and modes', title: 'The scale: what the neck shows, its notes and modes', 'aria-expanded': 'false' }, scaleIcon());
+const scalePop = H('div', { class: 'sc-pop', hidden: '' }, scaleBtn, scaleCard);
+const dock = H('section', { class: 'dock', 'aria-label': 'On the neck' }, dockGrip, dockBar.el, dockBody);
+let crunch = false, scaleOpen = false;
 function syncScaleCard() {
-  const open = crunch && settings.scaleOpen && settings.dockOpen;
-  scaleBtn.hidden = !crunch || !settings.dockOpen; scaleCard.hidden = !open;
-  scaleBtn.replaceChildren(H('span', {}, 'Scale'), chevronV(!settings.scaleOpen));
-  scaleBtn.setAttribute('aria-expanded', String(settings.scaleOpen)); scaleBtn.title = settings.scaleOpen ? 'Fold the scale' : 'Show the scale, its notes and modes';
-  // (at most 340px: it scrolls, and leaves the map above it, with its help mark, in view)
-  if (open) scaleCard.style.maxHeight = `${Math.min(340, Math.max(120, Math.round(dock.getBoundingClientRect().top - mapwrap.getBoundingClientRect().top - 16)))}px`;
+  scalePop.hidden = !crunch; if (!crunch) scaleOpen = false;
+  scaleCard.hidden = !scaleOpen; scaleBtn.setAttribute('aria-expanded', String(scaleOpen));
+  if (!scaleOpen) return;
+  // floating over the page (nothing clips it): beside the mark, down from it or up where there is more room above
+  Object.assign(scaleCard.style, { top: '', bottom: '', maxHeight: '' });
+  const r = scaleBtn.getBoundingClientRect(), below = innerHeight - r.top - 12, above = r.bottom - 12, up = scaleCard.offsetHeight > below && above > below;
+  Object.assign(scaleCard.style, { left: `${Math.round(r.right + 6)}px`, top: up ? 'auto' : `${Math.round(r.top)}px`,
+    bottom: up ? `${Math.round(innerHeight - r.bottom)}px` : 'auto', maxHeight: `${Math.round(Math.min(420, up ? above : below))}px` });
 }
-scaleBtn.addEventListener('click', e => { e.stopPropagation(); settings.scaleOpen = !settings.scaleOpen; save(); syncScaleCard(); placeHelp(); });
+scaleBtn.addEventListener('click', e => { e.stopPropagation(); scaleOpen = !scaleOpen; syncScaleCard(); });
+scaleBtn.addEventListener('pointerdown', e => e.stopPropagation());
+document.addEventListener('pointerdown', e => { if (scaleOpen && !scalePop.contains(e.target as Node)) { scaleOpen = false; syncScaleCard(); } });
+document.addEventListener('keydown', e => { if (scaleOpen && e.key === 'Escape') { scaleOpen = false; syncScaleCard(); scaleBtn.focus(); } });
 {
   const bodyH = () => dockBody.getBoundingClientRect().height;
   const setH = (h: number | null) => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); };
@@ -503,7 +510,7 @@ scaleBox.addEventListener('scroll', markMore, true);
 new ResizeObserver(fitPanels).observe(dock);
 // and when what the dock shows changes (its text's height sets the dock's own)
 new MutationObserver(() => requestAnimationFrame(fitPanels)).observe(scaleBox, { childList: true });
-new MutationObserver(() => { const n = scaleBox.querySelector('.ds-neck'); if (n && neckGuide.el.parentNode !== n) n.append(neckGuide.el); })
+new MutationObserver(() => { const n = scaleBox.querySelector('.ds-neck'); if (n && neckGuide.el.parentNode !== n) n.append(neckGuide.el); if (n && scalePop.parentNode !== n) n.append(scalePop); })
   .observe(scaleBox, { childList: true, subtree: true });
 addEventListener('scroll', fitPanels, { passive: true });
 addEventListener('resize', fitPanels);
@@ -523,9 +530,7 @@ function placeHelp() {
   const ctm = svg.getScreenCTM(), el = guideCard.el;
   if (!ctm || !handle) return;
   const p = new DOMPoint(handle.box[0], handle.box[1]).matrixTransform(ctm), w = mapwrap.getBoundingClientRect();
-  let minL = wide.matches ? 52 : 8;   // clear of the book's icon
-  // and clear of the scale's floating card where it is open (F62): the mark and the legend under it sit right of it
-  if (!scaleCard.hidden) minL = Math.max(minL, scaleCard.getBoundingClientRect().right - w.left + 8);
+  const minL = wide.matches ? 52 : 8;   // clear of the book's icon
   const maxL = Math.max(minL, zoomBar.offsetLeft - el.offsetWidth - 10);
   const maxT = Math.max(8, mapwrap.clientHeight - (wide.matches ? dock.offsetHeight + 10 : 0) - el.offsetHeight - 8);
   el.style.left = `${Math.round(Math.min(maxL, Math.max(minL, p.x - w.left - el.offsetWidth - 6)))}px`;
@@ -536,7 +541,7 @@ function placeHelp() {
   if (wide.matches && hd) {
     const top = hd.bottom - w.top + 8;
     mapSide.style.top = `${Math.round(top)}px`;
-    mapSide.style.left = `${Math.round(Math.max(scaleCard.hidden ? 8 : minL, hd.right - w.left - mapSide.offsetWidth))}px`;
+    mapSide.style.left = `${Math.round(Math.max(8, hd.right - w.left - mapSide.offsetWidth))}px`;
     mapSide.style.maxHeight = `${Math.round(Math.max(80, mapwrap.clientHeight - dock.offsetHeight - 10 - top - 10))}px`;
   } else mapSide.style.top = mapSide.style.left = mapSide.style.maxHeight = '';
   requestAnimationFrame(fitLegend);
