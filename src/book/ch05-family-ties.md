@@ -10,7 +10,6 @@ after:
   - name each of the twelve intervals by its degree
   - say for each how it is tied to the root, and work the tie out from its ratio
   - hear which are calm, which are sweet and which grind
-  - say which way each fret misses its pure interval, sharp or flat
 terms: [interval, degree, tritone, interval-inversion, just-intonation, odd-limit]
 next: ch06
 absorbs: [intervals@twelve-frets, intervalTable@interval-table, fiveLimit@five-limit]
@@ -99,22 +98,12 @@ So the natural minor scale is 1 2 ♭3 4 5 ♭6 ♭7: over A, the notes A B C D 
 
 This book and the app count this one way everywhere, for notes now and for chords later.
 
-:::intermediate The intervals at a glance {#interval-table} | Which pure ratio does each fret stand for, and does the fret land sharp or flat of it?
+:::intermediate The intervals at a glance {#interval-table} | Which pure ratio does each fret stand for, and which are the root's own harmonics?
 
 ::figure interval-table
-  > Every fret from the root to its octave, one row each. Shaded rows are the notes of the major scale, of the natural minor scale, or of both. The numbered marks point to the notes below.
+  > Every fret from the root to its octave, one row each: the pure ratio it stands for, how simple that is, and whether the note is one of the root's harmonics or the root one of its.
 
-¹ **Pure ratio**: the interval the fret stands for in just intonation, built from 3s and 5s alone: the [[kb:fiveLimit|5-limit lattice]] the map draws. It is the simplest such ratio near the fret, and the one the fret's [[kb:td|TD₁₂]] price leans on most. **Odd limit**: strike every 2 out of the ratio and take the larger odd number left (6/5 gives 5, since 6 is 2 × 3). Smaller is simpler.
-
-² **The fret is**: how far the fret, in 12-tone equal temperament (12-TET), lies from the pure ratio. Sharp is higher ([[kb:tuning|just intonation and equal temperament]]).
-
-³ **Harmonic**: ↑n, the note is the root's harmonic n; ↓n, the root is the note's harmonic n (the tie read upside down). Counted are harmonics 1, 3, 5, 7 and 9, octaves aside, as players count a root's own notes, and judged by the fret: the furthest, harmonic 7, is 31.2¢ from its fret, at the edge of what the ear still hears as one note ([[ch03]]). Higher harmonics are left out, since every fret lies near one far enough up ([[kb:fit|the fit rule]]). A dash: neither. The ♭3 and the 6 are still close ties, odd limit 5: both notes are harmonics of a third note. Mind the swap: the 5th is harmonic 3, and the 3rd is harmonic 5.
-
-⁴ **The ♭7** is also the fret nearest harmonic 7 (7/4): the 7th of a dominant 7th chord tuned to the root's series, and the pitch the blues reaches for with bends and slides. The fret is 31.2¢ sharp of it ([[kb:harmonic7|harmonic 7 and the blues]]). As the scale's 7th it reads 16/9.
-
-⁵ **The tritone** has no harmonic tie to the root. Its readings on the map, 45/32 and 64/45, lie far up the series (odd limit 45), and the simpler 7/5 needs harmonic 7. The fret sits between them, and its tuning matters little against the root. Its work is elsewhere: in a dominant 7th it lies between the 3 and the ♭7, and pulls ([[kb:tritone|the tritone's pull]]).
-
-{practice} The 2 and the ♭7 have a second ratio near them, 10/9 and 9/5, odd limit 9 as well. The rows take the ones built from the fewest 3s and 5s, 9/8 and 16/9, which also weigh most in the price. Which one a pure tuning uses is a convention.
+The ♭2 and the ♭5 are the two frets in neither the major nor the natural minor scale.
 
 :::
 
@@ -168,7 +157,7 @@ Fold out the 2s and p and q become their odd parts. The larger of the two is the
 | 7, ♭2 | 1 and 15 | 15 | 3.907 |
 | ♭5 | 1 and 45 | 45 | 5.492 |
 
-For the first five rows the last column is exactly what the app's **tonal distance** (TD) reads for two notes: log₂ of the odd limit. For the tritone TD reads 4.644: it takes the simplest pure ratio on that fret, and 25/18 (odd limit 25) is simpler than 45/32. TD is the app's own measure, a model and not a standard unit. The figure on its screen and in the table above, TD₁₂, is the same measure on the frets: it weighs every pure ratio that lies near the fret, so it can differ a little (the ♭3 reads 2.46, not 2.32) ([[kb:td]]).
+For the first five rows the last column is exactly what the app's **tonal distance** (TD) reads for two notes: log₂ of the odd limit. For the tritone TD reads 4.644: it takes the simplest pure ratio on that fret, and 25/18 (odd limit 25) is simpler than 45/32. TD is the app's own measure, a model and not a standard unit. The figure on its screen, TD₁₂, is the same measure on the frets: it weighs every pure ratio that lies near the fret, so it can differ a little (the ♭3 reads 2.46, not 2.32) ([[kb:td]]).
 
 The root's harmonics folded into the octave, in cents: 3 → 702.0; 5 → 386.3; 7 → 968.8; 9 → 203.9; 11 → 551.3; 13 → 840.5; 15 → 1088.3. Harmonics 11 and 13 fall between frets (48.7¢ and 40.5¢ from the nearer one), so no fret is named for them.
 
@@ -264,7 +253,7 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 - **Ear** In the twelve-ties figure, play harmonic 7 and then the ♭7's fret. Which is lower? (Harmonic 7.) *(Advanced)*
 - **Neck** Walk up the high E string against the low E drone, and say each degree aloud as you play it.
 - **Neck** Play C and the A above it. Then add the F below them, their parent. *(Intermediate)*
-- **Figure** In the table, play the 3's row: the pure 3rd, then the fret. Which is higher? (The fret: it is 13.7¢ sharp.) *(Intermediate)*
+- **Figure** In the table, find the rows with a gold square. Which intervals are they, and which do they turn upside down? (The 4th, the ♭6 and the ♭7: the 5th, the 3rd and the 2, read from the other note.) *(Intermediate)*
 - **Figure** Before you click the ♭7 in the twelve-ties figure, fold out the 2s of 9 : 16. Which note holds the 1? (9 : 1: the ♭7 does, so the root is its harmonic 9.) *(Intermediate)*
 - **Figure** In the steps figure, find the 6. (One step left, one step up.)
 - **Figure** In the steps figure, find two different places for the 2. (Two steps right; or two steps left and one step up.) *(Advanced)*

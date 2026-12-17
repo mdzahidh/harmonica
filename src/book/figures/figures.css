@@ -132,31 +132,28 @@ svg.book-ruler { touch-action: none; user-select: none; -webkit-user-select: non
 /* ---- the intervals at a glance (F37): a table, its rows shaded by scale, the cell sounding lit */
 .book-ivt-scroll { overflow-x: auto; }
 table.book-ivt { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.35; }
-.book-ivt th, .book-ivt td { padding: 6px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.book-ivt th, .book-ivt td { padding: 6px 8px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
 .book-ivt thead th { font-size: 12px; font-weight: 600; color: var(--mute); border-bottom: 1.5px solid var(--line-strong); white-space: nowrap; }
 .book-ivt .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.book-ivt .mid { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .book-ivt tbody th { font-weight: 600; }
 .book-ivt .deg { font-weight: 700; }
-/* (on a narrow page the table scrolls sideways, the frets and the degree held in place) */
-@media (max-width: 760px) { .book-ivt tbody th:first-child { position: sticky; left: 0; background: var(--card); } }
-.book-ivt-box { --ivt-both: color-mix(in srgb, #2f8a4e 22%, transparent); --ivt-major: color-mix(in srgb, #2f6fbf 16%, transparent); --ivt-minor: color-mix(in srgb, var(--gold) 24%, transparent); max-width: 40rem; }
-.book-ivt tr[data-scale="both"] { background: var(--ivt-both); }
-.book-ivt tr[data-scale="major"] { background: var(--ivt-major); }
-.book-ivt tr[data-scale="minor"] { background: var(--ivt-minor); }
-.book-ivt td.ratio { font-weight: 600; }
-.book-ivt .num.mid { text-align: center; }
-.book-ivt-h7 { display: block; font-size: 12.5px; color: var(--ink-2); }
-.book-ivt-fn { font-size: 0.78em; font-weight: 700; margin-left: 2px; color: var(--accent-strong); line-height: 0; }
-.book-ivt .mid { text-align: center; }
-.book-ivt-harm { display: inline-flex; align-items: center; gap: 1px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.book-ivt-harm svg { width: 15px; height: 15px; }
-.book-ivt-harm.down { color: var(--ink-2); }
-.book-ivt-none { color: var(--mute); }
-.book-ivt-key { display: inline-flex; align-items: center; gap: 3px; }
 .book-ivt td.name { white-space: nowrap; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
-.book-ivt-legend > span[data-scale] { padding: 2px 8px; border-radius: 5px; }
-.book-ivt-legend [data-scale="both"] { background: var(--ivt-both); }
-.book-ivt-legend [data-scale="major"] { background: var(--ivt-major); }
-.book-ivt-legend [data-scale="minor"] { background: var(--ivt-minor); }
+.book-ivt td.ratio { font-weight: 600; }
+.book-ivt td.harm { white-space: nowrap; }
+.book-ivt-box { --ivt-up: #2f7d4a; --ivt-down: #c98a1c; max-width: 36rem; }
+/* the harmonic marks: the root's harmonic, a green disc; the root is the note's, a gold square; near, a dashed ring */
+.book-ivt-m { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; vertical-align: middle; }
+.book-ivt-mn { display: inline-grid; place-items: center; min-width: 24px; height: 24px; box-sizing: border-box; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.book-ivt-m.up .book-ivt-mn { border-radius: 50%; background: var(--ivt-up); color: #fff; }
+.book-ivt-m.down .book-ivt-mn { border-radius: 6px; background: var(--ivt-down); color: #2a2a22; }
+.book-ivt-m.near .book-ivt-mn { border-radius: 50%; border: 2px dashed var(--ivt-up); color: var(--ivt-up); }
+.book-ivt-off { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.book-ivt-none { color: var(--mute); padding-left: 8px; }
+.book-ivt-fn { font-size: 0.75em; font-weight: 700; margin-left: 2px; color: var(--accent-strong); line-height: 0; }
+.book-ivt-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 13px; color: var(--ink-2); }
+.book-ivt-key { display: inline-flex; align-items: center; }
+.book-ivt-key .book-ivt-m { margin-right: 6px; }
+.book-ivt-notes { margin: 10px 0 0; padding-left: 1.4em; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.book-ivt-notes li { margin: 1px 0; }
+.book-ivt-notes li::marker { font-weight: 700; color: var(--accent-strong); }

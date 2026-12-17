@@ -358,17 +358,21 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
       expect(r.scale === 'both' || r.scale === 'minor').toBe(S.m.includes(f % 12));
       for (const x of r.readings) expect(x.fret.endsWith('sharp')).toBe(againstFret(x.dev).includes('below'));
     });
-    // the harmonic column, by the fit rule (1, 3, 5, 7, 9, judged by the fret), read both ways
-    const { harmonicWords } = await import('../src/book/figures/intervalTable');
-    expect(rows.map(r => r.harmonic ? `${r.harmonic.dir === 'up' ? '↑' : '↓'}${r.harmonic.n}` : '–'))
-      .toEqual(['↑1', '–', '↑9', '–', '↑5', '↓3', '–', '↑3', '↓5', '–', '↑7', '–', '↑2']);
-    expect(harmonicWords(rows[5].harmonic)).toBe('the root is its harmonic 3');
+    // the harmonic marks, read from the ratio (odd parts 1 and n ≤ 9): green (up) the note's n, gold (down) the root's;
+    // and harmonic 7, near the ♭7's fret (a dashed ring): each inversion pair shares its number across the colours
+    const { markWords, NOTES } = await import('../src/book/figures/intervalTable');
+    const show = (m: { kind: string; n: number; off?: string }) => `${m.kind === 'up' ? 'g' : m.kind === 'down' ? 'y' : '~'}${m.n}${m.off ? ` ${m.off}` : ''}`;
+    expect(rows.map(r => r.marks.map(show).join(' ') || '–'))
+      .toEqual(['g1', '–', 'g9', '–', 'g5', 'y3', '–', 'g3', 'y5', '–', 'y9 ~7 31.2¢ sharp', '–', 'g2']);
+    for (const [up, down] of [[7, 5], [4, 8], [2, 10]]) expect(rows[up].marks[0].n).toBe(rows[down].marks[0].n);
+    expect(markWords(rows[5].marks[0])).toBe('the root is its harmonic 3');
+    expect(markWords(rows[10].marks[1])).toBe('near the root’s harmonic 7, 31.2¢ sharp');
     // the fit rule's harmonics, by the fret: 3 on 7, 5 on 4, 7 on 10, 9 on 2, each within 32¢ of its fret
     for (const [n, f] of [[3, 7], [5, 4], [7, 10], [9, 2]]) { const c = 1200 * Math.log2(n) % 1200; expect(Math.round(c / 100) % 12).toBe(f); expect(Math.abs(c - 100 * f)).toBeLessThan(32); }
-    // the notes: ⁴ on the ♭7, ⁵ on the tritone
+    // the notes: 4 on the ♭7, 5 on the tritone; five, each one line with its link
     expect(rows.filter(r => r.note).map(r => [r.f, r.note])).toEqual([[6, 5], [10, 4]]);
-    // the ♭7 row also gives its miss of harmonic 7 (7/4, 968.8¢), alone of the rows
-    expect(rows.filter(r => r.h7).map(r => [r.f, r.h7!.ratio.join('/'), +r.h7!.cents.toFixed(1), r.h7!.fret, r.h7!.odd])).toEqual([[10, '7/4', 968.8, '31.2¢ sharp', 7]]);
+    expect(NOTES.map(n => n[2])).toEqual(['fiveLimit', 'td', 'fit', 'harmonic7', 'tritone']);
+    for (const n of NOTES) expect(n.join('').length, n.join('')).toBeLessThan(120);
     expect(oddLimit([6, 5])).toBe(5); expect(oddLimit([45, 32])).toBe(45); expect(oddLimit([16, 15])).toBe(15);
     // each row's ratio is the one that weighs most in its fret's TD₁₂ price (SPEC §4: 3^a·5^b, |a| ≤ 6, |b| ≤ 3, a 15¢
     // bell curve and 2^(−2t)), computed apart from the core; at the tritone 45/32 and 64/45 weigh the same
