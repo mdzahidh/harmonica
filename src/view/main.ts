@@ -10,7 +10,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
-import { bookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
+import { bookIcon, closeBook, closedBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -355,8 +355,17 @@ onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(card
 const homePick = H('span', { class: 'k' }, 'Home');
 // the book (F62): its icon at the map's top left, the one way in (the header's button is gone), opens it floating over
 // the map's left side on a wide screen, as the drawer on a narrow one
-const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn kb-open', 'aria-label': 'The book', title: 'Open the book (the knowledge base)' }, bookIcon(18));
-bookBtn.addEventListener('click', () => openFloating());
+// the book's icon (F62): a closed book while the book is closed, an open one (filled) while it is open; a click opens
+// or closes it, in step with the book's own ✕, pinned or not
+const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn kb-open', 'aria-pressed': 'false' });
+let bookShown = false;
+const syncBookBtn = () => {
+  bookBtn.replaceChildren(bookShown ? bookIcon(22) : closedBookIcon(22)); bookBtn.setAttribute('aria-pressed', String(bookShown));
+  bookBtn.setAttribute('aria-label', bookShown ? 'Close the book' : 'Open the book'); bookBtn.title = bookShown ? 'Close the book' : 'Open the book';
+};
+syncBookBtn();
+addEventListener('kb-open', e => { bookShown = (e as CustomEvent<boolean>).detail; syncBookBtn(); });
+bookBtn.addEventListener('click', () => { if (bookShown) closeBook(); else openFloating(); });
 const mapwrap = H('div', { class: 'mapwrap' }, svg, bookBtn, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
 // one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)

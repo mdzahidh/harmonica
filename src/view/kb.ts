@@ -215,6 +215,7 @@ let bookW = (() => { try { const v = Number(localStorage.getItem(BW)); return v 
 const PIN_MIN = PIN_W + APP_MIN;
 const pinnedNow = () => document.documentElement.classList.contains('kb-pinned') || document.documentElement.classList.contains('kb-tabbed');
 let pinnedW = 0;
+const ICON_ROOM = 60;   // the map's book icon (40px at 10px from the map's edge) and a gap
 /** pinned where there is no room for its column (a laptop, F62): the book is a tab of the right panel, in its box */
 let panelBox: () => DOMRect | null = () => null, inTab = false;
 export const setPanelBox = (f: () => DOMRect | null) => { panelBox = f; };
@@ -239,9 +240,10 @@ function placeFloat() {
   if (pin) document.documentElement.style.setProperty('--book-w', `${w}px`); else document.documentElement.style.removeProperty('--book-w');
   if (w !== pinnedW) { pinnedW = w; dispatchEvent(new CustomEvent('kb-pinned', { detail: w })); }   // the app makes room, or takes it back
   if (!r || pin) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
-  drawer.style.left = `${Math.round(r.left + 8)}px`; drawer.style.top = `${Math.round(r.top + 8)}px`;
+  // (right of the map's book icon, which stays in view to close it: F62)
+  drawer.style.left = `${Math.round(r.left + ICON_ROOM)}px`; drawer.style.top = `${Math.round(r.top + 8)}px`;
   drawer.style.height = `${Math.round(Math.min(r.height, innerHeight - r.top) - 16)}px`;
-  drawer.style.width = `${Math.round(Math.max(Math.min(BOOK_MIN, r.width - 16), Math.min(bookW, r.width - 16)))}px`;
+  drawer.style.width = `${Math.round(Math.max(Math.min(BOOK_MIN, r.width - ICON_ROOM - 8), Math.min(bookW, r.width - ICON_ROOM - 8)))}px`;
 }
 addEventListener('resize', placeFloat);
 addEventListener('kb-relayout', () => { if (!drawer.hidden) placeFloat(); });   // (the app moved the panel's box)
@@ -276,6 +278,8 @@ document.body.append(scrim, drawer);
 /** the history holds addresses; `current` follows the reader's scrolling, so Back returns to the section left */
 let history: string[] = [], current = START, opener: Element | null = null;
 export const kbOpen = () => !drawer.hidden;
+// the app's book icon follows the book (F62): open or closed, by whatever opened or closed it
+new MutationObserver(() => dispatchEvent(new CustomEvent('kb-open', { detail: !drawer.hidden }))).observe(drawer, { attributes: true, attributeFilter: ['hidden'] });
 /** the address on the page now (for the checks) */
 export const kbAt = () => current;
 

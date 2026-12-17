@@ -59,6 +59,8 @@ export function openFloating(id?: string) {
   busy(true);
   loadBook().then(m => { busy(false); m.openFloating(id); }, () => { busy(false); loading = null; });
 }
+/** close the book (the map's book icon, a second click) */
+export const closeBook = () => { book?.close(); };
 export function open(id?: string) {
   if (book) { book.open(id); return; }
   busy(true);
@@ -74,6 +76,8 @@ export const svgIcon = (d: string, size = 18) => {
   s.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
+/** a closed book: its cover, its spine's band at the foot and a title line, in the text color */
+export const closedBookIcon = (size = 18) => svgIcon('M3.5 3.5a1.2 1.2 0 0 1 1.2-1.2h7.8v9.4H4.7a1.2 1.2 0 0 0-1.2 1.2zM3.5 12.9a1.2 1.2 0 0 0 1.2 1.2h7.8v-2.4M6.4 5.4h3.6', size);
 /** an open book, in the text color */
 export const bookIcon = (size = 18) => svgIcon('M8 4.2C6.6 3 4.4 2.6 1.8 2.8v9.6c2.6-.2 4.8.2 6.2 1.4 1.4-1.2 3.6-1.6 6.2-1.4V2.8C11.6 2.6 9.4 3 8 4.2zM8 4.2v9.6', size);
 
