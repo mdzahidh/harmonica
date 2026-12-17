@@ -5,6 +5,18 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-17 · F60: the book trimmed and reordered (Claude Opus 5.5, five agents for the chapter trims)
+
+**Tasks done.** Breakout B to one page, its derivations to a new lookup entry "The app's measures" (6c07eab); Chapters 19–22 (f54514e), 14–17 (1ad1251), 4–8 (d140c0a), 1–3 (d8ede90), 9–13 and Breakout A (bb84240) trimmed to one style guide, each idea given one home; the reorder: Breakout A a chapter, Chapter 18 split into 19 and 20, 24 chapters, ids kept (abb71e2); the line-length check adjusted to the shorter paragraphs (f0d80ec).
+
+**Decisions taken.** Ids stay fixed and only printed numbers change, so links and saved addresses survive the reorder (docs/ARCH.md, contents.ts). The one remaining breakout is unnumbered ("Breakout"). Typing a chord and how the app chooses shapes are reference, not story: they open as their lookup entries; the shapes entry's leave-out rule made as exact as the book's was. Homes for the repeated ideas as in F60.
+
+**Found and fixed.** The symbols page said D minor is remote from C (it is near, 4.81); Ch15 said a chord's own V7 is often last in what leads there (it is first); Ch19 labeled model scores as hearing research.
+
+**Shelved.** Nothing. Left for later: one Fable read of the whole after the weekly reset (2026-12-20); Persichetti's terms to verify (now on the reference page).
+
+**Tests.** bin/test: 46 files, 906 tests, golden 38832/38832, story 657/657. ui-check (WebKit and Chromium): kb-articles, kb-is-book, book-ch1, book-levels, book-figures, -2, -3 pass. Not deployed.
+
 ## 2026-12-14 · The fresh read of RR5 (review on Fable 5.2; fixes by Claude Fable 5.2, the last task by Claude Opus 5.5)
 
 Two independent passes read RR5's changes without seeing our logs: 31 findings, **6 High, 13 Medium, 12 Low**
