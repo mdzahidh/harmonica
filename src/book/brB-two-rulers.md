@@ -128,15 +128,15 @@ Look again at the price list. The first three lines each name two intervals: an 
 
 So the eleven intervals inside the octave fall into five groups: four by odd limit, and the tritone, which has no simple ratio near it.
 
-| Odd limit | Intervals | Price |
-|---|---|---|
-| 3 | 5th, 4th | 1.60 |
-| 5 | major 3rd, minor 6th; minor 3rd, major 6th | 2.37, 2.46 |
-| 9 | whole step, minor 7th | 3.17 |
-| 15 | half step, major 7th | 4.04 |
-| 25 or 45 | tritone | 5.24 |
+| Odd limit | Intervals | Price | In the textbooks |
+|---|---|---|---|
+| 3 | 5th, 4th | 1.60 | perfect consonance |
+| 5 | major 3rd, minor 6th; minor 3rd, major 6th | 2.37, 2.46 | imperfect consonance |
+| 9 | whole step, minor 7th | 3.17 | mild dissonance |
+| 15 | half step, major 7th | 4.04 | sharp dissonance |
+| 25 or 45 | tritone | 5.24 | set apart |
 
-{practice} The first two rows are the textbooks' perfect and imperfect consonances; the rest are their dissonances. Persichetti (*Twentieth-Century Harmony*, 1961) sorts those into mild (whole step, minor 7th) and sharp (half step, major 7th), and sets the tritone apart. Putting it last is this model's doing, not a textbook's or a listener's. In counterpoint and harmony a 4th above the bass is treated as a dissonance: a rule of style about the lowest voice, not about how simple the interval is.
+{practice} Perfect and imperfect consonance are the harmony textbooks' terms; mild and sharp dissonance are Persichetti's (*Twentieth-Century Harmony*, 1961), who sets the tritone apart. Putting it last is this model's doing, not a textbook's or a listener's. In counterpoint and harmony a 4th above the bass is treated as a dissonance: a rule of style about the lowest voice, not about how simple the interval is.
 
 A price is its group's odd limit counted in octaves: log₂ 3 = 1.58 for the 5th, smoothed by the frets to 1.60.
 

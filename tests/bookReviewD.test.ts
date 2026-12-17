@@ -173,7 +173,9 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
       const odd = (n: number) => { while (n % 2 === 0) n /= 2; return n; }, ol = (a: number, b: number) => Math.max(odd(a), odd(b));
       expect(ol(2 * q, p)).toBe(ol(p, q));
     }
-    const rows = [...brB.matchAll(/^\| (3|5|9|15|25 or 45) \| ([^|]+) \| ([\d., ]+) \|$/gm)].map(m => [m[1], m[3].trim()]);
+    const rows = [...brB.matchAll(/^\| (3|5|9|15|25 or 45) \| ([^|]+) \| ([\d., ]+) \| ([^|]+) \|$/gm)].map(m => [m[1], m[3].trim()]);
+    // the textbooks' categories, one per row (the order beyond them, the tritone last, is the model's own: said under the table)
+    expect([...brB.matchAll(/^\| (?:3|5|9|15|25 or 45) \| [^|]+ \| [\d., ]+ \| ([^|]+) \|$/gm)].map(m => m[1].trim())).toEqual(['perfect consonance', 'imperfect consonance', 'mild dissonance', 'sharp dissonance', 'set apart']);
     expect(rows).toEqual([['3', f2(etdFret[5])], ['5', `${f2(etdFret[4])}, ${f2(etdFret[3])}`], ['9', f2(etdFret[2])], ['15', f2(etdFret[1])], ['25 or 45', f2(etdFret[6])]]);
     // the antilogs, the change's product and mean
     const ex = (x: number, d: number) => (2 ** x).toFixed(d);
