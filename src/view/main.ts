@@ -10,7 +10,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
-import { bookIcon, open as openKB, preloadBook, setBook, setWidget, term } from './kbLink';
+import { bookIcon, open as openKB, preloadBook, setBook, setFloat, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -299,7 +299,10 @@ const drawBluesNeck = () => {
 // the key's box, picked under the map or in the chord shapes: both redraw
 onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(cardChord); });
 const homePick = H('span', { class: 'k' }, 'Home');
-const mapwrap = H('div', { class: 'mapwrap' }, svg, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
+// the book (F62): its icon at the map's top left opens it floating over the map's left side
+const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn', 'aria-label': 'The book', title: 'Open the book (the knowledge base)' }, bookIcon(18));
+bookBtn.addEventListener('click', () => openKB());
+const mapwrap = H('div', { class: 'mapwrap' }, svg, bookBtn, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
 // one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)
 const toolbar = H('div', { class: 'toolbar' }, layerBar, bluesBar);
@@ -449,7 +452,7 @@ function placeHelp() {
   const ctm = svg.getScreenCTM(), el = guideCard.el;
   if (!ctm || !handle) return;
   const p = new DOMPoint(handle.box[0], handle.box[1]).matrixTransform(ctm), w = mapwrap.getBoundingClientRect();
-  const minL = 8;
+  const minL = wide.matches ? 52 : 8;   // clear of the book's icon
   const right = wide.matches && mapSide.offsetWidth && !mapSide.classList.contains('folded') ? Math.min(zoomBar.offsetLeft, mapSide.offsetLeft) : zoomBar.offsetLeft;
   const maxL = Math.max(minL, right - el.offsetWidth - 10);
   const maxT = Math.max(8, mapwrap.clientHeight - (wide.matches ? dock.offsetHeight + 10 : 0) - el.offsetHeight - 8);
@@ -1332,6 +1335,7 @@ function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string) {
   if (c) goChord(c[1], c[2] as '' | 'm'); else { chordIn.value = chord; readTyped(); }
 }
 setBook({ level: () => settings.level, show: showIn });
+setFloat(() => { if (!wide.matches) return null; const r = mapwrap.getBoundingClientRect(); return r.width > 400 && r.height > 300 ? r : null; });
 
 /** the knowledge base: every term and idea in full, a drawer over the app */
 function kbButton() {

@@ -14,6 +14,7 @@ let book: Book | null = null, loading: Promise<Book> | null = null;
 const widgets: [string, (el: HTMLElement) => void][] = [];
 let facts: ((id: string) => string) | null = null;
 let hooks: { level: () => Level; show: ChapterHooks['show'] } | null = null;
+let float: (() => DOMRect | null) | null = null;
 
 /** load the book once (the background preload and a first click share one load) */
 export function loadBook(): Promise<Book> {
@@ -21,6 +22,7 @@ export function loadBook(): Promise<Book> {
     for (const [n, d] of widgets) m.setWidget(n, d);
     if (facts) m.setFacts(facts);
     if (hooks) m.setBook(hooks);
+    if (float) m.setFloat(float);
     book = m;
     return m;
   });
@@ -36,6 +38,8 @@ export function preloadBook() {
 export const setWidget = (name: string, draw: (el: HTMLElement) => void) => { widgets.push([name, draw]); book?.setWidget(name, draw); };
 export const setFacts = (f: (id: string) => string) => { facts = f; book?.setFacts(f); };
 export const setBook = (h: { level: () => Level; show: ChapterHooks['show'] }) => { hooks = h; book?.setBook(h); };
+/** where the book floats on a wide screen: the map's box (F62), or null for the full drawer */
+export const setFloat = (f: () => DOMRect | null) => { float = f; book?.setFloat(f); };
 
 // the spinner while the book arrives (one spinning ring with a short label: the app's busy sign)
 let wait: HTMLElement | null = null;

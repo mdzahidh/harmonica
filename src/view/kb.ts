@@ -144,9 +144,30 @@ syncMute(isMuted()); onMute(syncMute);
 muteBtn.addEventListener('click', () => setMuted(!isMuted()));
 const list = H('nav', { class: 'kb-list', 'aria-label': 'The book' });
 const page = H('article', { class: 'kb-page' });
+// floating (F62): on a wide screen the book opens as a reading window over the map's left side, not modal; its
+// contents and its page are two tabs there
+const tabRead = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'true' }, 'Reading');
+const tabList = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'false' }, 'Contents');
+const tabs = H('div', { class: 'kb-tabs' }, tabRead, tabList);
 const drawer = H('aside', { class: 'kb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Knowledge base', hidden: '' },
   H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, muteBtn, closeBtn),
-  H('div', { class: 'kb-main' }, list, page));
+  tabs, H('div', { class: 'kb-main' }, list, page));
+const showTab = (contents: boolean) => { drawer.classList.toggle('kb-show-list', contents); tabRead.setAttribute('aria-pressed', String(!contents)); tabList.setAttribute('aria-pressed', String(contents));
+  if (contents) list.querySelector('.kb-sec[aria-current="true"], .kb-ch[aria-current="true"]')?.scrollIntoView?.({ block: 'center' }); };
+tabRead.addEventListener('click', () => showTab(false));
+tabList.addEventListener('click', () => showTab(true));
+/** where the floating book sits: the app gives the map's box (null: the full drawer, on a narrow screen) */
+let floatBox: () => DOMRect | null = () => null;
+export const setFloat = (f: () => DOMRect | null) => { floatBox = f; };
+function placeFloat() {
+  const r = drawer.hidden ? null : floatBox(), on = !!r;
+  document.documentElement.classList.toggle('kb-float', on);
+  drawer.setAttribute('aria-modal', String(!on));
+  if (!r) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
+  drawer.style.left = `${Math.round(r.left + 8)}px`; drawer.style.top = `${Math.round(r.top + 8)}px`;
+  drawer.style.height = `${Math.round(Math.min(r.height, innerHeight - r.top) - 16)}px`; drawer.style.width = `${Math.round(Math.min(580, r.width - 16))}px`;
+}
+addEventListener('resize', placeFloat);
 const scrim = H('div', { class: 'kb-scrim', hidden: '' });
 document.body.append(scrim, drawer);
 
@@ -191,8 +212,11 @@ export function open(id?: string, push = true) {
   if (history.length > 50) history.splice(0, history.length - 50);
   const samePage = !fresh && pageOf(current) === pageOf(next) && next !== START;
   current = next;
-  drawer.hidden = false; scrim.hidden = false;
-  document.documentElement.classList.add('kb-on');
+  drawer.hidden = false; placeFloat();
+  const floating = document.documentElement.classList.contains('kb-float');
+  scrim.hidden = floating;
+  document.documentElement.classList.toggle('kb-on', !floating);
+  showTab(false);
   closeCard();
   if (!samePage) {
     leave(); leave = () => {};
@@ -212,7 +236,7 @@ export function close() {
   if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } }
   leave(); leave = () => {}; stopAll(); closeCard();
   drawer.hidden = true; scrim.hidden = true;
-  document.documentElement.classList.remove('kb-on');
+  document.documentElement.classList.remove('kb-on', 'kb-float');
   (opener as HTMLElement | null)?.focus?.();
 }
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
