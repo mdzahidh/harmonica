@@ -26,4 +26,14 @@ describe('the type scale (F63)', () => {
     }
     expect(raw).toEqual([]);
   });
+  it('every scrollbar in the app is the one slim style (F62): a pill on a thin line, no other scrollbar styled', () => {
+    const css = readFileSync('src/view/style.css', 'utf8');
+    expect(css).toMatch(/body \*::-webkit-scrollbar-thumb \{[^}]*border-radius/);
+    expect(css).toMatch(/body \*::-webkit-scrollbar-track \{[^}]*linear-gradient/);
+    // only the book's panes, which draw their own bar at their left, hide the browser's
+    const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const others = [...bare.matchAll(/([^{}\n]*)::-webkit-scrollbar[\w-]*[^{]*\{/g)].map(m => m[1].trim())
+      .filter(sel => !/^@supports/.test(sel) && !/^(body \*|\.kb-slim)$/.test(sel.split(',').pop()!.trim()));
+    expect(others).toEqual([]);
+  });
 });

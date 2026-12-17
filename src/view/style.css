@@ -773,6 +773,16 @@ button.kb-ch:hover { background: var(--line); }
 .kb-symbols .kb-table td:first-child { font-weight: 600; font-size: var(--fs-heading); line-height: 1.25; min-width: 3.5em; }
 .kb-symbols .kb-table td:nth-child(2) { min-width: 6.5em; }
 .kb-symbols .kb-table td:last-child { min-width: 10em; font-size: var(--fs-ui); }
+/* every scrollbar in the app the same slim one as the book's (Zahid, F62): a pill on a thin line, in the text's
+   greys; Safari and Chrome draw it from these, Firefox gets its thin bar in the same colours. (The page's own bar
+   stays the system's, which macOS shows only while scrolling) */
+body *::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+body *::-webkit-scrollbar-track { background: linear-gradient(to right, transparent 4.5px, var(--line-strong) 4.5px, var(--line-strong) 5.5px, transparent 5.5px); }
+body *::-webkit-scrollbar-track:horizontal { background: linear-gradient(to bottom, transparent 4.5px, var(--line-strong) 4.5px, var(--line-strong) 5.5px, transparent 5.5px); }
+body *::-webkit-scrollbar-thumb { background: var(--faint); border: 1px solid transparent; border-radius: 5px; background-clip: padding-box; min-height: 32px; }
+body *::-webkit-scrollbar-thumb:hover, body *::-webkit-scrollbar-thumb:active { background-color: var(--mute); }
+body *::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) { body * { scrollbar-width: thin; scrollbar-color: var(--faint) transparent; } }
 /* the book's panes scroll with a slim bar at their left (kb.ts slimBar), their own bars hidden (F62) */
 .kb-slim { scrollbar-width: none; } .kb-slim::-webkit-scrollbar { display: none; }
 .kb-bar { position: absolute; width: 10px; z-index: 2; cursor: pointer; }
