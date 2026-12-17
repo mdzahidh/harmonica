@@ -4,8 +4,9 @@
 // is also the ratio that weighs most in the fret's TD₁₂ price (tests/bookFigures.test.ts); the tritone has two that
 // share its price equally, 45/32 and 64/45. The marks are read from the ratio, with harmonics up to 9 (the fit rule,
 // Chapter 21): odd parts 1 and n, the note's n a green disc (the note is the root's harmonic n), the root's n a gold
-// square (the root is the note's harmonic n), one mark per row, the root's own harmonic first. One more, which no
-// 5-limit ratio holds: harmonic 7 on the ♭7's fret, a dashed ring, near and not on (31.2¢). The footnotes (1 to 5) are the figure's own, each with its link into the book.
+// square, yellow (the root is the note's harmonic n: the note is its parent), one mark per row, the root's own harmonic
+// first. One more, which no 5-limit ratio holds: harmonic 7 on the ♭7's fret, a lime disc, near and not on (31.2¢).
+// Beside the mark, Chapter 5's family word where it says more: parent, or sibling under which parent (F56). The footnotes (1 to 5) are the figure's own, each with its link into the book.
 // Every cell from the core and the lattice, never retyped. It plays nothing: Chapter 5's other figures sound them.
 import { H } from '../../view/svg';
 import { STEPS, fret, type Pt } from '../../core/cd';
@@ -27,7 +28,7 @@ export interface Reading { ratio: Ratio; cents: number; odd: number; dev: number
 /** up: the note is the root's harmonic n; down: the root is the note's harmonic n; near: the fret is near the root's
  *  harmonic n, off by `off` (harmonic 7, which no 5-limit ratio holds) */
 export interface Mark { kind: 'up' | 'down' | 'near'; n: number; off?: string }
-export interface IntervalRow { f: number; degree: string; name: string; readings: Reading[]; scale: '' | 'major' | 'minor' | 'both'; marks: Mark[]; note?: 4 | 5 }
+export interface IntervalRow { f: number; degree: string; name: string; readings: Reading[]; scale: '' | 'major' | 'minor' | 'both'; marks: Mark[]; family?: string; note?: 4 | 5 }
 
 /** the nearest lattice point on fret f (fewest steps |a| + |b|; the tritone's tie goes to (2, 1)) */
 export function nearest(f: number): Pt {
@@ -57,6 +58,18 @@ export function marksOf(f: number, [n, d]: Ratio): Mark[] {
   if (note === 1 && root <= HIGHEST) return [{ kind: 'down', n: root }];
   return [];
 }
+/** the family word, in Chapter 5's terms, where it says more than the mark: the root's parent (the root is the note's
+ *  harmonic: the 4 and the ♭6), or the root's sibling, both harmonics of a third note, its parent (odd parts p and q,
+ *  both > 1, up to 9: the 6, 5/3, under the 4; the ♭3, 6/5, under the ♭6). The parent lies q harmonics below the root. */
+export function familyOf([n, d]: Ratio): string | undefined {
+  const note = oddPart(n).odd, root = oddPart(d).odd;
+  if (note === 1 && root > 1 && root <= HIGHEST) return 'parent';
+  if (note > 1 && root > 1 && Math.max(note, root) <= HIGHEST) return `sibling, under the ${DEGREE[((-Math.round(ct(root) / 100)) % 12 + 12) % 12]}`;
+  return undefined;
+}
+/** the marks, and the family word where it belongs: "parent" only beside a parent's mark (the ♭7, whose mark is harmonic
+ *  7, is not called the root's grandparent: true by 16/9, but not how players read it, F55) */
+const withFamily = (marks: Mark[], family?: string) => ({ marks, ...(family && (family !== 'parent' || marks[0]?.kind === 'down') ? { family } : {}) });
 /** the thirteen rows over C */
 export function intervalRows(): IntervalRow[] {
   return Array.from({ length: 13 }, (_, f) => {
@@ -65,7 +78,7 @@ export function intervalRows(): IntervalRow[] {
     const maj = STEPS[''].includes(k), min = STEPS.m.includes(k);
     const name = f === 0 ? 'unison' : f === 12 ? 'octave' : f === 6 ? 'tritone' : stepInterval([0, 0], p).name ?? '';
     return { f, degree: DEGREE[f], name, readings: ratios.map(r => reading(f, r)), scale: maj && min ? 'both' : maj ? 'major' : min ? 'minor' : '',
-      marks: marksOf(f, ratios[0]), ...(f === 10 ? { note: 4 as const } : f === 6 ? { note: 5 as const } : {}) };
+      ...withFamily(marksOf(f, ratios[0]), familyOf(ratios[0])), ...(f === 10 ? { note: 4 as const } : f === 6 ? { note: 5 as const } : {}) };
   });
 }
 export const markWords = (m: Mark) => (m.kind === 'up' ? `the root’s harmonic ${m.n}` : m.kind === 'down' ? `the root is this note’s harmonic ${m.n}` : `near the root’s harmonic ${m.n}, ${m.off}`);
@@ -73,7 +86,7 @@ export const markWords = (m: Mark) => (m.kind === 'up' ? `the root’s harmonic 
 export const NOTES: [string, string, string, string][] = [
   ['From 3s and 5s alone, as on the map: the ', '5-limit lattice', 'fiveLimit', '. The simplest such ratio near the fret.'],
   ['The larger odd number left once the 2s are struck out (6/5 → 5). Smaller is simpler. ', 'TD₁₂', 'td', ' prices by it.'],
-  ['Harmonics 1 to 9, as in the ', 'fit rule', 'fit', '. Gold turns it round: over C, C is the 5th of F and the 3rd of A♭. The 5th is harmonic 3; the 3rd, harmonic 5.'],
+  ['Harmonics 1 to 9, as in the ', 'fit rule', 'fit', '. A parent: a note the root is a harmonic of (over C: F and A♭). Siblings share a parent: C and A under F, C and E♭ under A♭.'],
   ['Two pure notes lie near this fret: 16/9 (3.9¢ below) and harmonic 7, 7/4 (31.2¢ below). The ', 'blues', 'harmonic7', '’ 7th, and a dominant 7th’s, are commonly heard leaning to harmonic 7.'],
   ['No harmonic tie to the root. In a dominant 7th it ', 'pulls', 'tritone', '.'],
 ];
@@ -96,11 +109,12 @@ export function intervalTable(): HTMLElement {
       H('td', { class: 'name' }, r.name, ' ', H('span', { class: 'deg' }, `(${r.degree})`), ...(r.note ? [sup(r.note)] : [])),
       H('td', { class: `mid ratio${r.f === 6 ? ' muted' : ''}` }, join(r, x => `${x.ratio[0]}/${x.ratio[1]}`)),
       H('td', { class: `mid${r.f === 6 ? ' muted' : ''}` }, join(r, x => String(x.odd))),
-      H('td', { class: 'harm', 'aria-label': r.marks.length ? r.marks.map(markWords).join('; ') : 'none' },
-        ...(r.marks.length ? r.marks.map(mark) : [H('span', { class: 'book-ivt-none', 'aria-hidden': 'true' }, '–')]))));
+      H('td', { class: 'harm', 'aria-label': [...r.marks.map(markWords), ...(r.family ? [r.family] : [])].join('; ') || 'none' },
+        ...(r.marks.length ? r.marks.map(mark) : [H('span', { class: 'book-ivt-none', 'aria-hidden': 'true' }, '–')]),
+        ...(r.family ? [H('span', { class: 'book-ivt-fam' }, `(${r.family})`)] : []))));
   table.append(body);
   const key = H('p', { class: 'book-ivt-legend' },
-    ...([['up', 'the root’s harmonic'], ['down', 'the root is this note’s harmonic'], ['near', 'near the root’s harmonic']] as const)
+    ...([['up', 'the root’s harmonic'], ['down', 'parent: the root is this note’s harmonic'], ['near', 'near the root’s harmonic']] as const)
       .map(([k, w]) => H('span', { class: 'book-ivt-key' }, H('span', { class: `book-ivt-m ${k}` }, H('span', { class: 'book-ivt-mn' }, 'n')), w)));
   const notes = H('ol', { class: 'book-ivt-notes' }, ...NOTES.map(([a, t, id, b]) => {
     const l = H('a', { href: `?kb=${id}`, class: 'kb-link' }, t);

@@ -367,6 +367,12 @@ describe('Chapter 5: the intervals at a glance (F37)', () => {
     // one mark per row; the ♭7 reads as near harmonic 7, not as "the root is its harmonic 9" (F55)
     for (const r of rows) expect(r.marks.length).toBeLessThanOrEqual(1);
     expect(markWords(rows[5].marks[0])).toBe('the root is this note’s harmonic 3');
+    // Chapter 5's family words beside the mark: the 4 and the ♭6 are the root's parents; the 6 and the ♭3 its siblings,
+    // under the 4 (C and A are F's harmonics 3 and 5) and under the ♭6 (C and E♭ are A♭'s harmonics 5 and 3) (F56)
+    expect(rows.map(r => r.family ?? '')).toEqual(['', '', '', 'sibling, under the ♭6', '', 'parent', '', '', 'parent', 'sibling, under the 4', '', '', '']);
+    const fr = (r: number) => ((Math.round(1200 * Math.log2(r) / 100) % 12) + 12) % 12;
+    expect([fr(4 / 3 / 1), fr(4 / 3 * 3 / 2) % 12, fr(4 / 3 * 5 / 4)]).toEqual([5, 0, 9]);   // F; F's 3 = C; F's 5 = A
+    expect([fr(8 / 5), fr(8 / 5 * 5 / 4) % 12, fr(8 / 5 * 3 / 2)]).toEqual([8, 0, 3]);        // A♭; its 5 = C; its 3 = E♭
     expect(markWords(rows[10].marks[0])).toBe('near the root’s harmonic 7, fret 31.2¢ sharp');
     // the fit rule's harmonics, by the fret: 3 on 7, 5 on 4, 7 on 10, 9 on 2, each within 32¢ of its fret
     for (const [n, f] of [[3, 7], [5, 4], [7, 10], [9, 2]]) { const c = 1200 * Math.log2(n) % 1200; expect(Math.round(c / 100) % 12).toBe(f); expect(Math.abs(c - 100 * f)).toBeLessThan(32); }
