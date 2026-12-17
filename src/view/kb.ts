@@ -149,8 +149,17 @@ const page = H('article', { class: 'kb-page' });
 const tabRead = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'true' }, 'Reading');
 const tabList = H('button', { type: 'button', class: 'kb-tab', 'aria-pressed': 'false' }, 'Contents');
 const tabs = H('div', { class: 'kb-tabs' }, tabRead, tabList);
+// pinned (F62): the book keeps a column at the screen's left and the app makes room beside it; remembered
+const PIN = 'tonnetz-book-pinned';
+let pinned = (() => { try { return localStorage.getItem(PIN) === '1'; } catch { return false; } })();
+const pinBtn = H('button', { type: 'button', class: 'kb-icon kb-pin' });
+const syncPin = () => { pinBtn.replaceChildren(svgIcon(pinned ? 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5' : 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5M2 14L14 2', 18));
+  pinBtn.setAttribute('aria-pressed', String(pinned)); pinBtn.setAttribute('aria-label', pinned ? 'Unpin the book' : 'Pin the book beside the app');
+  pinBtn.title = pinned ? 'Unpin: the book floats again, and closes on a Show me' : 'Pin: keep the book open beside the app'; };
+syncPin();
+pinBtn.addEventListener('click', () => { pinned = !pinned; try { localStorage.setItem(PIN, pinned ? '1' : '0'); } catch { /* no storage */ } syncPin(); placeFloat(); });
 const drawer = H('aside', { class: 'kb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Knowledge base', hidden: '' },
-  H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, muteBtn, closeBtn),
+  H('div', { class: 'kb-head' }, backBtn, H('span', { class: 'kb-brand' }, bookIcon(20), 'Knowledge base'), search, muteBtn, pinBtn, closeBtn),
   tabs, H('div', { class: 'kb-main' }, list, page));
 const showTab = (contents: boolean) => { drawer.classList.toggle('kb-show-list', contents); tabRead.setAttribute('aria-pressed', String(!contents)); tabList.setAttribute('aria-pressed', String(contents));
   if (contents) list.querySelector('.kb-sec[aria-current="true"], .kb-ch[aria-current="true"]')?.scrollIntoView?.({ block: 'center' }); };
@@ -159,11 +168,23 @@ tabList.addEventListener('click', () => showTab(true));
 /** where the floating book sits: the app gives the map's box (null: the full drawer, on a narrow screen) */
 let floatBox: () => DOMRect | null = () => null;
 export const setFloat = (f: () => DOMRect | null) => { floatBox = f; };
+/** floating is asked for by the map's book icon (or a pinned book); the header's button and the ⓘ open the full drawer */
+let wantFloat = false;
+export function openFloating(id?: string) { if (drawer.hidden) wantFloat = true; open(id); }
+/** the pinned column's width: the book's reading measure and its margins (F62) */
+export const PIN_W = 580;
+/** pinning needs room: the column, and beside it at least the app's own wide layout (1100) */
+const PIN_MIN = PIN_W + 1100;
+const pinnedNow = () => document.documentElement.classList.contains('kb-pinned');
 function placeFloat() {
-  const r = drawer.hidden ? null : floatBox(), on = !!r;
+  const was = pinnedNow();
+  const r = drawer.hidden || !(wantFloat || pinned) ? null : floatBox(), on = !!r, roomy = innerWidth >= PIN_MIN, pin = on && pinned && roomy;
+  pinBtn.hidden = !roomy;
   document.documentElement.classList.toggle('kb-float', on);
+  document.documentElement.classList.toggle('kb-pinned', pin);
   drawer.setAttribute('aria-modal', String(!on));
-  if (!r) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
+  if (pin !== was) dispatchEvent(new CustomEvent('kb-pinned', { detail: pin ? PIN_W : 0 }));   // the app makes room, or takes it back
+  if (!r || pin) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
   drawer.style.left = `${Math.round(r.left + 8)}px`; drawer.style.top = `${Math.round(r.top + 8)}px`;
   drawer.style.height = `${Math.round(Math.min(r.height, innerHeight - r.top) - 16)}px`; drawer.style.width = `${Math.round(Math.min(580, r.width - 16))}px`;
 }
@@ -235,8 +256,10 @@ export function open(id?: string, push = true) {
 export function close() {
   if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } }
   leave(); leave = () => {}; stopAll(); closeCard();
-  drawer.hidden = true; scrim.hidden = true;
-  document.documentElement.classList.remove('kb-on', 'kb-float');
+  drawer.hidden = true; scrim.hidden = true; wantFloat = false;
+  const was = pinnedNow();
+  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-pinned');
+  if (was) dispatchEvent(new CustomEvent('kb-pinned', { detail: 0 }));
   (opener as HTMLElement | null)?.focus?.();
 }
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
@@ -432,7 +455,7 @@ function drawTerms() {
 }
 function drawChapter(c: Chapter) {
   leave = renderChapter(page, c, { markdown: t => markdown(t, id => open(id)), level: bookHooks.level(), go: id => open(BOOK + id),
-    show: (view, key, chord) => { close(); bookHooks.show(view, key, chord); } });
+    show: (view, key, chord) => { if (!pinnedNow()) close(); bookHooks.show(view, key, chord); } });
 }
 /** an entry whose story a chapter tells ends with one line that leads to it */
 function story(a: Article): Node[] {

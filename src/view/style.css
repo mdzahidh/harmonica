@@ -262,7 +262,8 @@ dl.kinds dt { margin: 0; } dl.kinds dd { margin: 0; color: var(--mute); }
 svg.mini { display: block; width: 100%; height: auto; max-width: 340px; margin: 6px auto; }
 ol.borrows { margin: 4px 0 6px; padding-left: 20px; display: grid; gap: 4px; font-size: var(--fs-small); line-height: 1.45; }
 
-.keygrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); }
+.keygrid { display: grid; grid-template-columns: repeat(12, minmax(34px, 1fr));   /* never squashed: the bar wraps instead (F62) */
+  border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--card); }
 .keygrid[hidden], .roots[hidden] { display: none; }
 .keygrid .pair { display: flex; flex-direction: column; }
 .keygrid .pair + .pair { border-left: 1px solid var(--line); }
@@ -705,6 +706,14 @@ html.kb-on { overflow: hidden; }
 @media (max-width: 1100px) { .mapwrap > .bk-btn { display: none; } }   /* narrow: the book is the drawer, from the header */
 html.kb-float .kb { right: auto; bottom: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 40px rgba(17, 24, 39, .28); z-index: 30; }
 html.kb-float .kb-brand { display: none; }
+.kb-pin { display: none; }
+html.kb-float .kb-pin:not([hidden]) { display: grid; }
+.kb-pin[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); border-radius: 8px; }
+/* pinned: a column at the screen's left, full height; the app is laid out beside it */
+html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: 580px; border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; }
+html.kb-pinned body { margin-left: 580px; }
+html.kb-pinned header { flex-wrap: wrap; row-gap: 6px; }   /* the app is narrower than the screen: the bar wraps */
+html.kb-pinned .hd-tools > .kb-open { display: none; }   /* the book is open beside it */
 html.kb-float .kb-tabs { display: flex; gap: 4px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: var(--soft); }
 .kb-tab { font: inherit; font-size: var(--fs-ui); padding: 4px 14px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
 .kb-tab[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); }

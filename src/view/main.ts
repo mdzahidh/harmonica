@@ -10,7 +10,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
-import { bookIcon, open as openKB, preloadBook, setBook, setFloat, setWidget, term } from './kbLink';
+import { bookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -301,7 +301,7 @@ onBox(() => { if (settings.mode === 'blues') drawBluesNeck(); else showCard(card
 const homePick = H('span', { class: 'k' }, 'Home');
 // the book (F62): its icon at the map's top left opens it floating over the map's left side
 const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn', 'aria-label': 'The book', title: 'Open the book (the knowledge base)' }, bookIcon(18));
-bookBtn.addEventListener('click', () => openKB());
+bookBtn.addEventListener('click', () => openFloating());
 const mapwrap = H('div', { class: 'mapwrap' }, svg, bookBtn, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
 // one row where it fits: the Chord box drives the panel as much as the map, and the map keeps the height (F33)
@@ -1335,6 +1335,18 @@ function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string) {
   if (c) goChord(c[1], c[2] as '' | 'm'); else { chordIn.value = chord; readTyped(); }
 }
 setBook({ level: () => settings.level, show: showIn });
+// pinned book (F62): the app is laid out beside it; where the rest is too narrow for the map, the neck and the panel
+// side by side, the panel folds to its rail (one click opens it) and comes back when the book is unpinned
+const PANEL_ROOM = 1200;   // the width the map, the neck and an open panel need together
+let bookW = 0, panelBefore: boolean | null = null;
+const roomForBook = () => {
+  const tight = bookW > 0 && innerWidth - bookW < PANEL_ROOM;
+  if (tight && panelBefore === null) { panelBefore = panelOpen; if (panelOpen) setPanel(false); }
+  else if (!tight && panelBefore !== null) { if (panelBefore) setPanel(true); panelBefore = null; }
+  requestAnimationFrame(() => { fitPanels(); draw(); });
+};
+addEventListener('kb-pinned', e => { bookW = (e as CustomEvent<number>).detail; roomForBook(); });
+addEventListener('resize', () => { if (bookW) roomForBook(); });
 setFloat(() => { if (!wide.matches) return null; const r = mapwrap.getBoundingClientRect(); return r.width > 400 && r.height > 300 ? r : null; });
 
 /** the knowledge base: every term and idea in full, a drawer over the app */

@@ -50,6 +50,12 @@ function busy(on: boolean) {
   } else if (!on && wait) { wait.remove(); wait = null; }
 }
 /** open the book at an address or an article; before the book has arrived, a spinner shows until it has */
+/** open the book floating beside the app (F62: the map's book icon) */
+export function openFloating(id?: string) {
+  if (book) { book.openFloating(id); return; }
+  busy(true);
+  loadBook().then(m => { busy(false); m.openFloating(id); }, () => { busy(false); loading = null; });
+}
 export function open(id?: string) {
   if (book) { book.open(id); return; }
   busy(true);
