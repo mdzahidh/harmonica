@@ -205,7 +205,7 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(f2(cover(pc('C'), C7))).toBe('2.46'); expect(cover(C7, pc('C'))).toBeCloseTo(cover(pc('C'), C7), 12);
     expect(f2(cover(pc('G'), pc('C')))).toBe('4.77'); expect(f2(cover(G7, pc('C')))).toBe('4.81');
     expect(f2(cover(C7, pc('Cm')))).toBe('3.97'); expect(f2(cover(pc('C'), pc('Cm')))).toBe('4.04');
-    for (const s of ['C to C7: C, E and G held, G to B♭, 2.46', 'G to C: 4.77', 'G7 to C: G held, B to E, D to G, F to C, 4.81', 'by at most 0.41 (C7 to C minor, 3.97 against 4.04', 'one pair in eighteen', 'A mean per note falls in two pairs out of three'])
+    for (const s of ['C to C7: C, E and G held, G to B♭, 2.46', 'G to C: 4.77', 'G7 to C: G held, B to E, D to G, F to C, 4.81', '3.97 against 4.04 for C to C minor', 'by at most 0.41 (C minor 7th to B, 7.20 against 7.61)', 'one pair in eighteen', 'A mean per note falls in two pairs out of three', '2.37 + 1.60 = 3.97', 'C to Gmaj7 is 7.95, but C to G to Gmaj7 is 6.38'])
       expect(brB, s).toContain(s);
     // the counts: dominant, major and minor 7th chords against major and minor triads lacking the 7th
     let n = 0, sum = 0, mean = 0, most = 0;
@@ -216,6 +216,13 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
       if (b < a - 1e-9) sum++; if (b / 4 < a / 3 - 1e-9) mean++; most = Math.max(most, a - b);
     }
     expect([n, sum, mean]).toEqual([648, 36, 420]); expect(36 * 18).toBe(648); expect(mean / n).toBeGreaterThan(0.6); expect(most.toFixed(2)).toBe('0.41');
+    expect(f2(cover(with7('Cm', 10), pc('B')))).toBe('7.20'); expect(f2(cover(pc('Cm'), pc('B')))).toBe('7.61');
+    // the triangle rule: fails across sizes, holds between major and minor triads
+    const Gmaj7 = with7('G', 6);
+    expect(f2(cover(pc('C'), Gmaj7))).toBe('7.95'); expect(f2(cover(pc('C'), pc('G')) + cover(pc('G'), Gmaj7))).toBe('6.38');
+    const tri = Array.from({ length: 24 }, (_, i) => chord(i >> 1, i & 1 ? 'm' : '').map(fret)), D = tri.map(a => tri.map(b => cover(a, b)));
+    let bad = 0; for (let i = 0; i < 24; i++) for (let j = 0; j < 24; j++) for (let k = 0; k < 24; k++) if (D[i][j] > D[i][k] + D[k][j] + 1e-9) bad++;
+    expect(bad).toBe(0);
     // the mean would call G7 to C nearer than G to C
     expect(cover(G7, pc('C')) / 4).toBeLessThan(cover(pc('G'), pc('C')) / 3);
     // V7 to I: what the ruler does not measure, said; G7 tuned is C's harmonics 12 : 15 : 18 : 21
