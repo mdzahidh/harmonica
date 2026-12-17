@@ -476,7 +476,7 @@ export const SCENARIOS = [
       if (await pg.isVisible('.scale-card')) bad.push('a click outside does not close the scale\'s card');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'book-tab', finding: 'F62', does: 'On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Details and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Details; Details shows the chord\'s panel, Book the book again where it was; unpinned, the book floats over the map and the tabs go.',
+  { name: 'book-tab', finding: 'F62', does: 'On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Details and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Details; Details shows the chord\'s panel, Book the book again where it was; its scrollbar is at its right and it has no drag edge of its own (the panel\'s edge sizes it); unpinned, the book floats over the map, the tabs go, and its scrollbar and drag edge are as before.',
     async run(t) { const bad = [];
       const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => localStorage.setItem('tonnetz-book-pinned', '1') });
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('html.kb-tabbed', { timeout: 5000 }).catch(() => bad.push('pinned on a laptop, the book is not a tab of the panel'));
@@ -487,6 +487,10 @@ export const SCENARIOS = [
       if (!g.inside) bad.push('the book is not in the panel\'s box');
       if (g.w < 540) bad.push(`with the book in front the panel is ${Math.round(g.w)}px wide, under the book's 544`);
       if (g.map < 695) bad.push(`the map keeps ${Math.round(g.map)}px, under 700`);
+      const side = () => pg.evaluate(() => { const k = document.querySelector('aside.kb').getBoundingClientRect(), b = document.querySelector('.kb-page + .kb-bar:not([hidden])')?.getBoundingClientRect(), e = document.querySelector('.kb-edge');
+        return { bar: b ? (b.left - k.left < k.width / 2 ? 'left' : 'right') : 'none', edge: !!e && getComputedStyle(e).display !== 'none' }; });
+      const s1 = await side();
+      if (s1.bar !== 'right' || s1.edge) bad.push(`as a tab, the book's scrollbar is at its ${s1.bar} and its drag edge ${s1.edge ? 'shows' : 'is gone'}: the bar belongs at the right, the edge gone`);
       await pg.locator('.mapwrap svg g.tri').filter({ hasText: 'Dm' }).first().click({ force: true }); await pg.waitForTimeout(300);
       if (!(await pg.isVisible('aside.kb'))) bad.push('a chord picked on the map took the book away');
       if (!(await pg.$('.rc-tab.new'))) bad.push('a chord picked while reading puts no dot on Details');
@@ -499,6 +503,8 @@ export const SCENARIOS = [
       if (await pg.isVisible('.rc-tabs')) bad.push('unpinned, the tabs stay');
       const left = await pg.evaluate(() => document.querySelector('aside.kb').getBoundingClientRect().left - document.querySelector('.mapwrap').getBoundingClientRect().left);
       if (Math.abs(left - 8) > 3) bad.push(`unpinned, the book is ${Math.round(left)}px from the map's left, not floating at its corner`);
+      await pg.waitForTimeout(200); const s2 = await side();
+      if (s2.bar !== 'left' || !s2.edge) bad.push(`unpinned, the book's scrollbar is at its ${s2.bar} and its drag edge ${s2.edge ? 'shows' : 'is gone'}: they do not come back`);
       check(!bad.length, some(bad, 8)); } },
 
   { name: 'book-resume', does: 'Open the knowledge base, open Chapter 5 and read part way down. Press a "Show me on the map": the book closes on the app. Open the knowledge base again: it is at the same chapter, at the same place on the page. Reload the app and open it again: it is still at that chapter. Close it and open a term from the app instead: Back returns to the place left (F61).',

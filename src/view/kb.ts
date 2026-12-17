@@ -170,7 +170,10 @@ function slimBar(el: HTMLElement) {
   const sync = () => {
     const shown = !!el.offsetParent && el.scrollHeight > el.clientHeight + 1;
     bar.hidden = !shown; if (!shown) return;
-    bar.style.top = `${el.offsetTop + 6}px`; bar.style.left = `${el.offsetLeft + 4}px`; bar.style.height = `${el.clientHeight - 12}px`;
+    // at the pane's left, clear of the edge that drags; a tab of the panel (no edge of its own), at its right as the
+    // panel's own bar is (F62)
+    const tabbed = document.documentElement.classList.contains('kb-tabbed');
+    bar.style.top = `${el.offsetTop + 6}px`; bar.style.left = `${el.offsetLeft + (tabbed ? el.offsetWidth - 14 : 4)}px`; bar.style.height = `${el.clientHeight - 12}px`;
     const track = el.clientHeight - 12, h = Math.max(32, track * el.clientHeight / el.scrollHeight);
     thumb.style.height = `${h}px`; thumb.style.transform = `translateY(${(track - h) * el.scrollTop / (el.scrollHeight - el.clientHeight)}px)`;
   };

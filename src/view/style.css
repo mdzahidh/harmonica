@@ -721,7 +721,6 @@ html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: var(--book
 .rightcol.book-front > .panel { visibility: hidden; }
 html.kb-tabbed .kb { box-shadow: none; z-index: 8; }
 html.kb-away .kb { display: none; }
-html.kb-tabbed .kb-edge { display: none; }   /* (its width is the panel's: the panel's own edge drags it) */
 html.kb-pinned body { margin-left: var(--book-w, 544px); }
 /* the book's right edge drags for its width (F62), as the panel's left edge does */
 .kb-edge { display: none; }
@@ -729,6 +728,7 @@ html.kb-float .kb-edge { display: block; position: absolute; right: 0; top: 50px
 .kb-edge::after { content: ''; position: absolute; right: 2px; top: 50%; width: 6px; height: 48px; margin-top: -24px; border-radius: 4px; background: var(--line-strong); }
 .kb-edge:hover::after, .sizing-w .kb-edge::after { background: var(--ink); }
 .kb-edge:focus-visible { outline: none; } .kb-edge:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
+html.kb-tabbed .kb-edge { display: none; }   /* a tab of the panel (F62): its width is the panel's, which the panel's own edge drags */
 html.kb-pinned header { flex-wrap: wrap; row-gap: 6px; }   /* the app is narrower than the screen: the bar wraps */
 html.kb-pinned .hd-tools > .kb-open { display: none; }   /* the book is open beside it */
 html.kb-float .kb-tabs { display: flex; gap: 4px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: var(--soft); }
@@ -799,6 +799,8 @@ body *::-webkit-scrollbar-corner { background: transparent; }
 .kb-slim { scrollbar-width: none; } .kb-slim::-webkit-scrollbar { display: none; }
 .kb-bar { position: absolute; width: 10px; z-index: 2; cursor: pointer; }
 .kb-bar[hidden] { display: none; }
+.kb-list.kb-slim { padding-left: 18px; }   /* (room for its bar at its left) */
+html.kb-tabbed .kb-list.kb-slim { padding-left: 8px; padding-right: 18px; }   /* (a tab of the panel: its bar at its right, F62) */
 .kb-bar::before { content: ''; position: absolute; left: 4.5px; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
 .kb-thumb { position: absolute; left: 1px; width: 8px; border-radius: 4px; background: var(--faint); cursor: grab; touch-action: none; }
 .kb-bar:hover .kb-thumb, .kb-bar.on .kb-thumb { background: var(--mute); }
