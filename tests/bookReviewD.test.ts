@@ -205,7 +205,7 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
     expect(f2(cover(pc('C'), C7))).toBe('2.46'); expect(cover(C7, pc('C'))).toBeCloseTo(cover(pc('C'), C7), 12);
     expect(f2(cover(pc('G'), pc('C')))).toBe('4.77'); expect(f2(cover(G7, pc('C')))).toBe('4.81');
     expect(f2(cover(C7, pc('Cm')))).toBe('3.97'); expect(f2(cover(pc('C'), pc('Cm')))).toBe('4.04');
-    for (const s of ['C to C7: C, E and G held, G to B♭, 2.46', 'G to C: 4.77', 'G7 to C: G held, B to E, D to G, F to C, 4.81', '3.97 against 4.04 for C to C minor', 'by at most 0.41 (C minor 7th to B, 7.20 against 7.61)', 'one pair in eighteen', 'A mean per note falls in two pairs out of three', '2.37 + 1.60 = 3.97', 'C to Gmaj7 is 7.95, but C to G to Gmaj7 is 6.38'])
+    for (const s of ['C to C7: C, E and G held, G to B♭, 2.46', 'G to C: 4.77', 'G7 to C: G held, B to E, D to G, F to C, 4.81', '3.97 against 4.04 for C to C minor', 'by at most 0.41 (C minor 7th to B, 7.20 against 7.61)', 'one pair in eighteen', 'A mean per move falls in two pairs out of three', 'in most of them (384 of the 648) the total did not fall at all', '2.37 + 1.60 = 3.97', 'C to Gmaj7 is 7.95, but C to G to Gmaj7 is 6.38'])
       expect(brB, s).toContain(s);
     // the counts: dominant, major and minor 7th chords against major and minor triads lacking the 7th
     let n = 0, sum = 0, mean = 0, most = 0;
@@ -215,6 +215,13 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
       n++; const a = cover(X, Y), b = cover([...X, w], Y);
       if (b < a - 1e-9) sum++; if (b / 4 < a / 3 - 1e-9) mean++; most = Math.max(most, a - b);
     }
+    let thin = 0;   // the mean falls while the sum does not: the same cost spread over more moves
+    for (let r = 0; r < 12; r++) for (const [k, z] of [['', 10], ['', 11], ['m', 10]] as const) for (let t = 0; t < 12; t++) for (const tk of ['', 'm'] as const) {
+      const X = chord(r, k).map(fret), Y = chord(t, tk).map(fret), w = mod(r + z, 12);
+      if (Y.includes(w)) continue;
+      const a = cover(X, Y), b = cover([...X, w], Y); if (b / 4 < a / 3 - 1e-9 && b >= a - 1e-9) thin++;
+    }
+    expect(thin).toBe(384);
     expect([n, sum, mean]).toEqual([648, 36, 420]); expect(36 * 18).toBe(648); expect(mean / n).toBeGreaterThan(0.6); expect(most.toFixed(2)).toBe('0.41');
     expect(f2(cover(with7('Cm', 10), pc('B')))).toBe('7.20'); expect(f2(cover(pc('Cm'), pc('B')))).toBe('7.61');
     // the triangle rule: fails across sizes, holds between major and minor triads

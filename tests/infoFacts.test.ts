@@ -192,7 +192,7 @@ describe('ⓘ facts: popups name chords and keys as the screen does (RR5.6)', ()
     expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).toBe('In C major, the first move that leads to Am is E7 (V7/vi): secondary dominant.');
     // (the deceptive cadence still leads there, and still says "leads", not "pulls toward")
     expect(INFO.into.fact(ctx([0, ''], triadAt('dn', -1, 0)))).not.toMatch(/pulls toward/);
-  });
+  }, 30_000);   // (a sweep: seconds alone, slower when the whole suite runs at once)
 
   it('RSB3, R7E4: the loop of P and L starts and ends on the picked chord, is a true loop, and is spelled from the key', () => {
     for (const home of KEYS) for (const t0 of TRIADS) for (const level of ['beginner', 'intermediate'] as const) {

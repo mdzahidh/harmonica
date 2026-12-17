@@ -48,7 +48,7 @@ describe('TD₁₂: the distance on the frets', () => {
         expect(td12(x.X, move(y.X, s, i)).total).toBeCloseTo(t, 9);
       }
     }
-  });
+  }, 30_000);   // (a sweep: seconds alone, slower when the whole suite runs at once)
   it('a link is priced by its fret distance alone: G → D is 7 frets, 1.60, whichever D', () => {
     const G: Pt[] = [[1, 0]], D1: Pt[] = [[2, 0]], D2: Pt[] = [[-2, 1]];   // D = 9/8 and D = 10/9 of C: one fret
     expect(td12(G, D1).total).toBeCloseTo(etdFret[7], 9);
