@@ -420,7 +420,7 @@ export const SCENARIOS = [
       check(await pg.$eval(sec, d => d.open && d.querySelector('.book-sec-body').getBoundingClientRect().height > 20), 'one click does not open the folded section');
       // a reading measure: the story's paragraphs hold about 65–75 characters a line
       const measure = await pg.$$eval('.kb-page.book-page > p', ps => { const c = document.createElement('canvas').getContext('2d');
-        return ps.filter(p => p.textContent.length > 300).map(p => { const st = getComputedStyle(p); c.font = `${st.fontSize} ${st.fontFamily}`;
+        return ps.filter(p => p.textContent.length > 160).map(p => { const st = getComputedStyle(p); c.font = `${st.fontSize} ${st.fontFamily}`;
           return p.clientWidth / (c.measureText(p.textContent).width / p.textContent.length); }); });
       check(measure.length && measure.every(n => n >= 60 && n <= 80), `the story's lines hold ${measure.map(Math.round).join(', ')} characters`);
       // the math: folded at every level
