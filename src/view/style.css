@@ -583,11 +583,11 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .stage.three > .dock { grid-column: 1; grid-row: 1; }   /* in the map's cell, over its lower part */
   /* the legend right under the map's help mark (main.ts placeHelp, F62): its button, and under it its card reaching
      left (open at first, then as the reader left it) */
-  .mapwrap > .mapside { position: absolute; left: 10px; top: 60px; width: 250px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; z-index: 1; }   /* never under the neck: the card scrolls instead (RR6.5) */
+  .mapwrap > .mapside { position: absolute; left: 10px; top: 60px; width: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; }   /* never under the neck: the card scrolls instead (RR6.5) */
   .mapwrap > .mapside.folded { width: auto; }
   .mapside > .legend { box-sizing: border-box; width: 100%; padding: 10px 12px; gap: 10px; border-radius: 10px; background: var(--card);
     flex: 0 1 auto; min-height: 0; overflow-y: auto;
-    border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(16, 24, 40, .06); }
+    border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }   /* as the help mark's card (.gd-body) */
   .mapside > .legend .keys { flex-direction: column; gap: 7px; }
   .mapside > .legend .ckey { flex-direction: column; gap: 10px; }
   .mapside > .legend .cb { width: 100%; }
@@ -1064,8 +1064,9 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 }
 .nk-legend .lg-btn { width: 28px; height: 28px; box-shadow: none; }
 .nk-legend .nk-card { position: absolute; top: 0; right: calc(100% + 6px); width: 250px; box-sizing: border-box; padding: 10px 12px;
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 3px rgba(16, 24, 40, .06); }   /* as the map's legend (Zahid, F62) */
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }   /* as the help marks' cards (F71) */
 .nk-legend .nk-card[hidden] { display: none; }
+.legend > .gd-title { margin: 0; }   /* (the card's own gap spaces it) */
 .nk-legend .keys { flex-direction: column; gap: 7px; }
 .nk-legend .key-root { fill: var(--home); stroke: var(--home); }
 .nk-legend .key-avoid { fill: var(--card); stroke: #dc2626; stroke-width: 1.8; }

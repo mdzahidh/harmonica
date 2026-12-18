@@ -518,7 +518,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     ];
     // as the map's legend: a round button that opens or folds a card, under the neck's help mark (as before F62, at
     // Zahid's word); the card floats beside it, so it takes no room of its own
-    const card = H('div', { class: 'legend nk-card' }, H('div', { class: 'keys' }, ...items));
+    const ic = legendIcon(); ic.setAttribute('width', '16'); ic.setAttribute('height', '16');
+    const card = H('div', { class: 'legend nk-card' }, H('p', { class: 'gd-title' }, ic, 'Legend'), H('div', { class: 'keys' }, ...items));
     const btn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend of the neck' }, legendIcon());
     // open, the card goes where it hides least, beside its button: over the neck, or over the text, scored by how much of the text column, the box and the active dots it would cover
     const place = () => {

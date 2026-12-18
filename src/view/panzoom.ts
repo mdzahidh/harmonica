@@ -137,6 +137,9 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
   svg.addEventListener('pointermove', e => {
     const last = ptrs.get(e.pointerId);
     if (!last) return;
+    // a mouse moving with no button down is not dragging: its release was missed (it fell outside the map, or on
+    // something over it, before the drag took the pointer), and the map must not follow it about (F71)
+    if (e.pointerType === 'mouse' && e.buttons === 0) { up(e); return; }
     const dx = e.clientX - last[0], dy = e.clientY - last[1];
     ptrs.set(e.pointerId, [e.clientX, e.clientY]);
     if (ptrs.size === 1) {
@@ -154,9 +157,10 @@ export function panZoom(svg: SVGSVGElement, inset: () => { left: number; right?:
       pinch0 = d;
     }
   });
-  const up = (e: PointerEvent) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; svg.classList.remove('panning'); };
-  svg.addEventListener('pointerup', up);
-  svg.addEventListener('pointercancel', up);
+  function up(e: PointerEvent) { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; svg.classList.remove('panning'); }
+  // (a release anywhere ends it: one off the map, or on a card over it, never reaches the map's own listener)
+  addEventListener('pointerup', up, true);
+  addEventListener('pointercancel', up, true);
   svg.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
 
   // the box whole and centered in the part of the map not under the insets, the view widened to match

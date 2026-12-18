@@ -142,13 +142,15 @@ const legendIcon = () => {
     S('path', { d: 'M3.2 16 H7.2 M10 4.8 H17 M10 10.4 H17 M10 16 H17', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
   return g;
 };
+// (its card titled as the help mark's is, F71: the two cards over the map alike)
+const legendTitle = () => H('p', { class: 'gd-title' }, (() => { const g = legendIcon(); g.setAttribute('width', '16'); g.setAttribute('height', '16'); return g; })(), 'Legend');
 const legendBtn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend' }, legendIcon());
 const mapSide = H('div', { class: 'mapside' }, legendBtn, legend);
 let legendOpen = false;
 const syncLegend = () => {
   legend.hidden = !legendOpen; mapSide.classList.toggle('folded', !legendOpen);
   legendBtn.setAttribute('aria-expanded', String(legendOpen)); legendBtn.title = legendOpen ? 'Hide the legend' : 'The legend';
-  if (legendOpen) requestAnimationFrame(fitLegend);
+  requestAnimationFrame(() => { placeHelp(); if (legendOpen) fitLegend(); });   // (placed again: its width changed)
 };
 new MutationObserver(() => requestAnimationFrame(fitLegend)).observe(legend, { childList: true, subtree: true });   // (new lines: its room again)
 legendBtn.addEventListener('click', () => { legendOpen = !legendOpen; syncLegend(); });
@@ -563,9 +565,12 @@ function placeHelp() {
   if (wide.matches && hd) {
     const top = hd.bottom - w.top + 8;
     mapSide.style.top = `${Math.round(top)}px`;
-    mapSide.style.left = `${Math.round(Math.max(8, hd.right - w.left - mapSide.offsetWidth))}px`;
+    // (by its right edge, under the help mark's: so it stays put whether its card is open, 250px wide, or closed;
+    // by its left edge it jumped when the card closed without a refit, F66)
+    // (the button fixed under the help mark; its card opens as the help mark's does, under it and reaching right, F71)
+    mapSide.style.right = 'auto'; mapSide.style.left = `${Math.round(hd.left - w.left)}px`;
     mapSide.style.maxHeight = `${Math.round(Math.max(80, mapwrap.clientHeight - dock.offsetHeight - 10 - top - 10))}px`;
-  } else mapSide.style.top = mapSide.style.left = mapSide.style.maxHeight = '';
+  } else mapSide.style.top = mapSide.style.left = mapSide.style.right = mapSide.style.maxHeight = '';
   requestAnimationFrame(fitLegend);
 }
 new MutationObserver(() => requestAnimationFrame(placeHelp)).observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
@@ -905,7 +910,7 @@ function showBluesLegend() {
     S('circle', { cx: 5, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 })),
     `the ${r} major pentatonic: ${(['1', '2', '3', '5', '6'] as const).map(d => intervalNote(r, INTERVALS.indexOf(d))).join(' ')}, borrowed over ${b.chords[0].name}`));
   if (settings.level !== 'beginner') items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
-  legend.replaceChildren(H('div', { class: 'keys' }, ...items));
+  legend.replaceChildren(legendTitle(), H('div', { class: 'keys' }, ...items));
 }
 
 function setHome(h: Home) {
@@ -1407,7 +1412,7 @@ function showLegend(ends: [string, string]) {
   if (L.color === 'mm') items.push(
     item(swatch(S('polygon', { points: '6,14 14,2 22,14', fill: MAJOR_FILL, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'major'),
     item(swatch(S('polygon', { points: '6,2 22,2 14,14', fill: MINOR_FILL, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'minor'));
-  legend.replaceChildren(H('div', { class: 'keys' }, ...items));
+  legend.replaceChildren(legendTitle(), H('div', { class: 'keys' }, ...items));
   if (L.color === 'td' || L.color === 'vl') legend.append(colorKey());
 }
 

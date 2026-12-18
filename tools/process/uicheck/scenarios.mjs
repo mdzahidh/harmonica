@@ -479,7 +479,25 @@ export const SCENARIOS = [
       if (await shown('.mapwrap > .guide .gd-body')) bad.push('a help card stays open once its link has opened the book');
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       if (!(await pg.evaluate(() => document.querySelector('aside.kb').hidden))) bad.push('opened from a help card\'s link, the book does not close on one Esc');
+      // the map's legend button stays put as its card opens and closes, by its button or Esc (it jumped 214px left
+      // when the card closed: placed by its left edge, for the card's width)
+      const lb = () => pg.evaluate(() => { const r = document.querySelector('.mapside .lg-btn').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; });
+      const lb0 = await lb(); await tap('the map\'s legend', '.mapside .lg-btn'); await pg.waitForTimeout(150); const lb1 = await lb();
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); const lb2 = await lb();
+      if (String(lb0) !== String(lb1) || String(lb0) !== String(lb2)) bad.push(`the map's legend button moves: ${lb0} closed, ${lb1} open, ${lb2} after Esc`);
       check(!bad.length, bad.join(' · ')); } },
+
+  { name: 'map-drag-release', finding: 'F71', does: 'Press the mouse on the map, move it a little (less than a drag) and release it over the header, off the map: moving the mouse over the map afterwards, with no button down, does not move the map. A real drag still moves it.',
+    async run(t) { const pg = await t.open('/?chord=C#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(400);
+      const vb = () => pg.evaluate(() => document.querySelector('svg.map').getAttribute('viewBox'));
+      const r = await pg.evaluate(() => { const b = document.querySelector('svg.map').getBoundingClientRect(); return [b.left + b.width * 0.6, b.top + 60]; });
+      const v0 = await vb();
+      await pg.mouse.move(r[0], r[1]); await pg.mouse.down(); await pg.mouse.move(r[0] + 2, r[1] + 2); await pg.mouse.move(r[0], 30); await pg.mouse.up();
+      await pg.mouse.move(r[0], r[1] + 40, { steps: 8 }); await pg.mouse.move(r[0] + 120, r[1] + 80, { steps: 8 }); await pg.waitForTimeout(150);
+      const v1 = await vb();
+      check(v1 === v0, `with no button down, moving the mouse over the map moves it (${v0} → ${v1}): a release off the map was missed`);
+      await pg.mouse.move(r[0], r[1] + 60); await pg.mouse.down(); await pg.mouse.move(r[0] + 80, r[1] + 100, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(150);
+      check((await vb()) !== v1, 'a real drag no longer moves the map'); } },
 
   { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned (a tab of the side panel there too, as on a laptop: one way on every screen), the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',
     async run(t) { const bad = [];
