@@ -1412,6 +1412,7 @@ export const SCENARIOS = [
             await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); return performance.now() - t0; }, [sel, value ?? null]);
           if (ms > max) slow.push(`${what} ${Math.round(ms)}ms`); };
         await act('the key of E', 'header button[data-r="4"][data-k=""]'); await act('the key of C♯ minor', 'header button[data-r="1"][data-k="m"]'); await act('the key of C', 'header button[data-r="0"][data-k=""]');
+        await slid(pg);   // the key's glide (F34) done, as a user would see it before typing: not timed against the typing
         await act('typing G7', '#chord-in', 'G7'); await act('typing F♯ø7', '#chord-in', 'F#m7b5');
         await act('Beginner', 'button[data-level=beginner]'); await act('Advanced', 'button[data-level=advanced]'); await act('a move', 'aside.panel .mrow');
         await act('the circle', 'button.toggle[data-circle]'); await act('the flat map', 'button.toggle[data-circle]');
