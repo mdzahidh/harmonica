@@ -586,7 +586,13 @@ zoomBar.addEventListener('click', e => {
 /** what ⤢ shows, and what switching between the Key and Blues views opens on (F28): in the Blues, its chords and
  *  leads; on the circle, the whole circle; on the map, its top three rows (F27) */
 function resetView(): [[number, number, number, number], [number, number, number, number]?, Limit?] {
-  if (settings.mode !== 'key') return [handle.box, bluesFit ?? undefined];
+  // (the Blues at the Key view's zoom, F72: a view the size of the Key view's three rows, centered on the blues
+  // chords and leads, kept whole; so a triangle is as large in both views and the switch does not zoom)
+  if (settings.mode !== 'key') {
+    if (!bluesFit) return [handle.box];
+    const b = bluesFit, k = mapHomeView(), w = Math.max(k[2], b[2]), h = Math.max(k[3], b[3]);
+    return [handle.box, [b[0] + b[2] / 2 - w / 2, b[1] + b[3] / 2 - h / 2, w, h], { most: readableMost, keep: () => b }];
+  }
   if (ringMode && ringGeo && ringT === 2) return [ringBox(ringGeo)];
   return [handle.box, mapHomeView(), { most: readableMost, keep: () => handle.keyBox }];
 }

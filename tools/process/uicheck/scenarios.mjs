@@ -1546,6 +1546,19 @@ export const SCENARIOS = [
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'views-same-zoom', finding: 'F72', does: 'With G picked in C major (the panel open), switch to the Blues and back, at 1440 × 900 and 1920 × 1080: both views open at the same zoom (a triangle is as large in both), so the switch does not zoom in or out.',
+    async run(t) { const bad = [];
+      for (const [w, h] of [[1440, 900], [1920, 1080]]) {
+        // (the panel open in both: the Blues shows its panel, and an open panel narrows the map and the neck)
+        const pg = await t.open('/?chord=G#0', { viewport: { width: w, height: h } }); await pg.waitForTimeout(700);
+        const upx = () => pg.evaluate(() => { const s = document.querySelector('svg.map'); return +s.getAttribute('viewBox').split(' ')[2] / s.getBoundingClientRect().width; });
+        const k = await upx(); await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(900); const b = await upx();
+        await pg.click('button[data-m="key"]'); await pg.waitForTimeout(900); const k2 = await upx();
+        if (Math.abs(b / k - 1) > 0.03) bad.push(`${w}×${h}: the Blues opens at ${(k / b).toFixed(2)}× the Key view's zoom`);
+        if (Math.abs(k2 / k - 1) > 0.03) bad.push(`${w}×${h}: back in the Key view the zoom is ${(k / k2).toFixed(2)}× what it opened at`);
+      }
+      check(!bad.length, bad.join(' · ')); } },
+
   { name: 'opening-fit', finding: 'F16, F17, F29', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck, and pressing ⤢ does not move the view (the app opens on what ⤢ shows). Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
     async run(t) { const bad = [];
       const key = await t.open('/'); await key.waitForTimeout(400);
