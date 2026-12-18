@@ -799,6 +799,8 @@ export const SCENARIOS = [
       check(barres > 0, 'no box of G draws a barre');
       await pg.click('.dock-body g.boxlab.all'); await pg.waitForTimeout(100);
       check(!(await pg.$$eval('.dock-body .fd-barre', e => e.length)), 'with all boxes on, barre lines are drawn');
+      // (no frames with all boxes on: they made a second layer of lines beside the frets, F68)
+      check(!(await pg.$$eval('.dock-body svg .fd-box', e => e.length)), 'with all boxes on, box frames or shading are drawn');
       // the position markers, as on the side of a guitar's neck: under the fret numbers, one dot at 3, 5, 7, 9, 15, 17
       // and two at the 12th
       const mk = await pg.$eval('.dock-body svg.neck', s => { const nums = [...s.querySelectorAll('.fd-num')].map(t => [t.textContent, t.getBBox()]);
@@ -809,7 +811,7 @@ export const SCENARIOS = [
       check(JSON.stringify(per) === JSON.stringify({ 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1, 17: 1 }), `the fret markers are not one at 3, 5, 7, 9, 15, 17 and two at 12: ${JSON.stringify(per)}`);
       check(mk.every(([, under]) => under), 'a fret marker is not under its fret number'); } },
 
-  { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15 (the 12th fret its new nut), the scale drawn in both, dot for dot; type C and the open C, x32010, is drawn again 12 frets up, x-15-14-12-13-12. The row over the neck has six box buttons, the copy\'s over frets 12–15 with the same name and number, "C (3) box", and the chord\'s shape under it; both show as picked together, and clicking the copy\'s button picks the C box. In G major the G box (0–4) comes again whole at 12–16, every note of the nut picture there, the D chord\'s xx0232 drawn as x-x-12-14-15-14; the neck runs to fret 17 in every key, its numbers 3 5 7 9 12 15 17. In D♭ the first box (the C box, 1–4) comes again whole at 13–16. All boxes draws six frames.',
+  { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15 (the 12th fret its new nut), the scale drawn in both, dot for dot; type C and the open C, x32010, is drawn again 12 frets up, x-15-14-12-13-12. The row over the neck has six box buttons, the copy\'s over frets 12–15 with the same name and number, "C (3) box", and the chord\'s shape under it; both show as picked together, and clicking the copy\'s button picks the C box. In G major the G box (0–4) comes again whole at 12–16, every note of the nut picture there, the D chord\'s xx0232 drawn as x-x-12-14-15-14; the neck runs to fret 17 in every key, its numbers 3 5 7 9 12 15 17. In D♭ the first box (the C box, 1–4) comes again whole at 13–16. All boxes draws no frames (the box names say where each lies).',
     async run(t) { const bad = [];
       const dotsOf = (pg, sel) => pg.evaluate(s => [...document.querySelectorAll(`.dock-body g.sc-note${s} > title`)].map(t => { const m = t.textContent.match(/\(string (\d), fret (\d+)\)/); return [6 - +m[1], +m[2]]; }), sel);
       const span = xs => xs.length ? `${Math.min(...xs)}–${Math.max(...xs)}` : 'none';
@@ -854,8 +856,8 @@ export const SCENARIOS = [
       if (dhi !== '13–16') bad.push(`D♭'s copy drawn at ${dhi}, not 13–16`);
       await same(d, 'D♭ major, the C box');
       await d.click('.dock-body g.boxlab.all'); await d.waitForTimeout(150);
-      const n = await d.$$eval('.dock-body svg .fd-box.outline', e => e.length);
-      if (n !== 6) bad.push(`All boxes draws ${n} frames, not 6`);
+      const n = await d.$$eval('.dock-body svg .fd-box', e => e.length);
+      if (n) bad.push(`All boxes draws ${n} box frames: none, the box names say where they lie (F68)`);
       check(!bad.length, some(bad, 8)); } },
 
   { name: 'neck-open-grips', finding: 'G4', does: 'Type each of eight standard open chords in a key whose first box is at the nut, and pick that box: the neck draws the open grip players use, open strings ringing between fretted notes: A7 x02020, Gmaj7 320002, D6 xx0202, Em6 022020, E7sus4 020200, Bm7 x20202, D°7 xx0101, D/F♯ 200232.',

@@ -298,7 +298,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }) : undefined;
   const { svg, x, y } = neckFrame(bx, all, keyName, home.minor && !majPent,
     `The ${keyName} neck: ${v === 'chord' ? c!.name : scaleName}, ${allOn ? 'all boxes' : `the ${bx.shape} box${copy ? ', and again 12 frets up' : ''}`}`,
-    FW, { sp: 30, shade: !allOn, frames: allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
+    FW, { sp: 30, shade: !allOn, onPick: () => { if (st.all) { st.all = false; save(); } }, ...(beginner ? {} : { all: { on: allOn, pick: set(() => { st.all = true; }) } }),
       // a chord other than the tonic takes another shape in each box (G in C's G box is its D shape): name that
       // (named from the voicing drawn there, where one is: Bm in G major's C box, frets 7–10, is the Em-shape barre 799777)
       // (each label from the shape drawn in its box: the one picked in the box on show, the first elsewhere and
@@ -465,7 +465,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     segs.push([X0, y(0), X0, y(5)]);                           // the nut
     if (!allOn) {                                              // the box's outline
       for (const b of [bx, ...(copy ? [copy] : [])]) {
-        const [bx1, bx2] = bandX(b), t0 = y(5) - 9, t1 = y(0) + 9;
+        const [bx1, bx2] = bandX(b), t0 = y(5) - 7, t1 = y(0) + 7;   // (the board's edges, neck.ts EDGE)
         segs.push([bx1, t0, bx2, t0], [bx1, t1, bx2, t1], [bx1, t0, bx1, t1], [bx2, t0, bx2, t1]);
       }
     }

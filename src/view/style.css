@@ -436,7 +436,8 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd.boxneck .fd-sheen { stroke: #d9dce0; stroke-width: var(--g, .4); }
 .fd.boxneck .fd-sheen.wound { stroke: #b9b4aa; stroke-dasharray: .7 1.1; }
 .fd.boxneck .fd-str.muted + .fd-sheen { display: none; }
-.fd.boxneck .fd-fret { stroke: #d8cfb8; stroke-width: 3; stroke-linecap: round; }
+.fd.boxneck .fd-fret { stroke: #d8cfb8; stroke-width: 3; }
+.fd.boxneck .fd-edge { stroke: #cfc5ab; stroke-width: 1.2; }
 .fd.boxneck .fd-nut { stroke: #4a463c; stroke-width: 5; }
 .fd .fd-inlay { fill: var(--ink-2); }
 .fd .fd-str.muted { stroke: var(--faint); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 6; }   /* a muted string: round dots */
@@ -483,8 +484,7 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .fd.neck .fd-link { fill: none; stroke: var(--accent); stroke-opacity: .28; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .fd.neck .nshape:hover .fd-link { stroke-opacity: .6; }
 .cc-count { margin: 8px 0 0; }
-.fd .fd-box { fill: var(--accent); fill-opacity: .08; stroke: var(--accent); stroke-opacity: .45; stroke-width: 1.2; }
-.fd .fd-box.outline { fill: none; stroke-opacity: .5; }
+.fd .fd-box { fill: var(--accent); fill-opacity: .1; }   /* the picked box: a soft shade, no outline (F68) */
 .fd .fd-copy-hit { fill: transparent; }
 .fd .fd-scale { fill: var(--card); stroke: var(--mute); stroke-width: 1.3; }
 .fd .fd-far { fill: var(--faint); }
