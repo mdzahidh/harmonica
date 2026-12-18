@@ -1412,8 +1412,14 @@ export const SCENARIOS = [
             await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); return performance.now() - t0; }, [sel, value ?? null]);
           if (ms > max) slow.push(`${what} ${Math.round(ms)}ms`); };
         await act('the key of E', 'header button[data-r="4"][data-k=""]'); await act('the key of C♯ minor', 'header button[data-r="1"][data-k="m"]'); await act('the key of C', 'header button[data-r="0"][data-k=""]');
-        await slid(pg);   // the key's glide (F34) done, as a user would see it before typing: not timed against the typing
-        await act('typing G7', '#chord-in', 'G7'); await act('typing F♯ø7', '#chord-in', 'F#m7b5');
+        // typing is timed three times and the middle one counted: one reading caught a pause of the browser's own
+        // (one in ten, 180–240ms, as often before F76 as after; the median is ~50ms on the slow processor)
+        const typed = async (what, value) => { const ms = [];
+          for (let k = 0; k < 3; k++) { await pg.fill('#chord-in', ''); await pg.waitForTimeout(50);
+            ms.push(await pg.evaluate(async v => { const e = document.querySelector('#chord-in'), t0 = performance.now(); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true }));
+              await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); return performance.now() - t0; }, value)); }
+          const mid = ms.sort((a, b) => a - b)[1]; if (mid > max) slow.push(`${what} ${Math.round(mid)}ms`); };
+        await typed('typing G7', 'G7'); await typed('typing F♯ø7', 'F#m7b5');
         await act('Beginner', 'button[data-level=beginner]'); await act('Advanced', 'button[data-level=advanced]'); await act('a move', 'aside.panel .mrow');
         await act('the circle', 'button.toggle[data-circle]'); await act('the flat map', 'button.toggle[data-circle]');
         await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await toc(pg); await act('a chapter', '.kb-list button.kb-ch[data-chapter]');
