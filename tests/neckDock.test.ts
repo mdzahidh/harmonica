@@ -177,3 +177,18 @@ describe('a string a triad shown plays is never marked muted (Zahid, 2026-12-15)
     expect(bad.slice(0, 5)).toEqual([]);
   }, 60000);     // (a sweep over keys, boxes and sets)
 });
+
+describe('NECK-3: the neck counts from the root as guitarists do, home in one red', () => {
+  it('C major’s scale reads 1 2 3 4 5 6 7, A minor’s 1 2 ♭3 4 5 ♭6 ♭7, in every box; every 1 is the red home dot', () => {
+    for (const [root, minor, want] of [['C', false, '1 2 3 4 5 6 7'], ['A', true, '1 2 ♭3 4 5 ♭6 ♭7']] as const) for (let b = 0; b < 5; b++) {
+      const el = document.createElement('div');
+      pickBox(b); showOnNeck('scale');
+      renderDock(el, { T: 'C', home: { name: root, minor }, key: { tonic: root, kind: minor ? 'm' : '' }, keyName: `${root}${minor ? 'm' : ''}`, chord: null, level: 'intermediate' });   // (A minor on C major's map)
+      const notes = [...el.querySelectorAll('g.sc-note')];
+      const degs = new Set(notes.map(g => g.querySelector('.sc-iv')!.textContent!.trim()));
+      const order = ['1', '2', '♭3', '3', '4', '5', '♭6', '6', '♭7', '7'];
+      expect([...degs].sort((a, c) => order.indexOf(a) - order.indexOf(c)).join(' '), `${root}${minor ? 'm' : ''} box ${b + 1}`).toBe(want);
+      for (const g of notes) if (g.querySelector('.sc-iv')!.textContent!.trim() === '1') expect(g.classList.contains('one'), `${root} box ${b + 1}`).toBe(true);
+    }
+  });
+});
