@@ -787,7 +787,7 @@ export const SCENARIOS = [
         const first = (await pg.textContent('button.bar')).trim(); check(first.startsWith(`${name}7`), `${name}: bar 1 reads "${first}"`); }
       await pg.click('button.bar'); check((await panelText(pg)).length > 100, 'clicking a bar opens nothing'); } },
 
-  { name: 'neck-boxes', does: 'With G open in C major, the neck offers the key\'s five boxes (the first with a second button 12 frets up) and all of them together; clicking a box picks it. A box\'s barre shape shows the barre\'s line; with all boxes on, no barre lines are drawn. Under the fret numbers, a guitar\'s position markers: one dot at frets 3, 5, 7, 9, 15 and 17, two at the 12th.',
+  { name: 'neck-boxes', does: 'With G open in C major, the neck offers the key\'s five boxes (the first with a second button 12 frets up) and all of them together; clicking a box picks it. A box\'s barre shape shows the barre\'s line; with all boxes on, no barre lines are drawn. Along the board\'s top edge, a guitar\'s position markers: one dot at frets 3, 5, 7, 9, 15 and 17, two at the 12th.',
     async run(t) { const pg = await t.open('/?chord=G');
       check(await pg.$$eval('.dock-body g.boxlab:not(.all):not(.again)', e => e.length) === 5, 'the neck does not offer five boxes');
       check(await pg.$$eval('.dock-body g.boxlab.again', e => e.length) === 1, 'the first box has no button 12 frets up'); check(await pg.$('.dock-body g.boxlab.all'), 'no "all boxes"');
@@ -806,10 +806,11 @@ export const SCENARIOS = [
       const mk = await pg.$eval('.dock-body svg.neck', s => { const nums = [...s.querySelectorAll('.fd-num')].map(t => [t.textContent, t.getBBox()]);
         return [...s.querySelectorAll('.fd-inlay')].map(c => { const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
           const n = nums.reduce((b, x) => Math.abs(x[1].x + x[1].width / 2 - cx) < Math.abs(b[1].x + b[1].width / 2 - cx) ? x : b);
-          return [n[0], cy > n[1].y + n[1].height - 1]; }); });
+          const top = Math.min(...[...s.querySelectorAll('.fd-str')].map(l => +l.getAttribute('y1')));
+          return [n[0], cy < top - 12.5]; }); });
       const per = mk.reduce((m, [f]) => (m[f] = (m[f] ?? 0) + 1, m), {});
       check(JSON.stringify(per) === JSON.stringify({ 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1, 17: 1 }), `the fret markers are not one at 3, 5, 7, 9, 15, 17 and two at 12: ${JSON.stringify(per)}`);
-      check(mk.every(([, under]) => under), 'a fret marker is not under its fret number'); } },
+      check(mk.every(([, over]) => over), 'a fret marker is not along the board\'s top edge, clear of the top string\'s notes'); } },
 
   { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15 (the 12th fret its new nut), the scale drawn in both, dot for dot; type C and the open C, x32010, is drawn again 12 frets up, x-15-14-12-13-12. The row over the neck has six box buttons, the copy\'s over frets 12–15 with the same name and number, "C (3) box", and the chord\'s shape under it; both show as picked together, and clicking the copy\'s button picks the C box. In G major the G box (0–4) comes again whole at 12–16, every note of the nut picture there, the D chord\'s xx0232 drawn as x-x-12-14-15-14; the neck runs to fret 17 in every key, its numbers 3 5 7 9 12 15 17. In D♭ the first box (the C box, 1–4) comes again whole at 13–16. All boxes draws no frames (the box names say where each lies).',
     async run(t) { const bad = [];

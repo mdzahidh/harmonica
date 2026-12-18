@@ -10,7 +10,7 @@ import { LAST_FRET, TUNING, type Box } from './voicings';
 export const STRING_NAMES = ['E', 'A', 'D', 'G', 'B', 'E'];
 /** the strings' drawn thickness, low E to high E: in step with a light set's gauges (.046 to .010), squeezed so the
  *  high E still reads */
-const GAUGE = [2.4, 2.0, 1.65, 1.3, 1.0, 0.8];
+const GAUGE = [3.0, 2.5, 2.05, 1.65, 1.35, 1.15];
 
 // ---------------------------------------------------------------- the box picked, shared
 const load = () => { try { return Number(localStorage.getItem('harmonica-box')) || 0; } catch { return 0; } };
@@ -71,8 +71,9 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   // (the top string's notes, and the home star above them, clear of the box names by a few pixels: F18)
   // (a line under the box names for the chord's shape in each box, F19: kept with or without a chord, so the
   // neck keeps its size and place as chords and scales are picked, F20)
-  // (under the fret numbers, a row for the position markers, F68)
-  const Y0 = (narrow ? 58 : 46) + 13, SP = o.sp ?? 15, W = X0 + FW * N + 20, NUM = Y0 + 5 * SP + 26, Ht = NUM + 12;
+  // (over the board's top edge, a row for the position markers, F68: 7 more over the top string, clear of its notes
+  // and their stars below and of the box names above; the fret numbers' line under the board as before)
+  const Y0 = (narrow ? 58 : 46) + 13 + 7, SP = o.sp ?? 15, W = X0 + FW * N + 20, NUM = Y0 + 5 * SP + 26, Ht = NUM + 4;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
   const EDGE = 7;   // the board's edges, this far past the outer strings
@@ -92,10 +93,10 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
     // (right after its string: hidden with it when the string is muted)
     S('line', { x1: X0, y1: y(s) - GAUGE[s] * 0.2, x2: X0 + FW * N, y2: y(s) - GAUGE[s] * 0.2, class: 'fd-sheen' + (s < 3 ? ' wound' : ''), style: `--g: ${GAUGE[s] * (s < 3 ? 0.55 : 0.35)}` }));
   svg.append(S('line', { x1: X0, y1: y(5) - EDGE, x2: X0, y2: y(0) + EDGE, class: 'fd-nut' }));
-  // the fret numbers, and under them the position markers as on the side of a guitar's neck: one dot at 3, 5, 7, 9,
-  // 15 and 17, two at the 12th (the octave)
+  // the fret numbers under the board; along its top edge the position markers, as on the side of a guitar's neck: one
+  // dot at 3, 5, 7, 9, 15 and 17, two at the 12th (the octave)
   for (const f of [3, 5, 7, 9, 12, 15, 17]) svg.append(S('text', { x: x(f), y: NUM, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`),
-    ...(f % 12 ? [0] : [-4, 4]).map(dx => S('circle', { cx: x(f) + dx, cy: NUM + 7, r: 2.4, class: 'fd-inlay' })));
+    ...(f % 12 ? [0] : [-4, 4]).map(dx => S('circle', { cx: x(f) + dx, cy: y(5) - 19, r: 2.4, class: 'fd-inlay' })));
   svg.addEventListener('click', e => {
     const r = svg.getBoundingClientRect(), at = ((e.clientX - r.left) * (W / r.width) - X0) / FW + 0.5;
     let best = 0;

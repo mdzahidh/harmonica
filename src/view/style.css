@@ -430,9 +430,9 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .seg.small button { font-size: var(--fs-small); padding: 3px 8px; }
 .fd .fd-str { stroke: var(--ink); stroke-width: 1.2; }
 /* the big neck, drawn as a guitar's (F68): steel strings with a light line along them (the wound ones' winding),
-   the frets as quiet bars of one soft tone, wider and fainter than any string, the position markers under the fret numbers */
-.fd.boxneck .fd-str { stroke: #50545a; stroke-width: var(--g, 1.2); }
-.fd.boxneck .fd-str.wound { stroke: #5a5650; }
+   the frets as quiet bars of one soft tone, wider and fainter than any string, the position markers along the board's top edge */
+.fd.boxneck .fd-str { stroke: #33363b; stroke-width: var(--g, 1.2); }
+.fd.boxneck .fd-str.wound { stroke: #3a3732; }
 .fd.boxneck .fd-sheen { stroke: #d9dce0; stroke-width: var(--g, .4); }
 .fd.boxneck .fd-sheen.wound { stroke: #b9b4aa; stroke-dasharray: .7 1.1; }
 .fd.boxneck .fd-str.muted + .fd-sheen { display: none; }
