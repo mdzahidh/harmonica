@@ -80,10 +80,10 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   const copy = all[0]?.again;
   if (o.frames) for (const b of [...all, ...(copy ? [copy] : [])]) svg.append(band(b, y(5) - 9, y(0) + 9, fw, true));
   else if (shade) for (const b of [bx, ...(bx === all[0] && copy ? [copy] : [])]) svg.append(band(b, y(5) - 9, y(0) + 9, fw));
-  // the neck drawn as an illustration of a guitar's (F68): the frets as metal bars (a dark edge, a light face), the
-  // strings as steel, as thick as their gauges, with a light line along each (and the winding on the three wound ones)
-  for (let f = 1; f <= N; f++) svg.append(S('line', { x1: X0 + f * FW, y1: y(5) - 6, x2: X0 + f * FW, y2: y(0) + 6, class: 'fd-fret' }),
-    S('line', { x1: X0 + f * FW, y1: y(5) - 5, x2: X0 + f * FW, y2: y(0) + 5, class: 'fd-fret-face' }));
+  // the neck drawn as an illustration of a guitar's (F68): the frets as quiet bars, one soft solid tone with no edge,
+  // there when looked for; the strings as steel, as thick as their gauges, with a light line along each (and the
+  // winding on the three wound ones), clearer than the frets; the notes clearest of all
+  for (let f = 1; f <= N; f++) svg.append(S('line', { x1: X0 + f * FW, y1: y(5) - 6, x2: X0 + f * FW, y2: y(0) + 6, class: 'fd-fret' }));
   for (let s = 0; s < 6; s++) svg.append(
     S('text', { x: 2, y: y(s) + 4, class: 'fd-pos' }, STRING_NAMES[s]),
     S('line', { x1: X0, y1: y(s), x2: X0 + FW * N, y2: y(s), class: 'fd-str' + (s < 3 ? ' wound' : ''), style: `--g: ${GAUGE[s]}` }),
