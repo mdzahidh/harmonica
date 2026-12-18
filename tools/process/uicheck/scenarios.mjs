@@ -205,10 +205,12 @@ export const SCENARIOS = [
       const c = await pc.evaluate(() => document.querySelector('.legend')?.textContent ?? '');
       check(/dominant: tension, pulls home/.test(c) && /tonic: home, at rest/.test(c) && !/softer/.test(c), `C major legend: ${c.slice(0, 200)}`); } },   // (one colon a row: RR2E16)
 
-  { name: 'levels', does: 'Switch between Beginner, Intermediate and Advanced with G7 open in C major: the panel changes, and Beginner reads shortest.',
+  { name: 'levels', does: 'Switch between Beginner, Intermediate and Advanced with G7 open in C major: the panel changes, and Beginner reads shortest. The level chosen is kept after a reload.',
     async run(t) { const pg = await t.open('/?chord=G'); await type(pg, 'G7'); const len = {};
       for (const lv of LEVELS) { await pg.click(`button[data-level=${lv}]`); check(await pg.evaluate(() => document.body.dataset.level) === lv, `${lv}: not applied`); len[lv] = (await panelText(pg)).length; }
-      check(len.beginner < len.intermediate, `Beginner (${len.beginner} characters) is not shorter than Intermediate (${len.intermediate})`); } },
+      check(len.beginner < len.intermediate, `Beginner (${len.beginner} characters) is not shorter than Intermediate (${len.intermediate})`);
+      await pg.click('button[data-level=beginner]'); await pg.reload(); await pg.waitForSelector('svg.map');
+      check(await pg.evaluate(() => document.body.dataset.level) === 'beginner', 'the level chosen was not kept after a reload'); } },
 
   { name: 'sweep-no-errors', does: 'Open every chord of every swept key at every level: each is read, and the browser logs no error.',
     async run(t) { const bad = (await t.sweep()).filter(p => p.err); check(!bad.length, 'not read: ' + some(bad.map(where))); } },
