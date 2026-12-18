@@ -30,7 +30,7 @@ made differently becomes a feedback item.
 - LAYOUT-4 and LAYOUT-5 are judgment items, checked by eye, not by a script.
 - The whole-book Fable read after the weekly reset (chapters 10–23 at Beginner, and every level); Persichetti's terms.
 
-**Tests.** See the final run below. Not deployed: about 80 commits wait for your word (main = 0f18ad4).
+**Tests (on f0ddc1e).** bin/test: 47 files, 914 tests; golden 38832/38832; story 657/657. ui-check --full: 76 passed in WebKit and in Chromium, 2 known (U3 phone, U5 keyboard), 0 failed. Audit: 0 High, 2 Medium (above), 4 Low. Goal health: G1 79 %, G2 83 %, G3 76 %, G4 87 %, G5 80 %, G6 75 %, G7 74 %, G8 87 %, G9 72 %, G10 100 %. Not deployed: about 80 commits wait for your word (main = 0f18ad4).
 
 ## 2026-12-17 · F60: the book trimmed and reordered (Claude Opus 5.5, five agents for the chapter trims)
 
