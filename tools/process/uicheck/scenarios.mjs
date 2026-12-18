@@ -1407,20 +1407,21 @@ export const SCENARIOS = [
   { name: 'speed-response', does: 'Pick a key, type a chord, switch level, pick a move, turn the circle on, open an ⓘ and the knowledge base: each answers on screen within the budget, also on a processor four times slower.',
     async run(t) { const b = t.cfg.budgets, bad = [];
       for (const cpu of t.target === 'chromium' ? [1, b.slow_cpu] : [1]) { const pg = await t.open('/', { cpu }), max = cpu > 1 ? b.response_slow_ms : b.response_ms, slow = [];
-        const act = async (what, sel, value) => { const ms = await pg.evaluate(async ([sel, value]) => { const e = document.querySelector(sel), t0 = performance.now();
+        // one reading can catch a pause of the browser's own (about one in ten, 180–240ms on the slow processor, as
+        // often before F76 as after; the median of a key or a chord is ~50ms): an action that can be undone is timed
+        // three times, each after its undo (not timed), and the middle reading counted. The budget is unchanged.
+        const once = (sel, value) => pg.evaluate(async ([sel, value]) => { const e = document.querySelector(sel), t0 = performance.now();
             if (value === null) e.click(); else { e.value = value; e.dispatchEvent(new Event('input', { bubbles: true })); }
             await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); return performance.now() - t0; }, [sel, value ?? null]);
-          if (ms > max) slow.push(`${what} ${Math.round(ms)}ms`); };
-        await act('the key of E', 'header button[data-r="4"][data-k=""]'); await act('the key of C♯ minor', 'header button[data-r="1"][data-k="m"]'); await act('the key of C', 'header button[data-r="0"][data-k=""]');
-        // typing is timed three times and the middle one counted: one reading caught a pause of the browser's own
-        // (one in ten, 180–240ms, as often before F76 as after; the median is ~50ms on the slow processor)
-        const typed = async (what, value) => { const ms = [];
-          for (let k = 0; k < 3; k++) { await pg.fill('#chord-in', ''); await pg.waitForTimeout(50);
-            ms.push(await pg.evaluate(async v => { const e = document.querySelector('#chord-in'), t0 = performance.now(); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true }));
-              await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); return performance.now() - t0; }, value)); }
-          const mid = ms.sort((a, b) => a - b)[1]; if (mid > max) slow.push(`${what} ${Math.round(mid)}ms`); };
-        await typed('typing G7', 'G7'); await typed('typing F♯ø7', 'F#m7b5');
-        await act('Beginner', 'button[data-level=beginner]'); await act('Advanced', 'button[data-level=advanced]'); await act('a move', 'aside.panel .mrow');
+        const act = async (what, sel, value, undo) => { const ms = [];
+          for (let k = 0; k < (undo ? 3 : 1); k++) { if (undo && k) { await undo(); await pg.waitForTimeout(80); } ms.push(await once(sel, value)); }
+          const mid = ms.sort((a, b) => a - b)[ms.length >> 1]; if (mid > max) slow.push(`${what} ${Math.round(mid)}ms`); };
+        const key = (r, k) => `header button[data-r="${r}"][data-k="${k}"]`, back = sel => () => pg.click(sel);
+        await act('the key of E', key(4, ''), null, back(key(0, ''))); await act('the key of C♯ minor', key(1, 'm'), null, back(key(4, '')));
+        await act('the key of C', key(0, ''), null, back(key(1, 'm')));
+        const typed = (what, value) => act(what, '#chord-in', value, () => pg.fill('#chord-in', ''));
+        await pg.fill('#chord-in', ''); await typed('typing G7', 'G7'); await typed('typing F♯ø7', 'F#m7b5');
+        await act('Beginner', 'button[data-level=beginner]', null, back('button[data-level=intermediate]')); await act('Advanced', 'button[data-level=advanced]', null, back('button[data-level=beginner]')); await act('a move', 'aside.panel .mrow');
         await act('the circle', 'button.toggle[data-circle]'); await act('the flat map', 'button.toggle[data-circle]');
         await act('an ⓘ', 'button.info'); await pg.keyboard.press('Escape'); await act('the knowledge base', 'button.kb-open'); await toc(pg); await act('a chapter', '.kb-list button.kb-ch[data-chapter]');
         if (slow.length) bad.push(`${cpu > 1 ? `on a ${cpu}× slower processor ` : ''}over ${max}ms: ${slow.join(', ')}`); }
