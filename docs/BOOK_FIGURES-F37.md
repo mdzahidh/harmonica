@@ -8,8 +8,8 @@ glance" (`src/kb/intervalTable.md`, `{{intervalTable}}`), in the shape of docs/B
 conventions (drawn by the app's own code, numbers from tested pure functions, what is heard is also drawn, a
 sound only on a click, keyboard and touch, Safari and Chrome, the sizes of small controls) hold here unchanged.
 It is kept in its own file because BOOK_FIGURES.md was being appended to when this was written (2026-12-15);
-fold it into that file's Chapter 5 section, after `twelve-ties`, when the figure is built. Feedback F37
-(docs/FEEDBACK_LOG.md): one table of every interval, with the one count beside it.
+fold it into that file's Chapter 5 section, after `twelve-ties`, when the figure is built. Feedback F37:
+one table of every interval, with the one count beside it.
 
 It replaces two hand-typed tables of Chapter 5 ("The twelve, named and measured" and F36's "Every tie, by
 folding out the 2s"): one table, drawn from the core, never retyped.

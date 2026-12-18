@@ -112,7 +112,7 @@ Prompted by the fixes of 2026-12-13 (cadence names read with the wrong home, V7 
 - **Consistency:** one convention everywhere (numerals, "V7 of V" vs "V7/V", colors, edge code, the 1 ♭3 4 5 ♭7
   degree numbering), and the same thing named the same way in the map, panels, neck and KB.
 - **Method:** sweep the app in the browser per key and level (as the checks this session did), read every table
-  and article, and record each finding with the evidence and the proposed fix. Issues in `reference/key-story/` go to
-  `ERRATA.md`, not here. The book is no longer a reference (CLAUDE.md, "What counts as correct"): a claim the app
+  and article, and record each finding with the evidence and the proposed fix. Issues in `reference/key-story/` are fixed
+  in the app (CLAUDE.md, "reference/ is read-only"). The book is no longer a reference (CLAUDE.md, "What counts as correct"): a claim the app
   took from it is checked against standard theory like any other, and reported as an app finding.
 

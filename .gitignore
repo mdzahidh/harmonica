@@ -12,3 +12,7 @@ out/
 .nightly/
 reports/
 .passed.json
+
+# private: Zahid's feedback in his own words (the inbox and the log stay on his machine; the lasting rules are in docs/REQUIREMENTS.md)
+docs/FEEDBACK_LOG.md
+docs/FEEDBACK_INBOX.md

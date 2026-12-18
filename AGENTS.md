@@ -61,7 +61,7 @@ machine. You own the code and its tests.
 | — | [docs/MUSICIAN_BRIEF.md](docs/MUSICIAN_BRIEF.md) | When you are asked to judge theory, playing or teaching (a review pass, a check of a decision): read it first. It is the shared ground every such judgment starts from. |
 
 The Harmonic Grid book was removed on 2026-12-14 (Zahid's decision): do not restore or consult it. The errata
-loop with Newton is paused: log nothing in `ERRATA.md`.
+loop with Newton is retired.
 
 ## Set up and run
 
@@ -177,7 +177,7 @@ same can happen to you.
 - Add a network request, a server, a tracker or a file loaded from another site. The app is one static page
   that works offline (ARCH §7), inside the speed and size budgets of `audit.json`.
 - Use Zahid's own files (videos, images, audio, documents, anywhere on this machine) as test material. Test
-  assets live only in the shared test-asset folder, or are made from scratch.
+  assets come from the shared test-asset folder he keeps for this, or are made from scratch.
 - Put his name, email or project details in a request to an outside service.
 
 ## Stop and shelve, do not guess

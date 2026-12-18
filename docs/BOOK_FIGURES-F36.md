@@ -7,8 +7,8 @@ One figure, asked for by Chapter 3 (`::figure fold-twos`), in the shape of docs/
 conventions (drawn by the app's own code, numbers from tested pure functions, what is heard is also drawn, a
 sound only on a click, keyboard and touch, Safari and Chrome, the sizes of small controls) hold here unchanged.
 It is kept in its own file because BOOK_FIGURES.md was being appended to when this was written (2026-12-15);
-fold it into that file's Chapter 3 section, after `triad-family`, when the figure is built. Feedback F36
-(docs/FEEDBACK_LOG.md): the step from a list of ratios to "which harmonic is each note" is shown, not skipped.
+fold it into that file's Chapter 3 section, after `triad-family`, when the figure is built. Feedback F36:
+the step from a list of ratios to "which harmonic is each note" is shown, not skipped.
 
 ---
 

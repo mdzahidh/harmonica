@@ -113,7 +113,7 @@ declined by your decision, 2 Lows stay open.
 
 **Your decisions, recorded:** 17 (TD₁₂ on screen, the definition in the knowledge base; F12) and 18 (Beginner keeps
 Blues basics with its harmonics; F13; finding RRB6 declined). Your premise for the app is logged as **F14**, open: it
-reads as a top-level goal, so I have proposed wording and not edited the goals (FEEDBACK_LOG).
+reads as a top-level goal, so I have proposed wording and not edited the goals.
 
 **Decisions taken on your behalf (please check):**
 - *Decision 5's sentence is unchanged* where you agreed it; the articles now lead up to it instead of opening on it.

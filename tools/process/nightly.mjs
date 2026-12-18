@@ -47,7 +47,9 @@ const STATE = '.nightly/state.json', state = readJson(STATE, {});
 const sh = (cmd, a, opts = {}) => { const t = Date.now(), r = spawnSync(cmd, a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, ...opts });
   return { ok: r.status === 0, out: ((r.stdout || '') + (r.stderr || '')).trim(), secs: Math.round((Date.now() - t) / 1000) }; };
 const lastLine = s => s.split('\n').filter(l => l.trim()).pop() || '';
-const bullets = file => read(file).split('\n').filter(l => /^- \S/.test(l)).map(l => l.slice(2).trim());
+// the inbox is private (untracked): absent in a fresh clone, it reads as empty
+const readOr = file => { try { return read(file); } catch { return ''; } };
+const bullets = file => readOr(file).split('\n').filter(l => /^- \S/.test(l)).map(l => l.slice(2).trim());
 const lastTag = () => git('describe', '--tags', '--match', 'nightly-*', '--abbrev=0');
 
 // ------------------------------------------------------------------------------------------- launchd

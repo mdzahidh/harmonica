@@ -10,7 +10,7 @@ This is the top of the design. Everything else (the [requirements](REQUIREMENTS.
 - **Every feature is specified as testable requirements**, each linked to the tests that prove it.
   `bin/goal-health` turns the results into a health score per goal and per feature.
 
-Goals given by Zahid on 2026-12-13 (feedback F1 in [FEEDBACK_LOG.md](FEEDBACK_LOG.md)); the wording, the
+Goals given by Zahid on 2026-12-13 (feedback F1); the wording, the
 tensions and the points marked *added* are Claude's reading, for him to correct.
 
 ---
