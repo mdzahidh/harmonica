@@ -350,7 +350,9 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       w.frets.forEach((f, s) => { if (f !== null) { bold.set(`${s},${f}`, mod(TUNING[s] + f, 12)); if (w === upV) again.add(`${s},${f}`); } });
       // the hand on it: a barre where the index lies across strings (F 133211, and xx3211's two top strings)
       const g = fingersFor(w.frets) ?? [], on1 = g.flatMap((k, s) => (k === 1 ? [s] : []));
-      if (on1.length > 1) {
+      // (one box only: in all boxes the five shapes overlap, the fingers are not shown, and a barre's line reads as a
+      // stray link between far notes)
+      if (on1.length > 1 && !allOn) {
         const bf = w.frets[on1[0]]!;
         under.push(S('line', { x1: x(bf), y1: y(on1[0]), x2: x(bf), y2: y(on1[on1.length - 1]), class: 'fd-barre' }));
       }
