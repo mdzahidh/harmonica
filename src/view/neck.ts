@@ -8,6 +8,11 @@ import { S } from './svg';
 import { LAST_FRET, TUNING, type Box } from './voicings';
 
 export const STRING_NAMES = ['E', 'A', 'D', 'G', 'B', 'E'];
+/** the frets with a position marker on most guitars (two dots at the 12th, the octave, and the 24th) */
+export const INLAYS = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
+/** the strings' drawn thickness, low E to high E: in step with a light set's gauges (.046 to .010), squeezed so the
+ *  high E still reads */
+const GAUGE = [2.4, 2.0, 1.65, 1.3, 1.0, 0.8];
 
 // ---------------------------------------------------------------- the box picked, shared
 const load = () => { try { return Number(localStorage.getItem('harmonica-box')) || 0; } catch { return 0; } };
@@ -73,14 +78,22 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   const Y0 = (narrow ? 58 : 46) + 13, SP = o.sp ?? 15, W = X0 + FW * N + 20, Ht = Y0 + 5 * SP + 30;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
+  // the fingerboard as a guitar's (F68): a faint board, the frets in metal, and the position markers inlaid in it, as
+  // on most guitars: one dot at frets 3, 5, 7, 9, 15 and 17 between the D and G strings, two at the 12th (the octave)
+  // between A and D and between G and B; under the strings and every note, so they read as the board, not as marks
+  svg.append(S('rect', { x: X0, y: y(5) - 8, width: FW * N, height: y(0) - y(5) + 16, class: 'fd-board' }));
+  const mid = (a: number, b: number) => (y(a) + y(b)) / 2, ir = Math.min(4.5, FW / 6);
+  for (const f of INLAYS.filter(f => f <= N)) for (const cy of f % 12 ? [mid(2, 3)] : [mid(1, 2), mid(3, 4)])
+    svg.append(S('circle', { cx: x(f), cy, r: ir, class: 'fd-inlay' }));
   const copy = all[0]?.again;
   if (o.frames) for (const b of [...all, ...(copy ? [copy] : [])]) svg.append(band(b, y(5) - 9, y(0) + 9, fw, true));
   else if (shade) for (const b of [bx, ...(bx === all[0] && copy ? [copy] : [])]) svg.append(band(b, y(5) - 9, y(0) + 9, fw));
+  for (let f = 1; f <= N; f++) svg.append(S('line', { x1: X0 + f * FW, y1: y(5) - 8, x2: X0 + f * FW, y2: y(0) + 8, class: 'fd-fret' }));
+  // the strings as thick as they are (the low E the thickest, the wound ones in a warmer metal)
   for (let s = 0; s < 6; s++) svg.append(
     S('text', { x: 2, y: y(s) + 4, class: 'fd-pos' }, STRING_NAMES[s]),
-    S('line', { x1: X0, y1: y(s), x2: X0 + FW * N, y2: y(s), class: 'fd-str' }));
-  svg.append(S('line', { x1: X0, y1: y(5) - 2, x2: X0, y2: y(0) + 2, class: 'fd-nut' }));
-  for (let f = 1; f <= N; f++) svg.append(S('line', { x1: X0 + f * FW, y1: y(5), x2: X0 + f * FW, y2: y(0), class: 'fd-fret' }));
+    S('line', { x1: X0, y1: y(s), x2: X0 + FW * N, y2: y(s), class: 'fd-str' + (s < 3 ? ' wound' : ''), 'stroke-width': GAUGE[s] }));
+  svg.append(S('line', { x1: X0, y1: y(5) - 8, x2: X0, y2: y(0) + 8, class: 'fd-nut' }));
   for (const f of [3, 5, 7, 9, 12, 15, 17]) svg.append(S('text', { x: x(f), y: Ht - 4, class: 'fd-num', 'text-anchor': 'middle' }, `${f}`));
   svg.addEventListener('click', e => {
     const r = svg.getBoundingClientRect(), at = ((e.clientX - r.left) * (W / r.width) - X0) / FW + 0.5;

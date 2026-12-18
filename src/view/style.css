@@ -428,10 +428,13 @@ ul.facts { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .trow.avoid { background: #fdf5f4; border-color: #f0c9c4; }
 .avoid-why { display: flex; gap: 5px; align-items: flex-start; font-size: var(--fs-small); color: #b42318; margin-top: 2px; }
 .seg.small button { font-size: var(--fs-small); padding: 3px 8px; }
-.fd .fd-str { stroke: var(--ink); stroke-width: 1.2; }
+.fd .fd-str { stroke: #6f6a5c; }
+.fd .fd-str.wound { stroke: #8a6d45; }   /* wound strings: a bronze-like metal */
+.fd .fd-board { fill: #ece3cc; }
+.fd .fd-inlay { fill: #c9b88c; }
 .fd .fd-str.muted { stroke: var(--faint); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0 6; }   /* a muted string: round dots */
-.fd .fd-fret { stroke: var(--faint); stroke-width: 1.2; }
-.fd .fd-nut { stroke: var(--ink); stroke-width: 4; }
+.fd .fd-fret { stroke: #b9b2a0; stroke-width: 2; }
+.fd .fd-nut { stroke: #4a463c; stroke-width: 5; }
 .fd .fd-pos { font-size: 12px; font-weight: 700; fill: var(--ink); }
 .fd .fd-x { stroke: #dc2626; stroke-width: 2; stroke-linecap: round; }   /* a muted string: red, wherever a shape is drawn */
 .fd .fd-open { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
