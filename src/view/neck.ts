@@ -76,7 +76,7 @@ export function neckFrame(bx: Box, all: Box[], keyName: string, minor: boolean, 
   const Y0 = (narrow ? 58 : 46) + 13 + 7, SP = o.sp ?? 15, W = X0 + FW * N + 20, NUM = Y0 + 5 * SP + 26, Ht = NUM + 4;
   const svg = S('svg', { class: 'fd neck boxneck', viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': aria }) as SVGSVGElement;
   const y = (s: number) => Y0 + (5 - s) * SP;
-  const EDGE = 7;   // the board's edges, this far past the outer strings
+  const EDGE = 10;   // the board's edges, this far past the outer strings: clear of the small notes (radius 7), crossed by the large
   const copy = all[0]?.again;
   // (all boxes on: no frames, F68: five overlapping frames beside the frets were a layer of lines over the board;
   // the box names over the neck say where each box lies)

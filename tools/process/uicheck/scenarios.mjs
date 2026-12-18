@@ -810,6 +810,10 @@ export const SCENARIOS = [
           return [n[0], cy < top - 12.5]; }); });
       const per = mk.reduce((m, [f]) => (m[f] = (m[f] ?? 0) + 1, m), {});
       check(JSON.stringify(per) === JSON.stringify({ 3: 1, 5: 1, 7: 1, 9: 1, 12: 2, 15: 1, 17: 1 }), `the fret markers are not one at 3, 5, 7, 9, 15, 17 and two at 12: ${JSON.stringify(per)}`);
+      // (the board's edge not where the small notes end: touching it, they look as if they collide with it)
+      const touch = await pg.$eval('.dock-body svg.neck', s => { const ys = [...s.querySelectorAll('.fd-str')].map(l => +l.getAttribute('y1')), r = Math.max(0, ...[...s.querySelectorAll('circle.sc-dot.dim')].map(c => +c.getAttribute('r')));
+        return [...s.querySelectorAll('.fd-edge')].map(e => +e.getAttribute('y1')).filter(e => ys.some(y => Math.abs(Math.abs(e - y) - r) < 2)).length; });
+      check(!touch, 'the board\'s edge lies where the small notes end, as if they collided with it');
       check(mk.every(([, over]) => over), 'a fret marker is not along the board\'s top edge, clear of the top string\'s notes'); } },
 
   { name: 'box-repeat', does: 'In C major pick the C box: it is lit twice, at frets 0–3 and again at 12–15 (the 12th fret its new nut), the scale drawn in both, dot for dot; type C and the open C, x32010, is drawn again 12 frets up, x-15-14-12-13-12. The row over the neck has six box buttons, the copy\'s over frets 12–15 with the same name and number, "C (3) box", and the chord\'s shape under it; both show as picked together, and clicking the copy\'s button picks the C box. In G major the G box (0–4) comes again whole at 12–16, every note of the nut picture there, the D chord\'s xx0232 drawn as x-x-12-14-15-14; the neck runs to fret 17 in every key, its numbers 3 5 7 9 12 15 17. In D♭ the first box (the C box, 1–4) comes again whole at 13–16. All boxes draws no frames (the box names say where each lies).',

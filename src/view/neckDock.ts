@@ -465,7 +465,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     segs.push([X0, y(0), X0, y(5)]);                           // the nut
     if (!allOn) {                                              // the box's outline
       for (const b of [bx, ...(copy ? [copy] : [])]) {
-        const [bx1, bx2] = bandX(b), t0 = y(5) - 7, t1 = y(0) + 7;   // (the board's edges, neck.ts EDGE)
+        const [bx1, bx2] = bandX(b), t0 = y(5) - 10, t1 = y(0) + 10;   // (the board's edges, neck.ts EDGE)
         segs.push([bx1, t0, bx2, t0], [bx1, t1, bx2, t1], [bx1, t0, bx1, t1], [bx2, t0, bx2, t1]);
       }
     }
