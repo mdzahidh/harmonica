@@ -551,6 +551,8 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .mode-group { display: flex; flex-direction: column; gap: 5px; }
 .mg-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .modes:not(.blues) .mg-chips { flex-wrap: nowrap; }
+/* the blues' three scales one to a line, always: wrapped, they jumped when a six-note scale's table widened the column (F74) */
+.modes.blues .mg-chips { flex-direction: column; align-items: flex-start; }
 .modes:not(.blues) .mode-chip { padding: 2px 6px; font-size: var(--fs-small); white-space: nowrap; }
 .mg-label { font-size: var(--fs-small); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); padding-bottom: 3px; border-bottom: 1px solid var(--line); }
 .mode-chip { font: inherit; font-size: var(--fs-small); border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
@@ -625,6 +627,10 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
 @media (min-width: 1101px) {
   .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); }
   .dock-scale > .ds-text { align-self: stretch; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+  /* the scale's line two lines tall whichever scale or mode is picked: the list of them under it stays put (F74) */
+  .ds-foot.of-scale .ds-what { min-height: 2lh; }
+  .ds-foot.of-mode .ds-what { min-height: 3lh; }   /* (a mode's line names the key's scale too: up to three lines) */
+  .dock-scale:has(.ds-foot.of-scale) > .ds-text > .ds-title { min-height: calc(2lh + 4px); }   /* the picked scale's heading: one or two lines */
 }
 @container (max-width: 771px) {
   .dock-scale { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "neck" "foot" "text"; height: auto; row-gap: 0; }

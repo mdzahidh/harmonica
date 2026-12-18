@@ -1546,6 +1546,22 @@ export const SCENARIOS = [
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
       check(!bad.length, bad.join(' · ')); } },
+  { name: 'blues-scales-steady', finding: 'F74', does: 'In the Blues view at 1440 × 900 and 1920 × 1080, press each of the three scales under the neck\'s words in turn (minor pentatonic, blues scale, major pentatonic): none of the three buttons moves. In the Key view, picking each mode in turn does not move the list of modes.',
+    async run(t) { const bad = [];
+      for (const [w, h] of [[1440, 900], [1920, 1080]]) {
+        const pg = await t.open('/?view=blues', { viewport: { width: w, height: h } }); await pg.waitForTimeout(500);
+        const at = () => pg.$$eval('.modes.blues .mode-chip', e => e.map(b => { const r = b.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }).join(' '));
+        const n = await pg.locator('.modes.blues .mode-chip').count(); if (n !== 3) { bad.push(`${w}×${h}: ${n} scale buttons, not 3`); continue; }
+        const a0 = await at();
+        for (let i = 0; i < 3; i++) { await pg.locator('.modes.blues .mode-chip').nth(i).click(); await pg.waitForTimeout(200); const a = await at(); if (a !== a0) bad.push(`${w}×${h}: pressing scale ${i + 1} moves the buttons (${a0} → ${a})`); }
+      }
+      // the Key view's modes alike: picking one does not move the list
+      const pk = await t.open('/', { viewport: { width: 1440, height: 900 } }); await pk.waitForTimeout(500);
+      const mat = () => pk.$$eval('.ds-text .modes .mode-chip', e => e.map(b => { const r = b.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }).join(' '));
+      const m0 = await mat(), nm = await pk.locator('.ds-text .modes .mode-chip').count();
+      for (let i = 0; i < nm; i++) { await pk.locator('.ds-text .modes .mode-chip').nth(i).click(); await pk.waitForTimeout(150); const m = await mat(); if (m !== m0) { bad.push(`the Key view: picking mode ${i + 1} moves the list of modes`); break; } }
+      check(!bad.length, bad.join(' · ')); } },
+
   { name: 'views-same-zoom', finding: 'F72', does: 'With G picked in C major (the panel open), switch to the Blues and back, at 1440 × 900 and 1920 × 1080: both views open at the same zoom (a triangle is as large in both), so the switch does not zoom in or out. The blues chords are in the Key view\'s major color, all at full strength, on a solid base; with a bar picked the other two lighter.',
     async run(t) { const bad = [];
       for (const [w, h] of [[1440, 900], [1920, 1080]]) {

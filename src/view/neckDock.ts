@@ -632,7 +632,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const neck = H('div', { class: 'ds-neck' }, tools, svg, ...(legendEl ? [legendEl] : []));
   // what the neck shows, in words: under it where the dock stacks; beside it, over the key's column, where they sit
   // side by side (a laptop's window: the neck keeps the height, F33)
-  const foot = H('div', { class: 'ds-foot' }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []));
+  const foot = H('div', { class: 'ds-foot' + (v === 'scale' ? (bl ? ' of-scale' : ' of-scale of-mode') : '') }, sub, ...(caption.length ? [H('div', { class: 'ds-row' }, ...caption)] : []));
 
   // short of room (F62), the words and the key's column go to their floating card and the neck has the dock to itself
   if (sideHost) { el.replaceChildren(H('div', { class: 'dock-scale crunch' }, neck)); sideHost.replaceChildren(foot, text); }
