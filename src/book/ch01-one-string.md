@@ -118,7 +118,7 @@ What is left is harmonics 2, 4, 6…: an A, one octave up. You did not add a not
 ::listen touch-12 "Hear the open A, then the light touch at the middle"
   > First the full note, then only what a finger at the 12th fret leaves. Try it on the string figure too: set the finger at the middle and see which bars survive.
 
-Move the finger to a third of the way along, and only harmonic 3 and its multiples survive. A quarter of the way, harmonic 4. Each of these places is a still point of some harmonic, and the standard word for a still point is a **node**.
+Move the finger to a third of the way along, and only harmonic 3 and its multiples survive. A quarter of the way, over the 5th fret, harmonic 4. Each of these places is a still point of some harmonic, and the standard word for a still point is a **node**.
 
 ::listen solo-3 "Hear harmonic 3 on its own"
   > One harmonic by itself, at the pitch of the chime over the 7th fret. It was inside the open A all along.

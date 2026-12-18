@@ -17,7 +17,7 @@ absorbs: [comma@commas]
 
 ## Further out
 
-Play C, then climb by 5ths: C, G, D, A, E, B, and on. After twelve of them the letters come round to C again, and on your neck so does the note. Do twelve *pure* 5ths come home too? Follow [[ch06]]'s crack outward and find out.
+Play C, then climb by 5ths: C, G, D, A, E, B, and on. After twelve of them your neck is back on a C. Do twelve *pure* 5ths come home too? Follow [[ch06]]'s crack outward and find out.
 
 The grid you drew in [[ch05]] has no edge. A step right is a pure 5th, a step up the slant is a pure major 3rd, and you can keep stepping as long as you like.
 
@@ -132,10 +132,10 @@ An endless grid will not fit on a screen, and your neck has only twelve notes. S
 - **Ear** Play "Hear twelve pure 5ths arrive, beside home". Is the arrival above home or below it? (Above.)
 - **Neck** Tune the old way, by chimes only, from a low E string you trust. For each pair of neighboring strings, sound the lower string's chime over the 5th fret against the upper string's over the 7th, and turn the upper peg until the beat stops; from G to B, use the G string's chime just short of the 4th fret against the B string's over the 5th. Every neighboring pair is now pure. Play the two E strings together. (The high one is flat, by a fifth of a fret: the comma was hiding between your outer strings. Retune with your tuner.)
 - **Neck** Before you play the two E strings together, predict the beat. (About four a second.) *(Advanced)*
-- **Figure** In the walk figure, hunt for a point within two cents of home. (Eight steps right and one step up.)
+- **Figure** In the walk figure, hunt for a point within two cents of home. (Eight steps right and one step up.) *(Advanced)*
 
 ## In short
 
 {worked out} A point of the grid is some 3s and 5s multiplied together, and an octave of home is 2s multiplied together, so no walk ever lands. The near-misses are the commas: twelve pure 5ths miss by about a quarter of a fret, three pure major 3rds by nearly half a fret.
 
-{practice} The commas' names are the standard ones. Tuning by chimes leaves a comma between the outer strings; a tuner sets every string to the frets.
+{practice} *Comma* is the standard word. Tuning by chimes leaves a comma between the outer strings; a tuner sets every string to the frets.

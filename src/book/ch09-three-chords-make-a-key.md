@@ -185,7 +185,7 @@ Between the three triangles that point up, the map has triangles that point down
 
 {hearing research} Each of the three chords is planks 4, 5 and 6 of its own root, so each one fuses ([[ch03]]).
 
-{practice} Roman numerals, capital for major, and the names tonic, subdominant and dominant are conventions; which chord a song treats as home is the song's to decide.
+{practice} Roman numerals, capital for major, are a convention; which chord a song treats as home is the song's to decide.
 
 <!-- sources (checked 2026-12-15):
 - Roman numerals: https://en.wikipedia.org/wiki/Roman_numeral_analysis ("The earliest usage of Roman numerals may be found in the first volume of Johann Kirnberger's Die Kunst des reinen Satzes in 1774"; Vogler 1778; "Gottfried Weber's Versuch einer geordneten Theorie der Tonsetzkunst (1817–21) is often credited with popularizing the method"; he "introduced the usage of large capital numerals for major chords, small capitals for minor"). The chapter says "late 18th century" and "usually credited", and names no first user.

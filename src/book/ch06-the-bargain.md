@@ -103,7 +103,7 @@ Here is what it costs.
 ::figure price-list
   > Each interval as two marks on one scale: where the pure interval is, and where the fret is. The octave costs nothing. The 5th and the 4th are off by a whisker. The 3rds and 6ths are off by about a seventh of a fret.
 
-The octave is exact, and the 5th and the 4th miss by a fiftieth of a fret. The 3rds and 6ths pay the bill. The major 3rd's fret is about a seventh of a fret (14¢) sharp of pure, and the others are off by about as much.
+The octave is exact, and the 5th and the 4th miss by a fiftieth of a fret. The 3rds and 6ths pay the bill. The major 3rd's fret is about a seventh of a fret sharp of pure (14 cents; a cent is a hundredth of a fret), and the others are off by about as much.
 
 So nobody plays out of tune by fretting cleanly. The small shimmer in a major chord is the instrument working as designed.
 
@@ -140,7 +140,7 @@ Zhu Zaiyu described the twelve equal steps, calculated with the twelfth root of 
 
 ## Players put some back
 
-{practice} The bargain is struck in the instrument, not in the player. Singers and players of unfretted instruments tend to move toward pure intervals on a held chord. Guitarists do it with a slide, with a bend, and with a little extra pressure on one note of a chord.
+{practice} The bargain is struck in the instrument, not in the player. Singers and players of unfretted instruments tend to move toward pure intervals on a held chord. Guitarists do it with a slide, with a bend, and with a little extra pressure on one note of a chord. A bend or extra pressure can only raise a note, so they help a note the frets leave low, such as a minor chord's ♭3; a major chord's 3 wants to come down, which takes a slide, or the string tuned a touch flat.
 
 ## Worked example
 
@@ -176,7 +176,7 @@ You have found a crack inside a single key: one 5th that will not come out pure.
 
 ## In short
 
-{worked out} Pure tuning does not close: a loop of pure chords with shared notes held comes home about a fifth of a fret low. Twelve equal half steps close everything, at a fiftieth of a fret on 5ths and 4ths and about a seventh of a fret on 3rds and 6ths.
+{worked out} Pure tuning does not close: the loop of pure chords C, Am, Dm, G, with shared notes held, comes home about a fifth of a fret low. Twelve equal half steps close everything, at a fiftieth of a fret on 5ths and 4ths and about a seventh of a fret on 3rds and 6ths.
 
 {practice} Twelve equal frets is the bargain guitars strike; sweetening intervals by ear, where the instrument allows it, is part of playing well.
 

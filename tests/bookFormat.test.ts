@@ -155,6 +155,21 @@ describe('the book: what a level shows (F65)', () => {
     expect(items(draw('beginner', c).page)).toEqual([['ear', true, '']]);   // (an exercise above the level: not shown, F65)
     expect(page.querySelector('.book-terms h3')!.textContent).toBe('Key terms');
   });
+  it('a Beginner never meets the cent unexplained: no ¢ sign, and the first "cent" they read says what one is (review 2026-12-17)', () => {
+    const shown: string[] = [];
+    const walk = (bs: Block[]) => { for (const b of bs) {
+      if (b.kind === 'section') { if (shownAt(b.mark, 'beginner')) walk(b.blocks); }
+      else if (b.kind === 'worked') walk(b.blocks);
+      else if (b.kind === 'md') shown.push(b.text.replace(/<!--[\s\S]*?-->/g, ''));
+      else if (b.kind === 'try') { for (const t of b.items) if (shownAt(t.level, 'beginner')) shown.push(t.text); }
+      else if ('caption' in b) shown.push(String(b.caption));
+    } };
+    for (const c of CHAPTERS) walk(c.blocks);
+    const all = shown.join('\n');
+    expect(all).not.toMatch(/¢/);
+    const first = all.search(/\bcents?\b/);
+    if (first >= 0) expect(all.slice(first, first + 80)).toMatch(/a cent is/);
+  });
   it('no text a level shows points into a section that level hides (F65: a Beginner is never sent to read what is above them)', () => {
     const byId = new Map(CHAPTERS.map(c => [c.id, c]));
     const out: string[] = [];

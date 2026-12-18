@@ -158,7 +158,7 @@ Not rubbing is half of what it means for notes to agree. The other half is stran
 - **Neck** Play F and A on the two lowest strings (1st fret and open). Then play the same two notes on the top two strings (6th fret and 5th fret). Which pair growls? (The low one.) *(Intermediate)*
 - **Neck** Play the open A string against the low E string at the 6th fret, a half step. Then against its 7th fret, a whole step. Down here, does one rub more than the other? (Hardly: in the chapter's model the two are level, the whole step a little ahead.) *(Advanced)*
 - **Neck** Play A with B♭ above it, then A with B: the B string's 10th fret against the top string's 6th fret, then its 7th. Which is the sharp dissonance, and which the mild? (The half step is sharp; the whole step is mild.) *(Intermediate)*
-- **Figure** On the two-notes figure, slide to the 4th and read which harmonics meet. (The upper note's 3 and the lower note's 4.)
+- **Figure** On the two-notes figure, slide to the 4th, five frets up, and read which harmonics meet. (The upper note's 3 and the lower note's 4.)
 
 ## In short
 

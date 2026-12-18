@@ -4,7 +4,7 @@ title: Every interval's family tie
 part: "I · Why notes agree"
 order: 5
 question: Twelve frets, twelve intervals. Which of them come from the root's own harmonics, and where do the others come from?
-summary: Each of the twelve intervals has a simple tie to the root or none. The 5 and the 3 are the root's harmonics 3 and 5; the 2 and the 7 take two steps; the 4, the ♭6 and the ♭7 are the same ties read upside down; the ♭3 and the 6 share a parent with the root; the ♭2 and the tritone are remote. Drawn as steps, the ties make the middle of the map.
+summary: Each of the twelve intervals has a tie to the root, most of them short. The 5 and the 3 are the root's harmonics 3 and 5; the 2 and the 7 take two steps; the 4, the ♭6, the ♭7 and the ♭2 are the same ties read upside down; the ♭3 and the 6 share a parent with the root; only the tritone is remote. The ♭2 is tense for another reason: the half step is the roughest interval. Drawn as steps, the ties make the middle of the map.
 needs: [ch01, ch02, ch03, ch04]
 after:
   - name each of the twelve intervals by its degree
@@ -50,7 +50,7 @@ The app writes both, as in M3 (3). Under a chord they count from that chord's ro
 
 A harmonic keeps its name when you drop it an octave. So fold the root's harmonics ([[ch03]]) down into one octave and see where they land.
 
-Harmonic 3 lands seven frets up: the 5. Harmonic 5 lands four frets up: the 3. (The numbers cross over, as Chapter 1 warned.)
+Harmonic 3 lands seven frets up: the 5. Harmonic 5 lands four frets up: the 3. (The numbers cross over: a harmonic's number counts swings, a 5th or a 3rd counts notes of the scale.)
 
 These two are the root's own children. Over C: G and E.
 
@@ -98,11 +98,11 @@ C and A are harmonics 3 and 5 of F. C and E♭ are harmonics 5 and 6 of A♭. In
 ::listen with-parent "Hear two siblings, then their parent underneath"
   > C and the A above it. Then the same two notes with a low F added underneath: the pair falls into one family, and you hear an F chord.
 
-## Two frets with no close tie
+## Two tense frets
 
-That leaves the ♭2 and the ♭5. Neither has a close tie to the root, and they are tense in two different ways.
+That leaves the ♭2 and the ♭5, tense in two different ways.
 
-The ♭2 is the half step, the roughest of the twelve ([[ch02]]). Its tie is the 7's, read upside down: the most distant of the two-step ties.
+The ♭2 is the half step, the roughest of the twelve ([[ch02]]). It does have a tie, the 7's read upside down, the most distant of the two-step ties; but its roughness is what you hear.
 
 The ♭5 is less rough, and more lost. It sits six frets up, exactly half way to the octave, so it is the same interval read from either end. Its standard name is the **tritone**.
 
@@ -228,7 +228,7 @@ One thing has been left hanging since Chapter 1. The pure intervals are the ones
 
 ## In short
 
-{worked out} Folded into one octave, harmonic 3 is the 5 and harmonic 5 is the 3; every other interval is tied to the root through those two, in two steps, upside down, through a shared parent, or only remotely (the ♭2 and the ♭5). Drawn as steps, the ties make the middle of the map.
+{worked out} Folded into one octave, harmonic 3 is the 5 and harmonic 5 is the 3; every other interval is tied to the root through those two, in two steps, upside down, or through a shared parent; only the ♭5 is tied remotely. Drawn as steps, the ties make the middle of the map.
 
 {hearing research} Only low harmonics bind, so only simple ties count.
 

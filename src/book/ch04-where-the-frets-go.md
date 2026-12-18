@@ -50,7 +50,7 @@ The spaces shrink because the string they are a fraction of has shrunk. By the 1
 What if the frets were spaced evenly instead, like the marks on a ruler?
 
 ::figure ruler mode=equal-lengths
-  > The same string with "frets" a fixed distance apart, each as wide as the real 1st fret. Slide up and listen: every step is bigger than the last. The octave falls between the 8th and 9th wires, nowhere near a fret.
+  > The same string with "frets" a fixed distance apart, each as wide as the real 1st fret. Slide up and listen: every step is bigger than the last. The octave falls just short of the 9th wire, not at the 12th.
 
 ::listen equal-length-scale "Hear a scale on evenly spaced frets"
   > Nine steps up evenly spaced frets, then nine steps up real ones. The first staircase gets steeper as it climbs. The second is even.
@@ -169,7 +169,7 @@ The equal steps have a price, and you have seen it: a fret that sits a little of
 ## Try it
 
 - **Ear** On the ruler, slide up from the nut with your eyes shut and stop where you hear the octave. Look where you are. (The middle.)
-- **Neck** With a tape measure, measure nut to 12th fret and 12th fret to saddle. How much longer is the second? (A few millimeters: the compensation.)
+- **Neck** With a tape measure, measure nut to 12th fret and 12th fret to saddle. How much longer is the second? (A few millimeters. Pressing a string to a fret stretches it and raises its pitch, so the saddle is set back a little: this is called **compensation**.)
 - **Neck** Measure to the 7th fret and compare it with a third of the string. *(Intermediate)*
 - **Neck** Find the chime of harmonic 5 near the 4th fret by ear, as in [[ch01]], and look where your finger is. (About 4 mm on the nut side of the wire.)
 - **Figure** On the ruler, slide to a third of the string and read how far you are from fret 7. (0.02 of a fret: a fiftieth.)
