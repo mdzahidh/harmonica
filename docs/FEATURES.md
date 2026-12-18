@@ -86,7 +86,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| neck-dock | The fretboard under the map, drawn as a guitar's (its fret markers, strings and frets): the scale, its modes, the chord (`neckDock.ts`, `neck.ts`) | NECK-1, NECK-3, NECK-5, NECK-6 |
+| neck-dock | The fretboard under the map, drawn as a guitar's (its fret markers, strings and frets): the scale, its modes, the chord (`neckDock.ts`, `neck.ts`); over it, what it shows: the scale and the chord (or a move's two chords) as tabs, and a card on them | NECK-1, NECK-3, NECK-5, NECK-6, NECK-7 |
 | box-shapes | The five boxes, each naming the shape of the chord in it, "Em shape" for a minor chord (`voicings.ts`, `neck.ts`) | NECK-2 |
 | box-repeat | The lowest box again 12 frets up, the 12th fret its new nut, with its own button (same name and number) and lit with it; the neck runs to fret 17 (`voicings.ts`, `neck.ts`, `neckDock.ts`) | NECK-4 |
 

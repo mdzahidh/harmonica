@@ -427,7 +427,7 @@ app.append(
 const wide = matchMedia('(min-width: 1101px)');
 const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px, their names still read (F33)
 const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
-const NECK_ROW = 56;    // side by side: the row of controls over the neck (28px and its margins) and the dock's padding
+const NECK_ROW = 90;    // side by side: the neck's subject and its row of controls over it (28px each and their margins) and the dock's padding
 /** the map's height (px) that holds the key's region at the readable size, as ⤢ fits it (MAP-8), with the first
  *  step's line under it: measured on the flat map of the Key view, and kept while the circle or the Blues are on, so
  *  the dock does not change its height with them. (Until it is measured: 330, the region in every key) */
@@ -447,7 +447,7 @@ function mapNeed(): number {
 let labRatio = 0;
 const PICKED_FS = 10.5;   // the picked notes' names on the neck (style.css .fd .sc-lab), in its drawing's units
 function neckScale(): { fixed: number, k: number } | null {
-  const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg');
+  const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector<SVGSVGElement>(':scope > svg.fd');
   const r = ns?.getBoundingClientRect(), vb = ns?.viewBox.baseVal;
   if (!nk || !ns || !r?.height || !vb?.height) return null;
   if (!labRatio) {
@@ -511,7 +511,7 @@ function fitPanels() {
     // times, equal at d = (fixed·N + k·A)/(N + k). (The key's column beside the neck scrolls.)
     const sc = neckScale(), N = mapNeed(), A = mapH - chromeH;
     // (short of room, the neck has the dock's width, less its gutter, at the proportions it is drawn in)
-    const nsv = dockBody.querySelector('.ds-neck svg')?.getBoundingClientRect(), asp = nsv?.height ? nsv.width / nsv.height : 2.89;
+    const nsv = dockBody.querySelector('.ds-neck > svg.fd')?.getBoundingClientRect(), asp = nsv?.height ? nsv.width / nsv.height : 2.89;
     const need = stacked ? (paneW - 38) / asp + (sc ? sc.fixed : NECK_ROW) : neckNeed;
     const auto = Math.min(spare, sc ? Math.min((sc.fixed * N + sc.k * A) / (N + sc.k), need, mapH / 2 - chromeH)
       : stacked ? Math.min(need, mapH / 2 - chromeH) : Math.max(text, Math.min(neckNeed, mapH / 2 - chromeH)));
@@ -521,12 +521,12 @@ function fitPanels() {
     // side by side: the neck as wide as lets it and its row of controls fill the dock's height down to the padding
     // (its drawing keeps its proportions; its column's width caps it). The words about it are beside it, so it keeps
     // its size as chords are picked (F20)
-    const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector('svg'), r = ns?.getBoundingClientRect();
+    const nk = dockBody.querySelector<HTMLElement>('.ds-neck'), ns = nk?.querySelector<SVGSVGElement>(':scope > svg.fd'), r = ns?.getBoundingClientRect();
     if (!nk || !ns || !r?.height) root.removeProperty('--neck-w');
     else {
       const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
       const h = dockBody.clientHeight - 10 - top - (nk.getBoundingClientRect().height - r.height);
-      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height + (crunch ? 38 : 0))}px`);   // (short of room: and its gutter)
+      root.setProperty('--neck-w', `${Math.round(Math.max(0, h) * r.width / r.height + (crunch ? 38 : 0))}px`);
     }
     markMore(); syncScaleCard();
   } else {
@@ -832,7 +832,7 @@ function drawBlues() {
   handle = renderMap(svg, m, enc(), { ...BARE, level: settings.level, oneName: ns => ns[0], numeralAs: bluesNumeral }, t => {
     const i = b.chords.findIndex(x => pcOf(x.root) === t.row.root && t.row.kind === '');
     if (i < 0) { select(selected && samePlace(selected.place, t.place) ? null : t); return; }
-    bluesChord = i !== bluesChord ? i : null; bluesBarIdx = null; selected = null; selNote = null; draw();
+    bluesChord = i !== bluesChord ? i : null; if (bluesChord !== null) showOnNeck('chord'); bluesBarIdx = null; selected = null; selNote = null; draw();
   }, p => selectNote(selNote && selNote.join() === p.join() ? null : p));
   const roots = [-1, 0, 1].map(at);                              // IV ← I → V along the fifths
   // the lead's notes on the map: the fundamentals (D A E) and the ♭7s they reach (C G D), as in the pentatonic layer
@@ -905,7 +905,7 @@ function syncBluesBar() {
   for (const b of [majorBtn, leadBtn]) (b.closest('.tg') as HTMLElement).hidden = settings.level === 'beginner';
   chordSeg.replaceChildren(...blues(bluesRoot()).chords.map((x, i) => {
     const btn = H('button', { type: 'button', 'aria-pressed': String(i === (bluesChord ?? 0)) }, H('b', {}, x.name), ` ${x.numeral}`);
-    btn.addEventListener('click', () => { bluesChord = i; bluesBarIdx = null; selected = null; selNote = null; draw(); });
+    btn.addEventListener('click', () => { bluesChord = i; showOnNeck('chord'); bluesBarIdx = null; selected = null; selNote = null; draw(); });
     return btn;
   }));
 }
@@ -971,7 +971,8 @@ let fromTyping = false;
 let pinAt: Pt[] | null = null;
 const clearTyped = () => { if (!fromTyping) pinAt = null; if (!fromTyping && chordIn.value) { chordIn.value = ''; chordIn.classList.remove('bad'); chordErr.replaceChildren(); } };
 // (in the blues a new pick also clears a move's two chords from under the neck; B11)
-function select(t: MapTriangle | null) { clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
+// (a chord picked, even the one already picked, is what the user wants to see: the neck turns to it, F77)
+function select(t: MapTriangle | null) { if (t) showOnNeck('chord'); clearTyped(); selected = t; selNote = null; typed = null; if (settings.mode === 'blues') { bluesChord = bluesBarIdx = null; neckPair = null; draw(); } else { showSelection(); remember(); } }
 /** a note's names as the map draws it where it was clicked (C♯ in a blues in A, G in E major), not the lattice's own
  *  spelling (D♭, F𝄪): the panel is titled by the name the user clicked */
 // (Beginner: the one name the map draws, the key's or the fret's plain one: R7E6; the Blues view keeps its own)
@@ -1096,7 +1097,7 @@ function paintMove(p: BluesPreview | null) {
 }
 /** a move picked in the panel: drawn on the map, and as a line diagram in a card on it */
 function showMove(p: BluesPreview | null) {
-  shownPv = p;
+  shownPv = p; if (p) showOnNeck('chord');
   // a move into the selection is drawn from it; a ii–V into the chord before it (the blues), as its shape alone
   paintMove(p);
   // the neck stays on the selection; the move's two chords, side by side over it, turn it to the other and back
@@ -1339,7 +1340,7 @@ function readTyped() {
       const t = nearest(c.root, f === '1 3 5' ? '' : 'm', a, b, true);
       if (t) { fromTyping = true; select(t); fromTyping = false; return; }
     }
-    typed = c; selected = null; selNote = null; showSelection(); remember();
+    showOnNeck('chord'); typed = c; selected = null; selNote = null; showSelection(); remember();
   }
   else if (!chordIn.value.trim() && typed) select(null);
 }

@@ -505,13 +505,13 @@ button.alt[aria-pressed="true"] { border-color: var(--accent); color: var(--acce
 .boxneck .boxlab { cursor: pointer; }
 .boxneck .boxlab rect { fill: var(--card); stroke: var(--line-strong); stroke-width: 1.2; }
 .boxneck .boxlab:hover rect { fill: var(--soft); }
-.boxneck .boxlab text { font-size: 12.5px; fill: var(--ink); }
+.boxneck .boxlab text { font-size: 11px; fill: var(--ink); }   /* a size under the neck's subject and controls: the pills' outline finds them (F77) */
 .boxneck .boxlab .l { font-weight: 800; }
-.boxneck .boxlab .n { font-size: 10px; fill: var(--mute); }
+.boxneck .boxlab .n { font-size: 9px; fill: var(--mute); }
 .boxneck .boxlab.on rect { fill: var(--accent); stroke: var(--accent); }
-.boxneck .boxlab text.sh { font-size: 11px; font-weight: 600; fill: var(--ink-2); }
+.boxneck .boxlab text.sh { font-size: 10px; font-weight: 600; fill: var(--ink-2); }
 .boxneck .boxlab.none text.sh { fill: var(--faint); }
-.boxneck .boxlab text.w { font-size: 9.5px; font-weight: 500; fill: var(--mute); letter-spacing: .02em; }
+.boxneck .boxlab text.w { font-size: 8.5px; font-weight: 500; fill: var(--mute); letter-spacing: .02em; }
 .boxneck .boxlab.on text, .boxneck .boxlab.on .n { fill: var(--card); }
 /* (the chord's shape lies under the pill, not on it: it keeps its ink when the box is picked, F19) */
 .boxneck .boxlab.on text.sh { fill: var(--ink); font-weight: 700; }
@@ -628,8 +628,6 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); }
   .dock-scale > .ds-side { align-self: stretch; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
   /* the scale's line two lines tall whichever scale or mode is picked: the list of them under it stays put (F74) */
-  .ds-foot.of-scale .ds-what { min-height: 2lh; }
-  .ds-foot.of-mode .ds-what { min-height: 3lh; }   /* (a mode's line names the key's scale too: up to three lines) */
   :has(> .ds-foot.of-scale) > .ds-text > .ds-title { min-height: calc(2lh + 4px); }   /* the picked scale's heading: one or two lines */
 }
 @container (max-width: 771px) {
@@ -640,8 +638,6 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
 }
 .ds-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
 .ds-tools { flex-wrap: nowrap; white-space: nowrap; height: 28px; }   /* the same height with or without its buttons: the neck under it never moves */
-.ds-back { font: inherit; font-size: var(--fs-small); padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--accent); font-weight: 600; cursor: pointer; }
-.ds-back:hover { background: var(--soft); }
 .ds-tools .seg, .ds-head .seg { display: inline-flex; }
 .ds-foot { display: flex; flex-direction: column; gap: 2px; }
 @container (min-width: 772px) {
@@ -1046,16 +1042,32 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .level-hint[hidden] { display: none; }
 .level-hint .x-close { margin: -4px -6px -4px 0; }   /* the full target, within the hint's own height */
 
-/* a move on show: its two chords over the neck, source first, each in its color on the map (the selection
-   near-black, the other chord the moves' blue); the one on the neck filled */
-.ds-what .pair { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; margin-right: 4px; }
-.ds-what .pair .pc { font: inherit; font-size: var(--fs-small); font-weight: 700; padding: 3px 12px; border-radius: var(--radius-sm); cursor: pointer;
-  background: var(--card); border: 2px solid currentColor; }
-.ds-what .pair .pc.sel { color: var(--ink); }
-.ds-what .pair .pc.other { color: var(--accent); }
-.ds-what .pair .pc[aria-pressed="true"].sel { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
-.ds-what .pair .pc[aria-pressed="true"].other { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
-.ds-what .pair .pc-arrow { color: var(--ink); }
+/* the neck's subject (F77), first in the row over it: the chord in its symbol, or a move's two chords, source
+   first, each in its color on the map (the selection near-black, the other chord the moves' blue), or the scale; the
+   one on the neck filled. The row's heading, so a size up from its buttons and bold */
+.ds-subject { display: flex; align-items: center; gap: 6px; height: 28px; margin: 4px 0 2px; white-space: nowrap; }
+.ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 4px 12px; height: 28px; box-sizing: border-box;
+  border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
+  display: inline-flex; align-items: center; gap: 5px; }
+.ds-subject .pc.sel, .ds-subject .pc.one, .ds-subject .pc.scale { color: var(--ink); }
+.ds-subject .pc-rule { width: 1px; height: 20px; margin: 0 4px; background: var(--line-strong); flex: none; }
+.ds-subject .pc.other { color: var(--accent); }
+.ds-subject .pc[aria-pressed="true"]:is(.sel, .one, .scale) { background: var(--selected); border-color: var(--selected); color: var(--on-ink); }
+.ds-subject .pc[aria-pressed="true"].other { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+.ds-subject .pc svg { flex: none; }
+.ds-subject .pc-arrow { color: var(--ink); flex: none; }
+/* its notes: a button beside it, and their card under it, as the legend's (F66, F71) */
+.nk-notes { position: relative; display: inline-flex; }
+.nk-notes-btn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.nk-notes-btn:hover, .nk-notes-btn[aria-expanded="true"] { background: var(--soft); }
+.nk-notes-card { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; width: 300px; box-sizing: border-box; padding: 10px 12px;
+  white-space: normal; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+.nk-notes-card[hidden] { display: none; }
+.nk-notes-card > .gd-title { margin: 0; }
+.nk-notes-card .ds-what { margin: 6px 0 0; }
+.nk-notes-card .ds-what > p { margin: 0 0 4px; }
+.nk-notes-card .warn svg { vertical-align: -2px; margin-right: 4px; }
 
 /* the key's home note on the neck: the map's mark, a red star; and its legend's swatches */
 .home-star { fill: var(--home); stroke: var(--card); stroke-width: 1; paint-order: stroke; stroke-linejoin: round; }

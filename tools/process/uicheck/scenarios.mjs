@@ -175,7 +175,7 @@ export const SCENARIOS = [
           const r = await pg.evaluate(() => ({ rows: document.querySelectorAll('aside.panel .mrow, aside.panel .mchip').length, text: document.querySelector('aside.panel').innerText,
             neck: document.querySelector('.ds-what')?.textContent ?? '' }));
           if (r.rows || /secondary dominant|\btonic\b|subdominant|\bV of\b|\bin [A-G]\S* (major|minor)\b/i.test(r.text)) bad.push(`${lv}, ${typed}: ${r.rows} moves, and "${(r.text.match(/[^\n]*(secondary dominant|tonic|V of| in [A-G])[^\n]*/i) || [''])[0].slice(0, 90)}"`);
-          if (/its scale/.test(r.neck)) bad.push(`${lv}, ${typed}: the neck says "${r.neck.slice(0, 90)}"`); } }
+          if (/its scale/i.test(r.neck)) bad.push(`${lv}, ${typed}: the neck says "${r.neck.slice(0, 90)}"`); } }
       check(!bad.length, some(bad, 3)); } },
 
   { name: 'note-names', finding: 'N3', does: 'Click every note drawn on the map in C, E and D♭ major, in A and D♯ minor, and in each of the 12 blues: the note panel is titled by the name the map shows there (C♯ in a blues in A, never D♭; G in E major, never F𝄪), and no degree carries a caret.',
@@ -933,8 +933,8 @@ export const SCENARIOS = [
           await pg.fill('#chord-in', ''); await pg.waitForTimeout(100);
           const toScale = pg.locator('.dock-body button', { hasText: /^Scale$/ });
           if (await toScale.count()) { await toScale.first().click(); await pg.waitForTimeout(100); }
-          const w = ((await pg.textContent('.dock-body .ds-what')) ?? '').replace(/\s+/g, ' ');
-          if (/Ionian|numbered/.test(w)) bad.push(`Beginner caption: "${w.slice(0, 100)}"`);
+          const w = (await pg.evaluate(() => ['.dock-body .ds-subject', '.dock-body .ds-what'].map(q => document.querySelector(q)?.textContent ?? '').join(' '))).replace(/\s+/g, ' ');
+          if (/Ionian|numbered/i.test(w)) bad.push(`Beginner caption: "${w.slice(0, 100)}"`);
         }
       }
       check(!bad.length, some(bad, 6)); } },
@@ -1019,14 +1019,14 @@ export const SCENARIOS = [
       await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
       const mv = pg.locator('aside.panel button.move').first();
       if (await mv.count()) { await mv.click(); await pg.waitForTimeout(150);
-        if (!(await pg.$('.dock-body .pair'))) bad.push('a move shows no pair under the neck'); }
+        if (!(await pg.$('.dock-body .ds-subject .pc.other'))) bad.push('a move shows no pair over the neck'); }
       const notes = pg.locator('.mapwrap svg g.note circle'), n = await notes.count(); let rub = '';
       // the first note a user can click: on screen, not under the neck's dock (the map opens zoomed in: F16)
       const seen = await pg.evaluate(() => [...document.querySelectorAll('.mapwrap svg g.note circle')].findIndex(c => {
         const r = c.getBoundingClientRect(); return c.parentNode.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
       if (seen < 0) bad.push('no note on the map can be clicked');
       else { await notes.nth(seen).click(); await pg.waitForTimeout(60);
-        if (await pg.$('.dock-body .pair')) bad.push('after a note is picked the move’s two chords stay under the neck'); }
+        if (await pg.$('.dock-body .ds-subject .pc.other')) bad.push('after a note is picked the move’s two chords stay under the neck'); }
       for (let i = 0; i < n && !rub; i++) { await notes.nth(i).click({ force: true }).catch(() => {}); await pg.waitForTimeout(60);
         const txt = await panelText(pg); if (/rubs: bend/.test(txt)) rub = txt.match(/rubs: bend[^\n]*/)[0]; }
       if (!rub) bad.push('no note that rubs found'); else if (!/bend up \d frets? to/.test(rub) || /\+\d/.test(rub)) bad.push(`"${rub}"`);
@@ -1465,7 +1465,7 @@ export const SCENARIOS = [
       for (const k of ['C', '3']) { const pg = await t.open('/#' + k); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
         let first = null, vb0 = null;
         for (const c of ['C', 'Dm', 'G7', 'E7', 'Ab', 'F#m7b5', 'Bb', 'Cmaj7']) { await type(pg, c); await pg.waitForTimeout(200);
-          const m = await pg.evaluate(() => { const sv = document.querySelector('.dock-body .ds-neck svg'), body = document.querySelector('.dock-body'), ft = document.querySelector('.dock-body .ds-foot');
+          const m = await pg.evaluate(() => { const sv = document.querySelector('.dock-body .ds-neck > svg.fd'), body = document.querySelector('.dock-body'), ft = document.querySelector('.dock-body .ds-foot');
             if (!sv || !body) return null; const r = sv.getBoundingClientRect(), b = body.getBoundingClientRect(), f = ft?.getBoundingClientRect();
             return { at: [r.x, r.y, r.width, r.height].map(Math.round).join(','), cut: f ? Math.round(f.bottom - b.bottom) : 0, vb: document.querySelector('.mapwrap svg')?.getAttribute('viewBox') }; });
           if (!m) { bad.push(`${k}: no neck with ${c}`); continue; }
@@ -1772,6 +1772,44 @@ export const SCENARIOS = [
         if (Math.abs(u[2] - w[2]) > w[2] * 0.001) bad.push('the zoom changes as the circle turns'); }
       check(!bad.length, bad.join(' · ')); } },
 
+  { name: 'neck-subject', finding: 'F77', does: 'In C major at Intermediate, pick Em: over the neck, on a line of its own, the scale (C Ionian) and Em are tabs, Em pressed. Show the move to Am: the tabs read C Ionian | Em → Am, Em pressed, Am in the moves\' color. Press Am: the neck draws Am. The notes button opens a card, "Am on the neck", numbered from A; Esc closes it. Press C Ionian: the neck draws the scale. Type Em again (the chord already picked): the neck draws Em again. On a 13-inch laptop (1280 × 800) at Advanced, with F♯m7♭5 → G shown, the tabs and the controls each fit within the neck, none cut off and nothing over the neck\'s help mark. In the Blues view, a bar picked shows the blues scale and A7 as tabs.',
+    async run(t) { const bad = [], pg = await t.open('/?chord=Em', { viewport: { width: 1440, height: 900 } });
+      await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(200);
+      const st = () => pg.evaluate(() => { const sb = document.querySelector('.dock-body .ds-subject'), tl = document.querySelector('.dock-body .ds-tools');
+        return { tabs: sb ? [...sb.querySelectorAll('.pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim() + '.' + [...b.classList].filter(c => c !== 'pc').join('')).join(' ') : '',
+          own: !!sb && !!tl && sb.getBoundingClientRect().bottom <= tl.getBoundingClientRect().top + 1,
+          neck: document.querySelector('.dock-body .ds-neck > svg.fd')?.getAttribute('aria-label') ?? '' }; });
+      let s = await st();
+      if (s.tabs !== 'C Ionian.scale *Em.one') bad.push(`Em picked: tabs "${s.tabs}"`);
+      if (!s.own) bad.push('the tabs are not on a line of their own over the controls');
+      await pg.locator('[data-move="out|Am"]').first().click(); await pg.waitForTimeout(200); s = await st();
+      if (s.tabs !== 'C Ionian.scale *Em.sel Am.other') bad.push(`move shown: tabs "${s.tabs}"`);
+      await pg.click('.dock-body .ds-subject .pc.other'); await pg.waitForTimeout(200); s = await st();
+      if (!/\*Am\.other/.test(s.tabs) || !/neck: Am,/.test(s.neck)) bad.push(`Am pressed: tabs "${s.tabs}", neck "${s.neck}"`);
+      await pg.click('.dock-body .nk-notes-btn'); await pg.waitForTimeout(100);
+      const card = await pg.evaluate(() => { const c = document.querySelector('.nk-notes-card'); return c && !c.hidden ? c.textContent.replace(/\s+/g, ' ') : ''; });
+      if (!/^Am on the neck/.test(card) || !/Numbered from A/.test(card)) bad.push(`notes card: "${card.slice(0, 120)}"`);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+      if (await pg.evaluate(() => !document.querySelector('.nk-notes-card')?.hidden)) bad.push('Esc leaves the notes card open');
+      await pg.click('.dock-body .ds-subject .pc.scale'); await pg.waitForTimeout(200); s = await st();
+      if (!/^\*C Ionian/.test(s.tabs) || !/neck: C Ionian,/.test(s.neck)) bad.push(`scale tab: tabs "${s.tabs}", neck "${s.neck}"`);
+      await type(pg, 'Em'); await pg.waitForTimeout(250); s = await st();
+      if (!/\*Em\./.test(s.tabs) || !/neck: Em,/.test(s.neck)) bad.push(`Em picked again: tabs "${s.tabs}", neck "${s.neck}"`);
+      const pl = await t.open('/', { viewport: { width: 1280, height: 800 } });
+      await pl.click('button[data-level=advanced]'); await type(pl, 'F#m7b5'); await pl.waitForTimeout(200);
+      await pl.locator('[data-move]').first().click(); await pl.waitForTimeout(300);
+      const fit = await pl.evaluate(() => { const nk = document.querySelector('.dock-body .ds-neck'), r = nk.getBoundingClientRect(), out = [];
+        for (const q of ['.ds-subject', '.ds-tools']) { const e = nk.querySelector(q), b = e.getBoundingClientRect();
+          if (e.scrollWidth > e.clientWidth + 1 || b.left < r.left - 1 || [...e.children].some(k => { const kb = k.getBoundingClientRect(); return kb.right > r.right + 1 || kb.left < r.left - 1; })) out.push(q); }
+        const g = document.querySelector('.ds-neck > .guide.in-bar')?.getBoundingClientRect(), sb = nk.querySelector('.ds-subject').getBoundingClientRect();
+        if (g && g.right > sb.left && g.left < sb.right && g.bottom > sb.top && g.top < sb.bottom) out.push('the help mark under the tabs');
+        return out; });
+      if (fit.length) bad.push(`1280 × 800, F♯m7♭5 → G: ${fit.join(', ')} do not fit over the neck`);
+      const pb = await t.open('/?view=blues'); await pb.click('button.root[data-r="9"]').catch(() => {});
+      await pb.locator('button.bar').first().click(); await pb.waitForTimeout(200);
+      const bt = await pb.evaluate(() => [...document.querySelectorAll('.dock-body .ds-subject .pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim()).join(' '));
+      if (!/minor pentatonic|blues scale/.test(bt) || !/\*A7/.test(bt)) bad.push(`Blues, A7: tabs "${bt}"`);
+      check(!bad.length, some(bad, 6)); } },
   { name: 'feedback', finding: 'F76', does: 'In G major at Beginner, type Em, then go to "Send feedback" at the header\'s right: it is in plain view and stands out (the one filled button there, its words and bubble in the fill\'s light ink, at the text\'s size), and it opens the feedback form in a new tab, already filled in with "Key view · G major · Beginner · Em" and this page\'s address, and with the app\'s version and the browser. Switch to the Blues view: the form then says "Blues view". Nothing is sent until the user submits the form.',
     async run(t) { const pg = await t.open('/#7'); await slid(pg);
       await pg.click('button[data-level=beginner]'); await type(pg, 'Em'); await pg.waitForTimeout(100);
