@@ -36,7 +36,7 @@ export const shapeNo = (shape: string) => 'EDCAG'.indexOf(shape) + 1;
 export const X0 = 58, FW = 40, FW_NARROW = 20, N = LAST_FRET;
 /** a box's frets as x coordinates: from the fret wire below it (or left of the nut) to its top fret */
 export const bandX = (b: Box, fw = FW) => [b.lo === 0 ? X0 - 28 : X0 + (b.lo - 1) * fw, X0 + b.hi * fw];
-/** a box's frets as a shaded band, square, no outline: the board's stretch between its two frets (F68) */
+/** a box's frets as a shaded band in a square frame: the board's stretch between its two frets (F68) */
 export function band(b: Box, y1: number, y2: number, fw = FW) {
   const [x1, x2] = bandX(b, fw);
   return S('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, class: 'fd-box' });
