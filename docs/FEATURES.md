@@ -47,7 +47,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| locked-map | The map's geometry, numbers and labels (`src/core/`, SPEC.md, `golden/`); TD₁₂, the distance on the frets | MODEL-1, MODEL-2, MODEL-6 |
+| locked-map | The map's geometry, numbers and labels (`src/core/`, SPEC.md, `golden/`); TD₁₂, the distance on the frets | MODEL-1, MODEL-2, MODEL-6, MODEL-7 |
 | physics-port | The key-story physics (`src/core/physics.ts`) | MODEL-3 |
 | read-only-sources | `reference/` and `golden/`, bundled at build time and never edited | MODEL-4 |
 | own-model-labels | TD, TD₁₂, the bands and coined names said to be the app's own | MODEL-5 |
@@ -66,7 +66,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| level-switch | The Beginner / Intermediate / Advanced switch in the header (`main.ts`) | LVL-1, LVL-2, LVL-5 |
+| level-switch | The Beginner / Intermediate / Advanced switch in the header (`main.ts`) | LVL-1, LVL-2, LVL-5, LVL-6 |
 | beginner-words | Beginner in plain words everywhere | LVL-3 |
 | advanced-terse | Advanced as the professional's compact view | LVL-4 |
 
@@ -78,7 +78,7 @@ these tables, so keep the format exactly.
 | move-preview | A move drawn on the map and the neck (`panel.ts`, `lineDiagram.ts`, `neckDock.ts`) | DO-2 |
 | chord-box | The box that reads a typed chord symbol or note list, a slash chord as the chord it makes on its bass (F/G as G9sus4) (`chordText.ts`) | DO-3 |
 | first-step | What a first-time visitor sees to do | DO-4 |
-| sound | Hearing a chord, a move, a progression | DO-5 |
+| sound | Hearing a chord, a move, a progression; in the book, sound the reader starts | DO-5, DO-8 |
 | progression | A row of chords to build, hear and keep | DO-6 |
 | share-link | An address that opens exactly this state | DO-7 |
 
@@ -86,7 +86,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| neck-dock | The fretboard under the map, drawn as a guitar's (its fret markers, strings and frets): the scale, its modes, the chord (`neckDock.ts`, `neck.ts`) | NECK-1, NECK-3, NECK-5 |
+| neck-dock | The fretboard under the map, drawn as a guitar's (its fret markers, strings and frets): the scale, its modes, the chord (`neckDock.ts`, `neck.ts`) | NECK-1, NECK-3, NECK-5, NECK-6 |
 | box-shapes | The five boxes, each naming the shape of the chord in it, "Em shape" for a minor chord (`voicings.ts`, `neck.ts`) | NECK-2 |
 | box-repeat | The lowest box again 12 frets up, the 12th fret its new nut, with its own button (same name and number) and lit with it; the neck runs to fret 17 (`voicings.ts`, `neck.ts`, `neckDock.ts`) | NECK-4 |
 
@@ -123,7 +123,7 @@ these tables, so keep the format exactly.
 | kb-links | Every link in the app (ⓘ "More", help cards, panel terms, `[[kb:]]`) lands on the section of the book that tells it, or the term's entry in the lookup (`kb.ts` `resolve`, `sections.ts`) | KB-12 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
-| book | The book: its contents, and chapters with interactive figures and sound, read in the drawer; "Show me" on the map, the neck or the Blues view (`src/book/`) | KB-6, KB-10 |
+| book | The book: its contents, and chapters with interactive figures and sound, read in the drawer; "Show me" on the map, the neck or the Blues view (`src/book/`) | KB-6, KB-10, KB-20 |
 | book-levels | The book's levels in the flow: marked sections folded to a teaser above the reader's level, the math on request, "Open everything" (`render.ts`, `prefs.ts`) | KB-7 |
 | book-frame | A chapter's frame: You'll need, After this you can, kind labels, the worked example, Try it, key terms (`book.ts`, `render.ts`) | KB-8 |
 | book-lookup | The lookup: a term's card in place, "Reading the symbols" (its tables), the A–Z of terms, "The intervals at a glance" (`lookup.ts`, `card.ts`) | KB-9 |
@@ -169,7 +169,7 @@ these tables, so keep the format exactly.
 
 | Feature | What you can use | Requirements |
 |---|---|---|
-| visual-language | One set of colors, type and spacing (`style.css`, `svg.ts`) | ART-1 |
+| visual-language | One set of colors, type and spacing (`style.css`, `svg.ts`); one type scale | ART-1, ART-4 |
 | design-review | The look reviewed from screenshots at each milestone | ART-2 |
 | themes | One look, Nouveau, on one set of design tokens; the candidates and their switcher retired once it was chosen (`style.css`) | ART-3 |
 
@@ -179,7 +179,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | layered-articles | Articles that go from the music down to the maths, a layer at a time | DEEP-1, DEEP-4 |
 | tuning-and-harmonics | Ratios, cents, harmonics and commas, in the articles and the Key basics (`keyBasics.ts`, `physics.ts`) | DEEP-2 |
-| people-and-history | Who found or played what, told truly | DEEP-3 |
+| people-and-history | Who found or played what, told truly; recordings checked by ear before they are shown | DEEP-3, DEEP-6 |
 | the-why | The reason behind what the user is doing, in small doses at every level: a "Did you know?" tip or a popup fact, one plain true sentence and a doorway (`tips.ts`; F14) | DEEP-5 |
 
 ### UXC — Consistent
@@ -188,7 +188,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | one-name | One name per concept | UXC-1 |
 | one-color | One color per meaning | UXC-2 |
-| one-control | One look and behavior per kind of control: one close button (`svg.ts`), drawn icons for the zoom | UXC-3 |
+| one-control | One look and behavior per kind of control: one close button (`svg.ts`), drawn icons for the zoom; one spinner; seldom-changed settings remembered one way | UXC-3, UXC-4, UXC-5 |
 
 ### FAM — Familiar
 
