@@ -716,9 +716,13 @@ html.kb-on { overflow: hidden; }
 .mapwrap > .bk-btn { width: 40px; height: 40px; color: var(--accent); border: 1.5px solid var(--accent); }
 .mapwrap > .bk-btn:hover { background: var(--soft); }
 .mapwrap > .bk-btn[aria-pressed="true"] { color: var(--on-ink); background: var(--accent); border-color: var(--accent); }
-.bk-closed .pages { fill: var(--card); }
-.bk-closed .title { stroke: var(--card); }
-.bk-closed .ribbon { fill: var(--home); }
+.mapwrap > .bk-btn { --bk-cut: var(--card); }
+.mapwrap > .bk-btn:hover { --bk-cut: var(--soft); }
+.mapwrap > .bk-btn[aria-pressed="true"] { --bk-cut: var(--accent); }
+.bk-art .f { fill: currentColor; }
+.bk-art .c { stroke: var(--bk-cut, var(--card)); }
+.bk-art .k { fill: var(--bk-cut, var(--card)); }
+.bk-art .s { stroke: currentColor; }
 
 html.kb-float .kb { right: auto; bottom: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 40px rgba(17, 24, 39, .28); z-index: 30; }
 html.kb-float .kb-brand { display: none; }

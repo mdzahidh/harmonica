@@ -445,7 +445,7 @@ export const SCENARIOS = [
       if ((await st()) !== 'true,true') check(false, `the book open, its icon says ${await st()}`);
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(200);
       check((await st()) === 'false,false', `the book icon clicked while the book is open does not close it (${await st()})`);
-      check(await pg.$('.mapwrap > .bk-btn svg.bk-closed .ribbon'), 'the book closed, its icon is not the drawn closed book (cover, pages, ribbon)');
+      check(await pg.$('.mapwrap > .bk-btn svg.bk-closed'), 'the book closed, its icon is not the drawn closed book');
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(300);
       check((await st()) === 'true,true', `the book icon does not open the book again (${await st()})`);
       check(!(await pg.isVisible('aside.kb .x-close')), 'the book beside the map has a ✕ of its own: its icon closes it (F66)');

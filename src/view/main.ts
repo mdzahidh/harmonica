@@ -11,7 +11,7 @@ import { PALETTE } from '../core/palette';
 import { info, infoOpen, setInfoContext } from './info';
 import { mapHelp, neckHelp, setGuideLevel } from './guide';
 import { halfSteps, type HalfStep } from './halfSteps';
-import { bookIcon, closeBook, closedBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
+import { bookIcon, closeBook, closedBookIcon, openBookIcon, open as openKB, openFloating, preloadBook, setBook, setFloat, setPanelBox, setWidget, term } from './kbLink';
 import { FN_FILL, FN_WORD, MAJOR_FILL, MINOR_FILL, Pflat, SCALE_INK, renderMap, type Layers, type MapHandle, type MapLayers, type TransitionView } from './mapView';
 import { type Preview } from './panel';
 import { LEVELS, renderChordPanel, type ChordCtx, type ChordEvents, type Level } from './chordPanel';
@@ -359,7 +359,7 @@ const homePick = H('span', { class: 'k' }, 'Home');
 const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn kb-open', 'aria-pressed': 'false' });
 let bookShown = false;
 const syncBookBtn = () => {
-  bookBtn.replaceChildren(bookShown ? bookIcon(24) : closedBookIcon(26)); bookBtn.setAttribute('aria-pressed', String(bookShown));
+  bookBtn.replaceChildren(bookShown ? openBookIcon(30) : closedBookIcon(30)); bookBtn.setAttribute('aria-pressed', String(bookShown));
   bookBtn.setAttribute('aria-label', bookShown ? 'Close the book' : 'Open the book'); bookBtn.title = bookShown ? 'Close the book' : 'Open the book';
 };
 syncBookBtn();

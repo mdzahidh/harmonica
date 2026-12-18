@@ -76,18 +76,29 @@ export const svgIcon = (d: string, size = 18) => {
   s.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
-/** a closed book, drawn as a little illustration so that no one takes it for anything else (F70): a solid cover
- *  in the text color with its title in two lines, the cream block of pages at its foot, and a red ribbon marking
- *  the reader's place */
-export const closedBookIcon = (size = 18) => {
-  const s = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true', class: 'bk-closed' });
-  s.append(S('path', { d: 'M2.6 3.1A1.6 1.6 0 0 1 4.2 1.5h9.2v10.4H4.2a1.6 1.6 0 0 0-1.6 1.6z', fill: 'currentColor' }),
-    S('path', { d: 'M2.6 13.5a1.6 1.6 0 0 0 1.6 1.6h9.2v-3.2H4.2a1.6 1.6 0 0 0-1.6 1.6z', class: 'pages', stroke: 'currentColor', 'stroke-width': 1.1, 'stroke-linejoin': 'round' }),
-    S('path', { d: 'M4.6 13.5h8', stroke: 'currentColor', 'stroke-opacity': '.45', 'stroke-width': 0.7 }),
-    S('path', { d: 'M6.3 4.6h4.6M6.3 6.6h3.2', class: 'title', 'stroke-width': 1.1, 'stroke-linecap': 'round' }),
-    S('path', { d: 'M10.6 1.5v4.4l1-.8 1 .8V1.5z', class: 'ribbon' }));
+/** the map's book button's two pictures (F70, in the style Zahid chose: solid silhouettes, their details cut out):
+ *  a closed book standing on a slant, its rounded spine with its bands, the edges of its pages and a label on its
+ *  cover; and an open book, its pages fanned. In the text color, the cut-outs in the button's own background
+ *  (--bk-cut), so they invert with it */
+const art = (inner: string, size: number, cls: string) => {
+  const s = S('svg', { viewBox: '0 0 32 32', width: size, height: size, 'aria-hidden': 'true', class: 'bk-art ' + cls });
+  s.innerHTML = inner;
   return s;
 };
+export const closedBookIcon = (size = 30) => art(`<g transform="rotate(-30 16 16)">
+  <path d="M9.5 4.2h13.2a1 1 0 0 1 1 1v21.6a1 1 0 0 1-1 1H9.5z" class="f"/>
+  <path d="M8 4.8c0-1 .8-1.6 1.8-1.6h12.4l-1.6 1.4H9.8c-.4 0-.7.2-.8.5z" class="f"/>
+  <path d="M9.6 5.6h11.4" class="c" stroke-width=".7"/><path d="M9.6 4.6h11" class="c" stroke-width=".5"/>
+  <path d="M5.6 6.4a2.6 2.6 0 0 1 2.6-2.6h1.6v24.4H8.2a2.6 2.6 0 0 1-2.6-2.6z" class="f"/>
+  <path d="M6.6 8.4h3.2M6.6 10h3.2M6.6 22.4h3.2M6.6 24h3.2" class="c" stroke-width=".9"/>
+  <path d="M9.9 4v24" class="c" stroke-width=".8"/>
+  <rect x="13.4" y="8" width="7.4" height="5" rx=".6" class="k"/></g>`, size, 'bk-closed');
+export const openBookIcon = (size = 30) => art(`
+  <path d="M16 27.5c-3-1.6-7.6-2.2-13.4-1.8V9.2c5.6-.4 10.2.4 13.4 2.6 3.2-2.2 7.8-3 13.4-2.6v16.5c-5.8-.4-10.4.2-13.4 1.8z" class="f"/>
+  <path d="M4.4 24.2V8c4.6-.6 8.6.4 11.6 3M27.6 24.2V8c-4.6-.6-8.6.4-11.6 3" fill="none" class="c" stroke-width=".9"/>
+  <path d="M15.4 25.4C13 23.6 9.4 22.6 6.2 22.8V6c3.8-.2 7 1 9.2 3.2zM16.6 25.4c2.4-1.8 6-2.8 9.2-2.6V6c-3.8-.2-7 1-9.2 3.2z" class="f c" stroke-width=".9" stroke-linejoin="round"/>
+  <path d="M16 9.4v16.4" class="c" stroke-width=".9"/>
+  <path d="M14.4 27.4h3.2" class="s" stroke-width="1.6" stroke-linecap="round"/>`, size, 'bk-open');
 /** an open book, its two pages with lines of text on them, in the text color */
 export const bookIcon = (size = 18) => {
   const s = svgIcon('M8 4.2C6.6 3 4.4 2.6 1.8 2.8v9.6c2.6-.2 4.8.2 6.2 1.4 1.4-1.2 3.6-1.6 6.2-1.4V2.8C11.6 2.6 9.4 3 8 4.2zM8 4.2v9.6', size);
