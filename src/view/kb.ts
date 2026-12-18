@@ -7,6 +7,7 @@
 // lookup. Addresses, in the drawer's history and in ?kb=: book:ch01, book:ch01#many-ways, book:symbols#cent,
 // book:terms#harmonics (the A–Z, at a term's card), entry:<article> (an article's own page), or an article's id.
 import { H, S, closeButton } from './svg';
+import { popupOpen } from './popup';
 import { bookIcon, svgIcon } from './kbLink';
 import { intervalWidget } from '../book/figures/intervalTable';
 
@@ -356,8 +357,12 @@ export function close() {
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
 closeBtn.addEventListener('click', close);
 scrim.addEventListener('click', close);
-// (Esc closes a term's card first, then the drawer)
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && kbOpen()) { e.stopImmediatePropagation(); if (!closeCard()) close(); } }, true);
+// (Esc closes an open card first, a popup's or a term's, then the book, floating, pinned or as a tab in front, as its
+// icon on the map does, F66)
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !kbOpen() || popupOpen() || document.documentElement.classList.contains('kb-away')) return;
+  e.stopImmediatePropagation(); if (!closeCard()) close();
+}, true);
 search.addEventListener('input', () => { if (document.documentElement.classList.contains('kb-float')) showTab(true); drawList(); });   // (floating: the hits are in the Contents tab)
 search.addEventListener('keydown', e => {   // Enter opens the first match
   if (e.key !== 'Enter') return;

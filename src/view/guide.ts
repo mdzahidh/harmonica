@@ -2,6 +2,7 @@
 // the knowledge base. A new tip each visit, and another every 45 seconds while the card is not in use. The map
 // has one (floating by its top-left corner) and the neck has one (in its bar): each about itself only.
 import { ARTICLES, bookIcon, open as openKB, term } from './kbLink';
+import { popup } from './popup';
 import { H, S } from './svg';
 import { MAP_TIPS, NECK_TIPS, RANK, tipFits, tipText, type Lv, type Tip } from './tips';
 
@@ -71,9 +72,8 @@ function help(spec: Spec, inBar = false): Guide {
   const tip = H('div', { class: 'gd-tip', 'aria-live': 'polite' }, H('div', { class: 'gd-tip-head' }, label, next), text, more);
   // a click outside folds it, as a menu would
   const fold = () => { open = false; sync(); };
-  document.addEventListener('pointerdown', e => { if (open && !el.contains(e.target as Node)) fold(); });
+  popup({ el: () => el, open: () => open, close: fold, back: () => head });
   head.addEventListener('pointerdown', e => e.stopPropagation());     // in a bar: the bar's own click (fold) is not this
-  document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { fold(); head.focus(); } });
   addEventListener('resize', () => { if (open) fold(); });
   const body = H('div', { class: 'gd-body', role: 'dialog', 'aria-label': spec.label }, H('p', { class: 'gd-title' }, bookIcon(16), spec.name), links, tip);
   const el = H('div', { class: 'guide' + (inBar ? ' in-bar' : '') }, head, body);

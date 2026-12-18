@@ -67,7 +67,7 @@ async function walk(pg, keys) {
 }
 
 /** the close buttons on screen: shared or not, their width and their icon's */
-const closes = pg => pg.evaluate(() => [...document.querySelectorAll('button[aria-label^="Close"]')].filter(e => e.getClientRects().length)
+const closes = pg => pg.evaluate(() => [...document.querySelectorAll('button[aria-label^="Close"]:not(.bk-btn)')].filter(e => e.getClientRects().length)
   .map(e => ({ label: e.getAttribute('aria-label'), shared: e.classList.contains('x-close'), w: Math.round(e.getBoundingClientRect().width), icon: Math.round(e.querySelector('svg')?.getBoundingClientRect().width ?? 0) })));
 
 export const SCENARIOS = [
@@ -403,7 +403,7 @@ export const SCENARIOS = [
       check(await title(pg) === 'A', `the chord picked is "${await title(pg)}", not A`); } },
 
   // (F31, decisions 33–34)
-  { name: 'layout-laptop', finding: 'F62', does: 'On a 1440×790 laptop the map and the neck share the height so that the names of the neck\'s picked notes are as large as the map\'s smallest names, and at least the readable 9px; its legend button sits right under its help mark (?), as the map\'s legend button sits under the map\'s; and the book, opened from its icon on the map, widens when its right edge is dragged, and keeps that width the next time; the book icon shows a closed book while the book is closed and an open one while it is open, and a click on it opens or closes the book, in step with the book\'s own ✕; its scrollbar is a slim one at its left; in its Contents tab a chapter\'s chevron unfolds the chapter\'s sections there, and a section opens in Reading.',
+  { name: 'layout-laptop', finding: 'F62', does: 'On a 1440×790 laptop the map and the neck share the height so that the names of the neck\'s picked notes are as large as the map\'s smallest names, and at least the readable 9px; its legend button sits right under its help mark (?), as the map\'s legend button sits under the map\'s; and the book, opened from its icon on the map, widens when its right edge is dragged, and keeps that width the next time; the book icon shows a closed book while the book is closed and an open one while it is open, and a click on it opens or closes the book, in step with Esc, the book having no ✕ of its own beside the map; its scrollbar is a slim one at its left; in its Contents tab a chapter\'s chevron unfolds the chapter\'s sections there, and a section opens in Reading.',
     async run(t) { const pg = await t.open('/?chord=Fm#0', { viewport: { width: 1440, height: 790 } }); await pg.waitForTimeout(600);
       const m = await pg.evaluate(() => {
         const hs = [...document.querySelectorAll('.ds-neck .sc-lab:not(.dim)')].map(e => e.getBoundingClientRect().height).filter(x => x > 0);
@@ -447,8 +447,32 @@ export const SCENARIOS = [
       check((await st()) === 'false,false', `the book icon clicked while the book is open does not close it (${await st()})`);
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(300);
       check((await st()) === 'true,true', `the book icon does not open the book again (${await st()})`);
-      await pg.click('aside.kb .x-close'); await pg.waitForTimeout(200);
-      check((await st()) === 'false,false', `closed by its ✕, the book's icon still shows it open (${await st()})`); } },
+      check(!(await pg.isVisible('aside.kb .x-close')), 'the book beside the map has a ✕ of its own: its icon closes it (F66)');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      check((await st()) === 'false,false', `closed by Esc, the book's icon still shows it open (${await st()})`); } },
+
+  { name: 'popups', finding: 'F66', does: 'The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book.',
+    async run(t) { const pg = await t.open('/?chord=G#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(500); const bad = [];
+      const kinds = [['the map\'s help', '.mapwrap > .guide .gd-head', '.mapwrap > .guide .gd-body'], ['the neck\'s help', '.ds-neck > .guide .gd-head', '.ds-neck > .guide .gd-body'],
+        ['the map\'s legend', '.mapside .lg-btn', '.mapside .legend'], ['the neck\'s legend', '.nk-legend .lg-btn', '.nk-legend .nk-card']];
+      const shown = sel => pg.evaluate(sel => { const e = document.querySelector(sel); return !!e && !!e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden'; }, sel);
+      // (a click that cannot land says where, and what is in the way)
+      const tap = (name, sel) => pg.click(sel, { timeout: 2500 }).catch(e => { bad.push(`${name}: ${sel} cannot be clicked (${String(e.message).split('\n').filter(l => /intercept|not visible|waiting/.test(l)).slice(-1)[0] ?? ''})`); });
+      for (const [name, btn, card] of kinds) {
+        if (await shown(card)) bad.push(`${name}: open at first`);
+        await tap(name, btn); await pg.waitForTimeout(120); if (!(await shown(card))) { bad.push(`${name}: its button does not open it`); continue; }
+        await tap(name, btn); await pg.waitForTimeout(120); if (await shown(card)) bad.push(`${name}: its button does not close it`);
+        await tap(name, btn); await pg.waitForTimeout(120); await pg.mouse.click(720, 12); await pg.waitForTimeout(120); if (await shown(card)) bad.push(`${name}: a click elsewhere does not close it`);
+        await tap(name, btn); await pg.waitForTimeout(120); await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); if (await shown(card)) bad.push(`${name}: Esc does not close it`);
+      }
+      // (the legend open, the book opened from the keyboard: its icon focused, Enter)
+      await tap('the neck\'s legend', '.nk-legend .lg-btn'); await pg.waitForTimeout(120); await pg.focus('.mapwrap > .bk-btn'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      if (await shown('.nk-legend .nk-card')) bad.push('with the book open, Esc does not close the legend');
+      if (await pg.evaluate(() => document.querySelector('aside.kb').hidden)) bad.push('Esc closed the book with a legend open: the legend goes first');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+      if (!(await pg.evaluate(() => document.querySelector('aside.kb').hidden))) bad.push('the second Esc does not close the book');
+      check(!bad.length, bad.join(' · ')); } },
 
   { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned beside it, the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',
     async run(t) { const bad = [];
@@ -1174,19 +1198,20 @@ export const SCENARIOS = [
           return out; }, [min, path])); }
       for (const r of all) t.rule(r); check(!all.length, `${all.length} findings: ` + some(all, 3)); } },
 
-  { name: 'layout-steady', finding: 'U4, U6', does: 'Switch between the Key and Blues views: the level switch stays in the same place. In E♭ major at Advanced with Scale boundary on (the longest legend), the legend card ends above the neck. Open an ⓘ and the knowledge base: every close button is the same drawn ✕, the same size.',
+  { name: 'layout-steady', finding: 'U4, U6', does: 'Switch between the Key and Blues views: the level switch stays in the same place. In E♭ major at Advanced with Scale boundary on (the longest legend), the legend card, opened, ends above the neck. Open an ⓘ, and the book over the page from a help card\'s link: every close button is the same drawn ✕, the same size.',
     async run(t) { const pg = await t.open('/#3'), bad = [];
       const lv = () => pg.evaluate(() => { const r = document.querySelector('.seg.level').getBoundingClientRect(); return [r.left, r.top]; });
       const k = await lv(); await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(250); const b = await lv();
       if (Math.hypot(b[0] - k[0], b[1] - k[1]) > 1) bad.push(`the level switch moves from ${k.map(Math.round)} (Key) to ${b.map(Math.round)} (Blues)`);
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(250);
-      await pg.click('button[data-level=advanced]'); await pg.click('button.toggle[data-l=scale]'); await pg.waitForTimeout(300);
+      await pg.click('button[data-level=advanced]'); await pg.click('button.toggle[data-l=scale]'); await pg.click('.mapside .lg-btn'); await pg.waitForTimeout(300);
       const lg = await pg.evaluate(() => { const l = document.querySelector('.mapside .legend')?.getBoundingClientRect(), d = document.querySelector('.dock')?.getBoundingClientRect();
         return l && d && l.height && d.height ? [l.bottom, d.top] : null; });
       if (lg && lg[0] > lg[1] + 0.5) bad.push(`the legend runs ${Math.round(lg[0] - lg[1])}px under the neck`);
       await pg.locator('button.info').first().click(); await pg.waitForTimeout(150);
       const pop = await closes(pg);
-      await pg.keyboard.press('Escape'); await pg.click('button.kb-open'); await pg.waitForTimeout(150); const kb = await closes(pg);
+      await pg.keyboard.press('Escape'); await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150);
+      await pg.locator('.mapwrap .gd-links button').first().click(); await pg.waitForTimeout(200); const kb = await closes(pg);
       for (const c of [...pop, ...kb]) if (!c.shared || c.w !== 28 || c.icon !== 16) bad.push(`"${c.label}": ${c.shared ? '' : 'not the shared close button, '}${c.w}px with a ${c.icon}px icon`);
       if (!pop.length || !kb.length) bad.push(`close buttons found: ${pop.length} on the ⓘ, ${kb.length} on the knowledge base`);
       check(!bad.length, bad.join(' · ')); } },

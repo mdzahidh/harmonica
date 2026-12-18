@@ -1,6 +1,7 @@
 // Tonnetz (named Harmonica until 2026-12-13; the settings kept in the browser keep that name, so they survive): the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
+import { popup } from './popup';
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
 import { type MapModel, type MapTriangle } from '../core/map';
@@ -42,8 +43,6 @@ let bluesFit: [number, number, number, number] | null = null;
 const STORE = 'harmonica-settings-v2';
 const BARE: Layers = { scale: false, vl: false, td: false, color: 'off' };
 const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'key' | 'blues', penta: false, major: false, lead: false, dockOpen: true, circle: false,
-  /** the legend opened or folded by the user's own click (null: open where the map has room for it beside the key, F33) */
-  legendPick: null as boolean | null,
   /** the dock's height, as dragged (null: as tall as a neck the dock's full width needs) */
   dockH: null as number | null,
   /** the right panel's width, as dragged (null: its usual width) */
@@ -64,7 +63,6 @@ try {
   if (LEVELS.includes(s.level)) settings.level = s.level;
   if (s.colorB === 'mm' || s.colorB === 'fn') settings.colorB = s.colorB;
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
-  if (typeof s.legendPick === 'boolean') settings.legendPick = s.legendPick;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
   if (s.layers?.colour) settings.layers.color = s.layers.colour;      // saved before the switch to US spelling
@@ -136,8 +134,8 @@ const navBar = H('div', { class: 'mapnav', role: 'group', 'aria-label': 'Back an
 const legend = H('div', { class: 'legend' });
 // at the map's left: the legend; by the map's top-left corner, its help (articles, and a tip)
 const guideCard = mapHelp();
-// the legend: a button (a key's marks in a column) that opens or folds it, remembered once clicked; until then open
-// where the map has room for it (a tall map), folded on a short one, so the key's region keeps the room (F33)
+// the legend: a button (a key's marks in a column) that opens its card as the help mark does (F66): closed at first,
+// closed by the button, a click outside or Esc
 const legendIcon = () => {
   const g = S('svg', { viewBox: '0 0 20 20', width: 20, height: 20, 'aria-hidden': 'true' });
   g.append(S('path', { d: 'M3.2 6.2 L5.2 2.8 L7.2 6.2 Z M3.2 9.2 L7.2 9.2 L5.2 12.6 Z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }),
@@ -146,15 +144,15 @@ const legendIcon = () => {
 };
 const legendBtn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend' }, legendIcon());
 const mapSide = H('div', { class: 'mapside' }, legendBtn, legend);
-let legendRoom = true;
+let legendOpen = false;
 const syncLegend = () => {
-  const o = settings.legendPick ?? true;   // open at first (F62), then as the reader left it
-  legend.hidden = !o; mapSide.classList.toggle('folded', !o);
-  legendBtn.setAttribute('aria-expanded', String(o)); legendBtn.title = o ? 'Hide the legend' : 'Show the legend';
+  legend.hidden = !legendOpen; mapSide.classList.toggle('folded', !legendOpen);
+  legendBtn.setAttribute('aria-expanded', String(legendOpen)); legendBtn.title = legendOpen ? 'Hide the legend' : 'The legend';
+  if (legendOpen) requestAnimationFrame(fitLegend);
 };
-// (opened or folded, the map is fitted again, clear of it: the legend never lies over the key's region)
 new MutationObserver(() => requestAnimationFrame(fitLegend)).observe(legend, { childList: true, subtree: true });   // (new lines: its room again)
-legendBtn.addEventListener('click', () => { settings.legendPick = !(settings.legendPick ?? true); save(); syncLegend(); requestAnimationFrame(fitPanels); });
+legendBtn.addEventListener('click', () => { legendOpen = !legendOpen; syncLegend(); });
+popup({ el: () => mapSide, open: () => legendOpen, close: () => { legendOpen = false; syncLegend(); }, back: () => legendBtn });
 syncLegend();
 const panel = H('aside', { class: 'panel', 'aria-live': 'polite' });
 // the Key and Blues basics: articles in the knowledge base, drawn live for the home on screen
@@ -221,8 +219,7 @@ function syncScaleCard() {
 }
 scaleBtn.addEventListener('click', e => { e.stopPropagation(); scaleOpen = !scaleOpen; syncScaleCard(); });
 scaleBtn.addEventListener('pointerdown', e => e.stopPropagation());
-document.addEventListener('pointerdown', e => { if (scaleOpen && !scalePop.contains(e.target as Node)) { scaleOpen = false; syncScaleCard(); } });
-document.addEventListener('keydown', e => { if (scaleOpen && e.key === 'Escape') { scaleOpen = false; syncScaleCard(); scaleBtn.focus(); } });
+popup({ el: () => scalePop, open: () => scaleOpen, close: () => { scaleOpen = false; syncScaleCard(); }, back: () => scaleBtn });
 {
   const bodyH = () => dockBody.getBoundingClientRect().height;
   const setH = (h: number | null) => { settings.dockH = h === null ? null : Math.round(h); fitPanels(); };
@@ -413,7 +410,6 @@ app.append(
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its
 // top, so its end is always reachable while the map stays in view; stacked, the page scrolls as usual
 const wide = matchMedia('(min-width: 1101px)');
-const LEGEND_ROOM = 1.25;   // the map's free height, in the key's region's, from which the legend opens by itself
 const NECK_MIN = 420;   // the narrowest the neck is drawn (px): its dots 8.6px, their names still read (F33)
 const FOOT_SIDE = 56;   // side by side, the lines about the neck in the key's column: three lines, kept whatever they say
 const NECK_ROW = 56;    // side by side: the row of controls over the neck (28px and its margins) and the dock's padding
@@ -447,17 +443,14 @@ function neckScale(): { fixed: number, k: number } | null {
   const top = nk.getBoundingClientRect().top - dockBody.getBoundingClientRect().top + dockBody.scrollTop;
   return { fixed: top + (nk.getBoundingClientRect().height - r.height) + 10, k: READ_PX.note / (labRatio * PICKED_FS) * vb.height };
 }
-/** the map's legend floats over the map (F62), but never over the key's own chords (their names carry a numeral) or
- *  its diminished chord: it ends above the first of them under it, and scrolls (down to 96px; below that it keeps
- *  96px, which the reader can fold) */
+/** the map's legend, opened, floats over the map (F66: a card, open only while it is read): it ends above the neck,
+ *  and scrolls when it is longer */
 function fitLegend() {
   legend.style.maxHeight = '';
   if (!wide.matches || legend.hidden || !legend.offsetHeight) return;
-  const r = legend.getBoundingClientRect();
-  const under = [...svg.querySelectorAll('g.tri text, g.dimlab')]
-    .filter(e => e.matches('g.dimlab') || /\([ivIV]+°?\)/.test(e.textContent ?? ''))
-    .map(e => e.getBoundingClientRect()).filter(b => b.width && b.left < r.right && b.right > r.left && b.bottom > r.top && b.top < r.bottom);
-  if (under.length) legend.style.maxHeight = `${Math.max(96, Math.floor(Math.min(...under.map(b => b.top)) - r.top - 8))}px`;
+  const r = legend.getBoundingClientRect(), d = dock.getBoundingClientRect();
+  const bottom = d.height ? d.top : innerHeight;
+  legend.style.maxHeight = `${Math.max(96, Math.floor(bottom - r.top - 8))}px`;
 }
 function fitPanels() {
   // Wide screens: the map fills the window under the page's header and toolbar, and the dock floats over the map's
@@ -508,9 +501,6 @@ function fitPanels() {
     const floor = NECK_MIN / 2.89 + NECK_ROW;
     root.setProperty('--dock-body-h', `${Math.round(Math.min(most, Math.max(floor, settings.dockH ?? auto)))}px`);
     root.setProperty('--dock-cover', `${dock.offsetHeight + 10}px`);
-    // the legend, until clicked, opens where the map above the dock has room to spare beside the key's region
-    const roomy = mapH - dock.offsetHeight - 10 >= LEGEND_ROOM * mapNeed();
-    if (roomy !== legendRoom) { legendRoom = roomy; syncLegend(); }
     // side by side: the neck as wide as lets it and its row of controls fill the dock's height down to the padding
     // (its drawing keeps its proportions; its column's width caps it). The words about it are beside it, so it keeps
     // its size as chords are picked (F20)
@@ -526,7 +516,6 @@ function fitPanels() {
     if (crunch) { crunch = false; setSideHost(null); dock.classList.remove('crunch'); if (settings.mode === 'blues') drawBluesNeck(); else drawScale(); syncScaleCard(); }
     root.removeProperty('--dock-body-h'); root.removeProperty('--dock-cover'); root.removeProperty('--neck-w');
     dock.classList.remove('side');
-    if (!legendRoom) { legendRoom = true; syncLegend(); }
   }
   placeHelp();
   if (!wide.matches) rightCol.style.height = '';

@@ -160,7 +160,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | desktop-layout | Map, panel and neck on one desktop screen, each readable (`main.ts`, `style.css`) | LAYOUT-1, LAYOUT-4 |
-| laptop-layout | The same on a laptop's window down to 1280 × 690 and 1366 × 650: one header row, one toolbar row over the map and the panel, the dock's words beside the neck, the dock sized so the map keeps the key's region readable, the legend folded where the map is short; the height shared so the neck's picked notes read as large as the map's smallest names, each legend's button under its help mark (F62) (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8, LAYOUT-9, LAYOUT-10, LAYOUT-11 |
+| laptop-layout | The same on a laptop's window down to 1280 × 690 and 1366 × 650: one header row, one toolbar row over the map and the panel, the dock's words beside the neck, the dock sized so the map keeps the key's region readable, the legend a card from its button, closed at first, as the help mark's (F66); the height shared so the neck's picked notes read as large as the map's smallest names, each legend's button under its help mark (F62) (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8, LAYOUT-9, LAYOUT-10, LAYOUT-11, LAYOUT-12 |
 | phone-layout | The same on a phone | LAYOUT-2 |
 | tablet-layout | The same on a tablet | LAYOUT-3 |
 | neck-readability | Chord, notes, strings, box, intervals and fingers readable together on the neck | LAYOUT-5, LAYOUT-6 |

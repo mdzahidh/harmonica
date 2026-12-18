@@ -12,6 +12,7 @@ import { bluesChordScale, chordScale, triadsIn, triadsOver, type ChordScale } fr
 import { parts } from './chordShapes';
 import type { TypedChord } from './chordText';
 import { info } from './info';
+import { popup } from './popup';
 import { bandX, boxIndex, copyOf, FW, neckFrame, pcAt, X0 } from './neck';
 import { H, S, warnIcon, starPath } from './svg';
 import { INTERVALS, intervalNote, pcOf, pretty, spellUp } from './theory';
@@ -122,7 +123,7 @@ const BLUES_BACK = [0, 2, 3, 4, 5, 6, 7, 9, 10];     // the backdrop: both penta
 let bluesPick = 0;
 let shapeFor = '', shapePick = 0, triadFor = '', triadPick = 0;
 
-// the neck's legend: open at first (F62), then as the reader left it, remembered
+// the neck's legend: a card from its button, as the help mark's (F66): closed at first; a click outside or Esc closes it
 /** the open legend card's placing, kept for the one observer below (the neck is drawn afresh on every change) */
 let placeLegend = () => {};
 /** where the neck's words and the key's column go when the dock is short of room for them beside the neck (F62): a
@@ -132,7 +133,9 @@ export const setSideHost = (h: HTMLElement | null) => { sideHost = h; };
 new ResizeObserver(() => requestAnimationFrame(() => placeLegend())).observe(document.body);
 /** the map has a new view (the panels fitted again): the neck's legend card finds its place again */
 export const placeNeckLegend = () => requestAnimationFrame(() => placeLegend());
-let nkLegendOpen = (() => { try { return localStorage.getItem('harmonica-neck-legend') !== '0'; } catch { return true; } })();
+let nkLegendOpen = false, syncNk = () => {};
+popup({ el: () => document.querySelector('.nk-legend'), open: () => nkLegendOpen && !!document.querySelector('.nk-legend'),
+  close: () => { nkLegendOpen = false; syncNk(); }, back: () => document.querySelector<HTMLElement>('.nk-legend .lg-btn') });
 /** the legend's mark, as the map's: a key's marks in a column */
 const legendIcon = () => {
   const g = S('svg', { viewBox: '0 0 20 20', width: 18, height: 18, 'aria-hidden': 'true' });
@@ -512,7 +515,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
           : 'R, 1st, 2nd: the triad’s inversion (root, 3rd or 5th in the bass)')] : []),
     ];
     // as the map's legend: a round button that opens or folds a card, under the neck's help mark (as before F62, at
-    // Zahid's word); the card floats beside it, so it takes no room of its own; open at first, then remembered
+    // Zahid's word); the card floats beside it, so it takes no room of its own
     const card = H('div', { class: 'legend nk-card' }, H('div', { class: 'keys' }, ...items));
     const btn = H('button', { type: 'button', class: 'lg-btn', 'aria-label': 'Legend of the neck' }, legendIcon());
     // open, the card goes where it hides least, beside its button: over the neck, or over the text, scored by how much of the text column, the box and the active dots it would cover
@@ -532,10 +535,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
       card.style.right = 'auto';
       card.style.left = `${lefts.reduce((b, l) => cost(l) < cost(b) ? l : b)}px`;
     };
-    const sync = () => { card.hidden = !nkLegendOpen; btn.setAttribute('aria-expanded', String(nkLegendOpen)); btn.title = nkLegendOpen ? 'Hide the legend' : 'Show the legend'; requestAnimationFrame(place); };
-    btn.addEventListener('click', () => { nkLegendOpen = !nkLegendOpen; try { localStorage.setItem('harmonica-neck-legend', nkLegendOpen ? '1' : '0'); } catch { /* none */ } sync(); });
+    const sync = () => { card.hidden = !nkLegendOpen; btn.setAttribute('aria-expanded', String(nkLegendOpen)); btn.title = nkLegendOpen ? 'Hide the legend' : 'The legend'; requestAnimationFrame(place); };
+    btn.addEventListener('click', () => { nkLegendOpen = !nkLegendOpen; sync(); });
     const wrap = H('div', { class: 'nk-legend' }, btn, card);
-    placeLegend = place;
+    placeLegend = place; syncNk = sync;
     sync();
     return wrap;
   };
