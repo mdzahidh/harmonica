@@ -409,7 +409,7 @@ syncLevel();
 const fbIcon = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
 fbIcon.append(S('path', { d: 'M2.5 3.5h11v7.5h-6.5l-3.5 2.5v-2.5h-1z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
 const fbLink = H('a', { class: 'fb-link', target: '_blank', rel: 'noopener', href: '#',
-  title: 'Report a mistake, a bug or an idea (opens a short form; no account needed)' }, fbIcon, 'Feedback');
+  title: 'Report a mistake, a bug or an idea (opens a short form; no account needed)' }, fbIcon, 'Send feedback');
 const where = () => settings.mode === 'blues'
   ? { view: 'blues' as const, level: settings.level, place: `blues in ${bluesRoot()}`, picked: bluesChord === null ? '' : blues(bluesRoot()).chords[bluesChord].name, address: location.href }
   : { view: 'key' as const, level: settings.level, place: keyName(), picked: (s => s.kind === 'none' ? '' : stopName(s))(current()), address: location.href };
