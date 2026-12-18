@@ -1199,7 +1199,9 @@ export const SCENARIOS = [
       const film = () => pg.evaluate(() => { const f = window.__vb = []; const s = document.querySelector('.mapwrap svg');
         const tick = () => { f.push([performance.now(), (s.getAttribute('viewBox') ?? '').split(' ').map(Number)]); if (f.length < 2000) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
       const jolts = (from) => pg.evaluate(from => { const f = window.__vb, t0 = f[0][0]; let worst = 0;
-        for (let i = 1; i < f.length; i++) if (f[i][0] - t0 > from) { const [a, b] = [f[i - 1][1], f[i][1]]; worst = Math.max(worst, ...a.map((v, k) => Math.abs(b[k] - v) / a[2])); }
+        // (per frame of 1/60 s: a frame the browser dropped under load doubles a step without being a jump; a jump is
+        // as large however evenly the frames come. Caught as flaky in the full walk, 2026-12-17)
+        for (let i = 1; i < f.length; i++) if (f[i][0] - t0 > from) { const [a, b] = [f[i - 1][1], f[i][1]], n = Math.max(1, (f[i][0] - f[i - 1][0]) / (1000 / 60)); worst = Math.max(worst, ...a.map((v, k) => Math.abs(b[k] - v) / a[2] / n)); }
         return worst; }, from);
       await film(); await pg.click(btn);
       // the strip: the 24 chords in one row (their repeats under them), straight, then rolling up
