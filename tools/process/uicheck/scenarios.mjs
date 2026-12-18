@@ -559,6 +559,9 @@ export const SCENARIOS = [
       if (!/Dm/.test((await pg.textContent('aside.panel')) ?? '')) bad.push('Details does not show the chord picked');
       await pg.click('.rc-tab:has-text("Book")'); await pg.waitForTimeout(250);
       if (!(await pg.isVisible('aside.kb'))) bad.push('Book does not bring the book back');
+      // pinned, the book is part of the layout, not a floating window: Esc leaves it open (F66)
+      await pg.click('aside.kb .kb-page'); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      if (!(await pg.isVisible('aside.kb'))) bad.push('Esc closed the pinned book: only a floating window closes on Esc');
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(300);
       if (await pg.isVisible('aside.kb') || await pg.isVisible('.rc-tabs')) bad.push('pinned, the book icon does not close the book');
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForTimeout(500);

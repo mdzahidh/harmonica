@@ -345,11 +345,13 @@ export function close() {
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });
 closeBtn.addEventListener('click', close);
 scrim.addEventListener('click', close);
-// (Esc closes an open card first, a popup's or a term's, then the book, floating, pinned or as a tab in front, as its
-// icon on the map does, F66)
+// (Esc closes an open card first, a popup's or a term's, then the book while it floats; pinned, the book is part of the
+// layout, not a floating window, and stays: its icon or the pin closes it, F66)
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !kbOpen() || popupOpen() || document.documentElement.classList.contains('kb-away')) return;
-  e.stopImmediatePropagation(); if (!closeCard()) close();
+  if (closeCard()) { e.stopImmediatePropagation(); return; }
+  if (pinnedNow()) return;
+  e.stopImmediatePropagation(); close();
 }, true);
 search.addEventListener('input', () => { if (document.documentElement.classList.contains('kb-float')) showTab(true); drawList(); });   // (floating: the hits are in the Contents tab)
 search.addEventListener('keydown', e => {   // Enter opens the first match
