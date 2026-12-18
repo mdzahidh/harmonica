@@ -451,7 +451,7 @@ export const SCENARIOS = [
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       check((await st()) === 'false,false', `closed by Esc, the book's icon still shows it open (${await st()})`); } },
 
-  { name: 'popups', finding: 'F66', does: 'The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book.',
+  { name: 'popups', finding: 'F66', does: 'The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book. A help card closes once its link has opened the book, so one Esc then closes the book.',
     async run(t) { const pg = await t.open('/?chord=G#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(500); const bad = [];
       const kinds = [['the map\'s help', '.mapwrap > .guide .gd-head', '.mapwrap > .guide .gd-body'], ['the neck\'s help', '.ds-neck > .guide .gd-head', '.ds-neck > .guide .gd-body'],
         ['the map\'s legend', '.mapside .lg-btn', '.mapside .legend'], ['the neck\'s legend', '.nk-legend .lg-btn', '.nk-legend .nk-card']];
@@ -472,6 +472,12 @@ export const SCENARIOS = [
       if (await pg.evaluate(() => document.querySelector('aside.kb').hidden)) bad.push('Esc closed the book with a legend open: the legend goes first');
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
       if (!(await pg.evaluate(() => document.querySelector('aside.kb').hidden))) bad.push('the second Esc does not close the book');
+      // the book opened from a help card's link: the card closes, so one Esc closes the book (it took two, the card
+      // lying hidden under the book)
+      await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150); await pg.locator('.mapwrap .gd-links button').first().click(); await pg.waitForTimeout(400);
+      if (await shown('.mapwrap > .guide .gd-body')) bad.push('a help card stays open once its link has opened the book');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+      if (!(await pg.evaluate(() => document.querySelector('aside.kb').hidden))) bad.push('opened from a help card\'s link, the book does not close on one Esc');
       check(!bad.length, bad.join(' · ')); } },
 
   { name: 'no-page-scroll', finding: 'F62', does: 'On a wide screen the app fills the window and no more: at 1366 × 650, 1440 × 790, 1440 × 900 and 1920 × 1080, in the Key view with a chord picked and in the Blues view, and at 1920 × 1080 with the book pinned beside it, the page itself never scrolls, down or sideways; unpinned, the book floats at the map\'s top left again.',

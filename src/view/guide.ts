@@ -73,6 +73,8 @@ function help(spec: Spec, inBar = false): Guide {
   // a click outside folds it, as a menu would
   const fold = () => { open = false; sync(); };
   popup({ el: () => el, open: () => open, close: fold, back: () => head });
+  // (a link or More, followed, opens the book: the card is done)
+  links.addEventListener('click', () => requestAnimationFrame(fold), true); more.addEventListener('click', () => requestAnimationFrame(fold), true);
   head.addEventListener('pointerdown', e => e.stopPropagation());     // in a bar: the bar's own click (fold) is not this
   addEventListener('resize', () => { if (open) fold(); });
   const body = H('div', { class: 'gd-body', role: 'dialog', 'aria-label': spec.label }, H('p', { class: 'gd-title' }, bookIcon(16), spec.name), links, tip);
