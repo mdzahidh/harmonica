@@ -132,9 +132,14 @@ const CHECKS = [
     const dir = '.audit/dist', b = run('npx', ['vite', 'build', '--outDir', dir, '--emptyOutDir', '--logLevel', 'error']);
     if (!b.ok) return [{ sev: 'High', what: 'The production build fails: ' + tail(b.out) }];
     const files = readdirSync(join(ROOT, dir), { recursive: true }).filter(f => /\.(js|css|html)$/.test(f));
-    const kb = files.reduce((n, f) => n + gzipSync(readFileSync(join(ROOT, dir, f))).length, 0) / 1024, max = cfg.budgets.shipped_kb_gzip;
-    write('.audit/size.json', JSON.stringify({ kb: Math.round(kb * 10) / 10, files: files.map(f => [f, gzipSync(readFileSync(join(ROOT, dir, f))).length]) }));
-    return kb > max ? [{ sev: 'Medium', what: `The app ships ${kb.toFixed(0)} KB compressed on first load, over the budget of ${max} KB (audit.json, budgets)` }] : [];
+    const gz = f => gzipSync(readFileSync(join(ROOT, dir, f))).length;
+    // the first load: the page and what it loads itself (its script, its styles, what it preloads); the book (F47)
+    // and anything else imported later come after the first view, so they are counted in the total, not here
+    const page = readFileSync(join(ROOT, dir, 'index.html'), 'utf8');
+    const first = ['index.html', ...[...page.matchAll(/(?:src|href)="[^"]*?(assets\/[^"]+\.(?:js|css))"/g)].map(m => m[1])].filter(f => files.includes(f));
+    const kb = first.reduce((n, f) => n + gz(f), 0) / 1024, all = files.reduce((n, f) => n + gz(f), 0) / 1024, max = cfg.budgets.shipped_kb_gzip;
+    write('.audit/size.json', JSON.stringify({ kb: Math.round(kb * 10) / 10, total: Math.round(all * 10) / 10, first, files: files.map(f => [f, gz(f)]) }));
+    return kb > max ? [{ sev: 'Medium', what: `The app ships ${kb.toFixed(0)} KB compressed on first load, over the budget of ${max} KB (audit.json, budgets); ${all.toFixed(0)} KB in all, with what loads later` }] : [];
   } },
   { id: 'packages', title: 'no known-vulnerable package', slow: true, run() {
     const r = spawnSync('npm', ['audit', '--json'], { cwd: ROOT, encoding: 'utf8' }); let v;
