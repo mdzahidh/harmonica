@@ -13,7 +13,8 @@ export function parseArticle(id: string, text: string): Article {
   const meta: Record<string, string> = {};
   for (const line of (m ? m[1] : '').split('\n')) { const i = line.indexOf(':'); if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim(); }
   return { id, title: meta.title ?? id, summary: meta.summary ?? '', group: meta.group ?? 'Other',
-    see: meta.see ? meta.see.split(',').map(s => s.trim()).filter(Boolean) : [], body: (m ? m[2] : text).trim(),
+    // (a note for the authors, <!-- … -->, its sources and what is left to check, is never shown: as in a chapter)
+    see: meta.see ? meta.see.split(',').map(s => s.trim()).filter(Boolean) : [], body: (m ? m[2] : text).replace(/<!--[\s\S]*?-->/g, '').trim(),
     order: meta.order ? +meta.order : 99, draft: meta.draft === 'true' };   // `order: 0` lists an article first in its group
 }
 const ALL = Object.entries(FILES).map(([path, text]) => { const id = path.replace(/^.*\/|\.md$/g, ''); return parseArticle(id, text); });

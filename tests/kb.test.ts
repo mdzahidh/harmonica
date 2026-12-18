@@ -12,6 +12,9 @@ describe('the knowledge base', () => {
       expect(GROUPS, a.id).toContain(a.group);
     }
   });
+  it('an author\'s note (<!-- … -->: sources, what is left to check, file paths) is never in an article a reader sees', () => {
+    for (const [id, a] of ARTICLES) expect(a.body.includes('<!--') || /src\/|tests\/|verify:/.test(a.body), id).toBe(false);
+  });
   it('every [[link]] and "see" names an article', () => {
     for (const a of ARTICLES.values()) {
       for (const m of a.body.matchAll(/\[\[([\w-]+)/g)) expect(ids, `${a.id} → ${m[1]}`).toContain(m[1]);

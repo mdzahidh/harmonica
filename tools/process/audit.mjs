@@ -29,7 +29,8 @@ export function appText(cfg) {
   out.push({ file: 'index.html', text: meta.filter(Boolean).join(' · ') });
   for (const dir of cfg.text_dirs) for (const f of readdirSync(join(ROOT, dir)).sort()) {
     const p = `${dir}/${f}`;
-    if (f.endsWith('.md')) out.push({ file: p, text: read(p).replace(/^---\n[\s\S]*?\n---\n/, m => m.replace(/^(?!title:|summary:).*$/gm, '')) });
+    // (an author's note, <!-- … -->, is not shown: the app drops it, chapters and articles alike)
+    if (f.endsWith('.md')) out.push({ file: p, text: read(p).replace(/^---\n[\s\S]*?\n---\n/, m => m.replace(/^(?!title:|summary:).*$/gm, '')).replace(/<!--[\s\S]*?-->/g, '') });
     else if (f.endsWith('.ts')) {
       const js = transformSync(read(p), { loader: 'ts', charset: 'utf8', legalComments: 'none' }).code;
       for (const m of js.matchAll(/"((?:\\.|[^"\\\n])*)"|'((?:\\.|[^'\\\n])*)'|`((?:\\.|[^`\\])*)`/g)) {
