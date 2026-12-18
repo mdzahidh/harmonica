@@ -125,7 +125,7 @@ Aliases (files in `tests/`):
 | DO-5 | A chord, a move and a progression can be heard. | G2, G5 | S | ⬜ | |
 | DO-6 | A user can put chords in a row, hear and see the progression, and keep it. | G2, G5 | S | ⬜ | |
 | DO-7 | The address carries the whole state (view, key, chord or note, level), so a teacher can share or project exactly what is on screen. | G2 | S | 🟡 | manual: open a copied address in a new window |
-| DO-8 | Sound plays only when the user starts it, with a click; nothing plays on its own. It is synthesized in the browser, and nothing is loaded for it. | G2, G10 | M | ✅ | `sound: drawing every chapter at every level opens no audio context; a play button’s click does`, `book: the sound plays the harmonics drawn, at n × 110 Hz, at most −18 dBFS, and every note ends` |
+| DO-8 | Sound plays only when the user starts it, with a click; nothing plays on its own. It is synthesized in the browser, and nothing is loaded for it. | G2, G10 | M | ✅ | `sound: drawing every chapter (at Advanced, which draws every figure and sound) opens no audio context; a play button’s click does`, `book: the sound plays the harmonics drawn, at n × 110 Hz, at most −18 dBFS, and every note ends` |
 
 ## G3: True to the guitar
 

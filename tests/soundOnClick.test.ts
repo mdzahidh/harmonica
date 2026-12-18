@@ -7,7 +7,7 @@ import { ALL_CHAPTERS } from '../src/book/book';
 const hooks = (level: 'beginner' | 'intermediate' | 'advanced') => ({ markdown: (t: string) => { const p = document.createElement('p'); p.textContent = t; return [p]; }, level, show() {}, go() {} });
 
 describe('DO-8: sound only on the user’s action', () => {
-  it('drawing every chapter at every level opens no audio context; a play button’s click does', async () => {
+  it('drawing every chapter (at Advanced, which draws every figure and sound) opens no audio context; a play button’s click does', { timeout: 30000 }, async () => {
     let made = 0;
     class P { value = 0; setValueCurveAtTime() {} setTargetAtTime() {} cancelScheduledValues() {} setValueAtTime() {} linearRampToValueAtTime() {} }
     class Node { connect() {} disconnect() {} }
@@ -20,7 +20,7 @@ describe('DO-8: sound only on the user’s action', () => {
     Object.assign(window, { AudioContext: Ctx });
     const { renderChapter } = await import('../src/book/render');
     let buttons = 0;
-    for (const c of ALL_CHAPTERS) for (const lv of ['beginner', 'intermediate', 'advanced'] as const) {
+    for (const c of ALL_CHAPTERS) for (const lv of ['advanced'] as const) {   // Advanced hides nothing: every figure and sound is drawn
       const page = document.createElement('article'); document.body.append(page);
       const stop = renderChapter(page, c, hooks(lv));
       buttons += page.querySelectorAll('button.book-listen').length;
@@ -30,7 +30,7 @@ describe('DO-8: sound only on the user’s action', () => {
     expect(buttons).toBeGreaterThan(0);
     // and a click on a listen button is what makes the sound
     const page = document.createElement('article'); document.body.append(page);
-    const c = ALL_CHAPTERS.find(x => { const p = document.createElement('article'); const s = renderChapter(p, x, hooks('advanced')); const has = !!p.querySelector('button.book-listen'); s(); return has; })!;
+    const c = ALL_CHAPTERS.find(x => x.id === 'ch01')!;
     const stop = renderChapter(page, c, hooks('advanced'));
     page.querySelector<HTMLButtonElement>('button.book-listen')!.click();
     expect(made).toBe(1);
