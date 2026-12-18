@@ -97,7 +97,7 @@ So play D minor as ii of C, follow it with C7, and land on F. You have walked th
 
 :::
 
-## Two notes carry the pull
+## Two notes carry the pull {#two-notes}
 
 In every dominant 7th, the two notes that carry the pull are its 3 and its ♭7. They are six frets apart: a tritone.
 

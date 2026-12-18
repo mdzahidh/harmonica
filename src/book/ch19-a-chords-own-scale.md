@@ -17,7 +17,7 @@ absorbs: [chordScale@chord-scale, tensions@tensions, avoidNote@avoid-note, upper
 
 ## Two notes, two results
 
-Hold a C major 7th chord on the top four strings, at frets 10 9 12 12: C, E, B, E. Its 5th, G, is left out ([[ch12#three-note-grips]]).
+Hold a C major 7th chord on the top four strings, at frets 10 9 12 12: C, E, B, E. Its 5th, G, is left out: of a seventh chord's four notes, the 5 is the one it can best spare.
 
 Now move the top string down to the 10th fret, a D: 10 9 12 10. The chord opens up. Play it for as long as you like.
 

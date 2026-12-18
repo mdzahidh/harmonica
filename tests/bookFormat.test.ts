@@ -7,7 +7,7 @@ import { ALL_CHAPTERS, CHAPTERS, DRAFT_CHAPTERS, FIGURES, LISTENS, allBlocks, ch
 import { CONTENTS, START_HERE, TOUR } from '../src/book/contents';
 import { SYMBOLS, clashes, parseSymbols, term } from '../src/book/lookup';
 import { renderChapter } from '../src/book/render';
-import { hiddenAt, landAt, shownAt } from '../src/book/sections';
+import { hiddenAt, landAt, shownAt, storyAt } from '../src/book/sections';
 import { ARTICLES, DRAFTS } from '../src/view/kbData';
 
 const doc = (body: string, meta = '') => `---\nid: ch99\ntitle: A test\n${meta}---\n${body}\n`;
@@ -154,6 +154,29 @@ describe('the book: what a level shows (F65)', () => {
     expect(items(page)).toEqual([['ear', true, ''], ['neck', true, 'Advanced']]);
     expect(items(draw('beginner', c).page)).toEqual([['ear', true, '']]);   // (an exercise above the level: not shown, F65)
     expect(page.querySelector('.book-terms h3')!.textContent).toBe('Key terms');
+  });
+  it('no text a level shows points into a section that level hides (F65: a Beginner is never sent to read what is above them)', () => {
+    const byId = new Map(CHAPTERS.map(c => [c.id, c]));
+    const out: string[] = [];
+    for (const level of ['beginner', 'intermediate'] as const) for (const c of CHAPTERS) {
+      const texts: string[] = [];
+      const walk = (bs: Block[]) => { for (const b of bs) {
+        if (b.kind === 'section') { if (shownAt(b.mark, level)) { texts.push(b.teaser); walk(b.blocks); } }
+        else if (b.kind === 'worked') walk(b.blocks);
+        else if (b.kind === 'md') texts.push(b.text);
+        else if (b.kind === 'try') { for (const t of b.items) if (shownAt(t.level, level)) texts.push(t.text); }
+        else if ('caption' in b) texts.push(String(b.caption));
+      } };
+      walk(c.blocks);
+      for (const t of texts) for (const [, id, sec] of t.matchAll(/\[\[([\w:-]+)(?:#([\w-]+))?(?:\|.+?)?\]\]/g)) {
+        const tc = byId.get(id);
+        if (tc) { if (sec && hiddenAt(tc, level).has(sec)) out.push(`${level} ${c.id}: [[${id}#${sec}]]`); continue; }
+        if (id.startsWith('term:')) continue;
+        const st = storyAt(id.replace(/^kb:/, ''));
+        if (st?.section && hiddenAt(st.chapter, level).has(st.section)) out.push(`${level} ${c.id}: [[${id}]] (in ${st.chapter.id}#${st.section})`);
+      }
+    }
+    expect(out).toEqual([]);
   });
 });
 

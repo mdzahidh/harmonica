@@ -29,7 +29,7 @@ A **triangle** pointing up, ▲, is a root with its harmonics 3 and 5: the major
 ::figure map-piece key=C chords=C,Am
   > Two triangles. C major points up: C, E, G. A minor points down: A, C, E. They share the edge from C to E, so they share those two notes. Click a triangle to hear its chord.
 
-Such a net of notes is called a **Tonnetz**, German for "tone network" (its history is in [[ch05#five-limit]]).
+Such a net of notes is called a **Tonnetz**, German for "tone network".
 
 :::intermediate The edges | Why is the minor-3rd edge drawn dotted?
 
