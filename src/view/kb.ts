@@ -156,8 +156,8 @@ let pinned = (() => { try { return localStorage.getItem(PIN) === '1'; } catch { 
 const pinBtn = H('button', { type: 'button', class: 'kb-icon kb-pin' });
 // (the mark says what a click does: a pin to pin the floating book, the pin struck through to unpin it)
 const syncPin = () => { pinBtn.replaceChildren(svgIcon(pinned ? 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5M2 14L14 2' : 'M6 2h4M8 2v4l3 3H5l3-3M8 9v5', 18));
-  pinBtn.setAttribute('aria-pressed', String(pinned)); pinBtn.setAttribute('aria-label', pinned ? 'Unpin the book' : 'Pin the book beside the app');
-  pinBtn.title = pinned ? 'Unpin: the book floats again, and closes on a Show me' : 'Pin: keep the book open beside the app'; };
+  pinBtn.setAttribute('aria-pressed', String(pinned)); pinBtn.setAttribute('aria-label', pinned ? 'Unpin the book' : 'Pin the book as a tab of the side panel');
+  pinBtn.title = pinned ? 'Unpin: the book floats again, and closes on a Show me' : 'Pin: keep the book open, as a tab of the side panel'; };
 syncPin();
 pinBtn.addEventListener('click', () => { pinned = !pinned; try { localStorage.setItem(PIN, pinned ? '1' : '0'); } catch { /* no storage */ } syncPin(); placeFloat(); });
 const drawer = H('aside', { class: 'kb', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Knowledge base', hidden: '' },
@@ -207,40 +207,31 @@ export const setFloat = (f: () => DOMRect | null) => { floatBox = f; };
 /** floating is asked for by the map's book icon (or a pinned book); the header's button and the ⓘ open the full drawer */
 let wantFloat = false;
 export function openFloating(id?: string) { if (drawer.hidden) wantFloat = true; open(id); }
-/** the book's width, floating or pinned: the reading measure and its margins at first (F62), then as dragged
- *  (remembered); never narrower than the measure needs, and pinned, never leaving the app less than its wide layout */
+/** the book's width, floating: the reading measure and its margins at first (F62), then as dragged (remembered);
+ *  never narrower than the measure needs. (Pinned, it is a tab of the right panel, as wide as the panel) */
 export const PIN_W = 544;   // (31em of 16px text, 22px either side, the border)
-const BOOK_MIN = 460, APP_MIN = 1100, BW = 'tonnetz-book-width';
+const BOOK_MIN = 460, BW = 'tonnetz-book-width';
 let bookW = (() => { try { const v = Number(localStorage.getItem(BW)); return v >= BOOK_MIN ? v : PIN_W; } catch { return PIN_W; } })();
-/** pinning needs room: the column at its narrowest, and beside it at least the app's own wide layout */
-const PIN_MIN = PIN_W + APP_MIN;
-const pinnedNow = () => document.documentElement.classList.contains('kb-pinned') || document.documentElement.classList.contains('kb-tabbed');
-let pinnedW = 0;
+const pinnedNow = () => document.documentElement.classList.contains('kb-tabbed');
 const ICON_ROOM = 60;   // the map's book icon (40px at 10px from the map's edge) and a gap
-/** pinned where there is no room for its column (a laptop, F62): the book is a tab of the right panel, in its box */
+/** pinned, the book is a tab of the right panel, in its box, on every screen (F62: one way, the column at the
+ *  screen's left that big screens had is gone) */
 let panelBox: () => DOMRect | null = () => null, inTab = false;
 export const setPanelBox = (f: () => DOMRect | null) => { panelBox = f; };
 function placeFloat() {
-  const r = drawer.hidden || !(wantFloat || pinned) ? null : floatBox(), on = !!r, roomy = innerWidth >= PIN_MIN, pin = on && pinned && roomy;
-  const tab = on && pinned && !roomy;
+  const r = drawer.hidden || !(wantFloat || pinned) ? null : floatBox(), on = !!r, tab = on && pinned;
   pinBtn.hidden = false;
   document.documentElement.classList.toggle('kb-float', on);
-  document.documentElement.classList.toggle('kb-pinned', pin);
   document.documentElement.classList.toggle('kb-tabbed', tab);
   if (tab !== inTab) { inTab = tab; dispatchEvent(new CustomEvent('kb-tab', { detail: tab })); }   // the app shows its tabs, or takes them away
   const p = tab ? panelBox() : null;
   if (p) {
     drawer.setAttribute('aria-modal', 'false');
-    if (pinnedW) { pinnedW = 0; dispatchEvent(new CustomEvent('kb-pinned', { detail: 0 })); }
-    document.documentElement.style.removeProperty('--book-w');
     Object.assign(drawer.style, { left: `${Math.round(p.left)}px`, top: `${Math.round(p.top)}px`, width: `${Math.round(p.width)}px`, height: `${Math.round(p.height)}px` });
     return;
   }
   drawer.setAttribute('aria-modal', String(!on));
-  const w = pin ? Math.round(Math.max(BOOK_MIN, Math.min(bookW, innerWidth - APP_MIN))) : 0;
-  if (pin) document.documentElement.style.setProperty('--book-w', `${w}px`); else document.documentElement.style.removeProperty('--book-w');
-  if (w !== pinnedW) { pinnedW = w; dispatchEvent(new CustomEvent('kb-pinned', { detail: w })); }   // the app makes room, or takes it back
-  if (!r || pin) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
+  if (!r) { drawer.style.left = drawer.style.top = drawer.style.height = drawer.style.width = ''; return; }
   // (right of the map's book icon, which stays in view to close it: F62)
   drawer.style.left = `${Math.round(r.left + ICON_ROOM)}px`; drawer.style.top = `${Math.round(r.top + 8)}px`;
   drawer.style.height = `${Math.round(Math.min(r.height, innerHeight - r.top) - 16)}px`;
@@ -347,11 +338,8 @@ export function close() {
   if (!drawer.hidden) { left = { at: current, scroll: page.scrollTop, level: bookHooks.level() }; try { localStorage.setItem(PLACE, current); } catch { /* no storage */ } }
   leave(); leave = () => {}; stopAll(); closeCard();
   drawer.hidden = true; scrim.hidden = true; wantFloat = false;
-  const was = pinnedNow();
-  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-pinned', 'kb-tabbed');
+  document.documentElement.classList.remove('kb-on', 'kb-float', 'kb-tabbed');
   if (inTab) { inTab = false; dispatchEvent(new CustomEvent('kb-tab', { detail: false })); }
-  document.documentElement.style.removeProperty('--book-w');
-  if (was || pinnedW) { pinnedW = 0; dispatchEvent(new CustomEvent('kb-pinned', { detail: 0 })); }
   (opener as HTMLElement | null)?.focus?.();
 }
 backBtn.addEventListener('click', () => { const id = history.pop(); if (id !== undefined) open(id, false); });

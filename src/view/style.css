@@ -724,7 +724,6 @@ html.kb-float .kb-brand { display: none; }
 html.kb-float .kb-pin:not([hidden]) { display: grid; }
 .kb-pin[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); border-radius: 8px; }
 /* pinned: a column at the screen's left, full height; the app is laid out beside it */
-html.kb-pinned .kb { left: 0; top: 0; bottom: 0; height: auto; width: var(--book-w, 544px); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; }
 /* the book pinned on a laptop (F62): a tab of the right panel, laid in the panel's box under its tabs */
 .rc-tabs[hidden] { display: none; }
 .rc-tabs { display: flex; gap: 4px; padding: 6px 48px 0 6px; flex: none; }
@@ -738,7 +737,6 @@ html.kb-tabbed .kb { box-shadow: none; z-index: 8; }
 html.kb-away .kb { display: none; }
 /* beside the map the book closes from its icon there (and Esc): no ✕ of its own (F66); over the whole page it keeps it */
 html.kb-float .kb-head .x-close { display: none; }
-html.kb-pinned body { margin-left: var(--book-w, 544px); }
 /* the book's right edge drags for its width (F62), as the panel's left edge does */
 .kb-edge { display: none; }
 html.kb-float .kb-edge { display: block; position: absolute; right: 0; top: 50px; bottom: 0; width: 12px; cursor: ew-resize; z-index: 3; touch-action: none; }
@@ -746,8 +744,6 @@ html.kb-float .kb-edge { display: block; position: absolute; right: 0; top: 50px
 .kb-edge:hover::after, .sizing-w .kb-edge::after { background: var(--ink); }
 .kb-edge:focus-visible { outline: none; } .kb-edge:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
 html.kb-tabbed .kb-edge { display: none; }   /* a tab of the panel (F62): its width is the panel's, which the panel's own edge drags */
-html.kb-pinned header { flex-wrap: wrap; row-gap: 6px; }   /* the app is narrower than the screen: the bar wraps */
-html.kb-pinned .hd-tools > .kb-open { display: none; }   /* the book is open beside it */
 html.kb-float .kb-tabs { display: flex; gap: 4px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: var(--soft); }
 .kb-tab { font: inherit; font-size: var(--fs-ui); padding: 4px 14px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
 .kb-tab[aria-pressed="true"] { background: var(--accent); color: var(--on-ink); }
