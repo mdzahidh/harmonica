@@ -1,58 +1,83 @@
-# Tonnetz app: starter kit
+# Tonnetz
 
-This kit is the starting point for a standalone web app of the **"Key's neighbourhood" map** from the Harmonic Grid book (Chapter 7). You build it on the Mac with Claude Code, outside the vault. The kit fixes the parts that must not change: the geometry, the distances, the colour code and the labels. Everything else is open for you to iterate on.
+**A map of harmony for guitar.** Every major and minor chord is a triangle on one map. A key is a small region of
+it, and moving from chord to chord is moving across it. Pick a chord and Tonnetz tells you what it does in your key,
+where it wants to go, and where it sits under your hands on the neck.
 
-## What is in here
+**[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
+Safari or Chrome. Nothing to install, no account.
 
-| Path | What it is |
+![The Key view: D7 picked in G major, with the map, the chord's panel and the neck](docs/images/key-view.png)
+
+## What it is
+
+The *Tonnetz* ("tone network") is a lattice of notes first drawn by Leonhard Euler in 1739. Perfect fifths run to
+the right, major thirds up the slant, minor thirds down it, so every major and minor triad is a small triangle.
+Chords that share notes sit side by side, and the smoothest moves between chords are the shortest steps on the map.
+
+Tonnetz turns that lattice into an instrument for guitarists and their teachers:
+
+- **The Key view.** Pick a home key and its chords light up as one region of the map. Click or type any chord
+  (`G7`, `G7/B`, `F#m7b5`, or just its notes) to see its numeral and job in the key, where the ear expects it to
+  go next, and what leads into it, with every claim drawn on the map.
+- **The neck.** The key's scale in its five CAGED boxes, the chord's grips and triads on every string set, with
+  degrees counted the way guitarists count them (1 ♭3 4 5 ♭7).
+- **The Blues view.** The 12-bar blues in any root: its three dominant 7ths, the pentatonic and blues scales in
+  their boxes, and which notes fit over which chord.
+- **Three levels.** Beginner, Intermediate and Advanced. A higher level adds depth; it never contradicts a lower one.
+- **The book.** A short book on why harmony works, built on the harmonic series, with figures you can play with and
+  sounds you can hear. It opens beside the map, so you can read a chapter and try it on the neck at the same time.
+
+![The Blues view in A: the three dominant 7ths on the map, the 12-bar form, and the minor pentatonic on the neck](docs/images/blues-view.png)
+
+![The book open at Chapter 3, "Many strings, one note", beside the map and the neck](docs/images/book-view.png)
+
+## Correct first
+
+Tonnetz is meant to be trusted by professional musicians, so **it would rather say less than say something
+wrong**. Every name, numeral, cadence, spelling and grip it shows is checked against standard music theory and
+playing practice, and where a point is a convention or the app's own measure, it says so. Type a cluster that
+spells no chord, and it shows you the notes and their intervals, and claims nothing more.
+
+Found something wrong, or have an idea? Use **Send feedback** in the app.
+
+## How it is built
+
+- A static web page in TypeScript, built with Vite: no server, no account, no cookies, and nothing you type or play
+  leaves your browser. (The published site counts visits anonymously, without cookies.)
+- The map's geometry and its numbers are fixed by a specification (`SPEC.md`) and pinned by golden data: every
+  value for all 24 keys is checked on every change.
+- Hundreds of unit tests check what the app says in every key at every level; a browser walk-through
+  (`bin/ui-check`) uses every feature as a user would, in both WebKit (Safari's engine) and Chromium.
+- Developed with Claude (Anthropic's AI). The process it follows (goals, requirements, audits, and how a change is
+  tested) is written down in `AGENTS.md`, `CLAUDE.md` and `docs/`.
+
+## Run it locally
+
+Requires Node.js 20.19 or later.
+
+```sh
+npm install
+bin/run          # the development server, opened in your browser
+bin/run build    # the production build, served locally
+bin/test         # type check, unit tests, golden data
+```
+
+The browser walk-through needs Playwright's browsers once: `npx playwright install webkit chromium`, then
+`bin/ui-check`.
+
+## Where things are
+
+| Path | What it holds |
 |---|---|
-| `SPEC.md` | **Read first.** The geometry and why it is exactly that, the two distances, the neighbourhood orders, what is drawn, the colour code, test vectors |
-| `demo/index.html` | The book's live widgets as one file. Open it in a browser: this is the target |
-| `reference/book_widgets.js` | The reference implementation. `CD` = the maths (runs in Node: `require()` it); `neighbourMap()` = the drawing |
-| `reference/chord_distance.py` | The Python original, used to check the JS (book tooling; not needed to run anything) |
-| `reference/neighbour-grid.svg/.png`, `demo-screenshot-C.png` | The static book chart and a screenshot of the live map, home = C |
-| `golden/*.json` | Every number and label for all 24 home chords: `pairs.json` (1,296 chord pairs: VL, TD, TD₁₂), `neighbourhoods.json`, `maps.json` (triangles, faded flags, note labels, tritone), `constants.json` (etdFret and the colour maps) |
-| `tools/make_golden.mjs` | Regenerates `golden/` from the reference |
-| `tests/check.mjs` | `node tests/check.mjs <dir>` compares the app's export with `golden/` (numbers to 1e-3, strings exact) |
-| `CLAUDE.md` | Rules for Claude Code in the new repo. It goes to the repo root unchanged |
+| `src/core/` | The music and the maths: the lattice, the distances, chords and keys. Pure TypeScript, no DOM. |
+| `src/view/` | The map, the panels and the neck, drawn in SVG. |
+| `src/book/`, `src/kb/` | The book and its look-up entries. |
+| `tests/`, `golden/` | Unit tests and the locked reference values. |
+| `docs/` | Goals, features, requirements and architecture. |
+| `SPEC.md` | The map's specification. |
 
-## Start on the Mac
+## License
 
-1. Copy the kit out of the vault:
-   ```
-   mkdir -p ~/src && cp -R "<vault>/music/tonnetz-app-starter" ~/src/tonnetz && cd ~/src/tonnetz
-   git init && git add -A && git commit -m "Starter kit from the Harmonic Grid book"
-   ```
-2. Open `demo/index.html` in Safari or Chrome. Click a few chords to see the target behaviour.
-3. Run `node tests/check.mjs` to make sure Node works. It should print `38832/38832 values agree`.
-4. Run `claude` in `~/src/tonnetz` and paste the prompt below.
-
-## First prompt for Claude Code
-
-> Read CLAUDE.md, SPEC.md, and reference/book_widgets.js (the CD module and neighbourMap). Build a standalone web app that shows the Key's neighbourhood map, identical to demo/index.html: same geometry, numbers, colour code and labels.
-> Stack: Vite + TypeScript, plain SVG, no UI framework yet. Vitest for tests.
-> Step 1: port CD to `src/core/` as pure, typed functions with no DOM. Add `npm run export-golden`, which writes pairs.json, neighbourhoods.json and maps.json in the golden/ shapes to `out/`. Make `node tests/check.mjs out` pass 100 %.
-> Step 2: render the map in `src/view/` from the core's output only. Compare it with demo/index.html side by side for home C, Am, F♯ and E♭m.
-> Step 3: home select, scope select, hover tooltip, click-to-move with the progression trail, and the display settings (colour map, colour = TD or VL, reverse, colour the notes), saved in localStorage.
-> Stop after each step and show me the result before going on.
-
-After that, the UI and styling are yours to change. The core stays locked by the golden test.
-
-## Working on the app (since 2026-12-13)
-
-The app has outgrown the starter kit above. How it is designed, built and audited now:
-
-| Path | What it is |
-|---|---|
-| `AGENTS.md` | **Start here if you are an AI model**: the reading order, one task from start to finish, when to stop |
-| `docs/ROLE_CHECK.md` | For Zahid: five requests to give a new model, with the key, to see that it acts as the musician and teacher before it is trusted with theory |
-| `ROADMAP.md`, `docs/TASKS.md` | The milestone in hand (the reviewer release), its decisions and its tasks. `bin/release-check` says how far it is |
-| `docs/GOALS.md` | **Read first.** Who the app is for, its ten goals, and how features flow down from them |
-| `docs/FEATURES.md`, `docs/REQUIREMENTS.md` | Each feature and the testable requirements behind it, linked to their tests |
-| `docs/ARCH.md` | How the app and its tooling are built |
-| `AUDIT.md`, `audits/` | The audit policy and log; the review reports; the register of open findings |
-| `docs/FEEDBACK_INBOX.md` | Where feedback goes: plain bullets. `docs/FEEDBACK_LOG.md` tracks each item |
-| `bin/` | `run` (the app), `test`, `ui-check` (walks the app in WebKit and Chromium), `audit`, `goal-health` (scores and the dashboard, `.goal-health/index.html`), `nightly`, `deploy` |
-
-First use on a new machine: `npm install`, then `npx playwright install webkit chromium` for `bin/ui-check`.
-
+The code is released under the MIT License. The book, the knowledge base and the reference material are
+© Zahid Hossain, all rights reserved. See [LICENSE](LICENSE).
