@@ -93,13 +93,13 @@ const CHECKS = [
     for (const { file, text } of appText(cfg)) for (const m of text.matchAll(re)) (hits[file] ??= new Set()).add(m[0].toLowerCase());
     return Object.entries(hits).map(([f, s]) => ({ sev: 'Low', what: `\`${f}\`: British spelling in text a user reads: ${[...s].join(', ')}` }));
   } },
-  { id: 'offline', title: 'the app is one static page: it calls no service and loads nothing from elsewhere', run(cfg) {
-    const out = [];
+  { id: 'offline', title: 'the app is one static page: it calls no service and loads nothing from elsewhere, but the visit counter Zahid chose', run(cfg) {
+    const out = [], allowed = cfg.allowed_hosts ?? {};
     for (const dir of cfg.code_dirs) for (const f of readdirSync(join(ROOT, dir), { recursive: true })) {
       if (!/\.(ts|css|html)$/.test(f)) continue;
       const src = read(`${dir}/${f}`);
       for (const m of src.matchAll(/\bfetch\(|XMLHttpRequest|new WebSocket|sendBeacon|https?:\/\/(?!www\.w3\.org)[\w.-]+/g))
-        out.push({ sev: 'Medium', what: `\`${dir}/${f}\`: network use (\`${m[0]}\`). The app reads nothing at run time, not even reference/ (CLAUDE.md)` });
+        if (!(allowed[m[0].replace(/^https?:\/\//, '')]?.file === `${dir}/${f}`)) out.push({ sev: 'Medium', what: `\`${dir}/${f}\`: network use (\`${m[0]}\`). The app reads nothing at run time, not even reference/ (CLAUDE.md)` });
     }
     return out;
   } },

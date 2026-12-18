@@ -1,6 +1,7 @@
 // Tonnetz (named Harmonica until 2026-12-13; the settings kept in the browser keep that name, so they survive): the key's neighborhood map. The map, the numbers and the color code are the book's
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
+import { count, startCounting } from './analytics';
 import { popup } from './popup';
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
@@ -363,7 +364,7 @@ const syncBookBtn = () => {
   bookBtn.setAttribute('aria-label', bookShown ? 'Close the book' : 'Open the book'); bookBtn.title = bookShown ? 'Close the book' : 'Open the book';
 };
 syncBookBtn();
-addEventListener('kb-open', e => { bookShown = (e as CustomEvent<boolean>).detail; syncBookBtn(); });
+addEventListener('kb-open', e => { const was = bookShown; bookShown = (e as CustomEvent<boolean>).detail; syncBookBtn(); if (bookShown && !was) count('open-book'); });
 bookBtn.addEventListener('click', () => { if (bookShown) closeBook(); else openFloating(); });
 const mapwrap = H('div', { class: 'mapwrap' }, svg, bookBtn, mapSide, guideCard.el, navBar, zoomBar, lineSlot, firstStep);
 // the map's toolbar (the layers, the Chord box, the color code) runs the page's width over the map and the panel, in
@@ -382,7 +383,7 @@ const LEVEL_TIP: Record<Level, string> = {
 };
 for (const lv of LEVELS) {
   const b = H('button', { type: 'button', 'data-level': lv, title: LEVEL_TIP[lv] }, lv[0].toUpperCase() + lv.slice(1));
-  b.addEventListener('click', () => { settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); dispatchEvent(new Event('level-change')); });
+  b.addEventListener('click', () => { if (settings.level !== lv) count(`level-${lv}`); settings.level = lv; save(); syncLevel(); syncChordList(); syncLayers(); draw(); dispatchEvent(new Event('level-change')); });
   levelSeg.append(b);
 }
 // a first visit: one line at the end of the switch's row, until a level is picked or the line is closed
@@ -1245,7 +1246,7 @@ setInfoContext(() => {
 ([['key', 'Key'], ['blues', 'Blues']] as const).forEach(([v, l]) => {
   const btn = H('button', { type: 'button', role: 'tab', 'data-m': v }, l);
   btn.addEventListener('click', () => {
-    settings.mode = v; selected = null; selNote = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode();
+    if (settings.mode !== v) count(`view-${v}`); settings.mode = v; selected = null; selNote = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode();
     // the blues opens in its own key: A, or the last one picked in this view
     if (v === 'blues') setHome([settings.bluesRoot, 'm']); else draw();
   });
@@ -1474,6 +1475,7 @@ setPanel(false); syncLayers(); syncMode(); setHome(settings.mode === 'blues' && 
 requestAnimationFrame(() => requestAnimationFrame(() => pz.zoom(0)));
 // the book loads in the background once the first view is up: it never holds up the map (F47)
 preloadBook();
+startCounting();
 { // ?kb=modes opens the book where that article is told; ?kb=book:ch01#many-ways at that section (decision 39: the
   // section may arrive as the page's own #fragment, when the link was not encoded)
   const k = new URLSearchParams(location.search).get('kb'), sec = location.hash.match(/^#([a-z][\w-]*)$/)?.[1];

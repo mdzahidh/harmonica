@@ -7,7 +7,7 @@ What the app must *do* is in [REQUIREMENTS.md](REQUIREMENTS.md); the locked map 
 
 ## 1. Shape
 
-One static page: TypeScript, built by Vite, no server, no runtime dependency, no network use (decision D1, §7). Everything it
+One static page: TypeScript, built by Vite, no server, no runtime dependency, no network use but an anonymous visit counter on the published site (decisions D1, D3, §7). Everything it
 shows is computed in the browser from the modules below and from data bundled at build time.
 
 ```
@@ -222,3 +222,12 @@ shipped compressed, about 5 MB of memory and 1,730 page elements, both steady ov
 **Why budgets and not "as fast as possible":** a budget can fail a build. Each new feature (sound, a larger
 knowledge base, a progression editor) has to fit, or load on demand.
 
+### D3. Anonymous visit counts (2026-12-17, Zahid)
+
+**Decided:** the published site counts its visits with Umami Cloud, a cookieless counter: one page view per visit
+and three kinds of named action (opening the book, switching to the Key or Blues view, changing the level). It sends nothing personal and nothing a user
+typed, picked or played, and sets no cookie, so no consent banner is needed. It is the one exception to D1's "no
+network use": `src/view/analytics.ts` loads it only when the page is served from the published host, so local
+runs, tests and the ui-check send nothing; the audit's `offline` check allows that host in that file alone
+(`audit.json` `allowed_hosts`). Google Analytics was considered and set aside: it sets cookies, which in the EU
+and UK need a consent banner, and its script is many times larger.

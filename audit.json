@@ -75,7 +75,21 @@
   "small_control_px": 14,
   "ui_smoke": {
     "comment": "The scenarios a change to the page's wiring or drawing runs (ui-check --changed): the main paths a user takes, each a few seconds. The full set runs at the end of a batch, nightly and before a deploy.",
-    "scenarios": ["first-load", "pick-chord", "type-chord", "levels", "info-popups", "blues", "neck-boxes", "beginner-map", "beginner-popups", "beginner-prl", "one-name", "pick-key", "map-readable"]
+    "scenarios": [
+      "first-load",
+      "pick-chord",
+      "type-chord",
+      "levels",
+      "info-popups",
+      "blues",
+      "neck-boxes",
+      "beginner-map",
+      "beginner-popups",
+      "beginner-prl",
+      "one-name",
+      "pick-key",
+      "map-readable"
+    ]
   },
   "sweep_keys_sample": [
     "C",
@@ -99,5 +113,11 @@
     "max_elements": 4000,
     "max_heap_mb": 50,
     "shipped_kb_gzip": 250
+  },
+  "allowed_hosts": {
+    "cloud.umami.is": {
+      "file": "src/view/analytics.ts",
+      "why": "anonymous visit counts, no cookie, on the published site only (Zahid, 2026-12-17)"
+    }
   }
 }

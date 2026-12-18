@@ -204,7 +204,8 @@ these tables, so keep the format exactly.
 |---|---|---|
 | browsers | Safari's and Chrome's engines, then Safari itself and a phone | PLAT-1, PLAT-2 |
 | us-spelling | American spelling in the app's text | PLAT-3 |
-| static-app | One static page, no server, nothing sent anywhere | PLAT-5 |
+| static-app | One static page, no server, nothing sent anywhere but an anonymous visit count | PLAT-5 |
+| visit-count | Anonymous, cookieless visit and use counts on the published site, for Zahid | PLAT-6 |
 | process-map | This map, kept sound by a test and an audit check | PLAT-4 |
 
 ### PERF — Speed and weight
