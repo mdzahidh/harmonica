@@ -1,10 +1,10 @@
 ---
 id: brB
-title: Two rulers (the app's own)
+title: Two rulers
 part: "III · Moving between chords"
 order: 16.5
 question: The map colors every chord by how far it is from home. Far by what measure?
-summary: This page is about the app's own model. The map has two rulers for the distance between two chords. VL counts the frets the notes move. TD₁₂ keeps the notes the chords share and adds up how simple the other links are, priced by the fret, where a note is one fret however the map spells it. They can disagree, and neither is a measurement of what a listener hears.
+summary: The map has two rulers for the distance between two chords. VL, the usual measure of voice leading, counts the frets the notes move. TD₁₂, this app's own model, keeps the notes the chords share and adds up how simple the other links are, priced by the fret, where a note is one fret however the map spells it. They can disagree, and neither is a measurement of what a listener hears.
 needs: [ch05, ch08, ch14, ch16]
 after:
   - read the two numbers the app gives for a chord change, and say what each one counts
@@ -20,7 +20,7 @@ Play C, then G. Then play C, then F minor.
 
 F minor was the easier change: two fingers slide one fret each. Yet G is the closer relative, a 5th away and in the key, while F minor brings a note from outside. Which one is nearer?
 
-Both, by different rulers. The app keeps two, of its own making, and this page says what each one counts, so that you can read the colors on the map and know what they are, and are not, telling you.
+Both, by different rulers. The app keeps two, one standard and one of its own making, and this page says what each one counts, so that you can read the colors on the map and know what they are, and are not, telling you.
 
 ## The first ruler: frets moved
 
@@ -52,7 +52,7 @@ The total is **TD₁₂**, read "T D twelve", for tonal distance on the twelve f
 
 Look at what that list does. A half step, the shortest reach on the neck, is one of the dearest moves. A 5th, a long reach, is the cheapest.
 
-Each price is the odd limit of the pure interval the fret stands for ([[ch05]]), counted in octaves: log₂ 3 = 1.58 for the 5th, log₂ 5 = 2.32 for the 3rds, nudged a little by the frets. The derivation, and how the prices fall into five groups, is on the reference page [[kb:measures|The app's measures]].
+Each price is the odd limit of the pure interval the fret stands for ([[ch05]]), counted in octaves: log₂ 3 = 1.58 for the 5th, log₂ 5 = 2.32 for the 3rds, nudged a little by the frets. The derivation, and how the prices fall into five groups, is on the reference page [[kb:measures|The two rulers, VL and TD₁₂]].
 
 TD₁₂ is measured on the frets, not on the map. The map may draw one note in two places, a comma apart ([[ch10]]); on the guitar both are one fret, and TD₁₂ counts it once.
 
@@ -134,7 +134,7 @@ That is the map. The next part goes back to the instrument. The key has seven no
 
 VL adds up frets moved. TD₁₂ holds the shared notes and links the rest at the least price: low for 5ths and 3rds, high for half steps and the tritone. From C, G is 3 by VL and near by TD₁₂; F minor is 2 by VL and far.
 
-{practice} Both rulers are this app's own; ranking ratios by their odd numbers is Harry Partch's idea. The standard accounts of chord relations (shared notes, the circle of fifths, function) are in Chapters 9 to 17, and they do not always agree with TD₁₂.
+{practice} VL is the usual measure of voice leading in music theory, one of several. TD₁₂ is this app's own; ranking ratios by their odd numbers is Harry Partch's idea. The standard accounts of chord relations (shared notes, the circle of fifths, function) are in Chapters 9 to 17, and they do not always agree with TD₁₂.
 
 <!-- sources (checked 2026-12-15):
 - "The term [limit] was devised by Harry Partch": https://en.wikipedia.org/wiki/Limit_(music) (reached as Odd_limit).

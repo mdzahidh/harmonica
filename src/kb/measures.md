@@ -1,11 +1,11 @@
 ---
-title: The app's measures
-summary: The app's measures, VL and TD₁₂, derived in full: where the fret prices come from, the five groups of interval they fall into, pure TD against TD₁₂, and how chords of different sizes would be compared.
+title: The two rulers, VL and TD₁₂
+summary: The two rulers, VL and TD₁₂, derived in full: where the fret prices come from, the five groups of interval they fall into, pure TD against TD₁₂, and how chords of different sizes would be compared.
 group: The map
 see: td, vl, color, fiveLimit, intervalInversion
 ---
 
-This is the reference behind the breakout "Two rulers". **VL** ([[vl]]) adds up the frets the notes move. **TD₁₂** ([[td]]) holds the notes two chords share and links the rest at the least total price, each link priced by its fret step. Both are this app's own measures, not standard units of music theory and not measurements of what listeners report.
+This is the reference behind the breakout "Two rulers". **VL** ([[vl]]) adds up the frets the notes move. **TD₁₂** ([[td]]) holds the notes two chords share and links the rest at the least total price, each link priced by its fret step. VL is the usual measure of voice leading in music theory; TD₁₂ is this app's own, not a standard unit, and neither is a measurement of what listeners report.
 
 ## From C to each chord
 

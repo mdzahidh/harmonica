@@ -43,7 +43,7 @@ export const CONTENTS: Part[] = [
     e('ch14', 15, 'The smallest moves', 'How do I change chords with the least motion?'),
     e('ch15', 16, 'Being pulled', 'How do I make any chord sound like a destination?'),
     e('ch16', 17, 'Color from outside the key', 'Where do the chords that are not in the key come from?'),
-    e('brB', '', 'Two rulers (the app’s own)', ''),
+    e('brB', '', 'Two rulers', ''),
   ] },
   { no: 'IV', title: 'The neck', chapters: [
     e('ch17', 18, 'The key under your hand', 'How do I see seven notes in a whole neck?'),

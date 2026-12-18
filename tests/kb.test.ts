@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { ARTICLES, DRAFTS, GROUPS } from '../src/view/kbData';
 
 const ids = new Set(ARTICLES.keys());
@@ -246,7 +246,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
     bluesGreats: /greats/, bluesLeads: /blues leads/, bluesMoves: /moves between the blues/, bluesScale: /blues scale/,
     bluesSubs: /substitutes in the blues/, boxes: /five boxes/, cents: /cents/, chordScale: /chord's scale/, chordText: /writing a chord/,
     chromatic: /chromatic moves/, circle: /circle of fifths/, closeTriads: /triads on the neck/, color: /color code/, comma: /comma/,
-    fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/, fiveLimit: /5-limit lattice/, intervalInversion: /inversion of an interval/, measures: /the app's measures/,
+    fit: /fits/, function: /function/, fundamentals: /three roots/, halfSteps: /half-step moves/, harmonic7: /7th harmonic/, fiveLimit: /5-limit lattice/, intervalInversion: /inversion of an interval/, measures: /the two rulers/,
     harmonics: /harmonics/, harmonicsChords: /harmonics and chords/, intervals: /degrees and intervals/, into: /lead into a chord/,
     intervalTable: /every fret from a root to its octave/, inversion: /inversion/, keyBasics: /key basics/, keyChords: /chords between/, keyFundamentals: /three roots/, keyNeck: /neck/,
     keyRelative: /relative minor/, keyScale: /seven notes of a major key/, keyTriads: /major triad/, keys: /keys that contain a chord/,
@@ -256,6 +256,12 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
     tritone: /tritone/, tuning: /just intonation/, twelveBar: /12-bar blues/, upperTriads: /upper triads/, v7: /dominant 7th/,
     vl: /voice-leading distance/, voicings: /chord shapes/, distances: /^distances/,
   };
+  it('F81: VL is the usual measure of voice leading, never called the app’s own; TD₁₂ is', () => {
+    const files = [...readdirSync('src/book').filter(n => n.endsWith('.md')).map(n => 'src/book/' + n), ...readdirSync('src/kb').filter(n => n.endsWith('.md')).map(n => 'src/kb/' + n), 'src/book/figures/twoRulers.ts', 'src/book/contents.ts'];
+    const bad = files.flatMap(p => readFileSync(p, 'utf8').split('\n').filter(l => /VL[^.|]{0,40}(this app['’]s own|the app['’]s own)|(app['’]s own|its own) count|Both (rulers|are) (are )?this app['’]s own|The app['’]s own measures|app['’]s measures/i.test(l)).map(l => `${p}: ${l.slice(0, 90)}`));
+    expect(bad).toEqual([]);
+    expect(ARTICLES.get('td')!.body).toContain("TD is this app's own measure");
+  });
   it('every summary is one sentence that names its subject', () => {
     for (const a of ARTICLES.values()) {
       expect(SUBJECT[a.id], `${a.id}: no subject listed for this article`).toBeDefined();

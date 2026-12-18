@@ -117,9 +117,9 @@ C to A minor, the flip called R.
 
 The same counting works for any two chords, flip or not.
 
-Send each note of the first chord to a different note of the second, by the shortest way round, and add up the frets. Try every way of pairing them and keep the smallest total. The app calls that number **VL**, for voice-leading distance.
+Send each note of the first chord to a different note of the second, by the shortest way round, and add up the frets. Try every way of pairing them and keep the smallest total. That number is the **voice-leading distance**, **VL**: the usual measure of how far a chord change moves.
 
-{practice} **Voice leading** is the standard name for the craft: treating a chord change as three or four melodies moving at once, and keeping each one's steps small. VL is this app's own count of it. Other counts exist.
+{practice} **Voice leading** is the standard name for the craft: treating a chord change as three or four melodies moving at once, and keeping each one's steps small. VL, the steps of all the voices added up, is the usual way theory measures it. Other counts exist, such as the largest single step.
 
 | From C to | What moves | VL |
 |---|---|---|
@@ -194,7 +194,7 @@ The flips are gentle. Nothing in them insists. But some changes sound like they 
 
 {worked out} Flipping a triangle over an edge keeps two notes and moves the third, one fret for P and L and two for R, and turns major into minor or back. VL adds up the frets every note moves, paired the cheapest way: 3 from C to F or to G.
 
-{practice} Voice leading is the craft of keeping each note's steps small. P, R and L are neo-Riemannian theory's names; VL is this app's own count.
+{practice} Voice leading is the craft of keeping each note's steps small. P, R and L are neo-Riemannian theory's names; VL is the usual measure of how far the voices move.
 
 <!-- sources (checked 2026-12-15):
 - Neo-Riemannian theory: https://en.wikipedia.org/wiki/Neo-Riemannian_theory (named after Hugo Riemann (1849–1919); ideas credited to "David Lewin, Brian Hyer, Richard Cohn, and Henry Klumpenhouwer"; the revival "originated with David Lewin"; "The P transformation exchanges a triad for its parallel", "The R transformation exchanges a triad for its relative", "The L transformation exchanges a major triad for its mediant, or a minor triad for its submediant").

@@ -185,7 +185,7 @@ Fold out the 2s and p and q become their odd parts. The larger of the two is the
 | 7, ♭2 | 1 and 15 | 15 | 3.907 |
 | ♭5 | 1 and 45 | 45 | 5.492 |
 
-For the first five rows the last column is exactly what the app's **tonal distance** (TD) reads for two notes, its own model and not a standard unit. For the tritone TD reads 4.644, because it takes the simpler 25/18. How the app prices a fret from this is in [[kb:td]] and [[kb:measures|The app's measures]].
+For the first five rows the last column is exactly what the app's **tonal distance** (TD) reads for two notes, its own model and not a standard unit. For the tritone TD reads 4.644, because it takes the simpler 25/18. How the app prices a fret from this is in [[kb:td]] and [[kb:measures|The two rulers, VL and TD₁₂]].
 
 :::
 

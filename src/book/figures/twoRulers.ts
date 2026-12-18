@@ -1,5 +1,5 @@
 // two-rulers (Breakout B; docs/BOOK_FIGURES-III-V.md): one change from the home chord measured twice, under the heading
-// "The app's own measures". Left, VL's pairing and its total (vl, src/core/cd.ts); right, TD₁₂'s pairing (td12), each
+// "Two rulers". Left, VL's pairing and its total (vl, src/core/cd.ts); right, TD₁₂'s pairing (td12), each
 // move with its interval and its price, the total and its band. Above both, a piece of the map with the two chords,
 // the second colored by the ruler last touched (the map's own color code). The reader picks the second chord (the
 // chapter's ten first); a click on either diagram sounds the change voiced by that pairing.
@@ -63,7 +63,7 @@ export function twoRulers(st: BookState, p: Record<string, string>, level: Level
   const pickTen = choice('The chapter’s ten', TEN.map(c => [c, c] as [string, string]), to, v => { to = v; pickRest.set(''); draw(); });
   const pickRest = choice('Any other', rest.map(c => [c, c] as [string, string]), '', v => { to = v; pickTen.set(''); draw(); });
   draw();
-  return frame('book-fig-rulers', H('p', { class: 'book-figtitle' }, 'The app’s own measures'), lat.svg,
+  return frame('book-fig-rulers', H('p', { class: 'book-figtitle' }, 'Two rulers'), lat.svg,
     H('div', { class: 'book-figbar' }, pickTen.el), H('div', { class: 'book-figbar' }, pickRest.el),
     H('div', { class: 'book-rulers' }, left, right), out);
 }
