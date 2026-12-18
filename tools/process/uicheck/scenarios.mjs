@@ -306,11 +306,11 @@ export const SCENARIOS = [
       check(sec && await view(sec), `Chapter 1 opens with "${sec}" lit, or not in view`);
       // the explorer: the open chapter's sections; a click scrolls to one
       const rows = await k.$$eval('.kb-list .kb-sec', e => e.map(x => x.dataset.sec)); check(rows.length >= 5, `the explorer lists ${rows.length} sections of Chapter 1`);
-      const last = rows[rows.length - 1]; await k.click(`.kb-list .kb-sec[data-sec="${last}"]`); await k.waitForTimeout(250);
+      const last = rows[rows.length - 1]; await toc(k); await k.click(`.kb-list .kb-sec[data-sec="${last}"]`); await k.waitForTimeout(250);
       check(await view(last), `clicking "${last}" in the explorer does not bring it into view`);
       // a folded section (Intermediate, at Beginner) opens when its row is clicked
       const folded = await k.evaluate(() => [...document.querySelectorAll('.kb-page details.book-sec[data-mark=intermediate]')].find(d => !d.open)?.dataset.sec ?? '');
-      if (folded) { await k.click(`.kb-list .kb-sec[data-sec="${folded}"]`); await k.waitForTimeout(250);
+      if (folded) { await toc(k); await k.click(`.kb-list .kb-sec[data-sec="${folded}"]`); await k.waitForTimeout(250);
         check(await k.$eval(`.kb-page details[data-sec="${folded}"]`, d => d.open), `clicking the folded "${folded}" does not open it`);
         check(await view(folded), `the folded "${folded}" is not brought into view`); }
       // scrolling lights the section being read
@@ -320,13 +320,14 @@ export const SCENARIOS = [
       check(await k.evaluate(() => document.querySelector('.kb-list .kb-sec[aria-current="true"]')?.dataset.sec) === mid, `scrolled to "${mid}", the explorer lights another`);
       // the open chapter's chevron folds its sections away and back, the page staying where it is
       const top0 = await k.evaluate(() => document.querySelector('.kb-page').scrollTop);
-      await k.click('.kb-list .kb-ch[aria-current="true"] .kb-fold'); await k.waitForTimeout(150);
+      await toc(k); await k.click('.kb-list .kb-ch[aria-current="true"] .kb-fold'); await k.waitForTimeout(150);
       check(!(await k.$('.kb-list .kb-sec')) && await k.$eval('.kb-list .kb-ch[aria-current="true"]', b => b.getAttribute('aria-expanded')) === 'false', 'the open chapter\'s chevron does not fold its sections');
+      await k.locator('.kb-tabs .kb-tab', { hasText: 'Reading' }).click().catch(() => {}); await k.waitForTimeout(100);   // (floating, Contents is a tab of its own: back to the page to look)
       check((await k.textContent('.kb-page h2')).trim() === 'One string, many notes' && Math.abs(await k.evaluate(() => document.querySelector('.kb-page').scrollTop) - top0) < 2, 'folding the sections moved the page');
-      await k.click('.kb-list .kb-ch[aria-current="true"] .kb-fold'); await k.waitForTimeout(150);
+      await toc(k); await k.click('.kb-list .kb-ch[aria-current="true"] .kb-fold'); await k.waitForTimeout(150);
       check((await k.$$('.kb-list .kb-sec')).length === rows.length, 'the chevron does not unfold the sections again');
       // search finds a section and opens it; Back returns
-      await k.click('.kb-list button[data-look="book:symbols"]'); await k.waitForTimeout(120);
+      await toc(k); await k.click('.kb-list button[data-look="book:symbols"]'); await k.waitForTimeout(120);
       await k.fill('.kb-search', 'harmonic'); await k.waitForTimeout(150);
       const hit = k.locator('.kb-list .kb-hit[data-go^="book:ch01#"]').first(); check(await hit.count(), 'searching "harmonic" finds no section of Chapter 1');
       const go = await hit.getAttribute('data-go'); await hit.click(); await k.waitForTimeout(250);
@@ -452,7 +453,7 @@ export const SCENARIOS = [
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       check((await st()) === 'false,false', `closed by Esc, the book's icon still shows it open (${await st()})`); } },
 
-  { name: 'popups', finding: 'F66', does: 'The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book. A help card closes once its link has opened the book, so one Esc then closes the book.',
+  { name: 'popups', finding: 'F66, F78', does: 'The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book. A help card\'s topic and an ⓘ\'s "More in the book" open the book floating beside the map, as its icon does (F78). A help card closes once its link has opened the book, so one Esc then closes the book.',
     async run(t) { const pg = await t.open('/?chord=G#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(500); const bad = [];
       const kinds = [['the map\'s help', '.mapwrap > .guide .gd-head', '.mapwrap > .guide .gd-body'], ['the neck\'s help', '.ds-neck > .guide .gd-head', '.ds-neck > .guide .gd-body'],
         ['the map\'s legend', '.mapside .lg-btn', '.mapside .legend'], ['the neck\'s legend', '.nk-legend .lg-btn', '.nk-legend .nk-card']];
@@ -477,8 +478,15 @@ export const SCENARIOS = [
       // lying hidden under the book)
       await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150); await pg.locator('.mapwrap .gd-links button').first().click(); await pg.waitForTimeout(400);
       if (await shown('.mapwrap > .guide .gd-body')) bad.push('a help card stays open once its link has opened the book');
+      // (opened from a help card's topic, the book floats beside the map, as from its icon: never the old drawer from the right edge, F78)
+      const how = () => pg.evaluate(() => { const c = document.documentElement.classList; return document.querySelector('aside.kb').hidden ? 'closed' : c.contains('kb-float') && !c.contains('kb-on') ? 'floating' : 'the drawer'; });
+      { const h = await how(); if (h !== 'floating') bad.push(`a help card's topic opens the book as ${h}, not floating as its icon does`); }
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       if (!(await pg.evaluate(() => document.querySelector('aside.kb').hidden))) bad.push('opened from a help card\'s link, the book does not close on one Esc');
+      // and from an ⓘ's "More in the book" alike
+      await pg.locator('button.info:visible').first().click({ timeout: 3000 }).catch(() => bad.push('no ⓘ to click')); await pg.waitForTimeout(150); await pg.click('.info-pop .info-more', { timeout: 3000 }).catch(() => bad.push('no ⓘ with More in the book')); await pg.waitForTimeout(400);
+      { const h = await how(); if (h !== 'floating') bad.push(`an ⓘ's More opens the book as ${h}, not floating as its icon does`); }
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       // the map's legend button stays put as its card opens and closes, by its button or Esc (it jumped 214px left
       // when the card closed: placed by its left edge, for the card's width)
       const lb = () => pg.evaluate(() => { const r = document.querySelector('.mapside .lg-btn').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; });

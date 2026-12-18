@@ -204,7 +204,7 @@ tabList.addEventListener('click', () => showTab(true));
 /** where the floating book sits: the app gives the map's box (null: the full drawer, on a narrow screen) */
 let floatBox: () => DOMRect | null = () => null;
 export const setFloat = (f: () => DOMRect | null) => { floatBox = f; };
-/** floating is asked for by the map's book icon (or a pinned book); the header's button and the ⓘ open the full drawer */
+/** floating is asked for by every way into the book (F78): the full drawer only where the screen is too narrow */
 let wantFloat = false;
 export function openFloating(id?: string) { if (drawer.hidden) wantFloat = true; open(id); }
 /** the book's width, floating: the reading measure and its margins at first (F62), then as dragged (remembered);
@@ -297,6 +297,9 @@ const savedPlace = () => { try { return localStorage.getItem(PLACE); } catch { r
 /** open the book at an address or an article (none: where the reader left it, or its start page with the contents) */
 export function open(id?: string, push = true, redraw = false) {
   const fresh = drawer.hidden;
+  // every way in opens the book as its icon does: floating beside the map where the screen is wide, the drawer where
+  // it is narrow (F78; one way, G9)
+  if (fresh) wantFloat = true;
   let back = false;   // the book reopens where it was left, at the same scroll if the level is the same
   if (fresh) {
     opener = document.activeElement; current = left?.at ?? savedPlace() ?? START;
