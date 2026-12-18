@@ -899,7 +899,7 @@ function showBluesLegend() {
     // (a blues in A is not in A minor: its home is A, drawn on A minor's map; B11)
     item(swatch(homeStar(14, 13, 15)), `home: ${r}, drawn on ${r} minor’s map`),
     // (the ♭7's line as the map draws it: dotted, the minor 3rd's mark, except at Beginner, where every line is solid)
-    item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: '#fdf3e1', stroke: 'var(--map-ink)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
+    item(swatch(S('polygon', { points: '3,14 10,2 17,14', fill: MAJOR_FILL, stroke: 'var(--map-ink)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }),
       S('line', { x1: 17, y1: 14, x2: 25, y2: 4, stroke: 'var(--map-ink)', 'stroke-width': 2.6, 'stroke-linecap': 'round', ...(settings.level === 'beginner' ? {} : { 'stroke-dasharray': '0 4.5' }) })),
       settings.level === 'beginner' ? 'a dominant 7th: its major triad, and the line out to the ♭7' : 'a dominant 7th: its major triad, and the dotted minor 3rd out to the ♭7'),
   ];

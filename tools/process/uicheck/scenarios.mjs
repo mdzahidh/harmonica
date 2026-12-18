@@ -1546,7 +1546,7 @@ export const SCENARIOS = [
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'views-same-zoom', finding: 'F72', does: 'With G picked in C major (the panel open), switch to the Blues and back, at 1440 × 900 and 1920 × 1080: both views open at the same zoom (a triangle is as large in both), so the switch does not zoom in or out.',
+  { name: 'views-same-zoom', finding: 'F72', does: 'With G picked in C major (the panel open), switch to the Blues and back, at 1440 × 900 and 1920 × 1080: both views open at the same zoom (a triangle is as large in both), so the switch does not zoom in or out. The blues chords are in the Key view\'s major color, lighter, the chord of a bar picked at full strength.',
     async run(t) { const bad = [];
       for (const [w, h] of [[1440, 900], [1920, 1080]]) {
         // (the panel open in both: the Blues shows its panel, and an open panel narrows the map and the neck)
@@ -1557,6 +1557,16 @@ export const SCENARIOS = [
         if (Math.abs(b / k - 1) > 0.03) bad.push(`${w}×${h}: the Blues opens at ${(k / b).toFixed(2)}× the Key view's zoom`);
         if (Math.abs(k2 / k - 1) > 0.03) bad.push(`${w}×${h}: back in the Key view the zoom is ${(k / k2).toFixed(2)}× what it opened at`);
       }
+      // the blues chords in the Key view's major color (each a major triad with its ♭7): one color code (F73)
+      const pg = await t.open('/?view=blues'); await pg.waitForTimeout(400);
+      const fills = await pg.$$eval('svg.map .bchord', e => e.map(p => [p.getAttribute('fill'), +p.getAttribute('fill-opacity')]));
+      const kp = await t.open('/'); await kp.waitForTimeout(300);
+      const major = await kp.evaluate(() => [...document.querySelectorAll('svg.map g.tri')].find(g => /\(I\)/.test(g.textContent))?.querySelector('polygon.fill')?.getAttribute('fill'));
+      if (fills.length !== 3 || fills.some(([f]) => f !== major)) bad.push(`the blues chords are not in the Key view's major color (${major}): ${JSON.stringify(fills)}`);
+      if (fills.filter(([, o]) => o === 1).length) bad.push('a blues chord is at full strength with no bar picked');
+      await pg.locator('button.bar').nth(4).click(); await pg.waitForTimeout(200);   // (bar 5: D7)
+      const on = await pg.$$eval('svg.map .bchord', e => e.filter(p => +p.getAttribute('fill-opacity') === 1).length);
+      if (on !== 1) bad.push(`with a bar picked, ${on} blues chords at full strength, not the one in play`);
       check(!bad.length, bad.join(' · ')); } },
 
   { name: 'opening-fit', finding: 'F16, F17, F29', does: 'Open the Key view in C major: every note of the scale (C D E F G A B) is whole on screen, clear of the legend and the neck, and pressing ⤢ does not move the view (the app opens on what ⤢ shows). Open the Blues view in A: A7, D7 and E7, their ♭7s and the pentatonic\'s notes are whole on screen. Pick D7 in the 12-bar form: its outline is heavier than the blues chords\' own outlines.',
