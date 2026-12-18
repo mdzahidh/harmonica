@@ -254,7 +254,7 @@ describe('summaries name their subject, and each ⓘ opens its own article', () 
     readingMap: /reading the map/, readings: /readings/, scale: /scale boundary/, scaleBuilt: /how a scale is built/,
     sub: /tritone substitution/, td: /tonal distance/, tensions: /tensions/, toAny: /lead to a chord whatever the home key/,
     tritone: /tritone/, tuning: /just intonation/, twelveBar: /12-bar blues/, upperTriads: /upper triads/, v7: /dominant 7th/,
-    vl: /voice-leading distance/, voicings: /chord shapes/,
+    vl: /voice-leading distance/, voicings: /chord shapes/, distances: /^distances/,
   };
   it('every summary is one sentence that names its subject', () => {
     for (const a of ARTICLES.values()) {

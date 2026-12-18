@@ -1,6 +1,6 @@
 // The ⓘ popups' facts: for each term, a sentence about what is on screen (the home key or the chord selected).
 // Pure: no DOM, so each fact can be tested in every key (info.ts draws the popup).
-import { NAMES, type Row } from '../core/cd';
+import { NAMES, pcTD, type Row } from '../core/cd';
 import { homeMap, keySpelled, mapRoot, shownTriad, tonicName } from './homeMap';
 import { beginnerChordName, chordOf, readIn } from './chordRead';
 import { plainMove } from './plainWords';
@@ -120,6 +120,15 @@ const RAW: Record<string, Entry> = {
       const outside = smooth.filter(r => !own(c, r)), far = ts.filter(r => r.order === 0).sort((a, b) => b.vl - a.vl)[0];
       return `From ${c.homeName}, ${smooth.length} chords are within 2 half steps: ${list(smooth.map(r => rowName(c, r)))}.`
         + (outside.length && far ? ` ${outside.length === 1 ? 'One is' : `${outside.length} of them are`} outside the key (${list(outside.map(r => rowName(c, r)))}), while ${rowName(c, far)} (${far.key}), inside it, is ${far.vl} half steps away. Close for the hand is not the same as close in the key.` : '');
+    },
+  },
+  // (F79: the two distances under each name, read on an example in the key: its 3rd, and its own chord one half step away)
+  distances: {
+    fact: c => {
+      const sp = keySpelled(...c.home), f = (((pcOf(sp[2]) - pcOf(sp[0])) % 12) + 12) % 12, nv = Math.min(f, 12 - f);
+      const ch = triads(c).filter(r => own(c, r)).sort((a, b) => a.vl - b.vl || b.td12 - a.td12)[0];
+      return `Under ${sp[2]}, the key’s 3rd, the map reads ${nv} | ${pcTD(f).toFixed(1)}: ${nv} half steps from ${sp[0]}, yet ${f === 4 ? 'a major 3rd, 5:4' : 'a minor 3rd, 6:5'}, a simple ratio, so a small TD₁₂.`
+        + (ch && ch.vl === 1 ? ` Under ${rowName(c, ch)} it reads 1 | ${ch.td12.toFixed(1)}: only one note moves, a half step, yet a half step is far from any simple ratio (its simplest is 16:15), so a larger TD₁₂.` : '');
     },
   },
   td: {

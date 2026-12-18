@@ -54,7 +54,9 @@ const settings = { layers: { ...BARE, color: 'mm' } as Layers, mode: 'key' as 'k
   /** the learner's level: how much the chord panel says (the rest of the app follows later; ROADMAP.md) */
   level: 'intermediate' as Level,
   /** Beginner's own color choice (function, or major / minor): the other levels keep theirs in layers.color */
-  colorB: 'fn' as 'fn' | 'mm' };
+  colorB: 'fn' as 'fn' | 'mm',
+  /** the distance the Distances color code paints by (F79): TD₁₂ unless VL was picked from its menu */
+  distColor: 'td' as 'td' | 'vl' };
 try {
   const s = JSON.parse(localStorage.getItem(STORE) || '{}');
   Object.assign(settings.layers, s.layers || {});
@@ -64,6 +66,8 @@ try {
   settings.circle = !!s.circle;
   if (LEVELS.includes(s.level)) settings.level = s.level;
   if (s.colorB === 'mm' || s.colorB === 'fn') settings.colorB = s.colorB;
+  if (s.distColor === 'vl' || s.distColor === 'td') settings.distColor = s.distColor;
+  else if (settings.layers.color === 'vl') settings.distColor = 'vl';
   if (typeof s.dockOpen === 'boolean') settings.dockOpen = s.dockOpen;
   if (typeof s.dockH === 'number') settings.dockH = s.dockH;
   if (typeof s.panelW === 'number') settings.panelW = s.panelW;
@@ -71,6 +75,8 @@ try {
   if (settings.layers.color === 'off') settings.layers.color = 'mm';   // "none" became major / minor
   delete (settings.layers as unknown as Partial<Record<string, unknown>>).colour;
 } catch { /* no storage */ }
+// VL and TD₁₂ are one switch, Distances (F79): either saved on turns both on
+settings.layers.vl = settings.layers.td = settings.layers.vl || settings.layers.td;
 { // a link can open a view: ?view=key|blues
   const v = new URLSearchParams(location.search).get('view');
   if (v === 'key' || v === 'blues') settings.mode = v;
@@ -930,6 +936,7 @@ function showBluesLegend() {
   if (bluesMajor()) items.push(item(swatch(S('line', { x1: 5, y1: 8, x2: 23, y2: 8, stroke: '#db2777', 'stroke-opacity': 0.2, 'stroke-width': 9, 'stroke-linecap': 'round' }),
     S('circle', { cx: 5, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 }), S('circle', { cx: 23, cy: 8, r: 4, fill: 'var(--map-note)', stroke: '#db2777', 'stroke-width': 1.6 })),
     `the ${r} major pentatonic: ${(['1', '2', '3', '5', '6'] as const).map(d => intervalNote(r, INTERVALS.indexOf(d))).join(' ')}, borrowed over ${b.chords[0].name}`));
+  items.splice(1, 0, ...majorMinorKeys(false));
   if (settings.level !== 'beginner') items.push(...EDGES.map(e => item(edgeSwatch(e), e[5])));
   legend.replaceChildren(legendTitle(), H('div', { class: 'keys' }, ...items));
 }
@@ -1291,21 +1298,45 @@ function syncPicker() {
 }
 
 // ---------------------------------------------------------------- the layers
-const toggles: ['scale' | 'vl' | 'td', string][] = [
-  ['scale', 'Scale boundary'], ['vl', 'VL'], ['td', 'TD₁₂']];
+const toggles: ['scale' | 'dist', string][] = [
+  ['scale', 'Scale boundary'], ['dist', 'Distances']];
 // the distances by their short names, as the panel and the knowledge base write them; ⓘ and the tooltip in full
-const FULL: Partial<Record<keyof Layers, string>> = { vl: 'Voice-leading distance (VL): how many half steps the notes move in all', td: TD_IS };
+const FULL: Partial<Record<'scale' | 'dist', string>> = { dist: `Two distances from home under each name, VL | TD₁₂: VL, the half steps the notes move; ${TD_IS}` };
 const colorSeg = H('div', { class: 'seg', role: 'group', 'aria-label': 'Color code' });
-([['fn', 'function'], ['mm', 'major/minor'], ['td', 'TD₁₂'], ['vl', 'VL']] as const).forEach(([v, l]) => {
+([['fn', 'function'], ['mm', 'major/minor']] as const).forEach(([v, l]) => {
   const b = H('button', { type: 'button', 'data-c': v, title: v === 'mm' ? 'Major chords red, minor blue'
-    : v === 'fn' ? 'Each chord of the key by its job: home (at rest), away, or tension that pulls home' : v === 'td' ? `Colored by tonal distance from home. ${TD_IS}` : 'Colored by voice-leading distance (VL) from home' }, l);
-  b.addEventListener('click', () => { if (settings.level === 'beginner' && (v === 'fn' || v === 'mm')) settings.colorB = v; else settings.layers.color = v; restyled(); });
+    : 'Each chord of the key by its job: home (at rest), away, or tension that pulls home' }, l);
+  b.addEventListener('click', () => { if (settings.level === 'beginner') settings.colorB = v; else settings.layers.color = v; restyled(); });
   colorSeg.append(b);
 });
+// the distances, one choice (F79): colored by TD₁₂ unless VL is picked from its menu, the menu's pick remembered
+const DIST: Record<'td' | 'vl', [string, string]> = { td: ['TD₁₂', `Colored by tonal distance on the frets from home. ${TD_IS}`], vl: ['VL', 'Colored by voice-leading distance (VL) from home: the half steps the notes move'] };
+const distBtn = H('button', { type: 'button', 'data-c': 'dist' }, 'Distances');
+distBtn.addEventListener('click', () => { settings.layers.color = settings.distColor; restyled(); });
+const chev = S('svg', { viewBox: '0 0 12 12', width: 12, height: 12, 'aria-hidden': 'true' });
+chev.append(S('path', { d: 'M2.5 4.5 6 8l3.5-3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+const distMore = H('button', { type: 'button', class: 'dist-more', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': 'Which distance colors the map', title: 'Color by TD₁₂ or by VL' }, chev);
+const distMenu = H('div', { class: 'dist-menu', role: 'menu', hidden: '' }, ...(['td', 'vl'] as const).map(k => {
+  const it = H('button', { type: 'button', role: 'menuitemradio', 'data-d': k, title: DIST[k][1] }, H('span', { class: 'tick', 'aria-hidden': 'true' }), DIST[k][0]);
+  it.addEventListener('click', () => { settings.distColor = k; settings.layers.color = k; distOpen = false; restyled(); distMore.focus(); });
+  return it;
+}));
+let distOpen = false;
+const distPart = H('span', { class: 'dist-part' }, distBtn, distMore);
+function syncDistMenu() {
+  distMenu.hidden = !distOpen; distMore.setAttribute('aria-expanded', String(distOpen));
+  distBtn.title = `${DIST[settings.distColor][1]} (the menu beside it picks TD₁₂ or VL)`;
+  distMenu.querySelectorAll<HTMLElement>('[data-d]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.d === settings.distColor)));
+}
+distMore.addEventListener('click', () => { distOpen = !distOpen; syncDistMenu(); });
+popup({ el: () => colorGroup, open: () => distOpen, close: () => { distOpen = false; syncDistMenu(); }, back: () => distMore });
+colorSeg.append(distPart);
 toggles.forEach(([k, label]) => {
   const b = H('button', { type: 'button', class: 'toggle', 'data-l': k, ...(FULL[k] ? { title: FULL[k] } : {}) }, H('i', { 'aria-hidden': 'true' }), label);
-  b.addEventListener('click', () => { settings.layers[k] = !settings.layers[k]; restyled(); });
-  layerBar.append(H('span', { class: 'tg' }, b, info(k)));
+  b.addEventListener('click', () => {
+    if (k === 'dist') settings.layers.vl = settings.layers.td = !(settings.layers.vl || settings.layers.td); else settings.layers[k] = !settings.layers[k];
+    restyled(); });
+  layerBar.append(H('span', { class: 'tg' }, b, info(k === 'dist' ? 'distances' : k)));
 });
 // the circle of fifths: the map's rows slide into one strip, which rolls up into the rings (and back): F23
 const circleBtn = H('button', { type: 'button', class: 'toggle', 'data-circle': '' }, H('i', { 'aria-hidden': 'true' }), 'Circle of 5ths');
@@ -1362,14 +1393,17 @@ function syncChordList() {
 syncChordList();
 chordBoxEl = H('span', { class: 'chordbox' }, chordList, H('label', { class: 'k', for: 'chord-in' }, 'Chord'), chordIn, info('chordText'), chordErr);
 layerBar.append(H('span', { class: 'chordgroup' }, H('span', { class: 'vsep', 'aria-hidden': 'true' }), chordBoxEl));   // wraps with its divider
-layerBar.append(H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg));
+// (the distances' menu beside the segment, which clips what overflows it)
+const colorGroup = H('span', { class: 'color' }, H('span', { class: 'k' }, 'Color'), info('color'), colorSeg, distMenu);
+layerBar.append(colorGroup);
 function syncLayers() {
-  layerBar.querySelectorAll<HTMLButtonElement>('.toggle[data-l]').forEach(b => b.setAttribute('aria-pressed', String(settings.layers[b.dataset.l as 'scale' | 'vl' | 'td'])));
+  layerBar.querySelectorAll<HTMLButtonElement>('.toggle[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === 'dist' ? settings.layers.vl || settings.layers.td : settings.layers.scale)));
   circleBtn.setAttribute('aria-pressed', String(settings.circle));
   const b0 = settings.level === 'beginner', col = layersNow().color;
-  colorSeg.querySelectorAll<HTMLButtonElement>('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.c === col)); b.hidden = b0 && (b.dataset.c === 'td' || b.dataset.c === 'vl'); });
-  // Beginner: no distances (VL, TD) to switch on
-  layerBar.querySelectorAll<HTMLElement>('.toggle[data-l="vl"], .toggle[data-l="td"]').forEach(b => { (b.closest('.tg') as HTMLElement).hidden = b0; });
+  colorSeg.querySelectorAll<HTMLButtonElement>('button[data-c]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.c === col || (b.dataset.c === 'dist' && (col === 'td' || col === 'vl')))); });
+  distPart.hidden = b0; syncDistMenu();
+  // Beginner: no distances (VL, TD₁₂) to switch on
+  layerBar.querySelectorAll<HTMLElement>('.toggle[data-l="dist"]').forEach(b => { (b.closest('.tg') as HTMLElement).hidden = b0; });
 }
 function changed() { save(); syncLayers(); draw(); }
 /** a color or a layer changed: the map alone is drawn again; the selection, the panel (its rows pressed, its
@@ -1405,6 +1439,12 @@ function edgeSwatch([x1, y1, x2, y2, dot]: typeof EDGES[number]) {
     S('polygon', { points: `${x2},${y2} ${bx - uy * w},${by + ux * w} ${bx + uy * w},${by - ux * w}`, fill: 'var(--ink-2)' }));
 }
 
+/** ▲ major, ▼ minor: in every legend, since the triangle's direction says it whatever the colors say (F80); in the
+ *  major/minor colors when they are the color code, else outlined */
+function majorMinorKeys(filled: boolean) {
+  return ([['6,14 14,2 22,14', MAJOR_FILL, 'major'], ['6,2 22,2 14,14', MINOR_FILL, 'minor']] as const).map(([points, fill, word]) =>
+    item(swatch(S('polygon', { points, fill: filled ? fill : 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), word));
+}
 function showLegend(ends: [string, string]) {
   const L = layersNow();
   const items: Node[] = [
@@ -1431,9 +1471,7 @@ function showLegend(ends: [string, string]) {
     minorKey && f === 'dominant' ? item(sw(f), ...(lvl === 'beginner' ? [H('b', {}, f), `: ${DOM.beginner[0]}`] : [DOM[lvl][0]]))
       : item(sw(f), H('b', {}, f), `: ${FN_WORD[f]}`)),
     ...(minorKey ? [item(sw('softer'), DOM[lvl][1])] : []));
-  if (L.color === 'mm') items.push(
-    item(swatch(S('polygon', { points: '6,14 14,2 22,14', fill: MAJOR_FILL, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'major'),
-    item(swatch(S('polygon', { points: '6,2 22,2 14,14', fill: MINOR_FILL, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' })), 'minor'));
+  items.push(...majorMinorKeys(L.color === 'mm'));
   legend.replaceChildren(legendTitle(), H('div', { class: 'keys' }, ...items));
   if (L.color === 'td' || L.color === 'vl') legend.append(colorKey());
 }

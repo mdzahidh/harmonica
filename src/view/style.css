@@ -1219,3 +1219,21 @@ header { padding: 0 0 6px; }
   .ds-text .modes:not(.blues) .mode-group { gap: 4px; }
   .ds-text .modes:not(.blues) .mg-chips { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
+
+/* the color code's Distances (F79): its button, a chevron that opens a small menu (TD₁₂ or VL), the menu under it */
+.layers .color { position: relative; }
+.seg .dist-part { display: flex; }
+.seg .dist-part[hidden] { display: none; }
+.seg .dist-more { display: grid; place-items: center; padding: 0 7px; border-left: 1px solid var(--card-border); color: inherit; cursor: pointer; }
+.seg .dist-part:has(> [data-c="dist"][aria-pressed="true"]) .dist-more { background: var(--selected); color: var(--on-ink); border-left-color: rgba(255, 255, 255, .35); }
+.seg .dist-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.seg .dist-more svg { transition: transform .15s; }
+.dist-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: flex; flex-direction: column; min-width: 120px; padding: 4px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(16, 24, 40, .12); }
+.dist-menu[hidden] { display: none; }
+.dist-menu button { display: flex; align-items: center; gap: 8px; padding: 6px 10px; font: inherit; font-size: var(--fs-ui); text-align: left;
+  background: none; border: 0; border-radius: var(--radius-sm); color: var(--ink); cursor: pointer; }
+.dist-menu button:hover { background: var(--soft); }
+.dist-menu .tick { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; flex: none; }
+.dist-menu [aria-checked="true"] .tick { background: var(--ink); }
+.dist-menu [aria-checked="true"] { font-weight: 700; }

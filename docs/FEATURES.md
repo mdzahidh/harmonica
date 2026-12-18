@@ -153,7 +153,7 @@ these tables, so keep the format exactly.
 | map-halo | The lattice going on past the map's window, fading out: the window is a view on an endless plane (`mapView.ts`, F32) | MAP-10 |
 | key-slide | A new key slides the window across the plane to its home, the key's bright window gliding with the view, the old map fading out as the new one comes in; on the circle of fifths, the circle turns (`panzoom.ts` slide, `keyGlide.ts`, `main.ts` fitOnce, `rings.ts` turnedRings, F34, F39) | MAP-11 |
 | zoom-pan | Zoom, pan and Back; the zoom kept when the key changes; ⤢ back to the top three rows (centered between the key and its relative) or the whole circle (`panzoom.ts`) | MAP-3, MAP-6, MAP-8, MAP-9, MAP-12, MAP-13 |
-| layers-legend | Layers to show or hide, and the legend of what is shown, kept above the neck (`main.ts`) | MAP-4, LAYOUT-7 |
+| layers-legend | Layers to show or hide (Distances: VL \\| TD₁₂ as one), the color code (Distances with its TD₁₂ or VL menu), and the legend of what is shown, kept above the neck (`main.ts`) | MAP-4, LAYOUT-7, MAP-14, MAP-15 |
 
 ### LAYOUT — Layout and readability
 

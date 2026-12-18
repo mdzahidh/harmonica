@@ -1040,15 +1040,15 @@ export const SCENARIOS = [
       if (!rub) bad.push('no note that rubs found'); else if (!/bend up \d frets? to/.test(rub) || /\+\d/.test(rub)) bad.push(`"${rub}"`);
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'td-words', finding: 'S2, RRA1, RRA5', does: 'In C at Advanced, with color set to TD₁₂: the legend reads "tonal distance (TD₁₂), the app’s own measure", and the TD₁₂ button, the TD₁₂ layer and the legend each say, in their tooltip, that TD₁₂ is tonal distance on the frets, the app\'s own measure, with no log₂, odd limit or Partch. Picking a chord outside the key that is close by (C minor), its panel labels every tonal-distance figure "TD₁₂", never a bare "TD", its "Close by" line carries no definition, and nowhere in the panel or the ⓘ article on TD does the app say what the ear hears.',
+  { name: 'td-words', finding: 'S2, RRA1, RRA5', does: 'In C at Advanced, with color set to Distances (TD₁₂ at first): the legend reads "tonal distance (TD₁₂), the app’s own measure", and the Distances color button, its menu\'s TD₁₂, the Distances switch and the legend each say, in their tooltip, that TD₁₂ is tonal distance on the frets, the app\'s own measure, with no log₂, odd limit or Partch. Picking a chord outside the key that is close by (C minor), its panel labels every tonal-distance figure "TD₁₂", never a bare "TD", its "Close by" line carries no definition, and nowhere in the panel or the ⓘ article on TD does the app say what the ear hears.',
     async run(t) { const bad = [], pg = await t.open('/'); const S = 'TD₁₂ is tonal distance on the frets', M = "this app's own measure";
-      await pg.click('button[data-level=advanced]').catch(() => {}); await pg.click('button[data-c=td]'); await pg.waitForTimeout(150);
+      await pg.click('button[data-level=advanced]').catch(() => {}); await pg.click('button[data-c=dist]'); await pg.waitForTimeout(150);
       const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
       if (!leg.includes('tonal distance (TD₁₂), the app’s own measure')) bad.push(`legend: "${leg.slice(0, 120)}"`);
-      for (const sel of ['button[data-c=td]', 'button.toggle[data-l=td]', '.ckey .cb .k']) {
+      for (const sel of ['button[data-c=dist]', '.dist-menu [data-d=td]', 'button.toggle[data-l=dist]', '.ckey .cb .k']) {
         const tt = (await pg.getAttribute(sel, 'title').catch(() => null)) ?? '';
         if (!tt.includes(S) || !tt.includes(M) || /log₂|odd limit|Partch/.test(tt)) bad.push(`${sel}: tooltip "${tt.slice(0, 80)}"`); }
-      for (const sel of ['button[data-c=td]', 'button.toggle[data-l=td]']) { const l = ((await pg.textContent(sel)) ?? '').trim(); if (l !== 'TD₁₂') bad.push(`${sel} reads "${l}"`); }
+      { const l = ((await pg.textContent('.dist-menu [data-d=td]')) ?? '').trim(); if (l !== 'TD₁₂') bad.push(`the Distances menu's choice reads "${l}"`); }
       const ab = pg.locator('.mapwrap svg g.tri', { hasText: /^Cm( |$)/ }).first();
       if (await ab.count()) { await ab.click({ force: true }); await pg.waitForTimeout(150);
         const txt = await panelText(pg);
@@ -1056,7 +1056,7 @@ export const SCENARIOS = [
         if (!/TD₁₂ \d\.\d\d/.test(txt)) bad.push('the panel shows no TD₁₂ figure');
         if (!/Close by/.test(txt)) bad.push('Cm has no "Close by" line'); else if (/log₂|odd limit|Partch/.test(txt)) bad.push('the panel carries the definition (log₂, odd limit, Partch)');
         if (/by ear|to the ear|for the ear/i.test(txt)) bad.push('the panel says what the ear hears'); } else bad.push('no Cm triangle on the map');
-      await pg.click('button.toggle[data-l=td] ~ .info, .tg:has(button[data-l=td]) .info').catch(() => {}); await pg.waitForTimeout(150);
+      await pg.click('.tg:has(button[data-l=dist]) .info').catch(() => {}); await pg.waitForTimeout(150);
       const pop = ((await pg.textContent('body')) ?? '');
       if (/by ear|to the ear|what the ear hears/i.test(pop)) bad.push('the page says what the ear hears');
       check(!bad.length, some(bad, 6)); } },
@@ -1099,7 +1099,7 @@ export const SCENARIOS = [
       const fs = pg.locator('.mapwrap svg g.note', { hasText: /^F♯/ }).first();
       if (await fs.count()) { await fs.click({ force: true }); await pg.waitForTimeout(150);
         const txt = await panelText(pg); if (!/Outside C major/.test(txt) || /Off the/.test(txt)) bad.push(`F♯: "${txt.slice(0, 80)}"`); } else bad.push('no F♯ on the map');
-      await pg.click('button[data-c=vl]').catch(() => {}); await pg.waitForTimeout(120);
+      await pg.click('.dist-more').catch(() => {}); await pg.click('.dist-menu [data-d=vl]').catch(() => {}); await pg.waitForTimeout(120);
       const leg = ((await pg.textContent('.legend')) ?? '').replace(/\s+/g, ' ');
       if (!/voice-leading distance \(VL, half steps\)/.test(leg) || /in frets|VL, frets/.test(leg)) bad.push(`VL legend: "${leg.slice(0, 120)}"`);
       const b = await t.open('/?view=blues&kb=bluesBasics'); await b.waitForTimeout(250);
@@ -1818,6 +1818,43 @@ export const SCENARIOS = [
       await pb.locator('button.bar').first().click(); await pb.waitForTimeout(200);
       const bt = await pb.evaluate(() => [...document.querySelectorAll('.dock-body .ds-subject .pc')].map(b => (b.getAttribute('aria-pressed') === 'true' ? '*' : '') + b.textContent.trim()).join(' '));
       if (!/minor pentatonic|blues scale/.test(bt) || !/\*A7/.test(bt)) bad.push(`Blues, A7: tabs "${bt}"`);
+      check(!bad.length, some(bad, 6)); } },
+  { name: 'distances', finding: 'F79, F80', does: 'In C major at Intermediate, the bar over the map has one Distances switch (no separate VL or TD₁₂): on, the map reads 1 | 4.0 under Em and 4 | 2.4 under the note E, and its ⓘ explains VL | TD₁₂ on E and Em. Color offers function, major/minor and Distances; Distances colors by TD₁₂, and its menu (a chevron) switches to VL, which the legend then names; Esc closes the menu, and the choice is kept after a reload. At Beginner there is no Distances. The map\'s legend always shows ▲ major and ▼ minor: in their red and blue with major/minor, outlined with function; the Blues legend too.',
+    async run(t) { const bad = [], pg = await t.open('/'); await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(150);
+      const toggles = await pg.$$eval('.layers .toggle', e => e.filter(x => x.getClientRects().length).map(x => x.textContent.trim()));
+      if (!toggles.includes('Distances') || toggles.some(x => x === 'VL' || x === 'TD₁₂')) bad.push(`the bar's switches: ${toggles.join(', ')}`);
+      await pg.click('button.toggle[data-l=dist]'); await pg.waitForTimeout(200);
+      const under = name => pg.evaluate(n => [...document.querySelectorAll('.mapwrap svg g.tri, .mapwrap svg g.note')].map(g => [...g.querySelectorAll('text')].map(x => x.textContent.trim()))
+        .find(ts => ts[0] === n)?.slice(1).join(' ') ?? '', name);
+      const em = await under('Em (iii)'), e = await under('E (3)');
+      if (em !== '1 | 4.0') bad.push(`under Em: "${em}"`);
+      if (!/4 \| 2\.4/.test(e)) bad.push(`under E: "${e}"`);
+      await pg.click('.tg:has(button[data-l=dist]) .info'); await pg.waitForTimeout(150);
+      const pop = ((await pg.textContent('.info-pop')) ?? '').replace(/\s+/g, ' ');
+      if (!/VL \| TD₁₂/.test(pop) || !/Under E, the key’s 3rd, the map reads 4 \| 2\.4/.test(pop) || !/Under Em it reads 1 \| 4\.0/.test(pop)) bad.push(`the ⓘ: "${pop.slice(0, 160)}"`);
+      await pg.keyboard.press('Escape');
+      const colors = await pg.$$eval('.layers .color .seg button[data-c]', e => e.filter(x => x.getClientRects().length).map(x => x.textContent.trim()));
+      if (colors.join(',') !== 'function,major/minor,Distances') bad.push(`Color: ${colors.join(', ')}`);
+      await pg.click('button[data-c=dist]'); await pg.waitForTimeout(150);
+      if (!/tonal distance \(TD₁₂\)/.test(await pg.textContent('.legend'))) bad.push('Distances does not color by TD₁₂ at first');
+      await pg.click('.dist-more'); await pg.waitForTimeout(100);
+      if (!(await pg.isVisible('.dist-menu'))) bad.push('the chevron opens no menu');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+      if (await pg.isVisible('.dist-menu')) bad.push('Esc leaves the menu open');
+      await pg.click('.dist-more'); await pg.click('.dist-menu [data-d=vl]'); await pg.waitForTimeout(150);
+      if (!/voice-leading distance \(VL/.test(await pg.textContent('.legend'))) bad.push('VL from the menu: the legend does not name VL');
+      await pg.reload(); await pg.waitForSelector('svg.map'); await pg.waitForTimeout(200);
+      if (!/voice-leading distance \(VL/.test(await pg.textContent('.legend')) || await pg.getAttribute('button[data-c=dist]', 'aria-pressed') !== 'true') bad.push('after a reload the VL choice is lost');
+      const tris = () => pg.evaluate(() => [...document.querySelectorAll('.legend .item')].filter(i => /^(major|minor)$/.test(i.textContent.trim())).map(i => i.textContent.trim() + ':' + i.querySelector('polygon')?.getAttribute('fill')));
+      await pg.click('button[data-c=fn]'); await pg.waitForTimeout(150);
+      let tr = await tris(); if (tr.length !== 2 || tr.some(x => !x.endsWith(':none'))) bad.push(`function: the legend's triangles ${tr.join(', ') || 'missing'}`);
+      await pg.click('button[data-c=mm]'); await pg.waitForTimeout(150);
+      tr = await tris(); if (tr.length !== 2 || tr.some(x => x.endsWith(':none'))) bad.push(`major/minor: the legend's triangles ${tr.join(', ') || 'missing'}`);
+      await pg.click('button[data-level=beginner]'); await pg.waitForTimeout(150);
+      if (await pg.isVisible('button.toggle[data-l=dist]') || await pg.isVisible('button[data-c=dist]')) bad.push('Beginner is offered Distances');
+      const pb = await t.open('/?view=blues'); await pb.waitForTimeout(200);
+      const bt = await pb.evaluate(() => [...document.querySelectorAll('.legend .item')].filter(i => /^(major|minor)$/.test(i.textContent.trim())).length);
+      if (bt !== 2) bad.push(`the Blues legend shows ${bt} of ▲ major, ▼ minor`);
       check(!bad.length, some(bad, 6)); } },
   { name: 'feedback', finding: 'F76', does: 'In G major at Beginner, type Em, then go to "Send feedback" at the header\'s right: it is in plain view and stands out (the one filled button there, its words and bubble in the fill\'s light ink, at the text\'s size), and it opens the feedback form in a new tab, already filled in with "Key view · G major · Beginner · Em" and this page\'s address, and with the app\'s version and the browser. Switch to the Blues view: the form then says "Blues view". Nothing is sent until the user submits the form.',
     async run(t) { const pg = await t.open('/#7'); await slid(pg);
