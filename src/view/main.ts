@@ -483,8 +483,10 @@ function fitPanels() {
     // the key's column: its title's room (30px), what the neck shows (three lines kept, whatever they say: F20), the
     // table and the modes whole (even where they scroll), and the padding
     // (its content's height, not its box's: the box stretches with the dock)
+    // (the key's notes and lists by their own height, whatever the column's scroll; what the neck shows above them
+    // counted as three lines whatever it says, so the dock keeps its size as chords are picked: F20)
     const tx = dockBody.querySelector<HTMLElement>('.ds-text'), tr = tx?.getBoundingClientRect();
-    const text = (tx && tr ? Math.max(0, ...[...tx.children].map(c => c.getBoundingClientRect().bottom - tr.top + tx.scrollTop)) : 0) + 30 + FOOT_SIDE + 10 + 18;
+    const text = (tx && tr ? Math.max(0, ...[...tx.children].map(c => c.getBoundingClientRect().bottom - tr.top)) : 0) + 30 + FOOT_SIDE + 10 + 18;
     const neckNeed = neckW / 2.89 + NECK_ROW;
     const mapH = map.getBoundingClientRect().height, chromeH = dock.offsetHeight - dockBody.offsetHeight + 10;
     // the map comes first (F33): above the dock it keeps the key's region whole with every name at its readable size
@@ -527,7 +529,7 @@ function fitPanels() {
 }
 /** the key's column, where the dock cuts it, fades at its foot until scrolled to its end */
 function markMore() {
-  const tx = dockBody.querySelector<HTMLElement>('.ds-text');
+  const tx = dockBody.querySelector<HTMLElement>('.ds-side');
   tx?.classList.toggle('more', tx.scrollTop + tx.clientHeight < tx.scrollHeight - 2);
 }
 scaleBox.addEventListener('scroll', markMore, true);

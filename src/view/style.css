@@ -618,23 +618,23 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
    230, is 2.89 times as wide as it is tall; main.ts sets --neck-w so the neck and its row of controls fill the dock's
    height; until it has, 60px is kept for that row). The words beside the neck, not under it, leave the neck the
    dock's whole height (F33). Under 772px inside, all stack: the neck, its words, the key's column */
-.dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: "foot neck" "text neck"; column-gap: var(--gap); row-gap: 10px; align-items: start; }
-.dock-scale > .ds-neck { grid-area: neck; } .dock-scale > .ds-text { grid-area: text; } .dock-scale > .ds-foot { grid-area: foot; }
+.dock-scale { display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "side neck"; column-gap: var(--gap); row-gap: 10px; align-items: start; }
+.dock-scale > .ds-neck { grid-area: neck; } .dock-scale > .ds-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .dock-pane { --gap: 36px; --tw: 248px; --nh: var(--neck-w, calc((var(--dock-body-h, 36dvh) - 60px) * 2.89));
   --cw: calc(100cqw - var(--tw) - var(--gap)); --nw: min(var(--cw), var(--nh)); }
 .dock-scale > .ds-neck { justify-self: center; width: min(100%, max(420px, var(--nw))); }
 @media (min-width: 1101px) {
   .dock-scale { height: calc(var(--dock-body-h, 36dvh) - 18px); }
-  .dock-scale > .ds-text { align-self: stretch; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+  .dock-scale > .ds-side { align-self: stretch; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
   /* the scale's line two lines tall whichever scale or mode is picked: the list of them under it stays put (F74) */
   .ds-foot.of-scale .ds-what { min-height: 2lh; }
   .ds-foot.of-mode .ds-what { min-height: 3lh; }   /* (a mode's line names the key's scale too: up to three lines) */
-  .dock-scale:has(.ds-foot.of-scale) > .ds-text > .ds-title { min-height: calc(2lh + 4px); }   /* the picked scale's heading: one or two lines */
+  :has(> .ds-foot.of-scale) > .ds-text > .ds-title { min-height: calc(2lh + 4px); }   /* the picked scale's heading: one or two lines */
 }
 @container (max-width: 771px) {
-  .dock-scale { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "neck" "foot" "text"; height: auto; row-gap: 0; }
-  .dock-scale > .ds-text { max-height: none; overflow: visible; margin-top: 10px; }
+  .dock-scale { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "neck" "side"; height: auto; row-gap: 0; }
+  .dock-scale > .ds-side { overflow: visible; gap: 0; } .ds-side > .ds-text { margin-top: 10px; }
   .ds-neck { --cw: 100%; --nw: min(100%, var(--nh)); }
   .dock .dock-scale .fd.neck { min-width: 480px; }
 }
@@ -1063,6 +1063,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 .scale-card { position: fixed; z-index: 30; width: 300px; box-sizing: border-box; padding: 10px 12px; overflow-y: auto; overscroll-behavior: contain;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 3px rgba(16, 24, 40, .06); font-size: var(--fs-ui); }
 .scale-card .ds-text { margin-top: 10px; }
+.mg-note { margin: 2px 0 0; font-size: var(--fs-small); color: var(--mute); }
 .dock-scale.crunch { grid-template-columns: minmax(0, 1fr); grid-template-areas: "neck"; }
 /* (its help mark and legend button in a gutter at the neck's left, off the fretboard; main.ts widens --neck-w for it) */
 .dock-scale.crunch > .ds-neck { box-sizing: border-box; padding-left: 38px; }
@@ -1185,12 +1186,12 @@ header { padding: 0 0 6px; }
     gap: 6px; background: transparent; border-radius: var(--radius-sm); font-size: var(--fs-ui); }
   .dock.side:not(.folded) > .dock-bar:hover { background: var(--soft); }
   .dock.side:not(.folded) .dock-bar { border-bottom: 0; }
-  .dock.side:not(.folded) .dock-scale > .ds-foot { margin-top: 30px; }
+  .dock.side:not(.folded) .dock-scale > .ds-side { margin-top: 30px; }   /* (under the dock's title: the column scrolls below it) */
   /* the neck's controls stay whole over a neck narrower than they are: centered, running into the column's margins */
   .dock.side .ds-tools { justify-content: center; }
   .dock.side .ds-tools > * { flex: none; }
   /* the key's column, cut by a short dock: its foot fades, so it reads as one that scrolls (main.ts sets .more) */
-  .ds-text.more { -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); }
+  .ds-side.more { -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent); }
   /* the key's column: its modes in three columns, Major, Minor and Diminished, each over its modes */
   .ds-text .ds-title { margin: 0 0 2px; }
   .ds-text table.smap { margin: 2px 0 4px; }

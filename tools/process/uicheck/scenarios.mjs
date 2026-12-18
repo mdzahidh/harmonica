@@ -1546,7 +1546,7 @@ export const SCENARIOS = [
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'blues-scales-steady', finding: 'F74', does: 'In the Blues view at 1440 × 900 and 1920 × 1080, press each of the three scales under the neck\'s words in turn (minor pentatonic, blues scale, major pentatonic): none of the three buttons moves. In the Key view, picking each mode in turn does not move the list of modes.',
+  { name: 'blues-scales-steady', finding: 'F74', does: 'In the Blues view at 1440 × 900 and 1920 × 1080, press each of the three scales under the neck\'s words in turn (minor pentatonic, blues scale, major pentatonic): none of the three buttons moves. In the Key view, picking each mode in turn does not move the list of modes. With a chord picked in the Blues, the chord\'s line says the chord (grip, numbering, chord scale), the advice on which scale to use is one line under the scales, and both scroll as one column.',
     async run(t) { const bad = [];
       for (const [w, h] of [[1440, 900], [1920, 1080]]) {
         const pg = await t.open('/?view=blues', { viewport: { width: w, height: h } }); await pg.waitForTimeout(500);
@@ -1555,6 +1555,15 @@ export const SCENARIOS = [
         const a0 = await at();
         for (let i = 0; i < 3; i++) { await pg.locator('.modes.blues .mode-chip').nth(i).click(); await pg.waitForTimeout(200); const a = await at(); if (a !== a0) bad.push(`${w}×${h}: pressing scale ${i + 1} moves the buttons (${a0} → ${a})`); }
       }
+      // a chord picked: its line is the chord's (grip, numbering, chord scale); the advice on which scale to use is said
+      // once, under the scales; and the two scroll as one column (F75)
+      const pb = await t.open('/?view=blues', { viewport: { width: 1440, height: 900 } }); await pb.waitForTimeout(400);
+      await pb.locator('button.bar').first().click(); await pb.waitForTimeout(250);
+      const col = await pb.evaluate(() => { const side = document.querySelector('.dock-body .ds-side'), foot = side?.querySelector(':scope > .ds-foot');
+        return { inside: !!foot, scrolls: !!side && getComputedStyle(side).overflowY === 'auto', footTxt: foot?.textContent ?? '', note: document.querySelector('.ds-text .mg-note')?.textContent ?? '' }; });
+      if (!col.inside || !col.scrolls) bad.push('the chord\'s line and the key\'s column are not one scrolling column');
+      if (/players|over all three/i.test(col.footTxt)) bad.push('the chord\'s line still carries the advice on scales');
+      if (!/Over all three chords/.test(col.note)) bad.push('no line on which scale to use under the scales');
       // the Key view's modes alike: picking one does not move the list
       const pk = await t.open('/', { viewport: { width: 1440, height: 900 } }); await pk.waitForTimeout(500);
       const mat = () => pk.$$eval('.ds-text .modes .mode-chip', e => e.map(b => { const r = b.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)}`; }).join(' '));

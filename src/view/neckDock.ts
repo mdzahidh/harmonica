@@ -191,7 +191,10 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     };
     text = H('div', { class: 'ds-text' },
       H('p', { class: 'ds-title' }, H('b', {}, scaleName[0].toUpperCase() + scaleName.slice(1)), ` · ${what}`, info(id)),
-      table, ...(beginner ? [] : [H('p', { class: 'mg-head' }, 'Scales'), H('div', { class: 'modes blues' }, H('div', { class: 'mg-chips' }, ...BLUES_SCALES.map((_, i) => chip(i))))]));
+      table, ...(beginner ? [] : [H('p', { class: 'mg-head' }, 'Scales'), H('div', { class: 'modes blues' }, H('div', { class: 'mg-chips' }, ...BLUES_SCALES.map((_, i) => chip(i)))),
+        // (practice: the major pentatonic's 3rd of the I rubs the IV7's ♭7, C♯ against C in A: over all three chords
+        // the minor pentatonic or the blues scale, RNB4)
+        H('p', { class: 'mg-note' }, 'Over all three chords, the minor pentatonic or the blues scale; over the I, the major pentatonic too.')]));
   } else {
     scaleName = `${modeRoot} ${MODES[modePick][0]}`; showPcs = names.map(pcOf); backPcs = showPcs;
 
@@ -620,9 +623,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
     ? H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl] : [H('span', { class: 'ds-kind' }, 'Chord'), ' ', H('b', {}, c!.name)]), ...grip, ...(grip.length ? [' ·'] : []),
       ...(sc!.outside && !bl ? [' ', H('span', { class: 'warn' }, '(', warnIcon(), `Outside ${keyName})`)] : []),
       ' ', H('span', { class: 'ds-how' }, ...(less ? [`numbered from ${pretty(one)}`]
-        // (the major pentatonic's 3rd of the I rubs the IV's ♭7: over all three only the minor pentatonic and the
-        // blues scale, RNB4)
-        : blDom ? [`numbered from ${pretty(one)} · its chord scale, ${sc!.name.replace(/ \(.*\)$/, '')}, ${sc!.how}; over all three chords players mostly use the minor pentatonic and the blues scale, the major pentatonic over the I`]
+        // (which scale players use over the three chords is said once, with the scales, under the list: F75)
+        : blDom ? [`numbered from ${pretty(one)} · its chord scale, ${sc!.name.replace(/ \(.*\)$/, '')}, ${sc!.how}`]
         : [`numbered from ${pretty(one)} · its scale`, ...(chordModeIx < 0 ? [`, ${sc!.name}, `] : [' ', scaleRef(), ' ']), `is ${sc!.how}`])))
     // (Beginner: the key's scale by its plain name, and no word of numbers the neck does not show there, G16)
     : H('p', { class: 'ds-what' }, ...(pairEl ? [pairEl, ' '] : []), H('span', { class: 'ds-kind' }, 'Scale'), ' ', H('b', {}, cap(beginner && !bl ? `the ${keyName} scale` : scaleName)),
@@ -636,6 +638,8 @@ export function renderDock(el: HTMLElement, o: DockInput) {
 
   // short of room (F62), the words and the key's column go to their floating card and the neck has the dock to itself
   if (sideHost) { el.replaceChildren(H('div', { class: 'dock-scale crunch' }, neck)); sideHost.replaceChildren(foot, text); }
-  else { lastHost?.replaceChildren(); el.replaceChildren(H('div', { class: 'dock-scale' }, text, neck, foot)); }
+  // (beside the neck, what it shows and the key's column are one column, scrolled as one: a long chord's words never
+  // squeeze the rest, F75)
+  else { lastHost?.replaceChildren(); el.replaceChildren(H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, foot, text), neck)); }
   lastHost = sideHost;
 }
