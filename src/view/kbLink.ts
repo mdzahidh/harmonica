@@ -76,10 +76,24 @@ export const svgIcon = (d: string, size = 18) => {
   s.append(S('path', { d, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s;
 };
-/** a closed book: its cover, its spine's band at the foot and a title line, in the text color */
-export const closedBookIcon = (size = 18) => svgIcon('M3.5 3.5a1.2 1.2 0 0 1 1.2-1.2h7.8v9.4H4.7a1.2 1.2 0 0 0-1.2 1.2zM3.5 12.9a1.2 1.2 0 0 0 1.2 1.2h7.8v-2.4M6.4 5.4h3.6', size);
-/** an open book, in the text color */
-export const bookIcon = (size = 18) => svgIcon('M8 4.2C6.6 3 4.4 2.6 1.8 2.8v9.6c2.6-.2 4.8.2 6.2 1.4 1.4-1.2 3.6-1.6 6.2-1.4V2.8C11.6 2.6 9.4 3 8 4.2zM8 4.2v9.6', size);
+/** a closed book, drawn as a little illustration so that no one takes it for anything else (F70): a solid cover
+ *  in the text color with its title in two lines, the cream block of pages at its foot, and a red ribbon marking
+ *  the reader's place */
+export const closedBookIcon = (size = 18) => {
+  const s = S('svg', { viewBox: '0 0 16 16', width: size, height: size, 'aria-hidden': 'true', class: 'bk-closed' });
+  s.append(S('path', { d: 'M2.6 3.1A1.6 1.6 0 0 1 4.2 1.5h9.2v10.4H4.2a1.6 1.6 0 0 0-1.6 1.6z', fill: 'currentColor' }),
+    S('path', { d: 'M2.6 13.5a1.6 1.6 0 0 0 1.6 1.6h9.2v-3.2H4.2a1.6 1.6 0 0 0-1.6 1.6z', class: 'pages', stroke: 'currentColor', 'stroke-width': 1.1, 'stroke-linejoin': 'round' }),
+    S('path', { d: 'M4.6 13.5h8', stroke: 'currentColor', 'stroke-opacity': '.45', 'stroke-width': 0.7 }),
+    S('path', { d: 'M6.3 4.6h4.6M6.3 6.6h3.2', class: 'title', 'stroke-width': 1.1, 'stroke-linecap': 'round' }),
+    S('path', { d: 'M10.6 1.5v4.4l1-.8 1 .8V1.5z', class: 'ribbon' }));
+  return s;
+};
+/** an open book, its two pages with lines of text on them, in the text color */
+export const bookIcon = (size = 18) => {
+  const s = svgIcon('M8 4.2C6.6 3 4.4 2.6 1.8 2.8v9.6c2.6-.2 4.8.2 6.2 1.4 1.4-1.2 3.6-1.6 6.2-1.4V2.8C11.6 2.6 9.4 3 8 4.2zM8 4.2v9.6', size);
+  s.append(S('path', { d: 'M3.6 5.5c1.1-.05 2 .15 2.7.55M3.6 8c1.1-.05 2 .15 2.7.55M9.7 6.05c.7-.4 1.6-.6 2.7-.55M9.7 8.55c.7-.4 1.6-.6 2.7-.55', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.1, 'stroke-linecap': 'round' }));
+  return s;
+};
 
 /** a term in the app's text, linked to its article: a click opens the book where it is told */
 export function term(id: string, text?: string) {

@@ -357,7 +357,7 @@ const homePick = H('span', { class: 'k' }, 'Home');
 const bookBtn = H('button', { type: 'button', class: 'lg-btn bk-btn kb-open', 'aria-pressed': 'false' });
 let bookShown = false;
 const syncBookBtn = () => {
-  bookBtn.replaceChildren(bookShown ? bookIcon(22) : closedBookIcon(22)); bookBtn.setAttribute('aria-pressed', String(bookShown));
+  bookBtn.replaceChildren(bookShown ? bookIcon(24) : closedBookIcon(26)); bookBtn.setAttribute('aria-pressed', String(bookShown));
   bookBtn.setAttribute('aria-label', bookShown ? 'Close the book' : 'Open the book'); bookBtn.title = bookShown ? 'Close the book' : 'Open the book';
 };
 syncBookBtn();
