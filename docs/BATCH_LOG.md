@@ -5,6 +5,33 @@ decisions taken on your behalf and why, tasks shelved and the question each wait
 musical grounds with the reason, and the test results. Review it when you are back; a decision you would have
 made differently becomes a feedback item.
 
+## 2026-12-17 (evening) · Pre-release review (Claude Opus 5.5; one Fable read)
+
+**Tasks done.**
+- **F65 coherence** (1e1ab90): a new test walks every chapter as a Beginner and as an Intermediate reader sees it, and flags any link into a section that level hides. It found four. ch08 no longer sends a Beginner to the Tonnetz history. ch19 says in place why a seventh chord drops its 5. ch22 points the tritone substitute to the ch15 section every level reads.
+- **The Beginner's book, reviewed** (b7d19c3): one Fable read of the tour and chapters 1–9, as a Beginner now sees them. No statement of theory was false, and every number and grip re-derived. Twelve fixes, each checked again here:
+  - a misplaced figure caption (ch04);
+  - a pointer to a warning Chapter 1 never gave (ch05);
+  - the ♭2 is tied to the root (the 7 upside down) and is tense for its roughness, so only the tritone is "remote" (ch05);
+  - the cent defined where a Beginner first meets it (ch06), with a test that a Beginner never meets "¢" unexplained;
+  - bends and extra pressure only raise a note, so they help a low ♭3, not a sharp major 3rd (ch06);
+  - twelve 5ths spell B♯, not C (ch07);
+  - terms used before the Beginner had them: tonic/subdominant/dominant, the commas' names, compensation, the 4th, the 5th-fret chime (ch09, ch07, ch04, ch02, ch01).
+- Earlier today, same batch: articles drop authors' notes (7893923); NECK-3 has its automated test (131a39b); the audit's size check measures the first load (7280f32).
+
+**UI pass.** Laptop 1440×900, 1920×1080, phone; Key and Blues; WebKit and Chromium. Nothing critical.
+- At Beginner, a repeat note on the map is an empty circle with no name. That was a deliberate earlier choice (RR6.19), so it is left as is.
+- The phone layout is still open finding U3.
+
+**For your decision (D2, yours).** The audit's size check had been adding the book, which loads only when opened, to the first load. It now measures the first load itself: **171 KB against the 250 KB budget**, with 369 KB in all once the book is opened. Say if the budget was meant for the total.
+
+**Left open.**
+- Findings U3 (phone), U5 (keyboard), U6 (partly covered), U10, KB-layers: Medium, unchanged.
+- LAYOUT-4 and LAYOUT-5 are judgment items, checked by eye, not by a script.
+- The whole-book Fable read after the weekly reset (chapters 10–23 at Beginner, and every level); Persichetti's terms.
+
+**Tests.** See the final run below. Not deployed: about 80 commits wait for your word (main = 0f18ad4).
+
 ## 2026-12-17 · F60: the book trimmed and reordered (Claude Opus 5.5, five agents for the chapter trims)
 
 **Tasks done.** Breakout B to one page, its derivations to a new lookup entry "The app's measures" (6c07eab); Chapters 19–22 (f54514e), 14–17 (1ad1251), 4–8 (d140c0a), 1–3 (d8ede90), 9–13 and Breakout A (bb84240) trimmed to one style guide, each idea given one home; the reorder: Breakout A a chapter, Chapter 18 split into 19 and 20, 24 chapters, ids kept (abb71e2); the line-length check adjusted to the shorter paragraphs (f0d80ec).
