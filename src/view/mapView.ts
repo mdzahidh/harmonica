@@ -729,10 +729,12 @@ export function renderMap(svg: SVGSVGElement, m: MapModel, enc: Encoding, L: Lay
       const [a, bb] = c.root, q: Pt[] = [c.root, [a, bb + 1], [a + 1, bb]], sev: Pt = [a + 2, bb - 1];
       // (outlined thin, as the Key view outlines its chords: the thick outline is the user's selection alone. Filled in
       // the Key view's major color, F73: each is a major triad with its ♭7 added, and the map's colors mean one thing
-      // in both views; the chord in play at full strength, the other two lighter, F17)
+      // in both views; all three at full strength, and with a bar picked the other two lighter, F17, F73)
       const w = FS * 0.12, cp = q.map(P);
       const cx = (cp[0][0] + cp[1][0] + cp[2][0]) / 3, cy = (cp[0][1] + cp[1][1] + cp[2][1]) / 3;
-      gBluesBase.append(S('polygon', { class: 'bchord', points: pts(q), fill: MAJOR_FILL, 'fill-opacity': c.current ? 1 : 0.5, stroke: 'var(--mute)', 'stroke-width': w, 'stroke-linejoin': 'round' }));
+      // (on a solid base of the map's ground: the map under it, its own name for the triangle, never shows through)
+      gBluesBase.append(S('polygon', { points: pts(q), fill: 'var(--map-bg)' }));
+      gBluesBase.append(S('polygon', { class: 'bchord', points: pts(q), fill: MAJOR_FILL, 'fill-opacity': c.current || !b.chords.some(x => x.current) ? 1 : 0.45, stroke: 'var(--mute)', 'stroke-width': w, 'stroke-linejoin': 'round' }));
       if (has.has(id(sev))) gBluesBase.append(S('line', { x1: cp[2][0], y1: cp[2][1], x2: P(sev)[0], y2: P(sev)[1], stroke: 'var(--mute)',
         'stroke-width': beginner ? w * 1.5 : w * 2.4, 'stroke-linecap': 'round', 'stroke-dasharray': beginner ? 'none' : `0 ${FS * 0.75}` }));
       if (has.has(id(sev))) sevens.push(sev);

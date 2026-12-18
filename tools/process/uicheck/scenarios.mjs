@@ -1546,7 +1546,7 @@ export const SCENARIOS = [
       await pg.click('button[data-m="blues"]'); await pg.waitForTimeout(400); await zoomIn();
       await pg.click('button[data-m="key"]'); await pg.waitForTimeout(400); await same('Blues → Key (circle)');
       check(!bad.length, bad.join(' · ')); } },
-  { name: 'views-same-zoom', finding: 'F72', does: 'With G picked in C major (the panel open), switch to the Blues and back, at 1440 × 900 and 1920 × 1080: both views open at the same zoom (a triangle is as large in both), so the switch does not zoom in or out. The blues chords are in the Key view\'s major color, lighter, the chord of a bar picked at full strength.',
+  { name: 'views-same-zoom', finding: 'F72', does: 'With G picked in C major (the panel open), switch to the Blues and back, at 1440 × 900 and 1920 × 1080: both views open at the same zoom (a triangle is as large in both), so the switch does not zoom in or out. The blues chords are in the Key view\'s major color, all at full strength, on a solid base; with a bar picked the other two lighter.',
     async run(t) { const bad = [];
       for (const [w, h] of [[1440, 900], [1920, 1080]]) {
         // (the panel open in both: the Blues shows its panel, and an open panel narrows the map and the neck)
@@ -1563,7 +1563,11 @@ export const SCENARIOS = [
       const kp = await t.open('/'); await kp.waitForTimeout(300);
       const major = await kp.evaluate(() => [...document.querySelectorAll('svg.map g.tri')].find(g => /\(I\)/.test(g.textContent))?.querySelector('polygon.fill')?.getAttribute('fill'));
       if (fills.length !== 3 || fills.some(([f]) => f !== major)) bad.push(`the blues chords are not in the Key view's major color (${major}): ${JSON.stringify(fills)}`);
-      if (fills.filter(([, o]) => o === 1).length) bad.push('a blues chord is at full strength with no bar picked');
+      if (fills.some(([, o]) => o !== 1)) bad.push('with no bar picked, a blues chord is not at full strength (faint)');
+      // (on a solid base: the map's own name for the triangle, dimmed under it, never shows through the lighter fill)
+      const solid = await pg.$$eval('svg.map .bchord', e => e.every(p => { const b = p.previousElementSibling;
+        return b?.getAttribute('points') === p.getAttribute('points') && !b.getAttribute('fill-opacity') && getComputedStyle(b).fill === getComputedStyle(document.querySelector('svg.map')).getPropertyValue('--map-bg').trim().replace(/^#(..)(..)(..)$/, (_, r, g, bb) => `rgb(${parseInt(r, 16)}, ${parseInt(g, 16)}, ${parseInt(bb, 16)})`); }));
+      if (!solid) bad.push('a blues chord has no solid base: the map under it shows through');
       await pg.locator('button.bar').nth(4).click(); await pg.waitForTimeout(200);   // (bar 5: D7)
       const on = await pg.$$eval('svg.map .bchord', e => e.filter(p => +p.getAttribute('fill-opacity') === 1).length);
       if (on !== 1) bad.push(`with a bar picked, ${on} blues chords at full strength, not the one in play`);

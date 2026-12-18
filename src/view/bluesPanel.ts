@@ -166,7 +166,7 @@ function miniMap(root: string, cur: BluesChord | null, ring: 'minor' | 'major' |
   const chords = [[-1, 'IV7'], [0, 'I7'], [1, 'V7']] as const;
   for (const [r, num] of chords) {
     const tri = [at(r, 0), at(r + 1, 0), at(r, 1)], on = cur?.numeral === num;
-    s.append(S('polygon', { points: tri.map(p => p.join()).join(' '), fill: MAJOR_FILL, 'fill-opacity': on || !cur ? 1 : 0.5, stroke: 'var(--map-ink)', 'stroke-width': on ? 2.6 : 1.6, 'stroke-linejoin': 'round' }));
+    s.append(S('polygon', { points: tri.map(p => p.join()).join(' '), fill: MAJOR_FILL, 'fill-opacity': on || !cur ? 1 : 0.45, stroke: 'var(--map-ink)', 'stroke-width': on ? 2.6 : 1.6, 'stroke-linejoin': 'round' }));
     const [f, g] = [at(r + 1, 0), at(r + 2, -1)];
     s.append(S('line', { x1: f[0], y1: f[1], x2: g[0], y2: g[1], stroke: 'var(--map-ink)', 'stroke-width': 2.4, 'stroke-dasharray': '0 6', 'stroke-linecap': 'round' }));
     const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3 + 4;
