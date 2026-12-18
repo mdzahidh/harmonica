@@ -636,7 +636,7 @@ table.smap tr.iv td small { display: block; font-size: var(--fs-caption); color:
   .ds-neck { --cw: 100%; --nw: min(100%, var(--nh)); }
   .dock .dock-scale .fd.neck { min-width: 480px; }
 }
-.ds-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+.ds-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 4px; }
 .ds-tools { flex-wrap: nowrap; white-space: nowrap; height: 28px; }   /* the same height with or without its buttons: the neck under it never moves */
 .ds-tools .seg, .ds-head .seg { display: inline-flex; }
 .ds-foot { display: flex; flex-direction: column; gap: 2px; }
@@ -1045,7 +1045,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the neck's subject (F77), first in the row over it: the chord in its symbol, or a move's two chords, source
    first, each in its color on the map (the selection near-black, the other chord the moves' blue), or the scale; the
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
-.ds-subject { display: flex; align-items: center; gap: 6px; height: 28px; margin: 4px 0 2px; white-space: nowrap; }
+.ds-subject { display: flex; align-items: center; gap: 6px; height: 28px; margin: 2px 0 0; white-space: nowrap; }
 .ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 4px 12px; height: 28px; box-sizing: border-box;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
   display: inline-flex; align-items: center; gap: 5px; }

@@ -1273,7 +1273,8 @@ export const SCENARIOS = [
       await pg.keyboard.press('Escape'); await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150);
       await pg.locator('.mapwrap .gd-links button').first().click(); await pg.waitForTimeout(200); const kb = await closes(pg);
       for (const c of [...pop, ...kb]) if (!c.shared || c.w !== 28 || c.icon !== 16) bad.push(`"${c.label}": ${c.shared ? '' : 'not the shared close button, '}${c.w}px with a ${c.icon}px icon`);
-      if (!pop.length || !kb.length) bad.push(`close buttons found: ${pop.length} on the ⓘ, ${kb.length} on the knowledge base`);
+      // (the book opens floating from a help card's topic, F78, and has no ✕ there: its icon closes it, KB-19)
+      if (!pop.length) bad.push('no close button on the ⓘ');
       check(!bad.length, bad.join(' · ')); } },
 
   { name: 'laptop-sizes', finding: 'U4', does: 'On a laptop\'s window (1280 × 690, 1366 × 650, 1440 × 790 and 1536 × 860: a 13" to 15" screen less the browser\'s own bars), in C major at Intermediate, type G7: the page does not scroll sideways; the key\'s six chords, C (I) to Am (vi), are each whole on the map above the neck, their names at the readable size, with nothing over them (the legend, the help, the zoom buttons); and the neck is whole in its dock, its dots at least 8.5px across (the neck is drawn no narrower than 420px, where they are 8.7px).',

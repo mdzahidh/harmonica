@@ -637,7 +637,7 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   const left = gripNow && c ? c.formula.filter((_, i) => !sounded.has(pcOf(c.notes[i]))) : [];
   const lines: (string | Node)[][] = [];
   if (v === 'chord') {
-    if (gripNow) lines.push([H('span', { class: 'ds-grip' }, `${cap(fretString(gripNow))}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
+    if (gripNow) lines.push([H('span', { class: 'ds-grip' }, `${fretString(gripNow)}, ${isStandard(gripNow.frets) ? 'a standard grip' : 'a shape that fits'}${left.length ? `, without its ${left.map(ordinal).join(' and ')}` : ''}`)]);
     lines.push([`Its notes: ${c!.notes.map(pretty).join(' ')}`]);
     if (outside) lines.push([H('span', { class: 'warn' }, warnIcon(), `Outside ${keyName}`)]);
     else if (beginner) lines.push([`In ${keyName}`]);
