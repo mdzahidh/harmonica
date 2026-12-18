@@ -2,6 +2,7 @@
 // (src/core, locked); everything here is the shell around them. The map starts bare: each mark the
 // book draws on top of the lattice is a layer you show or hide, and the legend lists only what is shown.
 import { count, startCounting } from './analytics';
+import { feedbackUrl } from './feedback';
 import { popup } from './popup';
 import { NAMES, fret, mod, name, names, tri, type Pt, type Row } from '../core/cd';
 import { DEFAULT_ENCODING, cmapAt, levelText, levelsShown, type Encoding } from '../core/colour';
@@ -404,10 +405,21 @@ function syncLevel() {
 }
 syncLevel();
 
+// feedback (F76): a link to Zahid's form, filled in with what the user is looking at as they click
+const fbIcon = S('svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' });
+fbIcon.append(S('path', { d: 'M2.5 3.5h11v7.5h-6.5l-3.5 2.5v-2.5h-1z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
+const fbLink = H('a', { class: 'fb-link', target: '_blank', rel: 'noopener', href: '#',
+  title: 'Report a mistake, a bug or an idea (opens a short form; no account needed)' }, fbIcon, 'Feedback');
+const where = () => settings.mode === 'blues'
+  ? { view: 'blues' as const, level: settings.level, place: `blues in ${bluesRoot()}`, picked: bluesChord === null ? '' : blues(bluesRoot()).chords[bluesChord].name, address: location.href }
+  : { view: 'key' as const, level: settings.level, place: keyName(), picked: (s => s.kind === 'none' ? '' : stopName(s))(current()), address: location.href };
+const fillFeedback = () => { fbLink.href = feedbackUrl(where(), navigator.userAgent); };
+for (const ev of ['pointerdown', 'focus', 'click'] as const) fbLink.addEventListener(ev, fillFeedback);
+
 app.append(
   // one bar: the title, the two views, then the home key; the knowledge base at its right
   H('header', {}, H('div', { class: 'brand' }, H('div', { class: 'name' }, H('h1', {}, 'Tonnetz'), H('p', { class: 'tagline' }, 'a map of harmony for guitar')), modeSeg, H('div', { class: 'pick' }, homePick, rootBtns, keyGrid)),
-    H('div', { class: 'hd-tools' }, levelSeg, levelHint)),
+    H('div', { class: 'hd-tools' }, levelSeg, levelHint, fbLink)),
   toolbar, stage);
 
 // side by side (wide screens), each panel scrolls by itself and is never taller than the window below its

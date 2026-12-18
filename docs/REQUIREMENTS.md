@@ -45,6 +45,7 @@ Aliases (files in `tests/`):
 | kb-book | tests/kbBook.test.ts | kb-link | tests/kbLink.test.ts |
 | td12 | tests/td12.test.ts | type-scale | tests/typeScale.test.ts |
 | analytics | tests/analytics.test.ts | | |
+| feedback | tests/feedback.test.ts | | |
 
 **Rules:**
 - Every feature change adds or changes requirements here, with tests, in the same change.
@@ -292,8 +293,9 @@ Aliases (files in `tests/`):
 | PLAT-1 | The app works the same in Safari's engine and Chrome's: every ui-check scenario passes in both. | G9 | M | ✅ | `ui-check: first-load`, `ui-check: sweep-no-errors` |
 | PLAT-2 | Safari itself, and a real phone, are checked before a release. | G9 | S | ⬜ | manual: Safari on macOS and iOS |
 | PLAT-3 | The app's text uses American spelling. | G9 | C | 🟡 | `audit: spelling` |
-| PLAT-5 | The app is a pure browser app: one static page with no server behind it, which works offline once loaded and sends nothing anywhere but the anonymous visit count of PLAT-6 (ARCH §7, D1). | G10, G9 | M | ✅ | `audit: offline`, `ui-check: first-load` |
+| PLAT-5 | The app is a pure browser app: one static page with no server behind it, which works offline once loaded and sends nothing anywhere but the anonymous visit count of PLAT-6 (ARCH §7, D1); the feedback form of PLAT-7 is a link the user follows. | G10, G9 | M | ✅ | `audit: offline`, `ui-check: first-load` |
 | PLAT-6 | Anonymous visit counts (Zahid, 2026-12-17; ARCH D3): on the published site only, a cookieless counter (Umami Cloud) counts one page view per visit and three kinds of action: opening the book, switching to the Key or the Blues view, changing the level. Nothing personal, typed, picked or played is sent; no cookie is set, so no consent banner is needed. A local run, a test or a build served elsewhere loads nothing; a blocked or failing counter never breaks the app. | G10, G9 | S | ✅ | `analytics: a local run, a test or a build served elsewhere loads no counter and sends nothing`, `analytics: the published site loads the counter once: its id, no auto-tracking of address changes, its own domain only`, `analytics: an action is counted by its name alone, and counting never breaks the app (no counter, or one that throws)`, `audit: offline` |
+| PLAT-7 | Feedback (Zahid, 2026-12-18; F76): a Feedback link at the header's right opens Zahid's form in a new tab, which anyone can send without an account (an email for a reply optional) and only he can read. The form comes filled in with what the user was looking at (the view, the key, the level, the chord or note picked, the address that reopens it) and the app's version and browser, so a report can be reproduced however it is worded. The app itself sends nothing. | G1, G9 | S | ✅ | `feedback: the report names the view, the key, the level, what is picked and the address that reopens it`, `feedback: the browser and system in a few words`, `feedback: the link is the form with its two answers filled in, and nothing else is sent`, `ui-check: feedback`, `audit: offline` |
 | PLAT-4 | The process map itself is sound: every requirement serves a goal and belongs to a feature, and every link names a test that exists. | G1, G9 | M | ✅ | `process: the map from goals to tests`, `audit: map` |
 
 ## G10: Fast and light

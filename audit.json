@@ -118,6 +118,10 @@
     "cloud.umami.is": {
       "file": "src/view/analytics.ts",
       "why": "anonymous visit counts, no cookie, on the published site only (Zahid, 2026-12-17)"
+    },
+    "docs.google.com": {
+      "file": "src/view/feedback.ts",
+      "why": "the feedback form, a link the user follows; the app itself sends nothing (Zahid, 2026-12-18, F76)"
     }
   }
 }

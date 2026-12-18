@@ -1764,4 +1764,21 @@ export const SCENARIOS = [
         if (Math.abs(u[2] - w[2]) > w[2] * 0.001) bad.push('the zoom changes as the circle turns'); }
       check(!bad.length, bad.join(' · ')); } },
 
+  { name: 'feedback', finding: 'F76', does: 'In G major at Beginner, type Em, then go to Feedback at the header\'s right: it is in plain view, its bubble drawn in the text\'s color at the text\'s size, and it opens the feedback form in a new tab, already filled in with "Key view · G major · Beginner · Em" and this page\'s address, and with the app\'s version and the browser. Switch to the Blues view: the form then says "Blues view". Nothing is sent until the user submits the form.',
+    async run(t) { const pg = await t.open('/#7'); await slid(pg);
+      await pg.click('button[data-level=beginner]'); await type(pg, 'Em'); await pg.waitForTimeout(100);
+      const a = pg.locator('header a.fb-link'); check(await a.isVisible(), 'no Feedback link in the header');
+      const look = await a.evaluate(e => { const r = e.getBoundingClientRect(), i = e.querySelector('svg').getBoundingClientRect();
+        return { inView: r.right <= innerWidth && r.bottom <= innerHeight && r.width > 0, icon: i.width, target: r.height, ink: getComputedStyle(e).color === getComputedStyle(document.body).color,
+          tab: e.target === '_blank' && /noopener/.test(e.rel), cursor: getComputedStyle(e).cursor }; });
+      check(look.inView, 'the Feedback link is off the screen'); check(look.icon >= 14, `its bubble is ${look.icon}px, under 14px`);
+      check(look.target >= 24, `its target is ${look.target}px tall`); check(look.ink, 'it is not in the text\'s color'); check(look.tab, 'it does not open in a new tab');
+      check(look.cursor === 'pointer', 'no pointer cursor');
+      await a.focus(); const q = await a.evaluate(e => [...new URL(e.href).searchParams.values()]);
+      check(new URL(await a.getAttribute('href')).host === 'docs.google.com', 'it does not go to the form');
+      check(q.some(v => v.startsWith('Key view · G major · Beginner · Em · ') && v.endsWith('#7')), `the page is not filled in: ${q.join(' | ')}`);
+      check(q.some(v => /^Tonnetz \S+ · (Safari|Chrome)/.test(v)), `the app and browser are not filled in: ${q.join(' | ')}`);
+      await pg.click('header .tabs button[data-m=blues]'); await pg.waitForTimeout(150);
+      await a.focus(); const b = await a.evaluate(e => [...new URL(e.href).searchParams.values()]);
+      check(b.some(v => v.startsWith('Blues view · blues in ')), `the Blues view is not named: ${b.join(' | ')}`); } },
 ];

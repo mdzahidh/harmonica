@@ -231,3 +231,8 @@ network use": `src/view/analytics.ts` loads it only when the page is served from
 runs, tests and the ui-check send nothing; the audit's `offline` check allows that host in that file alone
 (`audit.json` `allowed_hosts`). Google Analytics was considered and set aside: it sets cookies, which in the EU
 and UK need a consent banner, and its script is many times larger.
+
+**Feedback (2026-12-18, F76):** the Feedback link (`src/view/feedback.ts`) opens Zahid's Google Form in a new tab,
+filled in by its address with what the user is looking at and the app's version (`__BUILD__`, the package version and
+commit, set in `vite.config.ts`) and browser. It is a link the user follows, not network use by the app: nothing
+reaches the form until the user submits it. The audit's `offline` check allows `docs.google.com` in that file alone.

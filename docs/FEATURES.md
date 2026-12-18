@@ -206,6 +206,7 @@ these tables, so keep the format exactly.
 | us-spelling | American spelling in the app's text | PLAT-3 |
 | static-app | One static page, no server, nothing sent anywhere but an anonymous visit count | PLAT-5 |
 | visit-count | Anonymous, cookieless visit and use counts on the published site, for Zahid | PLAT-6 |
+| feedback | A Feedback link to a short form (no account; email optional), filled in with what the user was looking at, private to Zahid | PLAT-7 |
 | process-map | This map, kept sound by a test and an audit check | PLAT-4 |
 
 ### PERF — Speed and weight
