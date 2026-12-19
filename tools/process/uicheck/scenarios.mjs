@@ -548,7 +548,7 @@ export const SCENARIOS = [
       if (await pg.isVisible('.scale-card')) bad.push('a click outside does not close the scale\'s card');
       check(!bad.length, some(bad, 6)); } },
 
-  { name: 'book-tab', finding: 'F62', does: 'On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Details and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Details; Details shows the chord\'s panel, Book the book again where it was; its scrollbar is at its right and it has no drag edge of its own (the panel\'s edge sizes it); unpinned, the book floats over the map, the tabs go, and its scrollbar and drag edge are as before.',
+  { name: 'book-tab', finding: 'F62, F84', does: 'With the book pinned and Details in front, a help card\'s topic brings the Book tab to the front, on that topic (F84). On a 1440 × 790 laptop, the book pinned goes into the right panel as a tab: the panel shows the tabs Details and Book, widens to the book\'s width (the map keeping 700px), and holds the book with its search and Contents · Reading. A chord picked on the map leaves the book in front and puts a dot on Details; Details shows the chord\'s panel, Book the book again where it was; its scrollbar is at its right and it has no drag edge of its own (the panel\'s edge sizes it); unpinned, the book floats over the map, the tabs go, and its scrollbar and drag edge are as before.',
     async run(t) { const bad = [];
       const pg = await t.open('/', { viewport: { width: 1440, height: 790 }, init: () => localStorage.setItem('tonnetz-book-pinned', '1') });
       await pg.click('.mapwrap > .bk-btn'); await pg.waitForSelector('html.kb-tabbed', { timeout: 5000 }).catch(() => bad.push('pinned on a laptop, the book is not a tab of the panel'));
@@ -569,6 +569,13 @@ export const SCENARIOS = [
       await pg.click('.rc-tab:has-text("Details")'); await pg.waitForTimeout(250);
       if (await pg.isVisible('aside.kb')) bad.push('Details does not bring the panel in front');
       if (!/Dm/.test((await pg.textContent('aside.panel')) ?? '')) bad.push('Details does not show the chord picked');
+      // (F84) with Details in front, a help card's topic brings the Book tab to the front, on that article
+      await pg.click('.mapwrap > .guide .gd-head'); await pg.waitForTimeout(150);
+      { const at = () => pg.evaluate(() => (document.querySelector('.kb-page h2')?.textContent ?? '') + '|' + (document.querySelector('.kb-list [aria-current="true"]')?.textContent ?? ''));
+        const before = await at(), lk = pg.locator('.mapwrap .gd-links button').first(), want = ((await lk.textContent()) ?? '').trim(); await lk.click(); await pg.waitForTimeout(300);
+        if (!(await pg.isVisible('aside.kb')) || await pg.getAttribute('.rc-tab:has-text("Book")', 'aria-pressed') !== 'true') bad.push('pinned, with Details in front, a help card\'s topic does not bring the Book tab to the front');
+        else if (await at() === before) bad.push(`the book did not turn to "${want}"`); }
+      await pg.click('.rc-tab:has-text("Details")'); await pg.waitForTimeout(250);
       await pg.click('.rc-tab:has-text("Book")'); await pg.waitForTimeout(250);
       if (!(await pg.isVisible('aside.kb'))) bad.push('Book does not bring the book back');
       // pinned, the book is part of the layout, not a floating window: Esc leaves it open (F66)

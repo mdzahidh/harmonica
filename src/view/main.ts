@@ -276,6 +276,8 @@ function setFront(book: boolean) {
 }
 tabDetails.addEventListener('click', e => { e.stopPropagation(); setFront(false); });
 tabBook.addEventListener('click', e => { e.stopPropagation(); setFront(true); });
+// an article opened while the book is pinned: its tab to the front, the panel unfolded (F84)
+addEventListener('kb-front', () => { if (!bookTab) return; if (!panelOpen) setPanel(true); if (!bookFront) setFront(true); });
 addEventListener('kb-tab', e => {
   bookTab = (e as CustomEvent<boolean>).detail; rcTabs.hidden = !bookTab;
   if (bookTab && !panelOpen) setPanel(true);

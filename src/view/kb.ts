@@ -318,6 +318,9 @@ export function open(id?: string, push = true, redraw = false) {
   const samePage = !redraw && !fresh && pageOf(current) === pageOf(next) && next !== START;
   current = next;
   drawer.hidden = false; placeFloat();
+  // pinned, the book is a tab of the right panel: an article opened from anywhere brings that tab to the front (F84);
+  // a redraw (the level changed) leaves the panel as it is
+  if (inTab && !redraw) dispatchEvent(new Event('kb-front'));
   const floating = document.documentElement.classList.contains('kb-float');
   scrim.hidden = floating;
   document.documentElement.classList.toggle('kb-on', !floating);
