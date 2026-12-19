@@ -1240,3 +1240,15 @@ header { padding: 0 0 6px; }
 
 /* the chord's controls start under its tab (F82): placed by neckDock, not centered */
 .dock .ds-neck > .ds-tools, .dock.side .ds-neck > .ds-tools { justify-content: flex-start; box-sizing: border-box; }
+
+/* the small-screen notice (F86): over everything, at once; one title, one line, a way past it */
+.small-screen { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg); }
+.small-screen[hidden] { display: none; }
+html.ss-on, html.ss-on body { overflow: hidden; }
+.ss-card { max-width: 380px; text-align: center; color: var(--ink); }
+.ss-card svg { color: var(--ink); }
+.ss-card h2 { margin: 14px 0 8px; font-size: 26px; line-height: 1.2; font-weight: 800; }
+.ss-card p { margin: 0 0 22px; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+.ss-go { font: inherit; font-size: 15px; color: var(--accent); background: none; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  padding: 9px 16px; cursor: pointer; }
+.ss-go:hover { background: var(--soft); }

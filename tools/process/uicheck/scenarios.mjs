@@ -1892,6 +1892,23 @@ export const SCENARIOS = [
         const all = await pg.evaluate(() => document.querySelector('.dock-body .boxlab.all')?.getAttribute('aria-pressed'));
         if (!on.includes('Triads') || !on.includes('3–1') || all !== 'true') bad.push(`Chapter 18\'s Show me: pressed ${on.join(', ')}; All boxes ${all}`); }
       check(!bad.length, some(bad, 4)); } },
+  { name: 'small-screen', finding: 'F86', does: 'On a phone (390 × 844) a notice covers the app at once: "Tonnetz needs a bigger screen", a laptop or desktop at least 1280 × 720, best at 1920 × 1080. "Continue anyway" lets the visitor in, and the notice stays away for the visit (after a reload too). A laptop\'s window (1280 × 690, 1366 × 650) never sees it. A window too narrow (1000 × 800) gets it, and loses it once widened.',
+    async run(t) { const bad = [], pg = await t.open('/', { viewport: PHONE, mobile: true }); await pg.waitForTimeout(300);
+      const st = p => p.evaluate(() => { const e = document.querySelector('.small-screen'); if (!e || e.hidden) return null; const r = e.getBoundingClientRect();
+        return { text: e.textContent.replace(/\s+/g, ' '), covers: r.left <= 0 && r.top <= 0 && r.width >= innerWidth && r.height >= innerHeight }; });
+      let n = await st(pg);
+      if (!n) bad.push('a phone gets no notice');
+      else { if (!/Tonnetz needs a bigger screen/.test(n.text) || !/1280 × 720/.test(n.text) || !/1920 × 1080/.test(n.text)) bad.push(`the notice says "${n.text}"`);
+        if (!n.covers) bad.push('the notice does not cover the screen');
+        await pg.click('.ss-go'); await pg.waitForTimeout(150); if (await st(pg)) bad.push('"Continue anyway" does not let the visitor in');
+        await pg.reload(); await pg.waitForTimeout(300); if (await st(pg)) bad.push('after "Continue anyway" a reload brings the notice back'); }
+      for (const vp of [{ width: 1280, height: 690 }, { width: 1366, height: 650 }]) { const p = await t.open('/', { viewport: vp }); await p.waitForTimeout(200);
+        if (await st(p)) bad.push(`a ${vp.width} × ${vp.height} window gets the notice`); await p.close().catch(() => {}); }
+      const w = await t.open('/', { viewport: { width: 1000, height: 800 } }); await w.waitForTimeout(200);
+      if (!(await st(w))) bad.push('a 1000px window gets no notice');
+      await w.setViewportSize({ width: 1300, height: 800 }); await w.waitForTimeout(200);
+      if (await st(w)) bad.push('widened to 1300px, the window keeps the notice');
+      check(!bad.length, some(bad, 6)); } },
   { name: 'feedback', finding: 'F76', does: 'In G major at Beginner, type Em, then go to "Send feedback" at the header\'s right: it is in plain view and stands out (the one filled button there, its words and bubble in the fill\'s light ink, at the text\'s size), and it opens the feedback form in a new tab, already filled in with "Key view · G major · Beginner · Em" and this page\'s address, and with the app\'s version and the browser. Switch to the Blues view: the form then says "Blues view". Nothing is sent until the user submits the form.',
     async run(t) { const pg = await t.open('/#7'); await slid(pg);
       await pg.click('button[data-level=beginner]'); await type(pg, 'Em'); await pg.waitForTimeout(100);

@@ -35,6 +35,7 @@ import { keyGlide } from './keyGlide';
 import { carriedFrom, mapBox, ringBox, ringGeometry, ringModel, ringTurnDeg, stripGeometry, stripModel, tonicK, turnedRings, type RingGeo } from './rings';
 import { H, S, HOME, closeButton, homeStar } from './svg';
 import './style.css';
+import { smallScreenNotice } from './smallScreen';
 
 
 type Home = [number, '' | 'm'];
@@ -1550,3 +1551,6 @@ startCounting();
     if (best) selectNote([best.a, best.b]);
   }
 }
+
+// (F86) this version is made for a laptop or a desktop: a screen or window clearly too small gets a notice first
+smallScreenNotice();
