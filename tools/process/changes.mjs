@@ -5,7 +5,7 @@
 //             when it is in src/core
 //   wiring    a module that builds the page (it touches document, or draws with H/S): the UI smoke scenarios
 //   drawing   styles and SVG drawing: the smoke scenarios in Safari's engine as well (WebKit draws differently)
-//   kb        an article: the knowledge-base tests and the article scenario
+//   kb        an article or a book chapter: the knowledge-base and book tests, the text snapshot, the article scenario
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { ROOT } from './lib.mjs';
@@ -23,7 +23,7 @@ export function classify(files) {
   const k = { pure: [], wiring: [], drawing: [], kb: [], core: false, physics: false, tests: [], process: [], other: [] };
   for (const f of files) {
     if (f.startsWith('src/core/')) { k.pure.push(f); k.core = true; if (f === 'src/core/physics.ts') k.physics = true; }
-    else if (f.startsWith('src/kb/')) k.kb.push(f);
+    else if (f.startsWith('src/kb/') || /^src\/book\/.*\.md$/.test(f)) k.kb.push(f);   // (the book's chapters are text too: UX.9)
     else if (DRAWING.test(f)) k.drawing.push(f);
     else if (f.startsWith('src/')) (touchesPage(f) ? k.wiring : k.pure).push(f);
     else if (f.startsWith('tests/')) k.tests.push(f);

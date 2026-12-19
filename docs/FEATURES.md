@@ -160,7 +160,7 @@ these tables, so keep the format exactly.
 | Feature | What you can use | Requirements |
 |---|---|---|
 | desktop-layout | Map, panel and neck on one desktop screen, each readable (`main.ts`, `style.css`) | LAYOUT-1, LAYOUT-4 |
-| laptop-layout | The same on a laptop (and, on a screen or window too small, a notice that says what it needs: F86)'s window down to 1280 × 690 and 1366 × 650: one header row, one toolbar row over the map and the panel, the dock's words beside the neck, the dock sized so the map keeps the key's region readable, the legend a card from its button, closed at first, as the help mark's (F66); the height shared so the neck's picked notes read as large as the map's smallest names, each legend's button under its help mark (F62) (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8, LAYOUT-9, LAYOUT-10, LAYOUT-11, LAYOUT-12, LAYOUT-13, LAYOUT-14, PLAT-8 |
+| laptop-layout | The same on a laptop's window down to 1280 × 690 and 1366 × 650 (and, on a screen or window too small, a notice that says what it needs: F86): one header row, one toolbar row over the map and the panel, the dock's words beside the neck, the dock sized so the map keeps the key's region readable, the legend a card from its button, closed at first, as the help mark's (F66); the height shared so the neck's picked notes read as large as the map's smallest names, each legend's button under its help mark (F62) (`main.ts`, `style.css`, `neckDock.ts`) | LAYOUT-8, LAYOUT-9, LAYOUT-10, LAYOUT-11, LAYOUT-12, LAYOUT-13, LAYOUT-14, PLAT-8, LAYOUT-15, LAYOUT-16, LAYOUT-17 |
 | phone-layout | The same on a phone | LAYOUT-2 |
 | tablet-layout | The same on a tablet | LAYOUT-3 |
 | neck-readability | Chord, notes, strings, box, intervals and fingers readable together on the neck | LAYOUT-5, LAYOUT-6 |
@@ -188,7 +188,7 @@ these tables, so keep the format exactly.
 |---|---|---|
 | one-name | One name per concept | UXC-1 |
 | one-color | One color per meaning | UXC-2 |
-| one-control | One look and behavior per kind of control: one close button (`svg.ts`), drawn icons for the zoom; one spinner; seldom-changed settings remembered one way | UXC-3, UXC-4, UXC-5 |
+| one-control | One look and behavior per kind of control, one result from every way in, a control that does its whole job, one control per choice: one close button (`svg.ts`), drawn icons for the zoom; one spinner; seldom-changed settings remembered one way | UXC-3, UXC-4, UXC-5, UXC-6, UXC-7, UXC-8 |
 
 ### FAM — Familiar
 

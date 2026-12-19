@@ -20,6 +20,13 @@ describe('the check picker', () => {
     expect(k.wiring).toEqual(['src/view/chordPanel.ts']); expect(k.pure).toEqual(['src/core/physics.ts', 'src/view/plainWords.ts']);
     expect(k.tests).toEqual(['tests/kb.test.ts']); expect(k.process).toEqual(['tools/process/lib.mjs']);
   });
+  it('UX.9: a book chapter is text, as an article is, so its book tests run (not traced by vitest related)', () => {
+    const k = classify(['src/book/ch19-a-chords-own-scale.md', 'src/kb/keyNeck.md', 'src/book/contents.ts']);
+    expect(k.kb).toEqual(['src/book/ch19-a-chords-own-scale.md', 'src/kb/keyNeck.md']);
+    const runner = readFileSync('tools/process/test-changed.mjs', 'utf8');
+    expect(runner).toMatch(/k\.kb\.length \? \['tests\/kb\.test\.ts', 'tests\/textsnap\.test\.ts', \.\.\.bookTests\]/);
+    expect(runner).toMatch(/tests\/typeScale\.test\.ts/);
+  });
   it('every smoke scenario exists', () => {
     const src = readFileSync('tools/process/uicheck/scenarios.mjs', 'utf8');
     for (const n of cfg.ui_smoke.scenarios) expect(src.includes(`name: '${n}'`), n).toBe(true);

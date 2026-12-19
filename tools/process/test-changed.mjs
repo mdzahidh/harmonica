@@ -2,6 +2,7 @@
 // (it is quick and whole-program); the unit tests that import a changed file, or are themselves changed; the
 // locked numbers only when src/core changed, the physics port only when physics.ts did. Then the one-line verdict
 // and, for UI work, the ui-check command to run next.
+import { readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { ROOT, readJson, FILES } from './lib.mjs';
 import { changedFiles, classify, uiPlan } from './changes.mjs';
@@ -14,7 +15,11 @@ if (!files.length) process.exit(0);
 const ok = [];
 ok.push(run('types', 'npx', ['tsc', '--noEmit']));
 const src = [...k.pure, ...k.wiring, ...k.drawing].filter(f => /\.ts$/.test(f));
-const tests = [...k.tests.filter(f => /\.test\.ts$/.test(f)), ...(k.kb.length ? ['tests/kb.test.ts'] : []), ...(k.process.length ? ['tests/process.test.ts'] : [])];
+// (text is not traced by vitest related: an article or a chapter runs the tests that read the book; a style change the
+// type scale's: UX.9, after 2026-12-18's deploy met three stale lines the per-change run had not)
+const bookTests = readdirSync(`${ROOT}/tests`).filter(n => /^(book|kbBook).*\.test\.ts$/.test(n)).map(n => `tests/${n}`);
+const tests = [...k.tests.filter(f => /\.test\.ts$/.test(f)), ...(k.kb.length ? ['tests/kb.test.ts', 'tests/textsnap.test.ts', ...bookTests] : []),
+  ...(k.drawing.some(f => f.endsWith('.css')) ? ['tests/typeScale.test.ts'] : []), ...(k.process.length ? ['tests/process.test.ts'] : [])];
 if (src.length || tests.length) {
   // (vitest related: every test that imports one of the files, directly or not; the named tests besides)
   ok.push(src.length ? run('unit tests (related)', 'npx', ['vitest', 'related', '--run', ...src, ...tests]) : run('unit tests', 'npx', ['vitest', 'run', ...tests]));

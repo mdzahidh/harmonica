@@ -964,6 +964,66 @@ Done with Zahid, by day: he converges by reacting to a running build.
 **Tier:** with Zahid · **Status:** todo
 - `bash bin/deploy` on his word. His feedback comes back through `docs/FEEDBACK_INBOX.md`.
 
+## UX · UX sweeps
+
+The feedback review of 2026-12-18 read F62–F86 together: seven rules about how the app should feel to use
+(REQUIREMENTS.md, the head of UXC). Until now each was held by one scenario per bug. Each task here is a check
+that sweeps the whole kind of thing, so the next instance is caught without a new scenario.
+
+### UX.1 · UXC-3, LAYOUT-12 · One kind, one look: the card sweep
+**Tier:** any · **Status:** todo
+- Each floating surface declares its kind (`data-kind="card"`, and so for tab sets, toggles, chips, segmented
+  controls). A ui-check sweep opens every card in both views and at a laptop and a wide size, and compares their
+  computed background, border, shadow, radius and title style, and that each opens closed, closes by its button,
+  a click elsewhere and Esc. A rule in `ui-rules` flags any floating element that declares no kind.
+
+### UX.2 · UXC-6 · One result from every way in: the entry-point matrix
+**Tier:** any · **Status:** todo
+- Every element that opens the book (found in the page by its handler, not listed by hand) × the book closed,
+  floating, and pinned with Details in front × two widths: the book is in the same place and its article in
+  front. The same for a chord: from the map, the Chord box, a panel row and a Show me, the neck shows it.
+
+### UX.3 · UXC-7, KB-21 · A control does its whole job
+**Tier:** any · **Status:** todo
+- A unit test over every Show me in the book: no caption leaves a step to the reader ("press", "turn on",
+  "pick" naming a control), and each control a caption names is set by an option on its line.
+- A rule in `ui-rules`: every visible, enabled button, in each state the sweeps reach, changes something
+  visible when pressed; a control that cannot act is dimmed and says why.
+
+### UX.4 · LAYOUT-15 · Nothing moves unless the user moved it
+**Tier:** any · **Status:** todo
+- A rule in `ui-rules`: for every toggle, chip, tab and card button on the page, its box and its neighbors'
+  boxes before and after a press agree within 1px (an allow-list for what is meant to move, the circle of
+  fifths and a key's glide). This would have caught F71 and F74 with no scenario of their own.
+
+### UX.5 · LAYOUT-16 · Things sit with what they belong to
+**Tier:** any · **Status:** todo
+- In the card sweep, each card touches the button that opened it (a gap of a few px). Fold each foldable pane in
+  turn (the dock, the right panel, the key's column into its card): every other pane still names its subject.
+
+### UX.6 · FAM-1 · A control shows its state, in every state
+**Tier:** any · **Status:** todo
+- Run `ui-rules` in every state the sweeps reach (each card open, the book floating and pinned, the three
+  levels, a laptop size), not on two pages with cards closed; add a contrast check of each small control
+  against its background, and that aria-pressed and aria-expanded match what the control shows.
+
+### UX.7 · UXC-8 · One control per choice, few words on the working surface
+**Tier:** with Zahid · **Status:** todo (waits on a decision: the word budget per pane and level)
+- For each stateful thing (the book open, a card open, a color code), one visible control sets it. A unit test
+  on the text snapshot holds a word budget per pane and level, from `audit.json` (the number is his to set;
+  it also bears on the long Advanced panel, GOALS §7a).
+
+### UX.8 · LAYOUT-17 · What gives way when room runs short
+**Tier:** any · **Status:** todo
+- One sweep over sizes (1280 × 690 to 1920 × 1080) × states (the panel's width, the book pinned) asserting the
+  order and the minimums of LAYOUT-17, in place of the overlapping laptop scenarios.
+
+### UX.9 · — · The per-change run covers the book
+**Tier:** any · **Status:** done 2026-12-18 (`tests/changes.test.ts`)
+- `bin/test --changed` ran no book test when the book's text changed, so three stale lines reached the deploy
+  (2026-12-18: Chapter 19's caption, the neck's article, two pinned book tests). A change under `src/book/` or
+  `src/kb/` runs the book and knowledge-base tests (`tools/process/changes.mjs`).
+
 ## After the review
 
 Not in this release (decision 11). Sound (DO-5), building and keeping a progression (DO-6), a link that
