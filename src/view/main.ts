@@ -25,7 +25,7 @@ import { onBox } from './neck';
 import { type Shape } from './chordShapes';
 import { NOTATION_TIP, readChord, type TypedChord } from './chordText';
 import { renderKeyBasics } from './keyBasics';
-import { placeNeckLegend, renderDock, setSideHost, showOnNeck } from './neckDock';
+import { neckAsks, placeNeckLegend, renderDock, setSideHost, showOnNeck } from './neckDock';
 import type { Quality } from './transitions';
 import { renderBlues, renderBluesNote, renderBluesTriad, renderBluesBasics, type BluesPreview } from './bluesPanel';
 import { bluesNumeral, bluesTriadNames } from './bluesContext';
@@ -1496,7 +1496,7 @@ function colorKey() {
 
 /** the book's "Show me" (F30, F31): the Key view in a key (A, Am) with a chord picked, on the map, or with the neck
  *  open on it; or the Blues view in a root */
-function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string) {
+function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string, opts: { circle?: 'on'; triads?: string; boxes?: 'all' } = {}) {
   const k = key.match(/^([A-G][♯♭]?)(m?)$/);
   if (!k) return;
   if (view === 'blues') {
@@ -1506,6 +1506,9 @@ function showIn(view: 'map' | 'neck' | 'blues', key: string, chord: string) {
   if (settings.mode !== 'key') { settings.mode = 'key'; selected = null; selNote = null; typed = null; bluesChord = bluesBarIdx = null; save(); syncMode(); }
   if (view === 'neck' && !settings.dockOpen) { settings.dockOpen = true; save(); }
   setHome([pcOf(k[1]), k[2] as '' | 'm']);
+  // (F85) what the Show me asks for is done, as the toolbar's and the neck's own controls would do it
+  if (opts.triads || opts.boxes) neckAsks(opts);
+  if (opts.circle) { if (!settings.circle) circleBtn.click(); if (!chord) return; }
   // a major or minor triad is picked on the map; any other chord as if typed in
   const c = chord.match(/^([A-G][♯♭]?)(m?)$/);
   if (c) goChord(c[1], c[2] as '' | 'm'); else { chordIn.value = chord; readTyped(); }

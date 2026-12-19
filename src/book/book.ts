@@ -47,7 +47,10 @@ export type Claim = typeof CLAIMS[number];
 export type TryMode = 'ear' | 'neck' | 'map' | 'figure';
 export type ShowView = 'map' | 'neck' | 'blues';
 
-export interface Show { kind: 'show'; view: ShowView; key: string; chord: string; caption: string }
+/** what a Show me sets as it shows (F85): the circle of fifths rolled up (circle=on); the neck's triads on a string set
+ *  or all (triads=3-1, triads=all) and all boxes (boxes=all), so the button does what its caption says */
+export interface ShowOpts { circle?: 'on'; triads?: string; boxes?: 'all' }
+export interface Show { kind: 'show'; view: ShowView; key: string; chord: string; opts: ShowOpts; caption: string }
 export interface TryItem { mode: TryMode; text: string; level: Exclude<Level, 'beginner'> | null; show?: Show }
 export type Block =
   | { kind: 'md'; text: string; claim?: Claim }
@@ -143,8 +146,12 @@ function directive(t: string, caption: string, where: string): Block {
     const p = Object.fromEntries([...g[2].matchAll(/(\w+)=(\S+)/g)].map(x => [x[1], x[2]]));
     const view = g[1] as ShowView;
     if (!/^[A-G][♯♭]?m?$/.test(p.key ?? '')) throw new Error(`${where}: "${t}" needs a key (key=A, key=Am)`);
-    if (view !== 'blues' && !p.chord) throw new Error(`${where}: "${t}" needs a chord`);
-    return { kind: 'show', view, key: p.key, chord: p.chord ?? '', caption };
+    const extra = Object.keys(p).filter(k => k !== 'key' && k !== 'chord');
+    const ok: Record<string, RegExp> = { circle: /^on$/, triads: /^(6-4|5-3|4-2|3-1|all)$/, boxes: /^all$/ };
+    for (const k of extra) if (!ok[k] || !ok[k].test(p[k]) || (k === 'circle' ? view !== 'map' : view !== 'neck')) throw new Error(`${where}: "${t}": ${k}=${p[k]} is not an option of ::show ${view}`);
+    if (view !== 'blues' && !p.chord && !p.circle) throw new Error(`${where}: "${t}" needs a chord`);
+    const opts: ShowOpts = { ...(p.circle ? { circle: 'on' as const } : {}), ...(p.triads ? { triads: p.triads } : {}), ...(p.boxes ? { boxes: 'all' as const } : {}) };
+    return { kind: 'show', view, key: p.key, chord: p.chord ?? '', opts, caption };
   }
   throw new Error(`${where}: unknown directive "${t}"`);
 }

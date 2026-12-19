@@ -554,7 +554,7 @@ function drawTerms() {
 }
 function drawChapter(c: Chapter) {
   leave = renderChapter(page, c, { markdown: t => markdown(t, id => open(id)), level: bookHooks.level(), go: id => open(BOOK + id),
-    show: (view, key, chord) => { if (!pinnedNow()) close(); bookHooks.show(view, key, chord); } });
+    show: (view, key, chord, opts) => { if (!pinnedNow()) close(); bookHooks.show(view, key, chord, opts); } });
 }
 /** an entry whose story a chapter tells ends with one line that leads to it */
 function story(a: Article): Node[] {

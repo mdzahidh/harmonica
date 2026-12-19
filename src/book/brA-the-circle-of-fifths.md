@@ -35,8 +35,8 @@ On the frets, one step up the slant lands on the same note as four steps to the 
 
 The result is the **circle of fifths**, the diagram players already know. It is not a different picture from the map. It is the map, rolled up along its 5ths.
 
-::show map key=C chord=C
-  > Opens the map in the key of C. Press "Circle of 5ths" in the toolbar and the map rolls into the circle; the key's chords gather at the top. Press it again to unroll.
+::show map key=C circle=on
+  > Opens the map in the key of C and rolls it into the circle; the key's chords gather at the top. "Circle of 5ths" in the toolbar unrolls it again.
 
 In the app the circle keeps the map's triangles, on three rings: the key's six chords at the top, outside the ring of 5ths, and chords of the parallel minor inside it. Turn on **Scale boundary** as well, and an outline rings the six. With Scale boundary on, the key's diminished chord is the straight red band at the upper right, from B through D to F.
 

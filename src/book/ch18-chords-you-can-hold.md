@@ -230,8 +230,8 @@ From C to F the C stays where it is, on the G string. From C to G the G stays, o
 
 A chord stops being one grip. It is three notes, which you can find in three forms on any set of strings, near wherever your hand is.
 
-::show neck key=C chord=C
-  > Opens the neck in the key of C with the C chord, in one of its shapes. From Intermediate, turn on Triads there, pick the string set 3–1 and All boxes: the forms are drawn up the neck.
+::show neck key=C chord=C triads=3-1 boxes=all
+  > Opens the neck in the key of C with the C chord's triads on strings 3–1 in every box: its three forms, drawn up the neck. (Triads come at Intermediate; at Beginner it shows the chord's shape.)
 
 ## Next: fewer notes, and more
 

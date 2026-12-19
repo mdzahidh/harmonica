@@ -123,7 +123,7 @@ these tables, so keep the format exactly.
 | kb-links | Every link in the app (ⓘ "More", help cards, panel terms, `[[kb:]]`) lands on the section of the book that tells it, or the term's entry in the lookup (`kb.ts` `resolve`, `sections.ts`) | KB-12 |
 | kb-articles | The articles themselves (`src/kb/*.md`) | KB-2, KB-3 |
 | learner-path | The articles each level is led to (`guide.ts`) | KB-4 |
-| book | The book: its contents, and chapters with interactive figures and sound, read in the drawer; "Show me" on the map, the neck or the Blues view (`src/book/`) | KB-6, KB-10, KB-20 |
+| book | The book: its contents, and chapters with interactive figures and sound, read in the drawer; "Show me" on the map, the neck or the Blues view (`src/book/`) | KB-6, KB-10, KB-20, KB-21 |
 | book-levels | The book's levels in the flow: marked sections folded to a teaser above the reader's level, the math on request, "Open everything" (`render.ts`, `prefs.ts`) | KB-7 |
 | book-frame | A chapter's frame: You'll need, After this you can, kind labels, the worked example, Try it, key terms (`book.ts`, `render.ts`) | KB-8 |
 | book-lookup | The lookup: a term's card in place, "Reading the symbols" (its tables), the A–Z of terms, "The intervals at a glance" (`lookup.ts`, `card.ts`) | KB-9 |

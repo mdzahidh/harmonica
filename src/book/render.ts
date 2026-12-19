@@ -27,7 +27,7 @@ export interface ChapterHooks {
   markdown(text: string): Node[];
   level: Level;
   /** close the book on the app: this view, this key, this chord picked (none for the blues) */
-  show(view: Show['view'], key: string, chord: string): void;
+  show(view: Show['view'], key: string, chord: string, opts?: Show['opts']): void;
   /** open another chapter */
   go(id: string): void;
 }
@@ -66,7 +66,7 @@ export function renderChapter(page: HTMLElement, c: Chapter, hooks: ChapterHooks
   const show = (b: Show, small = false) => {
     const btn = H('button', { type: 'button', class: 'book-show' + (small ? ' small' : ''), 'data-view': b.view, 'data-key': b.key, 'data-chord': b.chord },
       icon(ARROW), SHOW_LABEL[b.view]);
-    btn.addEventListener('click', () => { st.dispose(); hooks.show(b.view, b.key, b.chord); });
+    btn.addEventListener('click', () => { st.dispose(); hooks.show(b.view, b.key, b.chord, b.opts); });
     return btn;
   };
   const caption = (t: string) => H('figcaption', {}, ...inline(t));

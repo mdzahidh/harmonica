@@ -1875,6 +1875,23 @@ export const SCENARIOS = [
       const bt = await pb.evaluate(() => [...document.querySelectorAll('.legend .item')].filter(i => /^(major|minor)$/.test(i.textContent.trim())).length);
       if (bt !== 2) bad.push(`the Blues legend shows ${bt} of ▲ major, ▼ minor`);
       check(!bad.length, some(bad, 6)); } },
+  { name: 'book-show-does', finding: 'F85', does: 'A Show me does what its caption says, with nothing more to press. In G major at Intermediate, open Breakout A (the circle of fifths) and press its Show me: the map goes to C and rolls into the circle, "Circle of 5ths" pressed. Open Chapter 18 and press its Show me: the neck shows C\'s triads, on strings 3–1, in all boxes.',
+    async run(t) { const bad = []; let pg;
+      const go = async (id) => { pg = await t.open(`/?kb=book:${id}#7`, { viewport: { width: 1440, height: 900 } }); await pg.click('button[data-level=intermediate]').catch(() => {}); await pg.waitForTimeout(500); };
+      await go('brA');
+      const b1 = pg.locator('.kb-page .book-show').first();
+      if (!(await b1.count())) bad.push('Breakout A has no Show me');
+      else { await b1.scrollIntoViewIfNeeded(); await b1.click(); await pg.waitForTimeout(7500);
+        if (await pg.getAttribute('button[data-circle]', 'aria-pressed') !== 'true') bad.push('Breakout A\'s Show me does not roll the map into the circle');
+        const aria = (await pg.getAttribute('.mapwrap svg.map', 'aria-label')) ?? ''; if (!/C major/.test(aria)) bad.push(`Breakout A\'s Show me lands on "${aria}"`); }
+      await go('ch18');
+      const b2 = pg.locator('.kb-page .book-show[data-view=neck]').last();
+      if (!(await b2.count())) bad.push('Chapter 18 has no Show me on the neck');
+      else { await b2.scrollIntoViewIfNeeded(); await b2.click(); await pg.waitForTimeout(500);
+        const on = await pg.$$eval('.dock-body .ds-tools button[aria-pressed="true"]', e => e.map(b => b.textContent.trim()));
+        const all = await pg.evaluate(() => document.querySelector('.dock-body .boxlab.all')?.getAttribute('aria-pressed'));
+        if (!on.includes('Triads') || !on.includes('3–1') || all !== 'true') bad.push(`Chapter 18\'s Show me: pressed ${on.join(', ')}; All boxes ${all}`); }
+      check(!bad.length, some(bad, 4)); } },
   { name: 'feedback', finding: 'F76', does: 'In G major at Beginner, type Em, then go to "Send feedback" at the header\'s right: it is in plain view and stands out (the one filled button there, its words and bubble in the fill\'s light ink, at the text\'s size), and it opens the feedback form in a new tab, already filled in with "Key view · G major · Beginner · Em" and this page\'s address, and with the app\'s version and the browser. Switch to the Blues view: the form then says "Blues view". Nothing is sent until the user submits the form.',
     async run(t) { const pg = await t.open('/#7'); await slid(pg);
       await pg.click('button[data-level=beginner]'); await type(pg, 'Em'); await pg.waitForTimeout(100);

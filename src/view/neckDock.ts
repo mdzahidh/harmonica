@@ -40,6 +40,13 @@ const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...st, s
 let view: View = 'scale';
 /** what the neck shows: the scale, or the chord on display (a new chord shows itself) */
 export const showOnNeck = (v: View) => { view = v; };
+/** a Show me from the book that asks for the triads on a string set (or all) and all the boxes (F85): set, as the
+ *  controls would set them; the level still decides what is drawn (no triads at Beginner) */
+export const neckAsks = (o: { triads?: string; boxes?: 'all' }) => {
+  if (o.triads) { st.triads = true; st.set = o.triads === 'all' ? -1 : SETS.indexOf(o.triads.replace('-', '–')); }
+  if (o.boxes === 'all') st.all = true;
+  view = 'chord'; save();
+};
 
 // ---------------------------------------------------------------- the scale and its modes
 const MAJ = [0, 2, 4, 5, 7, 9, 11];
