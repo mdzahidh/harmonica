@@ -147,7 +147,7 @@ describe('Chapters 12 to 14 (RR3D4, RR3D5, RR3D6, and the Lows)', () => {
   });
   it('the reference page says where the fret prices come from, and its worked prices hold (F49, F60)', () => {
     expect(measures).toContain('## Where the prices come from');
-    expect(brB).toContain('[[kb:measures|The app\'s measures]]');
+    expect(brB).toContain('[[kb:measures|The two rulers, VL and TD₁₂]]');   // (F81)
     for (const s of ['log₂ 3 = 1.58', 'log₂ 5 = 2.32', 'log₂ 9 = 3.17', 'log₂ 15 = 3.91', 'p(k) = Σ wᵢ·tᵢ / Σ wᵢ', 'σ = 15¢', 'TD₁₂(X, Y) = the least Σ p('])
       expect(measures, s).toContain(s);
     // the price, recomputed apart from cd.ts: every 3^a·5^b, |a| ≤ 6, |b| ≤ 3, weighted by a 15¢ bell curve and 2^(−2t)

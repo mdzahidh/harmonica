@@ -193,7 +193,7 @@ You have a test you can run on every chord of a major key. Find the notes in the
 And the chord's scale is the map of the box around your hand ([[ch17]]), sorted for this one chord: where to rest, where to color, and where to keep moving.
 
 ::show neck key=C chord=Cmaj7
-  > Opens the neck in the key of C with Cmaj7 shown. From Intermediate the line under the neck names its scale. At Advanced the panel beside it lists the chord scale, with the avoid note marked, and the key's triads over this root.
+  > Opens the neck in the key of C with Cmaj7 shown. From Intermediate the notes button over the neck names its scale. At Advanced the panel beside it lists the chord scale, with the avoid note marked, and the key's triads over this root.
 
 ## Next: the blues
 

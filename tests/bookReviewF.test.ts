@@ -122,8 +122,8 @@ describe('RR3F4, RR3F8, RR3F11, RR3F18: what the app reads and draws', () => {
 describe('RR3F5, RR3F6: a "Show me" names the level its controls come at', () => {
   it('the neck\'s triads from Intermediate; the scale line from Intermediate, the panel\'s chord scale at Advanced', () => {
     expect(ch18).not.toMatch(/step through (the|its) three forms\.?\s*$/m);
-    expect(ch18).toMatch(/::show neck key=C chord=C\n  > Opens the neck[^\n]*From Intermediate, turn on Triads/);
-    expect(ch19).toMatch(/::show neck key=C chord=Cmaj7\n  > [^\n]*From Intermediate the line under the neck names its scale\. At Advanced the panel/);
+    expect(ch18).toMatch(/::show neck key=C chord=C triads=3-1 boxes=all\n  > Opens the neck[^\n]*triads on strings 3–1[^\n]*Triads come at Intermediate/);   // (F85: the Show me sets them)
+    expect(ch19).toMatch(/::show neck key=C chord=Cmaj7\n  > [^\n]*From Intermediate the notes button over the neck names its scale\. At Advanced the panel/);
   });
 });
 
