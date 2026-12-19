@@ -1045,7 +1045,7 @@ body[data-level="beginner"] .ds-neck .sc-lab:not(.dim) { transform: translateY(3
 /* the neck's subject (F77), first in the row over it: the chord in its symbol, or a move's two chords, source
    first, each in its color on the map (the selection near-black, the other chord the moves' blue), or the scale; the
    one on the neck filled. The row's heading, so a size up from its buttons and bold */
-.ds-subject { display: flex; align-items: center; gap: 6px; height: 28px; margin: 2px 0 0; white-space: nowrap; }
+.ds-subject { display: flex; align-items: center; gap: 6px; height: 28px; margin: 2px 0 0; white-space: nowrap; box-sizing: border-box; }
 .ds-subject .pc { font: inherit; font-size: var(--fs-ui); font-weight: 800; line-height: 1; padding: 4px 12px; height: 28px; box-sizing: border-box;
   border-radius: var(--radius-sm); cursor: pointer; background: var(--card); border: 2px solid currentColor;
   display: inline-flex; align-items: center; gap: 5px; }
@@ -1237,3 +1237,6 @@ header { padding: 0 0 6px; }
 .dist-menu .tick { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; flex: none; }
 .dist-menu [aria-checked="true"] .tick { background: var(--ink); }
 .dist-menu [aria-checked="true"] { font-weight: 700; }
+
+/* the chord's controls start under its tab (F82): placed by neckDock, not centered */
+.dock .ds-neck > .ds-tools, .dock.side .ds-neck > .ds-tools { justify-content: flex-start; box-sizing: border-box; }

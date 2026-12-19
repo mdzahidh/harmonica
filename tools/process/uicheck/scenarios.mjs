@@ -1781,7 +1781,7 @@ export const SCENARIOS = [
         if (Math.abs(u[2] - w[2]) > w[2] * 0.001) bad.push('the zoom changes as the circle turns'); }
       check(!bad.length, bad.join(' · ')); } },
 
-  { name: 'neck-subject', finding: 'F77', does: 'In C major at Intermediate, pick Em: over the neck, on a line of its own, the scale (C Ionian) and Em are tabs, Em pressed. Show the move to Am: the tabs read C Ionian | Em → Am, Em pressed, Am in the moves\' color. Press Am: the neck draws Am. The notes button opens a card, "Am on the neck", numbered from A; Esc closes it. Press C Ionian: the neck draws the scale. Type Em again (the chord already picked): the neck draws Em again. On a 13-inch laptop (1280 × 800) at Advanced, with F♯m7♭5 → G shown, the tabs and the controls each fit within the neck, none cut off and nothing over the neck\'s help mark. In the Blues view, a bar picked shows the blues scale and A7 as tabs.',
+  { name: 'neck-subject', finding: 'F77', does: 'In C major at Intermediate, pick Em: over the neck, on a line of its own, the scale (C Ionian) and Em are tabs, Em pressed. Show the move to Am: the tabs read C Ionian | Em → Am, Em pressed, Am in the moves\' color. Press Am: the neck draws Am. The notes button opens a card, "Am on the neck", numbered from A; Esc closes it. Press C Ionian: the neck draws the scale. Type Em again (the chord already picked): the neck draws Em again. On a 13-inch laptop (1280 × 800) at Advanced, with F♯m7♭5 → G shown, the tabs and the controls each fit within the neck, none cut off and nothing over the neck\'s help mark. In the Blues view, a bar picked shows the blues scale and A7 as tabs. On a wide screen (1920 × 1080) the tabs start at the open strings\' column left of the nut, and the chord\'s controls start under the chord\'s tab (F82).',
     async run(t) { const bad = [], pg = await t.open('/?chord=Em', { viewport: { width: 1440, height: 900 } });
       await pg.click('button[data-level=intermediate]'); await pg.waitForTimeout(200);
       const st = () => pg.evaluate(() => { const sb = document.querySelector('.dock-body .ds-subject'), tl = document.querySelector('.dock-body .ds-tools');
@@ -1804,6 +1804,14 @@ export const SCENARIOS = [
       if (!/^\*C Ionian/.test(s.tabs) || !/neck: C Ionian,/.test(s.neck)) bad.push(`scale tab: tabs "${s.tabs}", neck "${s.neck}"`);
       await type(pg, 'Em'); await pg.waitForTimeout(250); s = await st();
       if (!/\*Em\./.test(s.tabs) || !/neck: Em,/.test(s.neck)) bad.push(`Em picked again: tabs "${s.tabs}", neck "${s.neck}"`);
+      // (F82) on a wide screen: the tabs start at the open strings' column, the chord's controls under the chord's tab
+      const pw = await t.open('/?chord=Em', { viewport: { width: 1920, height: 1080 } }); await pw.click('button[data-level=intermediate]'); await pw.waitForTimeout(300);
+      const al = await pw.evaluate(() => { const sb = document.querySelector('.dock-body .ds-subject'), first = sb.querySelector('.pc').getBoundingClientRect().left;
+        const open = Math.min(...[...document.querySelectorAll('.dock-body svg.fd circle.sc-dot.dim')].map(c => c.getBoundingClientRect().left));
+        const chord = sb.querySelector('.pc:not(.scale)').getBoundingClientRect().left, tools = document.querySelector('.dock-body .ds-tools > *').getBoundingClientRect().left;
+        return [first - open, tools - chord].map(Math.round); });
+      if (Math.abs(al[0]) > 3) bad.push(`1920 × 1080: the tabs start ${al[0]}px off the open strings' column`);
+      if (Math.abs(al[1]) > 2) bad.push(`1920 × 1080: the controls start ${al[1]}px off the chord's tab`);
       const pl = await t.open('/', { viewport: { width: 1280, height: 800 } });
       await pl.click('button[data-level=advanced]'); await type(pl, 'F#m7b5'); await pl.waitForTimeout(200);
       await pl.locator('[data-move]').first().click(); await pl.waitForTimeout(300);

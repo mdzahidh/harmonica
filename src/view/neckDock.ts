@@ -132,7 +132,10 @@ let sideHost: HTMLElement | null = null, lastHost: HTMLElement | null = null;
 export const setSideHost = (h: HTMLElement | null) => { sideHost = h; };
 new ResizeObserver(() => requestAnimationFrame(() => placeLegend())).observe(document.body);
 /** the map has a new view (the panels fitted again): the neck's legend card finds its place again */
-export const placeNeckLegend = () => requestAnimationFrame(() => placeLegend());
+export const placeNeckLegend = () => requestAnimationFrame(() => { placeLegend(); alignTools(); });
+/** the chord's controls under its tab (F82), placed again as the neck changes size */
+let alignTools = () => {};
+new ResizeObserver(() => requestAnimationFrame(() => alignTools())).observe(document.body);
 let nkLegendOpen = false, syncNk = () => {};
 popup({ el: () => document.querySelector('.nk-legend'), open: () => nkLegendOpen && !!document.querySelector('.nk-legend'),
   close: () => { nkLegendOpen = false; syncNk(); }, back: () => document.querySelector<HTMLElement>('.nk-legend .lg-btn') });
@@ -663,6 +666,20 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   }
   const subject = H('div', { class: 'ds-subject', role: 'group', 'aria-label': 'What the neck shows' }, ...chips, ...(notesEl ? [notesEl] : []));
   const tools = H('div', { class: 'ds-tools' }, ...groups);
+  // (F82) the tabs start where the board's notes do, at the open strings' column left of the nut (a share of the
+  // neck's width, so at any size); the chord's controls start under the chord's tab, where the neck has room for
+  // them there, else as far left as lets them end at the neck's right edge
+  subject.style.paddingLeft = `${Math.max(0, (X0 - 14 - 7) / svg.viewBox.baseVal.width * 100)}%`;
+  alignTools = () => {
+    if (!tools.isConnected) return;
+    tools.style.paddingLeft = '0px';
+    const chip = subject.querySelector<HTMLElement>('.pc:not(.scale)'), kids = [...tools.children] as HTMLElement[];
+    if (!chip || !kids.length) return;
+    const nr = neck.getBoundingClientRect(), pad = parseFloat(getComputedStyle(neck).paddingLeft) || 0;
+    const width = kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
+    const want = chip.getBoundingClientRect().left - nr.left - pad, room = neck.clientWidth - pad - (parseFloat(getComputedStyle(neck).paddingRight) || 0) - width;
+    tools.style.paddingLeft = `${Math.max(0, Math.min(want, room))}px`;
+  };
   const legendEl = neckKey();
   const neck = H('div', { class: 'ds-neck' }, subject, tools, svg, ...(legendEl ? [legendEl] : []));
   // what the neck shows, in words: under it where the dock stacks; beside it, over the key's column, where they sit
@@ -675,4 +692,5 @@ export function renderDock(el: HTMLElement, o: DockInput) {
   // squeeze the rest, F75)
   else { lastHost?.replaceChildren(); el.replaceChildren(H('div', { class: 'dock-scale' }, H('div', { class: 'ds-side' }, foot, text), neck)); }
   lastHost = sideHost;
+  requestAnimationFrame(alignTools);
 }
