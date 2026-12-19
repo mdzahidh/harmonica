@@ -7,7 +7,7 @@ where it wants to go, and where it sits under your hands on the neck.
 **[Open Tonnetz →](https://mdzahidh.github.io/tonnetz/)** It runs in the browser on a laptop or desktop screen, in
 Safari or Chrome. Nothing to install, no account.
 
-![The Key view: D7 picked in G major, with the map, the chord's panel and the neck](docs/images/key-view.png)
+![The Key view in G major: D7 picked, its move to G drawn voice by voice on the map, the chord's panel, and the move's two chords over the neck](docs/images/key-view.png)
 
 ## What it is
 
@@ -20,8 +20,12 @@ Tonnetz turns that lattice into an instrument for guitarists and their teachers:
 - **The Key view.** Pick a home key and its chords light up as one region of the map. Click or type any chord
   (`G7`, `G7/B`, `F#m7b5`, or just its notes) to see its numeral and job in the key, where the ear expects it to
   go next, and what leads into it, with every claim drawn on the map.
+- **Moves.** Pick where a chord goes and the move is drawn on the map, voice by voice; the neck shows its two
+  chords, one tap apart. Turn on **Distances** and every chord carries two numbers from home: VL, the half steps
+  the voices move, and TD₁₂, the app's own measure of how simply the notes are related.
 - **The neck.** The key's scale in its five CAGED boxes, the chord's grips and triads on every string set, with
-  degrees counted the way guitarists count them (1 ♭3 4 5 ♭7).
+  degrees counted the way guitarists count them (1 ♭3 4 5 ♭7). Tabs over it say what it is drawing: the scale, or
+  the chord.
 - **The Blues view.** The 12-bar blues in any root: its three dominant 7ths, the pentatonic and blues scales in
   their boxes, and which notes fit over which chord.
 - **Three levels.** Beginner, Intermediate and Advanced. A higher level adds depth; it never contradicts a lower one.
