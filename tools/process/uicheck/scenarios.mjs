@@ -453,7 +453,7 @@ export const SCENARIOS = [
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
       check((await st()) === 'false,false', `closed by Esc, the book's icon still shows it open (${await st()})`); } },
 
-  { name: 'popups', finding: 'F66, F78', does: 'The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book. A help card\'s topic and an ⓘ\'s "More in the book" open the book floating beside the map, as its icon does (F78). A help card closes once its link has opened the book, so one Esc then closes the book.',
+  { name: 'popups', finding: 'F66, F78, F83', does: 'A move\'s card on the map is in the same color as every other card. The map\'s help mark (?), the neck\'s, the map\'s legend and the neck\'s legend each open a card from their button, closed at first: the button closes it again, and so do a click elsewhere and Esc. With the book open beside the map and a legend open, Esc closes the legend first and then the book. A help card\'s topic and an ⓘ\'s "More in the book" open the book floating beside the map, as its icon does (F78). A help card closes once its link has opened the book, so one Esc then closes the book.',
     async run(t) { const pg = await t.open('/?chord=G#0', { viewport: { width: 1440, height: 900 } }); await pg.waitForTimeout(500); const bad = [];
       const kinds = [['the map\'s help', '.mapwrap > .guide .gd-head', '.mapwrap > .guide .gd-body'], ['the neck\'s help', '.ds-neck > .guide .gd-head', '.ds-neck > .guide .gd-body'],
         ['the map\'s legend', '.mapside .lg-btn', '.mapside .legend'], ['the neck\'s legend', '.nk-legend .lg-btn', '.nk-legend .nk-card']];
@@ -493,6 +493,10 @@ export const SCENARIOS = [
       const lb0 = await lb(); await tap('the map\'s legend', '.mapside .lg-btn'); await pg.waitForTimeout(150); const lb1 = await lb();
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); const lb2 = await lb();
       if (String(lb0) !== String(lb1) || String(lb0) !== String(lb2)) bad.push(`the map's legend button moves: ${lb0} closed, ${lb1} open, ${lb2} after Esc`);
+      // (F83) a move's card is in the theme's card color, as every other card: the legend's
+      const pm = await t.open('/?chord=Em', { viewport: { width: 1440, height: 900 } }); await pm.locator('[data-move]:visible').first().click(); await pm.waitForTimeout(200);
+      { const [mv, card] = await pm.evaluate(() => ['.line-card', '.mapside .legend'].map(q => { const e = document.querySelector(q); return e ? getComputedStyle(e).backgroundColor : ''; }));
+        if (!mv || mv !== card) bad.push(`the move's card is ${mv || 'not shown'}, the other cards ${card}`); }
       check(!bad.length, bad.join(' · ')); } },
 
   { name: 'map-drag-release', finding: 'F71', does: 'Press the mouse on the map, move it a little (less than a drag) and release it over the header, off the map: moving the mouse over the map afterwards, with no button down, does not move the map. A real drag still moves it.',

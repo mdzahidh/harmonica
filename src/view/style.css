@@ -360,8 +360,8 @@ svg.ttd { display: block; margin: 6px 0 2px; max-width: 100%; height: auto; over
 .first-step { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: var(--fs-body); line-height: 1.35;
   color: var(--ink); pointer-events: none; padding: 5px 0; background: rgba(255, 255, 255, .94); }
 .first-step[hidden] { display: none; }
-.line-card { pointer-events: auto; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.12); padding: 6px 10px 4px; }
+.line-card { pointer-events: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px;   /* the theme's card, as every other card (F83) */
+  box-shadow: 0 8px 24px rgba(16, 24, 40, .12); padding: 6px 10px 4px; }
 .lc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--fs-ui); }
 svg.line-diagram { display: block; overflow: visible; }
 .line-diagram .ax { stroke: var(--mute); stroke-width: 1; }
